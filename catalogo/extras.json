@@ -1,0 +1,3181 @@
+{
+ "winutil_dns.json": {
+  "Google": {
+   "BenchmarkEligible": true,
+   "Primary": "8.8.8.8",
+   "Secondary": "8.8.4.4",
+   "Primary6": "2001:4860:4860::8888",
+   "Secondary6": "2001:4860:4860::8844",
+   "DohTemplate": "https://dns.google/dns-query"
+  },
+  "Cloudflare": {
+   "BenchmarkEligible": true,
+   "Primary": "1.1.1.1",
+   "Secondary": "1.0.0.1",
+   "Primary6": "2606:4700:4700::1111",
+   "Secondary6": "2606:4700:4700::1001",
+   "DohTemplate": "https://cloudflare-dns.com/dns-query"
+  },
+  "Cloudflare_Malware": {
+   "Primary": "1.1.1.2",
+   "Secondary": "1.0.0.2",
+   "Primary6": "2606:4700:4700::1112",
+   "Secondary6": "2606:4700:4700::1002",
+   "DohTemplate": "https://security.cloudflare-dns.com/dns-query"
+  },
+  "Cloudflare_Malware_Adult": {
+   "Primary": "1.1.1.3",
+   "Secondary": "1.0.0.3",
+   "Primary6": "2606:4700:4700::1113",
+   "Secondary6": "2606:4700:4700::1003",
+   "DohTemplate": "https://family.cloudflare-dns.com/dns-query"
+  },
+  "Open_DNS": {
+   "Primary": "208.67.222.222",
+   "Secondary": "208.67.220.220",
+   "Primary6": "2620:119:35::35",
+   "Secondary6": "2620:119:53::53",
+   "DohTemplate": "https://doh.opendns.com/dns-query"
+  },
+  "Quad9": {
+   "Primary": "9.9.9.9",
+   "Secondary": "149.112.112.112",
+   "Primary6": "2620:fe::fe",
+   "Secondary6": "2620:fe::9",
+   "DohTemplate": "https://dns.quad9.net/dns-query"
+  },
+  "AdGuard_Ads_Trackers": {
+   "Primary": "94.140.14.14",
+   "Secondary": "94.140.15.15",
+   "Primary6": "2a10:50c0::ad1:ff",
+   "Secondary6": "2a10:50c0::ad2:ff",
+   "DohTemplate": "https://dns.adguard-dns.com/dns-query"
+  },
+  "AdGuard_Ads_Trackers_Malware_Adult": {
+   "Primary": "94.140.14.15",
+   "Secondary": "94.140.15.16",
+   "Primary6": "2a10:50c0::bad1:ff",
+   "Secondary6": "2a10:50c0::bad2:ff",
+   "DohTemplate": "https://family.adguard-dns.com/dns-query"
+  }
+ },
+ "winutil_preset.json": {
+  "Standard": [
+   "WPFTweaksActivity",
+   "WPFTweaksConsumerFeatures",
+   "WPFTweaksDisableExplorerAutoDiscovery",
+   "WPFTweaksWPBT",
+   "WPFTweaksLocation",
+   "WPFTweaksServices",
+   "WPFTweaksTelemetry",
+   "WPFTweaksDeliveryOptimization",
+   "WPFTweaksDiskCleanup",
+   "WPFTweaksDeleteTempFiles",
+   "WPFTweaksEndTaskOnTaskbar",
+   "WPFTweaksRestorePoint"
+  ],
+  "Minimal": [
+   "WPFTweaksConsumerFeatures",
+   "WPFTweaksWPBT",
+   "WPFTweaksServices",
+   "WPFTweaksTelemetry"
+  ],
+  "Advanced": [
+   "WPFTweaksRestorePoint",
+   "WPFTweaksActivity",
+   "WPFTweaksConsumerFeatures",
+   "WPFTweaksDisableExplorerAutoDiscovery",
+   "WPFTweaksWPBT",
+   "WPFTweaksLocation",
+   "WPFTweaksServices",
+   "WPFTweaksTelemetry",
+   "WPFTweaksDeliveryOptimization",
+   "WPFTweaksDeleteTempFiles",
+   "WPFTweaksEndTaskOnTaskbar",
+   "WPFTweaksDisableStoreSearch",
+   "WPFTweaksRevertStartMenu",
+   "WPFTweaksWidget",
+   "WPFTweaksRemoveOneDrive",
+   "WPFTweaksWindowsAI",
+   "WPFTweaksRightClickMenu"
+  ],
+  "AppxDefault": [
+   "WPFAppxMicrosoft_WindowsFeedbackHub",
+   "WPFAppxMicrosoft_GetHelp",
+   "WPFAppxMicrosoft_MicrosoftOfficeHub",
+   "WPFAppxMicrosoft_WindowsCalculator",
+   "WPFAppxClipchamp_Clipchamp",
+   "WPFAppxMicrosoft_WindowsAlarms",
+   "WPFAppxMicrosoftCorporationII_QuickAssist",
+   "WPFAppxMicrosoft_WindowsSoundRecorder",
+   "WPFAppxMicrosoft_MicrosoftStickyNotes",
+   "WPFAppxMicrosoft_Todos",
+   "WPFAppxMicrosoft_MicrosoftSolitaireCollection",
+   "WPFAppxMicrosoft_PowerAutomateDesktop",
+   "WPFAppxMicrosoft_WindowsDevHome",
+   "WPFAppxMicrosoft_BingWeather",
+   "WPFAppxMicrosoft_StartExperiencesApp",
+   "WPFAppxMicrosoft_BingNews",
+   "WPFAppxMicrosoft_Copilot",
+   "WPFAppxMicrosoft_BingSearch"
+  ]
+ },
+ "winutil_appx.json": {
+  "WPFAppxMicrosoft_WindowsFeedbackHub": {
+   "Category": "Microsoft Apps",
+   "Content": "Feedback Hub",
+   "Description": "Allows users to submit bug reports, feature suggestions, and diagnostic data directly to Microsoft.",
+   "Panel": "0",
+   "PackageId": "Microsoft.WindowsFeedbackHub",
+   "StoreId": "9NBLGGH4R32N"
+  },
+  "WPFAppxMicrosoft_GetHelp": {
+   "Category": "Microsoft Apps",
+   "Content": "Get Help",
+   "Description": "Provides access to automated troubleshooting guides, support documentation, and direct Microsoft customer assistance.",
+   "Panel": "0",
+   "PackageId": "Microsoft.GetHelp",
+   "StoreId": "9PKDZBMV1H3T"
+  },
+  "WPFAppxMicrosoft_OutlookForWindows": {
+   "Category": "Microsoft Apps",
+   "Content": "Outlook for Windows",
+   "Description": "Provides modern email management, calendar scheduling, and contact organization features.",
+   "Panel": "0",
+   "PackageId": "Microsoft.OutlookForWindows",
+   "StoreId": "9NRX63209R7B"
+  },
+  "WPFAppxMSTeams": {
+   "Category": "Microsoft Apps",
+   "Content": "Microsoft Teams",
+   "Description": "Facilitates instant messaging, video conferencing, file sharing, and workspace collaboration.",
+   "Panel": "0",
+   "PackageId": "MSTeams",
+   "StoreId": "XP8BT8DW290MPQ"
+  },
+  "WPFAppxClipchamp_Clipchamp": {
+   "Category": "Utilities & Productivity",
+   "Content": "Clipchamp",
+   "Description": "Provides a user-friendly video editor with built-in templates, effects, and timeline editing tools.",
+   "Panel": "0",
+   "PackageId": "Clipchamp.Clipchamp",
+   "StoreId": "9P1J8S7CCWWT"
+  },
+  "WPFAppxMicrosoft_MicrosoftOfficeHub": {
+   "Category": "Microsoft Apps",
+   "Content": "Microsoft 365",
+   "Description": "Serves as a centralized launcher and dashboard for accessing cloud-based Microsoft 365 apps and recent documents.",
+   "Panel": "0",
+   "PackageId": "Microsoft.MicrosoftOfficeHub",
+   "StoreId": "9WZDNCRD29V9"
+  },
+  "WPFAppxMicrosoft_ZuneMusic": {
+   "Category": "Utilities & Productivity",
+   "Content": "Media Player",
+   "Description": "Plays local audio and video files with modern playlist management and casting capabilities.",
+   "Panel": "0",
+   "PackageId": "Microsoft.ZuneMusic",
+   "StoreId": "9WZDNCRFJ3PT"
+  },
+  "WPFAppxMicrosoft_BingSearch": {
+   "Category": "Bing & Web Services",
+   "Content": "Bing Search",
+   "Description": "Integrates Microsoft Bing search capabilities and web services directly into the operating system.",
+   "Panel": "1",
+   "PackageId": "Microsoft.BingSearch",
+   "StoreId": "9NZBF4GT040C"
+  },
+  "WPFAppxMicrosoftCorporationII_QuickAssist": {
+   "Category": "Utilities & Productivity",
+   "Content": "Quick Assist",
+   "Description": "Enables secure remote technical support and screen sharing over an internet connection.",
+   "Panel": "0",
+   "PackageId": "MicrosoftCorporationII.QuickAssist",
+   "StoreId": "9P7BP5VNWKX5"
+  },
+  "WPFAppxMicrosoft_WindowsDevHome": {
+   "Category": "Developer Tools",
+   "Content": "Dev Home",
+   "Description": "Provides a specialized dashboard for software developer environment setups, repository syncing, and hardware widgets.",
+   "Panel": "1",
+   "PackageId": "Microsoft.Windows.DevHome",
+   "StoreId": "9N8MHTPHNGVV"
+  },
+  "WPFAppxMicrosoft_WindowsCrossDevice": {
+   "Category": "Microsoft Ecosystem",
+   "Content": "Mobile Devices",
+   "Description": "Manages system-level background connectivity with paired mobile devices. Removing this may disable cross-device features such as phone screen mirroring, file transfer, and mobile hotspot handoff integrated into Windows Settings.",
+   "Panel": "0",
+   "PackageId": "MicrosoftWindows.CrossDevice",
+   "StoreId": "9NTXGKQ8P7N0"
+  },
+  "WPFAppxMicrosoft_Todos": {
+   "Category": "Utilities & Productivity",
+   "Content": "To Do",
+   "Description": "Creates, tracks, and synchronizes personal tasks, smart lists, and daily reminders.",
+   "Panel": "0",
+   "PackageId": "Microsoft.Todos",
+   "StoreId": "9NBLGGH5R558"
+  },
+  "WPFAppxMicrosoft_PowerAutomateDesktop": {
+   "Category": "Developer Tools",
+   "Content": "Power Automate",
+   "Description": "Automates repetitive workflows and desktop tasks using low-code visual scripting.",
+   "Panel": "1",
+   "PackageId": "Microsoft.PowerAutomateDesktop",
+   "StoreId": "9NFTCH6J7FHV"
+  },
+  "WPFAppxMicrosoft_YourPhone": {
+   "Category": "Microsoft Ecosystem",
+   "Content": "Phone Link",
+   "Description": "Synchronizes text messages, phone notifications, photos, and calls from a mobile device to the desktop.",
+   "Panel": "0",
+   "PackageId": "Microsoft.YourPhone",
+   "StoreId": "9NMPJ99VJBWV"
+  },
+  "WPFAppxMicrosoft_MicrosoftStickyNotes": {
+   "Category": "Utilities & Productivity",
+   "Content": "Sticky Notes",
+   "Description": "Creates quick, floating text notes on the desktop that automatically sync across devices.",
+   "Panel": "0",
+   "PackageId": "Microsoft.MicrosoftStickyNotes",
+   "StoreId": "9NBLGGH4QGHW"
+  },
+  "WPFAppxMicrosoft_WindowsSoundRecorder": {
+   "Category": "Utilities & Productivity",
+   "Content": "Sound Recorder",
+   "Description": "Records and trims live audio inputs with simple microphone adjustment controls.",
+   "Panel": "0",
+   "PackageId": "Microsoft.WindowsSoundRecorder",
+   "StoreId": "9WZDNCRFHWKN"
+  },
+  "WPFAppxMicrosoft_WindowsAlarms": {
+   "Category": "Utilities & Productivity",
+   "Content": "Clock",
+   "Description": "Features world clocks, alarms, countdown timers, stopwatches, and dedicated focus session tracking.",
+   "Panel": "0",
+   "PackageId": "Microsoft.WindowsAlarms",
+   "StoreId": "9WZDNCRFJ3PR"
+  },
+  "WPFAppxMicrosoft_Paint": {
+   "Category": "Utilities & Productivity",
+   "Content": "Paint",
+   "Description": "Provides built-in digital sketching, basic image editing, and pixel-level graphic manipulation tools.",
+   "Panel": "0",
+   "PackageId": "Microsoft.Paint",
+   "StoreId": "9PCFS5B6T72H"
+  },
+  "WPFAppxMicrosoft_WindowsNotepad": {
+   "Category": "Utilities & Productivity",
+   "Content": "Notepad",
+   "Description": "Provides a lightweight text editor with multi-tab support for plain text files and code snippets.",
+   "Panel": "0",
+   "PackageId": "Microsoft.WindowsNotepad",
+   "StoreId": "9MSMLRH6LZF3"
+  },
+  "WPFAppxMicrosoft_ScreenSketch": {
+   "Category": "Utilities & Productivity",
+   "Content": "Snipping Tool",
+   "Description": "Captures screenshots or screen recordings with built-in markup, image cropping, and optical character recognition (OCR).",
+   "Panel": "0",
+   "PackageId": "Microsoft.ScreenSketch",
+   "StoreId": "9MZ95KL8MR0L"
+  },
+  "WPFAppxMicrosoft_Copilot": {
+   "Category": "Bing & Web Services",
+   "Content": "Copilot",
+   "Description": "Launches the Microsoft AI companion for contextual answers, creative writing assistance, and intelligent web search.",
+   "Panel": "1",
+   "PackageId": "Microsoft.Copilot",
+   "StoreId": "9NHT9RB2F4HD"
+  },
+  "WPFAppxMicrosoft_WindowsCalculator": {
+   "Category": "Utilities & Productivity",
+   "Content": "Calculator",
+   "Description": "Performs standard arithmetic, scientific operations, programming calculations, and unit conversions.",
+   "Panel": "0",
+   "PackageId": "Microsoft.WindowsCalculator",
+   "StoreId": "9WZDNCRFHVN5"
+  },
+  "WPFAppxMicrosoft_WindowsCamera": {
+   "Category": "Utilities & Productivity",
+   "Content": "Camera",
+   "Description": "Captures photographs and records video files via connected webcams or imaging hardware.",
+   "Panel": "0",
+   "PackageId": "Microsoft.WindowsCamera",
+   "StoreId": "9WZDNCRFJBBG"
+  },
+  "WPFAppxMicrosoft_WindowsPhotos": {
+   "Category": "Utilities & Productivity",
+   "Content": "Photos",
+   "Description": "Organizes, views, and crops local images with basic color adjustment and album creation tools.",
+   "Panel": "0",
+   "PackageId": "Microsoft.Windows.Photos",
+   "StoreId": "9WZDNCRFJBH4"
+  },
+  "WPFAppxMicrosoft_BingNews": {
+   "Category": "Bing & Web Services",
+   "Content": "News",
+   "Description": "Aggregates breaking news headlines, personalized article feeds, and world current events.",
+   "Panel": "1",
+   "PackageId": "Microsoft.BingNews",
+   "StoreId": "9WZDNCRFHVFW"
+  },
+  "WPFAppxMicrosoft_BingWeather": {
+   "Category": "Bing & Web Services",
+   "Content": "Weather",
+   "Description": "Displays local real-time weather tracking, radar maps, and historical meteorological forecasts.",
+   "Panel": "1",
+   "PackageId": "Microsoft.BingWeather",
+   "StoreId": "9WZDNCRFJ3Q2"
+  },
+  "WPFAppxMicrosoft_GamingApp": {
+   "Category": "Xbox & Gaming",
+   "Content": "Xbox App",
+   "Description": "Serves as the primary gaming library manager, social community interface, and PC Game Pass dashboard.",
+   "Panel": "1",
+   "PackageId": "Microsoft.GamingApp",
+   "StoreId": "9MV0B5HZVK9Z"
+  },
+  "WPFAppxMicrosoft_XboxGamingOverlay": {
+   "Category": "Xbox & Gaming",
+   "Content": "Xbox Game Bar",
+   "Description": "Provides customizable in-game status widgets, audio balancing sliders, system monitoring tools, and gameplay recording.",
+   "Panel": "1",
+   "PackageId": "Microsoft.XboxGamingOverlay",
+   "StoreId": "9NZKPSTSNW4P"
+  },
+  "WPFAppxMicrosoft_XboxIdentityProvider": {
+   "Category": "Xbox & Gaming",
+   "Content": "Xbox Identity Provider",
+   "Description": "Manages Xbox network user authentication and background account validation for connected titles. Warning: removing this may break Microsoft account sign-in for non-Xbox games and apps that rely on this authentication pipeline.",
+   "Panel": "1",
+   "PackageId": "Microsoft.XboxIdentityProvider",
+   "StoreId": "9WZDNCRD1HKW"
+  },
+  "WPFAppxMicrosoft_XboxSpeechToTextOverlay": {
+   "Category": "Xbox & Gaming",
+   "Content": "Xbox Speech To Text Overlay",
+   "Description": "Provides system-level live accessibility captions and voice-to-text translation for gaming chat networks.",
+   "Panel": "1",
+   "PackageId": "Microsoft.XboxSpeechToTextOverlay"
+  },
+  "WPFAppxMicrosoft_Xbox_TCUI": {
+   "Category": "Xbox & Gaming",
+   "Content": "Xbox TCUI",
+   "Description": "Provides core account connection UI modules for single sign-on flows within game titles. Warning: removing this may break Microsoft account authentication in games and apps that do not otherwise require the Xbox app.",
+   "Panel": "1",
+   "PackageId": "Microsoft.Xbox.TCUI"
+  },
+  "WPFAppxMicrosoft_StartExperiencesApp": {
+   "Category": "Bing & Web Services",
+   "Content": "Start Experiences App",
+   "Description": "Powers the Windows Widgets board, delivering a personalized feed of news, weather, sports, and finance content.",
+   "Panel": "1",
+   "PackageId": "Microsoft.StartExperiencesApp",
+   "StoreId": "9PC1H9VN18CM"
+  },
+  "WPFAppxMicrosoft_MicrosoftSolitaireCollection": {
+   "Category": "Xbox & Gaming",
+   "Content": "Solitaire Collection",
+   "Description": "Bundles built-in card game modes including Klondike, Spider, FreeCell, Pyramid, and TriPeaks alongside daily challenges.",
+   "Panel": "1",
+   "PackageId": "Microsoft.MicrosoftSolitaireCollection"
+  },
+  "WPFAppxMicrosoft_ZuneVideo": {
+   "Category": "Utilities & Productivity",
+   "Content": "Movies & TV",
+   "Description": "The default video player and storefront for purchasing or renting media.",
+   "Panel": "0",
+   "PackageId": "Microsoft.ZuneVideo",
+   "StoreId": "9WZDNCRFJ3P2"
+  }
+ },
+ "winutil_applications": {
+  "1password": {
+   "name": "1Password",
+   "winget": "AgileBits.1Password",
+   "category": "Utilities"
+  },
+  "7zip": {
+   "name": "7-Zip",
+   "winget": "7zip.7zip",
+   "category": "Utilities"
+  },
+  "abdownloadmanager": {
+   "name": "AB Download Manager",
+   "winget": "amir1376.ABDownloadManager",
+   "category": "Utilities"
+  },
+  "adobe": {
+   "name": "Adobe Acrobat Reader",
+   "winget": "Adobe.Acrobat.Reader.64-bit",
+   "category": "Document"
+  },
+  "advancedip": {
+   "name": "Advanced IP Scanner",
+   "winget": "Famatech.AdvancedIPScanner",
+   "category": "Pro Tools"
+  },
+  "aimp": {
+   "name": "AIMP (Music Player)",
+   "winget": "AIMP.AIMP",
+   "category": "Multimedia Tools"
+  },
+  "angryipscanner": {
+   "name": "Angry IP Scanner",
+   "winget": "angryziber.AngryIPScanner",
+   "category": "Pro Tools"
+  },
+  "anydesk": {
+   "name": "AnyDesk",
+   "winget": "AnyDesk.AnyDesk",
+   "category": "Utilities"
+  },
+  "audacity": {
+   "name": "Audacity",
+   "winget": "Audacity.Audacity",
+   "category": "Multimedia Tools"
+  },
+  "autoruns": {
+   "name": "Autoruns",
+   "winget": "Microsoft.Sysinternals.Autoruns",
+   "category": "Microsoft Tools"
+  },
+  "rdcman": {
+   "name": "RDCMan",
+   "winget": "Microsoft.Sysinternals.RDCMan",
+   "category": "Microsoft Tools"
+  },
+  "autohotkey": {
+   "name": "AutoHotkey",
+   "winget": "AutoHotkey.AutoHotkey",
+   "category": "Utilities"
+  },
+  "battlenet": {
+   "name": "Battle.net",
+   "winget": "Blizzard.BattleNet",
+   "category": "Games"
+  },
+  "bitwarden": {
+   "name": "Bitwarden",
+   "winget": "Bitwarden.Bitwarden",
+   "category": "Utilities"
+  },
+  "blender": {
+   "name": "Blender (3D Graphics)",
+   "winget": "BlenderFoundation.Blender",
+   "category": "Multimedia Tools"
+  },
+  "brave": {
+   "name": "Brave",
+   "winget": "Brave.Brave",
+   "category": "Browsers"
+  },
+  "bruno": {
+   "name": "Bruno",
+   "winget": "Bruno.Bruno",
+   "category": "Development"
+  },
+  "bulkcrapuninstaller": {
+   "name": "Bulk Crap Uninstaller",
+   "winget": "Klocman.BulkCrapUninstaller",
+   "category": "Utilities"
+  },
+  "blurautoclicker": {
+   "name": "BlurAutoClicker",
+   "winget": "Blur009.BlurAutoClicker",
+   "category": "Utilities"
+  },
+  "calibre": {
+   "name": "Calibre",
+   "winget": "calibre.calibre",
+   "category": "Multimedia Tools"
+  },
+  "cemu": {
+   "name": "Cemu",
+   "winget": "Cemu.Cemu",
+   "category": "Games"
+  },
+  "chatgpt": {
+   "name": "ChatGPT Desktop",
+   "winget": "msstore:9NT1R1C2HH7J",
+   "category": "Development"
+  },
+  "chatterino": {
+   "name": "Chatterino",
+   "winget": "ChatterinoTeam.Chatterino",
+   "category": "Communications"
+  },
+  "chrome": {
+   "name": "Chrome",
+   "winget": "Google.Chrome",
+   "category": "Browsers"
+  },
+  "chromium": {
+   "name": "Chromium",
+   "winget": "Hibbiki.Chromium",
+   "category": "Browsers"
+  },
+  "cinebenchr23": {
+   "name": "Cinebench R23",
+   "winget": "Maxon.CinebenchR23",
+   "category": "Pro Tools"
+  },
+  "claude": {
+   "name": "Claude Desktop",
+   "winget": "Anthropic.Claude",
+   "category": "Development"
+  },
+  "claude-code": {
+   "name": "Claude Code",
+   "winget": "Anthropic.ClaudeCode",
+   "category": "Development"
+  },
+  "cmake": {
+   "name": "CMake",
+   "winget": "Kitware.CMake",
+   "category": "Development"
+  },
+  "codex": {
+   "name": "Codex",
+   "winget": "OpenAI.Codex",
+   "category": "Development"
+  },
+  "cpuz": {
+   "name": "CPU-Z",
+   "winget": "CPUID.CPU-Z",
+   "category": "Pro Tools"
+  },
+  "crystaldiskinfo": {
+   "name": "Crystal Disk Info",
+   "winget": "CrystalDewWorld.CrystalDiskInfo",
+   "category": "Utilities"
+  },
+  "crystaldiskmark": {
+   "name": "Crystal Disk Mark",
+   "winget": "CrystalDewWorld.CrystalDiskMark",
+   "category": "Utilities"
+  },
+  "cursor": {
+   "name": "Cursor",
+   "winget": "Anysphere.Cursor",
+   "category": "Development"
+  },
+  "ddu": {
+   "name": "Display Driver Uninstaller",
+   "winget": "Wagnardsoft.DisplayDriverUninstaller",
+   "category": "Pro Tools"
+  },
+  "discord": {
+   "name": "Discord",
+   "winget": "Discord.Discord",
+   "category": "Communications"
+  },
+  "dismtools": {
+   "name": "DISMTools",
+   "winget": "CodingWondersSoftware.DISMTools.Stable",
+   "category": "Microsoft Tools"
+  },
+  "ntlite": {
+   "name": "NTLite",
+   "winget": "Nlitesoft.NTLite",
+   "category": "Microsoft Tools"
+  },
+  "dorion": {
+   "name": "Dorion",
+   "winget": "SpikeHD.Dorion",
+   "category": "Communications"
+  },
+  "dockerdesktop": {
+   "name": "Docker Desktop",
+   "winget": "Docker.DockerDesktop",
+   "category": "Development"
+  },
+  "dotnet6": {
+   "name": ".NET Desktop Runtime 6",
+   "winget": "Microsoft.DotNet.DesktopRuntime.6",
+   "category": "Microsoft Tools"
+  },
+  "dotnet8": {
+   "name": ".NET Desktop Runtime 8",
+   "winget": "Microsoft.DotNet.DesktopRuntime.8",
+   "category": "Microsoft Tools"
+  },
+  "dotnet9": {
+   "name": ".NET Desktop Runtime 9",
+   "winget": "Microsoft.DotNet.DesktopRuntime.9",
+   "category": "Microsoft Tools"
+  },
+  "dotnet10": {
+   "name": ".NET Desktop Runtime 10",
+   "winget": "Microsoft.DotNet.DesktopRuntime.10",
+   "category": "Microsoft Tools"
+  },
+  "dropbox": {
+   "name": "Dropbox",
+   "winget": "Dropbox.Dropbox",
+   "category": "Utilities"
+  },
+  "eaapp": {
+   "name": "EA App",
+   "winget": "ElectronicArts.EADesktop",
+   "category": "Games"
+  },
+  "eartrumpet": {
+   "name": "EarTrumpet (Audio)",
+   "winget": "File-New-Project.EarTrumpet",
+   "category": "Multimedia Tools"
+  },
+  "edge": {
+   "name": "Edge",
+   "winget": "Microsoft.Edge",
+   "category": "Browsers"
+  },
+  "es-de": {
+   "name": "EmulationStation Desktop Edition",
+   "winget": "ES-DE.EmulationStation-DE",
+   "category": "Games"
+  },
+  "enteauth": {
+   "name": "Ente Auth",
+   "winget": "ente-io.auth-desktop",
+   "category": "Utilities"
+  },
+  "epicgames": {
+   "name": "Epic Games Launcher",
+   "winget": "EpicGames.EpicGamesLauncher",
+   "category": "Games"
+  },
+  "files": {
+   "name": "Files",
+   "winget": "FilesCommunity.Files",
+   "category": "Utilities"
+  },
+  "fileconverter": {
+   "name": "File Converter",
+   "winget": "AdrienAllard.FileConverter",
+   "category": "Multimedia Tools"
+  },
+  "firefox": {
+   "name": "Firefox",
+   "winget": "Mozilla.Firefox",
+   "category": "Browsers"
+  },
+  "firefoxesr": {
+   "name": "Firefox ESR",
+   "winget": "Mozilla.Firefox.ESR",
+   "category": "Browsers"
+  },
+  "floorp": {
+   "name": "Floorp",
+   "winget": "Ablaze.Floorp",
+   "category": "Browsers"
+  },
+  "flux": {
+   "name": "F.lux",
+   "winget": "flux.flux",
+   "category": "Utilities"
+  },
+  "foobar": {
+   "name": "foobar2000 (Music Player)",
+   "winget": "PeterPawlowski.foobar2000",
+   "category": "Multimedia Tools"
+  },
+  "fnm": {
+   "name": "Fast Node Manager",
+   "winget": "Schniz.fnm",
+   "category": "Development"
+  },
+  "foxpdfreader": {
+   "name": "Foxit PDF Reader",
+   "winget": "Foxit.FoxitReader",
+   "category": "Document"
+  },
+  "geforcenow": {
+   "name": "GeForce NOW",
+   "winget": "Nvidia.GeForceNow",
+   "category": "Games"
+  },
+  "gimp": {
+   "name": "GIMP (Image Editor)",
+   "winget": "GIMP.GIMP.3",
+   "category": "Multimedia Tools"
+  },
+  "git": {
+   "name": "Git",
+   "winget": "Git.Git",
+   "category": "Development"
+  },
+  "gitextensions": {
+   "name": "Git Extensions",
+   "winget": "GitExtensionsTeam.GitExtensions",
+   "category": "Development"
+  },
+  "githubcli": {
+   "name": "GitHub CLI",
+   "winget": "GitHub.cli",
+   "category": "Development"
+  },
+  "githubdesktop": {
+   "name": "GitHub Desktop",
+   "winget": "GitHub.GitHubDesktop",
+   "category": "Development"
+  },
+  "gog": {
+   "name": "GOG Galaxy",
+   "winget": "GOG.Galaxy",
+   "category": "Games"
+  },
+  "golang": {
+   "name": "Go",
+   "winget": "GoLang.Go",
+   "category": "Development"
+  },
+  "googledrive": {
+   "name": "Google Drive",
+   "winget": "Google.GoogleDrive",
+   "category": "Utilities"
+  },
+  "gpuz": {
+   "name": "GPU-Z",
+   "winget": "TechPowerUp.GPU-Z",
+   "category": "Pro Tools"
+  },
+  "gsudo": {
+   "name": "gsudo",
+   "winget": "gerardog.gsudo",
+   "category": "Pro Tools"
+  },
+  "helium": {
+   "name": "Helium",
+   "winget": "ImputNet.Helium",
+   "category": "Browsers"
+  },
+  "hugo": {
+   "name": "Hugo",
+   "winget": "Hugo.Hugo.Extended",
+   "category": "Development"
+  },
+  "handbrake": {
+   "name": "HandBrake",
+   "winget": "HandBrake.HandBrake",
+   "category": "Multimedia Tools"
+  },
+  "heroiclauncher": {
+   "name": "Heroic Games Launcher",
+   "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
+   "category": "Games"
+  },
+  "hwinfo": {
+   "name": "HWiNFO",
+   "winget": "REALiX.HWiNFO",
+   "category": "Pro Tools"
+  },
+  "hwmonitor": {
+   "name": "HWMonitor",
+   "winget": "CPUID.HWMonitor",
+   "category": "Pro Tools"
+  },
+  "imhex": {
+   "name": "ImHex",
+   "winget": "WerWolv.ImHex",
+   "category": "Pro Tools"
+  },
+  "imageglass": {
+   "name": "ImageGlass (Image Viewer)",
+   "winget": "DuongDieuPhap.ImageGlass",
+   "category": "Multimedia Tools"
+  },
+  "internetdownloadmanager": {
+   "name": "Internet Download Manager",
+   "winget": "Tonec.InternetDownloadManager",
+   "category": "Utilities"
+  },
+  "irfanview": {
+   "name": "IrfanView",
+   "winget": "IrfanSkiljan.IrfanView",
+   "category": "Multimedia Tools"
+  },
+  "itch": {
+   "name": "Itch.io",
+   "winget": "ItchIo.Itch",
+   "category": "Games"
+  },
+  "itunes": {
+   "name": "iTunes",
+   "winget": "Apple.iTunes",
+   "category": "Multimedia Tools"
+  },
+  "java8": {
+   "name": "Amazon Corretto 8 (LTS)",
+   "winget": "Amazon.Corretto.8.JDK",
+   "category": "Development"
+  },
+  "java21": {
+   "name": "Amazon Corretto 21 (LTS)",
+   "winget": "Amazon.Corretto.21.JDK",
+   "category": "Development"
+  },
+  "java25": {
+   "name": "Amazon Corretto 25 (LTS)",
+   "winget": "Amazon.Corretto.25.JDK",
+   "category": "Development"
+  },
+  "jellyfinmediaplayer": {
+   "name": "Jellyfin Media Player",
+   "winget": "Jellyfin.JellyfinMediaPlayer",
+   "category": "Selfhosted Tools"
+  },
+  "jellyfinserver": {
+   "name": "Jellyfin Server",
+   "winget": "Jellyfin.Server",
+   "category": "Selfhosted Tools"
+  },
+  "jetbrains": {
+   "name": "Jetbrains Toolbox",
+   "winget": "JetBrains.Toolbox",
+   "category": "Development"
+  },
+  "jpegview": {
+   "name": "JPEG View",
+   "winget": "sylikc.JPEGView",
+   "category": "Utilities"
+  },
+  "joplin": {
+   "name": "Joplin",
+   "winget": "Joplin.Joplin",
+   "category": "Document"
+  },
+  "keepassxc": {
+   "name": "KeePassXC",
+   "winget": "KeePassXCTeam.KeePassXC",
+   "category": "Utilities"
+  },
+  "klite": {
+   "name": "K-Lite Codec Standard",
+   "winget": "CodecGuide.K-LiteCodecPack.Standard",
+   "category": "Multimedia Tools"
+  },
+  "kodi": {
+   "name": "Kodi Media Center",
+   "winget": "XBMCFoundation.Kodi",
+   "category": "Selfhosted Tools"
+  },
+  "lazygit": {
+   "name": "Lazygit",
+   "winget": "JesseDuffield.lazygit",
+   "category": "Development"
+  },
+  "libreoffice": {
+   "name": "LibreOffice",
+   "winget": "TheDocumentFoundation.LibreOffice",
+   "category": "Document"
+  },
+  "librewolf": {
+   "name": "LibreWolf",
+   "winget": "LibreWolf.LibreWolf",
+   "category": "Browsers"
+  },
+  "localsend": {
+   "name": "LocalSend",
+   "winget": "LocalSend.LocalSend",
+   "category": "Selfhosted Tools"
+  },
+  "mpc-qt": {
+   "name": "mpc-qt",
+   "winget": "mpc-qt.mpc-qt",
+   "category": "Multimedia Tools"
+  },
+  "mpv": {
+   "name": "mpv",
+   "winget": "shinchiro.mpv",
+   "category": "Multimedia Tools"
+  },
+  "matrix": {
+   "name": "Element",
+   "winget": "Element.Element",
+   "category": "Communications"
+  },
+  "minitoolpartitionwizard": {
+   "name": "MiniTool Partition Wizard",
+   "winget": "MiniTool.PartitionWizard.Free",
+   "category": "Utilities"
+  },
+  "modrinth": {
+   "name": "Modrinth App",
+   "winget": "Modrinth.ModrinthApp",
+   "category": "Games"
+  },
+  "moonlight": {
+   "name": "Moonlight/GameStream Client",
+   "winget": "MoonlightGameStreamingProject.Moonlight",
+   "category": "Selfhosted Tools"
+  },
+  "mpchc": {
+   "name": "Media Player Classic - Home Cinema",
+   "winget": "clsid2.mpc-hc",
+   "category": "Multimedia Tools"
+  },
+  "msedgeredirect": {
+   "name": "MSEdgeRedirect",
+   "winget": "rcmaehl.MSEdgeRedirect",
+   "category": "Utilities"
+  },
+  "msiafterburner": {
+   "name": "MSI Afterburner",
+   "winget": "Guru3D.Afterburner",
+   "category": "Pro Tools"
+  },
+  "mullvadvpn": {
+   "name": "Mullvad VPN",
+   "winget": "MullvadVPN.MullvadVPN",
+   "category": "Pro Tools"
+  },
+  "mullvadbrowser": {
+   "name": "Mullvad Browser",
+   "winget": "MullvadVPN.MullvadBrowser",
+   "category": "Browsers"
+  },
+  "nomacs": {
+   "name": "nomacs",
+   "winget": "nomacs.nomacs",
+   "category": "Multimedia Tools"
+  },
+  "nanazip": {
+   "name": "NanaZip",
+   "winget": "M2Team.NanaZip",
+   "category": "Utilities"
+  },
+  "netbird": {
+   "name": "NetBird",
+   "winget": "Netbird.Netbird",
+   "category": "Selfhosted Tools"
+  },
+  "tailscale": {
+   "name": "Tailscale",
+   "winget": "Tailscale.Tailscale",
+   "category": "Pro Tools"
+  },
+  "naps2": {
+   "name": "NAPS2 (Scanner)",
+   "winget": "Cyanfish.NAPS2",
+   "category": "Document"
+  },
+  "neovim": {
+   "name": "Neovim",
+   "winget": "Neovim.Neovim",
+   "category": "Development"
+  },
+  "nextclouddesktop": {
+   "name": "Nextcloud Desktop",
+   "winget": "Nextcloud.NextcloudDesktop",
+   "category": "Selfhosted Tools"
+  },
+  "nmap": {
+   "name": "Nmap",
+   "winget": "Insecure.Nmap",
+   "category": "Pro Tools"
+  },
+  "nodejs": {
+   "name": "NodeJS",
+   "winget": "OpenJS.NodeJS",
+   "category": "Development"
+  },
+  "nodejslts": {
+   "name": "NodeJS LTS",
+   "winget": "OpenJS.NodeJS.LTS",
+   "category": "Development"
+  },
+  "pnpm": {
+   "name": "pnpm",
+   "winget": "pnpm.pnpm",
+   "category": "Development"
+  },
+  "notepadplus": {
+   "name": "Notepad++",
+   "winget": "Notepad++.Notepad++",
+   "category": "Development"
+  },
+  "nuget": {
+   "name": "NuGet",
+   "winget": "Microsoft.NuGet",
+   "category": "Microsoft Tools"
+  },
+  "nvclean": {
+   "name": "NVCleanstall",
+   "winget": "TechPowerUp.NVCleanstall",
+   "category": "Utilities"
+  },
+  "obs": {
+   "name": "OBS Studio",
+   "winget": "OBSProject.OBSStudio",
+   "category": "Multimedia Tools"
+  },
+  "obsidian": {
+   "name": "Obsidian",
+   "winget": "Obsidian.Obsidian",
+   "category": "Document"
+  },
+  "okular": {
+   "name": "Okular",
+   "winget": "KDE.Okular",
+   "category": "Document"
+  },
+  "onedrive": {
+   "name": "OneDrive",
+   "winget": "Microsoft.OneDrive",
+   "category": "Microsoft Tools"
+  },
+  "onlyoffice": {
+   "name": "ONLYOFFICE Desktop",
+   "winget": "ONLYOFFICE.DesktopEditors",
+   "category": "Document"
+  },
+  "OPAutoClicker": {
+   "name": "OPAutoClicker",
+   "winget": "OPAutoClicker.OPAutoClicker",
+   "category": "Utilities"
+  },
+  "opencode": {
+   "name": "OpenCode",
+   "winget": "SST.opencode",
+   "category": "Development"
+  },
+  "openrgb": {
+   "name": "OpenRGB",
+   "winget": "OpenRGB.OpenRGB",
+   "category": "Utilities"
+  },
+  "OpenVPN": {
+   "name": "OpenVPN Connect",
+   "winget": "OpenVPNTechnologies.OpenVPNConnect",
+   "category": "Pro Tools"
+  },
+  "OVirtualBox": {
+   "name": "Oracle VirtualBox",
+   "winget": "Oracle.VirtualBox",
+   "category": "Utilities"
+  },
+  "policyplus": {
+   "name": "Policy Plus",
+   "winget": "Fleex255.PolicyPlus",
+   "category": "Utilities"
+  },
+  "processexplorer": {
+   "name": "Process Explorer",
+   "winget": "Microsoft.Sysinternals.ProcessExplorer",
+   "category": "Microsoft Tools"
+  },
+  "Paintdotnet": {
+   "name": "Paint.NET",
+   "winget": "dotPDN.PaintDotNet",
+   "category": "Multimedia Tools"
+  },
+  "parsec": {
+   "name": "Parsec",
+   "winget": "Parsec.Parsec",
+   "category": "Utilities"
+  },
+  "peazip": {
+   "name": "PeaZip",
+   "winget": "Giorgiotani.Peazip",
+   "category": "Utilities"
+  },
+  "pdf-xchange": {
+   "name": "PDF-XChange Editor",
+   "winget": "TrackerSoftware.PDF-XChangeEditor",
+   "category": "Document"
+  },
+  "pdf24creator": {
+   "name": "PDF24 Creator",
+   "winget": "geeksoftwareGmbH.PDF24Creator",
+   "category": "Document"
+  },
+  "pdfgear": {
+   "name": "PDFgear",
+   "winget": "PDFgear.PDFgear",
+   "category": "Document"
+  },
+  "pdfsam": {
+   "name": "PDFsam Basic",
+   "winget": "PDFsam.PDFsam",
+   "category": "Document"
+  },
+  "playnite": {
+   "name": "Playnite",
+   "winget": "Playnite.Playnite",
+   "category": "Games"
+  },
+  "plex": {
+   "name": "Plex Media Server",
+   "winget": "Plex.PlexMediaServer",
+   "category": "Selfhosted Tools"
+  },
+  "plexdesktop": {
+   "name": "Plex Desktop",
+   "winget": "Plex.Plex",
+   "category": "Selfhosted Tools"
+  },
+  "posh": {
+   "name": "Oh My Posh (Prompt)",
+   "winget": "JanDeDobbeleer.OhMyPosh",
+   "category": "Development"
+  },
+  "postman": {
+   "name": "Postman",
+   "winget": "Postman.Postman",
+   "category": "Development"
+  },
+  "powershell": {
+   "name": "PowerShell",
+   "winget": "Microsoft.PowerShell",
+   "category": "Microsoft Tools"
+  },
+  "powertoys": {
+   "name": "PowerToys",
+   "winget": "Microsoft.PowerToys",
+   "category": "Microsoft Tools"
+  },
+  "prismlauncher": {
+   "name": "Prism Launcher",
+   "winget": "PrismLauncher.PrismLauncher",
+   "category": "Games"
+  },
+  "processlasso": {
+   "name": "Process Lasso",
+   "winget": "BitSum.ProcessLasso",
+   "category": "Utilities"
+  },
+  "protonauth": {
+   "name": "Proton Authenticator",
+   "winget": "Proton.ProtonAuthenticator",
+   "category": "Utilities"
+  },
+  "protonmail": {
+   "name": "Proton Mail",
+   "winget": "Proton.ProtonMail",
+   "category": "Communications"
+  },
+  "protondrive": {
+   "name": "Proton Drive",
+   "winget": "Proton.ProtonDrive",
+   "category": "Utilities"
+  },
+  "protonpass": {
+   "name": "Proton Pass",
+   "winget": "Proton.ProtonPass",
+   "category": "Utilities"
+  },
+  "protonvpn": {
+   "name": "Proton VPN",
+   "winget": "Proton.ProtonVPN",
+   "category": "Pro Tools"
+  },
+  "processmonitor": {
+   "name": "Process Monitor",
+   "winget": "Microsoft.Sysinternals.ProcessMonitor",
+   "category": "Microsoft Tools"
+  },
+  "pstools": {
+   "name": "PsTools",
+   "winget": "Microsoft.Sysinternals.PsTools",
+   "category": "Microsoft Tools"
+  },
+  "putty": {
+   "name": "PuTTY",
+   "winget": "PuTTY.PuTTY",
+   "category": "Pro Tools"
+  },
+  "python3": {
+   "name": "Python3",
+   "winget": "Python.Python.3.14",
+   "category": "Development"
+  },
+  "qbittorrent": {
+   "name": "qBittorrent",
+   "winget": "qBittorrent.qBittorrent",
+   "category": "Utilities"
+  },
+  "qownnotes": {
+   "name": "QOwnNotes",
+   "winget": "pbek.QOwnNotes",
+   "category": "Document"
+  },
+  "qtox": {
+   "name": "QTox",
+   "winget": "Tox.qTox",
+   "category": "Communications"
+  },
+  "revo": {
+   "name": "Revo Uninstaller",
+   "winget": "RevoUninstaller.RevoUninstaller",
+   "category": "Utilities"
+  },
+  "WiseProgramUninstaller": {
+   "name": "Wise Program Uninstaller (WiseCleaner)",
+   "winget": "WiseCleaner.WiseProgramUninstaller",
+   "category": "Utilities"
+  },
+  "rufus": {
+   "name": "Rufus Imager",
+   "winget": "Rufus.Rufus",
+   "category": "Pro Tools"
+  },
+  "rustlang": {
+   "name": "Rust",
+   "winget": "Rustlang.Rust.MSVC",
+   "category": "Development"
+  },
+  "sdio": {
+   "name": "Snappy Driver Installer Origin",
+   "winget": "GlennDelahoy.SnappyDriverInstallerOrigin",
+   "category": "Utilities"
+  },
+  "sharex": {
+   "name": "ShareX (Screenshots)",
+   "winget": "ShareX.ShareX",
+   "category": "Multimedia Tools"
+  },
+  "nilesoftShell": {
+   "name": "Nilesoft Shell",
+   "winget": "Nilesoft.Shell",
+   "category": "Utilities"
+  },
+  "systeminformer": {
+   "name": "System Informer",
+   "winget": "WinsiderSS.SystemInformer",
+   "category": "Pro Tools"
+  },
+  "signal": {
+   "name": "Signal",
+   "winget": "OpenWhisperSystems.Signal",
+   "category": "Communications"
+  },
+  "signalrgb": {
+   "name": "SignalRGB",
+   "winget": "WhirlwindFX.SignalRgb",
+   "category": "Utilities"
+  },
+  "simplenote": {
+   "name": "Simplenote",
+   "winget": "Automattic.Simplenote",
+   "category": "Document"
+  },
+  "simplewall": {
+   "name": "Simplewall",
+   "winget": "Henry++.simplewall",
+   "category": "Pro Tools"
+  },
+  "slack": {
+   "name": "Slack",
+   "winget": "SlackTechnologies.Slack",
+   "category": "Communications"
+  },
+  "startallback": {
+   "name": "StartAllBack",
+   "winget": "StartIsBack.StartAllBack",
+   "category": "Utilities"
+  },
+  "starship": {
+   "name": "Starship (Shell Prompt)",
+   "winget": "Starship.Starship",
+   "category": "Development"
+  },
+  "steam": {
+   "name": "Steam",
+   "winget": "Valve.Steam",
+   "category": "Games"
+  },
+  "roblox": {
+   "name": "Roblox",
+   "winget": "Roblox.Roblox",
+   "category": "Games"
+  },
+  "sublimetext": {
+   "name": "Sublime Text",
+   "winget": "SublimeHQ.SublimeText.4",
+   "category": "Development"
+  },
+  "sumatra": {
+   "name": "Sumatra PDF",
+   "winget": "SumatraPDF.SumatraPDF",
+   "category": "Document"
+  },
+  "sunshine": {
+   "name": "Sunshine/GameStream Server",
+   "winget": "LizardByte.Sunshine",
+   "category": "Selfhosted Tools"
+  },
+  "synctrayzor": {
+   "name": "SyncTrayzor",
+   "winget": "GermanCoding.SyncTrayzor",
+   "category": "Selfhosted Tools"
+  },
+  "syncthing": {
+   "name": "Syncthing (CLI / Web UI)",
+   "winget": "Syncthing.Syncthing",
+   "category": "Selfhosted Tools"
+  },
+  "tcpview": {
+   "name": "TCPView",
+   "winget": "Microsoft.Sysinternals.TCPView",
+   "category": "Microsoft Tools"
+  },
+  "teams": {
+   "name": "Teams",
+   "winget": "Microsoft.Teams",
+   "category": "Communications"
+  },
+  "teamviewer": {
+   "name": "TeamViewer",
+   "winget": "TeamViewer.TeamViewer",
+   "category": "Utilities"
+  },
+  "teamspeak3": {
+   "name": "TeamSpeak 3",
+   "winget": "TeamSpeakSystems.TeamSpeakClient",
+   "category": "Communications"
+  },
+  "teamspeak6": {
+   "name": "TeamSpeak 6",
+   "winget": "TeamSpeakSystems.TeamSpeakClient.Beta.6",
+   "category": "Communications"
+  },
+  "telegram": {
+   "name": "Telegram",
+   "winget": "Telegram.TelegramDesktop",
+   "category": "Communications"
+  },
+  "terminal": {
+   "name": "Windows Terminal",
+   "winget": "Microsoft.WindowsTerminal",
+   "category": "Microsoft Tools"
+  },
+  "thunderbird": {
+   "name": "Thunderbird",
+   "winget": "Mozilla.Thunderbird",
+   "category": "Communications"
+  },
+  "betterbird": {
+   "name": "Betterbird",
+   "winget": "Betterbird.Betterbird",
+   "category": "Communications"
+  },
+  "tor": {
+   "name": "Tor Browser",
+   "winget": "TorProject.TorBrowser",
+   "category": "Browsers"
+  },
+  "totalcommander": {
+   "name": "Total Commander",
+   "winget": "Ghisler.TotalCommander",
+   "category": "Utilities"
+  },
+  "treesize": {
+   "name": "TreeSize Free",
+   "winget": "JAMSoftware.TreeSize.Free",
+   "category": "Utilities"
+  },
+  "ttaskbar": {
+   "name": "TranslucentTB",
+   "winget": "CharlesMilette.TranslucentTB",
+   "category": "Utilities"
+  },
+  "ubisoft": {
+   "name": "Ubisoft Connect",
+   "winget": "Ubisoft.Connect",
+   "category": "Games"
+  },
+  "ungoogled": {
+   "name": "Ungoogled Chromium",
+   "winget": "eloston.ungoogled-chromium",
+   "category": "Browsers"
+  },
+  "unity": {
+   "name": "Unity Game Engine",
+   "winget": "Unity.UnityHub",
+   "category": "Development"
+  },
+  "vagrant": {
+   "name": "Vagrant",
+   "winget": "Hashicorp.Vagrant",
+   "category": "Development"
+  },
+  "everything": {
+   "name": "Everything",
+   "winget": "voidtools.Everything",
+   "category": "Utilities"
+  },
+  "vc2015_32": {
+   "name": "Visual C++ 2015-2022 32-bit",
+   "winget": "Microsoft.VCRedist.2015+.x86",
+   "category": "Microsoft Tools"
+  },
+  "vc2015_64": {
+   "name": "Visual C++ 2015-2022 64-bit",
+   "winget": "Microsoft.VCRedist.2015+.x64",
+   "category": "Microsoft Tools"
+  },
+  "ventoy": {
+   "name": "Ventoy",
+   "winget": "Ventoy.Ventoy",
+   "category": "Pro Tools"
+  },
+  "vesktop": {
+   "name": "Vesktop",
+   "winget": "Vencord.Vesktop",
+   "category": "Communications"
+  },
+  "viber": {
+   "name": "Viber",
+   "winget": "Rakuten.Viber",
+   "category": "Communications"
+  },
+  "visualstudio2022": {
+   "name": "Visual Studio 2022",
+   "winget": "Microsoft.VisualStudio.2022.Community",
+   "category": "Development"
+  },
+  "visualstudio2026": {
+   "name": "Visual Studio 2026",
+   "winget": "Microsoft.VisualStudio.Community",
+   "category": "Development"
+  },
+  "vivaldi": {
+   "name": "Vivaldi",
+   "winget": "Vivaldi.Vivaldi",
+   "category": "Browsers"
+  },
+  "vlc": {
+   "name": "VLC (Video Player)",
+   "winget": "VideoLAN.VLC",
+   "category": "Multimedia Tools"
+  },
+  "vrdesktopstreamer": {
+   "name": "Virtual Desktop Streamer",
+   "winget": "VirtualDesktop.Streamer",
+   "category": "Games"
+  },
+  "vscode": {
+   "name": "VS Code",
+   "winget": "Microsoft.VisualStudioCode",
+   "category": "Development"
+  },
+  "vscodium": {
+   "name": "VS Codium",
+   "winget": "VSCodium.VSCodium",
+   "category": "Development"
+  },
+  "waterfox": {
+   "name": "Waterfox",
+   "winget": "Waterfox.Waterfox",
+   "category": "Browsers"
+  },
+  "whatsapp": {
+   "name": "WhatsApp Desktop",
+   "winget": "msstore:9NKSQGP7F2NH",
+   "category": "Communications"
+  },
+  "wingetui": {
+   "name": "UniGetUI",
+   "winget": "Devolutions.UniGetUI",
+   "category": "Utilities"
+  },
+  "winrar": {
+   "name": "WinRAR",
+   "winget": "RARLab.WinRAR",
+   "category": "Utilities"
+  },
+  "winscp": {
+   "name": "WinSCP",
+   "winget": "WinSCP.WinSCP",
+   "category": "Pro Tools"
+  },
+  "wireguard": {
+   "name": "WireGuard",
+   "winget": "WireGuard.WireGuard",
+   "category": "Pro Tools"
+  },
+  "wireshark": {
+   "name": "Wireshark",
+   "winget": "WiresharkFoundation.Wireshark",
+   "category": "Pro Tools"
+  },
+  "wiztree": {
+   "name": "WizTree",
+   "winget": "AntibodySoftware.WizTree",
+   "category": "Utilities"
+  },
+  "xeheditor": {
+   "name": "HxD Hex Editor",
+   "winget": "MHNexus.HxD",
+   "category": "Utilities"
+  },
+  "xournal": {
+   "name": "Xournal++",
+   "winget": "Xournal++.Xournal++",
+   "category": "Document"
+  },
+  "yarn": {
+   "name": "Yarn",
+   "winget": "Yarn.Yarn",
+   "category": "Development"
+  },
+  "zoom": {
+   "name": "Zoom",
+   "winget": "Zoom.Zoom",
+   "category": "Communications"
+  },
+  "uv": {
+   "name": "uv",
+   "winget": "astral-sh.uv",
+   "category": "Development"
+  },
+  "tightvnc": {
+   "name": "TightVNC",
+   "winget": "GlavSoft.TightVNC",
+   "category": "Utilities"
+  },
+  "glazewm": {
+   "name": "GlazeWM",
+   "winget": "glzr-io.glazewm",
+   "category": "Utilities"
+  },
+  "Overwolf": {
+   "name": "CurseForge",
+   "winget": "Overwolf.CurseForge",
+   "category": "Games"
+  },
+  "OFGB": {
+   "name": "OFGB (Oh Frick Go Back)",
+   "winget": "xM4ddy.OFGB",
+   "category": "Utilities"
+  },
+  "ZenBrowser": {
+   "name": "Zen Browser",
+   "winget": "Zen-Team.Zen-Browser",
+   "category": "Browsers"
+  },
+  "Zed": {
+   "name": "Zed",
+   "winget": "ZedIndustries.Zed",
+   "category": "Development"
+  },
+  "zotero": {
+   "name": "Zotero",
+   "winget": "DigitalScholar.Zotero",
+   "category": "Document"
+  },
+  "deskflow": {
+   "name": "Deskflow",
+   "winget": "Deskflow.Deskflow",
+   "category": "Utilities"
+  },
+  "Ruby": {
+   "name": "Ruby",
+   "winget": "RubyInstallerTeam.Ruby.4.0",
+   "category": "Development"
+  },
+  "Lua": {
+   "name": "Lua",
+   "winget": "rjpcomputing.luaforwindows",
+   "category": "Development"
+  },
+  "CloudflareWARP": {
+   "name": "Cloudflare WARP",
+   "winget": "Cloudflare.Warp",
+   "category": "Utilities"
+  }
+ },
+ "win11debloat_apps": [
+  {
+   "AppId": "Clipchamp.Clipchamp",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.3DBuilder",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.549981C3F5F10",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingFinance",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingFoodAndDrink",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingHealthAndFitness",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingNews",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingSports",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingTranslator",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingTravel",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingWeather",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "XP9CXNGPPJ97XX",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "WinGet"
+  },
+  {
+   "AppId": "Microsoft.Windows.AIHub",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": [
+    "Microsoft.PCManager",
+    "Microsoft.MicrosoftPCManager"
+   ],
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Getstarted",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Messaging",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Microsoft3DViewer",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MicrosoftJournal",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MicrosoftOfficeHub",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MicrosoftPowerBIForWindows",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MicrosoftSolitaireCollection",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MicrosoftStickyNotes",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MixedReality.Portal",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.NetworkSpeedTest",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Office.OneNote",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Office.Sway",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.OneConnect",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Print3D",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.PowerAutomateDesktop",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.SkypeApp",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Todos",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Windows.DevHome",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsAlarms",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsFeedbackHub",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsMaps",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsSoundRecorder",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.XboxApp",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.ZuneVideo",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MicrosoftCorporationII.MicrosoftFamily",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MicrosoftCorporationII.QuickAssist",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MicrosoftTeams",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MSTeams",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "ACGMediaPlayer",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "ActiproSoftwareLLC",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Amazon.com.Amazon",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AmazonVideo.PrimeVideo",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Asphalt8Airborne",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AutodeskSketchBook",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "CaesarsSlotsFreeCasino",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "COOKINGFEVER",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "CyberLinkMediaSuiteEssentials",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "DisneyMagicKingdoms",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Disney.37853FC22B2CE",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "DrawboardPDF",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Duolingo-LearnLanguagesforFree",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "FACEBOOK.FACEBOOK",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "FarmVille2CountryEscape",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Flipboard",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "HiddenCity",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "HULULLC.HULUPLUS",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "iHeartRadio",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Facebook.Instagram",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "king.com.BubbleWitch3Saga",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "king.com.CandyCrushSaga",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "king.com.CandyCrushSodaSaga",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "LinkedInforWindows",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MarchofEmpires",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "4DF9E0F8.Netflix",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "NYTCrossword",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "OneCalendar",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "PandoraMediaInc",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "PhototasticCollage",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "PicsArt-PhotoStudio",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "PolarrPhotoEditorAcademicEdition",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "flaregamesGmbH.RoyalRevolt",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Sidia.LiveWallpaper",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SlingTV",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SpotifyAB.SpotifyMusic",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "BytedancePte.Ltd.TikTok",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "TuneInRadio",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "WinZipUniversal",
+   "SelectedByDefault": true,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.BingSearch",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": [
+    "Microsoft.Edge",
+    "XPFFTQ037JWMHS"
+   ],
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "WinGet"
+  },
+  {
+   "AppId": "Microsoft.GamingApp",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.GetHelp",
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.M365Companions",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.MSPaint",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.OneDrive",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "WinGet"
+  },
+  {
+   "AppId": "Microsoft.OutlookForWindows",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Paint",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.People",
+   "SelectedByDefault": false,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MicrosoftCorporationII.Windows365",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.RemoteDesktop",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.ScreenSketch",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.StartExperiencesApp",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.SurfaceHub",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Whiteboard",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Windows.Photos",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsCalculator",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsCamera",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.windowscommunicationsapps",
+   "SelectedByDefault": false,
+   "Recommendation": "safe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsNotepad",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsStore",
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WindowsTerminal",
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.Xbox.TCUI",
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.XboxGameOverlay",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.XboxGamingOverlay",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.XboxIdentityProvider",
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.XboxSpeechToTextOverlay",
+   "SelectedByDefault": false,
+   "Recommendation": "unsafe",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.YourPhone",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.ZuneMusic",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MicrosoftWindows.CrossDevice",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "MicrosoftWindows.Client.WebExperience",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "Microsoft.WidgetsPlatformRuntime",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.OMENCommandCenter",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AcerIncorporated.AcerCareCenterS",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "B9ECED6F.ASUSPCAssistant",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "B9ECED6F.Glidex",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "9426MICRO-STARINTERNATION.MSICenter",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.PCGallery",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCoLtd.SamsungFlux",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCoLtd.SamsungNotes",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "B9ECED6F.ScreenPadMaster",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.SamsungStudio",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.Bixby",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCoLtd.MultiControl",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCoLtd.SecondScreen",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "SAMSUNGELECTRONICSCO.LTD.PENUP",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "9426MICRO-STARINTERNATION.BusinessCenter",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AcerIncorporated.AcerRegistration",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "E0469640.SmartAppearance",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "LGElectronics.LGMonitorApp",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPAIExperienceCenter",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPConnectedMusic",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPConnectedPhotopoweredbySnapfish",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPDesktopSupportUtilities",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPEasyClean",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPFileViewer",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPJumpStarts",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPPCHardwareDiagnosticsWindows",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPPowerManager",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPPrinterControl",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPPrivacySettings",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPQuickDrop",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPQuickTouch",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPRegistration",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPSupportAssistant",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPSureShieldAI",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPSystemInformation",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPWelcome",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.HPWorkWell",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "AD2F1837.myHP",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "E046963F.LenovoCompanion",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "LenovoCompanyLimited.LenovoVantageService",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "DellInc.DellSupportAssistforPCs",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "DellInc.DellDigitalDelivery",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  },
+  {
+   "AppId": "DellInc.DellMobileConnect",
+   "SelectedByDefault": false,
+   "Recommendation": "optional",
+   "RemovalMethod": "Appx"
+  }
+ ],
+ "optimizer_labels_en": {
+  "subSystem": "System",
+  "subPrivacy": "Privacy",
+  "subGaming": "Gaming",
+  "subTouch": "Touch",
+  "subTaskbar": "Taskbar",
+  "subExtras": "Extras",
+  "btnAbout": "OK",
+  "restartButton": "Restart now",
+  "restartButton8": "Restart now",
+  "restartButton10": "Restart now",
+  "btnFind": "Find",
+  "btnKill": "Kill",
+  "trayUnlocker": "File Handles",
+  "restartAndApply": "Restart to apply changes",
+  "txtVersion": "Version: {VN}",
+  "txtBitness": "You are working with {BITS}",
+  "linkUpdate": "Update available",
+  "lblLab": "Experimental build\n(delete after testing)",
+  "performanceSw": "Optimize Performance",
+  "networkSw": "Optimizer Network",
+  "systemRestoreSw": "Disable System Restore",
+  "printSw": "Disable Print Service",
+  "mediaSharingSw": "Disable Media Player Sharing",
+  "faxSw": "Disable Fax Service",
+  "reportingSw": "Disable Error Reporting",
+  "homegroupSw": "Disable HomeGroup",
+  "superfetchSw": "Disable Superfetch",
+  "defenderTelemetrySw": "Disable Defender Telemetry",
+  "telemetryTasksSw": "Disable Telemetry Tasks",
+  "officeTelemetrySw": "Disable Office Telemetry",
+  "vsSW": "Disable Visual Studio Telemetry",
+  "ffTelemetrySw": "Disable Mozilla Firefox Telemetry",
+  "chromeTelemetrySw": "Disable Google Chrome Telemetry",
+  "compatSw": "Disable Compatibility Assistant",
+  "smartScreenSw": "Disable SmartScreen",
+  "stickySw": "Disable Sticky Keys",
+  "universalTab": "General",
+  "modernAppsTab": "UWP Apps",
+  "startupTab": "Startup",
+  "appsTab": "Apps",
+  "cleanerTab": "Cleaner",
+  "pingerTab": "Network",
+  "registryFixerTab": "Registry",
+  "integratorTab": "Integrator",
+  "CleanPreviewForm": "Clean Preview",
+  "optionsTab": "Options",
+  "oldMixerSw": "Enable Classic Volume Mixer",
+  "oldExplorerSw": "Restore Classic File Explorer",
+  "adsSw": "Disable Start Menu Ads",
+  "uODSw": "Uninstall OneDrive",
+  "peopleSw": "Disable My People",
+  "longPathsSw": "Enable Long Paths",
+  "autoUpdatesSw": "Disable Automatic Updates",
+  "driversSw": "Exclude Drivers from Updates",
+  "telemetryServicesSw": "Disable Telemetry Services",
+  "privacySw": "Enhance Privacy",
+  "ccSw": "Disable Cloud Clipboard",
+  "cortanaSw": "Disable Cortana",
+  "sensorSw": "Disable Sensor Services",
+  "castSw": "Remove Cast to Device",
+  "inkSw": "Disable Windows Ink",
+  "spellSw": "Disable Spell Checking",
+  "xboxSw": "Disable Xbox Live",
+  "gameBarSw": "Disable Game Bar",
+  "insiderSw": "Disable Insider Service",
+  "actionSw": "Disable Notification Center",
+  "disableOneDriveSw": "Disable OneDrive",
+  "tpmSw": "Disable TPM Check",
+  "leftTaskbarSw": "Align Taskbar to Left",
+  "snapAssistSw": "Disable Snap Assist",
+  "widgetsSw": "Disable Widgets",
+  "chatSw": "Disable Chat",
+  "smallerTaskbarSw": "Make Taskbar Smaller",
+  "classicRibbonSw": "Enable Classic Ribbon in Explorer",
+  "classicContextSw": "Enable Classic Right-Click Menu",
+  "refreshModernAppsButton": "Refresh",
+  "uninstallModernAppsButton": "Uninstall",
+  "txtModernAppsTitle": "Uninstall unwanted UWP apps",
+  "chkSelectAllModernApps": "Select all",
+  "chkOnlyRemovable": "Only Uninstall-ables",
+  "onedriveM": "Are you sure you want to uninstall OneDrive? This will delete your Desktop and Document files! Only use this option on a local account!",
+  "startupTitle": "Choose your startup items",
+  "removeStartupItemB": "Delete",
+  "locateFileB": "Locate file",
+  "findInRegB": "Find in Registry",
+  "analyzeDriveB": "Analyze",
+  "refreshStartupB": "Refresh",
+  "restoreStartupB": "Restore",
+  "backupStartupB": "Backup",
+  "lblBackupTitle": "Backup title:",
+  "doBackup": "OK",
+  "cancelBackup": "Cancel",
+  "startupItemName": "Name",
+  "startupItemLocation": "Location",
+  "startupItemType": "Type",
+  "txtFeedError": "No internet connection, try refreshing links again",
+  "appsTitle": "Quickly download && install useful apps",
+  "btnGetFeed": "Refresh links",
+  "bitPref": "Set bit preference",
+  "linkWarnings": "See warnings",
+  "txtDownloadStatus": "Idle",
+  "goToDownloadsB": "Go to Downloads",
+  "btnDownloadApps": "Download",
+  "cAutoInstall": "Install after downloading",
+  "setDownDirLbl": "Set download folder",
+  "c64": "64-bit",
+  "c32": "32-bit",
+  "checkSelectAll": "Select all",
+  "checkTemp": "Temporary files",
+  "checkLogs": "Windows logs",
+  "checkMiniDumps": "BSOD minidumps",
+  "checkBin": "Empty Recycle Bin",
+  "checkMediaCache": "Media Player cache",
+  "checkErrorReports": "Error reports",
+  "cleanDriveB": "Clean",
+  "lblPretext": "Maximum size to be freed:",
+  "cleanerTitle": "Clean up your system drive",
+  "pingerTitle": "Ping IP addresses and assess your latency",
+  "lblPinger": "IP / Domain name",
+  "btnOpenNetwork": "Open Network Connections",
+  "copyIPB": "Copy",
+  "copyB": "Copy IP",
+  "btnShodan": "Check on SHODAN.io",
+  "btnPing": "Ping",
+  "lblResults": "Results",
+  "flushCacheB": "Flush DNS cache",
+  "btnExport": "Export",
+  "hostsTitle": "Edit your hosts file efficiently",
+  "linkLocate": "Locate",
+  "linkAdvancedEdit": "Advanced editor",
+  "linkRestoreDefault": "Restore default",
+  "lblIP": "IP address",
+  "lblDomain": "Domain",
+  "chkBlock": "Block",
+  "addHostB": "Add",
+  "lblLock": "Protect your HOSTS file by locking it",
+  "chkReadOnly": "Read-only",
+  "lblAdblock": "Pre-made adblocks",
+  "lblAdblockSub": "(will delete your current config)",
+  "adblockS": "AdBlock + Social",
+  "adblockP": "AdBlock + Porn",
+  "removeHostB": "Delete",
+  "refreshHostsB": "Refresh",
+  "removeAllHostsB": "Delete all",
+  "regFixB": "Fix",
+  "regLbl": "(some changes might need this)",
+  "checkRestartExplorer": "Also restart Explorer to apply changes",
+  "checkRegistryEditor": "Registry Editor",
+  "checkFirewall": "Windows Firewall",
+  "checkContextMenu": "Right Click menu",
+  "checkRunDialog": "Run Dialog",
+  "checkFolderOptions": "Folder Options",
+  "checkControlPanel": "Control Panel",
+  "checkCommandPrompt": "Command Prompt",
+  "checkTaskManager": "Task Manager",
+  "checkEnableAll": "Enable all",
+  "registryTitle": "Fix common registry issues",
+  "quickAccessToggle": "Show Quick Access Menu",
+  "helpTipsToggle": "Show Help Messages",
+  "lblTheming": "Choose your theme",
+  "radioOcean": "Ocean",
+  "radioMagma": "Magma",
+  "radioZerg": "Zerg",
+  "radioCaramel": "Caramel",
+  "radioLime": "Lime",
+  "radioMinimal": "Minimal",
+  "lblUpdating": "Check && update",
+  "btnUpdate": "Check for update",
+  "btnChangelog": "View changes",
+  "lblUpdateDisabled": "Disabled in experimental builds",
+  "lblTroubleshoot": "Troubleshooting",
+  "btnViewLog": "View errors",
+  "btnOpenConf": "Show configuration folder",
+  "btnResetConfig": "Repair",
+  "integrator1": "Integrator is able to add fully-customized\nitems in Desktop right-click menu:",
+  "integrator2": "• Any program",
+  "integrator3": "• Shortcuts to folders",
+  "integrator4": "• Links to web",
+  "integrator5": "• Any type of file",
+  "integrator6": "• Commands",
+  "integrator7": "Items can have custom icons and position.\nThey can also be hidden,accessible only\nby pressing the SHIFT key.\nIt can also create custom commands\nfor Run Dialog, making it easy to launch\nany application only by typing your desired keyword.",
+  "integratorInfoTab": "Info",
+  "tabPage8": "Add/Modify",
+  "tabPage9": "Delete",
+  "tabPage10": "Ready Menus",
+  "tabPage11": "Run Dialog",
+  "addItemL": "Add or modify an item",
+  "itemtype": "Item Type",
+  "radioProgram": "Program",
+  "radioFolder": "Folder",
+  "radioLink": "Link",
+  "radioFile": "File",
+  "radioCommand": "Command",
+  "itemtoaddgroup": "Program to add",
+  "folderToAdd": "Folder to add",
+  "linkToAdd": "Link to add",
+  "fileToAdd": "File to add",
+  "commandToAdd": "Command to add",
+  "icontoaddgroup": "Icon to add",
+  "checkDefaultIcon": "Use program's icon",
+  "checkDefaultFolderIcon": "Use default folder icon",
+  "checkFavicon": "Download website icon (favicon)",
+  "checkNoIcon": "No icon",
+  "dnsCacheM": "DNS Cache is being generated, try again later!",
+  "itemposition": "Item position",
+  "radioTop": "Top",
+  "radioMiddle": "Middle",
+  "radioBottom": "Bottom",
+  "security": "Security",
+  "checkShift": "Show only when SHIFT is pressed",
+  "itemnamegroup": "Item name in menu",
+  "btnAddItem": "Add/Modify",
+  "removeIntegratorItemsL": "Delete existing Desktop items",
+  "removeDIB": "Delete",
+  "refreshIIB": "Refresh",
+  "removeAllIIB": "Delete all",
+  "PMB": "Add Power Menu",
+  "STB": "Add System Tools",
+  "WAB": "Add Windows Apps",
+  "SSB": "Add System Shortcuts",
+  "DSB": "Add Desktop Shortcuts",
+  "AddOwnerB": "Add 'Take Ownership'",
+  "RemoveOwnerB": "Delete 'Take Ownership'",
+  "AddCMDB": "Add 'Open with CMD'",
+  "DeleteCMDB": "Delete 'Open with CMD'",
+  "readyMenusL": "Add useful, pre-made menus",
+  "refreshCCB": "Refresh",
+  "removeCCB": "Delete",
+  "removeCCL": "Delete existing commands",
+  "btnCreateCustomCommand": "Create",
+  "ccKeywordL": "keyword",
+  "ccFileL": "File location",
+  "ccL": "Define your custom Run commands",
+  "btnYes": "Yes",
+  "btnNo": "No",
+  "btnOk": "OK",
+  "HostsEditorForm": "Hosts Editor",
+  "savebtn": "Save",
+  "closebtn": "Close",
+  "adminMissingMsg": "Optimizer needs to be run as administrator!\nApp will now close...",
+  "unsupportedMsg": "Optimizer works with Windows 7 and higher!\nApp will now close...",
+  "confInvalidVersionMsg": "Windows version does not match!",
+  "confInvalidFormatMsg": "Config file is in invalid format!",
+  "confNotFoundMsg": "Config file does not exist!",
+  "argInvalidMsg": "Invalid argument! Example: Optimizer.exe /template.json",
+  "alreadyRunningMsg": "Optimizer is already running in the background!",
+  "StartupPreviewForm": "Startup Items Preview",
+  "StartupRestoreForm": "Restore Startup Items",
+  "backupL": "Recover your startup items",
+  "txtNoBackups": "No backups found",
+  "previewBackupB": "Preview",
+  "restoreBackupB": "Restore",
+  "deleteBackupB": "Delete",
+  "noNewVersion": "You already have the latest version!",
+  "betaVersion": "You are using an experimental version!",
+  "removeAllStartup": "Are you sure you want to delete all startup items?",
+  "removeAllHosts": "Are you sure you want to delete all hosts entries?",
+  "removeAllItems": "Are you sure you want to delete all desktop items?",
+  "removeModernApps": "Are you sure you want to uninstall the following app(s)?",
+  "errorModernApps": "The following app(s) couldn't be uninstalled:\n",
+  "latestVersionM": "Latest version: {LATEST}",
+  "currentVersionM": "Current version: {CURRENT}",
+  "resetMessage": "App will exit and try to repair itself.",
+  "newVersion": "There is a new version available! Do you want to download it now?\nApp will restart in a few seconds.",
+  "flushDNSMessage": "Are you sure you wish to flush the DNS cache of Windows?\n\nThis will cause internet disconnection for a moment and it may be needed a restart to function properly.",
+  "downloadsFinished": "Finished",
+  "downloadDirInvalid": "Download folder specified is not valid",
+  "no64Download": "No 64-bit available, downloading 32-bit",
+  "no32Download": "No 32-bit available, skipping",
+  "installing": "Installing",
+  "linkInvalid": "Link is no longer valid",
+  "noErrorsM": "There are no errors to show!",
+  "hostNotFound": "Could not find host",
+  "pinging": "Pinging with 32 bytes - 9 times...",
+  "latency": "LATENCY",
+  "lblSystemTools": "System && Tools",
+  "lblInternet": "Internet",
+  "lblCoding": "Coding",
+  "lblVideoSound": "Video && Sound",
+  "min": "Min",
+  "max": "Max",
+  "avg": "Average",
+  "timeout": "Request timed out",
+  "languagesL": "Choose language",
+  "trayStartup": "Startup Manager",
+  "trayCleaner": "Drive Cleaner",
+  "trayPinger": "Network",
+  "trayHosts": "HOSTS Editor",
+  "trayAD": "Apps Downloader",
+  "trayOptions": "Options",
+  "trayRegistry": "Registry Repair",
+  "trayRestartExplorer": "Restart Explorer",
+  "trayExit": "Exit",
+  "tipWhatsThis": "What's this?",
+  "hwDetailed": "Detailed View",
+  "btnCopyHW": "Copy",
+  "btnSaveHW": "Save",
+  "indiciumTab": "Hardware",
+  "toolHWCopy": "Copy",
+  "toolHWGoogle": "Search with Google",
+  "toolHWDuck": "Search with DuckDuckGo",
+  "trayHW": "Hardware Information",
+  "os": "Operating System",
+  "cpu": "Processors",
+  "ram": "Memory",
+  "gpu": "Graphics",
+  "mobo": "Motherboards",
+  "disk": "Storage",
+  "inet": "Network Adapters",
+  "audio": "Audio",
+  "dev": "Peripherals",
+  "vm": "Virtual Memory",
+  "drives": "Disk Drives",
+  "volumes": "Partitions",
+  "opticals": "Optical Drives",
+  "removables": "Removable Drives",
+  "physicalAdapters": "Physical Adapters",
+  "virtualAdapters": "Virtual Adapters",
+  "keyboards": "Keyboards",
+  "pointings": "Pointing Devices",
+  "performanceTip": "Collection of internal Windows settings to optimize performance.\nCompletely safe to apply.\n\n- Reduces waiting time before killing unresponsive processes.\n- Decreases menu show delay time.\n- Disables low disk space check notification\n- Disables shake-to-minimize feature\n- Always shows file extensions\n- Shows hidden files",
+  "networkTip": "Windows implements a network throttling mechanism that will restrict\nnetwork traffic when running multimedia apps. It can also reduce network's\nperformance when playing online games.",
+  "smartScreenTip": "SmartScreen automatically scans files, downloads and websites, blocking\nalready-known dangerous content and warns you before running them.",
+  "systemRestoreTip": "System Restore is a feature that allows to revert Windows' state\nto a previous one to recover from malfunctions or other problems.",
+  "reportingTip": "Error Reporting collects application crashes and errors and send them to Microsoft.",
+  "defenderTelemetryTip": "Disables MAPS reporting, file sample submission, Malicious Software Removal Tool infection reporting, Block at First Sight, and potentially unwanted application protection. These changes reduce some cloud-assisted protection.",
+  "telemetryTasksTip": "Telemetry services periodically sends usage and performance data to Microsoft,\nfor future improvement.",
+  "officeTelemetryTip": "Office telemetry periodically sends usage and\nperformance data to Microsoft, for future improvement.",
+  "ffTelemetryTip": "Disables Mozilla Firefox telemetry and data reporting services.",
+  "vsTip": "Disables Visual Studio telemetry and feedback features, including SQM client.",
+  "chromeTelemetryTip": "Disables Google Chrome telemetry and software reporting tool (famously known to cause high CPU usage).",
+  "printTip": "Print service is responsible for detecting, installing and utilizing printers.",
+  "faxTip": "Fax service is responsible for sending and receiving faxes.",
+  "mediaSharingTip": "Media Player Sharing provides home media sharing for Windows Media Player.",
+  "stickyTip": "Sticky Keys is an accessibility feature to help Windows users with\nphysical disabilities reducing the sort of movement associated with \nrepetitive strain injury.",
+  "homegroupTip": "HomeGroup is a feature which allows to share files\non a home network using Windows Explorer.",
+  "superfetchTip": "Superfetch preloads commonly used apps to RAM, causing high disk usage,\nespecially on HDDs.",
+  "compatTip": "Compatibility Assistant service detects known compatibility issues in older programs.",
+  "disableOneDriveTip": "Disables OneDrive cloud-storage integration.",
+  "oldMixerTip": "Restores the classic volume mixer control panel.",
+  "oldExplorerTip": "- Disables Quick Access history\n- Sets File Explorer default view to This PC\n- Disables recents files\n- Removes Search, Task and Weather from taskbar\n- Disables File History",
+  "adsTip": "Prevents advertisements from showing up in Start Menu.",
+  "uODTip": "Completely removes OneDrive cloud-storage integration.",
+  "peopleTip": "My People is a new feature showing recent contacts in taskbar.",
+  "longPathsTip": "Removes maximum path length limitation of 256 characters.",
+  "inkTip": "Windows Ink provides support for digital pens, to draw on screen.",
+  "spellTip": "Touch-keyboard only features like:\n\n- Auto-correction\n- Text suggestions\n- Spell-check",
+  "xboxTip": "Xbox Live services offer streaming, recording and social features for Xbox games.",
+  "actionTip": "Notification Center is a central place for notifications and quick action tiles,\nlike Wi-Fi, Bluetooth, etc.",
+  "autoUpdatesTip": "Disables automatic downloading and installation of Windows updates.\nInstead, there is a notification when new updates are available.\nIt also disables Delivery Optimization service.",
+  "driversTip": "Useful when Windows Update constantly replaces a properly\nworking driver with a faulty one.",
+  "telemetryServicesTip": "Telemetry services track and log usage data sending feedback\nfor analysis to Microsoft.",
+  "privacyTip": "Extra privacy tweaks disabling the following:\n\n- Biometrics\n- Geolocation\n- Share apps across devices\n- Text logger\n- Diagnostics",
+  "ccTip": "Cloud Clipboard shares clipboard data across your devices.\nIt allows to copy on one device and paste on another.\nRequires Microsoft account sign-in.",
+  "cortanaTip": "Cortana is a virtual AI-based assistant.\n\n- Disables Cortana.\n- Disables web search in Start Menu\n- Prevents from keeping search history",
+  "sensorTip": "Services that manage sensors' functionality,\nlike auto-rotation, auto-brightness, etc.\nUseful only for tablets or devices with touch-screen.",
+  "castTip": "Removes right-click to share media content to Miracast devices.",
+  "gameBarTip": "Game Bar is a quick-access menu for Xbox gaming services.",
+  "insiderTip": "Windows Insider program allows you to test out latest features\nbefore they are released to public.\nIt's considered an unnecessary service for users who don't wish to participate.",
+  "storeUpdatesSw": "Disable Microsoft Store Updates",
+  "storeUpdatesTip": "Disables Microsoft Store automatic updates functionality.",
+  "tpmTip": "Bypasses Secure Boot and TPM 2.0 requirements, allowing the upgrading to Windows 11.",
+  "leftTaskbarTip": "Aligns taskbar icons to the left.",
+  "snapAssistTip": "Disables Snap Assist Flyout when hovering maximize buttons.",
+  "widgetsTip": "Disables Widgets feature and removes Widgets icon from taskbar.",
+  "chatTip": "Removes Chat icon from taskbar.",
+  "smallerTaskbarTip": "Makes taskbar size and icons smaller.",
+  "classicRibbonTip": "Restores classic ribbon bar from Windows 10 in File Explorer.",
+  "classicContextTip": "Restores classic right-click menu, removing 'Show more options'.",
+  "gameModeSw": "Enable Gaming Mode",
+  "gameModeTip": "Enables Gaming mode in combination with hardware accelerated GPU scheduling.",
+  "systemRestoreM": "Are you sure you want to disable System Restore? This will delete your current backup images!",
+  "compactModeSw": "Enable Compact Mode in Explorer",
+  "compactModeTip": "Reduces extra space and padding between the files in Files Explorer.",
+  "stickersTip": "Stickers are large emojis that appear on wallpapers, being used in social messengers.",
+  "hibernateSw": "Disable Hibernation",
+  "hibernateTip": "Disables Windows hibernate feature.",
+  "smb1Sw": "Disable SMBv1 Protocol",
+  "smb2Sw": "Disable SMBv2 Protocol",
+  "smbTip": "SMB{v} protocol is responsible for file-sharing between Windows computers.\nIt has been replaced with SMBv3, which is more secure.",
+  "smb2Warning": "Disabling SMBv2 also disables SMBv3 because both use the same protocol stack.",
+  "ntfsStampSw": "Disable NTFS Timestamp",
+  "ntfsStampTip": "Indicates the file's last time accessed stamp.\nDisabling it can reduce I/O operations on the disks.",
+  "autoStartToggle": "Start with Windows",
+  "nvidiaTelemetrySw": "Disable NVIDIA Telemetry",
+  "dnsTitle": "Rapidly change DNS server",
+  "vbsSw": "Disable Virtualization Based Security",
+  "vbsTip": "Kernel feature that prevents malicious drivers injection into processes.\nIt has negative effect on performance.",
+  "winSearchSw": "Disable Search Indexing",
+  "winSearchTip": "Disables Windows search service.",
+  "btnRestoreUwp": "Restore all UWP",
+  "restoreUwpMessage": "Are you sure you want to do this?",
+  "telemetrySvcToggle": "Disable Optimizer Insights",
+  "edgeAiSw": "Disable Edge Discover",
+  "edgeTelemetrySw": "Disable Edge Telemetry",
+  "edgeAiTip": "Removes Discover Bar in Edge.",
+  "edgeTelemetryTip": "Disables SmartScreen, Spotlight and Telemetry services in Edge.",
+  "hpetSw": "Disable HPET",
+  "loginVerboseSw": "Enable Detailed Login Screen",
+  "advancedTab": "Advanced",
+  "btnRestartSafe": "Restart in Safe Mode",
+  "btnRestart": "Restart in Normal Mode",
+  "classicPhotoViewerSw": "Restore Classic Photo Viewer",
+  "tabPage3": "Fonts",
+  "fontSetTitle": "Set your favorite font as Windows default font",
+  "label11": "Current font:",
+  "btnSetGlobalFont": "Set as default",
+  "lblFontsCount": "Available fonts:",
+  "btnRestoreFont": "Restore default",
+  "btnRefreshFonts": "Refresh",
+  "chkAllNics": "Set for all network adapters",
+  "chkCustomDns": "Set custom DNS",
+  "btnSetDns": "Set DNS",
+  "copilotSw": "Disable CoPilot AI",
+  "copilotTip": "Completely turns off CoPilot AI feature.",
+  "btnReinforce": "Reinforce policies",
+  "msgReinforce": "Are you sure you want to re-apply your current active policies?",
+  "newsInterestsSw": "Disable News && Interests",
+  "allTrayIconsSw": "Show all notification icons",
+  "noMenuDelaySw": "Remove menus delay",
+  "hideSearchSw": "Hide Taskbar Search",
+  "hideWeatherSw": "Hide Taskbar Weather",
+  "autoUpdateToggle": "Update on launch",
+  "modernStandbySw": "Disable Modern Standby",
+  "enableUtcSw": "Enable UTC Time",
+  "label24": "System Variables editor",
+  "label23": "New system variable path:",
+  "button3": "Add",
+  "label21": "System Variables",
+  "button1": "Delete",
+  "button2": "Refresh",
+  "regBackupSw": "Enable Registry Backups",
+  "cleanerAnalyzing": "Analyzing selected locations…",
+  "cleanerBreakdown": "Breakdown",
+  "cleanerCleaning": "Cleaning…",
+  "cleanerCollapse": "Expand or collapse",
+  "cleanerConfirm": "Permanently delete {0} selected items ({1})?",
+  "cleanerDetails": "Files to clean",
+  "cleanerEmpty": "Pick categories on the left, then select Analyze to preview what will be removed.",
+  "cleanerFound": "{0} items found in {1} categories",
+  "cleanerFreed": "Done. Freed {0}",
+  "cleanerItems": "{0} items",
+  "cleanerNothing": "Nothing to clean in the selected locations.",
+  "cleanerOther": "Other",
+  "cleanerSelected": "{0} of {1} selected · {2}",
+  "cleanerToggleCategory": "Select or clear everything in this category",
+  "dnsAdapter": "Network adapter",
+  "dnsAlternate": "Alternate",
+  "dnsAutoHint": "Use the DNS servers provided by your network (DHCP).",
+  "dnsCopied": "Copied to clipboard",
+  "dnsCopyHint": "Select an address to copy it",
+  "dnsCurrent": "Current DNS servers",
+  "dnsPreferred": "Preferred",
+  "dnsProvider": "DNS provider",
+  "hostsAddEntry": "Add entry",
+  "hostsBlocked": "Blocked",
+  "hostsBlockTip": "Redirects the domain to 0.0.0.0 so it can't be reached",
+  "hostsCount": "{0} entries",
+  "hostsCountFiltered": "{0} of {1} entries",
+  "hostsDeleteTip": "Delete the selected entries (Del)",
+  "hostsEmpty": "No custom entries in your hosts file.",
+  "hostsEntries": "Entries",
+  "hostsInvalidDomain": "Enter a valid domain name, e.g. example.com.",
+  "hostsInvalidIp": "Enter a valid IPv4 or IPv6 address.",
+  "hostsLocked": "Locked — changes are blocked",
+  "hostsLoopback": "Loopback",
+  "hostsProtection": "Protection",
+  "hostsRemoveSelected": "Remove {0} selected entries from the hosts file?",
+  "hostsSearch": "Search entries",
+  "hostsUnlocked": "Unlocked — the hosts file can be modified",
+  "pingCopyInputTip": "Copy what you typed",
+  "pingCopyIpTip": "Copy the resolved IP address",
+  "pingCount": "Pings",
+  "pingCue": "e.g. 1.1.1.1 or example.com",
+  "pingEmpty": "Enter an IP address or domain name and select Ping.",
+  "pingLoss": "Packet loss",
+  "pingStop": "Stop",
+  "appsSearch": "Search apps",
+  "appsClearSelection": "Clear selection",
+  "appsNoMatch": "No apps match your search.",
+  "appsBrowseFolder": "Choose the download folder",
+  "appsRefreshTip": "Download the latest app list",
+  "appsSelectedCount": "{0} selected",
+  "appsNoneSelected": "No apps selected",
+  "appsCatSelected": "{0} of {1} selected",
+  "appsCatTotal": "{0} apps",
+  "appsClearCategory": "Clear",
+  "appsSelectAll": "Select all",
+  "integratorHeroTitle": "Extend the desktop right-click menu",
+  "integratorStartAdd": "Add an item",
+  "integratorStartRun": "Create a Run command",
+  "integratorNotes": "Good to know",
+  "integratorItemCard": "Item",
+  "integratorOptionsCard": "Options",
+  "integratorItemsCount": "{0} items",
+  "integratorNoItems": "No custom desktop items yet",
+  "integratorCommandsCount": "{0} commands",
+  "integratorNoCommands": "No custom commands yet",
+  "integratorPathCount": "{0} entries",
+  "readyMenusDesktop": "Desktop menus",
+  "readyMenusCommands": "Context menu commands",
+  "ccHint": "Press Win+R and type the keyword to launch the file.",
+  "sysVarBrowse": "Browse for a folder",
+  "fontsSearch": "Search fonts",
+  "fontsPreviewTitle": "Preview",
+  "fontsPreview": "The quick brown fox jumps over the lazy dog 0123456789",
+  "fontsShown": "{0} shown",
+  "hwLoading": "Inspecting hardware…",
+  "appsLoading": "Loading apps…",
+  "regIntro": "Malware or restrictive policies can lock you out of common Windows tools. Select what to restore, then click Fix.",
+  "regItemsCap": "Restore access to",
+  "regSelectDetected": "Select detected",
+  "regSelectAll": "Select all",
+  "regClearAll": "Clear selection",
+  "regSelected": "{0} of {1} selected",
+  "regBlocked": "Blocked",
+  "regFirewallOff": "Turned off",
+  "regDetected": "{0} restriction(s) detected on this PC",
+  "regNoneDetected": "No restrictions detected",
+  "regDone": "Done. {0} item(s) restored.",
+  "regDescTaskManager": "Restores Task Manager if a policy has disabled it.",
+  "regDescCommandPrompt": "Lets Command Prompt and batch scripts run again.",
+  "regDescControlPanel": "Brings back access to Control Panel and Settings.",
+  "regDescFolderOptions": "Re-enables Folder Options in File Explorer.",
+  "regDescRunDialog": "Restores the Run dialog (Win+R).",
+  "regDescContextMenu": "Restores the right-click menu in File Explorer and on the desktop.",
+  "regDescRegistryEditor": "Allows Registry Editor to open again.",
+  "regDescFirewall": "Turns Windows Firewall back on for the current network profile.",
+  "optGeneral": "General",
+  "optAppearance": "Appearance",
+  "optLanguage": "Language",
+  "optAbout": "About & support",
+  "optAccent": "Accent color",
+  "optAccentHint": "Pick a preset or fine-tune it on the color wheel.",
+  "optLangHint": "Changes apply instantly across the app.",
+  "optVersion": "Version {0}",
+  "optDescViewLog": "Review errors Optimizer has logged on this PC.",
+  "optDescOpenConf": "Open the folder where settings and logs are stored.",
+  "optDescReset": "Reset Optimizer's settings if something misbehaves.",
+  "optDescReinforce": "Re-apply the tweaks you enabled, in case Windows reverted them.",
+  "fhPickCaption": "Find what's locking a file",
+  "fhHint": "Choose a file or drop it here to see which processes keep it open. End them to release the file.",
+  "fhPathCue": "Path to a file",
+  "fhBrowse": "Browse…",
+  "fhFind": "Find",
+  "fhListCaption": "Processes using the file",
+  "fhColProcess": "Process",
+  "fhColPid": "PID",
+  "fhColPath": "Path",
+  "fhNotFound": "The file doesn't exist.",
+  "fhError": "The file couldn't be inspected.",
+  "fhKillFailed": "{0} process(es) couldn't be ended.",
+  "fhSearching": "Searching…",
+  "fhCount": "{0} found · {1} selected",
+  "fhIdle": "Choose a file above to list the processes that are using it.",
+  "fhNone": "No process is using this file. It's free to move, rename or delete.",
+  "daTitle": "Disk Activity",
+  "daOverflow": "Some events were missed because of heavy activity. Add exclusions to reduce the noise.",
+  "daLost": "Watching stopped because the folder is no longer available.",
+  "daWatchCaption": "Watch a folder",
+  "daHint": "See which files and folders are created, modified, deleted or renamed inside a folder and all of its subfolders.",
+  "daPathCue": "Folder to watch",
+  "daDrive": "Whole drive",
+  "daCreated": "Created",
+  "daModified": "Modified",
+  "daDeleted": "Deleted",
+  "daRenamed": "Renamed",
+  "daExclCaption": "Exclusions",
+  "daExclEnable": "Ignore folders whose path contains",
+  "daExclCue": "Folder or part of a path",
+  "daAdd": "Add",
+  "daRemove": "Remove",
+  "daClearAll": "Clear all",
+  "daExclEmpty": "Nothing is excluded.",
+  "daListCaption": "Activity",
+  "daFilterCue": "Filter by path or type",
+  "daClear": "Clear",
+  "daExport": "Export…",
+  "daReveal": "Show in Explorer",
+  "daCopyPath": "Copy path",
+  "daExcludeFolder": "Exclude this folder",
+  "daColPath": "File or folder",
+  "daColType": "Type",
+  "daColCount": "Count",
+  "daColLast": "Last seen",
+  "daNoFolder": "The folder doesn't exist.",
+  "daStartFailed": "This folder can't be watched.",
+  "daWatching": "Watching {0} · {1} · {2} events",
+  "daIdle": "Not watching.",
+  "daCount": "{0} items · {1} events",
+  "daCapped": "list is full",
+  "daNoMatch": "Nothing matches the filter.",
+  "daWaiting": "Waiting for activity…",
+  "daEmpty": "Start watching a folder to see its activity here.",
+  "daStop": "Stop",
+  "daStart": "Start",
+  "daTrayWatching": "Watching",
+  "daLogFile": "Log file",
+  "daCsvFile": "CSV file",
+  "daExportFailed": "The file couldn't be saved."
+ },
+ "optimizer_files_hosts": [
+  "Optimizer/Forms/HostsEditorForm.Designer.cs",
+  "Optimizer/Forms/HostsEditorForm.cs",
+  "Optimizer/Forms/HostsEditorForm.resx",
+  "Optimizer/Forms/MainForm.Hosts.cs",
+  "Optimizer/HostsHelper.cs",
+  "Optimizer/Resources/Scripts/hosts"
+ ]
+}

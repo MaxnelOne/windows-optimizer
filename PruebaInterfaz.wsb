@@ -1,0 +1,8 @@
+﻿<Configuration>
+  <Networking>Disable</Networking>
+  <MappedFolders>
+    <MappedFolder><HostFolder>C:\RUTA\DEL\PROYECTO\script</HostFolder><SandboxFolder>C:\Prueba</SandboxFolder><ReadOnly>true</ReadOnly></MappedFolder>
+    <MappedFolder><HostFolder>C:\RUTA\DEL\PROYECTO\resultados-sandbox</HostFolder><SandboxFolder>C:\Resultados</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder>
+  </MappedFolders>
+  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Prueba\prueba-sandbox\probar.ps1</Command></LogonCommand>
+</Configuration>
