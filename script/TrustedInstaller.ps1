@@ -1,10 +1,10 @@
-<#
+﻿<#
 .SYNOPSIS
     Módulo opcional: aplica los cambios que Windows protege, usando el acceso de
     TrustedInstaller (el nivel más alto del sistema, por encima del administrador).
 
 .DESCRIPTION
-    Privacidad.ps1 carga este archivo SOLO si está al lado suyo. Cuando un cambio
+    optimizer.ps1 carga este archivo SOLO si está al lado suyo. Cuando un cambio
     falla porque Windows lo protege ("ni el administrador puede cambiarlo"), el
     programa principal llama a Invoke-ReintentoTrustedInstaller.
 

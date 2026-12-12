@@ -1,9 +1,9 @@
-﻿# Prueba automática de Privacidad.ps1 dentro de Windows Sandbox.
+﻿# Prueba automática de optimizer.ps1 dentro de Windows Sandbox.
 # La ejecuta Prueba.wsb al iniciar el Sandbox. Deja los resultados en C:\Resultados
 # (carpeta compartida con el equipo real) y nunca corre fuera del Sandbox.
 
 $ErrorActionPreference = 'Continue'
-$script = 'C:\Prueba\Privacidad.ps1'
+$script = 'C:\Prueba\optimizer.ps1'
 $res = 'C:\Resultados'
 New-Item -ItemType Directory -Force -Path $res | Out-Null
 Start-Transcript -Path (Join-Path $res 'transcripcion.txt') -Force | Out-Null
@@ -55,7 +55,7 @@ $act   = Import-Csv "$res\2_activado.csv"
 $rev   = Import-Csv "$res\3_revertido.csv"
 $fin   = Import-Csv "$res\4_final.csv"
 $r = New-Object System.Collections.Generic.List[string]
-$r.Add("Prueba de Privacidad.ps1 en Windows Sandbox - $(Get-Date -Format 'yyyy-MM-dd HH:mm')")
+$r.Add("Prueba de optimizer.ps1 en Windows Sandbox - $(Get-Date -Format 'yyyy-MM-dd HH:mm')")
 $r.Add("Windows: $((Get-CimInstance Win32_OperatingSystem).Caption) $((Get-CimInstance Win32_OperatingSystem).BuildNumber)")
 $r.Add('')
 foreach ($par in @(@('Antes', $antes), @('Activado', $act), @('Revertido', $rev), @('Final (con irreversibles)', $fin))) {

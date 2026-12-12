@@ -1,5 +1,5 @@
-"""Genera script/privacidad.json: las opciones de Privacidad y telemetría del catálogo,
-convertidas en acciones que Privacidad.ps1 sabe leer, aplicar y revertir.
+﻿"""Genera script/privacidad.json: las opciones de Privacidad y telemetría del catálogo,
+convertidas en acciones que optimizer.ps1 sabe leer, aplicar y revertir.
 
 Uso: python -I gen_privacidad.py catalogo/tweaks.json script/privacidad.json
 
@@ -1133,8 +1133,8 @@ print(f'{out_path.name}: {len(grupos)} temas, {len(salida)} opciones, {n_acc} ac
       f'{sum(1 for o in salida if o["omitido"])} con partes omitidas')
 
 
-# Copiar los datos al final de Privacidad.ps1 (dentro de un comentario), para que el script funcione solo.
-ps1 = out_path.parent / 'Privacidad.ps1'
+# Copiar los datos al final de optimizer.ps1 (dentro de un comentario), para que el script funcione solo.
+ps1 = out_path.parent / 'optimizer.ps1'
 if ps1.exists():
     datos = json.dumps({'grupos': grupos, 'opciones': salida, 'no_incluidas': omitidas}, ensure_ascii=False, separators=(',', ':'))
     assert '#>' not in datos

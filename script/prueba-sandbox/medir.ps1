@@ -1,5 +1,5 @@
-# Diagnóstico: mide cuánto tarda en leer el estado de cada opción (solo lectura).
-$src = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\Privacidad.ps1')
+﻿# Diagnóstico: mide cuánto tarda en leer el estado de cada opción (solo lectura).
+$src = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\optimizer.ps1')
 # Cargar solo las funciones, sin ejecutar el bloque de inicio.
 $corte = $src.IndexOf('# Vuelve a abrir el script con permisos de administrador')
 $Datos = (Resolve-Path (Join-Path $PSScriptRoot '..\privacidad.json')).Path

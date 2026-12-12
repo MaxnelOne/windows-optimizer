@@ -22,13 +22,13 @@
       Q o Esc                                         salir
 
 .EXAMPLE
-    .\Privacidad.ps1                       # interfaz con interruptores (pide permisos de administrador)
-    .\Privacidad.ps1 -SinAdmin             # solo ver el estado, sin pedir permisos
-    .\Privacidad.ps1 -Listar               # tabla con el estado de cada ajuste
-    .\Privacidad.ps1 -Activar winutil__telemetry_disable
-    .\Privacidad.ps1 -Desactivar winutil__telemetry_disable
-    .\Privacidad.ps1 -Detalle winutil__telemetry_disable
-    .\Privacidad.ps1 -Exportar estado.csv     # estado de cada acción, para comparar antes/después
+    .\optimizer.ps1                       # interfaz con interruptores (pide permisos de administrador)
+    .\optimizer.ps1 -SinAdmin             # solo ver el estado, sin pedir permisos
+    .\optimizer.ps1 -Listar               # tabla con el estado de cada ajuste
+    .\optimizer.ps1 -Activar winutil__telemetry_disable
+    .\optimizer.ps1 -Desactivar winutil__telemetry_disable
+    .\optimizer.ps1 -Detalle winutil__telemetry_disable
+    .\optimizer.ps1 -Exportar estado.csv     # estado de cada acción, para comparar antes/después
 
 .NOTES
     Créditos: este programa no inventa optimizaciones; extrae y unifica las que ya publicaron
@@ -715,7 +715,7 @@ function Import-Opciones {
         $texto = Get-Content -Raw -Encoding UTF8 $Datos
     } else {
         # Sin privacidad.json al lado: usar la copia de los datos que va al final de este mismo archivo,
-        # así alcanza con copiar Privacidad.cmd y Privacidad.ps1 a otra PC.
+        # así alcanza con copiar optimizer.cmd y optimizer.ps1 a otra PC.
         $propio = [IO.File]::ReadAllText($PSCommandPath, [Text.Encoding]::UTF8)
         $ini = $propio.LastIndexOf("<#DATOS`r`n"); if ($ini -lt 0) { $ini = $propio.LastIndexOf("<#DATOS`n") }
         $fin = $propio.LastIndexOf('DATOS#>')
