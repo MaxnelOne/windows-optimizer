@@ -20,10 +20,24 @@ Y lo más importante: **antes de tocar nada, guarda el valor original.** Apagás
 
 ## Cómo se usa (sin instalar nada)
 
-Es **portable**: no hay instalador, no deja nada dado vuelta. Bajás, hacés doble clic y listo.
+Es **portable**: no hay instalador, no deja nada dado vuelta. Tenés dos caminos.
 
-1. **Bajá el proyecto.** Desde **[Releases](../../releases)** (el ZIP de la última versión), o con el botón verde **Code → Download ZIP**. Descomprimilo donde quieras.
-2. **Doble clic en `script\optimizer.cmd`.** Eso es todo. Te va a pedir permisos de administrador (el aviso de Windows / UAC): aceptá. No hace falta escribir ni un comando.
+### La forma más rápida: una línea, sin bajar nada
+
+Abrí PowerShell y pegá esto:
+
+```powershell
+irm https://raw.githubusercontent.com/MaxnelOne/windows-optimizer/master/get.ps1 | iex
+```
+
+Eso baja el programa a una carpeta temporal y lo abre (te va a pedir permisos de administrador). Es el mismo estilo que usa Microsoft Activation Scripts.
+
+> ⚠️ `irm | iex` ejecuta código bajado de internet sin que lo veas primero. Como es tu propio repo, para vos es seguro; si sos precavido, abrí y leé `get.ps1` y `script/optimizer.ps1` antes, o usá la descarga de acá abajo.
+
+### O bajándolo (si preferís tener los archivos)
+
+1. **Bajá el programa.** En **[Releases](../../releases)** tenés el ZIP liviano (solo el programa); o con el botón verde **Code → Download ZIP** bajás todo el repo. Descomprimilo donde quieras.
+2. **Doble clic en `optimizer.cmd`.** Eso es todo. Te va a pedir permisos de administrador (el aviso de Windows / UAC): aceptá. No hace falta escribir ni un comando.
 3. La pantalla aparece enseguida y, en unos segundos, cada ajuste te muestra si está **Activo, Inactivo o Parcial** en tu equipo ahora mismo.
 4. Movés, marcás lo que quieras, y apretás **A** para aplicar. ¿Te arrepentiste? Apagás el interruptor y volvés a aplicar: queda como antes.
 

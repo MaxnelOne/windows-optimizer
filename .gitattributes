@@ -1,0 +1,12 @@
+# El ZIP "Source code" que GitHub genera en cada release deja afuera lo que no
+# hace falta para usar el programa (catalogo, grafo, herramientas, pruebas).
+# Queda solo: script/ (el programa), get.ps1, README.md y NOTICE.md.
+catalogo/            export-ignore
+graphify-out/        export-ignore
+herramientas/        export-ignore
+script/prueba-sandbox/ export-ignore
+optimizaciones-windows.md export-ignore
+Prueba.wsb           export-ignore
+PruebaInterfaz.wsb   export-ignore
+.gitignore           export-ignore
+.gitattributes       export-ignore
