@@ -6,7 +6,7 @@
 irm https://raw.githubusercontent.com/MaxnelOne/windows-optimizer/master/get.ps1 | iex
 ```
 
-> **Versión 0.91 — todavía no es la 1.0.** Lo que hay anda y está probado de punta a punta, pero le faltan cosas (mirá [Lo que viene](#lo-que-viene)).
+> **Versión 0.90 — todavía no es la 1.0.** Lo que hay anda y está probado de punta a punta, pero le faltan cosas (mirá [Lo que viene](#lo-que-viene)).
 
 Un solo programa que te muestra, ajuste por ajuste, **cómo está hoy tu Windows** y te deja tocarlo con un interruptor — sin comandos raros, sin "bajá este .exe y rezá", y con respaldo de todo lo que cambiás para poder volver atrás.
 
@@ -185,7 +185,7 @@ No está afiliado ni respaldado por ninguno de esos proyectos ni por Microsoft.
 
 ## Lo que viene
 
-Versión **0.91 (pre-1.0)**. Lo de hoy anda y está probado de punta a punta (Windows 11 y Windows 10 simulado en Sandbox). Lo que todavía falta para llamarlo 1.0:
+Versión **0.90 (pre-1.0)**. Lo de hoy anda y está probado de punta a punta (Windows 11 y Windows 10 simulado en Sandbox). Lo que todavía falta para llamarlo 1.0:
 
 - **Portal de instalación de programas:** instalar apps con `winget` desde la misma interfaz (`catalogo/extras.json` ya trae la lista de WinUtil como base).
 - **2.0 a futuro:** una interfaz gráfica de verdad (en C#).
