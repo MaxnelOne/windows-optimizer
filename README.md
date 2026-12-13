@@ -6,7 +6,7 @@
 irm https://raw.githubusercontent.com/MaxnelOne/windows-optimizer/master/get.ps1 | iex
 ```
 
-> **Versión 0.90 — todavía no es la 1.0.** Lo que hay anda y está probado de punta a punta, pero le faltan cosas (mirá [Lo que viene](#lo-que-viene)).
+> **Versión 0.10.0.** Rehíce el catálogo entero: ahora cada opción es atómica (un solo cambio), sin duplicados y ordenada en categorías (privacidad, seguridad, juegos, navegadores, rendimiento y más). Anda y está probado de punta a punta; queda pulir la parte de "plomería" (asociaciones de archivo y shell) antes de la 1.0 (mirá [Lo que viene](#lo-que-viene)).
 
 Un solo programa que te muestra, ajuste por ajuste, **cómo está hoy tu Windows** y te deja tocarlo con un interruptor — sin comandos raros, sin "bajá este .exe y rezá", y con respaldo de todo lo que cambiás para poder volver atrás.
 
@@ -131,7 +131,7 @@ Lo que marcás se puede guardar en un archivo y volver a cargar, en el mismo equ
 |---|---|
 | `script/optimizer.cmd` | **Doble clic acá.** Abre el programa. No instala nada. |
 | `script/optimizer.ps1` | **El programa.** Trae los datos adentro, así que funciona solo con este archivo. |
-| `script/privacidad.json` | Los datos que consume el programa, generados desde el catálogo por `herramientas/gen_privacidad.py` (incluye la lista `no_incluidas` con el motivo de cada descarte). |
+| `script/optimizer.json` | Los datos que consume el programa, generados desde el catálogo por `herramientas/gen_opciones.py` (opciones atómicas, sin duplicados, categorizadas). |
 | `script/TrustedInstaller.ps1` | **Opcional.** Reintenta con permisos de TrustedInstaller lo que ni el admin puede tocar, pidiéndote confirmación. Si no está, el programa anda igual. |
 | `optimizaciones-windows.md` | **Para leer.** Las 2193 opciones con qué hacen, su descripción original, cómo lo hacen y su archivo fuente. |
 | `catalogo/tweaks.json` | **El catálogo crudo:** una entrada por opción, con proyecto, archivo, categoría y lo que toca (`registry`, `services`, `tasks`, `appx`, `commands`). |
@@ -185,11 +185,12 @@ No está afiliado ni respaldado por ninguno de esos proyectos ni por Microsoft.
 
 ## Lo que viene
 
-Versión **0.90 (pre-1.0)**. Lo de hoy anda y está probado de punta a punta (Windows 11 y Windows 10 simulado en Sandbox). Lo que todavía falta para llamarlo 1.0:
+Versión **0.10.0**. Rehíce el catálogo base: cada opción es ahora un cambio atómico, sin repetidos, partido en dos grandes (reversibles / irreversibles) y categorizado. Anda y está probado de punta a punta (Windows 11 y Windows 10 simulado en Sandbox). Lo que falta para la **1.0**:
 
+- **Repasar a fondo "Sistema / Shell" y "Otros ajustes (revisar)":** la parte de plomería (asociaciones de archivo, menús contextuales, COM) quedó junta en esas dos categorías para mirarla con calma.
 - **Portal de instalación de programas:** instalar apps con `winget` desde la misma interfaz (`catalogo/extras.json` ya trae la lista de WinUtil como base).
 - **2.0 a futuro:** una interfaz gráfica de verdad (en C#).
-- Perfiles "de fábrica" (presets tipo básico / estricto / gaming) y pulir los conflictos de valor.
+- Perfiles "de fábrica" (presets tipo básico / estricto / gaming) y resolver los pares opuestos ambiguos que no se pudieron decidir solos.
 
 Sugerencias y reportes, bienvenidos. 🙌
 

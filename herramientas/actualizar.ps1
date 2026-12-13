@@ -34,6 +34,6 @@ try {
     python -I (Join-Path $here 'consensus.py') (Join-Path $proj 'catalogo\tweaks.json')
     python -I (Join-Path $here 'gen_md.py') 'catalogo\tweaks.json' 'catalogo\guia_rapida.md' 'optimizaciones-windows.md'
     python -I (Join-Path $here 'build_graph.py') 'catalogo\tweaks.json'
-    python -I (Join-Path $here 'gen_privacidad.py') 'catalogo\tweaks.json' 'script\privacidad.json'
+    python -I (Join-Path $here 'gen_opciones.py')
     graphify export html
 } finally { Pop-Location }

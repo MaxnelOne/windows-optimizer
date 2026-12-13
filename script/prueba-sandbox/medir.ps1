@@ -2,7 +2,7 @@
 $src = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\optimizer.ps1')
 # Cargar solo las funciones, sin ejecutar el bloque de inicio.
 $corte = $src.IndexOf('# Vuelve a abrir el script con permisos de administrador')
-$Datos = (Resolve-Path (Join-Path $PSScriptRoot '..\privacidad.json')).Path
+$Datos = (Resolve-Path (Join-Path $PSScriptRoot '..\optimizer.json')).Path
 $Respaldo = Join-Path $env:TEMP 'medir-respaldo.json'
 $codigo = $src.Substring(0, $corte) -replace '(?s)^.*?\nSet-StrictMode', 'Set-StrictMode'
 . ([scriptblock]::Create($codigo))
