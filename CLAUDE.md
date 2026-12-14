@@ -5,19 +5,24 @@ que lo consumen. Leé `docs/ARQUITECTURA.md` antes de tocar nada: ahí están la
 contrato compartido y qué carpeta es de qué sesión.
 
 ## Dueños de carpetas
+La tabla oficial está en `docs/PLAN.md` (de la orquestadora); resumen:
+- Orquestadora: `docs/REQUISITOS.md`, `docs/PLAN.md`, `docs/BACKLOG.md`.
 - A (contrato y catálogo): `catalogo/`, `fuentes/`, `herramientas/`, `pruebas/esquema/`,
   `pruebas/vectores/`, `docs/ARQUITECTURA.md`, `docs/adr/`, este archivo.
-- B (motor PowerShell): `motores/powershell/`, `pruebas/motor-ps/`.
-- C (motor C#): `motores/csharp/`, `pruebas/motor-cs/`.
-- D (laboratorio/QA por edición): `laboratorio/`.
+- B (motor PowerShell): `src/powershell/`, `pruebas/pester/`.
+- C (motor C#): `src/csharp/`.
+- D (laboratorio/QA): `pruebas/laboratorio/`.
 - E (licencias): `docs/licencias/`. **Nadie más escribe ahí.**
-- F (release/CI): `.github/`, `release/`.
+- F (release/CI): `.github/`, `build/`.
+- R (revisión): `docs/revisiones/`; el resto solo lo lee.
 Si necesitás un cambio en una carpeta ajena, dejalo escrito (issue, nota o ADR propuesto); no lo
 edites.
 
 ## Git
 - Commiteá solo tus rutas con `git add <rutas>` explícitas. **Nunca `git add .` ni `git add -A`.**
 - No reescribas historia ajena (nada de reset, rebase de lo publicado, stash de cambios ajenos).
+- Cada tarea del BACKLOG va en su rama y worktree `tarea/T-NNN-descripcion`; a `main` integra la
+  orquestadora después de la revisión y el OK del usuario.
 - Mensajes de commit en castellano, en imperativo.
 
 ## Repos fuente

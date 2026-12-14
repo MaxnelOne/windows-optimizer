@@ -102,6 +102,7 @@ los motores lo copian, no lo recalculan.
 
 | Ruta | Dueño | Contenido |
 |---|---|---|
+| `docs/REQUISITOS.md`, `docs/PLAN.md`, `docs/BACKLOG.md` | **Orquestadora** | requisitos, plan, estado; nadie más los edita |
 | `CLAUDE.md`, `.gitignore` | A | convenciones generales |
 | `docs/ARQUITECTURA.md` | A | este documento |
 | `docs/adr/` | A (las demás sesiones agregan ADRs propios con el número siguiente libre) | decisiones |
@@ -115,13 +116,14 @@ los motores lo copian, no lo recalculan.
 | `fuentes/` | A (A2) | `fuentes.lock.json` con URL y commit fijado de cada repo |
 | `herramientas/contrato/` | A | id, forma canónica, validación |
 | `herramientas/pipeline/` | A (A2) | clonado, extractores, clasificación |
-| `motores/powershell/` | **B** | motor PowerShell |
-| `motores/csharp/` | **C** | motor/GUI C# |
+| `src/powershell/` | **B** | motor PowerShell |
+| `src/csharp/` | **C** | motor/GUI C# |
 | `pruebas/esquema/` | A | ejemplos válidos/inválidos y validador |
 | `pruebas/vectores/` | A (A4) | casos átomo + entorno + estado → acción esperada, comunes a PS y C# |
-| `pruebas/motor-ps/`, `pruebas/motor-cs/` | B, C | pruebas propias de cada motor |
-| `laboratorio/` | **D** | máquinas/sandbox por edición, resultados de verificación |
-| `.github/`, `release/` | **F** | CI y empaquetado |
+| `pruebas/pester/` | B | pruebas propias del motor PS |
+| `pruebas/laboratorio/` | **D** | máquinas/sandbox por edición, resultados de verificación |
+| `docs/revisiones/` | **R** | informes de revisión (R solo lee el resto) |
+| `.github/`, `build/` | **F** | CI y empaquetado |
 
 Fuera del repo: los clones de los repos fuente van en `C:\optsrc\` (ruta corta, fuera de OneDrive,
 nunca se commitean).
@@ -140,8 +142,12 @@ nunca se commitean).
 
 ## Fases de la sesión A
 - **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs.
-- **A2 pipeline reproducible**: `fuentes/fuentes.lock.json`, clonado exacto, extractores con
-  procedencia, cobertura por proyecto, hash estable entre corridas, diff entre locks.
+- **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado
+  exacto, y extractores **por fuente** que emiten átomos de cualquier tipo, con un filtro de salida
+  `--fuente <id>... --tipo <tipo>...` (la primera rebanada, T-006, es `--tipo registro` con colmena
+  HKCU de 2–3 fuentes). Los lotes por tipo (`catalogo/atomos/<tipo>.json`) y la deduplicación entre
+  fuentes por id hacen que sumar una fuente o un tipo no cambie los átomos ya extraídos. Métricas:
+  cobertura por fuente, hash estable entre corridas, diff entre locks.
 - **A3 clasificación**: alcance por reglas, requisitos desde ADMX → CSP → código → manual, métricas
   por nivel de evidencia.
 - **A4 agrupación y vectores**: temas/características y `pruebas/vectores/`.
