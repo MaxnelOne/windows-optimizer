@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optimizer-rebuild.invalid/esquema/textos.schema.json",
+  "x-version": "1.0.0",
+  "x-regla": "R-I18N-ESTRUCTURA",
+  "$comment": "Archivo de traducciones de un idioma.",
+  "title": "Textos",
+  "description": "Traducciones de un idioma y un espacio de claves: catalogo (atomo.*, tema.*, caracteristica.*), ui (ui.*) o error (error.*). Un archivo por idioma y espacio: catalogo/i18n/<idioma>/<espacio>.json. El idioma base es es y tiene todas las claves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formato",
+    "version_esquema",
+    "idioma",
+    "espacio",
+    "textos"
+  ],
+  "properties": {
+    "formato": {
+      "type": "string",
+      "const": "textos",
+      "description": "Marca de tipo de documento."
+    },
+    "version_esquema": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión del esquema con la que se escribió."
+    },
+    "idioma": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "description": "Etiqueta de idioma BCP 47 corta (es, en, pt-BR)."
+    },
+    "espacio": {
+      "type": "string",
+      "enum": [
+        "catalogo",
+        "ui",
+        "error"
+      ],
+      "description": "Espacio de claves del archivo."
+    },
+    "textos": {
+      "type": "object",
+      "description": "Mapa clave -> texto. Un texto es una cadena (con marcadores con nombre {nombre}) o un objeto de formas plurales.",
+      "propertyNames": {
+        "$ref": "comun.schema.json#/$defs/clave_texto"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/texto"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "x-regla": "R-I18N-ESPACIO",
+      "$comment": "Las claves empiezan con el prefijo de su espacio.",
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "espacio"
+            ],
+            "properties": {
+              "espacio": {
+                "const": "catalogo"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "textos": {
+                "propertyNames": {
+                  "pattern": "^(atomo|tema|caracteristica)\\."
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "espacio"
+            ],
+            "properties": {
+              "espacio": {
+                "const": "ui"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "textos": {
+                "propertyNames": {
+                  "pattern": "^ui\\."
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "espacio"
+            ],
+            "properties": {
+              "espacio": {
+                "const": "error"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "textos": {
+                "propertyNames": {
+                  "pattern": "^error\\."
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "texto": {
+      "x-regla": "R-I18N-TEXTO",
+      "$comment": "Texto: cadena no vacía, u objeto con la variable que decide el plural y sus formas CLDR (other obligatoria).",
+      "description": "Una cadena, o formas plurales {variable, formas{zero,one,two,few,many,other}}. Los marcadores son {nombre}; nunca se arma una frase concatenando textos.",
+      "type": [
+        "string",
+        "object"
+      ],
+      "minLength": 1,
+      "maxLength": 2000,
+      "additionalProperties": false,
+      "required": [
+        "variable",
+        "formas"
+      ],
+      "properties": {
+        "variable": {
+          "type": "string",
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "description": "Nombre del marcador numérico que elige la forma plural."
+        },
+        "formas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "other"
+          ],
+          "description": "Formas plurales por categoría CLDR del idioma.",
+          "properties": {
+            "zero": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Forma para la categoría CLDR zero."
+            },
+            "one": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Forma para la categoría CLDR one."
+            },
+            "two": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Forma para la categoría CLDR two."
+            },
+            "few": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Forma para la categoría CLDR few."
+            },
+            "many": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Forma para la categoría CLDR many."
+            },
+            "other": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Forma para la categoría CLDR other."
+            }
+          }
+        }
+      }
+    }
+  }
+}

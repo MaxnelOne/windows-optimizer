@@ -1,0 +1,62 @@
+{
+  "casos": [
+    {
+      "base": "../../catalogo/datos/ediciones.json",
+      "caso": "formato-incorrecto",
+      "espera": [
+        "R-EDT-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/formato",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/datos/ediciones.json",
+      "caso": "canal-invalido",
+      "espera": [
+        "R-EDT-FILA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ediciones/0/canal",
+          "value": "semestral"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/datos/ediciones.json",
+      "caso": "familia-desconocida",
+      "espera": [
+        "R-ED-FAMILIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ediciones/0/familia",
+          "value": "Ultimate"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/datos/ediciones.json",
+      "caso": "edition-id-repetido",
+      "espera": [
+        "R-EDT-UNICO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ediciones/1/edition_id",
+          "value": "Cloud"
+        }
+      ]
+    }
+  ],
+  "clase": "ediciones",
+  "formato": "casos-invalidos"
+}

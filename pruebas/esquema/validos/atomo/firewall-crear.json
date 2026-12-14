@@ -1,0 +1,105 @@
+{
+  "accion": "crear_regla",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "fwl-cff5591f2c39a25d",
+  "objetivo": {
+    "nombre_regla": "OptimizerRebuild-bloquear-compattel"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "src/application/collections/windows.yaml",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 3000,
+        "hasta": 3000
+      },
+      "opcion": "Block CompatTelRunner",
+      "proyecto": "privacy-sexy",
+      "spdx": "AGPL-3.0-only"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [
+      "fwl-b747e8dfd047df97"
+    ],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "atomo_inverso": "fwl-b747e8dfd047df97",
+    "estrategia": "atomo_inverso",
+    "motivo": "inverso_definido",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.fwl-cff5591f2c39a25d.descripcion",
+    "titulo": "atomo.fwl-cff5591f2c39a25d.titulo"
+  },
+  "tipo": "firewall",
+  "tipo_dato": "objeto",
+  "valor": {
+    "accion": "bloquear",
+    "direccion": "salida",
+    "perfiles": [
+      "dominio",
+      "privado",
+      "publico"
+    ],
+    "programa": "%SYSTEMROOT%\\System32\\CompatTelRunner.exe"
+  }
+}

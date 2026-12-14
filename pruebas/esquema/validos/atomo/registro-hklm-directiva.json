@@ -1,0 +1,108 @@
+{
+  "accion": "establecer_valor",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-REG-MAQUINA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": true,
+      "pisable_por": [
+        "gpo_dominio",
+        "mdm"
+      ]
+    },
+    "requiere": "reiniciar",
+    "riesgo": {
+      "motivo": "atomo.reg-33a06be211ab3335.riesgo",
+      "nivel": "medio"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "no_aplicado",
+      "evidencia": {
+        "fuente": "admx_supportedOn",
+        "nivel": "verificado",
+        "referencia": "DataCollection.admx#AllowTelemetry"
+      },
+      "objetivo_ausente": true
+    }
+  },
+  "id": "reg-33a06be211ab3335",
+  "objetivo": {
+    "colmena": "HKLM",
+    "nombre": "AllowTelemetry",
+    "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "vista": "nativa"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "src/application/collections/windows.yaml",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 100,
+        "hasta": 100
+      },
+      "opcion": "registro-hklm-directiva",
+      "proyecto": "privacy-sexy",
+      "spdx": "AGPL-3.0-only"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "admx_supportedOn",
+        "nivel": "verificado",
+        "referencia": "DataCollection.admx#AllowTelemetry supportedOn=windows:SUPPORTED_Windows_10_0"
+      },
+      "maximo": null,
+      "minimo": 10240
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "admx_supportedOn",
+        "nivel": "verificado",
+        "referencia": "DataCollection.admx#AllowTelemetry: el nivel 0 solo aplica en Enterprise, Education y Server"
+      },
+      "incluye": [
+        "Education",
+        "Enterprise",
+        "LTSC",
+        "Server"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.reg-33a06be211ab3335.descripcion",
+    "titulo": "atomo.reg-33a06be211ab3335.titulo"
+  },
+  "tipo": "registro",
+  "tipo_dato": "REG_DWORD",
+  "valor": 0
+}

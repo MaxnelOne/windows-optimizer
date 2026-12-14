@@ -1,0 +1,91 @@
+{
+  "accion": "activar_esquema",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "pwr-d93a52c042b0246b",
+  "objetivo": {
+    "esquema": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "package/Executables/AtlasModules/Scripts/power.ps1",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 100,
+        "hasta": 100
+      },
+      "opcion": "Power plan",
+      "proyecto": "atlas",
+      "spdx": "GPL-3.0-only"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.pwr-d93a52c042b0246b.descripcion",
+    "titulo": "atomo.pwr-d93a52c042b0246b.titulo"
+  },
+  "tipo": "energia"
+}

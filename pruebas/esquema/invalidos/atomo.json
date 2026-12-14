@@ -1,0 +1,1729 @@
+{
+  "casos": [
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "falta-textos",
+      "espera": [
+        "R-ATO-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/textos"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "campo-desconocido",
+      "espera": [
+        "R-ATO-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/extra",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "accion-con-mayusculas",
+      "espera": [
+        "R-ATO-ESTRUCTURA",
+        "R-TSK-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "Deshabilitar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "id-mal-formado",
+      "espera": [
+        "R-ID-FORMATO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "tsk-XYZ"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "tipo-desconocido",
+      "espera": [
+        "R-ATO-TIPO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo",
+          "value": "otro"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "portabilidad-invalida",
+      "espera": [
+        "R-PORT-VALOR",
+        "R-PORT-COMANDO",
+        "R-DET-PORTABILIDAD",
+        "R-REV-PORTABILIDAD"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/portabilidad",
+          "value": "mixto"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-estructurado",
+      "espera": [
+        "R-PORT-COMANDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/portabilidad",
+          "value": "estructurado"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "alcance-invalido",
+      "espera": [
+        "R-ALC-VALOR",
+        "R-ALC-TIPO-SISTEMA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "global"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "alcance-regla-invalida",
+      "espera": [
+        "R-ALC-REGLA-VALOR",
+        "R-ALC-TIPO-SISTEMA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance_regla",
+          "value": "ALC-X"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "tarea-con-alcance-usuario",
+      "espera": [
+        "R-ALC-TIPO-SISTEMA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "usuario"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-sin-alc-manual",
+      "espera": [
+        "R-ALC-MANUAL"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance_regla",
+          "value": "ALC-TIPO-SISTEMA"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "valor-sin-tipo-dato",
+      "espera": [
+        "R-VALOR-PAR",
+        "R-VALOR-REQUERIDO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "tarea-con-valor",
+      "espera": [
+        "R-VALOR-PROHIBIDO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/valor",
+          "value": "x"
+        },
+        {
+          "op": "add",
+          "path": "/tipo_dato",
+          "value": "cadena"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "establecer-sin-valor",
+      "espera": [
+        "R-VALOR-REQUERIDO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "registro-con-tipo-generico",
+      "espera": [
+        "R-VALOR-REG"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "cadena"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "tipo-dato-desconocido",
+      "espera": [
+        "R-VALOR-TIPO-DATO",
+        "R-VALOR-REG"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_FOO"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-binario.json",
+      "caso": "binario-no-hex",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "XYZ"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-establecer.json",
+      "caso": "dword-fuera-de-rango",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": 4294967296
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "estructurado-con-consulta",
+      "espera": [
+        "R-DET-PORTABILIDAD"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/estado/deteccion",
+          "value": {
+            "consulta": {
+              "codigo": "$true",
+              "interprete": "powershell"
+            },
+            "modo": "consulta"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "consulta-sobrante",
+      "espera": [
+        "R-DET-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/estado/deteccion/consulta",
+          "value": {
+            "codigo": "$true",
+            "interprete": "powershell"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "estructurado-con-codigo-reversion",
+      "espera": [
+        "R-REV-PORTABILIDAD"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion",
+          "value": {
+            "codigo": {
+              "codigo": "x",
+              "interprete": "powershell"
+            },
+            "estrategia": "codigo",
+            "motivo": "codigo_reversion_provisto",
+            "reversibilidad": "reversible"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "reversibilidad-invalida",
+      "espera": [
+        "R-REV-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion/reversibilidad",
+          "value": "quizas"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "reversible-con-motivo-irreversible",
+      "espera": [
+        "R-REV-MOTIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion/motivo",
+          "value": "datos_eliminados"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "inverso-sin-estrategia",
+      "espera": [
+        "R-REV-ESTRATEGIA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/reversion/atomo_inverso",
+          "value": "tsk-0000000000000000"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "falta-predeterminado",
+      "espera": [
+        "R-EST-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/estado/predeterminado"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "predeterminado-estado-invalido",
+      "espera": [
+        "R-PRED"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/estado/predeterminado/estado",
+          "value": "tal_vez"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "predeterminado-desconocido-afirma",
+      "espera": [
+        "R-PRED-DESCONOCIDO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/estado/predeterminado/objetivo_ausente",
+          "value": true
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-establecer.json",
+      "caso": "ausente-con-valor",
+      "espera": [
+        "R-PRED-AUSENTE"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/estado/predeterminado/objetivo_ausente",
+          "value": true
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "evidencia-campo-extra",
+      "espera": [
+        "R-EVI-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/requisitos/ediciones/evidencia/extra",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "evidencia-ninguna-inferida",
+      "espera": [
+        "R-EVI-DESCONOCIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/ediciones/evidencia/nivel",
+          "value": "inferido"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "codigo-proyecto-verificado",
+      "espera": [
+        "R-EVI-CODIGO-INFERIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/build/evidencia",
+          "value": {
+            "fuente": "codigo_proyecto",
+            "nivel": "verificado",
+            "referencia": "x"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "falta-build",
+      "espera": [
+        "R-REQ-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/requisitos/build"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "ediciones-asterisco-mezclado",
+      "espera": [
+        "R-REQ-EDICIONES"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/ediciones/incluye",
+          "value": [
+            "*",
+            "Pro"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "edicion-desconocida",
+      "espera": [
+        "R-REQ-EDICIONES"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/ediciones/incluye",
+          "value": [
+            "Ultimate"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "build-menor-que-7600",
+      "espera": [
+        "R-REQ-BUILD"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/build/minimo",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "arquitectura-desconocida",
+      "espera": [
+        "R-REQ-ARQ"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/arquitecturas/incluye",
+          "value": [
+            "mips"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "requiere-invalido",
+      "espera": [
+        "R-EFE-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/requiere",
+          "value": "nunca"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "directiva-sin-pisable",
+      "espera": [
+        "R-EFE-DIRECTIVA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/directiva",
+          "value": {
+            "es_directiva": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "riesgo-alto-sin-motivo",
+      "espera": [
+        "R-EFE-RIESGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/riesgo",
+          "value": {
+            "nivel": "alto"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "conflicto-repetido",
+      "espera": [
+        "R-REL-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/relaciones/conflictos",
+          "value": [
+            "svc-72ff70cfc0a85a15",
+            "svc-72ff70cfc0a85a15"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "sin-procedencia",
+      "espera": [
+        "R-PROC-LISTA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "fuente-sin-commit",
+      "espera": [
+        "R-PROC-FUENTE"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/procedencia/0/commit"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "commit-corto",
+      "espera": [
+        "R-COM-COMMIT"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/commit",
+          "value": "abc"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "falta-descripcion",
+      "espera": [
+        "R-TXT-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/textos/descripcion"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "texto-incrustado",
+      "espera": [
+        "R-TXT-CLAVE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/textos/titulo",
+          "value": "Texto Incrustado"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "proyecto-mal-formado",
+      "espera": [
+        "R-COM-ID-SIMBOLICO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/proyecto",
+          "value": "Privacy Sexy"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "version-extractor-no-semver",
+      "espera": [
+        "R-COM-SEMVER"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/extractor/version",
+          "value": "v1"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-usuario.json",
+      "caso": "codigo-sin-texto",
+      "espera": [
+        "R-COM-CODIGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion/codigo",
+          "value": {
+            "interprete": "powershell"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-usuario.json",
+      "caso": "interprete-desconocido",
+      "espera": [
+        "R-COM-INTERPRETE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion/codigo/interprete",
+          "value": "bash"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-eliminar-clave.json",
+      "caso": "registro-accion-invalida",
+      "espera": [
+        "R-REG-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "vaciar_clave"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "registro-colmena-hkcr",
+      "espera": [
+        "R-REG-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/colmena",
+          "value": "HKCR"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "registro-ruta-con-colmena",
+      "espera": [
+        "R-REG-RUTA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "HKLM\\SOFTWARE\\X"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "registro-ruta-barra-doble",
+      "espera": [
+        "R-REG-RUTA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SOFTWARE\\\\X"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-eliminar-clave.json",
+      "caso": "clave-con-nombre",
+      "espera": [
+        "R-REG-NOMBRE"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/objetivo/nombre",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-binario.json",
+      "caso": "hkcu-con-alcance-sistema",
+      "espera": [
+        "R-ALC-REG-HKCU"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "sistema"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-vista32-cadena.json",
+      "caso": "hklm-con-alcance-usuario",
+      "espera": [
+        "R-ALC-REG-MAQUINA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "usuario"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "servicio-accion-invalida",
+      "espera": [
+        "R-SVC-ACCION",
+        "R-VALOR-PROHIBIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "pausar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "servicio-sin-por-usuario",
+      "espera": [
+        "R-SVC-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/objetivo/por_usuario"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "servicio-inicio-invalido",
+      "espera": [
+        "R-SVC-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "apagado"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "tarea-accion-invalida",
+      "espera": [
+        "R-TSK-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "ejecutar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "tarea-carpeta-sin-barras",
+      "espera": [
+        "R-TSK-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/carpeta",
+          "value": "Microsoft\\Windows"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/appx-desinstalar-usuario.json",
+      "caso": "appx-accion-invalida",
+      "espera": [
+        "R-APX-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "ocultar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/appx-desinstalar-usuario.json",
+      "caso": "appx-comodin",
+      "espera": [
+        "R-APX-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/nombre",
+          "value": "*BingNews*"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/appx-desaprovisionar.json",
+      "caso": "desaprovisionar-con-ambito-usuario",
+      "espera": [
+        "R-APX-AMBITO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ambito",
+          "value": "todos_usuarios"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/appx-desinstalar-usuario.json",
+      "caso": "appx-usuario-con-alcance-sistema",
+      "espera": [
+        "R-ALC-APPX"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "sistema"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/caracteristica-deshabilitar.json",
+      "caso": "caracteristica-accion-invalida",
+      "espera": [
+        "R-OPT-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "quitar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/caracteristica-deshabilitar.json",
+      "caso": "caracteristica-comodin",
+      "espera": [
+        "R-NOMBRE-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/nombre",
+          "value": "Work Folders*"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/capacidad-quitar.json",
+      "caso": "capacidad-accion-invalida",
+      "espera": [
+        "R-CAP-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "deshabilitar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/capacidad-quitar.json",
+      "caso": "capacidad-nombre-incompleto",
+      "espera": [
+        "R-CAP-NOMBRE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/nombre",
+          "value": "App.StepsRecorder"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/archivo-sistema-renombrar.json",
+      "caso": "archivo-accion-invalida",
+      "espera": [
+        "R-FIL-ACCION",
+        "R-VALOR-PROHIBIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "copiar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/archivo-sistema-renombrar.json",
+      "caso": "archivo-barras-normales",
+      "espera": [
+        "R-FIL-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "C:/Windows/x"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/archivo-sistema-renombrar.json",
+      "caso": "archivo-punto-punto",
+      "espera": [
+        "R-FIL-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "%SYSTEMROOT%\\..\\x"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/archivo-sistema-renombrar.json",
+      "caso": "renombrar-con-barra",
+      "espera": [
+        "R-FIL-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "sub\\nombre"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/archivo-perfil-vaciar.json",
+      "caso": "vaciar-sin-recursivo",
+      "espera": [
+        "R-FIL-PATRON"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/objetivo/recursivo"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/archivo-perfil-vaciar.json",
+      "caso": "perfil-con-alcance-sistema",
+      "espera": [
+        "R-ALC-ARCHIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "sistema"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/hosts-agregar.json",
+      "caso": "hosts-accion-invalida",
+      "espera": [
+        "R-HST-ACCION",
+        "R-VALOR-PROHIBIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "bloquear"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/hosts-agregar.json",
+      "caso": "hosts-comodin",
+      "espera": [
+        "R-HST-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/dominio",
+          "value": "*.microsoft.com"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/hosts-agregar.json",
+      "caso": "hosts-agregar-sin-ip",
+      "espera": [
+        "R-HST-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/hosts-agregar.json",
+      "caso": "hosts-ip-invalida",
+      "espera": [
+        "R-COM-IP"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "999.1.1.1"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/firewall-eliminar.json",
+      "caso": "firewall-accion-invalida",
+      "espera": [
+        "R-FWL-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "renombrar_regla"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/firewall-eliminar.json",
+      "caso": "firewall-nombre-vacio",
+      "espera": [
+        "R-FWL-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/nombre_regla",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/firewall-crear.json",
+      "caso": "firewall-direccion-invalida",
+      "espera": [
+        "R-FWL-REGLA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor/direccion",
+          "value": "ambas"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/firewall-crear.json",
+      "caso": "firewall-crear-sin-regla",
+      "espera": [
+        "R-FWL-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/dns-establecer.json",
+      "caso": "dns-accion-invalida",
+      "espera": [
+        "R-DNS-ACCION",
+        "R-VALOR-PROHIBIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "limpiar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/dns-establecer.json",
+      "caso": "dns-familia-invalida",
+      "espera": [
+        "R-DNS-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/familia_ip",
+          "value": "ipx"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/dns-establecer.json",
+      "caso": "dns-sin-servidores",
+      "espera": [
+        "R-DNS-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/defender-preferencia.json",
+      "caso": "defender-accion-invalida",
+      "espera": [
+        "R-DEF-ACCION",
+        "R-DEF-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "desactivar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/defender-exclusion.json",
+      "caso": "defender-clase-invalida",
+      "espera": [
+        "R-DEF-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/clase",
+          "value": "carpeta"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/energia-activar.json",
+      "caso": "energia-accion-invalida",
+      "espera": [
+        "R-PWR-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "duplicar_esquema"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/energia-indice.json",
+      "caso": "energia-corriente-invalida",
+      "espera": [
+        "R-PWR-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/corriente",
+          "value": "ambas"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/energia-indice.json",
+      "caso": "guid-con-llaves",
+      "espera": [
+        "R-COM-GUID"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/subgrupo",
+          "value": "{2A737441-1930-4402-8D77-B2BEBBA308A3}"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/bcd-establecer.json",
+      "caso": "bcd-accion-invalida",
+      "espera": [
+        "R-BCD-ACCION",
+        "R-VALOR-PROHIBIDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "borrar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/bcd-establecer.json",
+      "caso": "bcd-entrada-invalida",
+      "espera": [
+        "R-BCD-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/entrada",
+          "value": "{actual}"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/bcd-establecer.json",
+      "caso": "bcd-valor-vacio",
+      "espera": [
+        "R-BCD-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-accion-invalida",
+      "espera": [
+        "R-CMD-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/accion",
+          "value": "correr"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-objetivo-extra",
+      "espera": [
+        "R-CMD-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/objetivo/extra",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-vacio",
+      "espera": [
+        "R-CMD-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "id-no-derivado",
+      "espera": [
+        "R-ID-DERIVADO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/nombre",
+          "value": "Otra tarea"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-plantilla-usuario.json",
+      "caso": "id-repetido",
+      "espera": [
+        "R-ID-DERIVADO",
+        "R-ID-UNICO",
+        "R-TXT-DERIVADA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "svc-72ff70cfc0a85a15"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "dependencia-inexistente",
+      "espera": [
+        "R-REL-EXISTE"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/relaciones/depende_de/-",
+          "value": "tsk-0000000000000000"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "dependencia-propia",
+      "espera": [
+        "R-REL-PROPIO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/relaciones/depende_de/-",
+          "value": "tsk-31ab8f1c2998409c"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "conflicto-asimetrico",
+      "espera": [
+        "R-REL-SIMETRIA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/relaciones/conflictos/-",
+          "value": "svc-72ff70cfc0a85a15"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/energia-activar.json",
+      "caso": "ciclo-de-dependencias",
+      "espera": [
+        "R-REL-CICLO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/relaciones/depende_de/-",
+          "value": "pwr-3faea1a2546eba58"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-eliminar-valor.json",
+      "caso": "depende-y-choca",
+      "espera": [
+        "R-REL-DEP-CONFLICTO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/relaciones/depende_de/-",
+          "value": "reg-7b16d9901565d668"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-eliminar-valor.json",
+      "caso": "mismo-objetivo-sin-conflicto",
+      "espera": [
+        "R-REL-MISMO-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/relaciones/conflictos",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/firewall-crear.json",
+      "caso": "inverso-de-otro-objetivo",
+      "espera": [
+        "R-REL-INVERSO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion/atomo_inverso",
+          "value": "tsk-31ab8f1c2998409c"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hklm-directiva.json",
+      "caso": "policies-sin-directiva",
+      "espera": [
+        "R-EFE-POLICIES"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/directiva",
+          "value": {
+            "es_directiva": false
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "clave-de-texto-inexistente",
+      "espera": [
+        "R-I18N-FALTA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/textos/advertencia",
+          "value": "atomo.tsk-31ab8f1c2998409c.advertencia"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "clave-no-derivada",
+      "espera": [
+        "R-TXT-DERIVADA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/textos/titulo",
+          "value": "atomo.svc-72ff70cfc0a85a15.titulo"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "solo-hone",
+      "espera": [
+        "R-PROC-HONE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia",
+          "value": [
+            {
+              "archivo": "HoneCtrl.bat",
+              "clase": "hecho",
+              "commit": "0123456789abcdef0123456789abcdef01234567",
+              "extractor": {
+                "nombre": "ejemplo",
+                "version": "1.0.0"
+              },
+              "linea": {
+                "desde": 1,
+                "hasta": 1
+              },
+              "opcion": "x",
+              "proyecto": "honectrl",
+              "spdx": "LicenseRef-Hone-Terms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "clase-copiada",
+      "espera": [
+        "R-PROC-SIN-COPIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/clase",
+          "value": "codigo_copiado"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "fuente-sin-spdx",
+      "espera": [
+        "R-PROC-FUENTE"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/procedencia/0/spdx"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "proyecto-desconocido",
+      "espera": [
+        "R-PROC-PROYECTO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/proyecto",
+          "value": "otro-proyecto"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "lineas-invertidas",
+      "espera": [
+        "R-PROC-LINEAS"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/linea",
+          "value": {
+            "desde": 30,
+            "hasta": 20
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "build-invertido",
+      "espera": [
+        "R-REQ-BUILD-RANGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/build",
+          "value": {
+            "evidencia": {
+              "fuente": "ninguna",
+              "nivel": "desconocido"
+            },
+            "maximo": 19045,
+            "minimo": 22000
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "ediciones-desordenadas",
+      "espera": [
+        "R-ORDEN"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/ediciones/incluye",
+          "value": [
+            "Pro",
+            "Home"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "archivo-no-canonico",
+      "espera": [
+        "R-FORMATO"
+      ],
+      "parche": [],
+      "texto_no_canonico": true
+    }
+  ],
+  "clase": "atomo",
+  "formato": "casos-invalidos"
+}

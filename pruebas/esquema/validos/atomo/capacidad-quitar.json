@@ -1,0 +1,92 @@
+{
+  "accion": "quitar",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "cap-1ed5ed6e1234d5e1",
+  "objetivo": {
+    "nombre": "App.StepsRecorder~~~~0.0.1.0"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 5000,
+        "hasta": 5000
+      },
+      "opcion": "WindowsCapabilities",
+      "proyecto": "sophia",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "codigo_proyecto",
+        "nivel": "inferido",
+        "referencia": "sophia:src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:5000"
+      },
+      "maximo": null,
+      "minimo": 17763
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "depende_del_entorno",
+    "reversibilidad": "desconocida"
+  },
+  "textos": {
+    "descripcion": "atomo.cap-1ed5ed6e1234d5e1.descripcion",
+    "titulo": "atomo.cap-1ed5ed6e1234d5e1.titulo"
+  },
+  "tipo": "capacidad"
+}

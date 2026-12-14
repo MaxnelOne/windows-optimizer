@@ -1,0 +1,64 @@
+{
+  "casos": [
+    {
+      "base": "validos/textos/es-catalogo.json",
+      "caso": "idioma-invalido",
+      "espera": [
+        "R-I18N-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/idioma",
+          "value": "español"
+        }
+      ]
+    },
+    {
+      "base": "validos/textos/es-catalogo.json",
+      "caso": "espacio-equivocado",
+      "espera": [
+        "R-I18N-ESPACIO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/espacio",
+          "value": "ui"
+        }
+      ]
+    },
+    {
+      "base": "validos/textos/es-catalogo.json",
+      "caso": "plural-sin-other",
+      "espera": [
+        "R-I18N-TEXTO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/textos/atomo.cmd-f3452364db9a4db1.titulo/formas",
+          "value": {
+            "one": "x"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/textos/es-catalogo.json",
+      "caso": "clave-huerfana",
+      "espera": [
+        "R-I18N-HUERFANA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/textos/atomo.tsk-0000000000000000.titulo",
+          "value": "x"
+        }
+      ]
+    }
+  ],
+  "clase": "textos",
+  "formato": "casos-invalidos"
+}

@@ -1,0 +1,104 @@
+{
+  "casos": [
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "sin-temas",
+      "espera": [
+        "R-AGR-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/temas"
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "orden-negativo",
+      "espera": [
+        "R-AGR-TEMA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/temas/0/orden",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "aplicacion-invalida",
+      "espera": [
+        "R-AGR-CARACTERISTICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/caracteristicas/0/aplicacion",
+          "value": "algunos"
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "caracteristica-repetida",
+      "espera": [
+        "R-AGR-ID-UNICO",
+        "R-TXT-DERIVADA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/caracteristicas/1/id",
+          "value": "energia.alto-rendimiento"
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "clave-tema-no-derivada",
+      "espera": [
+        "R-TXT-DERIVADA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/temas/0/textos/titulo",
+          "value": "tema.rendimiento.titulo"
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "tema-inexistente",
+      "espera": [
+        "R-AGR-REF-TEMA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/caracteristicas/0/tema",
+          "value": "inexistente"
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "atomo-inexistente",
+      "espera": [
+        "R-AGR-REF-ATOMO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/caracteristicas/0/atomos/0",
+          "value": "pwr-0000000000000000"
+        }
+      ]
+    }
+  ],
+  "clase": "agrupacion",
+  "formato": "casos-invalidos"
+}

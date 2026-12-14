@@ -1,0 +1,94 @@
+{
+  "accion": "renombrar",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-ARCHIVO-MAQUINA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "motivo": "atomo.fil-0095d642c420b030.riesgo",
+      "nivel": "alto"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "fil-0095d642c420b030",
+  "objetivo": {
+    "ruta": "%SYSTEMROOT%\\System32\\CompatTelRunner.exe"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "plugins/telemetry.json",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 300,
+        "hasta": 300
+      },
+      "opcion": "ejemplo renombrar",
+      "proyecto": "xd-antispy",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.fil-0095d642c420b030.descripcion",
+    "titulo": "atomo.fil-0095d642c420b030.titulo"
+  },
+  "tipo": "archivo",
+  "tipo_dato": "cadena",
+  "valor": "CompatTelRunner.exe.bak"
+}

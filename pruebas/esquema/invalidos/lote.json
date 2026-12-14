@@ -1,0 +1,34 @@
+{
+  "casos": [
+    {
+      "base": "validos/lote/registro.json",
+      "caso": "formato-incorrecto",
+      "espera": [
+        "R-LOTE-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/formato",
+          "value": "lote"
+        }
+      ]
+    },
+    {
+      "base": "validos/lote/registro.json",
+      "caso": "atomo-de-otro-tipo",
+      "espera": [
+        "R-LOTE-TIPO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo",
+          "value": "servicio"
+        }
+      ]
+    }
+  ],
+  "clase": "lote",
+  "formato": "casos-invalidos"
+}

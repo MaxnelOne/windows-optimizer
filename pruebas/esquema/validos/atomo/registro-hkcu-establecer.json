@@ -1,0 +1,118 @@
+{
+  "accion": "establecer_valor",
+  "alcance": "usuario",
+  "alcance_regla": "ALC-REG-HKCU",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "no_aplicado",
+      "evidencia": {
+        "fuente": "manual",
+        "nivel": "inferido",
+        "referencia": "pruebas/esquema: valor ilustrativo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    }
+  },
+  "id": "reg-7b16d9901565d668",
+  "objetivo": {
+    "colmena": "HKCU",
+    "nombre": "Enabled",
+    "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "vista": "nativa"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "src/application/collections/windows.yaml",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 1200,
+        "hasta": 1200
+      },
+      "opcion": "Disable advertising ID",
+      "proyecto": "privacy-sexy",
+      "spdx": "AGPL-3.0-only"
+    },
+    {
+      "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 2100,
+        "hasta": 2100
+      },
+      "opcion": "AdvertisingID -Disable",
+      "proyecto": "sophia",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [
+      "reg-c5070ec6604c4d82"
+    ],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "codigo_proyecto",
+        "nivel": "inferido",
+        "referencia": "sophia:src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:2100"
+      },
+      "maximo": null,
+      "minimo": 10240
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.reg-7b16d9901565d668.descripcion",
+    "titulo": "atomo.reg-7b16d9901565d668.titulo"
+  },
+  "tipo": "registro",
+  "tipo_dato": "REG_DWORD",
+  "valor": 0
+}

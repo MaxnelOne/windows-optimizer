@@ -1,0 +1,97 @@
+{
+  "accion": "establecer_inicio",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "no_aplicado",
+      "evidencia": {
+        "fuente": "laboratorio",
+        "nivel": "verificado",
+        "referencia": "pruebas/esquema: valor ilustrativo de laboratorio"
+      },
+      "tipo_dato": "cadena",
+      "valor": "automatico"
+    }
+  },
+  "id": "svc-72ff70cfc0a85a15",
+  "objetivo": {
+    "nombre": "DiagTrack",
+    "por_usuario": false
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "config/tweaks.json",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 300,
+        "hasta": 300
+      },
+      "opcion": "WPFTweaksTele",
+      "proyecto": "winutil",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.svc-72ff70cfc0a85a15.descripcion",
+    "titulo": "atomo.svc-72ff70cfc0a85a15.titulo"
+  },
+  "tipo": "servicio",
+  "tipo_dato": "cadena",
+  "valor": "deshabilitado"
+}

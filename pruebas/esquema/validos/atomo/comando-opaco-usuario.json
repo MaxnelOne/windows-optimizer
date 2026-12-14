@@ -1,0 +1,101 @@
+{
+  "accion": "ejecutar",
+  "alcance": "usuario",
+  "alcance_regla": "ALC-MANUAL",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "consulta": {
+        "codigo": "(Get-ItemProperty 'HKCU:\\Control Panel\\Desktop').MenuShowDelay -eq '0'",
+        "interprete": "powershell"
+      },
+      "modo": "consulta"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "cmd-f3452364db9a4db1",
+  "objetivo": {
+    "interprete": "powershell"
+  },
+  "portabilidad": "opaco",
+  "procedencia": [
+    {
+      "archivo": "config/tweaks.json",
+      "clase": "codigo_propio",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 900,
+        "hasta": 900
+      },
+      "opcion": "WPFTweaksMenuDelay",
+      "proyecto": "winutil",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "codigo": {
+      "codigo": "Set-ItemProperty -Path 'HKCU:\\Control Panel\\Desktop' -Name MenuShowDelay -Value '400'",
+      "interprete": "powershell"
+    },
+    "estrategia": "codigo",
+    "motivo": "codigo_reversion_provisto",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.cmd-f3452364db9a4db1.descripcion",
+    "titulo": "atomo.cmd-f3452364db9a4db1.titulo"
+  },
+  "tipo": "comando",
+  "tipo_dato": "cadena",
+  "valor": "Set-ItemProperty -Path 'HKCU:\\Control Panel\\Desktop' -Name MenuShowDelay -Value '0'"
+}

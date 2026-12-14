@@ -1,0 +1,96 @@
+{
+  "accion": "establecer_valor",
+  "alcance": "usuario",
+  "alcance_regla": "ALC-REG-HKCU",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "reiniciar_explorer",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "reg-4d803f41ee70a8be",
+  "objetivo": {
+    "colmena": "HKCU",
+    "nombre": "Settings",
+    "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3",
+    "vista": "nativa"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "config/tweaks.json",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 500,
+        "hasta": 500
+      },
+      "opcion": "ejemplo binario",
+      "proyecto": "winutil",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.reg-4d803f41ee70a8be.descripcion",
+    "titulo": "atomo.reg-4d803f41ee70a8be.titulo"
+  },
+  "tipo": "registro",
+  "tipo_dato": "REG_BINARY",
+  "valor": "30000000feffffff"
+}

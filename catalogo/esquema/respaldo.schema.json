@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optimizer-rebuild.invalid/esquema/respaldo.schema.json",
+  "x-version": "1.0.0",
+  "x-regla": "R-RSP-ESTRUCTURA",
+  "$comment": "Documento respaldo.json de una sesión de aplicación.",
+  "title": "Respaldo",
+  "description": "Registro de escritura anticipada de una sesión de aplicación: por cada átomo, el estado previo capturado antes de tocar nada. Autocontenido: se restaura sin el catálogo y con cualquiera de los dos motores. Vive en <raiz>/<id>/respaldo.json; las copias de archivos, en <raiz>/<id>/archivos/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formato", "version_esquema", "id", "creado_utc", "motor", "catalogo", "entorno", "usuario_destino", "proceso", "estado", "entradas"],
+  "properties": {
+    "formato": {"type": "string", "const": "respaldo", "description": "Marca de tipo de documento."},
+    "version_esquema": {"$ref": "comun.schema.json#/$defs/version_semver", "description": "Versión del esquema de respaldo. Un motor restaura cualquier respaldo con la misma versión MAYOR."},
+    "id": {"x-regla": "R-RSP-ID", "$comment": "UUID en minúscula.", "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", "description": "UUID del respaldo; es también el nombre de su carpeta."},
+    "creado_utc": {"$ref": "comun.schema.json#/$defs/momento_utc", "description": "Cuándo se creó."},
+    "motor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementacion", "version"],
+      "description": "Motor que lo escribió.",
+      "properties": {
+        "implementacion": {"type": "string", "enum": ["powershell", "csharp"], "description": "Implementación del motor."},
+        "version": {"$ref": "comun.schema.json#/$defs/version_semver", "description": "Versión del motor."}
+      }
+    },
+    "catalogo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version_esquema", "sha256"],
+      "description": "Catálogo con el que se aplicó (solo informativo: la restauración no lo necesita).",
+      "properties": {
+        "version_esquema": {"$ref": "comun.schema.json#/$defs/version_semver", "description": "Versión del esquema de átomo del catálogo."},
+        "sha256": {"$ref": "comun.schema.json#/$defs/sha256", "description": "Hash del catálogo (ver ARQUITECTURA.md, hash de catálogo)."}
+      }
+    },
+    "entorno": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edition_id", "build", "ubr", "arquitectura"],
+      "description": "Entorno detectado al aplicar.",
+      "properties": {
+        "edition_id": {"type": "string", "minLength": 1, "description": "EditionID leído del registro."},
+        "familia": {"$ref": "comun.schema.json#/$defs/familia_edicion", "description": "Familia según la tabla de ediciones; ausente si el EditionID no está en la tabla."},
+        "build": {"type": "integer", "minimum": 7600, "description": "CurrentBuildNumber."},
+        "ubr": {"type": "integer", "minimum": 0, "description": "UBR (revisión de actualización)."},
+        "arquitectura": {"$ref": "comun.schema.json#/$defs/arquitectura", "description": "Arquitectura del sistema operativo."}
+      }
+    },
+    "usuario_destino": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sid", "nombre"],
+      "description": "Usuario cuyo perfil reciben los átomos de alcance usuario (HKCU se resolvió como HKU\\<sid>).",
+      "properties": {
+        "sid": {"$ref": "comun.schema.json#/$defs/sid", "description": "SID del usuario destino."},
+        "nombre": {"type": "string", "minLength": 1, "description": "Nombre de cuenta DOMINIO\\usuario, solo informativo."}
+      }
+    },
+    "proceso": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sid", "elevado"],
+      "description": "Cuenta y elevación del proceso que aplicó.",
+      "properties": {
+        "sid": {"$ref": "comun.schema.json#/$defs/sid", "description": "SID de la cuenta del proceso."},
+        "elevado": {"type": "boolean", "description": "Si el proceso tenía token elevado."}
+      }
+    },
+    "estado": {"type": "string", "enum": ["en_curso", "completo", "incompleto"], "description": "en_curso: la sesión no terminó (si quedó así, hubo un corte); completo: todas las entradas tienen resultado final; incompleto: se canceló."},
+    "entradas": {"type": "array", "items": {"$ref": "#/$defs/entrada"}, "description": "Una entrada por átomo procesado, con secuencia 1, 2, 3... (R-RSP-SECUENCIA). Se restauran en orden inverso."}
+  },
+  "$defs": {
+    "entrada": {
+      "x-regla": "R-RSP-ENTRADA",
+      "$comment": "Una entrada del registro de escritura anticipada.",
+      "description": "Un átomo procesado. Se escribe con resultado pendiente ANTES de aplicar y se actualiza después.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["secuencia", "id_atomo", "tipo", "accion", "objetivo_resuelto", "estado_previo", "resultado", "momento_utc"],
+      "properties": {
+        "secuencia": {"type": "integer", "minimum": 1, "description": "Orden de aplicación."},
+        "id_atomo": {"$ref": "comun.schema.json#/$defs/id_atomo", "description": "Átomo aplicado."},
+        "tipo": {"$ref": "comun.schema.json#/$defs/tipo_atomo", "description": "Tipo del átomo (copiado para restaurar sin catálogo)."},
+        "accion": {"type": "string", "pattern": "^[a-z_]+$", "description": "Acción del átomo."},
+        "objetivo_resuelto": {"type": "object", "description": "Objetivo del átomo ya resuelto para este equipo: para registro, la colmena real (HKU + sid en vez de HKCU); para archivo, la ruta sin variables. Forma por tipo en las definiciones objetivo_resuelto_*."},
+        "estado_previo": {"type": "object", "description": "Lo que había antes de aplicar. Forma por tipo en las definiciones previo_*."},
+        "resultado": {"type": "string", "enum": ["pendiente", "aplicado", "ya_estaba_aplicado", "fallido", "omitido"], "description": "pendiente: se capturó el estado previo pero no se confirmó la aplicación (la restauración lo trata como aplicado); aplicado; ya_estaba_aplicado: no se tocó nada; fallido; omitido."},
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["codigo", "mensaje"],
+          "description": "Solo con resultado fallido.",
+          "properties": {
+            "codigo": {"type": "string", "pattern": "^[A-Z0-9_]+$", "description": "Código de error estable del motor (lista común en ARQUITECTURA.md)."},
+            "mensaje": {"type": "string", "description": "Mensaje técnico en texto libre, para diagnóstico."}
+          }
+        },
+        "codigo_reversion": {"$ref": "comun.schema.json#/$defs/codigo", "description": "Solo para átomos opacos con estrategia codigo: copia del código de reversión."},
+        "momento_utc": {"$ref": "comun.schema.json#/$defs/momento_utc", "description": "Cuándo se escribió la entrada por última vez."},
+        "reversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["resultado", "momento_utc", "implementacion"],
+          "description": "Se agrega al restaurar la entrada.",
+          "properties": {
+            "resultado": {"type": "string", "enum": ["revertido", "fallido", "no_reversible"], "description": "Resultado de la restauración."},
+            "momento_utc": {"$ref": "comun.schema.json#/$defs/momento_utc", "description": "Cuándo se restauró."},
+            "implementacion": {"type": "string", "enum": ["powershell", "csharp"], "description": "Motor que restauró."}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "x-regla": "R-RSP-ERROR",
+          "$comment": "error si y solo si resultado fallido.",
+          "if": {"required": ["resultado"], "properties": {"resultado": {"const": "fallido"}}},
+          "then": {"required": ["error"]},
+          "else": {"not": {"required": ["error"]}}
+        },
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "registro"}}}, "then": {"properties": {"objetivo_resuelto": {"$ref": "#/$defs/objetivo_resuelto_registro"}, "estado_previo": {"$ref": "#/$defs/previo_registro"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "archivo"}}}, "then": {"properties": {"objetivo_resuelto": {"$ref": "#/$defs/objetivo_resuelto_archivo"}, "estado_previo": {"$ref": "#/$defs/previo_archivo"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "servicio"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_servicio"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "tarea_programada"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_tarea_programada"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "appx"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_appx"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "caracteristica_opcional"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_caracteristica_opcional"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "capacidad"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_capacidad"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "hosts"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_hosts"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "firewall"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_firewall"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "dns"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_dns"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "defender"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_defender"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "energia"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_energia"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "arranque_bcd"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_arranque_bcd"}}}},
+        {"if": {"required": ["tipo"], "properties": {"tipo": {"const": "comando"}}}, "then": {"properties": {"estado_previo": {"$ref": "#/$defs/previo_comando"}}}}
+      ]
+    },
+    "objetivo_resuelto_registro": {
+      "x-regla": "R-RSP-OBJ-REGISTRO",
+      "$comment": "Registro resuelto: HKCU nunca aparece; HKU lleva sid.",
+      "description": "Clave o valor de registro con la colmena real.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colmena", "ruta", "vista"],
+      "properties": {
+        "colmena": {"type": "string", "enum": ["HKLM", "HKU"], "description": "Colmena real; HKCU del átomo se guarda como HKU."},
+        "sid": {"$ref": "comun.schema.json#/$defs/sid", "description": "Con HKU resuelta desde HKCU: SID del usuario destino; la ruta real es HKU\\<sid>\\<ruta>."},
+        "ruta": {"type": "string", "pattern": "^[^\\\\]+(\\\\[^\\\\]+)*$", "description": "Ruta relativa a la colmena (y al sid si lo hay)."},
+        "nombre": {"type": "string", "description": "Nombre del valor; ausente en acciones sobre claves."},
+        "vista": {"type": "string", "enum": ["nativa", "32"], "description": "Vista del registro."}
+      }
+    },
+    "objetivo_resuelto_archivo": {
+      "x-regla": "R-RSP-OBJ-ARCHIVO",
+      "$comment": "Archivo resuelto: ruta absoluta sin variables.",
+      "description": "Archivo o carpeta con la ruta expandida.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruta"],
+      "properties": {
+        "ruta": {"type": "string", "pattern": "^[A-Za-z]:\\\\", "description": "Ruta absoluta expandida."},
+        "patron": {"type": "string", "description": "Patrón, si el átomo lo tenía."},
+        "recursivo": {"type": "boolean", "description": "Recursivo, si el átomo lo tenía."}
+      }
+    },
+    "previo_registro": {
+      "x-regla": "R-RSP-PREVIO-REGISTRO",
+      "$comment": "Valor previo (acciones de valor) o subárbol previo (acciones de clave).",
+      "description": "Estado previo de un valor o clave de registro.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existia"],
+      "properties": {
+        "existia": {"type": "boolean", "description": "Si el valor (o la clave) existía."},
+        "tipo_dato": {"$ref": "comun.schema.json#/$defs/tipo_dato", "description": "Tipo REG_* del valor previo."},
+        "valor": {"description": "Valor previo con la misma codificación que en los átomos."},
+        "arbol": {"$ref": "comun.schema.json#/$defs/arbol_registro", "description": "Para eliminar_clave: el subárbol completo que se borró."}
+      },
+      "dependentRequired": {"valor": ["tipo_dato"], "tipo_dato": ["valor"]},
+      "allOf": [
+        {"$ref": "comun.schema.json#/$defs/coherencia_valor"},
+        {
+          "x-regla": "R-RSP-PREVIO-EXISTIA",
+          "$comment": "Si no existía, no hay valor ni árbol.",
+          "if": {"required": ["existia"], "properties": {"existia": {"const": false}}},
+          "then": {"not": {"anyOf": [{"required": ["valor"]}, {"required": ["arbol"]}]}}
+        }
+      ]
+    },
+    "previo_archivo": {
+      "x-regla": "R-RSP-PREVIO-ARCHIVO",
+      "$comment": "Existencia y copia opcional.",
+      "description": "Estado previo de un archivo o carpeta.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existia"],
+      "properties": {
+        "existia": {"type": "boolean", "description": "Si existía."},
+        "copia": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ruta_relativa", "sha256"],
+          "description": "Copia guardada en la carpeta del respaldo, si el átomo es reversible.",
+          "properties": {
+            "ruta_relativa": {"type": "string", "pattern": "^archivos/[^\\\\:]+$", "description": "Ruta de la copia relativa a la carpeta del respaldo, con barras normales."},
+            "sha256": {"$ref": "comun.schema.json#/$defs/sha256", "description": "Hash del contenido copiado (para un archivo) o del manifiesto (para una carpeta)."}
+          }
+        },
+        "nombre_anterior": {"type": "string", "description": "Para renombrar: nombre original."}
+      }
+    },
+    "previo_servicio": {
+      "x-regla": "R-RSP-PREVIO-SERVICIO",
+      "$comment": "Inicio y ejecución previos; para eliminar, la clave del servicio.",
+      "description": "Estado previo de un servicio.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existia"],
+      "properties": {
+        "existia": {"type": "boolean", "description": "Si el servicio existía."},
+        "inicio": {"type": "string", "enum": ["arranque", "sistema", "automatico", "automatico_retrasado", "manual", "deshabilitado"], "description": "Tipo de inicio previo."},
+        "en_ejecucion": {"type": "boolean", "description": "Si estaba en ejecución."},
+        "clave": {"$ref": "comun.schema.json#/$defs/arbol_registro", "description": "Para eliminar: subárbol HKLM\\SYSTEM\\CurrentControlSet\\Services\\<nombre> completo."},
+        "instancias": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["nombre", "inicio"], "properties": {"nombre": {"type": "string", "description": "Nombre de la instancia por usuario."}, "inicio": {"type": "string", "enum": ["arranque", "sistema", "automatico", "automatico_retrasado", "manual", "deshabilitado"], "description": "Tipo de inicio previo de la instancia."}}}, "description": "Para plantillas por usuario: estado previo de cada instancia."}
+      }
+    },
+    "previo_tarea_programada": {
+      "x-regla": "R-RSP-PREVIO-TAREA",
+      "$comment": "Existencia, habilitación y XML para eliminar.",
+      "description": "Estado previo de una tarea programada.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existia"],
+      "properties": {
+        "existia": {"type": "boolean", "description": "Si la tarea existía."},
+        "habilitada": {"type": "boolean", "description": "Si estaba habilitada."},
+        "xml": {"type": "string", "description": "Para eliminar: exportación XML de la tarea."}
+      }
+    },
+    "previo_appx": {
+      "x-regla": "R-RSP-PREVIO-APPX",
+      "$comment": "Instalación y aprovisionamiento previos.",
+      "description": "Estado previo de un paquete appx.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instalado", "aprovisionado"],
+      "properties": {
+        "instalado": {"type": "boolean", "description": "Si estaba instalado en el ámbito del átomo."},
+        "aprovisionado": {"type": "boolean", "description": "Si estaba aprovisionado en la imagen."},
+        "nombre_completo": {"type": "string", "description": "PackageFullName previo, para reinstalar si hay fuente."}
+      }
+    },
+    "previo_caracteristica_opcional": {
+      "x-regla": "R-RSP-PREVIO-OPT",
+      "$comment": "Estado DISM previo.",
+      "description": "Estado previo de una característica opcional.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estado"],
+      "properties": {"estado": {"type": "string", "enum": ["habilitada", "deshabilitada", "deshabilitada_sin_carga", "no_existe"], "description": "Estado DISM previo."}}
+    },
+    "previo_capacidad": {
+      "x-regla": "R-RSP-PREVIO-CAP",
+      "$comment": "Estado previo de la capacidad.",
+      "description": "Estado previo de una capacidad.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estado"],
+      "properties": {"estado": {"type": "string", "enum": ["instalada", "no_presente", "no_existe"], "description": "Estado previo."}}
+    },
+    "previo_hosts": {
+      "x-regla": "R-RSP-PREVIO-HOSTS",
+      "$comment": "Líneas previas del dominio.",
+      "description": "Estado previo del archivo hosts para el dominio.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineas"],
+      "properties": {"lineas": {"type": "array", "items": {"type": "string"}, "description": "Líneas de hosts que mencionaban el dominio antes de aplicar, tal cual."}}
+    },
+    "previo_firewall": {
+      "x-regla": "R-RSP-PREVIO-FIREWALL",
+      "$comment": "Existencia, habilitación y definición previa.",
+      "description": "Estado previo de una regla de firewall.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existia"],
+      "properties": {
+        "existia": {"type": "boolean", "description": "Si la regla existía."},
+        "habilitada": {"type": "boolean", "description": "Si estaba habilitada."},
+        "regla": {"type": "object", "description": "Definición previa, mismo formato que valor de crear_regla."}
+      }
+    },
+    "previo_dns": {
+      "x-regla": "R-RSP-PREVIO-DNS",
+      "$comment": "Servidores previos por adaptador.",
+      "description": "Estado previo del DNS de cada adaptador afectado.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adaptadores"],
+      "properties": {
+        "adaptadores": {
+          "type": "array",
+          "description": "Un elemento por adaptador tocado.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["guid_interfaz", "origen", "servidores"],
+            "properties": {
+              "guid_interfaz": {"$ref": "comun.schema.json#/$defs/guid", "description": "GUID de la interfaz."},
+              "origen": {"type": "string", "enum": ["dhcp", "estatico"], "description": "De dónde venían los servidores."},
+              "servidores": {"type": "array", "items": {"type": "string"}, "description": "Servidores configurados, en orden."}
+            }
+          }
+        }
+      }
+    },
+    "previo_defender": {
+      "x-regla": "R-RSP-PREVIO-DEFENDER",
+      "$comment": "Valor previo de la preferencia o existencia de la exclusión.",
+      "description": "Estado previo en Defender.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valor": {"description": "Valor previo de la preferencia."},
+        "tipo_dato": {"$ref": "comun.schema.json#/$defs/tipo_dato", "description": "Tipo del valor previo."},
+        "existia": {"type": "boolean", "description": "Para exclusiones: si ya existía."}
+      },
+      "dependentRequired": {"valor": ["tipo_dato"], "tipo_dato": ["valor"]},
+      "allOf": [{"$ref": "comun.schema.json#/$defs/coherencia_valor"}]
+    },
+    "previo_energia": {
+      "x-regla": "R-RSP-PREVIO-ENERGIA",
+      "$comment": "Índice previo o esquema activo previo.",
+      "description": "Estado previo de energía.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "esquema": {"$ref": "comun.schema.json#/$defs/guid", "description": "Esquema sobre el que se escribió (resuelto si el átomo decía activo)."},
+        "valor": {"type": "integer", "minimum": 0, "description": "Índice previo."},
+        "esquema_activo": {"$ref": "comun.schema.json#/$defs/guid", "description": "Para activar_esquema: esquema activo previo."}
+      }
+    },
+    "previo_arranque_bcd": {
+      "x-regla": "R-RSP-PREVIO-BCD",
+      "$comment": "Valor previo del elemento BCD.",
+      "description": "Estado previo de un elemento BCD.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existia"],
+      "properties": {
+        "existia": {"type": "boolean", "description": "Si el elemento estaba definido."},
+        "valor": {"type": "string", "description": "Valor textual previo."}
+      }
+    },
+    "previo_comando": {
+      "x-regla": "R-RSP-PREVIO-COMANDO",
+      "$comment": "Un comando opaco no captura estado.",
+      "description": "Vacío: la reversión de un opaco usa codigo_reversion.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    }
+  }
+}

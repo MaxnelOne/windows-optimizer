@@ -1,0 +1,60 @@
+{
+  "caracteristicas": [
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "pwr-d93a52c042b0246b",
+        "pwr-3faea1a2546eba58"
+      ],
+      "id": "energia.alto-rendimiento",
+      "recomendacion": "avanzada",
+      "tema": "rendimiento",
+      "textos": {
+        "descripcion": "caracteristica.energia.alto-rendimiento.descripcion",
+        "titulo": "caracteristica.energia.alto-rendimiento.titulo"
+      }
+    },
+    {
+      "aplicacion": "los_compatibles",
+      "atomos": [
+        "reg-33a06be211ab3335",
+        "svc-72ff70cfc0a85a15",
+        "tsk-31ab8f1c2998409c"
+      ],
+      "id": "telemetria.minima",
+      "recomendacion": "recomendada",
+      "tema": "privacidad.telemetria",
+      "textos": {
+        "descripcion": "caracteristica.telemetria.minima.descripcion",
+        "titulo": "caracteristica.telemetria.minima.titulo"
+      }
+    }
+  ],
+  "formato": "agrupacion",
+  "temas": [
+    {
+      "id": "privacidad",
+      "orden": 10,
+      "textos": {
+        "titulo": "tema.privacidad.titulo"
+      }
+    },
+    {
+      "id": "rendimiento",
+      "orden": 20,
+      "textos": {
+        "descripcion": "tema.rendimiento.descripcion",
+        "titulo": "tema.rendimiento.titulo"
+      }
+    },
+    {
+      "id": "privacidad.telemetria",
+      "orden": 30,
+      "padre": "privacidad",
+      "textos": {
+        "titulo": "tema.privacidad.telemetria.titulo"
+      }
+    }
+  ],
+  "version_esquema": "1.0.0"
+}

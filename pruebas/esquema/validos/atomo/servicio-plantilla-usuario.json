@@ -1,0 +1,95 @@
+{
+  "accion": "establecer_inicio",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "reiniciar",
+    "riesgo": {
+      "motivo": "atomo.svc-6f553f2230933c6e.riesgo",
+      "nivel": "medio"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "svc-6f553f2230933c6e",
+  "objetivo": {
+    "nombre": "CDPUserSvc",
+    "por_usuario": true
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "src/Configuration/services.yml",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 40,
+        "hasta": 40
+      },
+      "opcion": "CDPUserSvc",
+      "proyecto": "revi-playbook",
+      "spdx": "CC-BY-SA-4.0"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.svc-6f553f2230933c6e.descripcion",
+    "titulo": "atomo.svc-6f553f2230933c6e.titulo"
+  },
+  "tipo": "servicio",
+  "tipo_dato": "cadena",
+  "valor": "deshabilitado"
+}

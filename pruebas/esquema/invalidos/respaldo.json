@@ -1,0 +1,530 @@
+{
+  "casos": [
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "sin-usuario-destino",
+      "espera": [
+        "R-RSP-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/usuario_destino"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "id-no-uuid",
+      "espera": [
+        "R-RSP-ID"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "ABC"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "momento-sin-z",
+      "espera": [
+        "R-COM-MOMENTO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/creado_utc",
+          "value": "2026-12-14 20:00"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "sha256-invalido",
+      "espera": [
+        "R-COM-SHA256"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/catalogo/sha256",
+          "value": "xyz"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "sid-invalido",
+      "espera": [
+        "R-COM-SID"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/usuario_destino/sid",
+          "value": "usuario"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "arquitectura-desconocida",
+      "espera": [
+        "R-REQ-ARQ-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entorno/arquitectura",
+          "value": "ia64"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "resultado-invalido",
+      "espera": [
+        "R-RSP-ENTRADA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/resultado",
+          "value": "quizas"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "fallido-sin-error",
+      "espera": [
+        "R-RSP-ERROR"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/3/error"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "colmena-hkcu-sin-resolver",
+      "espera": [
+        "R-RSP-OBJ-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/objetivo_resuelto/colmena",
+          "value": "HKCU"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "archivo-sin-expandir",
+      "espera": [
+        "R-RSP-OBJ-ARCHIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/3/objetivo_resuelto/ruta",
+          "value": "%SYSTEMROOT%\\x"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "previo-registro-extra",
+      "espera": [
+        "R-RSP-PREVIO-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/estado_previo/extra",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "no-existia-con-valor",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/existia",
+          "value": false
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "arbol-sin-subclaves",
+      "espera": [
+        "R-COM-ARBOL-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/1/estado_previo/arbol/subclaves"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "servicio-inicio-invalido",
+      "espera": [
+        "R-RSP-PREVIO-SERVICIO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/2/estado_previo/inicio",
+          "value": "apagado"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "copia-fuera-de-carpeta",
+      "espera": [
+        "R-RSP-PREVIO-ARCHIVO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/3/estado_previo/copia",
+          "value": {
+            "ruta_relativa": "C:\\x",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "comando-con-estado",
+      "espera": [
+        "R-RSP-PREVIO-COMANDO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/4/estado_previo/salida",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "energia-valor-negativo",
+      "espera": [
+        "R-RSP-PREVIO-ENERGIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/5/estado_previo/valor",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "tarea-previo-invalido",
+      "espera": [
+        "R-RSP-PREVIO-TAREA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": "si"
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "tarea_programada"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "appx-previo-incompleto",
+      "espera": [
+        "R-RSP-PREVIO-APPX"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "instalado": true
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "appx"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "opt-previo-invalido",
+      "espera": [
+        "R-RSP-PREVIO-OPT"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "activa"
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "caracteristica_opcional"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "cap-previo-invalido",
+      "espera": [
+        "R-RSP-PREVIO-CAP"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "quitar",
+            "estado_previo": {
+              "estado": "activa"
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "capacidad"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "hosts-previo-invalido",
+      "espera": [
+        "R-RSP-PREVIO-HOSTS"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "agregar_entrada",
+            "estado_previo": {
+              "lineas": "x"
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "hosts"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "firewall-previo-incompleto",
+      "espera": [
+        "R-RSP-PREVIO-FIREWALL"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "crear_regla",
+            "estado_previo": {},
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "firewall"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "dns-previo-invalido",
+      "espera": [
+        "R-COM-GUID"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "establecer_servidores",
+            "estado_previo": {
+              "adaptadores": [
+                {
+                  "guid_interfaz": "x",
+                  "origen": "dhcp",
+                  "servidores": []
+                }
+              ]
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "dns"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "dns-previo-origen-invalido",
+      "espera": [
+        "R-RSP-PREVIO-DNS"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "establecer_servidores",
+            "estado_previo": {
+              "adaptadores": [
+                {
+                  "guid_interfaz": "2a737441-1930-4402-8d77-b2bebba308a3",
+                  "origen": "manual",
+                  "servidores": []
+                }
+              ]
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "dns"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "defender-previo-extra",
+      "espera": [
+        "R-RSP-PREVIO-DEFENDER"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "establecer_preferencia",
+            "estado_previo": {
+              "otro": 1
+            },
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "defender"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "bcd-previo-incompleto",
+      "espera": [
+        "R-RSP-PREVIO-BCD"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/-",
+          "value": {
+            "accion": "establecer",
+            "estado_previo": {},
+            "id_atomo": "tsk-31ab8f1c2998409c",
+            "momento_utc": "2026-12-14T20:00:07Z",
+            "objetivo_resuelto": {},
+            "resultado": "aplicado",
+            "secuencia": 7,
+            "tipo": "arranque_bcd"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "secuencia-con-hueco",
+      "espera": [
+        "R-RSP-SECUENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/secuencia",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "sid-distinto-del-destino",
+      "espera": [
+        "R-RSP-HKU-SID"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/objetivo_resuelto/sid",
+          "value": "S-1-5-21-1-2-3-1002"
+        }
+      ]
+    }
+  ],
+  "clase": "respaldo",
+  "formato": "casos-invalidos"
+}

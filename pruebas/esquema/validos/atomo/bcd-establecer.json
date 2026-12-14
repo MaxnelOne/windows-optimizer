@@ -1,0 +1,113 @@
+{
+  "accion": "establecer",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "reiniciar",
+    "riesgo": {
+      "motivo": "atomo.bcd-386e745c9aeaed74.riesgo",
+      "nivel": "medio"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "bcd-386e745c9aeaed74",
+  "objetivo": {
+    "elemento": "disabledynamictick",
+    "entrada": "{current}"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "HoneCtrl.bat",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 200,
+        "hasta": 200
+      },
+      "opcion": "disabledynamictick",
+      "proyecto": "honectrl",
+      "spdx": "LicenseRef-Hone-Terms"
+    },
+    {
+      "archivo": "src/Configuration/tweaks/performance/bcd.yml",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 10,
+        "hasta": 10
+      },
+      "opcion": "disabledynamictick",
+      "proyecto": "revi-playbook",
+      "spdx": "CC-BY-SA-4.0"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "manual",
+        "nivel": "inferido",
+        "referencia": "pruebas/esquema: ejemplo de requisito de arquitectura"
+      },
+      "incluye": [
+        "x64",
+        "x86"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.bcd-386e745c9aeaed74.descripcion",
+    "titulo": "atomo.bcd-386e745c9aeaed74.titulo"
+  },
+  "tipo": "arranque_bcd",
+  "tipo_dato": "cadena",
+  "valor": "yes"
+}

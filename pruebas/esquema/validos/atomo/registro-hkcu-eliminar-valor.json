@@ -1,0 +1,96 @@
+{
+  "accion": "eliminar_valor",
+  "alcance": "usuario",
+  "alcance_regla": "ALC-REG-HKCU",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "reg-c5070ec6604c4d82",
+  "objetivo": {
+    "colmena": "HKCU",
+    "nombre": "Enabled",
+    "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "vista": "nativa"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 2110,
+        "hasta": 2110
+      },
+      "opcion": "AdvertisingID -Enable",
+      "proyecto": "sophia",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [
+      "reg-7b16d9901565d668"
+    ],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.reg-c5070ec6604c4d82.descripcion",
+    "titulo": "atomo.reg-c5070ec6604c4d82.titulo"
+  },
+  "tipo": "registro"
+}

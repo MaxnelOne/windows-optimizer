@@ -1,0 +1,93 @@
+{
+  "accion": "vaciar_carpeta",
+  "alcance": "usuario",
+  "alcance_regla": "ALC-ARCHIVO-PERFIL",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "no_detectable"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "fil-96a614f31b369bd7",
+  "objetivo": {
+    "patron": "*.tmp",
+    "recursivo": true,
+    "ruta": "%LOCALAPPDATA%\\Temp"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "cleaners/system.xml",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 60,
+        "hasta": 60
+      },
+      "opcion": "system.tmp",
+      "proyecto": "bleachbit",
+      "spdx": "GPL-3.0-or-later"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "ninguna",
+    "motivo": "datos_eliminados",
+    "reversibilidad": "irreversible"
+  },
+  "textos": {
+    "descripcion": "atomo.fil-96a614f31b369bd7.descripcion",
+    "titulo": "atomo.fil-96a614f31b369bd7.titulo"
+  },
+  "tipo": "archivo"
+}

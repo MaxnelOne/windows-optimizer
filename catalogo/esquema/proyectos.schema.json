@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optimizer-rebuild.invalid/esquema/proyectos.schema.json",
+  "x-version": "1.0.0",
+  "x-regla": "R-PRY-ESTRUCTURA",
+  "$comment": "Lista de proyectos fuente.",
+  "title": "Proyectos fuente",
+  "description": "Proyectos de los que se extraen átomos. Los commits fijados viven en fuentes/fuentes.lock.json (fase A2); acá solo la identidad.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formato",
+    "version_esquema",
+    "proyectos"
+  ],
+  "properties": {
+    "formato": {
+      "type": "string",
+      "const": "proyectos",
+      "description": "Marca de tipo de documento."
+    },
+    "version_esquema": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión del esquema con la que se escribió."
+    },
+    "proyectos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/proyecto"
+      },
+      "description": "Proyectos, ordenados por id."
+    }
+  },
+  "$defs": {
+    "proyecto": {
+      "x-regla": "R-PRY-FILA",
+      "$comment": "Un proyecto fuente.",
+      "description": "Un proyecto fuente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "repositorio",
+        "ruta_util"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "comun.schema.json#/$defs/id_simbolico",
+          "description": "Id usado en procedencia.proyecto; igual al id de docs/licencias/fuentes.json (R-PRY-LICENCIAS). 'manual' está reservado y no figura acá."
+        },
+        "repositorio": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "description": "URL del repositorio en GitHub, sin .git."
+        },
+        "ruta_util": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Patrones de sparse-checkout de lo que se usa del repo; ['/'] para todo. Los patrones que empiezan con ! excluyen."
+        }
+      }
+    }
+  }
+}

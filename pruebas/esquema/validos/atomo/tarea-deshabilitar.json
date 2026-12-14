@@ -1,0 +1,92 @@
+{
+  "accion": "deshabilitar",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-TIPO-SISTEMA",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "tsk-31ab8f1c2998409c",
+  "objetivo": {
+    "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+    "nombre": "Microsoft Compatibility Appraiser"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "scripts/disable-telemetry.ps1",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 20,
+        "hasta": 20
+      },
+      "opcion": "Microsoft Compatibility Appraiser",
+      "proyecto": "debloat-windows-10",
+      "spdx": "Beerware"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "textos": {
+    "descripcion": "atomo.tsk-31ab8f1c2998409c.descripcion",
+    "titulo": "atomo.tsk-31ab8f1c2998409c.titulo"
+  },
+  "tipo": "tarea_programada"
+}

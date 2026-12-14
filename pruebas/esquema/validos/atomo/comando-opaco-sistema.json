@@ -1,0 +1,94 @@
+{
+  "accion": "ejecutar",
+  "alcance": "sistema",
+  "alcance_regla": "ALC-MANUAL",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "motivo": "atomo.cmd-380a3431ff2d2460.riesgo",
+      "nivel": "medio"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "no_detectable"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "cmd-380a3431ff2d2460",
+  "objetivo": {
+    "interprete": "cmd"
+  },
+  "portabilidad": "opaco",
+  "procedencia": [
+    {
+      "archivo": "package/Executables/compact.cmd",
+      "clase": "codigo_propio",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 1,
+        "hasta": 1
+      },
+      "opcion": "CompactOS",
+      "proyecto": "atlas",
+      "spdx": "GPL-3.0-only"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "ninguna",
+    "motivo": "sin_codigo_reversion",
+    "reversibilidad": "irreversible"
+  },
+  "textos": {
+    "descripcion": "atomo.cmd-380a3431ff2d2460.descripcion",
+    "titulo": "atomo.cmd-380a3431ff2d2460.titulo"
+  },
+  "tipo": "comando",
+  "tipo_dato": "cadena",
+  "valor": "compact /CompactOS:always"
+}

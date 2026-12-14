@@ -1,0 +1,614 @@
+{
+  "atomos": [
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "alcance_regla": "ALC-REG-MAQUINA",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": {
+          "motivo": "atomo.reg-33a06be211ab3335.riesgo",
+          "nivel": "medio"
+        }
+      },
+      "estado": {
+        "deteccion": {
+          "modo": "derivada"
+        },
+        "predeterminado": {
+          "estado": "no_aplicado",
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "DataCollection.admx#AllowTelemetry"
+          },
+          "objetivo_ausente": true
+        }
+      },
+      "id": "reg-33a06be211ab3335",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowTelemetry",
+        "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "portabilidad": "estructurado",
+      "procedencia": [
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 100,
+            "hasta": 100
+          },
+          "opcion": "registro-hklm-directiva",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "DataCollection.admx#AllowTelemetry supportedOn=windows:SUPPORTED_Windows_10_0"
+          },
+          "maximo": null,
+          "minimo": 10240
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "DataCollection.admx#AllowTelemetry: el nivel 0 solo aplica en Enterprise, Education y Server"
+          },
+          "incluye": [
+            "Education",
+            "Enterprise",
+            "LTSC",
+            "Server"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "textos": {
+        "descripcion": "atomo.reg-33a06be211ab3335.descripcion",
+        "titulo": "atomo.reg-33a06be211ab3335.titulo"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "eliminar_clave",
+      "alcance": "sistema",
+      "alcance_regla": "ALC-REG-MAQUINA",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": {
+          "nivel": "bajo"
+        }
+      },
+      "estado": {
+        "deteccion": {
+          "modo": "derivada"
+        },
+        "predeterminado": {
+          "estado": "desconocido",
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        }
+      },
+      "id": "reg-399b919d9091d0e4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
+        "vista": "nativa"
+      },
+      "portabilidad": "estructurado",
+      "procedencia": [
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 800,
+            "hasta": 800
+          },
+          "opcion": "Remove3DObjects",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "maximo": null,
+          "minimo": null
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "textos": {
+        "descripcion": "atomo.reg-399b919d9091d0e4.descripcion",
+        "titulo": "atomo.reg-399b919d9091d0e4.titulo"
+      },
+      "tipo": "registro"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "alcance_regla": "ALC-REG-HKCU",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": {
+          "nivel": "bajo"
+        }
+      },
+      "estado": {
+        "deteccion": {
+          "modo": "derivada"
+        },
+        "predeterminado": {
+          "estado": "desconocido",
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        }
+      },
+      "id": "reg-4d803f41ee70a8be",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Settings",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3",
+        "vista": "nativa"
+      },
+      "portabilidad": "estructurado",
+      "procedencia": [
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 500,
+            "hasta": 500
+          },
+          "opcion": "ejemplo binario",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "maximo": null,
+          "minimo": null
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "textos": {
+        "descripcion": "atomo.reg-4d803f41ee70a8be.descripcion",
+        "titulo": "atomo.reg-4d803f41ee70a8be.titulo"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_BINARY",
+      "valor": "30000000feffffff"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "alcance_regla": "ALC-REG-HKCU",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": {
+          "nivel": "bajo"
+        }
+      },
+      "estado": {
+        "deteccion": {
+          "modo": "derivada"
+        },
+        "predeterminado": {
+          "estado": "no_aplicado",
+          "evidencia": {
+            "fuente": "manual",
+            "nivel": "inferido",
+            "referencia": "pruebas/esquema: valor ilustrativo"
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1
+        }
+      },
+      "id": "reg-7b16d9901565d668",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "portabilidad": "estructurado",
+      "procedencia": [
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 1200,
+            "hasta": 1200
+          },
+          "opcion": "Disable advertising ID",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 2100,
+            "hasta": 2100
+          },
+          "opcion": "AdvertisingID -Disable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [
+          "reg-c5070ec6604c4d82"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "codigo_proyecto",
+            "nivel": "inferido",
+            "referencia": "sophia:src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:2100"
+          },
+          "maximo": null,
+          "minimo": 10240
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "textos": {
+        "descripcion": "atomo.reg-7b16d9901565d668.descripcion",
+        "titulo": "atomo.reg-7b16d9901565d668.titulo"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "alcance_regla": "ALC-REG-MAQUINA",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": {
+          "nivel": "bajo"
+        }
+      },
+      "estado": {
+        "deteccion": {
+          "modo": "derivada"
+        },
+        "predeterminado": {
+          "estado": "desconocido",
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        }
+      },
+      "id": "reg-99f8072617b5fae9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Shell",
+        "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+        "vista": "32"
+      },
+      "portabilidad": "estructurado",
+      "procedencia": [
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 900,
+            "hasta": 900
+          },
+          "opcion": "ejemplo vista 32",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "maximo": null,
+          "minimo": null
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "textos": {
+        "descripcion": "atomo.reg-99f8072617b5fae9.descripcion",
+        "titulo": "atomo.reg-99f8072617b5fae9.titulo"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "explorer.exe"
+    },
+    {
+      "accion": "eliminar_valor",
+      "alcance": "usuario",
+      "alcance_regla": "ALC-REG-HKCU",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": {
+          "nivel": "bajo"
+        }
+      },
+      "estado": {
+        "deteccion": {
+          "modo": "derivada"
+        },
+        "predeterminado": {
+          "estado": "desconocido",
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        }
+      },
+      "id": "reg-c5070ec6604c4d82",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "portabilidad": "estructurado",
+      "procedencia": [
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "commit": "0123456789abcdef0123456789abcdef01234567",
+          "extractor": {
+            "nombre": "ejemplo",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 2110,
+            "hasta": 2110
+          },
+          "opcion": "AdvertisingID -Enable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [
+          "reg-7b16d9901565d668"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "maximo": null,
+          "minimo": null
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "textos": {
+        "descripcion": "atomo.reg-c5070ec6604c4d82.descripcion",
+        "titulo": "atomo.reg-c5070ec6604c4d82.titulo"
+      },
+      "tipo": "registro"
+    }
+  ],
+  "formato": "lote-atomos",
+  "tipo": "registro",
+  "version_esquema": "1.0.0"
+}

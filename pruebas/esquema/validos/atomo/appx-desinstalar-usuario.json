@@ -1,0 +1,92 @@
+{
+  "accion": "desinstalar",
+  "alcance": "usuario",
+  "alcance_regla": "ALC-APPX-USUARIO",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "nada",
+    "riesgo": {
+      "nivel": "bajo"
+    }
+  },
+  "estado": {
+    "deteccion": {
+      "modo": "derivada"
+    },
+    "predeterminado": {
+      "estado": "desconocido",
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    }
+  },
+  "id": "apx-b3ba00f9595ae829",
+  "objetivo": {
+    "ambito": "usuario",
+    "nombre": "Microsoft.BingNews"
+  },
+  "portabilidad": "estructurado",
+  "procedencia": [
+    {
+      "archivo": "Appslist.txt",
+      "clase": "hecho",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 10,
+        "hasta": 10
+      },
+      "opcion": "Microsoft.BingNews",
+      "proyecto": "win11debloat",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "maximo": null,
+      "minimo": null
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "ninguna",
+    "motivo": "depende_del_entorno",
+    "reversibilidad": "desconocida"
+  },
+  "textos": {
+    "descripcion": "atomo.apx-b3ba00f9595ae829.descripcion",
+    "titulo": "atomo.apx-b3ba00f9595ae829.titulo"
+  },
+  "tipo": "appx"
+}
