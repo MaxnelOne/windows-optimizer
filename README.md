@@ -6,7 +6,7 @@
 irm https://raw.githubusercontent.com/MaxnelOne/windows-optimizer/master/get.ps1 | iex
 ```
 
-> **Versión 0.10.0.** Rehíce el catálogo entero: ahora cada opción es atómica (un solo cambio), sin duplicados y ordenada en categorías (privacidad, seguridad, juegos, navegadores, rendimiento y más). Anda y está probado de punta a punta; queda pulir la parte de "plomería" (asociaciones de archivo y shell) antes de la 1.0 (mirá [Lo que viene](#lo-que-viene)).
+> **Versión 0.11.0.** Catálogo atómico (un cambio por opción, sin duplicados) organizado en dos grandes grupos —**reversibles** e **irreversibles**— y, dentro de cada uno, un **desplegable por característica** (Copilot, Xbox, Office, Windows Update…) con todas sus claves adentro. Anda y está probado de punta a punta; queda sumar sub-desplegables en las características grandes y pulir la "plomería" antes de la 1.0 (mirá [Lo que viene](#lo-que-viene)).
 
 Un solo programa que te muestra, ajuste por ajuste, **cómo está hoy tu Windows** y te deja tocarlo con un interruptor — sin comandos raros, sin "bajá este .exe y rezá", y con respaldo de todo lo que cambiás para poder volver atrás.
 
@@ -185,8 +185,9 @@ No está afiliado ni respaldado por ninguno de esos proyectos ni por Microsoft.
 
 ## Lo que viene
 
-Versión **0.10.0**. Rehíce el catálogo base: cada opción es ahora un cambio atómico, sin repetidos, partido en dos grandes (reversibles / irreversibles) y categorizado. Anda y está probado de punta a punta (Windows 11 y Windows 10 simulado en Sandbox). Lo que falta para la **1.0**:
+Versión **0.11.0**. El catálogo atómico quedó organizado en dos grandes grupos (reversibles / irreversibles) y, dentro de cada uno, un desplegable por característica que junta todas sus claves (todo Copilot junto, todo Xbox junto, etc.). Anda y está probado de punta a punta (Windows 11 y Windows 10 simulado en Sandbox). Lo que falta para la **1.0**:
 
+- **Sub-desplegables dentro de las características grandes:** anidar un nivel más (ej. dentro de "Copilot": botón en la barra, IA en Edge, Recall) en las categorías más pobladas (Interfaz, Seguridad, "Otros").
 - **Repasar a fondo "Sistema / Shell" y "Otros ajustes (revisar)":** la parte de plomería (asociaciones de archivo, menús contextuales, COM) quedó junta en esas dos categorías para mirarla con calma.
 - **Portal de instalación de programas:** instalar apps con `winget` desde la misma interfaz (`catalogo/extras.json` ya trae la lista de WinUtil como base).
 - **2.0 a futuro:** una interfaz gráfica de verdad (en C#).

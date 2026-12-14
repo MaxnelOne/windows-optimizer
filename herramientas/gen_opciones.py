@@ -101,7 +101,7 @@ for (ruta, nombre), ks in porclave.items():
 CATS = [
  ('Copilot / IA', r'copilot|windowsai|wsaifabric|recall|aidataanalysis|clicktodo|chatbot|bingchat|ai\.?agent|generativeai|cocreator|imagecreator|windowsnotepad'),
  ('Navegadores', r'\\edge|msedge|microsoftedge|google\\chrome|chromehtml|\\mozilla|firefox|bravesoftware|\\opera|vivaldi|\\chromium'),
- ('Juegos', r'gameconfigstore|gamedvr|gamebar|game_bar|gamemode|xbox|gamingservices|gamepanel'),
+ ('Juegos', r'gameconfigstore|gamedvr|gamebar|game_bar|gamemode|xbox|xbl|gamingoverlay|gamingservices|gamepanel'),
  ('Seguridad', r'schannel|cipher|\bssl\b|\btls\b|dtls|\brc2\b|\brc4\b|\bdes\b|\bmd5\b|\bpct\b|diffie|keyexchange|\\protocols\\|enablelua|consentprompt|\blsa\b|credential|smartscreen|defender|mitigation|exploitguard|\buac\b|\basr\b|attacksurface|tamperprotection|wdigest|ntlm|kerberos|bitlocker|applocker|controlledfolder|terminal server|terminal services|remotedesktop|\brdp\b'),
  ('Telemetría', r'telemetry|diagtrack|\bceip\b|\bsqm\b|wersvc|werfault|errorreport|windows error|\bwer\b|feedback|siuf|census|appraiser|compattel|compatappraiser|aeinv|\binventory|autologger|tailored|customerexperience|dmwappush|diagnosticdata|datacollection|allowtelemetry|unifiedtelemetry|\bdps\b|\\wdi\\'),
  ('Publicidad y sugerencias', r'advertis|contentdeliver|subscribedcontent|spotlight|suggest|\btips?\b|consumerfeature|silentinstall|preinstalled|\boobe\b|whatsnew|softlanding|rotatinglock|startupboost|promot|cloudcontent|windowsconsumer'),
@@ -113,7 +113,7 @@ CATS = [
  ('Escritura y voz', r'inputpersonal|handwriting|\bink\b|typing|\bspeech|onlinespeechprivacy|linguistic|textinput|\btipc\b|autocorrect|autocomplete|predict|dictation'),
  ('Red y conexión', r'tcpip|lanmanworkstation|lanmanserver|\bsmb\b|\bndu\b|\bndis\b|netbios|\bipv6\b|dnsclient|sharedaccess|\bics\b|p2p|peerdist|wifisense|wlansvc|hotspot|teredo|\bnla\b'),
  ('Windows Update / entrega', r'windowsupdate|\bwuau|deliveryoptimization|\bdodownload|\bbits\b|\bwsus\b|updateorchestrator|usoclient|preview_?build|insider|flighting|allowbuild'),
- ('Office / Outlook', r'\\office\\|office\\1[0-9]\.0|usenewoutlook|vsto|onenote|officeclicktorun'),
+ ('Office / Outlook', r'\\office\\|office\\1[0-9]\.0|microsoft\.office|\boffice\b|outlook|usenewoutlook|vsto|onenote|officeclicktorun'),
  ('Rendimiento y energía', r'\\power\b|powersettings|powercfg|crashcontrol|session manager\\power|hiberboot|hibernat|\bmmcss\b|systemresponsiveness|prioritycontrol|\bsysmain\b|superfetch|prefetch|largesystemcache|disablepagingexecutive|win32prioritysep|hwschmode|\bhags\b|tdrlevel|tdrdelay|throttling|powerthrottling|faststartup|menushowdelay|visualfx|svchostsplit'),
  ('Dispositivos y drivers', r'device metadata|devicemetadata|driversearching|device installer|deviceinstaller|devicesetup|driverupdate|\bpnp\b|usbstor|autoplay|autorun|deviceguard'),
  ('Almacenamiento y mantenimiento', r'storagesense|systemrestore|\bvss\b|diskcleanup|cleanmgr|fsutil|\bntfs|lastaccess|8dot3|reservedstorage'),
@@ -129,13 +129,38 @@ def blob(k):
     if k[0] in ('reg', 'clave', 'json'): return ' '.join(str(x) for x in k).lower()
     return k[0] + ' ' + ' '.join(str(x) for x in k[1:]).lower()
 
-def categoria(k):
-    if k[0] in ('appx', 'capacidad'): return 'Desinstalaciones (irreversible)'
-    if k[0] in ('servicio', 'tarea'): return 'Servicios y tareas'
+def topic(k):
+    """Característica a la que pertenece el átomo (Copilot, Xbox/Juegos, Office, etc.).
+    Se aplica a TODOS los tipos para que todo lo de un mismo tema quede junto."""
     b = blob(k)
     for n, rx in CATS_RX:
         if rx.search(b): return n
+    if k[0] in ('appx', 'capacidad'): return 'Apps y componentes'
+    if k[0] in ('servicio', 'tarea'): return 'Servicios y tareas'
     return 'Otros ajustes (revisar)'
+
+def seccion_de(k):
+    # dos grupos raíz: lo que se puede revertir y lo que no (desinstalar apps/características)
+    return 'Irreversibles' if k[0] in ('appx', 'capacidad') else 'Reversibles'
+
+def nombre_real(a):
+    """Nombre técnico real del átomo para la hoja (aunque no sea legible): la clave,
+    el servicio o la app de verdad. El significado humano lo da el desplegable padre."""
+    t = a['t']
+    if t == 'reg':
+        segs = [s for s in (a.get('ruta') or '').split('\\') if s]
+        corto = '\\'.join(segs[-2:]) if len(segs) >= 2 else (a.get('ruta') or '')
+        return '%s\\%s = %s' % (corto, a.get('nombre'), a.get('on'))
+    if t == 'clave':
+        segs = [s for s in (a.get('ruta') or '').split('\\') if s]
+        return '[borrar clave] ' + ('\\'.join(segs[-2:]) if segs else '')
+    if t == 'appx': return '[app] ' + str(a.get('nombre'))
+    if t == 'capacidad': return '[capacidad] ' + str(a.get('nombre'))
+    if t == 'servicio': return '[servicio] %s = %s' % (a.get('nombre'), a.get('on'))
+    if t == 'tarea': return '[tarea] ' + str(a.get('ruta'))
+    if t == 'feature': return '[caract. Windows] ' + str(a.get('nombre'))
+    if t == 'json': return '[json] %s:%s = %s' % (a.get('archivo'), a.get('clave'), a.get('on'))
+    return str(a)
 
 def feature(k):
     if k[0] in ('reg', 'clave'):
@@ -156,10 +181,11 @@ for k, r in atoms.items():
     hay_sin_min = any(m is None for m in r['mins']); hay_sin_max = any(m is None for m in r['maxs'])
     oid = k[0] + '_' + hashlib.md5(repr(k).encode()).hexdigest()[:12]
     por_ident_id[k] = oid
-    op = {'id': oid, 'nombre': r['nombre'], 'proyecto': sorted(r['proyectos'])[0],
-          'proyectos_fusion': sorted(r['proyectos']), 'categoria': categoria(k),
-          'desc': r['desc'] or r['nombre'], 'irreversible': k[0] in ('appx', 'capacidad'),
-          'acciones': [r['a']], 'omitido': [], 'fuente': ''}
+    op = {'id': oid, 'nombre': nombre_real(r['a']), 'proyecto': sorted(r['proyectos'])[0],
+          'proyectos_fusion': sorted(r['proyectos']), 'categoria': topic(k), 'seccion': seccion_de(k),
+          'subgrupo': ' / '.join(str(x) for x in feature(k)),
+          'desc': '', 'irreversible': k[0] in ('appx', 'capacidad'),
+          'acciones': [r['a']], 'omitido': [], 'fuente': r['desc'] or r['nombre']}
     if mins and not hay_sin_min: op['min_build'] = min(mins)
     if maxs and not hay_sin_max: op['max_build'] = max(maxs)
     salida.append(op)
@@ -174,12 +200,11 @@ for op in salida:
         if a.get('t') == 'reg' and a.get('on') is not None and not a.get('tipo'):
             a['tipo'] = 'DWord' if _entero(a['on']) else 'String'
 
-# agrupar por (categoría, característica)
+# agrupar por (sección raíz, característica): todo un tema junto en un solo desplegable
 op_by_id = {op['id']: op for op in salida}
 grp = collections.OrderedDict()
 for k, r in atoms.items():
-    key = (categoria(k), feature(k))
-    grp.setdefault(key, []).append(por_ident_id[k])
+    grp.setdefault((seccion_de(k), topic(k)), []).append(por_ident_id[k])
 
 # EXTRAS (utilidades que no vienen del catálogo: WSL, Sandbox, etc.)
 ADV = r'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
@@ -210,31 +235,27 @@ EXTRAS = [
 ]
 for ex in EXTRAS:
     ex.update({'proyecto': 'extras', 'proyectos_fusion': ['extras'], 'categoria': SEC_EXTRAS,
-               'irreversible': False, 'omitido': [], 'fuente': ''})
+               'seccion': 'Reversibles', 'subgrupo': '', 'irreversible': False, 'omitido': [], 'fuente': ''})
     salida.append(ex)
     op_by_id[ex['id']] = ex
-    grp[(SEC_EXTRAS, ('extra', ex['id']))] = [ex['id']]
+    grp.setdefault(('Reversibles', SEC_EXTRAS), []).append(ex['id'])
 
 # ---- 5. orden de secciones y armado final de grupos ----
+# orden de las características dentro de cada sección raíz
 ORDEN = ['Copilot / IA', 'Telemetría', 'Publicidad y sugerencias', 'Búsqueda / Cortana', 'Ubicación y sensores',
          'Permisos de apps', 'Actividad / historial', 'Escritura y voz', 'Sincronización y nube', 'Navegadores',
          'Office / Outlook', 'Windows Update / entrega', 'Red y conexión', 'Juegos', 'Rendimiento y energía',
          'Dispositivos y drivers', 'Almacenamiento y mantenimiento', 'Teclado, mouse y accesibilidad',
          'Interfaz y Explorador', 'Widgets y noticias', 'Seguridad', 'Servicios y tareas', 'Sistema (núcleo)',
-         SEC_EXTRAS, 'Desinstalaciones (irreversible)', 'Sistema / Shell (ver después)', 'Otros ajustes (revisar)']
+         SEC_EXTRAS, 'Apps y componentes', 'Sistema / Shell (ver después)', 'Otros ajustes (revisar)']
 orden_idx = {s: i for i, s in enumerate(ORDEN)}
-
-def repr_op(ids):
-    # la opción más específica (menos acciones ya es 1; usar desc más larga) como título del tema
-    return max((op_by_id[i] for i in ids), key=lambda o: len(o.get('desc') or ''))
+SEC_ORDEN = {'Reversibles': 0, 'Irreversibles': 1}
 
 grupos = []
-items = sorted(grp.items(), key=lambda kv: (orden_idx.get(kv[0][0], 99), titulo_de(repr_op(kv[1])['desc'], repr_op(kv[1])['nombre']).lower()))
-for (sec, feat), ids in items:
-    rep = repr_op(ids)
+items = sorted(grp.items(), key=lambda kv: (SEC_ORDEN.get(kv[0][0], 9), orden_idx.get(kv[0][1], 99)))
+for (sec, tema), ids in items:
     proys = sorted({p for i in ids for p in op_by_id[i].get('proyectos_fusion', [op_by_id[i]['proyecto']])})
-    grupos.append({'id': 'g%04d' % len(grupos), 'seccion': sec,
-                   'titulo': titulo_de(rep['desc'], rep['nombre']),
+    grupos.append({'id': 'g%04d' % len(grupos), 'seccion': sec, 'titulo': tema,
                    'proyectos': proys, 'opciones': list(ids)})
 
 # ---- 6. escribir optimizer.json + embeber en optimizer.ps1 ----
