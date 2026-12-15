@@ -767,6 +767,33 @@
           "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
         }
       ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "EnableClipboardHistory",
+          "ruta": "Software\\Microsoft\\Clipboard"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Credentials"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "La plantilla de Microsoft la limita a Windows 8.1.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableFileSync",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\OneDrive"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -794,7 +821,8 @@
     "Diagnóstico y telemetría",
     "Explorador de archivos",
     "Menú Inicio",
-    "Barra de tareas"
+    "Barra de tareas",
+    "Sincronización y cuenta"
   ],
   "incluir": [
     {
@@ -3692,6 +3720,709 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PreventOnedriveFileSync",
+          "referencia": "SkyDrive.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/DisableOneDriveFileSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableFileSyncNGSC",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\OneDrive",
+      "textos": {
+        "descripcion": "OneDrive no sincroniza ni aparece en el Explorador. No borra archivos ni desinstala el programa. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los archivos que están solo en la nube no se pueden abrir desde este equipo, y las carpetas que OneDrive respaldaba dejan de copiarse. Bajalos antes.",
+        "titulo": "No usar OneDrive en este equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowClipboardHistory",
+          "referencia": "OSPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Experience/AllowClipboardHistory",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "AllowClipboardHistory",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Windows + V no guarda lo que fuiste copiando, para ninguna cuenta. Vale para todas las cuentas del equipo.",
+        "titulo": "Sin historial del portapapeles"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowCrossDeviceClipboard",
+          "referencia": "OSPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Privacy/AllowCrossDeviceClipboard",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "AllowCrossDeviceClipboard",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Lo que copiás acá no se puede pegar en tus otros dispositivos. Vale para todas las cuentas del equipo.",
+        "titulo": "No compartir el portapapeles entre equipos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "NearShareChannelUserAuthzPolicy",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CDP",
+      "textos": {
+        "descripcion": "Apaga Uso compartido en proximidad.",
+        "titulo": "No recibir archivos de equipos cercanos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "IsResumeAllowed",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration",
+      "textos": {
+        "descripcion": "Windows no propone abrir acá lo que tenías abierto en el celular.",
+        "titulo": "No ofrecer seguir lo que hacías en el teléfono"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si cambiás de equipo, tenés que volver a configurarlo todo.",
+        "titulo": "No sincronizar los ajustes de Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si cambiás de equipo, tenés que volver a configurarlo todo.",
+        "titulo": "Impedir que se reactive: los ajustes de Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableCredentialsSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableCredentialsSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableCredentialsSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si se rompe este equipo, perdés las contraseñas que Windows tenía guardadas solo acá.",
+        "titulo": "No sincronizar las contraseñas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableCredentialsSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableCredentialsSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableCredentialsSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si se rompe este equipo, perdés las contraseñas que Windows tenía guardadas solo acá.",
+        "titulo": "Impedir que se reactive: las contraseñas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisablePersonalizationSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisablePersonalizationSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisablePersonalizationSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar la personalización"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisablePersonalizationSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisablePersonalizationSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisablePersonalizationSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: la personalización"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableDesktopThemeSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableDesktopThemeSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableDesktopThemeSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar el tema del escritorio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableDesktopThemeSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableDesktopThemeSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableDesktopThemeSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: el tema del escritorio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableAppSyncSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableAppSyncSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableAppSyncSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar la lista de aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableAppSyncSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableAppSyncSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableAppSyncSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: la lista de aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableApplicationSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableApplicationSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableApplicationSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar los ajustes de las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableApplicationSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableApplicationSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableApplicationSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: los ajustes de las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableStartLayoutSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableStartLayoutSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableStartLayoutSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar el menú Inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableStartLayoutSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableStartLayoutSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableStartLayoutSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: el menú Inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWebBrowserSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Experience/DoNotSyncBrowserSettings",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableWebBrowserSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar el navegador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWebBrowserSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableWebBrowserSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: el navegador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWindowsSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableWindowsSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableWindowsSettingSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Este equipo no manda ni recibe ese grupo de ajustes. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar los demás ajustes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWindowsSettingSync",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableWindowsSettingSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableWindowsSettingSyncUserOverride",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Nadie puede volver a activar ese grupo desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Impedir que se reactive: los demás ajustes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Language",
+      "textos": {
+        "descripcion": "Los idiomas que elegís en tu cuenta quedan solo en este equipo.",
+        "titulo": "No sincronizar el idioma"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableSyncOnPaidNetwork",
+          "referencia": "SettingSync.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_SettingSync/DisableSyncOnPaidNetwork",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableSyncOnPaidNetwork",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+      "textos": {
+        "descripcion": "Los ajustes esperan a una red sin límite de datos. Vale para todas las cuentas del equipo.",
+        "titulo": "No sincronizar con conexiones de uso medido"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
   ],
   "tipo": "registro"

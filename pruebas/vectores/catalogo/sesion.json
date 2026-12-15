@@ -1,6 +1,66 @@
 {
   "adr": "0007",
   "atomos": {
+    "reg-004b804448a0b005": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-004b804448a0b005",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisablePersonalizationSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-00a288ec22c7786e": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -172,6 +232,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-0b3ad5a862f68b8d": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0b3ad5a862f68b8d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWindowsSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-0d47678ed833c3e3": {
       "accion": "establecer_valor",
@@ -521,6 +641,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-179f13fbb249e62b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-179f13fbb249e62b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-1abd4f98db40e5a5": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -809,6 +989,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-28a7f7bbf4c3e20f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-28a7f7bbf4c3e20f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableCredentialsSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-2c6a1d0adb473681": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -925,6 +1165,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-3104369157402d62": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-3104369157402d62",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableAppSyncSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-31ee0c156b4a17bd": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1000,6 +1300,66 @@
         "colmena": "HKLM",
         "nombre": "DisablePCA",
         "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-36b122979379f2b4": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-36b122979379f2b4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableDesktopThemeSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
         "vista": "nativa"
       },
       "relaciones": {
@@ -1465,6 +1825,126 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-467889c7c048b641": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-467889c7c048b641",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableStartLayoutSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    "reg-475f1874f8e875e4": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-475f1874f8e875e4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowClipboardHistory",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-47672954b2b6f174": {
       "accion": "establecer_valor",
@@ -2062,6 +2542,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-5a7f510b7842527a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5a7f510b7842527a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableApplicationSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-5aafa655c83e8d9a": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -2648,6 +3188,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-7041c8d262aa55e4": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-7041c8d262aa55e4",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "IsResumeAllowed",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-726eef72872d247f": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -2901,6 +3497,66 @@
         "conflictos": [
           "reg-c808cf3656af00d9"
         ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-75bd7dae1f4b2ef1": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-75bd7dae1f4b2ef1",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableSyncOnPaidNetwork",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
         "depende_de": []
       },
       "requisitos": {
@@ -4368,6 +5024,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-a588b26b125c5196": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-a588b26b125c5196",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableAppSyncSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-a5d43ce1f457b160": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -4489,6 +5205,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-a9c4ccdfec56a8d0": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-a9c4ccdfec56a8d0",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
     },
     "reg-aa58ea9d7b739878": {
       "accion": "establecer_valor",
@@ -4777,6 +5553,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-b558d7b70d446dec": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-b558d7b70d446dec",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableFileSyncNGSC",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\OneDrive",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-b6a321f65816bdcf": {
       "accion": "establecer_valor",
@@ -5318,6 +6154,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-ce574e8d359af375": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ce574e8d359af375",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "NearShareChannelUserAuthzPolicy",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CDP",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-ce5e79c54b9604ea": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -5545,6 +6437,126 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-d0851cfd2cf5ed3c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-d0851cfd2cf5ed3c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableStartLayoutSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-d64290e81bb32a51": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-d64290e81bb32a51",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWebBrowserSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
     },
     "reg-d79a9ec25f5b95e0": {
       "accion": "establecer_valor",
@@ -5838,6 +6850,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 255
     },
+    "reg-dbc63bb141765ae0": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-dbc63bb141765ae0",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWindowsSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-dbcc0fea57730d3e": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -6010,6 +7082,182 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-e03de717fbf72b2f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-e03de717fbf72b2f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableCredentialsSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    "reg-e298d65e97719b96": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e298d65e97719b96",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Language",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-e3b3b234e3f83d5b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e3b3b234e3f83d5b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowCrossDeviceClipboard",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-e40104c3f6e76cc4": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6137,6 +7385,66 @@
         "colmena": "HKCU",
         "nombre": "AutoGameModeEnabled",
         "ruta": "Software\\Microsoft\\GameBar",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-e8bc44bba08580a3": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e8bc44bba08580a3",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisablePersonalizationSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
         "vista": "nativa"
       },
       "relaciones": {
@@ -6768,6 +8076,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-f8244e1f170c4c1a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f8244e1f170c4c1a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableDesktopThemeSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-f8ca846fba9f4910": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6823,29 +8191,155 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-f8e3827591345426": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f8e3827591345426",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableApplicationSettingSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    "reg-fac48c8a410b200c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-fac48c8a410b200c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWebBrowserSettingSyncUserOverride",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\SettingSync",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
   },
   "casos": [
     {
       "aplica": [
+        "reg-004b804448a0b005",
         "reg-00a288ec22c7786e",
         "reg-047eca31bd25371e",
         "reg-095c19f5c479fb2c",
+        "reg-0b3ad5a862f68b8d",
         "reg-0d47678ed833c3e3",
         "reg-0ed3494383ff16cc",
         "reg-11d5a6e00f3cf787",
         "reg-11fc4b3aa3c96369",
         "reg-15c86ef6b6b9466d",
         "reg-160e4d3c227de64e",
+        "reg-179f13fbb249e62b",
         "reg-1abd4f98db40e5a5",
         "reg-1b66e1483f00f997",
         "reg-1d9068da230966b9",
         "reg-1dfe16aae3c86a30",
         "reg-23cd5bc80a0c0065",
+        "reg-28a7f7bbf4c3e20f",
         "reg-2c6a1d0adb473681",
         "reg-2d1db6f8357b0c4a",
+        "reg-3104369157402d62",
         "reg-31ee0c156b4a17bd",
         "reg-3614294336d84c35",
+        "reg-36b122979379f2b4",
         "reg-3aeaadff7652b61b",
         "reg-3d40cc8d4f8f554e",
         "reg-3f5d8187529dee1f",
@@ -6853,6 +8347,8 @@
         "reg-43820ae7fe04bca8",
         "reg-43c430b78de88531",
         "reg-461d671c04c48585",
+        "reg-467889c7c048b641",
+        "reg-475f1874f8e875e4",
         "reg-47672954b2b6f174",
         "reg-49730132f473db26",
         "reg-4e22db23d672525b",
@@ -6863,6 +8359,7 @@
         "reg-4ef52e42633d73d7",
         "reg-5178d161085e2c96",
         "reg-529f85c03bff6292",
+        "reg-5a7f510b7842527a",
         "reg-5aafa655c83e8d9a",
         "reg-5af8eee3a21639b0",
         "reg-5b2f19fafab8081a",
@@ -6873,11 +8370,13 @@
         "reg-690b345894a58fc8",
         "reg-6930395eeb3aebd6",
         "reg-6f4a47dabef15bca",
+        "reg-7041c8d262aa55e4",
         "reg-726eef72872d247f",
         "reg-72cf5822f9e81bc5",
         "reg-735cf65a32843f26",
         "reg-736d9c532d7d7767",
         "reg-751ca6fd29635d9f",
+        "reg-75bd7dae1f4b2ef1",
         "reg-76016d80952dcb7f",
         "reg-776b6154624c9da1",
         "reg-798dbbdf251e8bb1",
@@ -6902,13 +8401,16 @@
         "reg-9fef2e12c7664d2c",
         "reg-a0539871c23b629d",
         "reg-a3720f5c1e8fb55c",
+        "reg-a588b26b125c5196",
         "reg-a5d43ce1f457b160",
         "reg-a67cf2b0d587b621",
+        "reg-a9c4ccdfec56a8d0",
         "reg-aa58ea9d7b739878",
         "reg-acbac06574e0ebd5",
         "reg-ae687143c0090ae4",
         "reg-b507fed3b670e7dc",
         "reg-b52d89ff38531649",
+        "reg-b558d7b70d446dec",
         "reg-b6a321f65816bdcf",
         "reg-bc7f093c39f64942",
         "reg-bfe89973b77fa1b7",
@@ -6917,21 +8419,29 @@
         "reg-c395a65a0f11beaf",
         "reg-ca0fa49c76e6595c",
         "reg-cc6a2e746b49a3e4",
+        "reg-ce574e8d359af375",
         "reg-ce5e79c54b9604ea",
         "reg-ceb8fa2e35e44d50",
         "reg-cee817213f454dbe",
         "reg-d04cc00bbd37138e",
+        "reg-d0851cfd2cf5ed3c",
+        "reg-d64290e81bb32a51",
         "reg-d79a9ec25f5b95e0",
         "reg-d7c2a9ea8313378a",
         "reg-d9d86953c0756116",
         "reg-da157436aecf5673",
         "reg-dab2bdfd0d81ebcb",
+        "reg-dbc63bb141765ae0",
         "reg-dbcc0fea57730d3e",
         "reg-dcab27f06403901f",
         "reg-df6d25f7707a5d81",
+        "reg-e03de717fbf72b2f",
+        "reg-e298d65e97719b96",
+        "reg-e3b3b234e3f83d5b",
         "reg-e40104c3f6e76cc4",
         "reg-e4b2cf7ae5537601",
         "reg-e569ec3de4cf7ef4",
+        "reg-e8bc44bba08580a3",
         "reg-eecbff5df42cdfc3",
         "reg-efeaa5b8579c1ffc",
         "reg-f29ce0c274adde1c",
@@ -6941,7 +8451,10 @@
         "reg-f74956629eda4d99",
         "reg-f75af47300341c6a",
         "reg-f767dd11d3d508d8",
-        "reg-f8ca846fba9f4910"
+        "reg-f8244e1f170c4c1a",
+        "reg-f8ca846fba9f4910",
+        "reg-f8e3827591345426",
+        "reg-fac48c8a410b200c"
       ],
       "caso": "todo-el-catalogo-sobre-otros-valores",
       "espera": {
@@ -6950,11 +8463,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "01000000",
+                "datos": "00000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 1,
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -6981,6 +8494,32 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -7067,45 +8606,6 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -7171,24 +8671,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
+                "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -7215,6 +8702,32 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -7327,115 +8840,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -7522,6 +8931,84 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -7566,6 +9053,175 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -7912,58 +9568,6 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -7977,11 +9581,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
+                "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 0,
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -8034,136 +9638,6 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -8328,6 +9802,331 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -8419,11 +10218,50 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -8431,6 +10269,81 @@
         ],
         "estado": "completo",
         "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
           {
             "resultado": "revertido"
           },
@@ -8933,13 +10846,105 @@
               "valor": 0
             }
           },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\OneDrive": {
+            "DisableFileSyncNGSC": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics": {
             "EnabledExecution": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
             }
           },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\SettingSync": {
+            "DisableAppSyncSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableAppSyncSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableApplicationSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableApplicationSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableCredentialsSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableCredentialsSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableDesktopThemeSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableDesktopThemeSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisablePersonalizationSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisablePersonalizationSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableStartLayoutSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableStartLayoutSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableSyncOnPaidNetwork": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableWebBrowserSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableWebBrowserSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableWindowsSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableWindowsSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\System": {
+            "AllowClipboardHistory": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "AllowCrossDeviceClipboard": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
             "EnableActivityFeed": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
@@ -9061,6 +11066,12 @@
               "valor": 0
             }
           },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CDP": {
+            "NearShareChannelUserAuthzPolicy": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
           "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager": {
             "OemPreInstalledAppsEnabled": {
               "tipo_dato": "REG_DWORD",
@@ -9103,6 +11114,12 @@
               "valor": 0
             },
             "SubscribedContent-353696Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration": {
+            "IsResumeAllowed": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
             }
@@ -9259,6 +11276,12 @@
             "SearchboxTaskbarMode": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Language": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Start": {
@@ -9481,13 +11504,105 @@
             "valor": 1
           }
         },
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\OneDrive": {
+          "DisableFileSyncNGSC": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        },
         "HKLM\\Software\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics": {
           "EnabledExecution": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
           }
         },
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\SettingSync": {
+          "DisableAppSyncSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableAppSyncSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableApplicationSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableApplicationSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableCredentialsSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableCredentialsSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableDesktopThemeSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableDesktopThemeSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisablePersonalizationSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisablePersonalizationSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableStartLayoutSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableStartLayoutSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableSyncOnPaidNetwork": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableWebBrowserSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableWebBrowserSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableWindowsSettingSync": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DisableWindowsSettingSyncUserOverride": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        },
         "HKLM\\Software\\Policies\\Microsoft\\Windows\\System": {
+          "AllowClipboardHistory": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "AllowCrossDeviceClipboard": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
           "EnableActivityFeed": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
@@ -9609,6 +11724,12 @@
             "valor": 1
           }
         },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CDP": {
+          "NearShareChannelUserAuthzPolicy": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager": {
           "OemPreInstalledAppsEnabled": {
             "tipo_dato": "REG_DWORD",
@@ -9651,6 +11772,12 @@
             "valor": 1
           },
           "SubscribedContent-353696Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration": {
+          "IsResumeAllowed": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
           }
@@ -9809,6 +11936,12 @@
             "valor": 0
           }
         },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Language": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Start": {
           "AllAppsViewMode": {
             "tipo_dato": "REG_DWORD",
@@ -9872,24 +12005,30 @@
     },
     {
       "aplica": [
+        "reg-004b804448a0b005",
         "reg-00a288ec22c7786e",
         "reg-047eca31bd25371e",
         "reg-095c19f5c479fb2c",
+        "reg-0b3ad5a862f68b8d",
         "reg-0d47678ed833c3e3",
         "reg-0ed3494383ff16cc",
         "reg-11d5a6e00f3cf787",
         "reg-11fc4b3aa3c96369",
         "reg-15c86ef6b6b9466d",
         "reg-160e4d3c227de64e",
+        "reg-179f13fbb249e62b",
         "reg-1abd4f98db40e5a5",
         "reg-1b66e1483f00f997",
         "reg-1d9068da230966b9",
         "reg-1dfe16aae3c86a30",
         "reg-23cd5bc80a0c0065",
+        "reg-28a7f7bbf4c3e20f",
         "reg-2c6a1d0adb473681",
         "reg-2d1db6f8357b0c4a",
+        "reg-3104369157402d62",
         "reg-31ee0c156b4a17bd",
         "reg-3614294336d84c35",
+        "reg-36b122979379f2b4",
         "reg-3aeaadff7652b61b",
         "reg-3d40cc8d4f8f554e",
         "reg-3f5d8187529dee1f",
@@ -9897,6 +12036,8 @@
         "reg-43820ae7fe04bca8",
         "reg-43c430b78de88531",
         "reg-461d671c04c48585",
+        "reg-467889c7c048b641",
+        "reg-475f1874f8e875e4",
         "reg-47672954b2b6f174",
         "reg-49730132f473db26",
         "reg-4e22db23d672525b",
@@ -9907,6 +12048,7 @@
         "reg-4ef52e42633d73d7",
         "reg-5178d161085e2c96",
         "reg-529f85c03bff6292",
+        "reg-5a7f510b7842527a",
         "reg-5aafa655c83e8d9a",
         "reg-5af8eee3a21639b0",
         "reg-5b2f19fafab8081a",
@@ -9917,11 +12059,13 @@
         "reg-690b345894a58fc8",
         "reg-6930395eeb3aebd6",
         "reg-6f4a47dabef15bca",
+        "reg-7041c8d262aa55e4",
         "reg-726eef72872d247f",
         "reg-72cf5822f9e81bc5",
         "reg-735cf65a32843f26",
         "reg-736d9c532d7d7767",
         "reg-751ca6fd29635d9f",
+        "reg-75bd7dae1f4b2ef1",
         "reg-76016d80952dcb7f",
         "reg-776b6154624c9da1",
         "reg-798dbbdf251e8bb1",
@@ -9946,13 +12090,16 @@
         "reg-9fef2e12c7664d2c",
         "reg-a0539871c23b629d",
         "reg-a3720f5c1e8fb55c",
+        "reg-a588b26b125c5196",
         "reg-a5d43ce1f457b160",
         "reg-a67cf2b0d587b621",
+        "reg-a9c4ccdfec56a8d0",
         "reg-aa58ea9d7b739878",
         "reg-acbac06574e0ebd5",
         "reg-ae687143c0090ae4",
         "reg-b507fed3b670e7dc",
         "reg-b52d89ff38531649",
+        "reg-b558d7b70d446dec",
         "reg-b6a321f65816bdcf",
         "reg-bc7f093c39f64942",
         "reg-bfe89973b77fa1b7",
@@ -9961,21 +12108,29 @@
         "reg-c395a65a0f11beaf",
         "reg-ca0fa49c76e6595c",
         "reg-cc6a2e746b49a3e4",
+        "reg-ce574e8d359af375",
         "reg-ce5e79c54b9604ea",
         "reg-ceb8fa2e35e44d50",
         "reg-cee817213f454dbe",
         "reg-d04cc00bbd37138e",
+        "reg-d0851cfd2cf5ed3c",
+        "reg-d64290e81bb32a51",
         "reg-d79a9ec25f5b95e0",
         "reg-d7c2a9ea8313378a",
         "reg-d9d86953c0756116",
         "reg-da157436aecf5673",
         "reg-dab2bdfd0d81ebcb",
+        "reg-dbc63bb141765ae0",
         "reg-dbcc0fea57730d3e",
         "reg-dcab27f06403901f",
         "reg-df6d25f7707a5d81",
+        "reg-e03de717fbf72b2f",
+        "reg-e298d65e97719b96",
+        "reg-e3b3b234e3f83d5b",
         "reg-e40104c3f6e76cc4",
         "reg-e4b2cf7ae5537601",
         "reg-e569ec3de4cf7ef4",
+        "reg-e8bc44bba08580a3",
         "reg-eecbff5df42cdfc3",
         "reg-efeaa5b8579c1ffc",
         "reg-f29ce0c274adde1c",
@@ -9985,7 +12140,10 @@
         "reg-f74956629eda4d99",
         "reg-f75af47300341c6a",
         "reg-f767dd11d3d508d8",
-        "reg-f8ca846fba9f4910"
+        "reg-f8244e1f170c4c1a",
+        "reg-f8ca846fba9f4910",
+        "reg-f8e3827591345426",
+        "reg-fac48c8a410b200c"
       ],
       "caso": "todo-el-catalogo-sobre-un-perfil-vacio",
       "espera": {
@@ -10901,10 +13059,285 @@
               "valor_existia": false
             },
             "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
           }
         ],
         "estado": "completo",
         "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
           {
             "resultado": "revertido"
           },
@@ -11407,13 +13840,105 @@
               "valor": 0
             }
           },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\OneDrive": {
+            "DisableFileSyncNGSC": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics": {
             "EnabledExecution": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
             }
           },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\SettingSync": {
+            "DisableAppSyncSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableAppSyncSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableApplicationSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableApplicationSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableCredentialsSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableCredentialsSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableDesktopThemeSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableDesktopThemeSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisablePersonalizationSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisablePersonalizationSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableStartLayoutSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableStartLayoutSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableSyncOnPaidNetwork": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableWebBrowserSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableWebBrowserSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DisableWindowsSettingSync": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            "DisableWindowsSettingSyncUserOverride": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\System": {
+            "AllowClipboardHistory": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "AllowCrossDeviceClipboard": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
             "EnableActivityFeed": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
@@ -11535,6 +14060,12 @@
               "valor": 0
             }
           },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CDP": {
+            "NearShareChannelUserAuthzPolicy": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
           "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager": {
             "OemPreInstalledAppsEnabled": {
               "tipo_dato": "REG_DWORD",
@@ -11577,6 +14108,12 @@
               "valor": 0
             },
             "SubscribedContent-353696Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration": {
+            "IsResumeAllowed": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
             }
@@ -11733,6 +14270,12 @@
             "SearchboxTaskbarMode": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Language": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Start": {
