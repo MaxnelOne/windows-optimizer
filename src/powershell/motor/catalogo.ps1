@@ -103,8 +103,10 @@ function Test-Build($Requisito, $Entorno) {
     }
     $false
 }
-function Get-MotivoPropio($Esquemas, $Atomo, $Entorno, $Opciones, $Deteccion) {
-    if (-not (Test-Entiende $Esquemas $Atomo)) { return 'MOTOR' }
+function Get-MotivoPropio($Esquemas, $Atomo, $Entorno, $Opciones, $Deteccion, $Entiende) {
+    # Validar es lo más lento y no cambia: se hace una vez por átomo
+    if (-not $Entiende.ContainsKey($Atomo.id)) { $Entiende[$Atomo.id] = Test-Entiende $Esquemas $Atomo }
+    if (-not $Entiende[$Atomo.id]) { return 'MOTOR' }
     if (@($Entorno.motor_acciones[$Atomo.tipo]) -cnotcontains $Atomo.accion) { return 'MOTOR' }
     $r = $Atomo.requisitos
     if ($r.ediciones.incluye -cnotcontains '*' -and $r.ediciones.incluye -cnotcontains $Entorno.familia) { return 'EDICION' }
@@ -118,10 +120,10 @@ function Get-MotivoPropio($Esquemas, $Atomo, $Entorno, $Opciones, $Deteccion) {
     if ($Deteccion -ceq 'no_aplicable') { return 'NO_APLICABLE' }
     $null
 }
-# id -> primer motivo por el que se oculta, o $null si se muestra
-function Get-Motivos($Esquemas, $Atomos, $Entorno, $Opciones, $Detecciones) {
+# id -> primer motivo por el que se oculta, o $null si se muestra. Entiende: lo que ya se validó, para no repetirlo
+function Get-Motivos($Esquemas, $Atomos, $Entorno, $Opciones, $Detecciones, $Entiende = @{}) {
     $m = @{}
-    foreach ($a in $Atomos) { $m[$a.id] = Get-MotivoPropio $Esquemas $a $Entorno $Opciones $Detecciones[$a.id] }
+    foreach ($a in $Atomos) { $m[$a.id] = Get-MotivoPropio $Esquemas $a $Entorno $Opciones $Detecciones[$a.id] $Entiende }
     do {
         $cambio = $false
         foreach ($a in $Atomos) {
@@ -143,24 +145,18 @@ function Test-CaracteristicaVisible($Caracteristica, $Motivos) {
 }
 
 # ---------- plan ----------
-function Compare-Peso($A, $B) {
-    for ($i = 0; $i -lt $A.Count; $i++) {
-        if ($A[$i] -is [string]) { $c = [OptimizerRebuild.Texto]::Comparar($A[$i], $B[$i]) } else { $c = $A[$i].CompareTo($B[$i]) }
-        if ($c) { return $c }
-    }
-    0
-}
 # De las características elegidas a @{ orden; arrastrados } o @{ conflictos } (pares de ids)
 function Get-Plan($Seleccion, $Temas, $Caracteristicas, $PorId, $Motivos) {
-    $orden = @{}; foreach ($t in $Temas) { $orden[$t.id] = [long]$t.orden }
-    $peso = @{}
+    # El peso es un texto que ordena igual que (arrastrado, orden del tema, tema, característica, posición, átomo)
+    $s = [string][char]1; $orden = @{}; foreach ($t in $Temas) { $orden[$t.id] = ([long]$t.orden).ToString('d12') }
+    $elegidas = New-Conjunto $Seleccion; $peso = @{}
     foreach ($c in $Caracteristicas) {
-        if ($Seleccion -cnotcontains $c.id -or -not (Test-CaracteristicaVisible $c $Motivos)) { continue }
+        if (-not $elegidas.Contains($c.id) -or -not (Test-CaracteristicaVisible $c $Motivos)) { continue }
         for ($i = 0; $i -lt $c.atomos.Count; $i++) {
             $x = $c.atomos[$i]
             if (-not $Motivos.ContainsKey($x) -or $Motivos[$x]) { continue }
-            $k = @([long]0, $orden[$c.tema], $c.tema, $c.id, [long]$i, $x)
-            if (-not $peso[$x] -or (Compare-Peso $k $peso[$x]) -lt 0) { $peso[$x] = $k }
+            $k = [string]::Join($s, @('0', $orden[$c.tema], $c.tema, $c.id, $i.ToString('d6'), $x))
+            if (-not $peso[$x] -or [OptimizerRebuild.Texto]::Comparar($k, $peso[$x]) -lt 0) { $peso[$x] = $k }
         }
     }
     # Las dependencias se agregan solas, también las indirectas, después de lo elegido
@@ -169,7 +165,7 @@ function Get-Plan($Seleccion, $Temas, $Caracteristicas, $PorId, $Motivos) {
     foreach ($x in @($peso.Keys)) { $pila.Push($x) }
     while ($pila.Count) {
         foreach ($d in $PorId[$pila.Pop()].relaciones.depende_de) {
-            if (-not $peso[$d]) { $peso[$d] = @([long]1, [long]0, '', '', [long]0, $d); $pila.Push($d); $arrastrados += $d }
+            if (-not $peso[$d]) { $peso[$d] = '1' + $s + $d; $pila.Push($d); $arrastrados += $d }
         }
     }
     $pares = @{}
@@ -178,16 +174,20 @@ function Get-Plan($Seleccion, $Temas, $Caracteristicas, $PorId, $Motivos) {
     }
     if ($pares.Count) { return @{ conflictos = @([OptimizerRebuild.Texto]::Ordenar(@($pares.Keys)) | ForEach-Object { , $pares[$_] }) } }
 
-    $salida = @(); $faltan = @{}; foreach ($x in $peso.Keys) { $faltan[$x] = $true }
-    while ($faltan.Count) {
-        $listo = $null
-        foreach ($x in $faltan.Keys) {
-            if (@($PorId[$x].relaciones.depende_de | Where-Object { $faltan[$_] }).Count) { continue }
-            if (-not $listo -or (Compare-Peso $peso[$x] $peso[$listo]) -lt 0) { $listo = $x }
-        }
-        if (-not $listo) { throw 'R-REL-CICLO' }
-        $salida += $listo; $faltan.Remove($listo)
+    # Siempre sale primero el de menor peso entre los que ya tienen sus dependencias
+    $listos = New-Object 'Collections.Generic.SortedDictionary[string,string]' ([StringComparer]::Ordinal); $faltan = @{}; $esperan = @{}
+    foreach ($x in $peso.Keys) {
+        $faltan[$x] = 0; foreach ($d in $PorId[$x].relaciones.depende_de) { $faltan[$x]++; if (-not $esperan[$d]) { $esperan[$d] = @() }; $esperan[$d] += $x }
+        if (-not $faltan[$x]) { $listos[$peso[$x]] = $x }
     }
+    $salida = New-Object Collections.ArrayList
+    while ($listos.Count) {
+        foreach ($k in $listos.Keys) { break }
+        $x = $listos[$k]; [void]$listos.Remove($k); [void]$salida.Add($x)
+        foreach ($y in $esperan[$x]) { $faltan[$y]--; if (-not $faltan[$y]) { $listos[$peso[$y]] = $y } }
+    }
+    if ($salida.Count -ne $peso.Count) { throw 'R-REL-CICLO' }
+    $salida = $salida.ToArray()
     @{ orden = $salida; arrastrados = @([OptimizerRebuild.Texto]::Ordenar([string[]]$arrastrados)) }
 }
 

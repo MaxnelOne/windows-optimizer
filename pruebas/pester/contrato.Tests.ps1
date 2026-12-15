@@ -24,8 +24,8 @@ Describe 'Vectores del contrato y de los átomos reales' {
             $r.total | Should BeGreaterThan 0
         }
     }
-    It 'corren todos: 608, y 6 que no corresponden' {
-        $total.corridos | Should Be 608
+    It 'corren todos: 639, y 6 que no corresponden' {
+        $total.corridos | Should Be 639
         $total.aparte | Should Be 6
     }
 }
@@ -84,7 +84,7 @@ Describe 'Validador de esquemas' {
 
 Describe 'Catálogo' {
     $cat = Open-Catalogo "$Repo\catalogo"
-    It 'se abre y tiene 26 átomos, 23 características y 5 temas' { "$($cat.Atomos.Count) $($cat.Caracteristicas.Count) $($cat.Temas.Count)" | Should BeExactly '26 23 5' }
+    It 'se abre y tiene 26 átomos, 23 características y 6 temas' { "$($cat.Atomos.Count) $($cat.Caracteristicas.Count) $($cat.Temas.Count)" | Should BeExactly '26 23 6' }
     It 'se rechaza si cambia un solo byte de cualquier archivo que usa el motor' {
         $man = $cat.Manifiesto; $b = @{}; foreach ($f in $man.archivos) { $b[$f.ruta] = [IO.File]::ReadAllBytes("$Repo\catalogo\$($f.ruta)") }
         Test-Catalogo $man $b | Should BeExactly 'usar'

@@ -38,6 +38,16 @@ function New-SistemaPrueba($Registro, [string]$UsuarioSid = $Sid) {
         ProcesoSid = $SidProceso; UsuarioDestino = @{ sid = $UsuarioSid; nombre = 'EQUIPO\usuario' }
         Motor = @{ implementacion = 'powershell'; version = '0.1.0' }; Catalogo = @{ version_esquema = '1.0.0'; version_catalogo = '0.1.0'; sha256 = 'a' * 64 } }
 }
+# La lectura de otro proceso (ADR 0016): lo que se escriba desde ahora en una clave 'privada' no lo ve, y una
+# 'sin_independiente' no la puede comparar
+function New-LecturaConFallas($Registro, $Fallas) {
+    if (-not $Fallas) { return New-LecturaDe $Registro }
+    $f = @{}; foreach ($k in $Fallas.Keys) { $f[$k.ToLowerInvariant()] = $Fallas[$k] }
+    $bien = New-LecturaDe $Registro; $windows = New-LecturaDe $Registro.Copiar()
+    $cual = { param($o, $ruta) switch ($f["$($o.colmena)\$ruta".ToLowerInvariant()]) { 'privada' { $windows } 'sin_independiente' { @{ Valores = { @{ codigo = 5 } }; Dato = { @{ codigo = 5 } } } } default { $bien } } }.GetNewClosure()
+    @{ Valores = { param($o, $ruta) & (& $cual $o $ruta).Valores $o $ruta }.GetNewClosure()
+        Dato = { param($o, $tipo) $r = $o.ruta; if ($o.sid) { $r = "$($o.sid)\$r" }; & (& $cual $o $r).Dato $o $tipo }.GetNewClosure() }
+}
 function Get-Volcado($Claves) { (New-RegistroSimulado $Claves).Volcado() }
 function Set-PorFuera($Registro, $Cambios) {
     foreach ($x in @($Cambios)) {
@@ -123,6 +133,7 @@ function Test-VectorIdaYVuelta($c, $at, $doc) {
 function Test-VectorReversionVarias($c, $at, $doc) {
     $reg = New-RegistroSimulado $c.registro; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
     [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }))
+    $s.Afuera = New-LecturaConFallas $reg $c.fallas_al_revertir; $porFuera = ${function:Set-PorFuera}
     $orden = @($c.revierte); $id = $sesion.Respaldos[0].Doc.id; $intentos = @(); $sigue = $true; $marca = $script:Marca; $marca.en = $null
     if ($c.falla_respaldo -is [string]) { $s.Disco.Bloquear("$RaizPrueba\$id\respaldo.json", 'leer') }
     # El motor revierte siempre de la última a la primera: un orden que sube son varias reversiones seguidas
@@ -132,11 +143,12 @@ function Test-VectorReversionVarias($c, $at, $doc) {
         $avanza = {
             param($evento, $datos)
             $marca.en = $datos.entrada.secuencia - 1
+            if ($c.cambios_antes_de -and $c.cambios_antes_de.en -eq $marca.en) { & $porFuera $s.Registro $c.cambios_antes_de.cambios }
             if ($c.falla_respaldo -is [Collections.IDictionary] -and $c.falla_respaldo.en -eq $marca.en) { $s.Disco.SinLugar = $(if ($c.falla_respaldo.reserva) { 1 } else { 2 }) }
         }.GetNewClosure()
         $cancela = { $c.ContainsKey('cancela') -and $c.cancela -eq $marca.en }.GetNewClosure()
         $r = Invoke-Revertir $s $sesion @(@{ id = $id; secuencias = @($tramo | ForEach-Object { $_ + 1 }) }) $false $avanza $cancela
-        $sigue = -not $r.causa -and -not $r.frenado -and -not $r.cancelado
+        $sigue = -not $r.causa -and -not $r.frenado -and -not $r.sin_confirmar -and -not $r.cancelado
     }
     $s.Disco.Bloquear("$RaizPrueba\$id\respaldo.json", $null)
     $entradas = @(Get-RespaldoEnDisco $s)[0].entradas
@@ -146,6 +158,7 @@ function Test-VectorReversionVarias($c, $at, $doc) {
 }
 function Test-VectorSesion($c, $at, $doc) {
     $reg = New-RegistroSimulado $c.registro $c.fallas; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
+    $s.Afuera = New-LecturaConFallas $reg $c.fallas
     if ($c.falla_respaldo -is [string]) { $s.Disco.SinLugar = 1 }
     $marca = $script:Marca; $marca.en = 'preparar'
     $cancela = { $c.ContainsKey('cancela') -and $c.cancela -ceq $marca.en }.GetNewClosure()
@@ -186,7 +199,7 @@ function Test-VectorDeshecho($c, $at, $doc) {
         if ($e.reversiones) { $x.reversiones = @($e.reversiones | ForEach-Object { @{ resultado = $_ } }) }
         $x
     }
-    (Test-Deshecho $at[$c.atomo].id (Resolve-Objetivo $at[$c.atomo] $c.usuario_destino) $entradas $c.deteccion), $c.espera
+    (Test-Deshecho $at[$c.atomo].id (Resolve-Objetivo $at[$c.atomo] $c.usuario_destino) (Get-UltimosCambios $entradas) $c.deteccion), $c.espera
 }
 function Test-VectorApertura($c, $at, $doc) {
     if (-not $c.ContainsKey('manifiesto')) { return $(if (Test-VersionAdmitida $c.respaldo_version_esquema) { 'usar' } else { 'rechazar' }), $c.espera }
@@ -218,6 +231,31 @@ function Test-VectorPlan($c, $at, $doc) {
     }
     $o, $c.espera
 }
+function Test-VectorVista($c, $at, $doc) {
+    $s = New-SistemaPrueba (New-RegistroSimulado $c.registro) $c.usuario_destino
+    $otro = $c.registro; if ($c.ContainsKey('registro_independiente')) { $otro = $c.registro_independiente }
+    $s.Afuera = New-LecturaDe (New-RegistroSimulado $otro $c.fallas_independiente)
+    $n = @{}; foreach ($k in $at.Keys) { $n[$at[$k].id] = $k }
+    $r = Compare-Vista $s @($at.Values); $accion = 'seguir'; if ($r.duda) { $accion = 'bloquear'; if ($c.simulacion) { $accion = 'avisar' } }
+    @{ accion = $accion; difieren = @([OptimizerRebuild.Texto]::Ordenar([string[]]@($r.difieren | ForEach-Object { $n[$_] }))); sin_comparar = @([OptimizerRebuild.Texto]::Ordenar([string[]]@($r.sin_comparar | ForEach-Object { $n[$_] }))) }, $c.espera
+}
+function Test-VectorArbol($c, $at, $doc) {
+    $nombre = @{}; $porId = @{}; $det = @{}; foreach ($n in $at.Keys) { $nombre[$at[$n].id] = $n; $porId[$at[$n].id] = $at[$n] }
+    if ($c.detecciones) { foreach ($n in $c.detecciones.Keys) { $det[$at[$n].id] = $c.detecciones[$n] } }
+    $op = @{}; if ($c.opciones) { $op = $c.opciones }
+    $car = foreach ($x in $doc.agrupacion.caracteristicas) { @{ id = $x.id; tema = $x.tema; aplicacion = $x.aplicacion; atomos = @($x.atomos | ForEach-Object { $at[$_].id }) } }
+    $mot = Get-Motivos $Esquemas @($at.Values) $c.entorno $op $det; $a = New-Arbol $doc.agrupacion.temas $car $porId $mot $det
+    if ($c.ContainsKey('toca')) {
+        $r = Switch-Nodo $a $c.toca.clase $c.toca.id $c.marcadas; $p = Get-Plan $r.Marcadas $doc.agrupacion.temas $car $porId $mot
+        return @{ marcadas = @($r.Marcadas); desmarcadas = @($r.Desmarcadas); elegir = @($r.Elegir); plan = @($p.orden | ForEach-Object { $nombre[$_] }) }, $c.espera
+    }
+    $m = New-Conjunto @($c.marcadas | Where-Object { $a.Ven.Contains($_) })
+    $o = @($a.Temas | ForEach-Object { @{ id = $_.id; ocultas = $_.ocultas; nodos = @($_.nodos | ForEach-Object {
+                        $x = @{ clase = $_.clase; id = $_.id; estado = (Get-EstadoNodo $a $_ $m) }
+                        if ($_.clase -cne 'opcion') { $x.visibles = $_.partes.Count; $x.aplicadas = $_.aplicadas; $x.ocultas = $_.ocultas; $x.partes = @($_.partes) }
+                        $x }) } })
+    $o, $c.espera
+}
 function Test-VectorRaiz($c, $at, $doc) {
     $i = $null
     if ($c.ContainsKey('carpeta')) {
@@ -237,7 +275,7 @@ function Test-VectorCarpeta($c, $at, $doc) {
 
 $script:Temas = @{ codificacion = 'Test-VectorCodificacion'; deteccion = 'Test-VectorDeteccion'; ida_y_vuelta = 'Test-VectorIdaYVuelta'; reversion_varias = 'Test-VectorReversionVarias'
     sesion = 'Test-VectorSesion'; espacio = 'Test-VectorEspacio'; reversion_entrada = 'Test-VectorReversionEntrada'; deshecho = 'Test-VectorDeshecho'; apertura = 'Test-VectorApertura'
-    requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
+    vista = 'Test-VectorVista'; arbol = 'Test-VectorArbol'; requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
 
 # Corre un archivo entero: @{ total; mal = textos }
 function Invoke-Vectores([string]$Ruta) {

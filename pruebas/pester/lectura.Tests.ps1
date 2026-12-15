@@ -73,6 +73,11 @@ Describe 'Lectura independiente' {
             foreach ($k in 'ui.bloqueo.lectura_distinta', 'ui.bloqueo.lectura_imposible') { "$k $(Test-Muestra $t $k)" | Should BeExactly "$k $($k -ceq $x[1])" }
         }
     }
+    It 'una clave que el motor no puede leer deja sola a esa opción, sin bloquear el resto' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $a = $tres[2]; $s.Registro.Fallar("HKU\$Sid\$($a.objetivo.ruta)", 'ilegible')
+        $null -eq (Get-LecturaInicial $s $catalogo.Atomos) | Should Be $true
+        (New-App $catalogo $s (Open-Sesion $s) @{}).Detecciones[$a.id] | Should BeExactly 'desconocido'
+    }
     It 'con -Simular solo avisa, y se puede seguir' {
         foreach ($distinta in $true, $false) {
             $s = New-SistemaPrueba (New-RegistroCatalogo); if ($distinta) { $s.Afuera = New-LecturaDe (New-RegistroVacio) }

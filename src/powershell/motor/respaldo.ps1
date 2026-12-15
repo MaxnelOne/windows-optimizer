@@ -253,13 +253,15 @@ function Test-ConRestantes($Respaldo) {
 }
 
 # RF-10: ¿algo de afuera deshizo el átomo? Entradas: las de todos los respaldos, de la más vieja a la más nueva
-function Test-Deshecho([string]$IdAtomo, $Objetivo, $Entradas, [string]$Deteccion) {
-    if ($Deteccion -cne 'no_aplicado') { return $false }
-    $clave = { param($o) [OptimizerRebuild.Texto]::Minusculas([OptimizerRebuild.Json]::Compacto($o)) }
-    $este = & $clave $Objetivo; $u = $null
-    foreach ($e in $Entradas) {
-        if ('ya_estaba_aplicado', 'omitido' -cnotcontains $e.resultado -and $e.objetivo_resuelto -and (& $clave $e.objetivo_resuelto) -ceq $este) { $u = $e }
-    }
+function Get-ClaveObjetivo($Objetivo) { [OptimizerRebuild.Texto]::Minusculas([OptimizerRebuild.Json]::Compacto($Objetivo)) }
+# Objetivo -> la última entrada que lo cambió
+function Get-UltimosCambios($Entradas) {
+    $u = @{}; foreach ($e in $Entradas) { if ($e.objetivo_resuelto -and 'ya_estaba_aplicado', 'omitido' -cnotcontains $e.resultado) { $u[(Get-ClaveObjetivo $e.objetivo_resuelto)] = $e } }
+    $u
+}
+function Test-Deshecho([string]$IdAtomo, $Objetivo, $Ultimos, [string]$Deteccion) {
+    if ($Deteccion -cne 'no_aplicado' -or -not $Ultimos.Count) { return $false }
+    $u = $Ultimos[(Get-ClaveObjetivo $Objetivo)]
     if (-not $u -or $u.resultado -cne 'aplicado' -or $u.id_atomo -cne $IdAtomo) { return $false }
     $i = Get-UltimoIntento $u
     -not ($i -and $i.resultado -ceq 'revertido')

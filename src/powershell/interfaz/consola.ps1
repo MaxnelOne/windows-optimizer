@@ -14,15 +14,15 @@ function Update-Estado($App) {
     $s = $App.Sistema; $sid = ''; if ($s.UsuarioDestino) { $sid = $s.UsuarioDestino.sid }
     $e = $s.Entorno.Clone(); $e.motor_acciones = $script:AccionesMotor; $e.usuario_destino = $sid; $e.proceso = $s.ProcesoSid
     $entradas = @(); $r = @($App.Sesion.Respaldos); for ($i = $r.Count - 1; $i -ge 0; $i--) { $entradas += $r[$i].Doc.entradas }
-    $App.Detecciones = @{}; $App.Deshechos = @{}
+    $App.Detecciones = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
         if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
         $o = Resolve-Objetivo $a $sid
         $App.Detecciones[$a.id] = Get-Deteccion $s.Registro $a $o
-        if (Test-Deshecho $a.id $o $entradas $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
+        if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
-    $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones
+    $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
     $App.Visibles = @($App.Catalogo.Caracteristicas | Where-Object { Test-CaracteristicaVisible $_ $App.Motivos })
     $ids = @($App.Visibles | ForEach-Object { $_.id })
     $App.Eleccion = @($App.Eleccion | Where-Object { $ids -ccontains $_ })

@@ -60,6 +60,17 @@ namespace OptimizerRebuild
         {
             foreach (string r in new List<string>(claves.Keys)) if (r == M(ruta) || Debajo(r, M(ruta))) claves.Remove(r);
         }
+        // Otro registro igual, sin las fallas
+        public RegistroSimulado Copiar()
+        {
+            RegistroSimulado o = new RegistroSimulado();
+            foreach (ClaveSim c in claves.Values)
+            {
+                o.Sembrar(c.Ruta);
+                foreach (KeyValuePair<string, Lectura> v in c.Valores) o.SembrarValor(c.Ruta, c.Nombres[v.Key], v.Value.Tipo, v.Value.Datos);
+            }
+            return o;
+        }
         public string Volcado()
         {
             List<string> l = new List<string>();

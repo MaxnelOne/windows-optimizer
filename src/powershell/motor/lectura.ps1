@@ -134,21 +134,29 @@ function New-SinConfirmar($Duda) {
     @{ resultado = 'fallido'; error = @{ codigo = $c; mensaje = $Duda.detalle }; sin_confirmar = $Duda }
 }
 
-# Al abrir: compara todos los objetivos del catálogo. $null si coinciden; si no, la primera diferencia
-function Get-LecturaInicial($Sistema, $Atomos) {
+# Al abrir: compara los objetivos del catálogo. @{ difieren; sin_comparar; duda }: ids, y la primera duda o $null. Uno que
+# el motor no puede leer no cuenta: solo esa opción queda sin poder aplicarse
+function Compare-Vista($Sistema, $Atomos) {
     $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
+    $r = @{ difieren = @(); sin_comparar = @(); duda = $null }
     foreach ($a in $Atomos) {
         if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
         $o = Resolve-Objetivo $a $sid; if (Test-SinColmena $Sistema.Registro $o) { continue }
         # Dos veces: algo pudo cambiar el valor justo entre una lectura y la otra
         for ($n = 0; $n -lt 2; $n++) {
-            $c = Get-Captura $Sistema.Registro $a.accion $o
-            if ($null -eq $c) { $mal = New-Duda 'imposible' ((Get-RaizRegistro $o) + '\' + $o.ruta) } else { $mal = Test-Afuera $Sistema.Afuera $o $c }
-            if (-not $mal) { break }
+            $mal = $null; $c = Get-Captura $Sistema.Registro $a.accion $o
+            if ($null -eq $c) { break }
+            $mal = Test-Afuera $Sistema.Afuera $o $c; if (-not $mal) { break }
         }
-        if ($mal) { return $mal }
+        if (-not $mal) { continue }
+        if ($mal.como -ceq 'difiere') { $r.difieren += $a.id } else { $r.sin_comparar += $a.id }
+        if (-not $r.duda -or ($r.duda.como -cne 'difiere' -and $mal.como -ceq 'difiere')) { $r.duda = $mal }
+        # Si WMI no anda, no se espera por cada uno
+        if ($r.sin_comparar.Count -ge 3) { break }
     }
+    $r
 }
+function Get-LecturaInicial($Sistema, $Atomos) { (Compare-Vista $Sistema $Atomos).duda }
 # Lo que impide aplicar y revertir hasta volver a abrir el programa
 function Get-BloqueoLectura($Duda) {
     $k = 'ui.bloqueo.lectura_imposible'; if ($Duda.como -ceq 'difiere') { $k = 'ui.bloqueo.lectura_distinta' }
