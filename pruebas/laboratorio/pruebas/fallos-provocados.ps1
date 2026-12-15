@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\..\vm\control.psm1" -Force
 Assert-Laboratorio
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName  # el mismo motor: 5.1 o 7
 $raiz = $env:OPTLAB_SALIDA; $lab = "$env:OPTLAB_REPO\pruebas\laboratorio"
 $e = @("$lab\ensayos\todos.ps1", '-Carpeta', 'pruebas\laboratorio\pruebas\ensayos-falsos', '-Cuales')
 $p = @("$lab\vm\pester.ps1", '-Ruta'); $f = 'pruebas\laboratorio\pruebas\pester-falsos'

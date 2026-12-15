@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\comun.psm1" -Force
 Assert-Laboratorio
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName  # el mismo motor: 5.1 o 7
 $dir = 'C:\OptLab\e2'; [void](New-Item -ItemType Directory $dir -Force)
 & icacls.exe $dir /grant '*S-1-5-32-545:(OI)(CI)M' | Out-Null
 

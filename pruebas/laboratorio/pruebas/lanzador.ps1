@@ -19,7 +19,7 @@ $casos = @(
     @('el script llena la salida', 2, "-Script $p\termina-mal.ps1 -Argumentos `"-Modo salida`" -Cuenta sistema"),
     @('el script no existe', 4, "-Script $p\no-existe.ps1"),
     @('el script esta fuera del repo', 4, '-Script ..\..\..\..\x.ps1'),
-    @('falta el paquete de PowerShell 7', 4, "-Script $p\humo.ps1 -PowerShell7")
+    @('PowerShell 7 (4 si falta el paquete)', $(if (Test-Path "$lab\paquetes\PowerShell-*-win-x64.zip") { 0 } else { 4 }), "-Script $p\humo.ps1 -PowerShell7")
 )
 $bien = 0
 foreach ($c in $casos) {
@@ -27,7 +27,8 @@ foreach ($c in $casos) {
     $x = New-Object Diagnostics.Process
     $x.StartInfo.FileName = $ps; $x.StartInfo.UseShellExecute = $false; $x.StartInfo.RedirectStandardOutput = $true
     $x.StartInfo.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$lab\laboratorio.ps1`" $($c[2])"
-    [void]$x.Start(); $s = $x.StandardOutput.ReadToEnd(); $x.WaitForExit(); $codigo = $x.ExitCode
+    # 3 = otra sesion esta usando el Sandbox, que es uno solo: se espera, hasta una hora
+    for ($v = 0; $v -lt 120; $v++) { [void]$x.Start(); $s = $x.StandardOutput.ReadToEnd(); $x.WaitForExit(); $codigo = $x.ExitCode; if ($codigo -ne 3) { break }; Start-Sleep 30 }
     $i = $s | ConvertFrom-Json
     $ok = $i -and $codigo -eq $c[1] -and $i.vm_cerrada -ne $false; if ($ok) { $bien++ }
     '{0,-5} {1,-36} codigo {2} (esperado {3})  {4,6} s  {5}' -f $(if ($ok) { 'BIEN' } else { 'MAL' }), $c[0], $codigo, $c[1], $i.segundos, $i.mensaje

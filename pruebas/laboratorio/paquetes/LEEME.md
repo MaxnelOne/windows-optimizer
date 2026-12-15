@@ -7,5 +7,5 @@ Los archivos de esta carpeta no se commitean. El lanzador solo acepta los que fi
 |---|---|---|---|
 | `PowerShell-7.7.1-win-x64.zip` | <https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1> | 115.465.936 bytes (110 MiB) | `-PowerShell7` |
 
-El SHA-256 anotado es el que publica GitHub para ese archivo. Todavía no se descargó: **hace falta el OK
-del usuario.** Con el archivo en esta carpeta no hay que hacer nada más.
+El SHA-256 anotado es el que publica GitHub para ese archivo. Descargado el 2026-12-15 con el OK del usuario (P-20) y
+comprobado contra `paquetes.json`. No viaja con el repo: en otra copia hay que ponerlo a mano en esta carpeta.

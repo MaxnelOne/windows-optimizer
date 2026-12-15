@@ -22,7 +22,7 @@ if ($Hijo) {
 }
 
 [void][IO.Directory]::CreateDirectory($e7)
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName  # el mismo motor: 5.1 o 7
 # Lanza el hijo, espera su aviso y lo mata. Devuelve lo que aviso.
 function Stop-EnPaso([string]$que, [string]$dir, [string]$paso, [int]$msExtra = 0) {
     [IO.File]::Delete("$e7\aviso.txt")

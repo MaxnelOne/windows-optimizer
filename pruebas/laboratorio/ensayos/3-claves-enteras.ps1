@@ -79,7 +79,7 @@ $r = Test-Ida $k "$dir\v.hiv" 2
 Add-Dato 'subclave volatil' $(if ($r -like 'distinta: - CLAVE `[Volatil`]*' -and $r -notlike '* ; *') { 'no se guarda y no vuelve; el resto vuelve identico' } else { $r })
 
 # Otro programa con la clave abierta
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName  # el mismo motor: 5.1 o 7
 function Start-Otro([string]$clave) {
     if ([IO.File]::Exists("$dir\abierta.txt")) { [IO.File]::Delete("$dir\abierta.txt") }
     $c = "`$k = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('$($clave.Substring(5))', `$true); [IO.File]::WriteAllText('$dir\abierta.tmp', `"`$(`$null -ne `$k)`"); [IO.File]::Move('$dir\abierta.tmp', '$dir\abierta.txt'); Start-Sleep 600"

@@ -1,7 +1,7 @@
 # Ensayos de escritura en la VM (T-009a, corregidos con T-010)
 
 Contrato 1.0.0, commit `c8e4461`. VM: Windows Sandbox, Windows 11 Enterprise 26100.10251, PowerShell
-5.1.26100.10248, administrador elevado, sin red. Cada ensayo hace el cambio, lo revierte y compara.
+5.1.26100.10248 y 7.7.1, administrador elevado, sin red. Cada ensayo hace el cambio, lo revierte y compara.
 
 ## Resumen
 
@@ -31,11 +31,12 @@ ensayo, y en `*.medidas.json` lo que puede variar de una corrida a otra.
 | Qué | Resultado |
 |---|---|
 | Última corrida completa, con los 7 casos agregados por N-01 | 182/182 casos, 592 s (`010e3775…`). El ensayo 7, el único que cambió, dio igual en dos corridas |
+| Los 8 ensayos en PowerShell 5.1 y en 7.7.1 | 182/182 en cada uno (5.1 `010e3775…`, 728 s; 7 `39c8a5ea…`, 466 s). De 246 casos y datos, 244 iguales; los otros 2 son los bytes que pide el ensayo 6 (H7) |
 | Antes de N-01, dos corridas completas seguidas, cada una en una VM nueva | `resultado.json` idéntico byte a byte (`30dbe2c4…`), 175/175 casos; 573 y 569 s |
 | El control en la PC | se niega en 48/48 procesos: 16 casos en PowerShell 5.1, 5.1 de 32 bits y 7 |
-| El control en la VM | deja pasar 6/6: 3 cuentas en 5.1 y 5.1 de 32 bits. PowerShell 7 en la VM: sin probar, falta el paquete |
-| Códigos de salida del lanzador | 14/14, más "ocupado" y `-Limpiar` después de matar el lanzador |
-| Fallos provocados (`fallos-provocados.ps1`) | 21/21: ensayos con casos fallados, faltantes o cortados, Pester que no corre y un adaptador de red simulado nunca dan `ok` |
+| El control en la VM | deja pasar 6/6: 3 cuentas en 5.1 y 5.1 de 32 bits. Con `-PowerShell7`, 9/9: suma las 3 cuentas en 7 |
+| Códigos de salida del lanzador | 14/14, incluido PowerShell 7, más "ocupado" y `-Limpiar` después de matar el lanzador |
+| Fallos provocados (`fallos-provocados.ps1`) | 21/21 en 5.1 y en 7: ensayos con casos fallados, faltantes o cortados, Pester que no corre y un adaptador de red simulado nunca dan `ok` |
 | La PC, antes y después (`foto-pc.ps1`) | 0 nombres con la marca de los ensayos en el registro legible; 0 cambios en ProgramData, cuentas, tareas, características, inicio, entorno y UAC |
 | Servicios de la PC | 2 cambios ajenos: `WUDFWpdMtp` nuevo y `StiSvc` en automático. Los hizo Windows a las 05:01:59 al conectar un celular por USB (`setupapi.dev.log` y eventos 7045 y 7040) |
 | VM abiertas al terminar | 0 |
@@ -113,6 +114,19 @@ diga qué carpeta borrar.
 - **Dos copias de la misma clave** no son iguales byte a byte: no sirve comparar sus hashes para saber si cambió.
 - **El mutex no siempre avisa del corte.** Si el proceso muere y nadie más lo tenía abierto, Windows lo borra y el
   siguiente lo crea de nuevo, sin "abandonado". Hay que buscar un respaldo `en_curso` **siempre** al abrir.
+
+### H7. PowerShell 5.1 y 7 · para B
+Corregido el ensayo, los 8 terminan igual en los dos. Diferencias encontradas en el camino:
+
+| Qué | 5.1 | 7.7.1 | Qué hacer |
+|---|---|---|---|
+| `'[]' \| ConvertFrom-Json` | lista vacía | **`$null`**, igual que un archivo vacío | mirar el texto antes. Con la regla anterior, en 7 el ensayo **borraba** una carpeta que había que saltear |
+| `[IO.Directory]::GetAccessControl` y `SetAccessControl` | existen | **no existen** | leer con `New-Object Security.AccessControl.DirectorySecurity(ruta, secciones)`; escribir con `[IO.FileSystemAclExtensions]` en 7 |
+| `ConvertTo-Json` | más espacios | más compacto: 20 cambios piden 34.738.660 bytes en vez de 34.757.476 | no comparar entre motores el texto que arma; el contrato pide la forma canónica |
+| adaptadores de red según .NET | 0 | 4 ocultos de Windows, sin equipo detrás, MAC ni IP | no es una red: `humo.ps1` no los cuenta |
+
+Un `catch` que anota "no se pudo" esconde el segundo caso: un método que no existe parece un permiso negado. Pester 3.4.0 corre
+en 7 con las pruebas de este laboratorio.
 
 ## Detalle
 
@@ -212,8 +226,8 @@ tocó el registro en ninguno de los 20.
 
 **Cuidados para B:**
 - `File.Exists` puede decir que no por falta de permiso: hay que mirar la lista de la carpeta (ADR 0007).
-- En PowerShell 5.1 `ConvertFrom-Json` da `$null` con un archivo vacío, que está cortado, y con el texto `null`, que es un JSON
-  completo e ilegible. Hay que mirar el texto antes.
+- `ConvertFrom-Json` da `$null` con un archivo vacío, que está cortado, y con el texto `null`, que es un JSON completo e
+  ilegible; en PowerShell 7, también con `[]`. Hay que mirar antes si el texto está vacío (H7).
 - El ensayo apaga `SeBackupPrivilege` en los 2 casos de la carpeta que no se puede listar, para probar como un programa común.
   Con el privilegio activado no se midió.
 

@@ -7,8 +7,9 @@ $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\..\vm\control.psm1" -Force
 Assert-Laboratorio
 $donde = $PSScriptRoot; if ($Carpeta) { $donde = Join-Path $env:OPTLAB_REPO $Carpeta }
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName  # el mismo motor: 5.1 o 7
 $r = [ordered]@{ resultado = ''; mal = @(); ensayos = @() }
+"Motor: PowerShell $($PSVersionTable.PSVersion)"
 foreach ($n in $Cuales -split ',') {
     $a = @(Get-ChildItem "$donde\$($n.Trim())-*.ps1")
     if ($a.Count -ne 1) { $r.mal += "${n}: hay $($a.Count) ensayos con ese numero"; continue }

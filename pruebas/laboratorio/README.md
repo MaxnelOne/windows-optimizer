@@ -22,7 +22,7 @@ Crea la VM, copia el script, lo corre como administrador, trae los resultados y 
 | `-Cuenta` | `administrador` (por defecto): cuenta local elevada con su `HKU\<SID>` cargado. `sistema`: LocalSystem, 8 s más rápido |
 | `-TiempoLimite` | segundos para todo; 600 por defecto |
 | `-ConRed` | con red. Sin esto, la VM no tiene ningún adaptador |
-| `-PowerShell7` | usa PowerShell 7. Falta el paquete: ver `paquetes/LEEME.md` |
+| `-PowerShell7` | usa PowerShell 7.7.1, también en los procesos que lanzan los ensayos. Necesita el paquete: ver `paquetes/LEEME.md` |
 | `-Limpiar` | solo, sin `-Script`: cierra las VM del laboratorio que quedaron abiertas si se mató el lanzador |
 
 Escribe un JSON por pantalla, y el mismo en `resultados\<fecha>-<script>\laboratorio.json`:
