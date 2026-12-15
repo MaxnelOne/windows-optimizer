@@ -219,7 +219,7 @@ NO_APLICA = [
     ('programa de otro fabricante u Office', r'google|brave|mozilla|piriform|nvidia|visualstudio|vscode|\\office\\|adobe|bluestacks|osu!|vgc\.exe|valorant|\\image file execution options\\(?!sihost)'),
     ('servicio o controlador (versión 0.2)', r'^system\\(currentcontrolset|controlset001)\\services\\'),
     ('menú contextual o asociación de archivos', r'commandstore|\\fileexts|\\foldertypes|fileassociations|^software\\classes|autoplayhandlers|\\openwith'),
-    ('solo Windows 10 o ya retirado', r'cortana|feeds|newsandinterests|peopleband|\\people|moviemaker|internet explorer|microsoftedge\\|mycomputer|hotspots|homegroup|handwritingerror|flyoutmenu|timeline|live tiles|tiledatamodel|ttlautodownload|removaltools|\\fax|windowsinkworkspace|wtds\\featureflags'),
+    ('solo Windows 10 o ya retirado', r'cortana|feeds|newsandinterests\\|peopleband|\\people|moviemaker|internet explorer|microsoftedge\\|mycomputer|hotspots|homegroup|handwritingerror|flyoutmenu|timeline|live tiles|tiledatamodel|ttlautodownload|removaltools|\\fax|windowsinkworkspace|wtds\\featureflags'),
     ('datos o marca del equipo, no un ajuste', r'oeminformation|labconfig|\\oobe|\\run\\|capabilityaccessmanager.*lastused|\\mru|recentdocs|\\runmru|typedurls|typedpaths|policystate|featuremanagement'),
 ]
 GRUPOS = [
@@ -227,10 +227,10 @@ GRUPOS = [
     ('Copilot, Recall e IA', r'copilot|windowsai|recall|\\paint|aifabric|generativeai'),
     ('Microsoft Defender y seguridad de Windows', r'defender|antimalware|smartscreen|deviceguard|\\mrt|apphvsi|wtds|securityhealth|lsa\\runasppl'),
     ('Windows Update y controladores', r'windowsupdate|driversearching|deliveryoptimization|reservemanager|device metadata|\\mobility|uscheduler|osupgrade|previewbuilds|currentversion\\store|windowsstore'),
-    ('Búsqueda', r'windows search|\\search(\\|settings)|bingsearch|search'),
+    ('Búsqueda', r'windows search|\\search(\\|settings)|bingsearch|(?<!resolve)search'),
     ('Widgets', r'\\dsh|taskbarda|widget'),
-    ('Barra de tareas', r'taskbar|taskband|showtaskview|chat|taskmgr'),
-    ('Menú Inicio', r'\\start|start_|startmenu|startlayout|hiderecom|showrecent|showfrequent|nostart'),
+    ('Barra de tareas', r'taskbar|taskband|showtaskview|(?<!consentstore\\)chat|taskmgr|lastactiveclick'),
+    ('Menú Inicio', r'\\start|start_|startmenu|mostusedapps|(?<!disable)startlayout|hiderecom|showrecent|showfrequent|nostart'),
     ('Barra de juegos y grabación', r'gamedvr|gamebar|gameconfigstore|\\xbox'),
     ('Juegos y rendimiento', r'systemprofile|graphicsdrivers|prioritycontrol|memory management|session manager|crashcontrol|directx'),
     ('Energía', r'\\power|hiberboot|hibernat'),

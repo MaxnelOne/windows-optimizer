@@ -184,17 +184,22 @@ function Show-Plan($App) {
     if ($cambian.Count) { $l += Get-LineaRequiere $App @($cambian | ForEach-Object { , @('aplicado', $_.requiere) }) } else { $l += New-Linea $App 'ui.plan.nada' @{} 'Yellow' }
     # Agrupado como en la lista: un título cada vez que cambia el grupo
     $temas = @{}; foreach ($x in $App.Arbol.Visibles) { $c = $App.PorCaracteristica[$x]; foreach ($y in $c.atomos) { if (-not $temas[$y]) { $temas[$y] = $c.tema } } }
+    # Una que se agregó por dependencia va con la que la necesita
+    foreach ($a in $atomos) { foreach ($d in $a.relaciones.depende_de) { if (-not $temas[$d]) { $temas[$d] = $temas[$a.id] } } }
+    # Cada grupo una sola vez, en el orden en que aparece. Esto es solo cómo se ve: se aplica en el orden del plan
+    $por = [ordered]@{}; for ($i = 0; $i -lt $atomos.Count; $i++) { $g = [string]$temas[$atomos[$i].id]; if (-not $por.Contains($g)) { $por[$g] = @() }; $por[$g] += $i }
+    $ver = @($por.Values | ForEach-Object { $_ }); $numero = 0
     $con = 0; foreach ($a in $atomos) { if ((Get-Gravedad $App $a) -gt 1) { $con++ } }
     if ($con) { $l += New-Linea $App 'ui.plan.con_riesgo' @{ n = $con } 'Yellow' }
     $grupo = $null
-    for ($i = 0; $i -lt $previa.Count; $i++) {
-        $e = $previa[$i]; $a = $atomos[$i]
+    foreach ($i in $ver) {
+        $numero++; $e = $previa[$i]; $a = $atomos[$i]
         if ($temas[$a.id] -and $temas[$a.id] -cne $grupo) {
-            $grupo = $temas[$a.id]; $n = 0; while ($i + $n -lt $atomos.Count -and $temas[$atomos[$i + $n].id] -ceq $grupo) { $n++ }
-            if ($i) { $l += @{ t = ''; s = 0 } }
+            $grupo = $temas[$a.id]; $n = $por[$grupo].Count
+            if ($numero -gt 1) { $l += @{ t = ''; s = 0 } }
             $l += New-Linea $App 'ui.plan.grupo' @{ titulo = (Get-Texto $App.Catalogo.Textos "tema.$grupo.titulo"); n = $n } 'White'
         }
-        $l += New-Linea $App 'ui.plan.linea' @{ n = $i + 1; titulo = (Format-Titulo $App $e.id_atomo) } 'Cyan'
+        $l += New-Linea $App 'ui.plan.linea' @{ n = $numero; titulo = (Format-Titulo $App $e.id_atomo) } 'Cyan'
         if ($p.arrastrados -ccontains $e.id_atomo) {
             $por = @($atomos | Where-Object { $_.relaciones.depende_de -ccontains $e.id_atomo })[0]
             $l += New-Linea $App 'ui.plan.arrastrado' @{ titulo = (Format-Titulo $App $por.id) } 'Yellow' 4
@@ -262,7 +267,7 @@ function Show-Respaldos($App) {
                 # Lo que no se puede deshacer se ve igual, aunque no haya nada para marcar
                 if (-not $cambios.Count) { @{ titulo = (Get-Texto $t 'ui.respaldo.solo_irreversible' @{ fecha = (Format-Fecha $r.Doc.creado_utc); cambios = [string]::Join(' | ', [string[]]@($fijos | ForEach-Object { Format-Titulo $App $_.id_atomo })) }) }; continue }
                 @{ id = $r.Doc.id; titulo = (Get-Texto $t 'ui.respaldo.linea' @{ fecha = (Format-Fecha $r.Doc.creado_utc); usuario = $u }); estado = (Get-Texto $t 'ui.respaldo.cambios' @{ n = $cambios.Count })
-                    detalle = @($cambios | ForEach-Object { New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $_.id_atomo) } }) + @($fijos | ForEach-Object { New-Linea $App 'ui.resultado.irreversible' @{ titulo = (Format-Titulo $App $_.id_atomo) } 'Yellow' }) }
+                    detalle = @($fijos | ForEach-Object { New-Linea $App 'ui.resultado.irreversible' @{ titulo = (Format-Titulo $App $_.id_atomo) } 'Yellow' }) + @($cambios | ForEach-Object { New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $_.id_atomo) } }) }
             })
         if (-not $filas.Count) {
             $l = @(New-Linea $App 'ui.aviso.nada_para_revertir'); if ($App.Sistema.Simulado) { $l += New-Linea $App 'ui.simulacion.respaldos' @{} 'Magenta' }
@@ -270,6 +275,8 @@ function Show-Respaldos($App) {
             if ($null -eq $estado.Cursor) { [void](Show-Pagina $App 'ui.titulo.respaldos' $l) }
             return
         }
+        # Tampoco si solo queda lo que no se puede deshacer, que ya se vio
+        if ($null -ne $estado.Cursor -and -not @($filas | Where-Object { $_.id }).Count) { return }
         # El más nuevo viene marcado: casi siempre es el que se busca
         if ($null -eq $estado.Cursor) { $estado.Eleccion = @($filas | ForEach-Object { $_.id } | Where-Object { $_ } | Select-Object -First 1) }
         $ids = @($filas | ForEach-Object { $_.id }); $estado.Eleccion = @($estado.Eleccion | Where-Object { $ids -ccontains $_ })
@@ -381,7 +388,8 @@ function Start-Consola($App) {
 
 # ---------- arranque ----------
 # Lo que el lanzador le pide al equipo, reemplazable en las pruebas
-function New-Arranque([string]$Lanzador) {
+function New-Arranque([string]$Programa, [string]$Catalogo, $Textos) {
+    $orden = ${function:Get-OrdenElevada}; $aviso = Get-Texto $Textos 'ui.elevacion.cambiado'
     @{ EsAdministrador = { Test-Administrador }; Sid = { Get-SidProceso }
         Sistema = { param($catalogo, $sid) New-Sistema $catalogo $sid }
         Bloqueo = { Enter-Bloqueo }
@@ -389,9 +397,11 @@ function New-Arranque([string]$Lanzador) {
         Elevar = {
             param($sid)
             $i = New-Object Diagnostics.ProcessStartInfo
-            # El PowerShell de 64 bits, aunque este sea el de 32
-            $i.FileName = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName -replace '\\SysWOW64\\', '\System32\'
-            $i.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$Lanzador`" -UsuarioDestinoSid $sid"
+            # Siempre el de Windows, que la persona no puede cambiar: PowerShell 7 puede estar en una carpeta suya.
+            # Sysnative es el de 64 bits visto desde uno de 32
+            $de = 'System32'; if ([Environment]::Is64BitOperatingSystem -and -not [Environment]::Is64BitProcess) { $de = 'Sysnative' }
+            $i.FileName = [IO.Path]::Combine([Environment]::GetFolderPath('Windows'), "$de\WindowsPowerShell\v1.0\powershell.exe")
+            $i.Arguments = '-NoProfile -ExecutionPolicy Bypass -Command "' + (& $orden $Programa $Catalogo $sid $aviso) + '"'
             $i.Verb = 'runas'; $i.UseShellExecute = $true
             try { [void][Diagnostics.Process]::Start($i); $true }
             catch {

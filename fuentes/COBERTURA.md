@@ -1,82 +1,813 @@
-# Cobertura de la extracción de registro HKCU (T-006)
+# Cobertura de la extracción de registro (T-006 y T-011)
 
 Generado por `python -I herramientas/pipeline/extraer.py`: no se edita a mano. Lo que se publica, lo que se excluye y
-los textos se deciden en [`decisiones/registro-hkcu.json`](decisiones/registro-hkcu.json). El control de textos
-copiados solo ve frases iguales en el mismo idioma: no detecta traducciones.
+los textos se deciden en [`decisiones/registro.json`](decisiones/registro.json). El control de textos copiados solo
+ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no figura: limpia historiales, no ajusta.
 
 ## Métricas
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 26 |
-| Sobre valores de registro distintos | 25 |
-| Respaldados por 3 proyectos | 22 |
-| Respaldados por 2 proyectos | 3 |
-| Respaldados solo por Microsoft | 1 |
-| Microsoft documenta el cambio exacto (RF-14) | 9 (34 %) |
-| Microsoft documenta la función, no este cambio exacto | 12 (46 %) |
-| Sin documentación de Microsoft | 5 (19 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `d0544b157cb19511390fd75fa53a80982b527d1b5f9633f31f7cf53b7ae5080c` |
+| Átomos | 166 |
+| Sobre valores de registro distintos | 165 |
+| En HKCU / HKLM | 91 / 75 |
+| Respaldados por 2 o más proyectos | 143 |
+| Respaldados por 1 proyecto y Microsoft | 23 |
+| Respaldados solo por Microsoft | 0 |
+| Microsoft documenta el cambio exacto (RF-14) | 90 (54 %) |
+| Microsoft documenta la función, no este cambio exacto | 13 (7 %) |
+| Sin documentación de Microsoft | 63 (37 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `dddccba4cb6a76999edd28631e136618a7563c4a0cf8d318063e5cab17a0b814` |
 
 ## Por fuente (regla R14)
 
-"Valores HKCU" cuenta claves y nombres distintos que la fuente cambia. "Único respaldo" son los átomos que no tienen otro
-proyecto ni el cambio exacto en Microsoft.
+"Valores" cuenta los valores HKCU y HKLM distintos que la fuente cambia y se pudieron leer.
 
-| Fuente | Valores HKCU | En el catálogo | Cobertura | Átomos en los que figura | Único respaldo |
-|---|--:|--:|--:|--:|--:|
-| bloatynosy | 81 | 24 | 29 % | 25 | 0 |
-| win11debloat | 90 | 24 | 26 % | 25 | 0 |
-| winutil | 54 | 21 | 38 % | 22 | 0 |
+| Fuente | Valores | En el catálogo | Átomos en los que figura |
+|---|--:|--:|--:|
+| atlas | 416 | 97 | 97 |
+| bloatynosy | 176 | 58 | 59 |
+| debloat-windows-10 | 162 | 12 | 12 |
+| optimizer | 312 | 77 | 77 |
+| privacy-sexy | 590 | 56 | 56 |
+| revi-playbook | 552 | 97 | 97 |
+| sophia | 111 | 32 | 32 |
+| thisiswin11 | 61 | 32 | 32 |
+| tiny11builder | 55 | 16 | 16 |
+| win11debloat | 248 | 61 | 62 |
+| windows10debloater | 35 | 8 | 8 |
+| winutil | 117 | 28 | 29 |
+| xd-antispy | 50 | 21 | 21 |
 
 ## Átomos
 
 | Id | Qué hace | Objetivo | Dato | Fuentes | Microsoft | Riesgo |
 |---|---|---|---|--:|---|---|
-| `reg-a0539871c23b629d` | Desactivar la aceleración del mouse | `Control Panel\Mouse` → `MouseSpeed` | REG_SZ `0` | 3 | relacionado | bajo |
-| `reg-ca0fa49c76e6595c` | Ocultar Galería del panel del Explorador | `Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-95f9a7d5504107df` | Ocultar Inicio del panel del Explorador | `Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-529f85c03bff6292` | No abrir la barra de juegos con el control | `Software\Microsoft\GameBar` → `UseNexusForGameBarEnabled` | REG_DWORD `0` | 2 | cambio | medio |
-| `reg-e4b2cf7ae5537601` | No aprender de lo que escribís a mano | `Software\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-798dbbdf251e8bb1` | No aprender de lo que escribís con el teclado | `Software\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-76016d80952dcb7f` | No usar tus contactos para las sugerencias de escritura | `Software\Microsoft\InputPersonalization\TrainedDataStore` → `HarvestContacts` | REG_DWORD `0` | 3 | sin respaldo | medio |
-| `reg-5af8eee3a21639b0` | Poner en cero la cantidad de pedidos de opinión | `Software\Microsoft\Siuf\Rules` → `NumberOfSIUFInPeriod` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-2c6a1d0adb473681` | Poner en cero el tiempo entre pedidos de opinión | `Software\Microsoft\Siuf\Rules` → `PeriodInNanoSeconds` | REG_DWORD `0` | 0 | cambio | bajo |
-| `reg-f8ca846fba9f4910` | Desactivar el reconocimiento de voz en línea | `Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` → `HasAccepted` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-7b16d9901565d668` | Desactivar el identificador de publicidad | `Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-b507fed3b670e7dc` | Mostrar los archivos ocultos | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Hidden` | REG_DWORD `1` | 3 | relacionado | bajo |
-| `reg-bc7f093c39f64942` | Mostrar las extensiones de los archivos | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `HideFileExt` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-8ab34d60af0d8aba` | Abrir el Explorador en Este equipo | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LaunchTo` | REG_DWORD `1` | 3 | sin respaldo | bajo |
-| `reg-690b345894a58fc8` | Ocultar el botón Vista de tareas | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowTaskViewButton` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-4ea60cdaabb79f34` | Quitar las sugerencias del menú Inicio | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_IrisRecommendations` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-cee817213f454dbe` | No registrar qué aplicaciones abrís | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackProgs` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-a5d43ce1f457b160` | Alinear a la izquierda los iconos de la barra de tareas | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAl` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-9f0649ad21b19c42` | Agregar Finalizar tarea a la barra de tareas | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings` → `TaskbarEndTask` | REG_DWORD `1` | 3 | relacionado | bajo |
-| `reg-0d47678ed833c3e3` | Desactivar las experiencias personalizadas | `Software\Microsoft\Windows\CurrentVersion\Privacy` → `TailoredExperiencesWithDiagnosticDataEnabled` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-aa58ea9d7b739878` | Desactivar los avisos de las aplicaciones | `Software\Microsoft\Windows\CurrentVersion\PushNotifications` → `ToastEnabled` | REG_DWORD `0` | 3 | sin respaldo | medio |
-| `reg-c808cf3656af00d9` | Ocultar la búsqueda de la barra de tareas | `Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-751ca6fd29635d9f` | Mostrar la búsqueda solo como icono | `Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `1` | 3 | relacionado | bajo |
-| `reg-5b2f19fafab8081a` | Usar el modo oscuro en las aplicaciones | `Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `AppsUseLightTheme` | REG_DWORD `0` | 3 | relacionado | bajo |
-| `reg-1d9068da230966b9` | Desactivar las transparencias | `Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `EnableTransparency` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-85dc7e1b8cc9d506` | Usar el modo oscuro en Windows | `Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `SystemUsesLightTheme` | REG_DWORD `0` | 3 | relacionado | bajo |
+| `reg-a0539871c23b629d` | Desactivar la aceleración del mouse | `HKCU\Control Panel\Mouse` → `MouseSpeed` | REG_SZ `0` | 5 | relacionado | bajo |
+| `reg-ca0fa49c76e6595c` | Ocultar Galería del panel del Explorador | `HKCU\Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-95f9a7d5504107df` | Ocultar Inicio del panel del Explorador | `HKCU\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-e569ec3de4cf7ef4` | Activar el Modo de juego | `HKCU\Software\Microsoft\GameBar` → `AutoGameModeEnabled` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-dcab27f06403901f` | Quitar el aviso inicial de la barra de juegos | `HKCU\Software\Microsoft\GameBar` → `ShowStartupPanel` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-529f85c03bff6292` | No abrir la barra de juegos con el control | `HKCU\Software\Microsoft\GameBar` → `UseNexusForGameBarEnabled` | REG_DWORD `0` | 4 | cambio | medio |
+| `reg-0c9fad9f33cb0fdf` | Sin estadísticas de escritura | `HKCU\Software\Microsoft\Input\Settings` → `InsightsEnabled` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-e4b2cf7ae5537601` | No aprender de lo que escribís a mano | `HKCU\Software\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | REG_DWORD `1` | 8 | cambio | medio |
+| `reg-798dbbdf251e8bb1` | No aprender de lo que escribís con el teclado | `HKCU\Software\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | REG_DWORD `1` | 8 | cambio | medio |
+| `reg-76016d80952dcb7f` | No usar tus contactos para las sugerencias de escritura | `HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore` → `HarvestContacts` | REG_DWORD `0` | 9 | sin respaldo | medio |
+| `reg-5af8eee3a21639b0` | Poner en cero la cantidad de pedidos de opinión | `HKCU\Software\Microsoft\Siuf\Rules` → `NumberOfSIUFInPeriod` | REG_DWORD `0` | 9 | cambio | bajo |
+| `reg-2c6a1d0adb473681` | Poner en cero el tiempo entre pedidos de opinión | `HKCU\Software\Microsoft\Siuf\Rules` → `PeriodInNanoSeconds` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-f8ca846fba9f4910` | Desactivar el reconocimiento de voz en línea | `HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` → `HasAccepted` | REG_DWORD `0` | 8 | cambio | medio |
+| `reg-b9d32afd44a2d3cb` | Sin autocorrección | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableAutocorrection` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-93de9b722cde5c2c` | No poner punto con dos espacios | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableDoubleTapSpace` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-4cbc8a96d58bb53a` | No agregar un espacio tras la sugerencia | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnablePredictionSpaceInsertion` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-2070d93bc4f731e0` | Sin marcar los errores de ortografía | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableSpellchecking` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-4c5e1c835e344623` | No proponer palabras | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableTextPrediction` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-7b16d9901565d668` | Desactivar el identificador de publicidad | `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | REG_DWORD `0` | 12 | relacionado | bajo |
+| `reg-449a738275c3a6a9` | Aplicaciones de la tienda sin segundo plano | `HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications` → `GlobalUserDisabled` | REG_DWORD `1` | 5 | sin respaldo | medio |
+| `reg-eac9e4d1a58a1e8b` | Que las aplicaciones no vean tus datos de movimiento | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-52dd2d2b6edfb3cc` | Que una aplicación no vea datos de las otras | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-716ad1833b149e67` | Que las aplicaciones no vean tu calendario | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-973780b34610d3e5` | Que las aplicaciones no entren a todos tus archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-fdffca957f2a8d55` | Que las aplicaciones no lean tus mensajes | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-e6879862b9b10ba2` | Que las aplicaciones no entren a Documentos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-e64672df1f89951b` | Que las aplicaciones no sepan dónde estás | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-04d87916a3839d15` | Que las aplicaciones no entren a Imágenes | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-a3d5f68efd6fd78d` | Que las aplicaciones no manejen Bluetooth ni wifi | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-b1777aade38b8879` | Que las aplicaciones no vean los datos de tu cuenta | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-c1e10343db3edf0a` | Que las aplicaciones no vean tus tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-544486e6de5a0d85` | Que las aplicaciones no entren a Videos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-ce574e8d359af375` | No recibir archivos de equipos cercanos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP` → `NearShareChannelUserAuthzPolicy` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-11d5a6e00f3cf787` | No agregar las aplicaciones promocionadas del fabricante | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `OemPreInstalledAppsEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
+| `reg-9c50ccb3285dd65a` | No agregar las aplicaciones promocionadas de Microsoft | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `PreInstalledAppsEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
+| `reg-8ce2083801fd4c95` | Quitar los textos sobre la imagen de bloqueo | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `RotatingLockScreenOverlayEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
+| `reg-eecbff5df42cdfc3` | No instalar aplicaciones sugeridas sin avisar | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SilentInstalledAppsEnabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
+| `reg-bfe89973b77fa1b7` | Quitar las ayudas emergentes sobre funciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SoftLandingEnabled` | REG_DWORD `0` | 5 | sin respaldo | bajo |
+| `reg-da157436aecf5673` | No mostrar las novedades después de actualizar | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-310093Enabled` | REG_DWORD `0` | 8 | sin respaldo | bajo |
+| `reg-3f5d8187529dee1f` | Quitar los consejos de la pantalla de bloqueo | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338387Enabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
+| `reg-f5ef0a260740a48e` | Quitar los consejos de Windows | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338389Enabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
+| `reg-ce5e79c54b9604ea` | Quitar las sugerencias de Configuración (1 de 3) | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338393Enabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
+| `reg-735cf65a32843f26` | Quitar las sugerencias de Configuración (2 de 3) | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-353694Enabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
+| `reg-f504bb91336c2ecd` | Quitar las sugerencias de Configuración (3 de 3) | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-353696Enabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
+| `reg-7041c8d262aa55e4` | No ofrecer seguir lo que hacías en el teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration` → `IsResumeAllowed` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-d79a9ec25f5b95e0` | Menú completo con más de 15 archivos elegidos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `MultipleInvokePromptMinimum` | REG_DWORD `100` | 2 | sin respaldo | medio |
+| `reg-3aeaadff7652b61b` | Ocultar las letras de las unidades | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowDriveLettersFirst` | REG_DWORD `2` | 2 | sin respaldo | medio |
+| `reg-d04cc00bbd37138e` | No mostrar las carpetas frecuentes | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowFrequent` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-df6d25f7707a5d81` | No mostrar los archivos recientes | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowRecent` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-72cf5822f9e81bc5` | Sin casillas para seleccionar | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `AutoCheckSelect` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-4e22db23d672525b` | Que agitar una ventana no minimice las demás | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `DisallowShaking` | REG_DWORD `1` | 3 | sin respaldo | bajo |
+| `reg-b507fed3b670e7dc` | Mostrar los archivos ocultos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Hidden` | REG_DWORD `1` | 8 | relacionado | bajo |
+| `reg-bc7f093c39f64942` | Mostrar las extensiones de los archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `HideFileExt` | REG_DWORD `0` | 9 | relacionado | bajo |
+| `reg-31ee0c156b4a17bd` | Un clic abre la última ventana usada | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LastActiveClick` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-8ab34d60af0d8aba` | Abrir el Explorador en Este equipo | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LaunchTo` | REG_DWORD `1` | 7 | sin respaldo | bajo |
+| `reg-e40104c3f6e76cc4` | Quitar los avisos de servicios en la nube del Explorador | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowSyncProviderNotifications` | REG_DWORD `0` | 9 | sin respaldo | medio |
+| `reg-690b345894a58fc8` | Ocultar el botón Vista de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowTaskViewButton` | REG_DWORD `0` | 9 | relacionado | bajo |
+| `reg-6f4a47dabef15bca` | Quitar los avisos de cuenta del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_AccountNotifications` | REG_DWORD `0` | 4 | sin respaldo | medio |
+| `reg-4ea60cdaabb79f34` | Quitar las sugerencias del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_IrisRecommendations` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-6930395eeb3aebd6` | Inicio con más lugar para tus anclados | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_Layout` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-c11ff9275fe8da69` | No mostrar archivos abiertos hace poco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackDocs` | REG_DWORD `0` | 2 | cambio | medio |
+| `reg-cee817213f454dbe` | No registrar qué aplicaciones abrís | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackProgs` | REG_DWORD `0` | 6 | cambio | medio |
+| `reg-a5d43ce1f457b160` | Alinear a la izquierda los iconos de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAl` | REG_DWORD `0` | 7 | relacionado | bajo |
+| `reg-047eca31bd25371e` | Barra de tareas sin animaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAnimations` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-9f0649ad21b19c42` | Agregar Finalizar tarea a la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings` → `TaskbarEndTask` | REG_DWORD `1` | 6 | relacionado | bajo |
+| `reg-0ed3494383ff16cc` | Ver el detalle al copiar archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager` → `EnthusiastMode` | REG_DWORD `1` | 4 | sin respaldo | bajo |
+| `reg-b52d89ff38531649` | Abrir sin espera los programas del inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize` → `StartupDelayInMSec` | REG_DWORD `0` | 2 | sin respaldo | medio |
+| `reg-1b66e1483f00f997` | Desactivar las capturas de la barra de juegos | `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `AppCaptureEnabled` | REG_DWORD `0` | 6 | sin respaldo | medio |
+| `reg-83a30c679523f67f` | Desactivar las notificaciones sugeridas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-3d40cc8d4f8f554e` | No volver a la ubicación original | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `LinkResolveIgnoreLinkInfo` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-f767dd11d3d508d8` | Sin aviso de poco espacio en disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoLowDiskSpaceChecks` | REG_DWORD `1` | 3 | sin respaldo | medio |
+| `reg-15c86ef6b6b9466d` | No recorrer el disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveSearch` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-5178d161085e2c96` | No usar el rastreo de NTFS | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveTrack` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-f29ce0c274adde1c` | Inicio sin la lista de todas las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMorePrograms` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-0d47678ed833c3e3` | Desactivar las experiencias personalizadas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` → `TailoredExperiencesWithDiagnosticDataEnabled` | REG_DWORD `0` | 10 | relacionado | bajo |
+| `reg-aa58ea9d7b739878` | Desactivar los avisos de las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications` → `ToastEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
+| `reg-00a288ec22c7786e` | Quitar los resultados de Bing de la búsqueda | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `BingSearchEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
+| `reg-c808cf3656af00d9` | Ocultar la búsqueda de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `0` | 7 | relacionado | bajo |
+| `reg-751ca6fd29635d9f` | Mostrar la búsqueda solo como icono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `1` | 5 | relacionado | bajo |
+| `reg-e298d65e97719b96` | No sincronizar el idioma | `HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-8d1b1aff3d57b2cd` | Todas las aplicaciones en una lista | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `AllAppsViewMode` | REG_DWORD `2` | 2 | sin respaldo | bajo |
+| `reg-49730132f473db26` | Inicio sin el panel del teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe` → `IsEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-5b2f19fafab8081a` | Usar el modo oscuro en las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `AppsUseLightTheme` | REG_DWORD `0` | 6 | relacionado | bajo |
+| `reg-1d9068da230966b9` | Desactivar las transparencias | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `EnableTransparency` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-85dc7e1b8cc9d506` | Usar el modo oscuro en Windows | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `SystemUsesLightTheme` | REG_DWORD `0` | 5 | relacionado | bajo |
+| `reg-79ec36af2a606158` | No pedir que termines de configurar el equipo | `HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement` → `ScoobeSystemSettingEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
+| `reg-4e50e2efe3f6a987` | No sugerir contenido de otras empresas | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableThirdPartySuggestions` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-cc6a2e746b49a3e4` | Desactivar las sugerencias del cuadro de búsqueda | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | REG_DWORD `1` | 5 | cambio | medio |
+| `reg-736d9c532d7d7767` | Sin globos que presentan funciones | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoBalloonFeatureAdvertisements` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-efeaa5b8579c1ffc` | No ofrecer la tienda para abrir un archivo | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-23cd5bc80a0c0065` | Desactivar la grabación de juegos | `HKCU\System\GameConfigStore` → `GameDVR_Enabled` | REG_DWORD `0` | 10 | sin respaldo | medio |
+| `reg-f568f62be93da675` | Ajustar la indización al modo de energía | `HKLM\Software\Microsoft\Windows Search\Gather\Windows\SystemIndex` → `RespectPowerModes` | REG_DWORD `1` | 2 | sin respaldo | medio |
+| `reg-acbac06574e0ebd5` | Configuración sin ayuda por internet | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `AllowOnlineTips` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-4ef52e42633d73d7` | No ejecutar los archivos autorun | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoAutorun` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-dab2bdfd0d81ebcb` | Desactivar la reproducción automática en todas las unidades | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoDriveTypeAutoRun` | REG_DWORD `255` | 2 | cambio | medio |
+| `reg-40d32ade44cddb43` | No bajar listas de proveedores web | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoWebServices` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-9fef2e12c7664d2c` | Configuración sin la página Inicio | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `SettingsPageVisibility` | REG_SZ `hide:home` | 2 | sin respaldo | medio |
+| `reg-43c430b78de88531` | Desactivar Cocreator en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableCocreator` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-47672954b2b6f174` | Desactivar el borrado generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeErase` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-8139a038ce59d497` | Desactivar el relleno generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeFill` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-9aea14dce1eff7ba` | Desactivar el Creador de imágenes de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableImageCreator` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-dbcc0fea57730d3e` | Desactivar Quitar fondo en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableRemoveBackground` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-1abd4f98db40e5a5` | No mandar muestras de lo que escribís | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\TextInput` → `AllowLinguisticDataCollection` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-937e653bc751f875` | Desactivar los widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `AllowNewsAndInterests` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-a3720f5c1e8fb55c` | Desactivar el tablero de widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsBoard` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsOnLockScreen` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-2a69c174a747bd9f` | No bajar modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
+| `reg-88bf6bb65a71203b` | Fuera del programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-8554cc3cfc1ad42d` | Bloquear sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-4e9bc879df247085` | Desactivar la telemetría de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `AITEnable` | REG_DWORD `0` | 5 | cambio | medio |
+| `reg-88d0f4b0c42f4201` | Desactivar el inventario de programas | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableInventory` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-3614294336d84c35` | Sin el asistente de compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-d9d86953c0756116` | Sin la pestaña Compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePropPage` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-646322d25cd58191` | Desactivar la Grabación de acciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableUAR` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-c29c823c620a8f61` | Que las aplicaciones no se activen con tu voz | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsActivateWithVoice` | REG_DWORD `2` | 1 | cambio | medio |
+| `reg-fe95fd582fc9a96d` | Que las aplicaciones no hablen con dispositivos cercanos | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsSyncWithDevices` | REG_DWORD `2` | 1 | cambio | bajo |
+| `reg-11fc4b3aa3c96369` | Mandar solo los datos de diagnóstico obligatorios | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-942bcd37488e7347` | Que el diagnóstico no use un proxy con contraseña | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableEnterpriseAuthProxy` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-1dfe16aae3c86a30` | Sin avisos sobre cambios en el diagnóstico | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableTelemetryOptInChangeNotification` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-d7c2a9ea8313378a` | No juntar registros de diagnóstico adicionales | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDiagnosticLogCollection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDumpCollection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-c37bf0b45e93b2e4` | Explorador sin archivos de tu cuenta en la nube | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-726eef72872d247f` | Inicio sin la lista de aplicaciones nuevas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-5e4480678e8ed232` | Inicio sin la sección Recomendado | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-b6a321f65816bdcf` | Sin reproducción automática en cámaras y teléfonos | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoplayfornonVolume` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-f75af47300341c6a` | Inicio sin la lista de más usadas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ShowOrHideMostUsedApps` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `HKLM\Software\Policies\Microsoft\Windows\GameDVR` → `AllowGameDVR` | REG_DWORD `0` | 6 | cambio | medio |
+| `reg-160e4d3c227de64e` | No guardar mensajes de texto en la nube | `HKLM\Software\Policies\Microsoft\Windows\Messaging` → `AllowMessageSync` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-b558d7b70d446dec` | No usar OneDrive en este equipo | `HKLM\Software\Policies\Microsoft\Windows\OneDrive` → `DisableFileSyncNGSC` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-8bca7ac3bcefc54b` | Sin la revisión automática de problemas | `HKLM\Software\Policies\Microsoft\Windows\ScheduledDiagnostics` → `EnabledExecution` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-f8e3827591345426` | No sincronizar los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-5a7f510b7842527a` | Impedir que se reactive: los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-a588b26b125c5196` | No sincronizar la lista de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableAppSyncSettingSync` | REG_DWORD `2` | 1 | cambio | bajo |
+| `reg-3104369157402d62` | Impedir que se reactive: la lista de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableAppSyncSettingSyncUserOverride` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-e03de717fbf72b2f` | No sincronizar las contraseñas | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableCredentialsSettingSync` | REG_DWORD `2` | 3 | cambio | medio |
+| `reg-28a7f7bbf4c3e20f` | Impedir que se reactive: las contraseñas | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableCredentialsSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-f8244e1f170c4c1a` | No sincronizar el tema del escritorio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableDesktopThemeSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-36b122979379f2b4` | Impedir que se reactive: el tema del escritorio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableDesktopThemeSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-004b804448a0b005` | No sincronizar la personalización | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisablePersonalizationSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-e8bc44bba08580a3` | Impedir que se reactive: la personalización | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisablePersonalizationSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-a9c4ccdfec56a8d0` | No sincronizar los ajustes de Windows | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSettingSync` | REG_DWORD `2` | 3 | cambio | medio |
+| `reg-179f13fbb249e62b` | Impedir que se reactive: los ajustes de Windows | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-467889c7c048b641` | No sincronizar el menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableStartLayoutSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-d0851cfd2cf5ed3c` | Impedir que se reactive: el menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableStartLayoutSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-75bd7dae1f4b2ef1` | No sincronizar con conexiones de uso medido | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSyncOnPaidNetwork` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-d64290e81bb32a51` | No sincronizar el navegador | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWebBrowserSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-fac48c8a410b200c` | Impedir que se reactive: el navegador | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWebBrowserSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-dbc63bb141765ae0` | No sincronizar los demás ajustes | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWindowsSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-0b3ad5a862f68b8d` | Impedir que se reactive: los demás ajustes | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWindowsSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-475f1874f8e875e4` | Sin historial del portapapeles | `HKLM\Software\Policies\Microsoft\Windows\System` → `AllowClipboardHistory` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-e3b3b234e3f83d5b` | No compartir el portapapeles entre equipos | `HKLM\Software\Policies\Microsoft\Windows\System` → `AllowCrossDeviceClipboard` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-ceb8fa2e35e44d50` | Desactivar el registro de actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableActivityFeed` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-776b6154624c9da1` | No anotar las actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `PublishUserActivities` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-2d1db6f8357b0c4a` | No subir las actividades a la nube | `HKLM\Software\Policies\Microsoft\Windows\System` → `UploadUserActivities` | REG_DWORD `0` | 5 | cambio | bajo |
+| `reg-c16131829ef0a630` | No compartir muestras de escritura a mano | `HKLM\Software\Policies\Microsoft\Windows\TabletPC` → `PreventHandwritingDataSharing` | REG_DWORD `1` | 5 | relacionado | bajo |
+| `reg-f74956629eda4d99` | No mandar informes de errores | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | REG_DWORD `1` | 5 | cambio | medio |
+| `reg-ae687143c0090ae4` | Informes de errores sin datos adicionales | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontSendAdditionalData` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-5fa0b7dc5a5cbc29` | No buscar en la nube | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowCloudSearch` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-095c19f5c479fb2c` | No usar la ubicación en la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowSearchToUseLocation` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-5aafa655c83e8d9a` | Quitar los destacados de la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `EnableDynamicContentInWSB` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-5e5e3f4215f696db` | Pausar la indización con batería | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventIndexOnBattery` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-43820ae7fe04bca8` | Impedir las consultas remotas al índice | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-e94692350529ed48` | Sin Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
+| `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
 
-## Excluidos
+## Excluidos (P-24)
 
-| Valor | Motivo |
-|---|---|
-| `Control Panel\Accessibility\StickyKeys` → `Flags` | Las fuentes difieren en el tipo: winutil escribe REG_DWORD y las otras dos, REG_SZ. Además el valor es un conjunto de banderas: escribir 506 entero pisa las demás preferencias de Teclas especiales y las apaga a quien las necesita. El contrato no expresa el cambio de una sola bandera. |
-| `Control Panel\Mouse` → `MouseThreshold1` | No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
-| `Control Panel\Mouse` → `MouseThreshold2` | No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
+Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos, Menú Inicio, Barra de tareas, Sincronización y cuenta, Permisos de las aplicaciones, Voz y escritura, Microsoft Defender y seguridad de Windows. Cada valor de esos grupos está en el
+catálogo o en esta sección.
 
-Quedan 109 valores sin decidir, para las próximas rebanadas: 36 están en dos
-fuentes y 73 en una sola. Se exige decisión solo sobre los que están en las 3.
+| Motivo | Valores |
+|---|--:|
+| Una sola fuente, sin el cambio exacto en Microsoft | 255 |
+| Toca una protección de Windows y no consta que la mejore (P-31) | 148 |
+| Windows 11 lo ignora | 36 |
+| Repetido | 34 |
+| Las fuentes se contradicen | 18 |
+| Otra edición de Windows | 17 |
+| Sin efecto propio | 15 |
+| Debilita la seguridad (P-31) | 4 |
+| No se sabe qué hace | 4 |
+| Duda sobre la seguridad (P-31) | 2 |
+| Se decide en otra tanda | 2 |
+| No se puede expresar como una opción | 1 |
+
+| Valor | Datos que ponen las fuentes | Motivo |
+|---|---|---|
+| `HKCU\Control Panel\Accessibility\SlateLaunch` → `LaunchAT` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Control Panel\Accessibility\StickyKeys` → `Flags` | `REG_SZ 506` (5); `REG_DWORD 506` (2); `REG_DWORD 58` (1); `REG_SZ 0` (1) | Las fuentes se contradicen: Las fuentes difieren en el tipo (REG_DWORD y REG_SZ) y el valor junta varias banderas: escribirlo entero apaga Teclas especiales a quien las necesita. |
+| `HKCU\Control Panel\Mouse` → `MouseThreshold1` | `REG_SZ 0` (5); `REG_DWORD 0` (1); `REG_SZ 6` (1) | Sin efecto propio: Con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
+| `HKCU\Control Panel\Mouse` → `MouseThreshold2` | `REG_SZ 0` (5); `REG_DWORD 0` (1); `REG_SZ 10` (1) | Sin efecto propio: Con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
+| `HKCU\Environment` → `OneDrive` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Clipboard` → `CloudClipboardAutomaticUpload` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Clipboard` → `EnableClipboardHistory` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\GameBar` → `AllowAutoGameMode` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) | Sin efecto propio: Nombre anterior del Modo de juego: el que documenta Microsoft es AutoGameModeEnabled. |
+| `HKCU\SOFTWARE\Microsoft\GameBar` → `GamePanelStartupTipIndex` | `REG_DWORD 3` (1); `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Input\Settings` → `EnableHwkbAutocorrection` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Input\Settings` → `EnableHwkbTextPrediction` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Input\Settings` → `MultilingualEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Input\TIPC` → `Enabled` | `REG_DWORD 0` (8) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume` → `Value` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Speech_OneCore\Preferences` → `ModelDownloadAllowed` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Speech_OneCore\Preferences` → `VoiceActivationEnableAboveLockscreen` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Speech_OneCore\Preferences` → `VoiceActivationOn` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Speech_OneCore\Settings\VoiceActivation\UserPreferenceForAllApps` → `AgentActivationEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Speech_OneCore\Settings\VoiceActivation\UserPreferenceForAllApps` → `AgentActivationOnLockScreenEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableAutoShiftEngage` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableInkingWithTouch` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableKeyAudioFeedback` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Id` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetooth` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync` → `Value` | `REG_SZ Deny` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\cellularData` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\gazeInput` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location` → `ShowGlobalPrompts` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone` → `Value` | `REG_SZ Allow` (1); `REG_SZ Deny` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCall` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam` → `Value` | `REG_SZ Allow` (1); `REG_SZ Deny` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP` → `CdpSessionUserAuthzPolicy` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP` → `EnablePromotionalAppsForShare` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP` → `RomeSdkChannelUserAuthzPolicy` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP\SettingsPage` → `BluetoothLastDisabledNearShare` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `ContentDeliveryAllowed` | `REG_DWORD 0` (5) | No se sabe qué hace: Ni las fuentes ni Microsoft permiten saber qué apaga exactamente. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `DisableTailoredExperiencesWithDiagnosticData` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `DisableWindowsSpotlightFeatures` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `PreInstalledAppsEverEnabled` | `REG_DWORD 0` (5) | Sin efecto propio: Es una marca que Windows anota, no un ajuste. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `RemediationRequired` | `REG_DWORD 0` (2) | Sin efecto propio: Es una marca que Windows anota, no un ajuste. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `RotatingLockScreenEnabled` | `REG_DWORD 0` (4) | Se decide en otra tanda: Cambia la imagen de la pantalla de bloqueo: se decide con ese grupo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SlideshowEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-202914Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-280810Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-280811Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-280815Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-314559Enabled` | `REG_DWORD 0` (2) | No se sabe qué hace: Ni las fuentes ni Microsoft permiten saber qué apaga exactamente. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-314563Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338388Enabled` | `REG_DWORD 0` (5) | Windows 11 lo ignora: Pertenece al menú Inicio o a la búsqueda de Windows 10. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-353698Enabled` | `REG_DWORD 0` (2) | Windows 11 lo ignora: Pertenece al menú Inicio o a la búsqueda de Windows 10. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-88000326Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContentEnabled` | `REG_DWORD 0` (4) | No se sabe qué hace: Ni las fuentes ni Microsoft permiten saber qué apaga exactamente. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SystemPaneSuggestionsEnabled` | `REG_DWORD 0` (6); `REG_DWORD 1` (1) | Windows 11 lo ignora: Pertenece al menú Inicio o a la búsqueda de Windows 10. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Context\CloudExperienceHostIntent\Wireless` → `ScoobeCheckCompleted` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration` → `IsOneDriveResumeAllowed` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled` → `InitialAppValue` | `REG_SZ Unspecified` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled` → `Type` | `REG_SZ LooselyCoupled` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled` → `Value` | `REG_SZ Deny` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack` → `ShowedToastAtLevel` | `REG_DWORD 1` (2) | Sin efecto propio: No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `EnableAutoTray` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `link` | `REG_BINARY 00000000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `NoPreviousVersionsPage` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowCloudFilesInQuickAccess` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `CopilotPWAPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `HideDrivesWithNoMedia` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `HideMergeConflicts` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `IconsOnly` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `IsBatteryPercentageEnabled` | `REG_DWORD 1` (1); `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ListviewAlphaSelect` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ListviewShadow` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `MMTaskbarEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `MMTaskbarGlomLevel` | `REG_DWORD 0` (1); `REG_DWORD 1` (1); `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `MMTaskbarMode` | `REG_DWORD 0` (1); `REG_DWORD 1` (1); `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `NavPaneExpandToCurrentFolder` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `PersistBrowsers` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `RecallPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowCopilotButton` | `REG_DWORD 0` (4) | Windows 11 lo ignora: Mostraba el botón del panel Copilot, reemplazado por una aplicación común que se desancla como cualquier otra. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowCopilotNudges` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowInfoTip` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowSecondsInSystemClock` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowTypeOverlay` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAppsVisibleInTabletMode` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAutoHideInTabletMode` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarCompanion` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarDa` | `REG_DWORD 0` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarGlomLevel` | `REG_DWORD 0` (2); `REG_DWORD 1` (1); `REG_DWORD 2` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia: combinar siempre los botones. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarLocation` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarMn` | `REG_DWORD 0` (7) | Windows 11 lo ignora: Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarSi` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarSmallIcons` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `UseCompactMode` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete` → `Append Completion` | `REG_SZ yes` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete` → `AutoSuggest` | `REG_SZ yes` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetState` → `FullPath` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel` → `AllItemsIconView` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel` → `StartupPage` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\NamingTemplates` → `ShortcutNameTemplate` | `REG_SZ "%s.lnk"` (1); `REG_SZ %s.lnk` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband` → `FavoritesVersion` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband\AuxilliaryPins` → `CopilotPWAPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband\AuxilliaryPins` → `MailPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects` → `VisualFXSetting` | `REG_DWORD 3` (3); `REG_DWORD 0` (1); `REG_DWORD 2` (1) | Las fuentes se contradicen: Tres fuentes piden el modo personalizado, que solo tiene sentido con otros valores; otras dos, modos distintos. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `AudioCaptureEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `CursorCaptureEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings` → `AutoOpenCopilotLargeScreens` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments` → `SaveZoneInformation` | `REG_DWORD 1` (2) | Debilita la seguridad (P-31): Quita la marca de los archivos bajados de internet o deja de pasarlos por el antivirus. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `HideSCAMeetNow` | `REG_DWORD 1` (3) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoDriveTypeAutoRun` | `REG_DWORD 255` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoInternetOpenWith` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoOnlinePrintsWizard` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoPublishingWizard` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoWebServices` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `SettingsPageVisibility` | `REG_SZ hide:home` (1); `REG_SZ show:home` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\TabletPC` → `PreventHandwritingDataSharing` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search` → `AllowSearchToUseLocation` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search` → `BackgroundAppGlobalToggle` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `DeviceHistoryEnabled` | `REG_DWORD 0` (2) | Windows 11 lo ignora: Pertenece al menú Inicio o a la búsqueda de Windows 10. |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `HistoryViewEnabled` | `REG_DWORD 0` (2) | Windows 11 lo ignora: Pertenece al menú Inicio o a la búsqueda de Windows 10. |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarModeCache` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search` → `VoiceShortcut` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsAADCloudSearchEnabled` | `REG_DWORD 0` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsDeviceSearchHistoryEnabled` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Las fuentes se contradicen: Unas fuentes ponen 0 y otra 1, y Microsoft no lo documenta. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsDynamicSearchBoxEnabled` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsMSACloudSearchEnabled` | `REG_DWORD 0` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsStoreSuggestionsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsWebSuggestionsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `SafeSearchMode` | `REG_DWORD 0` (2) | Debilita la seguridad (P-31): Apaga el filtro de contenido para adultos de la búsqueda. |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync` → `BackupPolicy` | `REG_DWORD 60` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync` → `DeviceMetadataUploaded` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync` → `PriorLogons` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync` → `SyncPolicy` | `REG_DWORD 5` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility` → `Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings` → `Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Credentials` → `Enabled` | `REG_DWORD 0` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Personalization` → `Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Windows` → `Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `RightCompanionToggledOpen` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowFrequentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowRecentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\Shell\Copilot\BingChat` → `IsUserEligible` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Policies\Microsoft\InputPersonalization` → `AllowInputPersonalization` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Policies\Microsoft\Windows` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `ConfigureWindowsSpotlight` | `REG_DWORD 2` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableSpotlightCollectionOnDesktop` | `REG_DWORD 1` (1); `eliminar_valor` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableTailoredExperiencesWithDiagnosticData` | `REG_DWORD 1` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightFeatures` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnActionCenter` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnSettings` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightWindowsWelcomeExperience` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `IncludeEnterpriseSpotlight` | `REG_DWORD 0` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HidePeopleBar` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HideSCAMeetNow` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoTrayNotify` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Policies\Microsoft\Windows\TabletPC` → `PreventHandwritingDataSharing` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | `REG_DWORD 1` (3) | Repetido: Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente. |
+| `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | `REG_DWORD 1` (2); `eliminar_valor` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (5) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |
+| `HKCU\System\GameConfigStore` → `GameDVR_DSEBehavior` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\System\GameConfigStore` → `GameDVR_DXGIHonorFSEWindowsCompatible` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Las fuentes se contradicen: Unas fuentes ponen 0 y otra 1, y Microsoft no lo documenta. |
+| `HKCU\System\GameConfigStore` → `GameDVR_EFSEFeatureFlags` | `REG_DWORD 0` (2) | Las fuentes se contradicen: Solo sirve junto con otros valores de GameConfigStore en los que las fuentes se contradicen. |
+| `HKCU\System\GameConfigStore` → `GameDVR_FSEBehavior` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\System\GameConfigStore` → `GameDVR_FSEBehaviorMode` | `REG_DWORD 2` (6) | Las fuentes se contradicen: Solo sirve junto con otros valores de GameConfigStore en los que las fuentes se contradicen. |
+| `HKCU\System\GameConfigStore` → `GameDVR_HonorUserFSEBehaviorMode` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Las fuentes se contradicen: Unas fuentes ponen 0 y otra 1, y Microsoft no lo documenta. |
+| `HKCU\System\GameConfigStore` → `Win32_AutoGameModeDefaultProfile` | `REG_BINARY 0100010000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\System\GameConfigStore` → `Win32_GameModeRelatedProcesses` | `REG_BINARY 0100000000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Clipboard` → `EnableClipboardHistory` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Input\Settings` → `EnableHwkbAutocorrection` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Input\Settings` → `EnableHwkbTextPrediction` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Input\Settings` → `InsightsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Input\Settings` → `MultilingualEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Input\TIPC` → `Enabled` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDocuments` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDocuments_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDownloads` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDownloads_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderFileExplorer` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderFileExplorer_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderMusic` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderMusic_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderNetwork` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderNetwork_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPersonalFolder` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPersonalFolder_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPictures` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPictures_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderSettings` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderSettings_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderVideos` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderVideos_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `ConfigureStartPins` | `REG_SZ {"pinnedList": [{}]}` (1); `REG_SZ {"pinnedList":[{"packagedAppI…` (1); `eliminar_valor` (1) | Las fuentes se contradicen |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `HideRecommendedSection` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR` → `value` | `REG_DWORD 0` (3); `REG_DWORD 1` (1) | Sin efecto propio: Es una copia interna de las directivas: la vía que documenta Microsoft es AllowGameDVR en Policies. |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume` → `value` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowTelemetry` → `value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Speech_OneCore\Preferences` → `VoiceActivationDefaultOn` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Speech_OneCore\Preferences` → `VoiceActivationEnableAboveLockscreen` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\SQMClient` → `UploadDisableFlag` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\SQMClient\Windows` → `CEIPEnable` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableAutocorrection` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableDoubleTapSpace` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\TabletTip\1.7` → `EnablePredictionSpaceInsertion` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableSpellchecking` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\TabletTip\1.7` → `EnableTextPrediction` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender` → `IsServiceRunning` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender` → `ProductAppDataPath` | `eliminar_valor` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender` → `ServiceStartStates` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender Security Center\Notifications` → `DisableEnhancedNotifications` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender Security Center\Notifications` → `DisableNotifications` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\CoreService` → `DisableCoreService1DSTelemetry` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\CoreService` → `DisableCoreServiceECSIntegration` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\Features` → `TamperProtection` | `REG_DWORD 4` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\Features` → `TamperProtectionSource` | `REG_DWORD 2` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\MpEngine` → `MpBafsExtendedTimeout` | `REG_DWORD 50` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\MpEngine` → `MpCloudBlockLevel` | `REG_DWORD 2` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Microsoft\Windows Defender\SpyNet` → `DisableBlockAtFirstSeen` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet` → `SpyNetReporting` | `REG_DWORD 0` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet` → `SubmitSamplesConsent` | `REG_DWORD 0` (1); `REG_DWORD 2` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows Defender\UX Configuration` → `DisablePrivacyMode` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\UnattendSettings\SQMClient` → `CEIPEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Id` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics` → `Value` | `REG_SZ Deny` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\bluetoothSync` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\generativeAI` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location` → `Value` | `REG_SZ Deny` (4) | Se decide en otra tanda: Apaga la ubicación de todo el equipo, no solo la de las aplicaciones: se decide con Ubicación y sensores. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone` → `Value` | `REG_SZ Allow` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation` → `Value` | `REG_SZ Deny` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam` → `Value` | `REG_SZ Allow` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CPSS\DevicePolicy\AllowTelemetry` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CPSS\DevicePolicy\TailoredExperiencesWithDiagnosticDataEnabled` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CPSS\Store\AllowTelemetry` → `Value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\EventTranscriptKey` → `EnableEventTranscript` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `AicEnabled` | `REG_SZ Anywhere` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer` → `DisableEdgeDesktopShortcutCreation` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `HubMode` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `SmartScreenEnabled` | `REG_SZ Off` (2); `REG_SZ Warn` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `CheckedValue` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `HKeyRoot` | `REG_DWORD 2147483649` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `Id` | `REG_DWORD 13` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `RegPath` | `REG_SZ Software\Classes\CLSID\{e8886…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `Text` | `REG_SZ Show Gallery` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `Type` | `REG_SZ checkbox` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `UncheckedValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowGallery` → `ValueName` | `REG_SZ System.IsPinnedToNameSpaceTree` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `CheckedValue` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `HKeyRoot` | `REG_DWORD 2147483649` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `Id` | `REG_DWORD 13` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `RegPath` | `REG_SZ Software\Classes\CLSID\{f8743…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `Text` | `REG_SZ Show Home` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `Type` | `REG_SZ checkbox` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `UncheckedValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowHome` → `ValueName` | `REG_SZ System.IsPinnedToNameSpaceTree` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `CheckedValue` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `HKeyRoot` | `REG_DWORD 2147483649` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `Id` | `REG_DWORD 13` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `RegPath` | `REG_SZ Software\Classes\CLSID\{018D5…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `Text` | `REG_SZ Show OneDrive` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `Type` | `REG_SZ checkbox` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `UncheckedValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane\ShowOneDrive` → `ValueName` | `REG_SZ System.IsPinnedToNameSpaceTree` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel\NameSpace\{D15ED2E1-C75B-443c-BD7C-FC03B2F08C17}` → `` | `REG_SZ All Tasks` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{0ddd015d-b06c-45d5-8c4c-f59713854639}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{31C0DD25-9439-4F12-BF41-7FF4EDA38722}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{35286a68-3c57-41a1-bbb1-0eae73d76c95}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{7d83ee9b-2244-4e70-b1f5-5393042af1e4}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{a0c69a99-21c8-4671-8703-7934162fcf1d}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{f42ee2d3-909f-4907-8871-4c22fc0bf756}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HomeFolderDesktop\NameSpace\DelegateFolders\{3134ef9c-6b18-4996-ad04-ed5912e00eb5}` → `(Default)` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons` → `29` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\Thumbnail Cache` → `Autorun` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments` → `SaveZoneInformation` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments` → `ScanWithAntiVirus` | `REG_DWORD 1` (2) | Debilita la seguridad (P-31): Quita la marca de los archivos bajados de internet o deja de pasarlos por el antivirus. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (3) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `DoNotShowFeedbackNotifications` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `MaxTelemetryAllowed` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `HideSCAMeetNow` | `REG_DWORD 1` (3) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoInstrumentation` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoInternetOpenWith` | `REG_DWORD 1` (3) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoOnlinePrintsWizard` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoPhysicalCameraLED` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoPublishingWizard` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMFUprogramsList` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System` → `NoConnectedUser` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{1d27f844-3a1f-4410-85ac-14651078412d}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{7AD84985-87B4-4a16-BE58-8B72A5B390F7}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{BD472F60-27FA-11cf-B8B4-444553540000}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{CB3B0003-8088-4EDE-8769-8B354AB2FF8C}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{D12E3394-DE4B-4777-93E9-DF0AC88F8584}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{e2bf9676-5f8f-435c-97eb-11607a5bedf7}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{EE07CEF5-3441-4CFB-870A-4002C724783A}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell\ShellUIHosts\CrossDeviceResumeHost` → `ProcessPath` | `REG_SZ %SystemRoot%\system32\ShellHo…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WINEVT\Channels\Microsoft-Windows-Windows Defender\Operational` → `Enabled` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WINEVT\Channels\Microsoft-Windows-Windows Defender\WHC` → `Enabled` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting` → `Disabled` | `REG_DWORD 1` (4) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting` → `DontSendAdditionalData` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting` → `LoggingDisabled` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent` → `DefaultConsent` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent` → `DefaultOverrideBehavior` | `REG_DWORD 1` (2) | Sin efecto propio: No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor. |
+| `HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter` → `ActivationType` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\WinStore.Tasks.WindowsSearchTask` → `ActivationType` | `REG_DWORD 4294967295` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\WinStore.Tasks.WindowsSearchTask` → `Server` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\AppHVSI` → `AllowAppHVSI_ProviderSet` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\AppHVSI` → `AuditApplicationGuard` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\AppV\CEIP` → `CEIPEnable` | `REG_DWORD 0` (2) | Otra edición de Windows: App-V es solo de Enterprise y Education. |
+| `HKLM\Software\Policies\Microsoft\InputPersonalization` → `AllowInputPersonalization` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Messenger\Client` → `CEIP` | `REG_DWORD 2` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware` → `AllowFastServiceStartup` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Microsoft Antimalware` → `ServiceKeepAlive` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Microsoft Antimalware\Signature Updates` → `SignatureDisableNotification` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\MRT` → `DontOfferThroughWUAU` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\MRT` → `DontReportInfectionInformation` | `REG_DWORD 1` (4) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\PCHealth\HelpSvc` → `MicrosoftKBSearch` | `REG_DWORD 0` (1) | Windows 11 lo ignora: Es de componentes de Windows XP que ya no existen. |
+| `HKLM\Software\Policies\Microsoft\SearchCompanion` → `DisableContentFileUpdates` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de componentes de Windows XP que ya no existen. |
+| `HKLM\Software\Policies\Microsoft\TabletPC` → `DisableSnippingTool` | `REG_DWORD 1` (1) | No se sabe qué hace: La plantilla es de la herramienta Recortes de Windows Vista, y no dice si alcanza a la aplicación actual. |
+| `HKLM\Software\Policies\Microsoft\Windows Defender` → `AllowFastServiceStartup` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender` → `DisableAntiSpyware` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender` → `DisableRoutinelyTakingAction` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender` → `RandomizeScheduleTaskTimes` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender` → `ServiceKeepAlive` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Account protection` → `UILockdown` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\App and Browser protection` → `UILockdown` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device performance and health` → `UILockdown` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device security` → `DisableClearTpmButton` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device security` → `DisableTpmFirmwareUpdateWarning` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device security` → `HideSecureBoot` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device security` → `HideTPMTroubleshooting` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Device security` → `UILockdown` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Family options` → `UILockdown` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Firewall and network protection` → `UILockdown` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications` → `DisableEnhancedNotifications` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications` → `DisableNotifications` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Systray` → `HideSystray` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Virus and threat protection` → `HideRansomwareRecovery` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Virus and threat protection` → `UILockdown` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions` → `DisableAutoExclusions` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Features` → `DisableCoreService1DSTelemetry` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Features` → `DisableCoreServiceECSIntegration` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\MpEngine` → `EnableFileHashComputation` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\MpEngine` → `MpBafsExtendedTimeout` | `REG_DWORD 50` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\MpEngine` → `MpCloudBlockLevel` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\MpEngine` → `MpEnablePus` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\NIS` → `DisableProtocolRecognition` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\NIS\Consumers\IPS` → `DisableSignatureRetirement` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\NIS\Consumers\IPS` → `ThrottleDetectionEventsRate` | `REG_DWORD 10000000` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Quarantine` → `PurgeItemsAfterDelay` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableBehaviorMonitoring` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableInformationProtectionControl` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableIntrusionPreventionSystem` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableIOAVProtection` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableOnAccessProtection` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableRawWriteNotification` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableRealtimeMonitoring` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableScanOnRealtimeEnable` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `IOAVMaxSize` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection` → `RealTimeScanDirection` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Remediation` → `Scan_ScheduleDay` | `REG_DWORD 8` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting` → `DisableEnhancedNotifications` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Reporting` → `DisableGenericRePorts` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting` → `WppTracingLevel` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `ArchiveMaxDepth` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `ArchiveMaxSize` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `AvgCPULoadFactor` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `CheckForSignaturesBeforeRunningScan` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableArchiveScanning` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableCatchupFullScan` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableCatchupQuickScan` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableCpuThrottleOnIdleScans` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableEmailScanning` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableHeuristics` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisablePackedExeScanning` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableRemovableDriveScanning` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableReparsePointScanning` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableRestorePoint` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableScanningMappedNetworkDrivesForFullScan` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `DisableScanningNetworkFiles` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `MissedScheduledScanCountBeforeCatchup` | `REG_DWORD 20` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `PurgeItemsAfterDelay` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `QuickScanInterval` | `REG_DWORD 24` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `ScanOnlyIfIdle` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `ScanParameters` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Scan` → `ScheduleDay` | `REG_DWORD 8` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `ASSignatureDue` | `REG_DWORD 4294967295` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `AVSignatureDue` | `REG_DWORD 4294967295` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `CheckAlternateDownloadLocation` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `CheckAlternateHttpLocation` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `DisableScanOnUpdate` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `DisableScheduledSignatureUpdateOnBattery` | `REG_DWORD 1` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `DisableUpdateOnStartupWithoutEngine` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `ForceUpdateFromMU` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `RealtimeSignatureDelivery` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `ScheduleDay` | `REG_DWORD 8` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `SignatureDisableNotification` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `SignatureUpdateCatchupInterval` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `SignatureUpdateInterval` | `REG_DWORD 24` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\SmartScreen` → `ConfigureAppInstall` | `REG_SZ Anywhere` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\SmartScreen` → `ConfigureAppInstallControl` | `REG_SZ Anywhere` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\SmartScreen` → `ConfigureAppInstallControlEnabled` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\SpyNet` → `DisableBlockAtFirstSeen` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet` → `LocalSettingOverrideSpynetReporting` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet` → `SpynetReporting` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet` → `SubmitSamplesConsent` | `REG_DWORD 2` (3) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Threats` → `Threats_ThreatSeverityDefaultAction` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction` → `1` | `REG_SZ 9` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction` → `2` | `REG_SZ 9` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction` → `3` | `REG_SZ 9` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction` → `4` | `REG_SZ 9` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Threats\ThreatSeverityDefaultAction` → `5` | `REG_SZ 9` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\UX Configuration` → `Notification_Suppress` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\UX Configuration` → `SuppressRebootNotification` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\UX Configuration` → `UILockdown` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Controlled Folder Access` → `EnableControlledFolderAccess` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows\AdvertisingInfo` → `DisabledByGroupPolicy` | `REG_DWORD 1` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableEngine` | `REG_DWORD 1` (4) | Debilita la seguridad (P-31): Microsoft avisa que sin ese motor no rigen las mitigaciones que usan UAC y la protección de recursos de Windows. |
+| `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `SbEnable` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen: Una fuente pone 0 y otra 1. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableCloudOptimizedContent` | `REG_DWORD 1` (4) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableConsumerAccountStateContent` | `REG_DWORD 1` (2) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableCopilotPinScreen` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableGetStarted` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableSoftLanding` | `REG_DWORD 1` (4) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableTailoredExperiencesWithDiagnosticData` | `REG_DWORD 1` (2) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableThirdPartySuggestions` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsConsumerFeatures` | `REG_DWORD 1` (6); `REG_DWORD 0` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightFeatures` | `REG_DWORD 1` (2) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnActionCenter` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnSettings` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightWindowsWelcomeExperience` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowBuildPreview` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowCommercialDataPipeline` | `REG_DWORD 0` (2) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowDesktopAnalyticsProcessing` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowDeviceNameInTelemetry` | `REG_DWORD 0` (2) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowUpdateComplianceProcessing` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowWUfBCloudProcessing` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableOneSettingsDownloads` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Corta la configuración que Windows baja de Microsoft, y la documentación no dice si incluye ajustes de seguridad. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableTelemetryOptInSettingsUx` | `REG_DWORD 1` (1) | Sin efecto propio: No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DoNotShowFeedbackNotifications` | `REG_DWORD 1` (6) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitEnhancedDiagnosticDataWindowsAnalytics` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `MaxTelemetryAllowed` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `MicrosoftEdgeDataOptIn` | `REG_DWORD 0` (2) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `ConfigureSystemGuardLaunch` | `REG_DWORD 2` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `EnableVirtualizationBasedSecurity` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `HVCIMATRequired` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `HypervisorEnforcedCodeIntegrity` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `RequirePlatformSecurityFeatures` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPins` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Necesita además la lista de aplicaciones a anclar, que depende de cada persona. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPinsJSON` | `REG_EXPAND_SZ %SystemRoot%\AtlasModu…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchHistory` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoDataExecutionPrevention` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `NoRemoteDestinations` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\OneDrive` → `DisableFileSync` | `REG_DWORD 1` (1) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\SettingSync` → `SyncPolicy` | `REG_DWORD 5` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` → `EnableSmartScreen` | `REG_DWORD 0` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` → `ShellSmartScreenLevel` | `REG_SZ Warn` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Chat` → `ChatIcon` | `REG_DWORD 3` (2) | Windows 11 lo ignora: Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `AutoApproveOSDumps` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontShowUI` | `REG_DWORD 1` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `LoggingDisabled` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Deja de anotar las fallas en el registro de eventos, que sirve para investigar un problema o un ataque. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent` → `0` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowIndexingEncryptedStoresOrItems` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AlwaysUseAutoLangDetection` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `ConnectedSearchPrivacy` | `REG_DWORD 3` (2) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `ConnectedSearchUseWeb` | `REG_DWORD 0` (4) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `ConnectedSearchUseWebOverMeteredConnections` | `REG_DWORD 0` (3) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `DisableWebSearch` | `REG_DWORD 1` (5) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search` → `PreventUnwantedAddIns` | `REG_SZ  ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `AllowRecallEnablement` | `REG_DWORD 0` (3) | Repetido: Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente. |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableSettingsAgent` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `RemoveMicrosoftCopilotApp` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI` → `TurnOffSavingSnapshots` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot` → `DisableAIDataAnalysis` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (4) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WTDS\Components` → `CaptureThreatWindow` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\WTDS\Components` → `ServiceEnabled` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer` → `SmartScreenEnabled` | `REG_SZ Off` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{0ddd015d-b06c-45d5-8c4c-f59713854639}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{31C0DD25-9439-4F12-BF41-7FF4EDA38722}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{35286a68-3c57-41a1-bbb1-0eae73d76c95}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{7d83ee9b-2244-4e70-b1f5-5393042af1e4}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{a0c69a99-21c8-4671-8703-7934162fcf1d}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\{f42ee2d3-909f-4907-8871-4c22fc0bf756}\PropertyBag` → `ThisPCPolicy` | `REG_SZ Hide` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\HomeFolderDesktop\NameSpace\DelegateFolders\{3134ef9c-6b18-4996-ad04-ed5912e00eb5}` → `(Default)` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\Thumbnail Cache` → `Autorun` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (2) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{1d27f844-3a1f-4410-85ac-14651078412d}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows Defender` → `DisableAntiSpyware` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows Defender` → `DisableRoutinelyTakingAction` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows Defender\Real-Time Protection` → `DisableRealtimeMonitoring` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `DisableEngine` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `SbEnable` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\OneDrive` → `DisableFileSyncNGSC` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\SetupPlatformTel` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `EnableVirtualizationBasedSecurity` | `REG_DWORD 0` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `Locked` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `Mandatory` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `NoLock` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `RequireMicrosoftSignedBootChain` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `RequirePlatformSecurityFeatures` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `Unlocked` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity` → `Enabled` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity` → `HVCIMATRequired` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity` → `Locked` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\SystemGuard` → `Enabled` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Diagnostics\Performance` → `DisableDiagnosticTracing` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\System\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger` → `Start` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\System\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger` → `Start` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+
+Quedan 611 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 155 están en dos o más fuentes.
 
 ## Comparación del dato entre fuentes
 
-De 137 valores distintos, 64 están en dos o más fuentes. En 62 hay al menos un cambio que hacen igual
-todas las que lo tocan. Estos 2 no coinciden:
+De los valores publicados, en 34 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
-| Valor | bloatynosy | win11debloat | winutil |
-|---|---|---|---|
-| `control panel\accessibility\stickykeys` → `flags` | REG_SZ 506 | REG_SZ 506 | REG_DWORD 506 / REG_DWORD 58 |
-| `control panel\desktop` → `menushowdelay` | REG_SZ 10 | — | REG_SZ 200 |
+| Valor | Datos |
+|---|---|
+| `HKCU\control panel\mouse` → `mousespeed` | `REG_SZ 0` (5); `REG_DWORD 0` (1); `REG_SZ 1` (1) |
+| `HKCU\software\microsoft\gamebar` → `autogamemodeenabled` | `REG_DWORD 1` (3); `REG_DWORD 0` (1) |
+| `HKCU\software\microsoft\gamebar` → `showstartuppanel` | `REG_DWORD 0` (4); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\gamebar` → `usenexusforgamebarenabled` | `REG_DWORD 0` (4); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\inputpersonalization` → `restrictimplicitinkcollection` | `REG_DWORD 1` (8); `REG_DWORD 0` (1) |
+| `HKCU\software\microsoft\inputpersonalization` → `restrictimplicittextcollection` | `REG_DWORD 1` (8); `REG_DWORD 0` (1) |
+| `HKCU\software\microsoft\inputpersonalization\traineddatastore` → `harvestcontacts` | `REG_DWORD 0` (9); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\siuf\rules` → `periodinnanoseconds` | `eliminar_valor` (5); `REG_DWORD 0` (3); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\contentdeliverymanager` → `subscribedcontent-338389enabled` | `REG_DWORD 0` (7); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer` → `showdrivelettersfirst` | `REG_DWORD 2` (2); `REG_DWORD 0` (1); `REG_DWORD 1` (1); `REG_DWORD 4` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `disallowshaking` | `REG_DWORD 1` (3); `REG_DWORD 0` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `hidden` | `REG_DWORD 1` (8); `REG_DWORD 0` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `hidefileext` | `REG_DWORD 0` (9); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `launchto` | `REG_DWORD 1` (7); `REG_DWORD 2` (1); `REG_DWORD 3` (1); `REG_DWORD 4` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `showtaskviewbutton` | `REG_DWORD 0` (9); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `taskbaral` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `taskbaranimations` | `REG_DWORD 0` (4); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\windows\currentversion\gamedvr` → `appcaptureenabled` | `REG_DWORD 0` (6); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\windows\currentversion\policies\explorer` → `nostartmenumoreprograms` | `REG_DWORD 1` (1); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\windows\currentversion\pushnotifications` → `toastenabled` | `REG_DWORD 0` (4); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\windows\currentversion\search` → `bingsearchenabled` | `REG_DWORD 0` (7); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\search` → `searchboxtaskbarmode` | `REG_DWORD 0` (7); `REG_DWORD 1` (5); `REG_DWORD 2` (1); `REG_DWORD 3` (1) |
+| `HKCU\software\microsoft\windows\currentversion\start` → `allappsviewmode` | `REG_DWORD 2` (2); `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `appsuselighttheme` | `REG_DWORD 0` (6); `REG_DWORD 1` (1) |
+| `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `systemuseslighttheme` | `REG_DWORD 0` (5); `REG_DWORD 1` (1) |
+| `HKCU\system\gameconfigstore` → `gamedvr_enabled` | `REG_DWORD 0` (10); `REG_DWORD 1` (1) |
+| `HKLM\software\microsoft\windows\currentversion\policies\explorer` → `settingspagevisibility` | `REG_SZ hide:home` (2); `REG_SZ hide:aicomponents` (1) |
+| `HKLM\software\policies\microsoft\windows\datacollection` → `allowtelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
+| `HKLM\software\policies\microsoft\windows\explorer` → `hiderecommendedsection` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) |
+| `HKLM\software\policies\microsoft\windows\explorer` → `showorhidemostusedapps` | `REG_DWORD 2` (3); `REG_DWORD 1` (1) |
+| `HKLM\software\policies\microsoft\windows\system` → `allowclipboardhistory` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) |
+| `HKLM\software\policies\microsoft\windows\system` → `allowcrossdeviceclipboard` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) |
+| `HKLM\software\policies\microsoft\windows\system` → `enableactivityfeed` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) |
+| `HKLM\software\policies\microsoft\windows\windows search` → `allowcloudsearch` | `REG_DWORD 0` (3); `REG_DWORD 2` (1) |

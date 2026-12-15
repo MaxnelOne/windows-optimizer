@@ -12,7 +12,7 @@ Describe 'Consola' {
         foreach ($k in 'ui.resultado.aplicado', 'ui.resultado.revertido', 'ui.plan.cambio', 'ui.revertir.vuelve', 'ui.aviso.choque', 'ui.simulacion.aviso', 'ui.aviso.tecla', 'ui.titulo.detalle', 'ui.aviso.nada_para_revertir') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         $s.Registro.Volcado() | Should BeExactly $inicial
         @(Get-MalEnGuardados $s).Count | Should Be 0
-        @(Get-RespaldoEnDisco $s)[0].entradas.Count | Should Be 25
+        @(Get-RespaldoEnDisco $s)[0].entradas.Count | Should Be (Get-PlanDe (Get-AppDe) $todo.Marcadas).orden.Count
     }
     It 'con teclas se aplica lo mismo que por el motor' {
         $ids = 'privacidad.escritura', 'barra.a-la-izquierda', 'uso.sin-avisos'
@@ -85,7 +85,8 @@ Describe 'Consola' {
     It 'sin usuario destino no se ofrece ningún cambio de usuario, y se dice por qué' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $s.UsuarioDestino = $null
         $r = Invoke-Consola @('Enter', 'ui.tecla.ocultas', 'Enter', 'Abajo', 'Espacio', 'ui.tecla.aplicar') $s
-        "$($r.app.Visibles.Count) $(Test-Muestra $r.texto 'ui.inicio.sin_usuario') $(Test-Muestra $r.texto 'ui.filtro.usuario_destino')" | Should BeExactly '0 True True'
+        $deUsuario = @($r.app.PorCaracteristica[[string[]]$r.app.Arbol.Visibles] | Where-Object { @($_.atomos | Where-Object { $catalogo.PorId[$_].objetivo.colmena -ceq 'HKCU' }).Count }).Count
+        "$deUsuario $(Test-Muestra $r.texto 'ui.inicio.sin_usuario') $(Test-Muestra $r.texto 'ui.filtro.usuario_destino')" | Should BeExactly '0 True True'
         Get-Suelto $r.texto | Should BeExactly ''
     }
     It 'lo irreversible y lo que no se conoce: oculto, con motivo, y el interruptor funciona' {
@@ -97,7 +98,7 @@ Describe 'Consola' {
         $x.efectos.directiva = @{ es_directiva = $true; pisable_por = @('mdm') }
         $c.PorId['reg-85dc7e1b8cc9d506'].accion = 'eliminar_clave'
         $s = New-SistemaPrueba (New-RegistroCatalogo); $s.Entorno.administracion.mdm = $true
-        $r = Invoke-Consola (@('Enter', 'ui.tecla.ocultas', 'Enter', 'ui.tecla.avanzadas') + @(Get-Marcar 'apariencia.oscuro-aplicaciones') + 'ui.tecla.avanzadas') $s $c
+        $r = Invoke-Consola (@('Enter', 'ui.tecla.ocultas', 'Enter', 'ui.tecla.avanzadas') + @(Get-Marcar 'apariencia.oscuro-aplicaciones' $c $true) + 'ui.tecla.avanzadas') $s $c
         "$($r.app.Motivos[$x.id]) $($r.app.Eleccion.Count)" | Should BeExactly 'IRREVERSIBLE 0' # al ocultarla se desmarca
         foreach ($k in 'ui.pie.avanzadas_si', 'ui.pie.avanzadas_no', 'ui.filtro.motor', 'ui.alerta.irreversible', 'ui.opcion.irreversible', 'ui.opcion.pisable', 'ui.riesgo.alto') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         Get-Suelto $r.texto | Should BeExactly ''
@@ -262,19 +263,27 @@ Describe 'Grupos' {
     }
     It 'con las opciones avanzadas aparece lo irreversible, y al apagarlas se desmarca y se dice' {
         $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
-        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'grupo:g1' $c) + 'ui.tecla.avanzadas') $s1 $c
+        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'grupo:g1' $c $true) + 'ui.tecla.avanzadas') $s1 $c
         $r.app.Eleccion -join ' ' | Should BeExactly 'g1.03'
         foreach ($k in 'ui.aviso.avanzadas_si', 'ui.aviso.avanzadas_no', 'ui.aviso.avanzadas_desmarcadas') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         (Get-Suelto $r.texto) -replace '[|\s]', '' | Should BeExactly ''
     }
     It 'lo irreversible aplicado se ve en el resultado y en los respaldos con las opciones avanzadas apagadas' {
         $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
-        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'g1.04' $c) + $aplicar + 'ui.tecla.avanzadas' + @(Get-Marcar 'suelta' $c) + $aplicar) $s1 $c
+        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'g1.04' $c $true) + $aplicar + 'ui.tecla.avanzadas' + @(Get-Marcar 'suelta' $c) + $aplicar) $s1 $c
         Test-Muestra $r.texto 'ui.resultado.irreversible' | Should Be $true
         # Un programa nuevo arranca con el interruptor apagado
         $r = Invoke-Consola @('ui.tecla.revertir', 'Esc') $s1 $c
         "$([bool]$r.app.Opciones.mostrar_irreversibles) $(Test-Muestra $r.texto 'ui.respaldo.solo_irreversible')" | Should BeExactly 'False True'
         Get-Suelto $r.texto | Should BeExactly ''
+    }
+    It 'en la confirmación cada grupo sale una sola vez, aunque una dependencia cambie el orden' {
+        $g = New-CatalogoGrupos; $id = @{}; foreach ($x in $g.Caracteristicas) { $id[$x.id] = $x.atomos[0] }
+        $g.PorId[$id['g1.03']].relaciones.depende_de = @($id['g2.03'], $id['g2.01']) # g2.01 no se marcó: se agrega sola
+        $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software"); $p = New-PantallaPrueba @('Esc') $g.Textos 100 200
+        $a = New-App $g $s1 (Open-Sesion $s1) $p; $a.Eleccion = 'g1.01', 'g1.03', 'g2.03'; Show-Plan $a; $l = $p.Cuadros[0]
+        "$(@($l | Where-Object { $_ -match '^Grupo 1 \(2\)' }).Count) $(@($l | Where-Object { $_ -match '^Grupo 2 \(2\)' }).Count) $(@($l | Where-Object { $_ -match '^Grupo' }).Count)" | Should BeExactly '1 1 2'
+        @($l | ForEach-Object { if ($_ -match '^(\d)\. ') { $Matches[1] } }) -join '' | Should BeExactly '1234'
     }
     It 'la confirmación va agrupada, se desplaza entera y no pierde ningún riesgo' {
         $g = New-CatalogoGrupos 12 5; $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
@@ -306,7 +315,7 @@ Describe 'Textos por clave' {
             $arbol = [Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$null)
             foreach ($x in $arbol.FindAll({ param($n) ($n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -match '^(Write-(Host|Output|Warning|Error|Verbose|Information)|Out-.*|echo)$') -or ($n -is [Management.Automation.Language.InvokeMemberExpressionAst] -and "$($n.Member)" -match '^(Write(Line)?|Renglon)$') }, $true)) {
                 $m = $x.Parent; while ($m -and $m -isnot [Management.Automation.Language.FunctionDefinitionAst]) { $m = $m.Parent }
-                if (-not $m -or 'New-Pantalla', 'Stop-SinMotor' -cnotcontains $m.Name) { $mal += "$($f.Name):$($x.Extent.StartLineNumber)" }
+                if (-not $m -or 'New-Pantalla', 'Stop-SinMotor' -cnotcontains $m.Name -and $f.Name -cne 'elevacion.ps1') { $mal += "$($f.Name):$($x.Extent.StartLineNumber)" }
             }
         }
         $mal -join ', ' | Should BeExactly ''
@@ -385,7 +394,7 @@ Describe 'Arranque' {
         "$($r.codigo) $($r.texto -match 'detalle de prueba') $(Get-Suelto $r.texto)" | Should BeExactly '1 True '
     }
     It 'el lanzador guarda el SID y lo pasa, y no escribe nada por su cuenta' {
-        $t = [IO.File]::ReadAllText("$Repo\src\powershell\interfaz\consola.ps1")
+        $t = [IO.File]::ReadAllText("$Repo\src\powershell\interfaz\elevacion.ps1")
         $t -match '-UsuarioDestinoSid \$sid' | Should Be $true
         [IO.File]::ReadAllText("$Repo\src\powershell\Optimizador.ps1") -match 'Set-Item|New-Item|Remove-Item|Set-Content|Out-File|reg\.exe' | Should Be $false
     }

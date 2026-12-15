@@ -127,12 +127,13 @@ Describe 'Lectura independiente' {
 Describe 'Revisión T-010, parte 2' {
     It 'M2-03: la confirmación muestra el riesgo y la advertencia de cada cambio, y se puede desplazar' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $con = @($catalogo.Atomos | Where-Object { $catalogo.Textos.ContainsKey("atomo.$($_.id).riesgo") -or $catalogo.Textos.ContainsKey("atomo.$($_.id).advertencia") })
-        $ids = @($catalogo.Caracteristicas | Where-Object { @($_.atomos | Where-Object { @($con | ForEach-Object { $_.id }) -ccontains $_ }).Count } | ForEach-Object { $_.id }); $ids.Count -ge 5 | Should Be $true
-        $p = New-PantallaPrueba @('Esc') $catalogo.Textos; $app = New-App $catalogo $s (Open-Sesion $s) $p; $app.Eleccion = $ids; Show-Plan $app
-        $t = $p.Cuadros[0] -join "`n"
+        $con.Count -ge 5 | Should Be $true
+        $p = New-PantallaPrueba @('Esc', 'Esc') $catalogo.Textos 3000 3000; $app = New-App $catalogo $s (Open-Sesion $s) $p; $app.Opciones.mostrar_irreversibles = $true; Update-Estado $app
+        $todo = Get-Todo $app; foreach ($ids in $todo.Marcadas, $todo.Faltan) { $app.Eleccion = $ids; Show-Plan $app }
+        $t = $p.Cuadros[0] + $p.Cuadros[1] -join "`n"
         foreach ($a in $con) { foreach ($k in 'riesgo', 'advertencia') { $c = "atomo.$($a.id).$k"; if ($catalogo.Textos.ContainsKey($c)) { "$c $($t.Contains($catalogo.Textos[$c]))" | Should BeExactly "$c True" } } }
         # En la ventana más chica, con todo marcado, se llega al final y la pregunta sigue a la vista
-        $p = New-PantallaPrueba @('Fin', 'Esc') $catalogo.Textos 60 20; $app.Pantalla = $p; $app.Eleccion = @(); foreach ($x in $orden) { $app.Eleccion = (Switch-Eleccion $app $app.Eleccion 'opcion' $x).Eleccion }; Show-Plan $app
+        $p = New-PantallaPrueba @('Fin', 'Esc') $catalogo.Textos 60 20; $app.Pantalla = $p; $app.Eleccion = $todo.Marcadas; Show-Plan $app
         $pregunta = (Get-Texto $catalogo.Textos 'ui.pie.cancelar')
         foreach ($c in $p.Cuadros) { "$($c.Count) $(($c -join "`n").Contains($pregunta))" | Should BeExactly '20 True' }
         $p.Cuadros[0] -join "`n" -ceq ($p.Cuadros[1] -join "`n") | Should Be $false

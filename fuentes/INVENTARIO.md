@@ -97,27 +97,27 @@ el nombre de la clave, sin leer qué hace cada valor.
 
 | Fuente | Valores HKCU y HKLM | Aplicarían | De esos, en 2 o más fuentes |
 |---|--:|--:|--:|
-| atlas | 389 | 359 | 231 |
+| atlas | 389 | 360 | 232 |
 | bleachbit | 35 | 0 | 0 |
 | bloatynosy | 169 | 145 | 132 |
 | debloat-windows-10 | 159 | 139 | 52 |
-| optimizer | 596 | 295 | 228 |
+| optimizer | 596 | 296 | 229 |
 | privacy-sexy | 599 | 504 | 203 |
-| revi-playbook | 494 | 377 | 204 |
-| sophia | 244 | 230 | 114 |
+| revi-playbook | 494 | 378 | 205 |
+| sophia | 244 | 231 | 115 |
 | thisiswin11 | 62 | 58 | 48 |
 | tiny11builder | 57 | 47 | 41 |
 | win11debloat | 226 | 178 | 130 |
 | windows10debloater | 28 | 24 | 23 |
 | winutil | 117 | 96 | 81 |
 | xd-antispy | 56 | 52 | 50 |
-| **Distintos en total** | 2003 | 1429 | 462 |
+| **Distintos en total** | 2003 | 1430 | 463 |
 
 | No aplicaría porque | Valores |
 |---|--:|
 | menú contextual o asociación de archivos | 230 |
 | programa de otro fabricante u Office | 129 |
-| solo Windows 10 o ya retirado | 65 |
+| solo Windows 10 o ya retirado | 64 |
 | servicio o controlador (versión 0.2) | 62 |
 | datos o marca del equipo, no un ajuste | 53 |
 | limpieza de historiales | 35 |
@@ -125,17 +125,17 @@ el nombre de la clave, sin leer qué hace cada valor.
 | Grupo | Valores | En 2 o más fuentes | Fuentes |
 |---|--:|--:|--:|
 | Microsoft Defender y seguridad de Windows | 155 | 29 | 8 |
-| Explorador de archivos | 140 | 39 | 12 |
+| Explorador de archivos | 138 | 38 | 12 |
 | Sin clasificar | 130 | 39 | 12 |
 | Edge | 111 | 39 | 10 |
 | Windows Update y controladores | 100 | 36 | 10 |
 | Juegos y rendimiento | 97 | 16 | 9 |
 | Diagnóstico y telemetría | 64 | 32 | 13 |
-| Sincronización y cuenta | 58 | 25 | 9 |
+| Sincronización y cuenta | 60 | 27 | 9 |
 | Sugerencias y publicidad | 58 | 32 | 13 |
-| Permisos de las aplicaciones | 51 | 19 | 9 |
-| Menú Inicio | 50 | 19 | 11 |
-| Búsqueda | 41 | 21 | 13 |
+| Permisos de las aplicaciones | 53 | 20 | 9 |
+| Menú Inicio | 50 | 18 | 11 |
+| Búsqueda | 40 | 20 | 13 |
 | Voz y escritura | 37 | 15 | 10 |
 | Mouse y teclado | 36 | 5 | 9 |
 | Red | 33 | 2 | 6 |
@@ -145,7 +145,7 @@ el nombre de la clave, sin leer qué hace cada valor.
 | Accesibilidad | 24 | 5 | 9 |
 | Escritorio y ventanas | 24 | 15 | 10 |
 | Notificaciones | 24 | 9 | 13 |
-| Barra de tareas | 23 | 9 | 10 |
+| Barra de tareas | 22 | 9 | 10 |
 | Barra de juegos y grabación | 20 | 12 | 11 |
 | Energía | 19 | 2 | 9 |
 | Ubicación y sensores | 13 | 5 | 9 |
@@ -153,4 +153,4 @@ el nombre de la clave, sin leer qué hace cada valor.
 | Espacio de almacenamiento | 10 | 4 | 5 |
 | Reproductor multimedia y sonido | 10 | 2 | 3 |
 | Configuración y panel de control | 5 | 1 | 7 |
-| Widgets | 3 | 1 | 7 |
+| Widgets | 4 | 2 | 7 |

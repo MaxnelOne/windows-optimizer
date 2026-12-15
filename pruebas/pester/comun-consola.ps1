@@ -34,24 +34,19 @@ function New-PantallaPrueba($Teclas, $Textos, [int]$Ancho = 3000, [int]$Alto = 2
     $p.Cancelo = { $false }
     $p
 }
-# Las filas de la lista principal con todo visible, y las opciones en el orden en que aparecen
-function Get-FilasCatalogo($C) {
-    $m = @{}; foreach ($a in $C.Atomos) { $m[$a.id] = $null }
-    foreach ($t in (New-Arbol $C.Temas $C.Caracteristicas $C.PorId $m @{}).Temas) { $t.nodos }
-}
-function Get-Opciones($C) { foreach ($n in Get-FilasCatalogo $C) { if ($n.clase -cne 'conjunto') { foreach ($x in $n.partes) { $x } } } }
-# Las teclas que marcan cada nodo, desde la lista plegada, y la dejan plegada: una opción o "clase:id"
-function Get-Marcar($Ids, $C = $catalogo) {
-    $filas = @(Get-FilasCatalogo $C)
-    foreach ($x in $Ids) {
-        $i = 0; while ($i -lt $filas.Count -and "$($filas[$i].clase):$($filas[$i].id)" -cne $x -and ($filas[$i].clase -ceq 'conjunto' -or $filas[$i].partes -cnotcontains $x)) { $i++ }
-        if ($i -eq $filas.Count) { throw $x }
-        'Inicio'; for ($n = 0; $n -lt $i; $n++) { 'Abajo' }
-        if ($filas[$i].clase -ceq 'opcion' -or $x.Contains(':')) { 'Espacio'; continue }
-        'Derecha'; for ($n = 0; $n -le [array]::IndexOf($filas[$i].partes, $x); $n++) { 'Abajo' }; 'Espacio'; 'Izquierda'; 'Izquierda'
+. ([IO.Path]::Combine($PSScriptRoot, 'recorrido.ps1'))
+# La aplicación con un catálogo en el equipo de prueba, para calcular teclas. Se arma una vez por catálogo
+$Armadas = @{}
+function Get-AppDe($C = $catalogo, [bool]$Avanzadas) {
+    $k = "$([Runtime.CompilerServices.RuntimeHelpers]::GetHashCode($C)) $Avanzadas"
+    if (-not $Armadas[$k]) {
+        $serie = $script:Serie; $s = New-SistemaPrueba (New-RegistroCatalogo); $a = New-App $C $s (Open-Sesion $s) @{}; $script:Serie = $serie
+        if ($Avanzadas) { $a.Opciones.mostrar_irreversibles = $true; Update-Estado $a }
+        $Armadas[$k] = $a
     }
+    $Armadas[$k]
 }
-# Un catálogo de prueba: una opción suelta, un conjunto (la tercera opción de los dos primeros grupos) y los grupos que se
+function Get-Marcar($Ids, $C = $catalogo, [bool]$Avanzadas) { Get-Recorrido (Get-AppDe $C $Avanzadas) $Ids }# Un catálogo de prueba: una opción suelta, un conjunto (la tercera opción de los dos primeros grupos) y los grupos que se
 # pidan. En cada grupo, la primera y la segunda se excluyen, la tercera tiene riesgo medio y la última es irreversible
 function New-CatalogoGrupos([int]$Grupos = 2, [int]$PorGrupo = 4) {
     $c = $catalogo.Clone(); $c.PorId = @{}; $c.Textos = New-Object 'Collections.Generic.Dictionary[string,object]' $catalogo.Textos
@@ -76,11 +71,10 @@ function New-CatalogoGrupos([int]$Grupos = 2, [int]$PorGrupo = 4) {
     $c.Textos['caracteristica.junto.titulo'] = 'Conjunto'; $c.Textos['caracteristica.junto.descripcion'] = 'Descripción del conjunto.'
     $c.Temas = $temas; $c.Atomos = $atomos.ToArray(); $c.Caracteristicas = $car.ToArray(); $c
 }
-$orden = @(Get-Opciones $catalogo)
 # Solo lo que tienen los átomos del catálogo: sus claves, con un valor distinto del que escribe
 function New-RegistroCatalogo {
-    $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $n = 0
-    foreach ($a in $catalogo.Atomos) { $n++; if ($n % 2) { $r.SembrarValor("HKU\$Sid\$($a.objetivo.ruta)", $a.objetivo.nombre, 4, '07000000') } }
+    $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $r.Sembrar('HKLM\SOFTWARE'); $n = 0
+    foreach ($a in $catalogo.Atomos) { $n++; if ($n % 2) { $o = Resolve-Objetivo $a $Sid; $r.SembrarValor("$(Get-RaizRegistro $o)\$($o.ruta)", $o.nombre, 4, '07000000') } }
     $r
 }
 function Invoke-Consola($Teclas, $Sistema, $Catalogo1 = $catalogo, $Sesion) {
@@ -105,7 +99,8 @@ function Test-Muestra([string]$Texto, [string]$Clave) {
     $false
 }
 $colores = 'apariencia.oscuro-aplicaciones', 'apariencia.oscuro-windows', 'apariencia.sin-transparencias'
-$todas = @(Get-Marcar $orden)
+$orden = @((Get-AppDe).Arbol.Visibles); $todo = Get-Todo (Get-AppDe)
+$todas = @(Get-Marcar ($todo.Ids + $todo.Faltan)) # las que se excluyen, al final: sacan a la otra
 $aplicar = 'ui.tecla.aplicar', 'ui.tecla.confirmar', 'Enter'
 # El respaldo más nuevo y todos sus cambios ya vienen marcados
 $revertir = 'ui.tecla.revertir', 'Enter', 'Enter', 'ui.tecla.confirmar', 'Enter'

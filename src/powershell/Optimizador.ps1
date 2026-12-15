@@ -2,8 +2,9 @@
 # Abre Optimizer-Rebuild. Guarda quién lo abrió y pide administrador.
 #   -Simular             muestra lo que haría, sin pedir administrador y sin cambiar nada
 #   -UsuarioDestinoSid   lo pasa este mismo lanzador a la ventana elevada
+#   -BorrarAlCargar      también: la copia que corre, que se borra cuando ya está en memoria (interfaz/elevacion.ps1)
 [CmdletBinding(PositionalBinding = $false)]
-param([switch]$Simular, [string]$UsuarioDestinoSid)
+param([switch]$Simular, [string]$UsuarioDestinoSid, [string]$BorrarAlCargar)
 # Antes que cualquier comando: solo los módulos de PowerShell, nunca los de carpetas que puede escribir el usuario
 $env:PSModulePath = $PSHOME + '\Modules'
 $ErrorActionPreference = 'Stop'
@@ -35,4 +36,7 @@ try {
 catch { $detalle = [string]$_ }
 if (-not $datos) { Stop-SinMotor 'ui.bloqueo.catalogo' $detalle }
 
-exit (Start-Optimizador $datos (New-Pantalla) (New-Arranque $PSCommandPath) $UsuarioDestinoSid $Simular.IsPresent)
+# Así no queda nada aunque se cierre la ventana de golpe. Solo si es esta misma carpeta
+if ($BorrarAlCargar -and $BorrarAlCargar -ceq $PSScriptRoot) { try { [IO.Directory]::Delete($PSScriptRoot, $true) } catch { $null = $_ } }
+
+exit (Start-Optimizador $datos (New-Pantalla) (New-Arranque $PSScriptRoot $catalogo $datos.Textos) $UsuarioDestinoSid $Simular.IsPresent)
