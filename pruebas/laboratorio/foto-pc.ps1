@@ -57,7 +57,8 @@ if ($Guardar) {
 $antes = [IO.File]::ReadAllText([IO.Path]::GetFullPath([IO.Path]::Combine($PWD.ProviderPath, $Comparar))) | ConvertFrom-Json
 $total = 0
 foreach ($k in $foto.Keys) {
-    $a = @($antes.$k); $b = @($foto[$k])
+    # 5.1 guarda una lista vacia como {}: solo cuentan los textos
+    $a = @($antes.$k | Where-Object { $_ -is [string] }); $b = @($foto[$k] | Where-Object { $_ -is [string] })
     $fuera = @($a | Where-Object { $b -cnotcontains $_ }); $nuevo = @($b | Where-Object { $a -cnotcontains $_ })
     $total += $fuera.Count + $nuevo.Count
     '{0,-16} antes {1,5}  ahora {2,5}  diferencias {3}' -f $k, $a.Count, $b.Count, ($fuera.Count + $nuevo.Count)

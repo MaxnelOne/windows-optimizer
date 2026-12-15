@@ -111,4 +111,4 @@ Para el motor: `-Incluir pruebas\pester,src\powershell,catalogo -Argumentos "-Ru
 | `pruebas\laboratorio\pruebas\lanzador.ps1` | los códigos de salida, el aislamiento, Pester y que el control deja pasar en la VM | 6 min |
 | `pruebas\laboratorio\foto-pc.ps1 -Guardar a.json`, y después `-Comparar a.json` | que la PC quedó igual. Solo lee | 1 min |
 
-Los ensayos de escritura del contrato van en `ensayos/` y sus resultados en `ENSAYOS.md`.
+Los ensayos de escritura del contrato están en `ensayos/` y sus resultados en `ENSAYOS.md`.
