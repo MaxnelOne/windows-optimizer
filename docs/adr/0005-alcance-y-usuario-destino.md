@@ -1,6 +1,6 @@
 # 0005. Alcance, usuario destino y elevación
 
-Estado: aceptado (A1), reescrito en T-004 por P-13, D-07 y H-02.
+Estado: aceptado (A1), reescrito en T-004 por P-13, D-07, H-02 y N-06.
 
 ## Contexto
 El programa pide administrador al abrir y no tiene otro modo (P-13). Si un usuario estándar eleva con
@@ -38,9 +38,12 @@ El SID tiene que ser de una cuenta con entrada en
 
 **Resolución.**
 - `HKCU\<ruta>` → `HKU\<SID>\<ruta>`, siempre, incluso si la cuenta del proceso es la misma. Si la
-  colmena no está cargada, el motor carga su NTUSER.DAT o falla con `COLMENA_NO_CARGADA`; nunca escribe
-  en otra. `HKU\<SID>\Software\Classes` es un enlace a `HKU\<SID>_Classes`, que vive en otro archivo
-  (UsrClass.dat): quien cargue la colmena a mano tiene que cargar los dos.
+  colmena no está cargada, **en 1.0.0 siempre falla**: la detección da `desconocido` y aplicar o revertir
+  da `omitido` con `COLMENA_NO_CARGADA`. El motor no la carga ni escribe en otra (N-06). Al aplicar no
+  pasa, porque quien abrió el programa la tiene cargada; puede pasar al revertir un respaldo de otra
+  persona, que se resuelve cuando esa persona inicia sesión. Cargarla se puede agregar después, y habría
+  que cargar dos archivos: `HKU\<SID>\Software\Classes` es un enlace a `HKU\<SID>_Classes`, que vive
+  en UsrClass.dat.
 - `%USERPROFILE%` = `ProfileImagePath` de ese SID; `%LOCALAPPDATA%`, `%APPDATA%` y `%TEMP%` salen de
   `User Shell Folders` y `Environment` de su colmena.
 

@@ -1,6 +1,7 @@
 # 0007. Reversión, formato de respaldo compartido y átomos opacos
 
-Estado: aceptado (A1), reescrito en T-004 (H-01, H-03, H-04, H-12, H-13, H-15, H-25, H-28, S-04).
+Estado: aceptado (A1), reescrito en T-004 (H-01, H-03, H-04, H-12, H-13, H-15, H-25, H-28, S-04, P-15 a P-18,
+D-09, D-10).
 
 ## Contexto
 Cada cambio se respalda y se puede revertir, y un respaldo hecho con un motor se restaura con el otro.
@@ -8,6 +9,9 @@ La revisión encontró que revertir dejaba claves creadas, que el respaldo no po
 mal, que hacía falta el catálogo para restaurar y que un programa sin permisos podía editarlo.
 
 ## Decisión
+**Los valores se respaldan en crudo** (P-15): número de tipo y bytes, tal cual estaban. Que un tipo sea raro
+ya no impide el cambio.
+
 **Reversión en el átomo** (`reversion`):
 - `reversibilidad` con `motivo` de lista cerrada (R-REV-MOTIVO). Reversible:
   `estado_previo_capturable`, `codigo_reversion_provisto`. Irreversible: `datos_eliminados`,
@@ -34,19 +38,43 @@ mal, que hacía falta el catálogo para restaurar y que un programa sin permisos
 
 **Autocontenido**: la entrada copia `tipo`, `accion`, `valor`, `tipo_dato`, `requiere`, `estrategia` y,
 en opacos, `codigo_reversion`; y guarda `objetivo_resuelto`. Para restaurar no hace falta el catálogo.
+`estrategia` puede ser `ninguna` aunque el átomo diga otra cosa, si en ese equipo no se puede revertir
+(P-16); hoy ninguna acción congelada lo usa.
+
+**Si el respaldo no se puede guardar, no se cambia nada** (P-17), tampoco al revertir (D-10). Vale para
+cualquier causa: disco lleno, sin permiso, la raíz no es segura, o lo releído no es lo que se escribió.
+
+| Cuándo falla | Qué se hace | Qué queda en el disco |
+|---|---|---|
+| al empezar a aplicar: no se puede crear y releer | no se aplica nada | nada, o un respaldo sin entradas |
+| al guardar la entrada de un átomo, antes de escribir | ese átomo no se aplica y el plan **se frena** | lo anterior, con su respaldo |
+| al anotar el resultado, después de escribir | el plan **se frena** | la entrada `pendiente`, que se puede revertir |
+| al empezar a revertir: cada respaldo que se va a tocar se vuelve a guardar igual y se relee | no se revierte nada | el respaldo sin cambios |
+| al anotar un intento de reversión | **se frena**; no se revierte la siguiente | la entrada sin el intento: revertirla otra vez da `revertido` sin escribir |
+
+- El motor avisa la causa con `RESPALDO_NO_DISPONIBLE`, y no deja aplicar ni revertir hasta que se pueda
+  guardar. Los átomos que no se llegaron a procesar no tienen entrada.
+- El aviso no se guarda en el respaldo, porque no se puede. El archivo queda `en_curso`, y al abrir otra
+  vez se cierra como una sesión interrumpida (ADR 0011): la entrada `pendiente` se resuelve mirando el
+  sistema.
 
 **Registro, qué se captura** (R-RSP-REG-PREVIO):
 
-| Acción | `clave_existia` | `ancestro_existente` | `valor_existia` (+ `tipo_dato`, `valor`) | `arbol` |
+| Acción | `clave_existia` | `ancestro_existente` | `valor_existia` (+ `crudo`) | `arbol` |
 |---|---|---|---|---|
 | establecer_valor, eliminar_valor | sí | si la clave no existía | sí | no |
 | crear_clave | sí | si la clave no existía | no | no |
-| eliminar_clave | sí | si la clave no existía | no | si la clave existía |
+| eliminar_clave (provisional) | sí | si la clave no existía | no | si la clave existía |
 
 `ancestro_existente` es la ruta más profunda de `ruta` que ya existía (`""` = la raíz de la colmena).
 
+`crudo` = `{tipo, datos}`: número de tipo (0 a 4294967295) y bytes en hexadecimal en minúscula, `""` si
+tiene 0 bytes. Está si y solo si el valor existía. `tipo_dato` y `valor` son una **ayuda para leerlo**: se
+escriben juntos, y si y solo si tiene forma legible exacta (ADR 0004, R-RSP-CRUDO).
+
 **Registro, qué se revierte**:
-1. Se repone el valor o el árbol; si el valor no existía, se borra.
+1. Se repone el valor escribiendo `crudo` tal cual, **nunca** desde `tipo_dato` y `valor`; si no existía,
+   se borra. Así hay un solo camino de escritura, igual en los dos motores.
 2. Si la clave no existía, se borran de abajo hacia arriba las claves entre `ruta` y
    `ancestro_existente`, **solo las que estén vacías**.
 3. Las que no se pudieron borrar porque tienen algo quedan en `claves_restantes`. Después de cada
@@ -55,10 +83,14 @@ en opacos, `codigo_reversion`; y guarda `objetivo_resuelto`. Para restaurar no h
 **Intentos**: `reversiones[]` guarda cada intento con resultado, momento, motor, cuenta, `error` si no
 salió y `claves_restantes`. Manda el último; después de un `revertido` no hay más.
 
-**No se captura, y por lo tanto no se aplica** (`omitido`, `CAPTURA_IMPOSIBLE`), un `eliminar_clave`
-cuyo árbol tenga más de 25 niveles de subclaves (contando la clave borrada como nivel 0), un enlace
-simbólico de registro, un tipo REG fuera de la lista del contrato, una subclave ilegible o permisos
-propios no heredados, porque el formato no guarda permisos.
+**No se captura, y por lo tanto no se aplica** (`omitido`, `CAPTURA_IMPOSIBLE`), solo lo que no se puede
+leer.
+
+**`eliminar_clave` es provisional** (D-09): P-15 pide una copia fiel de la clave, con sus permisos, y P-16,
+no seguir enlaces. Cómo se hace hay que probarlo escribiendo, en la máquina virtual (T-009a). Hasta
+entonces `arbol` es una forma de trabajo: no guarda permisos ni tipos raros y llega a 25 niveles; lo que no
+entra da `CAPTURA_IMPOSIBLE`. Se espera reemplazarlo por una copia en un archivo, con ruta y hash. Ningún
+motor publicado la recibe (ADR 0008).
 
 **Una sola raíz, en la que solo escriben los administradores** (H-13):
 `%ProgramData%\OptimizerRebuild\respaldos\`.
@@ -80,10 +112,13 @@ Acceso denegado al abrirlo = ocupado. Un mutex abandonado se toma, y se revisa s
 **JSON**: no hay nulos, un campo sin dato se omite. UTF-8 sin BOM.
 
 **Opacos** (`tipo = comando`, provisional): los ejecutan los dos motores en un proceso hijo de Windows
-PowerShell; la GUI C# llama a PowerShell (P-09). Van marcados como avanzados. No capturan estado: se
-revierten con `codigo`, o no se revierten. Cómo responde la consulta se cierra en su rebanada (H-18).
+PowerShell; la GUI C# llama a PowerShell (P-09). Uno que sabe consultar el valor inicial, guardarlo y
+reponerlo es una opción reversible común; si no, es irreversible y se oculta como cualquier otra (P-18,
+P-10). Hoy `previo_comando` está vacío y solo se revierten con `codigo` (R-REV-COMANDO): dónde se guarda el
+valor consultado y cómo responde la consulta se cierran en su rebanada (H-18).
 
-Vectores: `ida-y-vuelta-registro.json`, `reversion-varias.json` y `raiz-respaldos.json`.
+Vectores: `ida-y-vuelta-registro.json`, `reversion-varias.json`, `reversion-entrada.json`,
+`raiz-respaldos.json` y, para P-17, también `plan.json`.
 
 ## Alternativas
 - **H-03, propuesta de R** (`captura: completa | imposible` y `se_intento_escribir`): dos campos que
@@ -94,8 +129,11 @@ Vectores: `ida-y-vuelta-registro.json`, `reversion-varias.json` y `raiz-respaldo
 - **H-12, dar lectura al usuario destino**: no hace falta, el programa siempre puede leerla.
 - **S-04, `atomo_inverso`**: eliminado. El estado previo ya alcanza y buscar el inverso exigía el
   catálogo.
-- Guardar permisos (SDDL) de cada clave del árbol: se reconsidera en T-011 con casos reales; agregarlo
-  es un cambio MENOR.
+- Guardar solo `tipo_dato` y `valor` (versión anterior): no repone idéntico un valor mal formado ni de
+  tipo raro, y esos valores existen en equipos reales. Descartado (P-15).
+- Seguir aplicando sin respaldo, o dejar revertir aunque no se pueda anotar: lo prohíben P-17 y D-10.
+- Cortar y deshacer lo ya aplicado cuando el respaldo falla: lo aplicado tiene su respaldo, y deshacerlo
+  también exige escribir. Descartado.
 - Punto de restauración del sistema como único respaldo: se puede desactivar y no es por átomo.
 - `reg export`: formato de texto con codificación y escapes propios. Descartado.
 

@@ -30,9 +30,14 @@ extracción ni de textos.
   `detener` sobre el mismo servicio no chocan. Un `eliminar_clave` choca con todo el que cree o escriba
   en esa clave o debajo. `comando` queda fuera: no se sabe qué toca.
 - **Un cambio, una sola forma de escribirlo**, porque dos formas darían dos ids (H-23):
-  - sin `Wow6432Node` en la ruta (se usa `vista: 32`) ni `ControlSet00N` (se usa `CurrentControlSet`);
-  - `vista: 32` solo donde Windows redirige: `HKLM\SOFTWARE`, salvo las dos ramas de directivas, y
-    `HKCU\Software\Classes` (R-REG-FORMA-UNICA);
+  - sin `Wow6432Node` en la ruta ni `ControlSet00N` (se usa `CurrentControlSet`);
+  - `vista: 32` se rechaza, salvo en una **lista cerrada** de ramas que Windows redirige de verdad
+    (D-12, R-REG-FORMA-UNICA). En las demás, las dos vistas son la misma clave y un cambio tendría dos
+    ids (N-01). **En 1.0.0 la lista está vacía** (`RAMAS_VISTA_32` en `semantica.py`): ningún ajuste de
+    la rebanada 1 la necesita. Cada rama que se agregue lleva acá el enlace a la documentación de
+    Microsoft que dice que se redirige, y que no tiene adentro claves compartidas. Ampliar la lista es
+    MENOR; achicarla, MAYOR. Los motores implementan igual la vista 32, para poder usar un catálogo
+    MENOR posterior;
   - en HKU solo `.DEFAULT`, `S-1-5-19` y `S-1-5-20`; `S-1-5-18` es la misma clave que `.DEFAULT` y una
     persona se escribe con HKCU (R-REG-HKU);
   - si hay un tipo propio no se admite la forma por registro: servicios, tareas, reglas de firewall,
@@ -46,6 +51,9 @@ extracción ni de textos.
 - **Los motores no recalculan ids**: los leen. Solo los derivan las herramientas del catálogo.
 
 ## Alternativas
+- `vista: 32` en todo lo que Windows redirige, menos las claves compartidas conocidas (la versión
+  anterior, completada): si a la lista le falta una clave compartida, hay dos ids y corregirlo es MAYOR.
+  Descartado (D-12).
 - UUID aleatorio: no es reproducible. Descartado.
 - Id legible elegido a mano (`telemetria.allowtelemetry`): choca entre proyectos y no escala a miles
   de átomos. Descartado (los nombres legibles viven en los textos).

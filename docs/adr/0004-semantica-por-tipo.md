@@ -1,7 +1,7 @@
 # 0004. Semántica por tipo: detección derivada, aplicación, captura y restauración
 
-Estado: aceptado (A1), reescrito en T-004 (H-05, H-06, H-12, H-17). Congelado para `registro`;
-provisional para los otros 13 tipos (ADR 0008).
+Estado: aceptado (A1), reescrito en T-004 (H-05, H-06, H-12, H-17, P-15). Congelado para `registro`,
+salvo `eliminar_clave`; provisional para esa acción y los otros 13 tipos (ADR 0008).
 
 ## Contexto
 Un átomo estructurado no trae código: los dos motores (PS y C#) tienen que interpretar los datos de
@@ -26,26 +26,46 @@ Nunca es `no_aplicable`: una clave o un valor que falta se puede crear.
 
 | Acción | Aplicado si | Aplicar |
 |---|---|---|
-| establecer_valor | el valor existe, su tipo = `tipo_dato` y su dato = `valor` | crear las claves que falten y escribir el valor con ese tipo |
+| establecer_valor | el valor existe y su tipo y sus bytes son los de codificar `tipo_dato` y `valor` | crear las claves que falten y escribir ese tipo y esos bytes |
 | eliminar_valor | el valor no existe (tampoco si falta la clave) | borrar el valor; la clave queda |
 | crear_clave | la clave existe | crear la clave y las que falten arriba |
-| eliminar_clave | la clave no existe | borrar la clave con todo lo que tiene |
+| eliminar_clave (provisional, D-09) | la clave no existe | borrar la clave con todo lo que tiene |
 
 Captura y restauración: ADR 0007.
 
-**Leer y escribir** (H-06):
-- **Sin expandir.** REG_EXPAND_SZ se lee con `DoNotExpandEnvironmentNames`, en detección, captura y
-  relectura. `Get-ItemProperty` expande: no sirve.
-- **Sin signo.** .NET entrega REG_DWORD y REG_QWORD con signo: `0xFFFFFFFF` llega como `-1` y en el
-  contrato es `4294967295`.
-- Comparación: DWORD y QWORD por número; SZ y EXPAND_SZ exactos, distinguiendo mayúsculas; MULTI_SZ
-  elemento a elemento; BINARY y NONE byte a byte. Un tipo distinto es un valor distinto. Claves y
-  nombres, sin distinguir mayúsculas.
+**Leer y escribir en crudo** (P-15). Un valor es un **número de tipo y sus bytes**. Los dos motores leen y
+escriben con `RegQueryValueExW` y `RegSetValueExW`, que no interpretan nada: ni expanden REG_EXPAND_SZ
+ni le ponen signo a un DWORD. La API de .NET y `Get-ItemProperty` no sirven: en la HKCU de un equipo
+real, el 2,2 % de los valores no se puede reponer idéntico con ellas (`docs/revisiones/T-004.md`).
+
+`tipo_dato` y `valor` del átomo pasan a bytes así:
+
+| `tipo_dato` | Número | `valor` en el JSON | Bytes |
+|---|---|---|---|
+| REG_NONE | 0 | hexadecimal en minúscula | esos bytes |
+| REG_SZ | 1 | texto | UTF-16LE + un nulo final |
+| REG_EXPAND_SZ | 2 | texto, sin expandir | UTF-16LE + un nulo final |
+| REG_BINARY | 3 | hexadecimal en minúscula | esos bytes |
+| REG_DWORD | 4 | entero de 0 a 4294967295 | 4 bytes, el menos significativo primero |
+| REG_MULTI_SZ | 7 | lista de textos | cada texto en UTF-16LE + un nulo, y un nulo más al final; vacía: un solo nulo |
+| REG_QWORD | 11 | entero como cadena | 8 bytes, el menos significativo primero |
+
+- "Nulo" son dos bytes en cero. La codificación es **uno a uno**: por eso un texto no lleva U+0000 y una
+  lista no lleva textos vacíos (R-VALOR-COHERENCIA). Si no, dos átomos distintos escribirían lo mismo.
+- **De bytes a forma legible** (`tipo_dato` y `valor` en el respaldo): existe solo si volver a codificarla
+  da los mismos bytes. Un texto sin nulo final, de 0 bytes, con cantidad impar de bytes o con UTF-16
+  inválido, una lista sin doble cierre o con un texto vacío, un DWORD que no tiene 4 bytes y un tipo fuera
+  de la tabla no tienen forma legible. El decodificador tiene que fallar con UTF-16 inválido, no
+  reemplazarlo.
+- **Comparación: mismo número de tipo y mismos bytes**, sin excepciones. Un SZ con el mismo texto y sin
+  nulo final da `no_aplicado` y se reescribe: es inofensivo e igual en los dos motores. Los nombres de
+  claves y de valores se comparan sin distinguir mayúsculas.
 - El valor predeterminado es `nombre: ""`, y solo existe si fue escrito.
 - La vista se abre explícitamente (`RegistryView`), sin depender de si el proceso es de 32 o 64 bits.
 
-Vectores: `lectura.json`, `deteccion-registro.json` e `ida-y-vuelta-registro.json` en
-`pruebas/vectores/contrato/`.
+Vectores: `codificacion.json`, `deteccion-registro.json` e `ida-y-vuelta-registro.json` en
+`pruebas/vectores/contrato/`. Que `RegSetValueExW` deje exactamente esos bytes se comprueba escribiendo, en
+la máquina virtual (T-009a).
 
 ### Los otros 13 tipos (provisional)
 Cada fila se cierra en la rebanada de su tipo, con su columna "aplicar" y sus vectores. Las propuestas
@@ -86,13 +106,16 @@ de la revisión que faltan incorporar están en el ADR 0013 (H-16 a H-19 y H-24)
   `aplicado`. Se exceptúan los que nunca se detectan como aplicados (`comando` con `no_detectable` y
   `archivo / vaciar_carpeta`).
 - Si la escritura no dio error pero no quedó (Tamper Protection, claves protegidas), el resultado es
-  `fallido` con `PROTEGIDO`.
+  `fallido` con `PROTEGIDO`. Si la relectura falla, es `fallido` con `ACCESO_DENEGADO`: se intentó
+  escribir y se puede revertir (N-05).
 - `comando` con `consulta`: la forma de responder se cierra en su rebanada (H-18).
 - Cambios revertidos por fuera (RF-10): ADR 0011.
 
 ## Alternativas
 - `no_aplicable` para todo objetivo ausente (versión anterior): un motor desinstalaba con éxito, releía
   `no_aplicable` e informaba un fallo. Descartado.
+- Comparar el valor interpretado (número, texto, lista) en lugar de los bytes: da por igual lo que no lo
+  es y obliga a otra regla por tipo. Descartado (P-15).
 - Que cada motor defina su detección: resultados distintos entre PS y C#. Descartado.
 - Detección por código en cada átomo también para los estructurados: no portable a C#. Descartado.
 

@@ -1,6 +1,6 @@
 # 0008. Versionado, partes provisionales y compatibilidad
 
-Estado: aceptado (A1), actualizado en T-004 (S-01, D-05, H-08).
+Estado: aceptado (A1), actualizado en T-004 (S-01, D-05, D-09, D-11, H-08).
 
 ## Contexto
 Los motores y las herramientas avanzan por separado. Hace falta saber cuándo un catálogo nuevo rompe un
@@ -17,10 +17,14 @@ esquemas suben juntos.
 
 **Estado** (`x-estado`). En la raíz de cada esquema: `candidato` o `congelado`. Dentro, solo
 `provisional`, que se hereda hacia abajo.
-- Se congela el **núcleo** y el tipo **`registro`**. Los otros 13 tipos son provisionales (D-05).
+- Se congela el **núcleo** y el tipo **`registro`** con `establecer_valor`, `eliminar_valor` y
+  `crear_clave`. Los otros 13 tipos (D-05) y la acción `eliminar_clave` (D-09) son provisionales.
+- Una acción provisional se marca en su valor del enum, en lo que solo ella usa y en los archivos de
+  ejemplos y vectores, que empiezan con `provisional-`.
 - Una parte provisional puede cambiar **sin** subir MAYOR, hasta que se cierra su rebanada. Cerrarla es
   quitar su `x-estado: provisional`, en una versión MENOR.
-- El manifiesto no publica lotes de un tipo provisional (R-MAN-PROVISIONAL, ADR 0012). Por eso ningún
+- El manifiesto no publica lotes de un tipo provisional ni con un átomo de una acción provisional
+  (R-MAN-PROVISIONAL, ADR 0012). Por eso ningún
   motor publicado recibe algo que todavía puede cambiar.
 - `correr.py` informa cuántas reglas y campos hay de cada estado.
 - Pasar de `candidato` a `congelado` lo confirma la orquestadora después de la revisión de R. Hasta
@@ -36,7 +40,8 @@ esquemas suben juntos.
 | `efectos.requiere` desconocido | lo trata como `reiniciar` |
 | `efectos.riesgo` desconocido | lo trata como `alto` |
 | `caracteristica.aplicacion` desconocida | oculta la característica |
-| `caracteristica.recomendacion` desconocida | la trata como `avanzada` |
+| `caracteristica.recomendacion` desconocida | la trata como `opcional`: se muestra, sin recomendarla |
+| `tipo` o `accion` que el motor no implementa | al mostrar, `MOTOR` (ADR 0006); al revertir, `omitido` con `NO_SOPORTADO_EN_MOTOR` |
 | algo desconocido en una entrada del respaldo | no revierte **esa entrada** (`omitido`, `NO_SOPORTADO_EN_MOTOR`); sigue con las demás |
 
 Campos críticos: `tipo`, `accion`, `objetivo`, `valor`, `tipo_dato`, `alcance`, `deteccion`,
@@ -47,9 +52,12 @@ se agregará dentro de un campo crítico, nunca como un campo nuevo en la raíz.
 En C#, leer los enums como texto y comprobarlos después: con `JsonStringEnumConverter` un valor nuevo
 lanza una excepción y se pierde el lote.
 
-Vectores: `pruebas/vectores/contrato/compatibilidad.json`.
+Vectores: `compatibilidad.json`, `reversion-entrada.json` y `apertura.json`.
 
 ## Alternativas
+- Tratar una `recomendacion` desconocida como la más cauta: era `avanzada`, que se quitó (D-11). Ocultar la
+  característica escondería cambios que el motor sabe aplicar; `opcional` no recomienda nada y los
+  cambios peligrosos ya se avisan con `riesgo` e `IRREVERSIBLE`.
 - Congelar los 14 tipos: 61 reglas que nadie usó todavía. Descartado (S-01).
 - Esquemas separados por estado: duplica `$ref` y parte los tipos en dos archivos. Descartado.
 - Ignorar lo desconocido siempre: el motor viejo aplicaría otra cosa sin avisar (H-08). Descartado.

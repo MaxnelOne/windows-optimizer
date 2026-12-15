@@ -8,12 +8,15 @@ R revisó el contrato como consumidor (`docs/revisiones/T-003.md`): 28 hallazgos
 simplificaciones. Después se decidió pedir siempre administrador (P-13), que cambia varias propuestas.
 Este documento dice dónde terminó cada una.
 
+En la segunda revisión (`docs/revisiones/T-004.md`) R confirmó los 9 bloqueantes y pidió 6 correcciones más,
+con 6 hallazgos nuevos. Su destino está en "Segunda revisión".
+
 ## Decisión
 
 ### Bloqueantes
 Los casos de prueba de cada uno están en `pruebas/esquema/bloqueantes.json`, y
 `python -I pruebas/esquema/comparar_con_anterior.py` comprueba que fallan con el contrato anterior
-(`ffe5fbc`) y pasan con este.
+(`ffe5fbc`; para la segunda revisión, `3faf4f5`) y pasan con este.
 
 | Hallazgo | Estado | Cómo | Dónde |
 |---|---|---|---|
@@ -22,7 +25,7 @@ Los casos de prueba de cada uno están en `pruebas/esquema/bloqueantes.json`, y
 | H-03 el respaldo no contaba los fallos | resuelto, distinto de R | sin captura no se aplica; `omitido` = no se intentó escribir, `fallido` = se intentó y se puede revertir; `reversiones[]` con error y cuenta. No hacen falta `captura` ni `se_intento_escribir`: se deducen | ADR 0007, R-RSP-CAPTURA, R-RSP-ERROR, R-RSP-REVERSION |
 | H-04 respaldo no autocontenido | resuelto para `registro` | la entrada copia `estrategia`, `requiere`, `valor` y `tipo_dato`; campos exigidos por acción | ADR 0007, R-RSP-REG-*, R-RSP-ENTRADA. Los demás tipos, en su rebanada |
 | H-05 "ausente" era ambiguo | resuelto | al eliminar, ausente = `aplicado`; columna "no aplicable si" por fila | ADR 0004 |
-| H-06 EXPAND_SZ y DWORD | resuelto | sin expandir y sin signo | ADR 0004, R-VALOR-COHERENCIA |
+| H-06 EXPAND_SZ y DWORD | resuelto | se lee en crudo: sin expandir y sin signo (P-15) | ADR 0004, R-VALOR-COHERENCIA |
 | H-07 Microsoft como fuente | resuelto | `clase_fuente: microsoft` con `respalda: cambio / relacionado` | ADR 0010, R-PROC-FUENTE, R-PROC-MICROSOFT |
 | H-08 motor viejo, catálogo nuevo | resuelto | campos críticos: lo desconocido oculta ese átomo, el resto sigue. Se agregan a la lista de R `tipo_dato`, `deteccion` y `relaciones` | ADR 0008 |
 | H-09 filtro | resuelto | motivos `IRREVERSIBLE`, `USUARIO_DESTINO` y `DEPENDENCIA`; sin `ALCANCE`; los opacos corren en los dos motores | ADR 0006 |
@@ -48,10 +51,45 @@ Los casos de prueba de cada uno están en `pruebas/esquema/bloqueantes.json`, y
 | H-24 borrar `C:` | diferido: rebanada de archivos (etapa 3) | propuesta de R: lista cerrada de variables, al menos un segmento después de la raíz, sin `X:\Users\…` | tipo provisional |
 | H-25 límites de JSON | resuelto | 25 niveles, sin nulos, releer el respaldo; tabla de trampas para los motores | ADR 0001, ADR 0007, ARQUITECTURA, R-COM-ARBOL-NIVELES |
 | H-26 vectores de id | resuelto | 5 casos difíciles; los motores no recalculan ids | ADR 0003, `nucleos_dificiles.json` |
-| H-27 huecos de validación | resuelto, salvo un punto | máximo de QWORD, `completo` sin pendientes, tipos REG raros no se aplican, ejemplo de comando cambiado. `puertos_remotos` sin protocolo: rebanada de firewall | R-VALOR-COHERENCIA, R-RSP-COMPLETO, ADR 0007 |
+| H-27 huecos de validación | resuelto, salvo un punto | máximo de QWORD, `completo` sin pendientes, tipos REG raros (ahora se respaldan en crudo, P-15), ejemplo de comando cambiado. `puertos_remotos` sin protocolo: rebanada de firewall | R-VALOR-COHERENCIA, R-RSP-COMPLETO, ADR 0007 |
 | H-28 mutex, plurales, llaves | resuelto | acceso denegado = ocupado; regla de plural de `es`; llaves dobles | ADR 0007, ADR 0009, R-I18N-MARCADOR |
 
 Los diferidos son seguros: el manifiesto no publica tipos provisionales (R-MAN-PROVISIONAL).
+
+### Segunda revisión: los 6 puntos obligatorios
+
+| Punto | Estado | Cómo | Dónde |
+|---|---|---|---|
+| 1 · N-01, D-12 `vista: 32` | resuelto | rechazada, salvo en una lista cerrada que hoy está vacía | ADR 0003, R-REG-FORMA-UNICA |
+| 2 · P-15 `previo_registro` | resuelto | `crudo {tipo, datos}` obligatorio si el valor existía, y lo único que se usa para revertir; `tipo_dato` y `valor`, ayuda exacta | ADR 0007, R-RSP-VALOR-CRUDO, R-RSP-PREVIO-EXISTIA, R-RSP-CRUDO |
+| 3 · P-15 codificación | resuelto | bytes de cada uno de los 7 tipos, uno a uno; se compara por tipo y bytes | ADR 0004, R-VALOR-COHERENCIA, `codificacion.json` |
+| 4 · D-09 `eliminar_clave` | resuelto | acción provisional; manifiesto, filtro y reversión miran tipo y acción; ejemplos y vectores en archivos `provisional-*` | ADR 0008, ADR 0006, R-MAN-PROVISIONAL, R-RSP-REG-PREVIO-CLAVE |
+| 5 · P-17, D-10 respaldo que no se puede guardar | resuelto | no se empieza, o se frena ahí; también al revertir; código `RESPALDO_NO_DISPONIBLE` | ADR 0007, ADR 0011, `plan.json`, `reversion-varias.json` |
+| 6 · P-18, D-11 marcas de los comandos | resuelto | sin marca propia; `recomendacion` queda en recomendada y opcional, y una desconocida se trata como opcional; la parte de `comando` de R-REV-TIPO pasó a R-REV-COMANDO, provisional | ADR 0006, ADR 0007, ADR 0008 |
+
+P-16 queda con `eliminar_clave`. Ya se puede guardar `estrategia: ninguna` en la entrada aunque el átomo
+diga otra cosa.
+
+### Segunda revisión: hallazgos
+
+| Hallazgo | Estado | Cómo | Dónde |
+|---|---|---|---|
+| N-01 dos ids con `vista: 32` | resuelto | punto 1 | ADR 0003 |
+| N-02 regla de RF-10 | resuelto | se mira la última entrada que tocó el mismo objetivo, de cualquier átomo | ADR 0011, `deshecho-por-fuera.json` |
+| N-03 vectores que no alcanzan | resuelto | vectores para los 16 motores equivocados, y para juntar `requiere`, abrir un respaldo más nuevo y rechazar un hash. `python -I pruebas/esquema/motores_equivocados.py` lo comprueba | `pruebas/vectores/contrato/` |
+| N-04 entradas que ningún motor produce | resuelto | `claves_restantes` dentro de lo que creó la entrada, HKU sin SID de personas, `ya_estaba_aplicado` con su estado | R-RSP-ANCESTRO, R-REG-HKU, R-RSP-YA-ESTABA |
+| N-05 falla la relectura | resuelto | `fallido` con `ACCESO_DENEGADO` | ADR 0004 |
+| N-06 colmena sin cargar | resuelto | siempre falla con `COLMENA_NO_CARGADA` | ADR 0005 |
+
+### Pendiente de comprobar escribiendo (T-009a, en la máquina virtual)
+Nada de esto está probado: en la PC del usuario solo se lee (P-14).
+- `RegSetValueExW` deja exactamente el tipo y los bytes pedidos, con los 7 tipos, un tipo desconocido y los
+  valores mal formados de `codificacion.json`.
+- El respaldo en crudo que guarda un motor lo repone el otro: PS 5.1, PS 7 y C#.
+- Qué error da Windows en cada causa de P-17 (disco lleno, sin permiso) y que el reemplazo del archivo no
+  pierde el respaldo anterior.
+- Claves enteras, para cerrar `eliminar_clave`: copia con permisos propios y heredados, clave abierta por
+  otro programa, subclaves volátiles, más de 25 niveles, y enlaces sin seguirlos (P-16).
 
 ### Simplificaciones
 
@@ -68,7 +106,7 @@ Los diferidos son seguros: el manifiesto no publica tipos provisionales (R-MAN-P
 
 ### Hallazgos nuevos de T-004
 - **Permisos de las claves.** El árbol de un `eliminar_clave` no guarda permisos, así que recrearlo podría
-  cambiar quién puede escribir. Con permisos propios no se aplica (ADR 0007). Se revisa en T-011.
+  cambiar quién puede escribir. Por eso la acción quedó provisional (D-09, ADR 0007).
 - **`%ProgramData%` deja crear carpetas a cualquier usuario**: alguien podría crear antes la raíz de
   respaldos. Por eso se comprueba en lugar de suponer que es nuestra (ADR 0007).
 

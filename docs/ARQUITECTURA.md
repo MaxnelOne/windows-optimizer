@@ -31,7 +31,7 @@ salida, byte a byte.
  └─────┬───────┘
        ▼
  ┌─────────────┐   MOTOR: capturar, aplicar, releer. Semántica por tipo: ADR 0004.
- │  MOTOR      │   Opacos (avanzados): PS los ejecuta; C# llama a PowerShell.
+ │  MOTOR      │   Opacos: PS los ejecuta; C# llama a PowerShell.
  └─────┬───────┘
        ▼
  ┌─────────────┐   RESPALDO: registro de escritura anticipada, autocontenido, restaurable con
@@ -52,7 +52,7 @@ salida, byte a byte.
 | Id de átomo y su normalización (ADR 0003) | Interfaz de usuario (consola PS / GUI C#) |
 | Detección del entorno y tabla de ediciones (ADR 0006) | Cómo se eleva al abrir (pasando el SID de quien lo abrió) |
 | Filtro, motivos y su orden (ADR 0006); plan de aplicación y reversión (ADR 0011) | Registro de diagnóstico (logs) |
-| Estados de detección y semántica por tipo (ADR 0004) | Carga de la colmena de un usuario sin sesión |
+| Estados de detección, semántica por tipo y bytes de cada valor (ADR 0004) | Cómo se llama a las funciones de Windows |
 | Usuario destino y resolución HKCU → HKU\<SID> (ADR 0005) | Rendimiento, paralelismo de lecturas |
 | Formato, ubicación y permisos de respaldos, mutex (ADR 0007) | Cómo se lanza el proceso de los opacos |
 | Qué hacer con lo que no se conoce (ADR 0008) | Aviso al usuario |
@@ -65,9 +65,9 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 
 | Código | Cuándo |
 |---|---|
-| `ACCESO_DENEGADO` | permisos insuficientes sobre el objetivo, aun como administrador |
-| `CAPTURA_IMPOSIBLE` | no se pudo guardar el estado previo completo; no se aplicó (ADR 0007) |
-| `COLMENA_NO_CARGADA` | la colmena del usuario destino no está cargada y no se pudo cargar |
+| `ACCESO_DENEGADO` | permisos insuficientes sobre el objetivo, aun como administrador, también al releer después de escribir |
+| `CAPTURA_IMPOSIBLE` | no se pudo leer el estado previo; no se aplicó (ADR 0007) |
+| `COLMENA_NO_CARGADA` | la colmena del usuario destino no está cargada; en 1.0.0 no se carga (ADR 0005) |
 | `DEPENDENCIA_FALLIDA` | falló o se omitió un átomo del que depende (ADR 0011) |
 | `ERROR_INTERNO` | cualquier otro error; el mensaje lleva el detalle |
 | `FUENTE_NO_DISPONIBLE` | restaurar necesita una fuente (Tienda, Windows Update, medio) que no hay |
@@ -75,13 +75,14 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `NO_SOPORTADO_EN_MOTOR` | el motor no conoce algo del átomo o de la entrada (ADR 0008) |
 | `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar |
 | `PROTEGIDO` | la escritura no quedó (Tamper Protection, TrustedInstaller, clave protegida) |
+| `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Solo se avisa: no va en una entrada |
 | `SESION_INTERRUMPIDA` | hubo un corte antes de confirmar el cambio (ADR 0011) |
 | `TIEMPO_AGOTADO` | la operación no terminó en el tiempo límite |
 | `USUARIO_DESTINO_DESCONOCIDO` | no se sabe qué usuario abrió el programa (ADR 0005) |
 | `USUARIO_DESTINO_DISTINTO` | opaco de usuario, y el usuario destino no es la cuenta del proceso |
 
-Dos situaciones impiden empezar, no pertenecen a ninguna entrada y cada motor las informa con un texto
-`ui.*`: la raíz de respaldos no es segura (ADR 0007) y hay otra sesión abierta.
+Otras dos situaciones impiden empezar, no pertenecen a ninguna entrada y cada motor las informa con un
+texto `ui.*`: la raíz de respaldos no es segura (ADR 0007) y hay otra sesión abierta.
 
 ### Trampas de JSON y de registro para los motores
 
@@ -95,8 +96,8 @@ Dos situaciones impiden empezar, no pertenecen a ninguna entrada y cada motor la
 | Claves desconocidas | quedan en el objeto: revisarlas (ADR 0008) | se descartan solas: usar `[JsonExtensionData]` en los campos críticos |
 | Enums | cadenas | leer como cadena y comprobar; el conversor lanza una excepción |
 | Fechas | 7.x convierte las cadenas ISO en `DateTime`: usar `-DateKind String` (7.5 o posterior); 5.1 las deja como cadena | leer como cadena |
-| REG_EXPAND_SZ | `GetValue(n, $null, 'DoNotExpandEnvironmentNames')` | igual |
-| DWORD y QWORD | llegan con signo: pasarlos a `uint32` y `uint64` por sus bytes | `unchecked((uint)v)`, `unchecked((ulong)v)` |
+| Valores de registro | leer y escribir en crudo (ADR 0004): `RegQueryValueExW` y `RegSetValueExW` con `Add-Type`, en C# 5. En modo de lenguaje restringido `Add-Type` falla: comprobarlo al abrir y avisar | las mismas funciones con `DllImport`; `RegistryKey.GetValue` da `null` en los tipos raros |
+| Bytes a texto | `New-Object Text.UnicodeEncoding($false, $false, $true)`: falla con UTF-16 inválido. `-eq` compara según el idioma e ignora U+0000: comparar los bytes, o con `[string]::Equals(a, b, 'Ordinal')` | igual; `Encoding.Unicode` lo reemplaza sin avisar |
 
 Después de escribir un respaldo se relee y se compara antes de tocar el sistema.
 
@@ -172,11 +173,11 @@ nunca se commitean).
 - [0010](adr/0010-licencias-en-la-procedencia.md) Licencias y fuentes en la procedencia
 - [0011](adr/0011-plan-de-aplicacion-y-reversion.md) Plan de aplicación y de reversión
 - [0012](adr/0012-manifiesto-del-catalogo.md) Manifiesto del catálogo
-- [0013](adr/0013-cierre-de-la-revision-del-contrato.md) Cierre de la revisión: destino de H-01 a H-28 y S-01 a S-07
+- [0013](adr/0013-cierre-de-la-revision-del-contrato.md) Cierre de la revisión: destino de H-01 a H-28, S-01 a S-07 y N-01 a N-06
 
 ## Fases de la sesión A
 - **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 candidata a congelar
-  (núcleo y `registro`); los otros 13 tipos, provisionales (ADR 0008).
+  (núcleo y `registro`); los otros 13 tipos y `eliminar_clave`, provisionales (ADR 0008).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado
   exacto, y extractores **por fuente** que emiten átomos de cualquier tipo, con un filtro de salida
   `--fuente <id>... --tipo <tipo>...` (la primera rebanada, T-006, es `--tipo registro` con colmena

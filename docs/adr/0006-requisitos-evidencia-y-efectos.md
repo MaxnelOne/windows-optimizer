@@ -1,6 +1,6 @@
 # 0006. Requisitos con evidencia, entorno, filtro y efectos
 
-Estado: aceptado (A1), actualizado en T-004 (H-05, H-09, H-14, H-20, P-10, P-13).
+Estado: aceptado (A1), actualizado en T-004 (H-05, H-09, H-14, H-20, P-10, P-13, P-18, D-09).
 
 ## Contexto
 El programa muestra solo lo que tiene efecto en la edición, build y arquitectura del equipo. La
@@ -42,7 +42,7 @@ corre como administrador (P-13), así que la elevación no es parte del entorno 
 
 | # | Motivo | Se oculta si |
 |---|---|---|
-| 1 | `MOTOR` | trae en un campo crítico algo que el motor no conoce (ADR 0008), o el motor no implementa su tipo |
+| 1 | `MOTOR` | trae en un campo crítico algo que el motor no conoce (ADR 0008), o el motor no implementa su tipo **o su acción** (D-09) |
 | 2 | `EDICION` | `ediciones.incluye` no es `["*"]` y la familia no está, o es desconocida |
 | 3 | `BUILD` | hay `rangos` y no se cumple ninguno |
 | 4 | `ARQUITECTURA` | `arquitecturas.incluye` no es `["*"]` y la arquitectura no está |
@@ -54,8 +54,8 @@ corre como administrador (P-13), así que la elevación no es parte del entorno 
 - Texto del motivo: `ui.filtro.<motivo en minúscula>`.
 - `reversibilidad = desconocida` **se muestra**, con aviso. También la detección `desconocido` y los
   requisitos con evidencia `desconocido` ("compatibilidad sin verificar").
-- "Avanzado" (P-09) no es un campo: es `tipo = comando`. Los dos motores los muestran marcados así, y la
-  GUI C# los ejecuta llamando a PowerShell (ADR 0007).
+- Un `comando` no lleva ninguna marca propia (P-18): es una opción común si se puede revertir, y si no,
+  irreversible. Cómo lo ejecuta cada motor: ADR 0007.
 - Característica: `los_compatibles` se muestra si queda visible al menos uno de sus átomos;
   `todos_o_ninguno`, solo si quedan todos.
 

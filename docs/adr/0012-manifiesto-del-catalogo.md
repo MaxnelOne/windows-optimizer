@@ -23,7 +23,10 @@ ignora las clases que no conoce. Si un hash no coincide, no usa ese catálogo.
 cambie cualquier archivo listado**, también B y C al agregar claves a `ui.json`. El validador falla si
 quedó viejo (R-MAN-AL-DIA). Un conflicto de git en este archivo se resuelve regenerándolo.
 
-**Tipos provisionales**: no se pueden publicar (R-MAN-PROVISIONAL, ADR 0008).
+**Partes provisionales**: no se publica un lote de un tipo provisional, ni uno con un átomo de una acción
+provisional, hoy `registro / eliminar_clave` (R-MAN-PROVISIONAL, D-09, ADR 0008).
+
+Vectores: `apertura.json`.
 
 ## Alternativas
 - Un hash de la lista de átomos (lo que decía ARQUITECTURA): no cubre textos ni ediciones y obliga a
