@@ -1229,6 +1229,16 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-71ecb06b98de45bd",
+        "reg-8dd70fe37086784f"
+      ],
+      "id": "privacidad.sin-prueba-de-conexion",
+      "recomendacion": "opcional",
+      "tema": "privacidad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-0d47678ed833c3e3"
       ],
       "id": "privacidad.sugerencias-personalizadas",
@@ -1243,6 +1253,72 @@
       "id": "privacidad.voz",
       "recomendacion": "opcional",
       "tema": "escritura"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-c620b4be7e6fcb3f",
+        "reg-fd26b227c143059e"
+      ],
+      "id": "red.sin-asistencia-remota",
+      "recomendacion": "opcional",
+      "tema": "red"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-523c0a3ad1e610e9",
+        "reg-32eabbbf3dc8ae37"
+      ],
+      "id": "red.sin-imprimir-por-http",
+      "recomendacion": "opcional",
+      "tema": "red"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-89a9f642c868bf73"
+      ],
+      "id": "red.sin-listar-cuentas",
+      "recomendacion": "opcional",
+      "tema": "red"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-589b0cfacb19dae7"
+      ],
+      "id": "red.sin-llmnr",
+      "recomendacion": "opcional",
+      "tema": "red"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-6e0ee6b004443ada"
+      ],
+      "id": "red.sin-proyectar",
+      "recomendacion": "opcional",
+      "tema": "red"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-323b168dda51c426"
+      ],
+      "id": "red.sin-wifi-abiertas",
+      "recomendacion": "opcional",
+      "tema": "red"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-2e635cf451e6b2dd",
+        "reg-77ee773b0e747be4"
+      ],
+      "id": "red.sin-wps",
+      "recomendacion": "opcional",
+      "tema": "red"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -1527,6 +1603,15 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-68f5525ac2254e67"
+      ],
+      "id": "uso.impresora-fija",
+      "recomendacion": "opcional",
+      "tema": "uso"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-a0539871c23b629d"
       ],
       "id": "uso.mouse-sin-aceleracion",
@@ -1683,6 +1768,11 @@
     {
       "id": "seguridad",
       "orden": 400
+    },
+    {
+      "id": "red",
+      "orden": 410,
+      "padre": "seguridad"
     }
   ],
   "version_esquema": "1.0.0"

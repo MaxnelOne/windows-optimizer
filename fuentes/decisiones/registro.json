@@ -1203,6 +1203,127 @@
           "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ReserveManager"
         }
       ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de Internet Explorer, que Windows 11 ya no abre.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableSSL3Fallback",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "PreventIgnoreCertErrors",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga el filtro SmartScreen en una zona de internet.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\0"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\1"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\2"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\3"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\4"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Con la configuración rápida apagada ya no cuentan; en 0, además, es lo que Windows ya hace.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableFlashConfigRegistrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableInBand802DOT11Registrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableUPnPRegistrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableWPDRegistrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es la plantilla interna de las directivas de administración, no el ajuste.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "value",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es del centro de ayuda de Windows Vista y 7, que Windows 11 no tiene.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "NoExplicitFeedback",
+          "ruta": "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoImplicitFeedback",
+          "ruta": "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoOnlineAssist",
+          "ruta": "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableHTTPPrinting",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableWebPnPDownload",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -1236,7 +1357,9 @@
     "Voz y escritura",
     "Microsoft Defender y seguridad de Windows",
     "Edge",
-    "Windows Update y controladores"
+    "Windows Update y controladores",
+    "Red",
+    "Impresoras y asistencia remota"
   ],
   "incluir": [
     {
@@ -5978,6 +6101,327 @@
         "descripcion": "Windows no ejecuta los instaladores que algunos fabricantes suman al controlador. Vale para todas las cuentas del equipo.",
         "riesgo": "Algún dispositivo puede quedar sin una función hasta que instales su programa a mano.",
         "titulo": "Que los controladores no instalen programas extra"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "Turn_Off_Multicast",
+          "referencia": "DnsClient.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_DnsClient/Turn_Off_Multicast",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "EnableMulticast",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+      "textos": {
+        "descripcion": "Apaga una forma vieja de buscar equipos por su nombre, que otro equipo de la red puede responder con engaño. Vale para todas las cuentas del equipo.",
+        "riesgo": "Puede que no encuentres por su nombre un equipo o un disco de red viejo. Por su dirección IP sigue andando.",
+        "titulo": "No preguntar nombres a toda la red (LLMNR)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WCN_EnableRegistrar",
+          "referencia": "WindowsConnectNow.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableRegistrars",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars",
+      "textos": {
+        "descripcion": "Windows no busca ni configura dispositivos por ese medio. Vale para todas las cuentas del equipo.",
+        "riesgo": "Para conectar una impresora o un router vas a tener que escribir la contraseña del wifi.",
+        "titulo": "Apagar Conectar ahora de Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WCN_DisableWcnUi_2",
+          "referencia": "WindowsConnectNow.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableWcnUi",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\UI",
+      "textos": {
+        "descripcion": "No se pueden abrir los asistentes para configurar un router. Vale para todas las cuentas del equipo.",
+        "riesgo": "Para conectar una impresora o un router vas a tener que escribir la contraseña del wifi.",
+        "titulo": "Sacar sus asistentes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WiFiSense",
+          "referencia": "wlansvc.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AutoConnectAllowedOEM",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+      "textos": {
+        "descripcion": "Windows no entra por su cuenta a redes públicas que considera recomendables. Vale para todas las cuentas del equipo.",
+        "titulo": "No conectarse a redes wifi abiertas sugeridas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "fAllowToGetHelp",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+      "textos": {
+        "descripcion": "El equipo no acepta conexiones de Asistencia remota. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si alguien te ayuda a distancia con esa herramienta, va a dejar de funcionar.",
+        "titulo": "No permitir invitaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "fAllowFullControl",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+      "textos": {
+        "descripcion": "Quien se conecta por Asistencia remota no puede manejar el equipo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si alguien te ayuda a distancia con esa herramienta, va a dejar de funcionar.",
+        "titulo": "No permitir el control remoto"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableHTTPPrinting_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/DisableHTTPPrinting_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableHTTPPrinting",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers",
+      "textos": {
+        "descripcion": "Windows no usa impresoras a las que se llega por HTTP. Vale para todas las cuentas del equipo.",
+        "riesgo": "Alguna impresora de red puede dejar de imprimir.",
+        "titulo": "No imprimir por HTTP"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWebPnPDownload_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/DisableWebPnPDownload_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableWebPnPDownload",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers",
+      "textos": {
+        "descripcion": "Windows no baja controladores de impresora por HTTP. Vale para todas las cuentas del equipo.",
+        "riesgo": "Alguna impresora de red puede dejar de imprimir.",
+        "titulo": "No bajar controladores por HTTP"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowProjectionToPC",
+          "referencia": "WirelessDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AllowProjectionToPC",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Connect",
+      "textos": {
+        "descripcion": "Otros dispositivos no encuentran este equipo para usarlo como pantalla, salvo que abras vos la aplicación. Vale para todas las cuentas del equipo.",
+        "titulo": "Que nadie proyecte su pantalla en este equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Network access: Do not allow anonymous enumeration of SAM accounts and shares",
+          "referencia": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/network-access-do-not-allow-anonymous-enumeration-of-sam-accounts-and-shares",
+          "respalda": "relacionado",
+          "version": "3781a3939e77300af0299d25b3e16928184faa07"
+        }
+      ],
+      "nombre": "RestrictAnonymous",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "textos": {
+        "descripcion": "Desde la red, sin identificarse, no se puede pedir la lista de usuarios y recursos compartidos. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un equipo o dispositivo muy viejo puede dejar de ver tus carpetas compartidas.",
+        "titulo": "Que un desconocido no liste tus cuentas ni carpetas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoActiveProbe",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Connectivity/DisallowNetworkConnectivityActiveTests",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "NoActiveProbe",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator",
+      "textos": {
+        "descripcion": "Windows no consulta un servidor de Microsoft para saber si hay internet. Vale para todas las cuentas del equipo.",
+        "riesgo": "El icono de red puede decir que no hay internet aunque haya, algunas aplicaciones le creen, y no se abre sola la página para entrar a un wifi público.",
+        "titulo": "Sin pruebas activas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NCSI_PassivePolling",
+          "referencia": "NCSI.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisablePassivePolling",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator",
+      "textos": {
+        "descripcion": "Windows no mira cada tanto si se perdió la conexión. Vale para todas las cuentas del equipo.",
+        "riesgo": "El icono de red puede decir que no hay internet aunque haya, algunas aplicaciones le creen, y no se abre sola la página para entrar a un wifi público.",
+        "titulo": "Sin revisiones periódicas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LegacyDefaultPrinterMode",
+          "referencia": "Printing.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "LegacyDefaultPrinterMode",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+      "textos": {
+        "descripcion": "Queda siempre la que elegiste, y no la última que usaste.",
+        "titulo": "Que Windows no cambie tu impresora predeterminada"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1

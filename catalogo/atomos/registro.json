@@ -4355,6 +4355,94 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-2e635cf451e6b2dd",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableRegistrars",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "WCN_EnableRegistrar",
+          "referencia": "WindowsConnectNow.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 14669,
+            "hasta": 14675
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "nada",
         "riesgo": "bajo"
       },
@@ -4597,6 +4685,238 @@
           "opcion": "Enable_Last_Active_Click",
           "proyecto": "win11debloat",
           "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-323b168dda51c426",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AutoConnectAllowedOEM",
+        "ruta": "Software\\Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "WiFiSense",
+          "referencia": "wlansvc.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1167,
+            "hasta": 1167
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7776,
+            "hasta": 7782
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/explorer/win-settings.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 455,
+            "hasta": 455
+          },
+          "opcion": "win-settings",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "Windows10Debloater.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 245,
+            "hasta": 245
+          },
+          "opcion": "Windows10Debloater",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-32eabbbf3dc8ae37",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWebPnPDownload",
+        "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableWebPnPDownload_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/DisableWebPnPDownload_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/privacy/privacy.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 77,
+            "hasta": 77
+          },
+          "opcion": "privacy",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
         }
       ],
       "relaciones": {
@@ -7981,6 +8301,103 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-523c0a3ad1e610e9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableHTTPPrinting",
+        "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableHTTPPrinting_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/DisableHTTPPrinting_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/privacy/privacy.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 76,
+            "hasta": 76
+          },
+          "opcion": "privacy",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -8379,6 +8796,103 @@
           "opcion": "WPFTweaksEdgeDebloat",
           "proyecto": "winutil",
           "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-589b0cfacb19dae7",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableMulticast",
+        "ruta": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "Turn_Off_Multicast",
+          "referencia": "DnsClient.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "ADMX_DnsClient/Turn_Off_Multicast",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "disable-llmnr",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
         }
       ],
       "relaciones": {
@@ -9582,6 +10096,90 @@
         "directiva": {
           "es_directiva": false
         },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-68f5525ac2254e67",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "LegacyDefaultPrinterMode",
+        "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "LegacyDefaultPrinterMode",
+          "referencia": "Printing.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4818,
+            "hasta": 4818
+          },
+          "opcion": "WindowsManageDefaultPrinter -Disable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
         "requiere": "reiniciar_explorer",
         "riesgo": "bajo"
       },
@@ -9915,6 +10513,94 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-6e0ee6b004443ada",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowProjectionToPC",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Connect",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "AllowProjectionToPC",
+          "referencia": "WirelessDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1177,
+            "hasta": 1177
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -10222,6 +10908,103 @@
       "tipo": "registro",
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-71ecb06b98de45bd",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoActiveProbe",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "NoActiveProbe",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "Connectivity/DisallowNetworkConnectivityActiveTests",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5988,
+            "hasta": 5994
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -11448,6 +12231,94 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-77ee773b0e747be4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWcnUi",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\UI",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "WCN_DisableWcnUi_2",
+          "referencia": "WindowsConnectNow.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 14629,
+            "hasta": 14635
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -13076,6 +13947,107 @@
       "alcance": "sistema",
       "efectos": {
         "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-89a9f642c868bf73",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "RestrictAnonymous",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "Network access: Do not allow anonymous enumeration of SAM accounts and shares",
+          "referencia": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/network-access-do-not-allow-anonymous-enumeration-of-sam-accounts-and-shares",
+          "respalda": "relacionado",
+          "version": "3781a3939e77300af0299d25b3e16928184faa07"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "restrict-anonymous-enumeration",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 13968,
+            "hasta": 13974
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
           "es_directiva": true,
           "pisable_por": [
             "gpo_dominio",
@@ -14081,6 +15053,94 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-8dd70fe37086784f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisablePassivePolling",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "NCSI_PassivePolling",
+          "referencia": "NCSI.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6071,
+            "hasta": 6077
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -19248,6 +20308,115 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-c620b4be7e6fcb3f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "fAllowToGetHelp",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "disable-remote-assistance",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 38,
+            "hasta": 38
+          },
+          "opcion": "EnablePerformanceTweaks",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 14071,
+            "hasta": 14077
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",
@@ -25748,6 +26917,98 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-fd26b227c143059e",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "fAllowFullControl",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5,
+            "hasta": 5
+          },
+          "opcion": "disable-remote-assistance",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 14079,
+            "hasta": 14085
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",
