@@ -12,8 +12,8 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-001 | Contrato v1 borrador (fase A1): arquitectura, esquemas (átomo, agrupación, respaldo, textos, ediciones), ADRs, ejemplos, validador | A | — | en revisión (commits `1063628`, `a7b06c3`; validador OK verificado por la orquestadora: 35/35 válidos, 167/167 inválidos, 337/337 descripciones, 14/14 tipos) | Ejemplos válidos 100% pasan; inválidos 100% fallan por el motivo esperado; cada campo con descripción; ≥1 ejemplo por tipo de átomo; claves de texto y recursos `es` según RF-08 |
 | T-002 | Auditoría de licencias de las 15 fuentes | E | — | en revisión (entregado en `docs/licencias/`, 15/15 con SPDX y SHA; las decisiones del usuario se aplican en T-002b) | 15/15 con SPDX, SHA y URL permanente; cada obligación citada; reglas para el catálogo escritas |
 | T-003 | Revisión del contrato por consumidores (PS 5.1 y C# `System.Text.Json`) | R | T-001 | hecha (integrada en `main`; 28 hallazgos, 9 bloqueantes; la prueba en C# no se ejecutó por falta del SDK y pasa a T-012) | Informe en `docs/revisiones/T-003.md`; cada hallazgo con severidad y propuesta; se prueba cargar los ejemplos desde PS 5.1 y desde un programa C# mínimo |
-| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en curso (integrada en `main`; falta reflejar en `docs/licencias/` que HoneCtrl quedó excluido, P-05) | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
-| T-004 | Aplicar la revisión y congelar el contrato v1.0.0 | A | T-003, T-002b | en curso | 0 hallazgos bloqueantes abiertos; reglas de licencias incorporadas; `procedencia` admite documentación de Microsoft (ADMX, Policy CSP, Learn, ayuda de cmdlets) como fuente del hecho, además de los proyectos (RF-14); los átomos de código guardan código redactado por el proyecto, nunca copiado literal; esquemas marcados como congelados |
+| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en revisión (HoneCtrl excluido en `3416f16`, rama `claude/t-002b-licencias-eb1b75`; verificado por la orquestadora, se integra junto con T-004) | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
+| T-004 | Aplicar la revisión y congelar el contrato v1.0.0 | A | T-003, T-002b | en curso (`3faf4f5`, rama `claude/t-004-congelar-contrato-a68145`; verificado por la orquestadora: 41/41 válidos, 220/220 inválidos, 85/85 vectores, 9/9 bloqueantes con caso; R: congelar después de corregir 6 puntos, informe en `78c30e2`; A los está aplicando y después R comprueba solo esos puntos) | 0 hallazgos bloqueantes abiertos; reglas de licencias incorporadas; `procedencia` admite documentación de Microsoft (ADMX, Policy CSP, Learn, ayuda de cmdlets) como fuente del hecho, además de los proyectos (RF-14); los átomos de código guardan código redactado por el proyecto, nunca copiado literal; incorporadas P-15 a P-18 y D-09; esquemas marcados como congelados |
 
 ## Etapa 1 · Rebanada vertical 1: registro HKCU
 
@@ -22,8 +22,9 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-005 | Lock de fuentes (`fuentes/fuentes.lock.json`) y clonado reproducible de los 14 repos | A | T-004 | pendiente | 14/14 con URL y SHA; el script clona exactamente esos commits; dos corridas, mismo resultado |
 | T-006 | Extracción de átomos de registro HKCU de 2–3 fuentes, con textos `es` | A | T-005 | pendiente | 10–30 átomos; 0 inválidos; cobertura por fuente informada; porcentaje con respaldo de Microsoft informado (RF-14); dos corridas con el mismo hash |
 | T-007 | Vectores compartidos para los átomos de T-006 | A | T-006 | pendiente | ≥1 vector por átomo y por regla de filtrado (edición, build, alcance) |
-| T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004 (puede empezar con ejemplos del esquema) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde |
-| T-009 | Laboratorio mínimo (Sandbox o VM Pro) y prueba de punta a punta | D | T-006, T-008 | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
+| T-009a | Laboratorio mínimo: VM descartable que arranca, corre un script, devuelve resultados y se destruye con un solo comando; control que impide correr pruebas de escritura fuera de la VM (P-14) | D | T-004 | pendiente | Dos corridas seguidas desde cero con el mismo resultado; la prueba de escritura se niega a correr en la PC del usuario; ensayo de respaldo en crudo de una clave con permisos propios, tipos raros y más de 25 niveles: borrar → restaurar la deja idéntica |
+| T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004, T-009a (puede empezar con ejemplos del esquema y estado simulado) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde, con las pruebas que escriben corridas solo en la VM |
+| T-009 | Prueba de punta a punta en la VM del laboratorio | D | T-006, T-008, T-009a | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
 | T-010 | Revisión cruzada de la rebanada 1 | R | T-006…T-009 | pendiente | Informe en `docs/revisiones/T-010.md`; 0 hallazgos bloqueantes |
 
 ## Etapa 2 · Rebanada vertical 2 (se detalla al cerrar la etapa 1)
@@ -38,6 +39,12 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | Id | Pregunta | Afecta a |
 |---|---|---|
 
+## Diferido a propósito
+
+| Id | Tema | Cuándo |
+|---|---|---|
+| X-01 | Claves que Windows no deja leer ni a un administrador (por ejemplo, de Defender). Por ahora se omiten y se listan con su causa. Pista a probar en la VM: abrirlas con el privilegio de copia de seguridad. | Al final, por decisión del usuario (2026-12-15) |
+
 ## Decisiones del usuario
 
 | Id | Decisión | Fecha |
@@ -50,10 +57,15 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-08 | El catálogo de hechos se publica como **CC0**: no se exige atribución de ningún tipo. Para que no haya excepciones, ningún código se copia literal de una fuente: los comandos los redacta el proyecto a partir de Microsoft o de los hechos (RF-13, RF-14). | 2026-12-14 |
 | P-01 | Textos en español rioplatense (voseo). | 2026-12-14 |
 | P-07 | Se publica desde Argentina (Ley 11.723). | 2026-12-14 |
-| P-09 | Los cambios que hoy serían scripts se convierten en tipos de datos que entienden los dos motores siempre que se pueda (por ejemplo, "desinstalar apps por patrón"). Lo que no se pueda convertir lo ejecuta la GUI C# llamando a PowerShell, marcado como "avanzado". Métrica: porcentaje de átomos de código sobre el total, que tiene que bajar en cada etapa. | 2026-12-15 |
+| P-09 | Los cambios que hoy serían scripts se convierten en tipos de datos que entienden los dos motores siempre que se pueda (por ejemplo, "desinstalar apps por patrón"). Lo que no se pueda convertir lo ejecuta la GUI C# llamando a PowerShell. *(La marca "avanzado" se eliminó, ver P-18.)* Métrica: porcentaje de átomos de código sobre el total, que tiene que bajar en cada etapa. | 2026-12-15 |
 | P-10 | Los cambios irreversibles se ocultan por defecto, detrás de un interruptor y con advertencia antes de aplicar. | 2026-12-14 |
 | P-11 | Se podrá aplicar ajustes de usuario al perfil Default (usuarios futuros), como destino extra de sistema, en la etapa 3 o 4. | 2026-12-14 |
 | P-06 | No se pide permiso a nadie. Se toman **hechos** (qué clave, valor, servicio o tarea se cambia), no código. De tiny11builder (sin licencia) solo hechos; sus comandos nunca entran como átomos opacos. | 2026-12-14 |
+| P-14 | Toda prueba que no sea de solo lectura corre en máquinas virtuales, nunca en la PC del usuario. Regla 6 de PLAN. | 2026-12-15 |
+| P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
+| P-16 | Si la clave a borrar es un enlace a otra o contiene enlaces, la opción se trata como **irreversible** en ese equipo: oculta por defecto y con advertencia (P-10). Nunca se sigue el enlace: no se borra nada del destino. | 2026-12-15 |
+| P-17 | Si no se puede escribir el respaldo, por la razón que sea, se avisa la causa y **no se permite cambiar nada** hasta resolverla. Si pasa a mitad de una sesión, se frena ahí; lo ya aplicado conserva su respaldo. | 2026-12-15 |
+| P-18 | **Se elimina la categoría "avanzado".** Un comando que sabe consultar el valor inicial, lo guarda en el respaldo y puede reponerlo es una opción reversible común. Si no puede, es irreversible y sigue P-10. | 2026-12-15 |
 
 ## Decisiones de la orquestadora
 
@@ -66,3 +78,8 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | D-05 | En T-004 se congelan solo el núcleo del contrato y el tipo `registro`. Los otros 13 tipos quedan provisionales y cada uno se congela al cerrar su rebanada. | Recomendación de R (S-01). Coherente con las rebanadas verticales: no se congela lo que nadie ejercitó. |
 | D-06 | Se quita `tipo_dato` de los tipos que no son `registro`. | Recomendación de R. Cambia los ids, así que se hace ahora, que no hay átomos reales. |
 | D-07 | `alcance` pasa a decir solo **a quién afecta** un cambio (al usuario o a todo el sistema). No decide permisos ni oculta opciones, porque el programa siempre corre elevado (P-13). Con eso H-02 deja de ser un problema de permisos: las ramas de directivas de HKCU son de alcance usuario y se escriben elevado sobre `HKU\<SID>`. | Simplifica el contrato. El dato se conserva porque define el destino del cambio y lo que se informa al usuario. |
+| D-08 | Licencias por parte: datos, textos y comandos del catálogo en CC0; esquemas, herramientas, motores y textos de interfaz (`ui.*`, `error.*`) en GPL-3.0-or-later. | Los esquemas son parte del programa, no hechos. Confirma lo que dejaron A (T-004) y E (T-002b). |
+| D-09 | `eliminar_clave` queda provisional hasta probar en la VM el respaldo en crudo de P-15. Del tipo `registro` se congelan ahora `establecer_valor`, `eliminar_valor` y `crear_clave`. | El formato de la copia de una clave entera hay que probarlo escribiendo, y eso solo se hace en la VM (P-14). Los ajustes de la rebanada 1 no necesitan borrar claves. |
+| D-10 | P-17 también alcanza a revertir: si el respaldo no se puede escribir, tampoco se revierte hasta resolverlo. | Es lo que dice P-17 ("no se permite cambiar nada"), y revertir también cambia el sistema y tiene que quedar anotado. |
+| D-11 | Se quita `recomendacion: avanzada` de la agrupación. | Coherente con P-18. Quitarla después de congelar sería un cambio MAYOR; volver a agregarla, no. |
+| D-12 | `vista: 32` se rechaza por defecto en 1.0.0 y solo se admite en una lista cerrada de ramas que Windows redirige de verdad, con evidencia de Microsoft. | N-01 de la revisión T-004: en las claves compartidas, un mismo cambio tenía dos ids. Ampliar la lista después es compatible; achicarla, no. |
