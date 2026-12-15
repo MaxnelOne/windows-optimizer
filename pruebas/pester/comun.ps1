@@ -1,0 +1,253 @@
+﻿# Lo que comparten las pruebas del motor: cargar el módulo, armar un equipo en memoria y correr los
+# vectores del contrato. Nada de acá escribe en el registro ni en el sistema.
+$ErrorActionPreference = 'Stop'
+$script:Repo = [IO.Path]::GetFullPath([IO.Path]::Combine($PSScriptRoot, '..', '..'))
+Import-Module ([IO.Path]::Combine($Repo, 'src', 'powershell', 'OptimizerRebuild.psm1')) -Force -DisableNameChecking
+$script:Esquemas = Open-Esquemas "$Repo\catalogo\esquema"
+$script:Estricto = New-Object Text.UTF8Encoding($false, $true)
+$script:Sid = 'S-1-5-21-1111111111-2222222222-3333333333-1001'
+$script:SidProceso = 'S-1-5-21-1111111111-2222222222-3333333333-500'
+$script:RaizPrueba = 'X:\Datos\OptimizerRebuild\respaldos'
+
+function Read-Json([string]$Ruta) { , [OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText($Ruta, $Estricto)) }
+
+# ---------- equipo en memoria ----------
+function New-RegistroSimulado($Claves, $Fallas) {
+    $r = New-Object OptimizerRebuild.RegistroSimulado
+    foreach ($k in $Claves.Keys) {
+        $r.Sembrar($k)
+        foreach ($n in $Claves[$k].Keys) {
+            $v = $Claves[$k][$n]; if ($v.ContainsKey('tipo_dato')) { $v = ConvertTo-Crudo $v.tipo_dato $v.valor }
+            $r.SembrarValor($k, $n, $v.tipo, $v.datos)
+        }
+    }
+    if ($Fallas) { foreach ($k in $Fallas.Keys) { $r.Fallar($k, $Fallas[$k]) } }
+    $r
+}
+$script:Serie = 0
+function New-SistemaPrueba($Registro, [string]$UsuarioSid = $Sid) {
+    $d = New-Object OptimizerRebuild.DiscoSimulado
+    $d.SembrarCarpeta('X:', $null); $d.SembrarCarpeta('X:\Datos', $null)
+    # Un solo contador de pasos: el corte puede caer en el registro o en el disco
+    $Registro.Pasos = $d.Pasos
+    $script:Serie = 0
+    @{ Registro = $Registro; Disco = $d; Raiz = $RaizPrueba; Esquemas = $Esquemas; Simulado = $true
+        Ahora = { $script:Serie++; ([DateTime]'2026-12-15T12:00:00Z').ToUniversalTime().AddSeconds($script:Serie) }
+        NuevoId = { $script:Serie++; '00000000-0000-4000-8000-{0:d12}' -f $script:Serie }
+        Entorno = @{ edition_id = 'Professional'; familia = 'Pro'; build = 26100; ubr = 2605; arquitectura = 'x64'; instalacion = 'Client'; administracion = @{ dominio = $false; mdm = $false } }
+        ProcesoSid = $SidProceso; UsuarioDestino = @{ sid = $UsuarioSid; nombre = 'EQUIPO\usuario' }
+        Motor = @{ implementacion = 'powershell'; version = '0.1.0' }; Catalogo = @{ version_esquema = '1.0.0'; version_catalogo = '0.1.0'; sha256 = 'a' * 64 } }
+}
+function Get-Volcado($Claves) { (New-RegistroSimulado $Claves).Volcado() }
+function Set-PorFuera($Registro, $Cambios) {
+    foreach ($x in @($Cambios)) {
+        if (-not $x) { continue }
+        if ($x.borrar) { $Registro.Arrancar($x.ruta); continue }
+        $Registro.Sembrar($x.ruta)
+        if ($x.ContainsKey('nombre')) { $c = ConvertTo-Crudo $x.valor.tipo_dato $x.valor.valor; $Registro.SembrarValor($x.ruta, $x.nombre, $c.tipo, $c.datos) }
+    }
+}
+# El respaldo tal como quedó en el disco simulado, sin pasar por el motor
+function Get-RespaldoEnDisco($Sistema) {
+    foreach ($f in $Sistema.Disco.Contenido()) { if ($f.EndsWith('\respaldo.json')) { [OptimizerRebuild.Json]::Leer($Estricto.GetString($Sistema.Disco.Ver($f))) } }
+}
+
+# Todo lo que tiene que cumplir cualquier respaldo que escriba el motor: el esquema, las reglas R-RSP-* y
+# los 5 casos imposibles del punto 1 de la revisión T-004. Devuelve lo que está mal
+function Get-MalEnRespaldo($Doc) {
+    foreach ($e in $Esquemas.Validar('respaldo.schema.json', $Doc)) { "$($e.Regla) $($e.RutaTexto)" }
+    Get-ErroresRespaldo $Doc
+    foreach ($e in $Doc.entradas) {
+        $c = ''; if ($e.error) { $c = $e.error.codigo }
+        if ($Doc.estado -ceq 'completo' -and 'CANCELADO', 'RESPALDO_NO_DISPONIBLE' -ccontains $c) { "completo con $c" }
+        if ($e.resultado -ceq 'fallido' -and $c -ceq 'CANCELADO') { 'fallido con CANCELADO' }
+        if ($Doc.estado -ceq 'incompleto' -and $e.resultado -ceq 'pendiente') { 'incompleto con pendiente' }
+        if ($Doc.estado -ceq 'en_curso' -and $e.reversiones) { 'en_curso con reversiones' }
+    }
+}
+function Get-MalEnGuardados($Sistema) { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) } }
+
+# ---------- vectores ----------
+# Cada tema devuelve @(obtenido, esperado). Son las mismas comparaciones que hace vectores.py
+function Select-Campos($De, $Campos) { $r = @{}; foreach ($k in $Campos) { if ($De.ContainsKey($k)) { $r[$k] = $De[$k] } }; $r }
+# El vector no dice el detalle técnico de un error
+function Get-SinDetalle($Error1) { @{ codigo = $Error1.codigo } }
+function Get-Intento($Entrada) {
+    $i = Get-UltimoIntento $Entrada; if (-not $i) { return $null }
+    $r = Select-Campos $i @('resultado', 'claves_restantes'); if ($i.error) { $r.error = Get-SinDetalle $i.error }
+    $r
+}
+function Get-EntradaVector($Entrada, [bool]$ConPrevio = $true) {
+    $r = Select-Campos $Entrada @('resultado'); if ($Entrada.error) { $r.error = Get-SinDetalle $Entrada.error }
+    if ($ConPrevio -and $Entrada.ContainsKey('estado_previo')) { $r.estado_previo = $Entrada.estado_previo }
+    $r
+}
+# Tabla y no variable: cada clausura tiene su propio ámbito $script:
+$script:Marca = @{ en = $null }
+# falla_respaldo de los vectores, llevado al disco simulado
+function Get-AlAvanzar($Sistema, $Caso) {
+    $marca = $script:Marca; $porFuera = ${function:Set-PorFuera} # una clausura no ve las funciones de la prueba
+    {
+        param($evento, $datos)
+        if ($evento -ceq 'preparado') { & $porFuera $Sistema.Registro $Caso.cambios_entre_fases }
+        if ($evento -ceq 'entrada') {
+            $marca.en = $datos.posicion
+            if ($Caso.falla_respaldo -is [Collections.IDictionary] -and $Caso.falla_respaldo.en -eq $datos.posicion) {
+                $Sistema.Disco.SinLugar = $(if ($Caso.falla_respaldo.reserva) { 1 } else { 2 })
+            }
+        }
+    }.GetNewClosure()
+}
+
+function Test-VectorCodificacion($c, $at, $doc) {
+    $l = ConvertFrom-Crudo $c.crudo; $o = $null
+    if ($l.Count) { $o = $l; $v = ConvertTo-Crudo $l.tipo_dato $l.valor; if (-not [OptimizerRebuild.Json]::Iguales($v, $c.crudo)) { $o = 'no vuelve al mismo crudo' } }
+    $o, $c.espera
+}
+function Test-VectorDeteccion($c, $at, $doc) {
+    $a = $at[$c.atomo]; (Get-Deteccion (New-RegistroSimulado $c.registro $c.fallas) $a (Resolve-Objetivo $a $c.usuario_destino)), $c.espera
+}
+function Test-VectorIdaYVuelta($c, $at, $doc) {
+    $reg = New-RegistroSimulado $c.registro $c.fallas; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
+    [void](Invoke-Aplicar $s $sesion @($at[$c.atomo]))
+    $e = @(Get-RespaldoEnDisco $s)[0].entradas[0]
+    $obtenido = Get-EntradaVector $e $c.espera.ContainsKey('estado_previo'); $obtenido.registro_aplicado = $reg.Volcado()
+    $esperado = Select-Campos $c.espera @('resultado', 'error', 'estado_previo', 'reversion')
+    foreach ($k in 'registro_aplicado', 'registro_final') { $esperado[$k] = Get-Volcado $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.registro }) }
+    Set-PorFuera $reg $c.cambios_externos
+    [void](Invoke-Revertir $s $sesion @(@{ id = $sesion.Respaldos[0].Doc.id }) ([bool]$c.confirma))
+    $i = Get-Intento @(Get-RespaldoEnDisco $s)[0].entradas[0]; if ($i) { $obtenido.reversion = $i }
+    $obtenido.registro_final = $reg.Volcado(); $obtenido.mal = @(Get-MalEnGuardados $s); $esperado.mal = @()
+    $obtenido, $esperado
+}
+function Test-VectorReversionVarias($c, $at, $doc) {
+    $reg = New-RegistroSimulado $c.registro; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
+    [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }))
+    $orden = @($c.revierte); $id = $sesion.Respaldos[0].Doc.id; $intentos = @(); $sigue = $true; $marca = $script:Marca; $marca.en = $null
+    if ($c.falla_respaldo -is [string]) { $s.Disco.Bloquear("$RaizPrueba\$id\respaldo.json", 'leer') }
+    # El motor revierte siempre de la última a la primera: un orden que sube son varias reversiones seguidas
+    while ($orden.Count -and $sigue) {
+        $n = 1; while ($n -lt $orden.Count -and $orden[$n] -lt $orden[$n - 1]) { $n++ }
+        $tramo = @($orden[0..($n - 1)]); $orden = @($orden | Select-Object -Skip $n)
+        $avanza = {
+            param($evento, $datos)
+            $marca.en = $datos.entrada.secuencia - 1
+            if ($c.falla_respaldo -is [Collections.IDictionary] -and $c.falla_respaldo.en -eq $marca.en) { $s.Disco.SinLugar = $(if ($c.falla_respaldo.reserva) { 1 } else { 2 }) }
+        }.GetNewClosure()
+        $cancela = { $c.ContainsKey('cancela') -and $c.cancela -eq $marca.en }.GetNewClosure()
+        $r = Invoke-Revertir $s $sesion @(@{ id = $id; secuencias = @($tramo | ForEach-Object { $_ + 1 }) }) $false $avanza $cancela
+        $sigue = -not $r.causa -and -not $r.frenado -and -not $r.cancelado
+    }
+    $s.Disco.Bloquear("$RaizPrueba\$id\respaldo.json", $null)
+    $entradas = @(Get-RespaldoEnDisco $s)[0].entradas
+    foreach ($p in $c.revierte) { $i = Get-Intento $entradas[$p]; if ($i) { $intentos += $i } }
+    @{ intentos = $intentos; registro = $reg.Volcado(); mal = @(Get-MalEnGuardados $s) },
+    @{ intentos = $c.espera; registro = (Get-Volcado $(if ($c.ContainsKey('registro_final')) { $c.registro_final } else { $c.registro })); mal = @() }
+}
+function Test-VectorSesion($c, $at, $doc) {
+    $reg = New-RegistroSimulado $c.registro $c.fallas; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
+    if ($c.falla_respaldo -is [string]) { $s.Disco.SinLugar = 1 }
+    $marca = $script:Marca; $marca.en = 'preparar'
+    $cancela = { $c.ContainsKey('cancela') -and $c.cancela -ceq $marca.en }.GetNewClosure()
+    [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }) (Get-AlAvanzar $s $c) $cancela)
+    $d = @(Get-RespaldoEnDisco $s); $estado = $null; $entradas = @()
+    if ($d.Count) { $estado = $d[0].estado; $entradas = @($d[0].entradas) }
+    $obtenido = @{ estado = $estado; entradas = @($entradas | ForEach-Object { Get-EntradaVector $_ }); registro_aplicado = $reg.Volcado() }
+    $esperado = @{}; foreach ($k in $c.espera.Keys) { $esperado[$k] = $c.espera[$k] }
+    foreach ($k in 'registro_aplicado', 'registro_final') { $esperado[$k] = Get-Volcado $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.registro }) }
+    # Se vuelve a abrir, haya habido corte o no
+    $s.Disco.SinLugar = 0; $sesion = Open-Sesion $s
+    if ($estado -ceq 'en_curso') { $obtenido.al_reabrir = @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { $_.resultado }) }
+    $obtenido.intentos = @()
+    if ($d.Count) {
+        [void](Invoke-Revertir $s $sesion @(@{ id = $d[0].id }))
+        $entradas = @(@(Get-RespaldoEnDisco $s)[0].entradas); [array]::Reverse($entradas)
+        foreach ($e in $entradas) { $obtenido.intentos += , (Get-Intento $e) }
+    }
+    $obtenido.registro_final = $reg.Volcado(); $obtenido.mal = @(Get-MalEnGuardados $s); $esperado.mal = @()
+    $obtenido.reserva = @($s.Disco.Contenido() | Where-Object { $_ -notmatch '(\\|respaldo\.json)$' }); $esperado.reserva = @()
+    $obtenido, $esperado
+}
+function Test-VectorEspacio($c, $at, $doc) {
+    if ($c.operacion -ceq 'aplicar') { $n = Get-EspacioAplicar $c.tamano ([long[]]$c.claves_creadas) ([long]$c.otros) }
+    else { $n = Get-EspacioRevertir (Get-Maximo $c.tamano ([long[]]$c.claves_creadas)) }
+    @{ necesario = $n; alcanza = $c.libre -ge $n }, $c.espera
+}
+function Test-VectorReversionEntrada($c, $at, $doc) {
+    $reg = New-RegistroSimulado $c.registro $c.fallas
+    $r = Invoke-ReversionEntrada $Esquemas $reg $c.motor_acciones $c.entrada ([bool]$c.confirma)
+    if ($r -and $r.error) { $r.error = Get-SinDetalle $r.error }
+    @($r, $reg.Volcado()), @($c.espera, (Get-Volcado $(if ($c.ContainsKey('registro_final')) { $c.registro_final } else { $c.registro })))
+}
+function Test-VectorDeshecho($c, $at, $doc) {
+    $entradas = foreach ($e in $c.entradas) {
+        $u = $c.usuario_destino; if ($e.usuario_destino) { $u = $e.usuario_destino }
+        $x = @{ id_atomo = $at[$e.atomo].id; objetivo_resuelto = (Resolve-Objetivo $at[$e.atomo] $u); resultado = $e.resultado }
+        if ($e.reversiones) { $x.reversiones = @($e.reversiones | ForEach-Object { @{ resultado = $_ } }) }
+        $x
+    }
+    (Test-Deshecho $at[$c.atomo].id (Resolve-Objetivo $at[$c.atomo] $c.usuario_destino) $entradas $c.deteccion), $c.espera
+}
+function Test-VectorApertura($c, $at, $doc) {
+    if (-not $c.ContainsKey('manifiesto')) { return $(if (Test-VersionAdmitida $c.respaldo_version_esquema) { 'usar' } else { 'rechazar' }), $c.espera }
+    $b = @{}; foreach ($k in $c.contenido.Keys) { $b[$k] = $Estricto.GetBytes($c.contenido[$k]) }
+    (Test-Catalogo $c.manifiesto $b), $c.espera
+}
+function Test-VectorRequiere($c, $at, $doc) { (Get-Requiere $c.entradas), $c.espera }
+function Test-VectorInterrupcion($c, $at, $doc) { @(Get-Cierre $c.entradas), $c.espera }
+function Test-VectorFiltro($c, $at, $doc) {
+    $det = @{}; foreach ($n in $c.detecciones.Keys) { $det[$at[$n].id] = $c.detecciones[$n] }
+    $m = Get-Motivos $Esquemas @($at.Values) $c.entorno $c.opciones $det
+    $o = @{}; foreach ($n in $c.espera.Keys) { $o[$n] = $m[$at[$n].id] }
+    $o, $c.espera
+}
+function Test-VectorPlan($c, $at, $doc) {
+    $nombre = @{}; $porId = @{}; foreach ($n in $at.Keys) { $nombre[$at[$n].id] = $n; $porId[$at[$n].id] = $at[$n] }
+    $car = foreach ($x in $doc.agrupacion.caracteristicas) { @{ id = $x.id; tema = $x.tema; aplicacion = $x.aplicacion; atomos = @($x.atomos | ForEach-Object { $at[$_].id }) } }
+    $p = Get-Plan $c.seleccion $doc.agrupacion.temas $car $porId (Get-Motivos $Esquemas @($at.Values) $c.entorno @{} @{})
+    if ($p.conflictos) { return @{ conflictos = @($p.conflictos | ForEach-Object { , [OptimizerRebuild.Texto]::Ordenar(@($_ | ForEach-Object { $nombre[$_] })) }) }, $c.espera }
+    $o = @{ orden = @($p.orden | ForEach-Object { $nombre[$_] }); arrastrados = @([OptimizerRebuild.Texto]::Ordenar([string[]]@($p.arrastrados | ForEach-Object { $nombre[$_] }))) }
+    if ($c.ContainsKey('resultados')) {
+        # Lo que hace la fase 2 con las dependencias, sin escribir nada
+        $o.resultados = @{}; $hechas = @{}
+        foreach ($x in $p.orden) {
+            $r = 'aplicado'; if ($c.resultados.ContainsKey($nombre[$x])) { $r = $c.resultados[$nombre[$x]] }
+            if (Test-DependenciaCortada $porId[$x] $hechas) { $r = 'omitido' }
+            $hechas[$x] = @{ resultado = $r }; $o.resultados[$nombre[$x]] = $r
+        }
+    }
+    $o, $c.espera
+}
+function Test-VectorRaiz($c, $at, $doc) {
+    $i = $null
+    if ($c.ContainsKey('carpeta')) {
+        $i = New-Object OptimizerRebuild.InfoCarpeta -Property @{ EsCarpeta = $true; EsEnlace = $c.carpeta.es_enlace; AclProtegida = $c.carpeta.acl_protegida; Propietario = $c.carpeta.propietario; Escriben = [string[]]$c.carpeta.escriben }
+    }
+    (Test-Raiz $i), $c.espera
+}
+function Test-VectorCarpeta($c, $at, $doc) {
+    $x = $c.carpeta; $como = @{}; $estado = [string]$x.estado
+    foreach ($k in 'temporal', 'respaldo') {
+        $como[$k] = 'falta'; if (-not $x.ContainsKey($k)) { continue }
+        $como[$k] = $x[$k]
+        if ($x[$k] -isnot [string]) { $d = Read-Documento $Esquemas $Estricto.GetBytes($x[$k].texto); $como[$k] = $d.como; if ($d.doc) { $estado = $d.doc.estado } }
+    }
+    (Get-AccionCarpeta (-not ($x.ContainsKey('listable') -and -not $x.listable)) $como.respaldo $como.temporal $estado ([bool]$x.reserva) ([bool]$x.otros)), $c.espera
+}
+
+$script:Temas = @{ codificacion = 'Test-VectorCodificacion'; deteccion = 'Test-VectorDeteccion'; ida_y_vuelta = 'Test-VectorIdaYVuelta'; reversion_varias = 'Test-VectorReversionVarias'
+    sesion = 'Test-VectorSesion'; espacio = 'Test-VectorEspacio'; reversion_entrada = 'Test-VectorReversionEntrada'; deshecho = 'Test-VectorDeshecho'; apertura = 'Test-VectorApertura'
+    requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
+
+# Corre un archivo entero: @{ total; mal = textos }
+function Invoke-Vectores([string]$Ruta) {
+    $doc = Read-Json $Ruta; $at = @{}; if ($doc.atomos) { $at = $doc.atomos }
+    $r = @{ total = 0; mal = @() }
+    foreach ($c in $doc.casos) {
+        $r.total++
+        try { $par = & $Temas[$doc.tema] $c $at $doc; $o = [OptimizerRebuild.Json]::Compacto($par[0]); $e = [OptimizerRebuild.Json]::Compacto($par[1]) }
+        catch { $o = "error: $_ $($_.ScriptStackTrace)"; $e = '' }
+        if (-not [OptimizerRebuild.Texto]::Iguales($o, $e)) { $r.mal += "$($c.caso)`n   dio     $o`n   espera  $e" }
+    }
+    $r
+}
