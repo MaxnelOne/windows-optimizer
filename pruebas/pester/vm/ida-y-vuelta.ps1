@@ -92,6 +92,10 @@ Add-Caso '5 respaldos, todos válidos y sin restos' ($docs.Count -eq 5 -and $val
 $acl = Get-Acl $raiz; $quienes = @($acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) | ForEach-Object { $_.IdentityReference.Value } | Sort-Object -Unique) -join ' '
 Add-Caso 'la carpeta solo la tocan SYSTEM y Administradores' ($acl.AreAccessRulesProtected -and $quienes -ceq 'S-1-5-18 S-1-5-32-544') $quienes
 
+# Los permisos se leen de verdad en las dos versiones (H7): una carpeta común se rechaza y la del programa se acepta
+$d = New-Object OptimizerRebuild.DiscoWindows; $comun = "$env:ProgramData\carpeta-comun"; [void][IO.Directory]::CreateDirectory($comun)
+Add-Caso 'distingue una carpeta segura de una que no lo es' ((Test-Raiz $d.Carpeta($raiz)) -ceq 'usar' -and (Test-Raiz $d.Carpeta($comun)) -ceq 'rechazar')
+
 # Con otra ventana abierta no se puede usar; después sí
 $b = Enter-Bloqueo; $s = Invoke-Programa @('s'); Exit-Bloqueo $b
 Add-Caso 'con otra sesión abierta avisa y sale' ($s.codigo -eq 1 -and $s.texto -match 'ya está abierto')
@@ -101,7 +105,7 @@ Add-Caso 'sin usuario destino lo dice y no ofrece cambios de usuario' ($s.codigo
 
 Stop-ScheduledTask -TaskName $tarea
 $mal = @($r.casos | Where-Object { -not $_.bien }).Count
-$r.resultado = $(if ($mal -or $r.casos.Count -ne 16) { 'FALLA' } else { 'OK' })
+$r.resultado = $(if ($mal -or $r.casos.Count -ne 17) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject $r -Depth 4))
 "RESULTADO: $($r.resultado), $($r.casos.Count - $mal)/$($r.casos.Count)"
 if ($r.resultado -ceq 'OK') { exit 0 } else { exit 1 }

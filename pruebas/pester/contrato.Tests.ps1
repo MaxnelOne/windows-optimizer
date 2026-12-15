@@ -115,3 +115,45 @@ Describe 'Archivos del motor' {
         $sin -join ', ' | Should BeExactly ''
     }
 }
+
+# H7 de pruebas/laboratorio/ENSAYOS.md: lo que cambia entre PowerShell 5.1 y 7
+Describe 'Igual en 5.1 y en 7 (H7)' {
+    $casos = @{ '' = 'cortado'; ' ' = 'cortado'; '{' = 'cortado'; '[' = 'cortado'; '{"formato": "resp' = 'cortado'; ([string][char]0 * 8) = 'cortado'; '[]' = 'ilegible'; '{}' = 'ilegible'; 'null' = 'ilegible'; '0' = 'ilegible'; '""' = 'ilegible' }
+    It 'punto 1: un archivo vacío o cortado no se confunde con un JSON completo que no es un respaldo' {
+        foreach ($t in $casos.Keys) { "[$t] $((Read-Documento $Esquemas $Estricto.GetBytes($t)).como)" | Should BeExactly "[$t] $($casos[$t])" }
+    }
+    It 'punto 1: al abrir, la carpeta de uno cortado se borra y la de uno ilegible no se toca' {
+        $dir = "$RaizPrueba\00000000-0000-4000-8000-0000000000aa"
+        foreach ($t in $casos.Keys) {
+            foreach ($f in 'respaldo.json', 'respaldo.json.tmp') {
+                $s = New-SistemaPrueba (New-RegistroSimulado @{ "HKU\$Sid" = @{} }); [void](Initialize-Raiz $s)
+                $s.Disco.SembrarCarpeta($dir, $null); $s.Disco.SembrarArchivo("$dir\$f", $Estricto.GetBytes($t)); $x = Open-Sesion $s
+                # Un respaldo.json cortado también se respeta: solo se borra si lo cortado es el temporal
+                $borra = $f -clike '*.tmp' -and $casos[$t] -ceq 'cortado'
+                "[$t] $f $($null -eq $s.Disco.Ver("$dir\$f")) $($x.Avisos.Count)" | Should BeExactly "[$t] $f $borra $([int](-not $borra))"
+            }
+        }
+    }
+    It 'punto 2: los permisos de una carpeta de verdad se leen en las dos versiones' {
+        $i = (New-Object OptimizerRebuild.DiscoWindows).Carpeta([OptimizerRebuild.Equipo]::ProgramData())
+        "$($i.EsCarpeta) $($i.Propietario) $($i.Escriben -ccontains 'S-1-5-18')" | Should BeExactly 'True S-1-5-18 True'
+        Test-Raiz $i | Should BeExactly 'rechazar' # ahí escribe cualquiera: no sirve como raíz de respaldos
+    }
+    It 'punto 3: el texto y el tamaño de un respaldo no dependen de la versión' {
+        $doc = Read-Json "$Repo\pruebas\esquema\validos\respaldo\ejemplo.json"; $b = $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($doc))
+        "$($b.Length) $([OptimizerRebuild.Texto]::Sha256($b))" | Should BeExactly '5541 5d69d866be4e87679fbdc4554ff76a7489d09c2b97bb29e04386b3efb51cf472'
+        $b.Length | Should Be ([IO.File]::ReadAllBytes("$Repo\pruebas\esquema\validos\respaldo\ejemplo.json")).Length
+    }
+    It 'el motor no usa lo que cambia entre versiones' {
+        $mal = @()
+        foreach ($f in Get-ChildItem "$Repo\src\powershell" -Recurse -File | Where-Object { $_.Extension -in '.ps1', '.psm1' }) {
+            $arbol = [Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$null)
+            foreach ($x in $arbol.FindAll({ param($n) ($n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -match '^(ConvertFrom-Json|ConvertTo-Json|Get-Acl|Set-Acl)$') -or ($n -is [Management.Automation.Language.InvokeMemberExpressionAst] -and "$($n.Member)" -match '^[GS]etAccessControl$') }, $true)) {
+                $m = $x.Parent; while ($m -and $m -isnot [Management.Automation.Language.FunctionDefinitionAst]) { $m = $m.Parent }
+                # La excepción: buscar el texto de un aviso cuando el módulo no puede cargar. No lee ni escribe respaldos
+                if (-not $m -or $m.Name -cne 'Stop-SinMotor') { $mal += "$($f.Name):$($x.Extent.StartLineNumber)" }
+            }
+        }
+        $mal -join ', ' | Should BeExactly ''
+    }
+}
