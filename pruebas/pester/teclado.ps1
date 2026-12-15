@@ -24,6 +24,7 @@ public static class Teclado {
     [DllImport("kernel32", SetLastError = true)] static extern bool SetConsoleWindowInfo(IntPtr h, bool abs, ref Rect r);
     [DllImport("kernel32", SetLastError = true)] static extern bool SetConsoleScreenBufferSize(IntPtr h, XY s);
     [DllImport("kernel32", SetLastError = true)] static extern bool GetConsoleCursorInfo(IntPtr h, out CursorInfo i);
+    [DllImport("kernel32", SetLastError = true)] static extern XY GetLargestConsoleWindowSize(IntPtr h);
     static IntPtr entra, sale;
     static void Ver(bool ok) { if (!ok) throw new Win32Exception(Marshal.GetLastWin32Error()); }
     public static bool Conectar(int pid) {
@@ -47,7 +48,9 @@ public static class Teclado {
         return t.ToString();
     }
     public static string Estado() { Info i; CursorInfo c; Ver(GetConsoleScreenBufferInfo(sale, out i)); Ver(GetConsoleCursorInfo(sale, out c)); return "cursor " + (c.Visible != 0) + " color " + (i.Attr & 0xFF).ToString("x2"); }
+    // Hasta lo que entre en el monitor con su letra
     public static void Ventana(int w, int h) {
+        XY tope = GetLargestConsoleWindowSize(sale); w = Math.Min(w, (int)tope.X); h = Math.Min(h, (int)tope.Y);
         Info i; Ver(GetConsoleScreenBufferInfo(sale, out i)); Rect m = new Rect();
         // Primero la ventana a lo mínimo: no puede ser más grande que el búfer
         m.T = i.Win.T; m.B = i.Win.T; Ver(SetConsoleWindowInfo(sale, true, ref m));

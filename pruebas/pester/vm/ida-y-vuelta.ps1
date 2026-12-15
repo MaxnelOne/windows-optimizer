@@ -26,13 +26,20 @@ $tarea = Start-ComoCuenta $persona "$env:SystemRoot\System32\WindowsPowerShell\v
 $sid = $persona.Sid; $yo = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $w = [Diagnostics.Stopwatch]::StartNew()
 while (-not (Get-UsuarioDestino $sid) -or -not (Test-Path "Registry::HKEY_USERS\$sid\Software\Microsoft\Windows\CurrentVersion")) { if ($w.Elapsed.TotalSeconds -gt 120) { throw 'no se cargó la cuenta' }; Start-Sleep 1 }
-Start-Sleep 10 # que Windows termine de preparar el perfil
 
 # Foto completa de una cuenta, hecha con reg.exe y no con el motor
 function Get-Foto([string]$Cual) {
     $f = "$tmp\foto.reg"; & "$env:SystemRoot\System32\reg.exe" export "HKU\$Cual" $f /y | Out-Null
     if ($LASTEXITCODE) { throw "reg export: $LASTEXITCODE" }
     [IO.File]::ReadAllText($f)
+}
+# Windows termina de preparar las cuentas un rato después, y la primera vez que se abre una consola. Eso no es del
+# programa: se abre una que no lo usa y se espera a que las dos cuentas no cambien durante 20 segundos
+[void](Invoke-Teclas 'Write-Host listo' @('espera listo'))
+$w.Reset(); $w.Start(); $igual = 0; $foto = ''
+while ($igual -lt 4) {
+    if ($w.Elapsed.TotalSeconds -gt 180) { throw 'las cuentas no dejan de cambiar' }
+    Start-Sleep 5; $f = (Get-Foto $sid) + (Get-Foto $yo); if ($f -ceq $foto) { $igual++ } else { $igual = 0; $foto = $f }
 }
 function Get-Diferencia([string]$A, [string]$B) { @(Compare-Object $A.Split("`n") $B.Split("`n") | Select-Object -First 6 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject.Trim())" }) -join ' | ' }
 # Maneja el programa con teclas. El texto es el de todas sus fotos
