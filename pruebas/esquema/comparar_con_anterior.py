@@ -3,7 +3,7 @@
     python -I pruebas/esquema/comparar_con_anterior.py
 
 Lee pruebas/esquema/bloqueantes.json. Cada caso dice con qué contrato se compara (`anterior`): ffe5fbc,
-el que revisó T-003, o 3faf4f5, el que revisó T-004. Lo reconstruye desde git en una carpeta temporal,
+el que revisó T-003, 3faf4f5, el que revisó T-004, o contrato-1.0.0, el congelado. Lo reconstruye desde git en una carpeta temporal,
 sin tocar el árbol de trabajo. Tres clases de caso, y las tres tienen que dar distinto antes y ahora:
   acepta    un documento que tiene que valer: ahora pasa; antes fallaba en el lugar `donde`.
   rechaza   un documento que no tiene que valer (uno del contrato anterior, con un parche): antes
@@ -11,6 +11,8 @@ sin tocar el árbol de trabajo. Tres clases de caso, y las tres tienen que dar d
   conducta  un comportamiento: ahora lo fija un vector, que pasa. Antes el texto decía otra cosa
             (`decia`, que tiene que estar en el documento viejo y no en el nuevo) o no lo decía
             (`no_decia`, al revés).
+Además comprueba la promesa del ADR 0008: todo documento válido y todo vector no provisional de la
+etiqueta contrato-1.0.0 sigue pasando. Que los esquemas sean los mismos se informa, no se exige.
 """
 import json
 import os
@@ -27,7 +29,9 @@ from contrato.esquemas import Esquemas  # noqa: E402
 from correr import parchear  # noqa: E402
 
 ESPERADOS = {'ffe5fbc': [f'H-0{i}' for i in range(1, 10)],
-             '3faf4f5': ['D-09', 'D-10', 'D-11', 'N-01', 'N-02', 'N-04', 'N-05', 'N-06', 'P-15', 'P-16', 'P-17']}
+             '3faf4f5': ['D-09', 'D-10', 'D-11', 'N-01', 'N-02', 'N-04', 'N-05', 'N-06', 'P-15', 'P-16', 'P-17'],
+             'contrato-1.0.0': [f'T-004/{i}' for i in range(2, 10)]}
+CONGELADO = 'contrato-1.0.0'
 # Corre con las herramientas de cualquiera de las versiones. Las reglas semánticas, desde 3faf4f5; sin
 # las de textos ni las de fuentes, que dependen de otros documentos.
 VALIDAR = """
@@ -74,6 +78,25 @@ def errores_anteriores(anterior, pedidos):
             with open(destino, 'wb') as f:
                 f.write(git('show', f'{anterior}:{ruta}'))
         return errores(os.path.join(tmp, 'herramientas'), anterior, pedidos)
+
+
+def sigue_valiendo(esq):
+    """Lo publicado en 1.0.0, con el contrato de hoy: [(qué, bien, total)] y si los esquemas son los mismos."""
+    def archivos(carpeta):
+        return [r for r in git('ls-tree', '-r', '--name-only', CONGELADO, carpeta).decode('utf-8').split() if r.endswith('.json')]
+    docs = [(r.split('/')[3], json.loads(git('show', f'{CONGELADO}:{r}'))) for r in archivos('pruebas/esquema/validos') if '/provisional-' not in r]
+    with tempfile.TemporaryDirectory() as tmp:
+        for r in archivos('pruebas/vectores/contrato'):
+            if '/provisional-' not in r:
+                with open(os.path.join(tmp, os.path.basename(r)), 'wb') as f:
+                    f.write(git('show', f'{CONGELADO}:{r}'))
+        filas, problemas = vectores.correr(tmp, esq)
+    iguales = True
+    for r in archivos('catalogo/esquema'):
+        with open(os.path.join(RAIZ, *r.split('/')), 'rb') as f:
+            iguales = iguales and f.read() == git('show', f'{CONGELADO}:{r}')
+    return [('documentos válidos', sum(not esq.validar(c, d) for c, d in docs), len(docs)),
+            ('vectores', sum(f[3] == f[4] for f in filas) - len(problemas), len(filas))], iguales
 
 
 def plano(texto):
@@ -126,6 +149,11 @@ def main():
         cerrados = [h for h in esperados if grupo.get(h) and all(grupo[h])]
         print(f'contra {anterior}, puntos con caso que falla antes y pasa ahora: {len(cerrados)}/{len(esperados)} ({sum(len(x) for x in grupo.values())} casos)')
         ok = ok and cerrados == esperados and set(grupo) == set(esperados)
+    partes, iguales = sigue_valiendo(esq)
+    for que, bien_hoy, total in partes:
+        print(f'{que} de {CONGELADO} que siguen pasando: {bien_hoy}/{total}')
+        ok = ok and bien_hoy == total > 0
+    print(f'esquemas iguales a {CONGELADO}: {"sí" if iguales else "no"}')
     print('RESULTADO:', 'OK' if ok else 'FALLA')
     return 0 if ok else 1
 

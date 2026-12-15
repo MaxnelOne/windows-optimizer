@@ -113,6 +113,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "copilot-subclave": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e97ad5211b2fb6e9",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Valor",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot\\Sub",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "crear-copilot": {
       "accion": "crear_clave",
       "alcance": "usuario",
@@ -165,6 +221,64 @@
         "reversibilidad": "reversible"
       },
       "tipo": "registro"
+    },
+    "opinion-0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5af8eee3a21639b0",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "NumberOfSIUFInPeriod",
+        "ruta": "Software\\Microsoft\\Siuf\\Rules",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "reg-0d47678ed833c3e3"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "otro-dependiente": {
       "accion": "establecer_valor",
@@ -223,6 +337,64 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "personalizadas-0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0d47678ed833c3e3",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "reg-7b16d9901565d668"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "publicidad-0": {
       "accion": "establecer_valor",
@@ -1013,6 +1185,1312 @@
           }
         },
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0",
+        "opinion-0"
+      ],
+      "caso": "ya-aplicado-sigue-asi-si-despues-falla-su-dependencia",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "PROTEGIDO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "ya_estaba_aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "no_conserva"
+      },
+      "hallazgo": "T-004/2",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0",
+        "opinion-0"
+      ],
+      "caso": "ya-aplicado-se-omite-si-su-dependencia-no-se-pudo-capturar",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null,
+          null,
+          null
+        ]
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "ilegible"
+      },
+      "hallazgo": "T-004/2",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0"
+      ],
+      "cancela": 1,
+      "caso": "cancelar-en-el-ultimo-atomo",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        }
+      },
+      "hallazgo": "T-004/3",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0"
+      ],
+      "caso": "disco-lleno-con-reserva-en-el-ultimo-atomo",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 1,
+        "reserva": true
+      },
+      "hallazgo": "T-004/3",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0"
+      ],
+      "caso": "la-dependencia-gana-a-captura-imposible",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null,
+          null
+        ]
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "ilegible",
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": "ilegible"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0"
+      ],
+      "cambios_entre_fases": [
+        {
+          "nombre": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "valor": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 5
+          }
+        }
+      ],
+      "caso": "la-dependencia-gana-a-modificado-antes",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "PROTEGIDO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 5
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 5
+            }
+          }
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "no_conserva"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "publicidad-0",
+        "personalizadas-0"
+      ],
+      "caso": "los-dependientes-se-cortan-ya-en-la-fase-1",
+      "espera": {
+        "al_reabrir": [
+          "aplicado",
+          "omitido",
+          "omitido"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "pendiente"
+          },
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "en_curso",
+        "intentos": [
+          null,
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": false
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "ilegible"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "publicidad-0",
+        "personalizadas-0",
+        "copilot-otro-valor"
+      ],
+      "cancela": 0,
+      "caso": "al-cancelar-los-omitidos-de-la-fase-1-conservan-su-motivo",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "CANCELADO"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          null,
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "ilegible"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot-subclave",
+        "copilot"
+      ],
+      "caso": "las-claves-que-creo-un-fallido-no-son-ajenas",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "fallido"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "claves_restantes": [
+              "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+            ],
+            "resultado": "revertido"
+          },
+          {
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "resultado": "fallido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot\\Sub": {
+            "Valor": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot\\Sub": {
+            "Valor": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot\\Sub": "ilegible_al_releer"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0",
+        "opinion-0"
+      ],
+      "cancela": 0,
+      "caso": "al-cancelar-los-que-dependen-de-un-fallido-quedan-cancelados",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "PROTEGIDO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "error": {
+              "codigo": "CANCELADO"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "CANCELADO"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "no_conserva"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0",
+        "opinion-0"
+      ],
+      "caso": "al-frenar-los-que-dependen-de-un-fallido-llevan-el-motivo-del-freno",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "PROTEGIDO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "error": {
+              "codigo": "RESPALDO_NO_DISPONIBLE"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "RESPALDO_NO_DISPONIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": true
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "no_conserva"
+      },
+      "hallazgo": "T-004/4",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot"
+      ],
+      "cambios_entre_fases": [
+        {
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+        }
+      ],
+      "caso": "cambio-por-fuera-y-corte-una-clave-vacia-ajena-se-borra",
+      "espera": {
+        "al_reabrir": [
+          "fallido"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "pendiente"
+          }
+        ],
+        "estado": "en_curso",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {}
+        }
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": false
+      },
+      "hallazgo": "T-004/5",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0"
+      ],
+      "cambios_entre_fases": [
+        {
+          "nombre": "Enabled",
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "valor": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      ],
+      "caso": "cambio-por-fuera-y-corte-un-valor-ajeno-igual-al-del-atomo-vuelve-al-previo",
+      "espera": {
+        "al_reabrir": [
+          "aplicado"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "pendiente"
+          }
+        ],
+        "estado": "en_curso",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": false
+      },
+      "hallazgo": "T-004/5",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0"
+      ],
+      "cambios_entre_fases": [
+        {
+          "nombre": "Enabled",
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "valor": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 5
+          }
+        }
+      ],
+      "caso": "cambio-por-fuera-y-corte-otro-valor-ajeno-no-se-pisa",
+      "espera": {
+        "al_reabrir": [
+          "fallido"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "pendiente"
+          }
+        ],
+        "estado": "en_curso",
+        "intentos": [
+          {
+            "error": {
+              "codigo": "MODIFICADO_DESPUES"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 5
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 5
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": false
+      },
+      "hallazgo": "T-004/5",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [],
+      "caso": "plan-vacio-no-deja-respaldo",
+      "espera": {
+        "entradas": [],
+        "estado": null,
+        "intentos": []
+      },
+      "hallazgo": "T-004/6",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0"
+      ],
+      "caso": "todo-estaba-aplicado-deja-respaldo",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "ya_estaba_aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "T-004/6",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "personalizadas-0"
+      ],
+      "cancela": "preparar",
+      "caso": "cancelar-antes-del-primer-cambio-no-deja-respaldo",
+      "espera": {
+        "entradas": [],
+        "estado": null,
+        "intentos": []
+      },
+      "hallazgo": "T-004/6",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     }

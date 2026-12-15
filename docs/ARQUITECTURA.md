@@ -153,7 +153,7 @@ documentación de Microsoft es la fuente preferida (RF-14). Las reglas completas
 | `src/powershell/` | **B** | motor PowerShell |
 | `src/csharp/` | **C** | motor/GUI C# |
 | `pruebas/esquema/` | A | ejemplos válidos/inválidos y validador |
-| `pruebas/vectores/` | A | `contrato/`: comportamiento del contrato; desde T-007, los de átomos reales. Comunes a PS y C# |
+| `pruebas/vectores/` | A | `contrato/`: comportamiento del contrato; `catalogo/`: átomos reales, generados con `vectores_catalogo.py`. Comunes a PS y C# |
 | `pruebas/pester/` | B | pruebas propias del motor PS |
 | `pruebas/laboratorio/` | **D** | máquinas/sandbox por edición, resultados de verificación |
 | `docs/revisiones/` | **R** | informes de revisión (R solo lee el resto) |

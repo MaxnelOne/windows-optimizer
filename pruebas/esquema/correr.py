@@ -15,7 +15,8 @@ Hace, en orden:
      inválido, que cada tipo de átomo tiene al menos un ejemplo válido, y que REGLAS.md y
      vectores_id.json están al día;
   6. comprueba los vectores de comportamiento (pruebas/vectores/contrato/) contra la implementación
-     de referencia (herramientas/contrato/referencia.py);
+     de referencia (herramientas/contrato/referencia.py), y los de los átomos reales
+     (pruebas/vectores/catalogo/), que además tienen que estar al día con el catálogo;
   7. cuenta cuántas reglas y campos entran en el congelado y cuántos son provisionales (x-estado).
 
 Opciones:
@@ -34,7 +35,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(RAIZ, 'herramientas'))
 
-from contrato import canonico, idatomo, manifiesto, semantica, vectores  # noqa: E402
+from contrato import canonico, idatomo, manifiesto, semantica, vectores, vectores_catalogo  # noqa: E402
 from contrato.esquemas import Esquemas  # noqa: E402
 
 DIR = os.path.join(RAIZ, 'pruebas', 'esquema')
@@ -311,6 +312,17 @@ def main(argv):
             print(f'    {"ok " if obtenido == esperado else "MAL"} {archivo}:{caso} {hallazgo}')
         if obtenido != esperado:
             fallas.append(f'vector {archivo}:{caso}: esperado {esperado}, obtenido {obtenido}')
+
+    reales, problemas = vectores.correr(vectores_catalogo.DESTINO, esq)
+    viejos = vectores_catalogo.desactualizados()
+    ids = {a['id'] for a in canonico.leer(vectores_catalogo.LOTE)[0]['atomos']}
+    con_vector = {i for i in ids if any(c.startswith(i) and o == e for _, c, _, o, e in reales)}
+    print(f'[8b] vectores de los átomos reales: {sum(f[3] == f[4] for f in reales)}/{len(reales)}; átomos con vector: '
+          f'{len(con_vector)}/{len(ids)}; al día: {"NO" if viejos else "sí"}')
+    fallas += problemas + [f'átomo sin vector: {i}' for i in sorted(ids - con_vector)]
+    fallas += [f'vector catalogo/{f[0]}:{f[1]}: esperado {f[4]}, obtenido {f[3]}' for f in reales if f[3] != f[4]]
+    if viejos:
+        fallas.append(f'vectores del catálogo desactualizados {viejos}: correr herramientas/contrato/vectores_catalogo.py')
 
     prov = esq.tipos_provisionales()
     reglas_prov = sum(1 for e in esq.estado_regla.values() if e == 'provisional') + len(semantica.PROVISIONALES)

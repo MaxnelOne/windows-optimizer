@@ -1,0 +1,310 @@
+{
+  "adr": "0011",
+  "agrupacion": {
+    "caracteristicas": [
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "reg-0d47678ed833c3e3"
+        ],
+        "id": "prueba.reg-0d47678ed833c3e3",
+        "recomendacion": "opcional",
+        "tema": "prueba"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "reg-751ca6fd29635d9f"
+        ],
+        "id": "prueba.reg-751ca6fd29635d9f",
+        "recomendacion": "opcional",
+        "tema": "prueba"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "reg-c808cf3656af00d9"
+        ],
+        "id": "prueba.reg-c808cf3656af00d9",
+        "recomendacion": "opcional",
+        "tema": "prueba"
+      }
+    ],
+    "temas": [
+      {
+        "id": "prueba",
+        "orden": 1
+      }
+    ]
+  },
+  "atomos": {
+    "reg-0d47678ed833c3e3": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0d47678ed833c3e3",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-751ca6fd29635d9f": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-751ca6fd29635d9f",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SearchboxTaskbarMode",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-c808cf3656af00d9"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-c808cf3656af00d9": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c808cf3656af00d9",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SearchboxTaskbarMode",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-751ca6fd29635d9f"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    }
+  },
+  "casos": [
+    {
+      "caso": "reg-751ca6fd29635d9f-con-reg-c808cf3656af00d9",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "conflictos": [
+          [
+            "reg-751ca6fd29635d9f",
+            "reg-c808cf3656af00d9"
+          ]
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "prueba.reg-751ca6fd29635d9f",
+        "prueba.reg-c808cf3656af00d9"
+      ]
+    },
+    {
+      "caso": "reg-751ca6fd29635d9f-sin-su-conflicto",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-0d47678ed833c3e3",
+          "reg-751ca6fd29635d9f"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "prueba.reg-751ca6fd29635d9f",
+        "prueba.reg-0d47678ed833c3e3"
+      ]
+    },
+    {
+      "caso": "reg-c808cf3656af00d9-sin-su-conflicto",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-0d47678ed833c3e3",
+          "reg-c808cf3656af00d9"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "prueba.reg-c808cf3656af00d9",
+        "prueba.reg-0d47678ed833c3e3"
+      ]
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "plan",
+  "version_esquema": "1.0.0"
+}

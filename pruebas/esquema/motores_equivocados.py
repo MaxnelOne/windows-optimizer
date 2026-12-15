@@ -4,7 +4,8 @@
 
 Cada motor equivocado es la implementación de referencia con un solo cambio, hecho en memoria: no
 escribe nada. Está detectado si al menos un vector da otra cosa. El primer grupo son los 16 que
-pasaban los 85 vectores de la entrega anterior.
+pasaban los 85 vectores de la entrega de T-003; el último, los de las aclaraciones de T-007 (ADR 0014):
+los 4 del punto 4 de T-004 llevan "punto 4" en el nombre.
 """
 import os
 import sys
@@ -76,7 +77,7 @@ OTROS = [
     ('no propaga la dependencia', "= 'DEPENDENCIA'\n                cambio = True", "= 'DEPENDENCIA'"),
     ('trata evidencia como campo crítico', "INFORMATIVOS = {'evidencia', 'motivo'}", "INFORMATIVOS = {'motivo'}"),
     ('un omitido no corta a sus dependientes', "in ('fallido', 'omitido') for d", "in ('fallido',) for d"),
-    ('escribe aunque no pudo guardar el respaldo completo', "    if falla == 'preparar':\n        return None, []\n", ''),
+    ('escribe aunque no pudo guardar el respaldo completo', "if falla == 'preparar' or cancela", 'if cancela'),
     ('sigue si no pudo anotar el resultado', "if falla and falla['en'] == i and not falla['reserva']:", 'if False:'),
     ('con la reserva, sigue con el resto del plan', "'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i else", ''),
     ('deja pendiente lo que se canceló', "[omitir(e, codigo) if e['resultado'] == 'pendiente' else e for e in disco]", 'disco'),
@@ -87,7 +88,7 @@ OTROS = [
     ('calcula solo el espacio del archivo', 'return 3 * maximo + MARGEN', 'return tamano'),
     ('revierte sin poder leer el respaldo o sin espacio', "for i in () if falla == 'inicio' else orden:", 'for i in orden:'),
     ('sigue revirtiendo si no pudo anotar el intento', "        if frena and not falla['reserva']:\n            break", "        if frena and not falla['reserva']:\n            continue"),
-    ('sigue revirtiendo después de usar la reserva', "        if frena:\n            break\n", ''),
+    ('sigue revirtiendo después de usar la reserva', 'if frena or cancela == i:', 'if cancela == i:'),
     ('RF-10: mira solo las entradas del propio átomo', "e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and", "e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and e['id_atomo'] == id_atomo and"),
     ('RF-10: cuenta ya_estaba_aplicado', "not in ('ya_estaba_aplicado', 'omitido') and clave", "not in ('omitido',) and clave"),
     ('RF-10: avisa de lo ya revertido', " and 'revertido' not in u.get('reversiones', [])", ''),
@@ -97,6 +98,43 @@ OTROS = [
     ('junta el requiere de lo que no escribió', "if res in ('aplicado', 'fallido')", 'if True'),
     ('cierra como aplicado todo lo pendiente', "r == 'pendiente' and d == 'aplicado'", "r == 'pendiente'"),
     ('usa una raíz de respaldos que es un enlace', "not carpeta['es_enlace'] and", ''),
+]
+
+_FASE1 = """        if corta(a, hechas):
+            e = omitir(e, 'DEPENDENCIA_FALLIDA')
+        elif previo is None:
+            e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
+"""
+_FALTABAN = "[omitir(e, codigo) if e['resultado'] == 'pendiente' else e for e in disco]"
+_ANOTAR = "        if falla and falla['en'] == i and not falla['reserva']:\n"
+ACLARACIONES = [
+    ('punto 4: si no se pudo capturar y falló la dependencia, anota la captura', _FASE1, """        if previo is None:
+            e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
+        elif corta(a, hechas):
+            e = omitir(e, 'DEPENDENCIA_FALLIDA')
+"""),
+    ('punto 4: no corta los dependientes en la fase 1', _FASE1, _FASE1.replace('if corta(a, hechas):', 'if False:')),
+    ('punto 4: toma como ajenas las claves que creó un fallido', "(faltantes(o, despues) if despues else set())\n",
+     "(faltantes(o, despues) if despues else set()) if despues and cumple(accion, e, despues) else set()\n"),
+    ('punto 4: al cancelar, los que dependen de un omitido llevan otro motivo', _FALTABAN,
+     "[omitir(e, 'DEPENDENCIA_FALLIDA' if corta(x, {y['id']: z for y, z in zip(atomos, disco)}) else codigo) if e['resultado'] == 'pendiente' else e for x, e in zip(atomos, disco)]"),
+    ('punto 2: omite lo que ya estaba aplicado si falla su dependencia', _ANOTAR,
+     "        if disco[i]['resultado'] == 'ya_estaba_aplicado' and corta(a, {x['id']: y for x, y in zip(atomos[:i], disco)}):\n"
+     "            nuevas[i] = omitir(disco[i], 'DEPENDENCIA_FALLIDA')\n" + _ANOTAR),
+    ('punto 2: en la fase 1 conserva lo que ya estaba aplicado', _FASE1,
+     _FASE1.replace('if corta(a, hechas):', "if corta(a, hechas) and not (previo and cumple(a['accion'], a, previo)):")),
+    ('punto 3: cancelar en el último cierra completo', "'CANCELADO' if cancela == i else None", "'CANCELADO' if cancela == i < len(atomos) - 1 else None"),
+    ('punto 3: frenar en el último cierra completo', "'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i else", "'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i < len(atomos) - 1 else"),
+    ('modificado antes le gana a la dependencia', "omitir(disco[i], 'DEPENDENCIA_FALLIDA') if corta(a, hechas) else cambiar(disco[i], reg, creadas)",
+     "cambiar(disco[i], reg, creadas) if not corta(a, hechas) or not sigue_igual(disco[i]['objetivo_resuelto'], disco[i]['estado_previo'], capturar(a['accion'], disco[i]['objetivo_resuelto'], reg) or {}, creadas) else omitir(disco[i], 'DEPENDENCIA_FALLIDA')"),
+    ('punto 6: deja respaldo de un plan vacío', ' or not atomos:', ':'),
+    ('punto 6: deja respaldo si se canceló antes del primer cambio', " or cancela == 'preparar'", ''),
+    ('punto 6: no deja respaldo si todo estaba aplicado', ' or not atomos:', " or not any(e['resultado'] == 'pendiente' for e in disco):"),
+    ('punto 6: cancelar una reversión no la frena', 'if frena or cancela == i:', 'if frena:'),
+    ('punto 7: borra un respaldo entero que no llegó a su nombre', "if c.get('temporal') == 'entero':", 'if False:'),
+    ('punto 7: borra una carpeta con archivos ajenos', "'saltear' if c.get('otros') else 'borrar_carpeta'", "'borrar_carpeta'"),
+    ('punto 8: solo limpia la reserva de lo que está en curso', "'borra': sobra}", "'borra': sobra if c['estado'] == 'en_curso' else []}"),
+    ('punto 9: limpia una carpeta con un respaldo ilegible', "return {'accion': 'saltear', 'borra': []}", "return {'accion': 'saltear', 'borra': sobra}"),
 ]
 
 
@@ -118,7 +156,7 @@ def main():
         fuente = f.read()
     esq = Esquemas()
     problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
-    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS)):
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007', ACLARACIONES)):
         bien = 0
         for nombre, antes, despues in motores:
             if fuente.count(antes) != 1:

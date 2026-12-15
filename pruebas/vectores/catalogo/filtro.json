@@ -1,0 +1,2838 @@
+{
+  "adr": "0006",
+  "atomos": {
+    "reg-0d47678ed833c3e3": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0d47678ed833c3e3",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-1d9068da230966b9": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-1d9068da230966b9",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableTransparency",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-4ea60cdaabb79f34": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-4ea60cdaabb79f34",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Start_IrisRecommendations",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "documentacion_microsoft",
+            "nivel": "inferido",
+            "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11"
+          },
+          "rangos": [
+            {
+              "minimo": 22000
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-529f85c03bff6292": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-529f85c03bff6292",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "UseNexusForGameBarEnabled",
+        "ruta": "Software\\Microsoft\\GameBar",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-5af8eee3a21639b0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5af8eee3a21639b0",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "NumberOfSIUFInPeriod",
+        "ruta": "Software\\Microsoft\\Siuf\\Rules",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-5b2f19fafab8081a": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5b2f19fafab8081a",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "AppsUseLightTheme",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-690b345894a58fc8": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-690b345894a58fc8",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "ShowTaskViewButton",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-751ca6fd29635d9f": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-751ca6fd29635d9f",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SearchboxTaskbarMode",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-c808cf3656af00d9"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-76016d80952dcb7f": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-76016d80952dcb7f",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "HarvestContacts",
+        "ruta": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-798dbbdf251e8bb1": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-798dbbdf251e8bb1",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "RestrictImplicitTextCollection",
+        "ruta": "Software\\Microsoft\\InputPersonalization",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-7b16d9901565d668": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-7b16d9901565d668",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-85dc7e1b8cc9d506": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-85dc7e1b8cc9d506",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SystemUsesLightTheme",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-8ab34d60af0d8aba": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8ab34d60af0d8aba",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "LaunchTo",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-95f9a7d5504107df": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-95f9a7d5504107df",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "System.IsPinnedToNameSpaceTree",
+        "ruta": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "codigo_proyecto",
+            "nivel": "inferido",
+            "referencia": "win11debloat:Config/Features.json:963"
+          },
+          "rangos": [
+            {
+              "minimo": 22000
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-9f0649ad21b19c42": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-9f0649ad21b19c42",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TaskbarEndTask",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "documentacion_microsoft",
+            "nivel": "verificado",
+            "referencia": "https://support.microsoft.com/en-us/servicing/os/windows-11/2023/10/october-31-2023-kb5031455-os-builds-22621-2506-and-22631-2506-preview"
+          },
+          "rangos": [
+            {
+              "maximo": 22621,
+              "minimo": 22621,
+              "ubr_minimo": 2506
+            },
+            {
+              "minimo": 22631,
+              "ubr_minimo": 2506
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-a0539871c23b629d": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-a0539871c23b629d",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "MouseSpeed",
+        "ruta": "Control Panel\\Mouse",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    "reg-a5d43ce1f457b160": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-a5d43ce1f457b160",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TaskbarAl",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "documentacion_microsoft",
+            "nivel": "inferido",
+            "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11"
+          },
+          "rangos": [
+            {
+              "minimo": 22000
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-aa58ea9d7b739878": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-aa58ea9d7b739878",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "ToastEnabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-b507fed3b670e7dc": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-b507fed3b670e7dc",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Hidden",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-bc7f093c39f64942": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-bc7f093c39f64942",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "HideFileExt",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-c808cf3656af00d9": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c808cf3656af00d9",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SearchboxTaskbarMode",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-751ca6fd29635d9f"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-ca0fa49c76e6595c": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ca0fa49c76e6595c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "System.IsPinnedToNameSpaceTree",
+        "ruta": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "codigo_proyecto",
+            "nivel": "inferido",
+            "referencia": "win11debloat:Config/Features.json:972"
+          },
+          "rangos": [
+            {
+              "minimo": 22000
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-cee817213f454dbe": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-cee817213f454dbe",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Start_TrackProgs",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-e4b2cf7ae5537601": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-e4b2cf7ae5537601",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "RestrictImplicitInkCollection",
+        "ruta": "Software\\Microsoft\\InputPersonalization",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-f8ca846fba9f4910": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-f8ca846fba9f4910",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "HasAccepted",
+        "ruta": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    }
+  },
+  "casos": [
+    {
+      "caso": "build-19045-6000",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19045,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 6000,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": "BUILD",
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": "BUILD",
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": "BUILD",
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": "BUILD",
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-21999-9999",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 21999,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": "BUILD",
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": "BUILD",
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": "BUILD",
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": "BUILD",
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22000-0",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22000,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22001-0",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22001,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22620-9999",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22620,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22621-2505",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22621,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 2505,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22621-2506",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22621,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 2506,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22621-9999",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22621,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22622-0",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22622,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22630-9999",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22630,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22631-2505",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22631,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 2505,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22631-2506",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22631,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 2506,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-22632-0",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22632,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-26100-1",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-home",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Home",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-pro",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-education",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Education",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-enterprise",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Enterprise",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-ltsc",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "LTSC",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-iot",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "IoT",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-server",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Server",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-s",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "S",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-se",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "SE",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-desconocida",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "arquitectura-arm64",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "arm64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "elevado-con-la-misma-cuenta",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": null,
+        "reg-1d9068da230966b9": null,
+        "reg-4ea60cdaabb79f34": null,
+        "reg-529f85c03bff6292": null,
+        "reg-5af8eee3a21639b0": null,
+        "reg-5b2f19fafab8081a": null,
+        "reg-690b345894a58fc8": null,
+        "reg-751ca6fd29635d9f": null,
+        "reg-76016d80952dcb7f": null,
+        "reg-798dbbdf251e8bb1": null,
+        "reg-7b16d9901565d668": null,
+        "reg-85dc7e1b8cc9d506": null,
+        "reg-8ab34d60af0d8aba": null,
+        "reg-95f9a7d5504107df": null,
+        "reg-9f0649ad21b19c42": null,
+        "reg-a0539871c23b629d": null,
+        "reg-a5d43ce1f457b160": null,
+        "reg-aa58ea9d7b739878": null,
+        "reg-b507fed3b670e7dc": null,
+        "reg-bc7f093c39f64942": null,
+        "reg-c808cf3656af00d9": null,
+        "reg-ca0fa49c76e6595c": null,
+        "reg-cee817213f454dbe": null,
+        "reg-e4b2cf7ae5537601": null,
+        "reg-f8ca846fba9f4910": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "sin-usuario-destino",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": "USUARIO_DESTINO",
+        "reg-1d9068da230966b9": "USUARIO_DESTINO",
+        "reg-4ea60cdaabb79f34": "USUARIO_DESTINO",
+        "reg-529f85c03bff6292": "USUARIO_DESTINO",
+        "reg-5af8eee3a21639b0": "USUARIO_DESTINO",
+        "reg-5b2f19fafab8081a": "USUARIO_DESTINO",
+        "reg-690b345894a58fc8": "USUARIO_DESTINO",
+        "reg-751ca6fd29635d9f": "USUARIO_DESTINO",
+        "reg-76016d80952dcb7f": "USUARIO_DESTINO",
+        "reg-798dbbdf251e8bb1": "USUARIO_DESTINO",
+        "reg-7b16d9901565d668": "USUARIO_DESTINO",
+        "reg-85dc7e1b8cc9d506": "USUARIO_DESTINO",
+        "reg-8ab34d60af0d8aba": "USUARIO_DESTINO",
+        "reg-95f9a7d5504107df": "USUARIO_DESTINO",
+        "reg-9f0649ad21b19c42": "USUARIO_DESTINO",
+        "reg-a0539871c23b629d": "USUARIO_DESTINO",
+        "reg-a5d43ce1f457b160": "USUARIO_DESTINO",
+        "reg-aa58ea9d7b739878": "USUARIO_DESTINO",
+        "reg-b507fed3b670e7dc": "USUARIO_DESTINO",
+        "reg-bc7f093c39f64942": "USUARIO_DESTINO",
+        "reg-c808cf3656af00d9": "USUARIO_DESTINO",
+        "reg-ca0fa49c76e6595c": "USUARIO_DESTINO",
+        "reg-cee817213f454dbe": "USUARIO_DESTINO",
+        "reg-e4b2cf7ae5537601": "USUARIO_DESTINO",
+        "reg-f8ca846fba9f4910": "USUARIO_DESTINO"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "sin-usuario-destino-y-build-viejo",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19045,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 6000
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": "USUARIO_DESTINO",
+        "reg-1d9068da230966b9": "USUARIO_DESTINO",
+        "reg-4ea60cdaabb79f34": "BUILD",
+        "reg-529f85c03bff6292": "USUARIO_DESTINO",
+        "reg-5af8eee3a21639b0": "USUARIO_DESTINO",
+        "reg-5b2f19fafab8081a": "USUARIO_DESTINO",
+        "reg-690b345894a58fc8": "USUARIO_DESTINO",
+        "reg-751ca6fd29635d9f": "USUARIO_DESTINO",
+        "reg-76016d80952dcb7f": "USUARIO_DESTINO",
+        "reg-798dbbdf251e8bb1": "USUARIO_DESTINO",
+        "reg-7b16d9901565d668": "USUARIO_DESTINO",
+        "reg-85dc7e1b8cc9d506": "USUARIO_DESTINO",
+        "reg-8ab34d60af0d8aba": "USUARIO_DESTINO",
+        "reg-95f9a7d5504107df": "BUILD",
+        "reg-9f0649ad21b19c42": "BUILD",
+        "reg-a0539871c23b629d": "USUARIO_DESTINO",
+        "reg-a5d43ce1f457b160": "BUILD",
+        "reg-aa58ea9d7b739878": "USUARIO_DESTINO",
+        "reg-b507fed3b670e7dc": "USUARIO_DESTINO",
+        "reg-bc7f093c39f64942": "USUARIO_DESTINO",
+        "reg-c808cf3656af00d9": "USUARIO_DESTINO",
+        "reg-ca0fa49c76e6595c": "BUILD",
+        "reg-cee817213f454dbe": "USUARIO_DESTINO",
+        "reg-e4b2cf7ae5537601": "USUARIO_DESTINO",
+        "reg-f8ca846fba9f4910": "USUARIO_DESTINO"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "motor-sin-establecer-valor",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "reg-0d47678ed833c3e3": "MOTOR",
+        "reg-1d9068da230966b9": "MOTOR",
+        "reg-4ea60cdaabb79f34": "MOTOR",
+        "reg-529f85c03bff6292": "MOTOR",
+        "reg-5af8eee3a21639b0": "MOTOR",
+        "reg-5b2f19fafab8081a": "MOTOR",
+        "reg-690b345894a58fc8": "MOTOR",
+        "reg-751ca6fd29635d9f": "MOTOR",
+        "reg-76016d80952dcb7f": "MOTOR",
+        "reg-798dbbdf251e8bb1": "MOTOR",
+        "reg-7b16d9901565d668": "MOTOR",
+        "reg-85dc7e1b8cc9d506": "MOTOR",
+        "reg-8ab34d60af0d8aba": "MOTOR",
+        "reg-95f9a7d5504107df": "MOTOR",
+        "reg-9f0649ad21b19c42": "MOTOR",
+        "reg-a0539871c23b629d": "MOTOR",
+        "reg-a5d43ce1f457b160": "MOTOR",
+        "reg-aa58ea9d7b739878": "MOTOR",
+        "reg-b507fed3b670e7dc": "MOTOR",
+        "reg-bc7f093c39f64942": "MOTOR",
+        "reg-c808cf3656af00d9": "MOTOR",
+        "reg-ca0fa49c76e6595c": "MOTOR",
+        "reg-cee817213f454dbe": "MOTOR",
+        "reg-e4b2cf7ae5537601": "MOTOR",
+        "reg-f8ca846fba9f4910": "MOTOR"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "filtro",
+  "version_esquema": "1.0.0"
+}

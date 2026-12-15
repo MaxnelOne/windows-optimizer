@@ -55,7 +55,7 @@ def _ida_y_vuelta(c, atomos, doc, esq):
 def _reversion_varias(c, atomos, doc, esq):
     reg = Registro(c['registro'])
     entradas = ref.aplicar_plan([atomos[n] for n in c['aplica']], reg, c['usuario_destino'])[1]
-    obtenido = {'intentos': ref.revertir_varias(entradas, c['revierte'], reg, c.get('falla_respaldo')), 'registro_final': reg.volcado()}
+    obtenido = {'intentos': ref.revertir_varias(entradas, c['revierte'], reg, c.get('falla_respaldo'), c.get('cancela')), 'registro_final': reg.volcado()}
     return obtenido, {'intentos': c['espera'], 'registro_final': Registro(c.get('registro_final', c['registro'])).volcado()}
 
 
@@ -139,7 +139,11 @@ def _raiz(c, atomos, doc, esq):
     return ref.raiz_segura(c.get('carpeta')), c['espera']
 
 
-TEMAS = {'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
+def _carpeta(c, atomos, doc, esq):
+    return ref.abrir_carpeta(c['carpeta']), c['espera']
+
+
+TEMAS = {'carpeta': _carpeta, 'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
          'filtro': _filtro, 'plan': _plan, 'interrupcion': _interrupcion, 'raiz': _raiz}
 
 

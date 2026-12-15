@@ -891,6 +891,138 @@
       "documento_adr": "docs/adr/0005-alcance-y-usuario-destino.md",
       "hallazgo": "N-06",
       "vector": "reversion-entrada.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "ya-aplicado-sigue-asi-si-despues-falla-su-dependencia",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/2",
+      "no_decia": [
+        "un `ya_estaba_aplicado` sigue así aunque después falle algo de lo que depende"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "cancelar-en-el-ultimo-atomo",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/3",
+      "no_decia": [
+        "también si fue en el último átomo"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "la-dependencia-gana-a-captura-imposible",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/4",
+      "no_decia": [
+        "Primero se mira la dependencia"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "las-claves-que-creo-un-fallido-no-son-ajenas",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/4",
+      "no_decia": [
+        "también las de un átomo que terminó `fallido`"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "al-cancelar-los-que-dependen-de-un-fallido-quedan-cancelados",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "hallazgo": "T-004/4",
+      "no_decia": [
+        "también los que dependían de uno que falló"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "cambio-por-fuera-y-corte-una-clave-vacia-ajena-se-borra",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/5",
+      "no_decia": [
+        "**Límite aceptado.**"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "plan-vacio-no-deja-respaldo",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/6",
+      "no_decia": [
+        "Un plan vacío no se confirma"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "cancelar-una-reversion-termina-la-entrada-en-curso",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/6",
+      "no_decia": [
+        "Cancelar una reversión termina la entrada en curso"
+      ],
+      "vector": "reversion-varias.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "corte-en-la-fase-1-respaldo-a-medio-escribir",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/7",
+      "no_decia": [
+        "si existe `respaldo.json`, la fase 1 terminó"
+      ],
+      "vector": "carpetas.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "una-reversion-de-dos-respaldos-suma-los-dos",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/8",
+      "no_decia": [
+        "una sola por reversión"
+      ],
+      "vector": "espacio.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "corte-al-revertir-un-respaldo-completo",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/8",
+      "no_decia": [
+        "La reserva que quede se borra al abrir"
+      ],
+      "vector": "carpetas.json"
+    },
+    {
+      "anterior": "contrato-1.0.0",
+      "caso": "ilegible-se-saltea",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "T-004/9",
+      "no_decia": [
+        "Un respaldo ilegible no bloquea nada"
+      ],
+      "vector": "carpetas.json"
     }
   ],
   "formato": "bloqueantes",

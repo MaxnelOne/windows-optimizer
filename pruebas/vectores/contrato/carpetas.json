@@ -1,0 +1,183 @@
+{
+  "adr": "0007",
+  "casos": [
+    {
+      "carpeta": {
+        "estado": "en_curso",
+        "reserva": true,
+        "respaldo": "entero"
+      },
+      "caso": "corte-al-aplicar",
+      "espera": {
+        "accion": "cerrar",
+        "borra": [
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "estado": "en_curso",
+        "reserva": true,
+        "respaldo": "entero",
+        "temporal": "ilegible"
+      },
+      "caso": "corte-al-aplicar-mientras-se-actualizaba",
+      "espera": {
+        "accion": "cerrar",
+        "borra": [
+          "respaldo.json.tmp",
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "estado": "en_curso",
+        "reserva": true,
+        "respaldo": "entero",
+        "temporal": "entero"
+      },
+      "caso": "el-temporal-no-reemplaza-a-un-respaldo-entero",
+      "espera": {
+        "accion": "cerrar",
+        "borra": [
+          "respaldo.json.tmp",
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "reserva": true
+      },
+      "caso": "corte-en-la-fase-1-solo-la-reserva",
+      "espera": {
+        "accion": "borrar_carpeta",
+        "borra": []
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {},
+      "caso": "corte-en-la-fase-1-carpeta-vacia",
+      "espera": {
+        "accion": "borrar_carpeta",
+        "borra": []
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": "ilegible"
+      },
+      "caso": "corte-en-la-fase-1-respaldo-a-medio-escribir",
+      "espera": {
+        "accion": "borrar_carpeta",
+        "borra": []
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": "entero"
+      },
+      "caso": "corte-entre-comprobar-y-poner-el-nombre",
+      "espera": {
+        "accion": "recuperar_y_cerrar",
+        "borra": [
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "otros": true,
+        "reserva": true
+      },
+      "caso": "sin-respaldo-pero-con-un-archivo-ajeno",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-004/7"
+    },
+    {
+      "carpeta": {
+        "estado": "completo",
+        "reserva": true,
+        "respaldo": "entero"
+      },
+      "caso": "corte-al-revertir-un-respaldo-completo",
+      "espera": {
+        "accion": "usar",
+        "borra": [
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-004/8"
+    },
+    {
+      "carpeta": {
+        "estado": "incompleto",
+        "reserva": true,
+        "respaldo": "entero",
+        "temporal": "entero"
+      },
+      "caso": "corte-al-revertir-mientras-se-anotaba",
+      "espera": {
+        "accion": "usar",
+        "borra": [
+          "respaldo.json.tmp",
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-004/8"
+    },
+    {
+      "carpeta": {
+        "estado": "completo",
+        "respaldo": "entero"
+      },
+      "caso": "respaldo-cerrado-sin-nada-que-limpiar",
+      "espera": {
+        "accion": "usar",
+        "borra": []
+      },
+      "hallazgo": "T-004/8"
+    },
+    {
+      "carpeta": {
+        "respaldo": "ilegible"
+      },
+      "caso": "ilegible-se-saltea",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-004/9"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "respaldo": "ilegible",
+        "temporal": "entero"
+      },
+      "caso": "ilegible-no-se-borra-ni-se-repara",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-004/9"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "carpeta",
+  "version_esquema": "1.0.0"
+}
