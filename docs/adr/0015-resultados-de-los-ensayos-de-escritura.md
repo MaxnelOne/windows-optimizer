@@ -1,6 +1,6 @@
 # 0015. Resultados de los ensayos de escritura
 
-Estado: propuesto (T-009a). Incorpora D-15 y D-16. El texto que obliga a los motores está en los ADR 0004, 0007 y
+Estado: aceptado (T-009a; OK del usuario el 2026-12-15, P-21). Incorpora D-15 y D-16. El texto que obliga a los motores está en los ADR 0004, 0007 y
 0011; acá queda de dónde sale.
 
 ## Contexto
