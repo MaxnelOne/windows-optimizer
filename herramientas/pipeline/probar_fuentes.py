@@ -1,4 +1,4 @@
-"""Pruebas del lock y de la descarga de fuentes (T-005). Sin red: usa repositorios git locales de mentira.
+"""Pruebas del lock, de la descarga de fuentes y de los lectores del inventario (T-005). Sin red: usa repositorios git locales de mentira.
 
     python -I herramientas/pipeline/probar_fuentes.py
 
@@ -18,6 +18,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from contrato import canonico  # noqa: E402
 from pipeline import fuentes as F  # noqa: E402
+from pipeline import inventario as I  # noqa: E402
 
 FECHA = '2026-01-02T03:04:05Z'
 # Contenido con trampas: fin de línea mixto, atributos que convierten, filtro LFS, submódulo, binarios.
@@ -316,6 +317,35 @@ class Descarga(unittest.TestCase):
         with mock.patch('builtins.open', bloqueado):
             self.assertEqual(self.correr(solo_verificar=True), 1)
         self.assertIn('ilegible: sub2/datos.json', self.salida.getvalue())
+
+
+class Inventario(unittest.TestCase):
+    """Cada lector, con un texto inventado que trae un valor literal y, si el formato lo permite, uno variable."""
+
+    ESPERADO = I.Op('HKCU', 'software\\prueba', 'valor')
+
+    def test_lectores(self):
+        casos = [
+            (I.lector_reg, '[HKEY_CURRENT_USER\\Software\\Prueba]\n"Valor"=dword:00000001\n', 0),
+            (I.lector_winutil, '{"x": {"registry": [{"Path": "HKCU:\\\\Software\\\\Prueba", "Name": "Valor"}]}, "y": {}}', 0),
+            (I.lector_bloatynosy, '[Uno]\nPath=HKCU\\Software\\Prueba\nValueName=Valor ; nota\n', 0),
+            (I.lector_ame, "  - !registryValue: {path: 'HKCU\\Software\\Prueba', value: 'Valor', type: REG_DWORD, data: '1'}\n", 0),
+            (I.lector_atlas, "@{ Path = 'HKCU:\\Software\\Prueba'; Name = 'Valor'; Type = 'DWord'; Data = 1 }", 0),
+            (I.lector_privacy_sexy, '  -\n    function: SetRegistryValue\n    parameters:\n        keyPath: HKCU\\Software\\Prueba\n        valueName: Valor # x\n', 0),
+            (I.lector_powershell, '$k = "HKCU:\\Software\\Prueba"\nSet-ItemProperty $k Valor -Value 0\n# Set-ItemProperty HKCU:\\a b 1\n'
+                                  'Set-ItemProperty -Path $otra -Name x -Value 1\nSet-ItemProperty -Path HKCU:\\a\\$b -Name x -Value 1\n', 2),
+            (I.lector_csharp, 'const string k = @"HKEY_CURRENT_USER\\Software\\Prueba";\nRegistry.SetValue(k, "Valor", 1);\nc.SetValue("x", 1);', 1),
+            (I.lector_bleachbit, '<action command="winreg" path="HKCU\\Software\\Prueba" name="Valor"/>', 0),
+            (I.lector_tiny, "Set-RegistryValue 'HKLM\\zNTUSER\\Software\\Prueba' 'Valor' 'REG_DWORD' '0'", 0),
+        ]
+        for lector, texto, sin_resolver in casos:
+            with self.subTest(lector.__name__):
+                leidas = lector(texto)
+                self.assertEqual([o for o in leidas if o], [self.ESPERADO])
+                self.assertEqual(leidas.count(None), sin_resolver)
+
+    def test_hay_lector_para_cada_fuente(self):
+        self.assertEqual(sorted(I.LECTORES), [f['id'] for f in canonico.leer(F.LOCK)[0]['fuentes']])
 
 
 if __name__ == '__main__':
