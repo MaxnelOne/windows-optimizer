@@ -120,10 +120,11 @@ function Get-Archivo([string]$f) {
     # File.Exists dice que no tambien cuando no tiene permiso: se mira la lista de la carpeta
     if (@([IO.Directory]::GetFileSystemEntries([IO.Path]::GetDirectoryName($f))) -notcontains $f) { return @{ como = 'falta' } }
     try { $b = [IO.File]::ReadAllBytes($f) } catch { return @{ como = 'ilegible' } }
-    # ConvertFrom-Json de 5.1 da $null con un archivo vacio (cortado) y tambien con el texto null (JSON completo)
-    $t = $utf8.GetString($b); if ($t.Trim() -ceq 'null') { return @{ como = 'ilegible' } }
+    # ConvertFrom-Json da $null con un archivo vacio, con el texto null y, en PowerShell 7, tambien con []. Por eso lo
+    # vacio se mira antes: un $null despues de convertir es un JSON completo que no es un respaldo
+    $t = $utf8.GetString($b); if (-not $t.Trim(" `t`r`n`0".ToCharArray())) { return @{ como = 'cortado' } }
     try { $r = $t | ConvertFrom-Json } catch { return @{ como = 'cortado' } }
-    if ($null -eq $r) { return @{ como = 'cortado' } }
+    if ($null -eq $r) { return @{ como = 'ilegible' } }
     if ($r.version -ne 1 -or $r.estado -notin 'en_curso', 'completo', 'incompleto' -or -not $r.entradas) { return @{ como = 'ilegible' } }
     @{ como = 'entero'; r = $r }
 }

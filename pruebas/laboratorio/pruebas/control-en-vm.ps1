@@ -11,8 +11,10 @@ $ps1 = "$dir\caso.ps1"
 $admin = New-CuentaLab -Nombre 'OptLabOtroAdmin' -Administrador
 $comun = New-CuentaLab -Nombre 'OptLabComun'
 $ps = @{ '5.1' = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; '5.1 32 bits' = "$env:SystemRoot\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" }
+$motores = @('5.1', '5.1 32 bits')
+if ($PSVersionTable.PSVersion.Major -ge 7) { $ps['7'] = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $motores += '7' }
 $r = [ordered]@{}; $n = 0
-foreach ($m in '5.1', '5.1 32 bits') {
+foreach ($m in $motores) {
     foreach ($q in 'esta cuenta', 'administrador elevado', 'cuenta comun') {
         $n++; $marca = "$dir\marca-$n.txt"
         $arg = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File $ps1 $marca"

@@ -2,12 +2,24 @@
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\comun.psm1" -Force
 Assert-Laboratorio
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName  # el mismo motor: 5.1 o 7
 $dir = 'C:\OptLab\e5'; [void](New-Item -ItemType Directory $dir -Force)
 & icacls.exe $dir /grant '*S-1-5-32-545:(OI)(CI)M' | Out-Null
 $sddl = 'O:BAG:SYD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)'
 $comun = New-CuentaLab -Nombre 'OptLabComun5'
 # Un administrador sin elevar no se puede probar: la VM trae UAC apagado y todo administrador corre elevado
+
+# PowerShell 7 no tiene [IO.Directory]::GetAccessControl ni SetAccessControl. Leer con el constructor anda en los dos.
+# Va como texto porque tambien lo usan los scripts que corren con la otra cuenta.
+$permisos = @'
+function Get-Permisos([string]$p) { New-Object Security.AccessControl.DirectorySecurity($p, 'Owner, Group, Access') }
+function Set-Permisos([string]$p, $s) {
+    if ($PSVersionTable.PSVersion.Major -ge 7) { [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]$p, $s) } else { [IO.Directory]::SetAccessControl($p, $s) }
+}
+# Solo es "no pudo" si lo rechazo Windows. Un metodo que no existe es un error de la prueba, no un rechazo
+function Get-Motivo($e) { if ($e.Exception -is [Management.Automation.MethodInvocationException] -or "$($e.Exception.Message)" -ceq 'x') { 'no pudo' } else { "ERROR DE LA PRUEBA: $($e.FullyQualifiedErrorId)" } }
+'@
+. ([scriptblock]::Create($permisos))
 
 # La carpeta sale de la API y no de la variable de entorno
 $real = [Environment]::GetFolderPath('CommonApplicationData')
@@ -20,7 +32,7 @@ function Get-Carpeta([string]$ruta) {
     if (-not (Test-Path -LiteralPath $ruta)) { return $null }
     $a = [IO.File]::GetAttributes($ruta)
     if (-not ($a -band [IO.FileAttributes]::Directory)) { return @{ es_carpeta = $false } }
-    $s = [IO.Directory]::GetAccessControl($ruta)
+    $s = Get-Permisos $ruta
     # Escribir, agregar, borrar, cambiar permisos o dueno, y los permisos genericos de escribir y todo
     $escribir = 0x2 -bor 0x4 -bor 0x10 -bor 0x40 -bor 0x100 -bor 0x10000 -bor 0x40000 -bor 0x80000 -bor 0x40000000 -bor 0x10000000
     $quienes = @($s.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) |
@@ -39,16 +51,17 @@ function Remove-App { if (Test-Path -LiteralPath $app) { if ([IO.File]::GetAttri
 Add-Caso 'al principio no existe' 'crear' (Get-Veredicto (Get-Carpeta $app))
 Add-Caso 'se crean las dos carpetas con los permisos del ADR' '0 0' "$([Lab]::CrearCarpeta($app, $sddl)) $([Lab]::CrearCarpeta($raiz, $sddl))"
 foreach ($c in $app, $raiz) { Add-Caso "$($c.Substring($real.Length + 1)) pasa la comprobacion" 'usar' (Get-Veredicto (Get-Carpeta $c)) }
-Add-Caso 'los permisos quedaron tal cual' $sddl ([IO.Directory]::GetAccessControl($raiz).GetSecurityDescriptorSddlForm('Owner, Group, Access'))
+Add-Caso 'los permisos quedaron tal cual' $sddl ((Get-Permisos $raiz).GetSecurityDescriptorSddlForm('Owner, Group, Access'))
 Add-Caso 'crearla cuando ya existe avisa y no la toca' 183 ([Lab]::CrearCarpeta($app, $sddl))
 [IO.File]::WriteAllText("$raiz\respaldo.json", '{}')
-Add-Dato 'permisos de un archivo creado adentro' ([IO.File]::GetAccessControl("$raiz\respaldo.json").GetSecurityDescriptorSddlForm('Owner, Access').Replace($yo, '<SID>'))
+Add-Dato 'permisos de un archivo creado adentro' ((New-Object Security.AccessControl.FileSecurity("$raiz\respaldo.json", 'Owner, Access')).GetSecurityDescriptorSddlForm('Owner, Access').Replace($yo, '<SID>'))
 
 # Que puede hacer otra cuenta. Cada intento dice "pudo" o "no pudo"
 [IO.File]::WriteAllText("$dir\intentos.ps1", @"
 param(`$sale)
+$permisos
 `$ErrorActionPreference = 'Stop'; `$r = [ordered]@{}
-function Try-It(`$n, `$b) { try { & `$b; `$r[`$n] = 'pudo' } catch { `$r[`$n] = 'no pudo' } }
+function Try-It(`$n, `$b) { try { & `$b; `$r[`$n] = 'pudo' } catch { `$r[`$n] = Get-Motivo `$_ } }
 Try-It 'listar' { [void][IO.Directory]::GetFileSystemEntries('$raiz') }
 Try-It 'leer un respaldo' { [void][IO.File]::ReadAllText('$raiz\respaldo.json') }
 Try-It 'escribir un respaldo' { [IO.File]::WriteAllText('$raiz\respaldo.json', 'x') }
@@ -56,7 +69,7 @@ Try-It 'crear un archivo' { [IO.File]::WriteAllText('$raiz\otro.json', 'x') }
 Try-It 'borrar un respaldo' { `$a = [IO.File]::GetAttributes('$raiz\respaldo.json'); [IO.File]::Delete('$raiz\respaldo.json') }
 Try-It 'renombrar respaldos' { [IO.Directory]::Move('$raiz', '$app\x') }
 Try-It 'renombrar OptimizerRebuild' { [IO.Directory]::Move('$app', '$real\x') }
-Try-It 'cambiar los permisos' { `$s = [IO.Directory]::GetAccessControl('$app'); `$s.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule('Everyone', 'FullControl', 'Allow'))); [IO.Directory]::SetAccessControl('$app', `$s) }
+Try-It 'cambiar los permisos' { `$s = Get-Permisos '$app'; `$s.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule('Everyone', 'FullControl', 'Allow'))); Set-Permisos '$app' `$s }
 [IO.File]::WriteAllText(`$sale, (`$r | ConvertTo-Json))
 "@)
 function Invoke-Como($cuenta, [string]$script, [string]$arg) {
@@ -79,7 +92,7 @@ foreach ($c in $v) {
         $aces = ''; foreach ($s in $c.carpeta.escriben) { $aces += "(A;OICI;FA;;;$s)" }
         $prot = ''; if ($c.carpeta.acl_protegida) { $prot = 'P' }
         $e = [Lab]::CrearCarpeta($p, "O:${dueno}G:SYD:$prot$aces")
-        if ($c.carpeta.es_enlace) { [IO.Directory]::Delete($p); [void](New-Item -ItemType Directory "$p-real"); & cmd.exe /d /c mklink /J $p "$p-real" | Out-Null; $s = New-Object Security.AccessControl.DirectorySecurity; $s.SetSecurityDescriptorSddlForm("O:${dueno}G:SYD:$prot$aces"); [IO.Directory]::SetAccessControl($p, $s) }
+        if ($c.carpeta.es_enlace) { [IO.Directory]::Delete($p); [void](New-Item -ItemType Directory "$p-real"); & cmd.exe /d /c mklink /J $p "$p-real" | Out-Null; $s = New-Object Security.AccessControl.DirectorySecurity; $s.SetSecurityDescriptorSddlForm("O:${dueno}G:SYD:$prot$aces"); Set-Permisos $p $s }
         if (-not $c.carpeta.acl_protegida) { [IO.Directory]::Delete($p); [void][Lab]::CrearCarpeta("$dir\madre", $sddl); $p = "$dir\madre\hija"; [void][IO.Directory]::CreateDirectory($p) }
         if ($e) { throw "no se pudo crear el caso $($c.caso): $e" }
     }
@@ -90,23 +103,25 @@ foreach ($c in $v) {
 Remove-App
 [IO.File]::WriteAllText("$dir\adelantarse.ps1", @"
 param(`$modo)
+$permisos
 `$ErrorActionPreference = 'Stop'; `$r = 'pudo'
 try {
     switch (`$modo) {
         'carpeta' { [void][IO.Directory]::CreateDirectory('$raiz') }
         'imitada' { [void][IO.Directory]::CreateDirectory('$app'); & icacls.exe '$app' /inheritance:r /grant '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null; if (`$LASTEXITCODE) { throw 'x' } }
-        'dueno' { [void][IO.Directory]::CreateDirectory('$app'); `$s = [IO.Directory]::GetAccessControl('$app'); `$s.SetOwner([Security.Principal.SecurityIdentifier]'S-1-5-32-544'); [IO.Directory]::SetAccessControl('$app', `$s) }
+        'dueno' { [void][IO.Directory]::CreateDirectory('$app'); `$s = Get-Permisos '$app'; `$s.SetOwner([Security.Principal.SecurityIdentifier]'S-1-5-32-544'); Set-Permisos '$app' `$s }
         'enlace' { [void][IO.Directory]::CreateDirectory('$dir\trampa'); & cmd.exe /d /c mklink /J '$app' '$dir\trampa' | Out-Null; if (`$LASTEXITCODE) { throw 'x' } }
         'archivo' { [IO.File]::WriteAllText('$app', 'x') }
     }
-} catch { `$r = 'no pudo' }
+} catch { `$r = Get-Motivo `$_ }
 [IO.File]::WriteAllText("$dir\a-`$modo.txt", `$r)
 "@)
 $nombres = [ordered]@{ carpeta = 'crea la carpeta'; imitada = 'la crea con los mismos permisos, pero es el dueno'; dueno = 'la crea e intenta poner de dueno a Administradores'; enlace = 'pone un enlace a otra carpeta'; archivo = 'pone un archivo con ese nombre' }
 foreach ($m in $nombres.Keys) {
     Remove-App
     Invoke-Como $comun "$dir\adelantarse.ps1" $m
-    Add-Dato "un usuario comun $($nombres[$m])" ([IO.File]::ReadAllText("$dir\a-$m.txt"))
+    $que = [IO.File]::ReadAllText("$dir\a-$m.txt"); if ($que -like 'ERROR*') { throw "${m}: $que" }
+    Add-Dato "un usuario comun $($nombres[$m])" $que
     Add-Caso "y el motor, cuando $($nombres[$m])," 'rechazar' (Get-Veredicto (Get-Carpeta $app))
 }
 Remove-App
