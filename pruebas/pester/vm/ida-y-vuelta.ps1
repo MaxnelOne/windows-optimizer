@@ -1,6 +1,7 @@
 ﻿# Aplica y revierte de verdad, dentro de la VM del laboratorio. ESCRIBE EN EL REGISTRO: fuera de la VM el
 # control termina el proceso. Se lanza desde la raíz del repo:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo
+# Con -PowerShell7 al final, lo mismo en PowerShell 7.
 # Maneja el lanzador real por teclado. El programa corre como administrador y los cambios van a otra cuenta,
 # común, así que también prueba RF-05.
 $ErrorActionPreference = 'Stop'
@@ -9,7 +10,8 @@ Assert-Laboratorio
 Import-Module "$PSScriptRoot\..\..\laboratorio\vm\cuentas.psm1" -Force
 Import-Module "$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
 
-$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; $programa = "$env:OPTLAB_REPO\src\powershell\Optimizador.ps1"
+# El programa se abre con la misma versión de PowerShell que corre esta prueba
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $programa = "$env:OPTLAB_REPO\src\powershell\Optimizador.ps1"
 $tmp = "$env:TEMP\ida-y-vuelta"; [void][IO.Directory]::CreateDirectory($tmp)
 $r = [ordered]@{ resultado = ''; powershell = "$($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"; casos = @() }
 function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') {
@@ -19,7 +21,7 @@ function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') {
 
 # La cuenta que "abrió el programa", con su registro cargado mientras dura la prueba
 $persona = New-CuentaLab 'persona'
-$tarea = Start-ComoCuenta $persona $ps '-NoProfile -Command Start-Sleep 3600'
+$tarea = Start-ComoCuenta $persona "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" '-NoProfile -Command Start-Sleep 3600'
 $sid = $persona.Sid; $yo = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $w = [Diagnostics.Stopwatch]::StartNew()
 while (-not (Get-UsuarioDestino $sid) -or -not (Test-Path "Registry::HKEY_USERS\$sid\Software\Microsoft\Windows\CurrentVersion")) { if ($w.Elapsed.TotalSeconds -gt 120) { throw 'no se cargó la cuenta' }; Start-Sleep 1 }
