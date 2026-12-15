@@ -125,9 +125,9 @@ saltea con aviso y no se borra nada. Un archivo de la lista está:
 |---|---|---|
 | entero, `en_curso` | hubo un corte al aplicar | se borra el temporal, se cierra la sesión (ADR 0011) y después se borra la reserva |
 | entero, otro estado | terminó; pudo cortarse una reversión | se borran el temporal y la reserva; se usa |
-| ilegible | se dañó o es de una versión más nueva | **se saltea con aviso** (`ui.respaldo.ilegible`): no se borra ni se repara nada |
+| ilegible | está bloqueado o sin permiso, se dañó o es de una versión más nueva | **se saltea con aviso** (`ui.respaldo.ilegible`): no se borra ni se repara nada |
 | falta, y el temporal está entero | corte al final de la fase 1, o un corte de luz que perdió el cambio de nombre | el temporal pasa a ser `respaldo.json` y se sigue **según su `estado`**: `en_curso`, primera fila; otro, segunda |
-| falta, y el temporal no está o está cortado | corte en la fase 1: no se tocó nada | se borra la carpeta, sin avisar; si tiene un archivo que no es del programa, se saltea con aviso |
+| falta, y el temporal no está o está cortado | corte en la fase 1: no se tocó nada | se borra la carpeta, sin avisar; si tiene un archivo que no es del programa, se saltea con aviso (`ui.respaldo.ajeno`) |
 | falta, y el temporal está ilegible | no se sabe qué tiene | **se saltea con aviso**: no se borra nada |
 
 **Un respaldo ilegible no bloquea nada**, salvo que sea uno de los que se van a revertir. No cuenta para RF-10 ni
