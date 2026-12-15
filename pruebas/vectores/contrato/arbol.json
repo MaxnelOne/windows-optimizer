@@ -1,0 +1,2047 @@
+{
+  "adr": "0017",
+  "agrupacion": {
+    "caracteristicas": [
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "x1"
+        ],
+        "id": "barra.buscar-icono",
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "x0"
+        ],
+        "id": "barra.buscar-oculto",
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "vieja"
+        ],
+        "id": "barra.vieja",
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "widgets"
+        ],
+        "id": "barra.widgets",
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "boton",
+          "servicio-a",
+          "servicio-b",
+          "borrar-a",
+          "widgets"
+        ],
+        "id": "conjunto.menos-distracciones",
+        "recomendacion": "opcional",
+        "tema": "escritorio"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "borrar-a"
+        ],
+        "id": "copilot.app",
+        "recomendacion": "opcional",
+        "tema": "copilot"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "boton"
+        ],
+        "id": "copilot.boton",
+        "recomendacion": "opcional",
+        "tema": "copilot"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "servicio-a",
+          "servicio-b"
+        ],
+        "id": "copilot.servicio",
+        "recomendacion": "opcional",
+        "tema": "copilot"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "borrar-b"
+        ],
+        "id": "limpieza.borrar",
+        "recomendacion": "opcional",
+        "tema": "limpieza"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "opinion"
+        ],
+        "id": "opinion",
+        "recomendacion": "opcional",
+        "tema": "privacidad"
+      }
+    ],
+    "temas": [
+      {
+        "id": "privacidad",
+        "orden": 100
+      },
+      {
+        "id": "copilot",
+        "orden": 110,
+        "padre": "privacidad"
+      },
+      {
+        "id": "escritorio",
+        "orden": 200
+      },
+      {
+        "id": "barra",
+        "orden": 210,
+        "padre": "escritorio"
+      },
+      {
+        "id": "limpieza",
+        "orden": 220,
+        "padre": "escritorio"
+      }
+    ]
+  },
+  "atomos": {
+    "borrar-a": {
+      "accion": "vaciar_carpeta",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "fil-fcdee182bf7678fa",
+      "objetivo": {
+        "recursivo": true,
+        "ruta": "%LOCALAPPDATA%\\Temp"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "datos_eliminados",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "archivo"
+    },
+    "borrar-b": {
+      "accion": "vaciar_carpeta",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "fil-66529035bee6327d",
+      "objetivo": {
+        "recursivo": true,
+        "ruta": "%LOCALAPPDATA%\\Temp2"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "datos_eliminados",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "archivo"
+    },
+    "boton": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ba8f19bda584c019",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "boton",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "opinion": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-a751871c344b7975",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "opinion",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "servicio-a": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-b70a0c8e961be773",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "servicio-a",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "servicio-b": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e09ad8ed7ecefe7c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "servicio-b",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "vieja": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e1bfe21e73030193",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "vieja",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "rangos": [
+            {
+              "maximo": 19045,
+              "minimo": 19041
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "widgets": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8b99cf000da4e201",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "widgets",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "x0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5707b85b2449a2fe",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "x",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-95169379be6563fd"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "x1": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-95169379be6563fd",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "x",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-5707b85b2449a2fe"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    }
+  },
+  "casos": [
+    {
+      "caso": "nada-marcado-y-un-grupo-solo-irreversible-no-aparece",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "nada",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-17",
+      "marcadas": []
+    },
+    {
+      "caso": "grupo-completo-con-una-oculta",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "completo",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "en_parte",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "copilot.boton",
+        "copilot.servicio"
+      ]
+    },
+    {
+      "caso": "grupo-en-parte",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "en_parte",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "en_parte",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "copilot.servicio"
+      ]
+    },
+    {
+      "caso": "el-conjunto-se-completa-desde-los-otros-grupos",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "completo",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "completo",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "en_parte",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "copilot.boton",
+        "copilot.servicio",
+        "barra.widgets"
+      ]
+    },
+    {
+      "caso": "elegida-una-de-las-que-se-excluyen-el-grupo-esta-completo",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "en_parte",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "completo",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "barra.buscar-icono",
+        "barra.widgets"
+      ]
+    },
+    {
+      "caso": "aplicada-solo-si-lo-estan-todos-sus-atomos",
+      "detecciones": {
+        "boton": "aplicado",
+        "opinion": "aplicado",
+        "servicio-a": "aplicado",
+        "servicio-b": "no_aplicado"
+      },
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "completo",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 1,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 1,
+              "clase": "conjunto",
+              "estado": "nada",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "opinion"
+      ]
+    },
+    {
+      "caso": "una-marcada-oculta-no-cuenta",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "copilot",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 2
+            }
+          ],
+          "ocultas": 1
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "nada",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 1,
+              "partes": [
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 1
+        }
+      ],
+      "hallazgo": "RF-19",
+      "marcadas": [
+        "copilot.app",
+        "barra.vieja"
+      ]
+    },
+    {
+      "caso": "opciones-avanzadas-encendidas",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "privacidad",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "opinion"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "en_parte",
+              "id": "copilot",
+              "ocultas": 0,
+              "partes": [
+                "copilot.app",
+                "copilot.boton",
+                "copilot.servicio"
+              ],
+              "visibles": 3
+            }
+          ],
+          "ocultas": 0
+        },
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "en_parte",
+              "id": "conjunto.menos-distracciones",
+              "ocultas": 0,
+              "partes": [
+                "copilot.app",
+                "copilot.boton",
+                "copilot.servicio",
+                "barra.widgets"
+              ],
+              "visibles": 4
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "barra.buscar-icono",
+                "barra.buscar-oculto",
+                "barra.widgets"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "limpieza",
+              "ocultas": 0,
+              "partes": [
+                "limpieza.borrar"
+              ],
+              "visibles": 1
+            }
+          ],
+          "ocultas": 0
+        }
+      ],
+      "hallazgo": "RF-19",
+      "marcadas": [
+        "copilot.boton",
+        "copilot.servicio"
+      ],
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "caso": "marcar-un-grupo-marca-solo-lo-visible",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "copilot.boton",
+          "copilot.servicio"
+        ],
+        "plan": [
+          "boton",
+          "servicio-a",
+          "servicio-b"
+        ]
+      },
+      "hallazgo": "RF-19",
+      "marcadas": [],
+      "toca": {
+        "clase": "grupo",
+        "id": "copilot"
+      }
+    },
+    {
+      "caso": "marcar-sus-partes-da-el-mismo-plan",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "copilot.boton",
+          "copilot.servicio"
+        ],
+        "plan": [
+          "boton",
+          "servicio-a",
+          "servicio-b"
+        ]
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "copilot.boton"
+      ],
+      "toca": {
+        "clase": "opcion",
+        "id": "copilot.servicio"
+      }
+    },
+    {
+      "caso": "marcar-un-grupo-en-parte-lo-completa",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "copilot.boton",
+          "copilot.servicio"
+        ],
+        "plan": [
+          "boton",
+          "servicio-a",
+          "servicio-b"
+        ]
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "copilot.servicio"
+      ],
+      "toca": {
+        "clase": "grupo",
+        "id": "copilot"
+      }
+    },
+    {
+      "caso": "marcar-un-grupo-completo-lo-desmarca",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "opinion"
+        ],
+        "plan": [
+          "opinion"
+        ]
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "copilot.boton",
+        "copilot.servicio",
+        "opinion"
+      ],
+      "toca": {
+        "clase": "grupo",
+        "id": "copilot"
+      }
+    },
+    {
+      "caso": "un-conjunto-marca-las-partes-en-sus-grupos-una-sola-vez",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "barra.widgets",
+          "copilot.boton",
+          "copilot.servicio"
+        ],
+        "plan": [
+          "boton",
+          "servicio-a",
+          "servicio-b",
+          "widgets"
+        ]
+      },
+      "hallazgo": "P-29",
+      "marcadas": [
+        "copilot.boton"
+      ],
+      "toca": {
+        "clase": "conjunto",
+        "id": "conjunto.menos-distracciones"
+      }
+    },
+    {
+      "caso": "desmarcar-un-conjunto-desmarca-sus-partes",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "barra.buscar-icono"
+        ],
+        "plan": [
+          "x1"
+        ]
+      },
+      "hallazgo": "P-29",
+      "marcadas": [
+        "barra.buscar-icono",
+        "copilot.boton",
+        "copilot.servicio",
+        "barra.widgets"
+      ],
+      "toca": {
+        "clase": "conjunto",
+        "id": "conjunto.menos-distracciones"
+      }
+    },
+    {
+      "caso": "un-grupo-no-elige-entre-las-que-se-excluyen",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [
+          "barra.buscar-icono",
+          "barra.buscar-oculto"
+        ],
+        "marcadas": [
+          "barra.widgets"
+        ],
+        "plan": [
+          "widgets"
+        ]
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [],
+      "toca": {
+        "clase": "grupo",
+        "id": "barra"
+      }
+    },
+    {
+      "caso": "un-grupo-respeta-la-que-ya-se-eligio",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "barra.buscar-oculto",
+          "barra.widgets"
+        ],
+        "plan": [
+          "x0",
+          "widgets"
+        ]
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "barra.buscar-oculto"
+      ],
+      "toca": {
+        "clase": "grupo",
+        "id": "barra"
+      }
+    },
+    {
+      "caso": "elegir-una-saca-la-que-se-excluye",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [
+          "barra.buscar-oculto"
+        ],
+        "elegir": [],
+        "marcadas": [
+          "barra.buscar-icono",
+          "barra.widgets"
+        ],
+        "plan": [
+          "x1",
+          "widgets"
+        ]
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "barra.buscar-oculto",
+        "barra.widgets"
+      ],
+      "toca": {
+        "clase": "opcion",
+        "id": "barra.buscar-icono"
+      }
+    },
+    {
+      "caso": "tocar-otra-vez-el-grupo-con-elecciones-pendientes-lo-desmarca",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [],
+        "plan": []
+      },
+      "hallazgo": "RF-17",
+      "marcadas": [
+        "barra.widgets"
+      ],
+      "toca": {
+        "clase": "grupo",
+        "id": "barra"
+      }
+    },
+    {
+      "caso": "una-oculta-no-se-puede-marcar",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [],
+        "plan": []
+      },
+      "hallazgo": "RF-19",
+      "marcadas": [],
+      "toca": {
+        "clase": "opcion",
+        "id": "copilot.app"
+      }
+    },
+    {
+      "caso": "con-opciones-avanzadas-el-grupo-marca-tambien-lo-irreversible",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "copilot.app",
+          "copilot.boton",
+          "copilot.servicio"
+        ],
+        "plan": [
+          "borrar-a",
+          "boton",
+          "servicio-a",
+          "servicio-b"
+        ]
+      },
+      "hallazgo": "RF-19",
+      "marcadas": [],
+      "opciones": {
+        "mostrar_irreversibles": true
+      },
+      "toca": {
+        "clase": "grupo",
+        "id": "copilot"
+      }
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "arbol",
+  "version_esquema": "1.0.0"
+}

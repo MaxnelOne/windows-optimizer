@@ -9,7 +9,7 @@
         ],
         "id": "apariencia.oscuro-aplicaciones",
         "recomendacion": "opcional",
-        "tema": "apariencia"
+        "tema": "modo-oscuro"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -18,7 +18,7 @@
         ],
         "id": "apariencia.oscuro-windows",
         "recomendacion": "opcional",
-        "tema": "apariencia"
+        "tema": "modo-oscuro"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -27,7 +27,7 @@
         ],
         "id": "apariencia.sin-transparencias",
         "recomendacion": "opcional",
-        "tema": "apariencia"
+        "tema": "escritorio"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -117,7 +117,7 @@
         ],
         "id": "barra.inicio-sin-sugerencias",
         "recomendacion": "opcional",
-        "tema": "barra"
+        "tema": "escritorio"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -216,23 +216,30 @@
     "temas": [
       {
         "id": "privacidad",
-        "orden": 10
+        "orden": 100
       },
       {
-        "id": "archivos",
-        "orden": 20
+        "id": "escritorio",
+        "orden": 200
       },
       {
         "id": "barra",
-        "orden": 30
+        "orden": 210,
+        "padre": "escritorio"
       },
       {
-        "id": "apariencia",
-        "orden": 40
+        "id": "archivos",
+        "orden": 220,
+        "padre": "escritorio"
+      },
+      {
+        "id": "modo-oscuro",
+        "orden": 230,
+        "padre": "escritorio"
       },
       {
         "id": "uso",
-        "orden": 50
+        "orden": 300
       }
     ]
   },
@@ -1907,6 +1914,202 @@
       ]
     },
     {
+      "caso": "sola-apariencia.sin-transparencias",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-1d9068da230966b9"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apariencia.sin-transparencias"
+      ]
+    },
+    {
+      "caso": "sola-barra.inicio-sin-sugerencias",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-4ea60cdaabb79f34"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.inicio-sin-sugerencias"
+      ]
+    },
+    {
+      "caso": "sola-barra.a-la-izquierda",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-a5d43ce1f457b160"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.a-la-izquierda"
+      ]
+    },
+    {
+      "caso": "sola-barra.busqueda-icono",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-751ca6fd29635d9f"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.busqueda-icono"
+      ]
+    },
+    {
+      "caso": "sola-barra.busqueda-oculta",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-c808cf3656af00d9"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.busqueda-oculta"
+      ]
+    },
+    {
+      "caso": "sola-barra.finalizar-tarea",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-9f0649ad21b19c42"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.finalizar-tarea"
+      ]
+    },
+    {
+      "caso": "sola-barra.sin-vista-de-tareas",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-690b345894a58fc8"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.sin-vista-de-tareas"
+      ]
+    },
+    {
       "caso": "sola-archivos.este-equipo",
       "entorno": {
         "arquitectura": "x64",
@@ -2047,174 +2250,6 @@
       ]
     },
     {
-      "caso": "sola-barra.a-la-izquierda",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-a5d43ce1f457b160"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.a-la-izquierda"
-      ]
-    },
-    {
-      "caso": "sola-barra.busqueda-icono",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-751ca6fd29635d9f"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.busqueda-icono"
-      ]
-    },
-    {
-      "caso": "sola-barra.busqueda-oculta",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-c808cf3656af00d9"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.busqueda-oculta"
-      ]
-    },
-    {
-      "caso": "sola-barra.finalizar-tarea",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-9f0649ad21b19c42"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.finalizar-tarea"
-      ]
-    },
-    {
-      "caso": "sola-barra.inicio-sin-sugerencias",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-4ea60cdaabb79f34"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.inicio-sin-sugerencias"
-      ]
-    },
-    {
-      "caso": "sola-barra.sin-vista-de-tareas",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-690b345894a58fc8"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.sin-vista-de-tareas"
-      ]
-    },
-    {
       "caso": "sola-apariencia.oscuro-aplicaciones",
       "entorno": {
         "arquitectura": "x64",
@@ -2268,34 +2303,6 @@
       "hallazgo": "T-007",
       "seleccion": [
         "apariencia.oscuro-windows"
-      ]
-    },
-    {
-      "caso": "sola-apariencia.sin-transparencias",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-1d9068da230966b9"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "apariencia.sin-transparencias"
       ]
     },
     {
@@ -2439,20 +2446,20 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-icono",
+        "barra.busqueda-oculta",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-icono",
-        "barra.busqueda-oculta",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -2518,19 +2525,19 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34",
+          "reg-a5d43ce1f457b160",
+          "reg-c808cf3656af00d9",
+          "reg-9f0649ad21b19c42",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
           "reg-ca0fa49c76e6595c",
           "reg-95f9a7d5504107df",
-          "reg-a5d43ce1f457b160",
-          "reg-c808cf3656af00d9",
-          "reg-9f0649ad21b19c42",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2544,19 +2551,19 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-oculta",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-oculta",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -2591,19 +2598,19 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34",
+          "reg-a5d43ce1f457b160",
+          "reg-c808cf3656af00d9",
+          "reg-9f0649ad21b19c42",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
           "reg-ca0fa49c76e6595c",
           "reg-95f9a7d5504107df",
-          "reg-a5d43ce1f457b160",
-          "reg-c808cf3656af00d9",
-          "reg-9f0649ad21b19c42",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2614,19 +2621,19 @@
         "uso.sin-avisos",
         "uso.mouse-sin-aceleracion",
         "uso.control-sin-barra-de-juegos",
-        "apariencia.sin-transparencias",
         "apariencia.oscuro-windows",
         "apariencia.oscuro-aplicaciones",
-        "barra.sin-vista-de-tareas",
-        "barra.inicio-sin-sugerencias",
-        "barra.finalizar-tarea",
-        "barra.busqueda-oculta",
-        "barra.a-la-izquierda",
         "archivos.sin-inicio",
         "archivos.sin-galeria",
         "archivos.ocultos",
         "archivos.extensiones",
         "archivos.este-equipo",
+        "barra.sin-vista-de-tareas",
+        "barra.finalizar-tarea",
+        "barra.busqueda-oculta",
+        "barra.a-la-izquierda",
+        "barra.inicio-sin-sugerencias",
+        "apariencia.sin-transparencias",
         "privacidad.voz",
         "privacidad.sugerencias-personalizadas",
         "privacidad.publicidad",
@@ -2664,14 +2671,14 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-c808cf3656af00d9",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
-          "reg-c808cf3656af00d9",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2685,19 +2692,19 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-oculta",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-oculta",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -2732,18 +2739,18 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34",
+          "reg-a5d43ce1f457b160",
+          "reg-c808cf3656af00d9",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
           "reg-ca0fa49c76e6595c",
           "reg-95f9a7d5504107df",
-          "reg-a5d43ce1f457b160",
-          "reg-c808cf3656af00d9",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2757,19 +2764,19 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-oculta",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-oculta",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -2804,19 +2811,19 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34",
+          "reg-a5d43ce1f457b160",
+          "reg-751ca6fd29635d9f",
+          "reg-9f0649ad21b19c42",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
           "reg-ca0fa49c76e6595c",
           "reg-95f9a7d5504107df",
-          "reg-a5d43ce1f457b160",
-          "reg-751ca6fd29635d9f",
-          "reg-9f0649ad21b19c42",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2830,19 +2837,19 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-icono",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-icono",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -2877,19 +2884,19 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34",
+          "reg-a5d43ce1f457b160",
+          "reg-751ca6fd29635d9f",
+          "reg-9f0649ad21b19c42",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
           "reg-ca0fa49c76e6595c",
           "reg-95f9a7d5504107df",
-          "reg-a5d43ce1f457b160",
-          "reg-751ca6fd29635d9f",
-          "reg-9f0649ad21b19c42",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2900,19 +2907,19 @@
         "uso.sin-avisos",
         "uso.mouse-sin-aceleracion",
         "uso.control-sin-barra-de-juegos",
-        "apariencia.sin-transparencias",
         "apariencia.oscuro-windows",
         "apariencia.oscuro-aplicaciones",
-        "barra.sin-vista-de-tareas",
-        "barra.inicio-sin-sugerencias",
-        "barra.finalizar-tarea",
-        "barra.busqueda-icono",
-        "barra.a-la-izquierda",
         "archivos.sin-inicio",
         "archivos.sin-galeria",
         "archivos.ocultos",
         "archivos.extensiones",
         "archivos.este-equipo",
+        "barra.sin-vista-de-tareas",
+        "barra.finalizar-tarea",
+        "barra.busqueda-icono",
+        "barra.a-la-izquierda",
+        "barra.inicio-sin-sugerencias",
+        "apariencia.sin-transparencias",
         "privacidad.voz",
         "privacidad.sugerencias-personalizadas",
         "privacidad.publicidad",
@@ -2950,14 +2957,14 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-751ca6fd29635d9f",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
-          "reg-751ca6fd29635d9f",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -2971,19 +2978,19 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-icono",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-icono",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -3018,18 +3025,18 @@
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-f8ca846fba9f4910",
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34",
+          "reg-a5d43ce1f457b160",
+          "reg-751ca6fd29635d9f",
+          "reg-690b345894a58fc8",
           "reg-8ab34d60af0d8aba",
           "reg-bc7f093c39f64942",
           "reg-b507fed3b670e7dc",
           "reg-ca0fa49c76e6595c",
           "reg-95f9a7d5504107df",
-          "reg-a5d43ce1f457b160",
-          "reg-751ca6fd29635d9f",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8",
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9",
           "reg-529f85c03bff6292",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -3043,19 +3050,19 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-icono",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-icono",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -3103,6 +3110,104 @@
       ]
     },
     {
+      "caso": "tema-escritorio",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-1d9068da230966b9",
+          "reg-4ea60cdaabb79f34"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias"
+      ]
+    },
+    {
+      "caso": "tema-barra-sin-barra.busqueda-icono",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-a5d43ce1f457b160",
+          "reg-c808cf3656af00d9",
+          "reg-9f0649ad21b19c42",
+          "reg-690b345894a58fc8"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.a-la-izquierda",
+        "barra.busqueda-oculta",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas"
+      ]
+    },
+    {
+      "caso": "tema-barra-sin-barra.busqueda-oculta",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-a5d43ce1f457b160",
+          "reg-751ca6fd29635d9f",
+          "reg-9f0649ad21b19c42",
+          "reg-690b345894a58fc8"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "barra.a-la-izquierda",
+        "barra.busqueda-icono",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas"
+      ]
+    },
+    {
       "caso": "tema-archivos",
       "entorno": {
         "arquitectura": "x64",
@@ -3139,79 +3244,7 @@
       ]
     },
     {
-      "caso": "tema-barra-sin-barra.busqueda-icono",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-a5d43ce1f457b160",
-          "reg-c808cf3656af00d9",
-          "reg-9f0649ad21b19c42",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.a-la-izquierda",
-        "barra.busqueda-oculta",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas"
-      ]
-    },
-    {
-      "caso": "tema-barra-sin-barra.busqueda-oculta",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-a5d43ce1f457b160",
-          "reg-751ca6fd29635d9f",
-          "reg-9f0649ad21b19c42",
-          "reg-4ea60cdaabb79f34",
-          "reg-690b345894a58fc8"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "barra.a-la-izquierda",
-        "barra.busqueda-icono",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas"
-      ]
-    },
-    {
-      "caso": "tema-apariencia",
+      "caso": "tema-modo-oscuro",
       "entorno": {
         "arquitectura": "x64",
         "build": 26100,
@@ -3231,15 +3264,13 @@
         "arrastrados": [],
         "orden": [
           "reg-5b2f19fafab8081a",
-          "reg-85dc7e1b8cc9d506",
-          "reg-1d9068da230966b9"
+          "reg-85dc7e1b8cc9d506"
         ]
       },
       "hallazgo": "T-007",
       "seleccion": [
         "apariencia.oscuro-aplicaciones",
-        "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias"
+        "apariencia.oscuro-windows"
       ]
     },
     {
@@ -3302,20 +3333,20 @@
         "privacidad.publicidad",
         "privacidad.sugerencias-personalizadas",
         "privacidad.voz",
+        "apariencia.sin-transparencias",
+        "barra.inicio-sin-sugerencias",
+        "barra.a-la-izquierda",
+        "barra.busqueda-icono",
+        "barra.busqueda-oculta",
+        "barra.finalizar-tarea",
+        "barra.sin-vista-de-tareas",
         "archivos.este-equipo",
         "archivos.extensiones",
         "archivos.ocultos",
         "archivos.sin-galeria",
         "archivos.sin-inicio",
-        "barra.a-la-izquierda",
-        "barra.busqueda-icono",
-        "barra.busqueda-oculta",
-        "barra.finalizar-tarea",
-        "barra.inicio-sin-sugerencias",
-        "barra.sin-vista-de-tareas",
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
-        "apariencia.sin-transparencias",
         "uso.control-sin-barra-de-juegos",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"

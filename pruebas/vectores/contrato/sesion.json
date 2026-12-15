@@ -2493,6 +2493,135 @@
         }
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "copilot"
+      ],
+      "caso": "otro-proceso-no-ve-lo-aplicado-y-frena",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "PROTEGIDO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "error": {
+              "codigo": "ERROR_INTERNO"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "privada"
+      },
+      "hallazgo": "T-010/M2-01",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "copilot"
+      ],
+      "caso": "otro-proceso-no-puede-confirmar-lo-aplicado-y-frena",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "error": {
+              "codigo": "ERROR_INTERNO"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          {
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "resultado": "fallido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "sin_independiente"
+      },
+      "hallazgo": "T-010/M2-01",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     }
   ],
   "formato": "vectores-contrato",

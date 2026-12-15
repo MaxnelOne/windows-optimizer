@@ -211,11 +211,92 @@ def medir(clon, lectores):
     return archivos, ops, resueltas, sin
 
 
+# --- estimación de T-011: qué aplica y a qué grupo iría ---------------------------------------------
+
+# Sobre `clave\nombre` en minúscula; gana la primera que coincide. Es una estimación por el nombre de la clave, no una
+# lectura de qué hace cada valor.
+NO_APLICA = [
+    ('programa de otro fabricante u Office', r'google|brave|mozilla|piriform|nvidia|visualstudio|vscode|\\office\\|adobe|bluestacks|osu!|vgc\.exe|valorant|\\image file execution options\\(?!sihost)'),
+    ('servicio o controlador (versión 0.2)', r'^system\\(currentcontrolset|controlset001)\\services\\'),
+    ('menú contextual o asociación de archivos', r'commandstore|\\fileexts|\\foldertypes|fileassociations|^software\\classes|autoplayhandlers|\\openwith'),
+    ('solo Windows 10 o ya retirado', r'cortana|feeds|newsandinterests|peopleband|\\people|moviemaker|internet explorer|microsoftedge\\|mycomputer|hotspots|homegroup|handwritingerror|flyoutmenu|timeline|live tiles|tiledatamodel|ttlautodownload|removaltools|\\fax|windowsinkworkspace|wtds\\featureflags'),
+    ('datos o marca del equipo, no un ajuste', r'oeminformation|labconfig|\\oobe|\\run\\|capabilityaccessmanager.*lastused|\\mru|recentdocs|\\runmru|typedurls|typedpaths|policystate|featuremanagement'),
+]
+GRUPOS = [
+    ('Edge', r'\\edge(update)?(\\|$)|edgeui'),
+    ('Copilot, Recall e IA', r'copilot|windowsai|recall|\\paint|aifabric|generativeai'),
+    ('Microsoft Defender y seguridad de Windows', r'defender|antimalware|smartscreen|deviceguard|\\mrt|apphvsi|wtds|securityhealth|lsa\\runasppl'),
+    ('Windows Update y controladores', r'windowsupdate|driversearching|deliveryoptimization|reservemanager|device metadata|\\mobility|uscheduler|osupgrade|previewbuilds|currentversion\\store|windowsstore'),
+    ('Búsqueda', r'windows search|\\search(\\|settings)|bingsearch|search'),
+    ('Widgets', r'\\dsh|taskbarda|widget'),
+    ('Barra de tareas', r'taskbar|taskband|showtaskview|chat|taskmgr'),
+    ('Menú Inicio', r'\\start|start_|startmenu|startlayout|hiderecom|showrecent|showfrequent|nostart'),
+    ('Barra de juegos y grabación', r'gamedvr|gamebar|gameconfigstore|\\xbox'),
+    ('Juegos y rendimiento', r'systemprofile|graphicsdrivers|prioritycontrol|memory management|session manager|crashcontrol|directx'),
+    ('Energía', r'\\power|hiberboot|hibernat'),
+    ('Permisos de las aplicaciones', r'capabilityaccessmanager|appprivacy|deviceaccess|voiceactivation|appcontainer|globaluserdisabled|backgroundaccess'),
+    ('Sincronización y cuenta', r'settingsync|\\cdp|crossdevice|clipboard|onedrive|noconnecteduser'),
+    ('Sugerencias y publicidad', r'contentdeliverymanager|cloudcontent|advertisinginfo|tailoredexperiences|userprofileengagement|subscribedcontent'),
+    ('Diagnóstico y telemetría', r'datacollection|telemetry|diagtrack|appcompat|siuf|windows error reporting|diagnos|ceip|sqmclient|\\wmi\\|messaging|toasts|publishuseractivities|activityfeed|uploaduseractivities'),
+    ('Ubicación y sensores', r'location|sensor|\\maps'),
+    ('Voz y escritura', r'inputpersonalization|\\input\\|tablettip|speech|\\tipc|textinput|tabletpc|personalizationsettings|spelling|autocorrect'),
+    ('Notificaciones', r'notification|immersiveshell'),
+    ('Accesibilidad', r'accessibility|narrator|ease of access|magnif'),
+    ('Mouse y teclado', r'control panel\\(mouse|keyboard|cursors)|keyboard layout|\\mouse|precisiontouchpad'),
+    ('Colores y fondo', r'\\themes|\\dwm|\\accent|\\personalization|wallpaper|lighting'),
+    ('Pantalla de bloqueo e inicio de sesión', r'lockscreen|logonui|\\winlogon|policies\\system|windows\\system'),
+    ('Espacio de almacenamiento', r'storagesense'),
+    ('Red', r'dnsclient|tcpip|wcmsvc|\\wifi|internet settings|networkconnect|lanman|\\wcn|schannel|llmnr'),
+    ('Impresoras y asistencia remota', r'printer|\\print\\|assistance|terminal server'),
+    ('Reproductor multimedia y sonido', r'mediaplayer|multimedia\\audio|\\sound|beep'),
+    ('Escritorio y ventanas', r'control panel\\desktop|hidedesktopicons|\\serialize|menushowdelay|snap|multitasking'),
+    ('Explorador de archivos', r'\\explorer|shell extensions|cabinetstate|\\attachments|autorun'),
+    ('Configuración y panel de control', r'control panel|controlpanel|settingspagevisibility'),
+]
+
+
+def grupo(o):
+    """('aplica', grupo) o ('no', motivo)."""
+    texto = f'{o.clave}\\{o.nombre}'
+    for motivo, patron in NO_APLICA:
+        if re.search(patron, texto):
+            return 'no', motivo
+    return 'aplica', next((g for g, patron in GRUPOS if re.search(patron, texto)), 'Sin clasificar')
+
+
+def estimar(todo):
+    """Tablas en markdown: por fuente, por motivo y por grupo. Solo valores de HKCU y HKLM."""
+    fuentes_de = collections.defaultdict(set)
+    for i, ops in todo.items():
+        for o in ops:
+            if o.colmena in ('HKCU', 'HKLM') and o.nombre is not None:
+                fuentes_de[o].add(i)
+    destino = {o: ('no', 'limpieza de historiales') if f == {'bleachbit'} else grupo(o) for o, f in fuentes_de.items()}
+    print('\n| Fuente | Valores HKCU y HKLM | Aplicarían | De esos, en 2 o más fuentes |\n|---|--:|--:|--:|')
+    for i in todo:
+        mios = [o for o, f in fuentes_de.items() if i in f]
+        sirven = [o for o in mios if destino[o][0] == 'aplica']
+        print(f'| {i} | {len(mios)} | {len(sirven)} | {sum(len(fuentes_de[o]) >= 2 for o in sirven)} |')
+    sirven = [o for o in fuentes_de if destino[o][0] == 'aplica']
+    print(f'| **Distintos en total** | {len(fuentes_de)} | {len(sirven)} | {sum(len(fuentes_de[o]) >= 2 for o in sirven)} |')
+    print('\n| No aplicaría porque | Valores |\n|---|--:|')
+    for motivo, n in collections.Counter(d[1] for d in destino.values() if d[0] == 'no').most_common():
+        print(f'| {motivo} | {n} |')
+    print('\n| Grupo | Valores | En 2 o más fuentes | Fuentes |\n|---|--:|--:|--:|')
+    por_grupo = collections.defaultdict(list)
+    for o in sirven:
+        por_grupo[destino[o][1]].append(o)
+    for g, ops in sorted(por_grupo.items(), key=lambda x: (-len(x[1]), x[0])):
+        print(f'| {g} | {len(ops)} | {sum(len(fuentes_de[o]) >= 2 for o in ops)} | {len(set().union(*(fuentes_de[o] for o in ops)))} |')
+    return [o for o in por_grupo.get('Sin clasificar', [])]
+
+
 def main(argv):
     sys.stdout.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description='Estimación de cambios de registro por fuente.')
     p.add_argument('--destino', default=fuentes.DESTINO)
     p.add_argument('--cruce', nargs='+', metavar='ID', help='fuentes a comparar (HKCU, solo valores)')
+    p.add_argument('--grupos', action='store_true', help='estimación de T-011: qué aplica a Windows 11 Pro x64 y en qué grupo iría')
     a = p.parse_args(argv)
     lock = canonico.leer(fuentes.LOCK)[0]['fuentes']
     todo = {}
@@ -240,6 +321,8 @@ def main(argv):
         comunes = collections.Counter(o for i in a.cruce for o in hkcu[i])
         print(f'Cruce de {", ".join(a.cruce)}: {len(comunes)} valores HKCU distintos; ' +
               '; '.join(f'en {n} o más: {sum(v >= n for v in comunes.values())}' for n in range(2, len(a.cruce) + 1)))
+    if a.grupos:
+        estimar(todo)
     return 0
 
 

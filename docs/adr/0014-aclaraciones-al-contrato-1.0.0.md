@@ -1,6 +1,6 @@
 # 0014. Aclaraciones al contrato 1.0.0
 
-Estado: propuesto (T-007). Cierra los puntos 2 a 9 de "Para tareas posteriores" de `docs/revisiones/T-004.md`.
+Estado: aceptado (T-007; OK del usuario el 2026-12-15, P-21). Cierra los puntos 2 a 9 de "Para tareas posteriores" de `docs/revisiones/T-004.md`.
 
 ## Contexto
 La comprobación final de T-004 aprobó el contrato y dejó puntos en los que dos motores podían hacer cosas

@@ -32,6 +32,8 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `interrupcion.json` | interrupcion | `[resultado guardado, detección actual]` por entrada | resultado al cerrar |
 | `apertura.json` | apertura | `manifiesto` y `contenido` de los archivos, o la versión de un respaldo | `usar` o `rechazar` |
 | `carpetas.json` | carpeta | qué hay en una carpeta de la raíz al abrir: `respaldo` (`entero` o `ilegible`) y `temporal` (`entero`, `cortado` o `ilegible`); sin el campo, el archivo no está en la lista de la carpeta. En lugar de cómo está, puede traer `{texto}`: el motor tiene que clasificarlo. `listable: false`: no se pudo listar. `estado` del respaldo o, si falta, del temporal; `reserva` y `otros` archivos | la `accion` y qué se `borra` antes de terminar: `cerrar` la sesión, `recuperar_y_cerrar` o `recuperar_y_usar` desde el temporal, `usar`, `saltear` con aviso o `borrar_carpeta` |
+| `vista-registro.json` | vista | `registro` es lo que lee el motor y `registro_independiente`, lo que lee otro proceso (si falta, lo mismo); `fallas_independiente` y `simulacion` | la `accion` al abrir (`seguir`, `bloquear` o `avisar`) y los átomos que `difieren` o quedaron `sin_comparar` |
+| `arbol.json` | arbol | `marcadas`, `entorno`, `opciones`, `detecciones`; opcional `toca`, el nodo que se marca o desmarca; `agrupacion` está en el archivo | sin `toca`, el árbol que se muestra; con `toca`, las `marcadas` que quedan, las `desmarcadas` por excluirse, las que hay que `elegir` a mano y el orden del `plan` |
 | `raiz-respaldos.json` | raiz | propiedades de la carpeta encontrada | `crear`, `usar` o `rechazar` |
 
 **Leerlos desde PowerShell.** El nombre `""` es el valor predeterminado de una clave, y `ConvertFrom-Json` no
@@ -45,6 +47,10 @@ clave empieza con `HKLM`, `HKLM(32)` (vista de 32 bits) o `HKU\<sid>`; las clave
 aunque no se escriban. Si no hay ninguna clave de un `HKU\<sid>`, esa colmena no está cargada. `fallas`
 marca una clave `ilegible` (no se puede leer), `ilegible_al_releer` (deja de poder leerse después de
 escribirla) o que `no_conserva` lo escrito sin dar error.
+Para la lectura de otro proceso (ADR 0016), una clave `privada` es una en la que lo que escribe el motor lo ve solo él, y
+`sin_independiente`, una que esa lectura no puede comparar. `fallas_al_revertir` (en `reversion_varias`) vale desde que
+termina de aplicar, y `cambios_antes_de` es lo que otro programa toca antes de revertir la posición `en`; borrar
+`HKU\<sid>` es descargar esa colmena.
 
 `falla_respaldo` dice cuándo no se puede guardar el respaldo (P-17, D-10): `preparar` (en `sesion`) o
 `inicio` (en `reversion_varias`), antes de empezar; o `{"en": posición, "reserva": sí o no}`, al anotar ese

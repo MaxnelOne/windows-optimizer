@@ -7,7 +7,7 @@
       ],
       "id": "apariencia.oscuro-aplicaciones",
       "recomendacion": "opcional",
-      "tema": "apariencia"
+      "tema": "modo-oscuro"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -16,7 +16,7 @@
       ],
       "id": "apariencia.oscuro-windows",
       "recomendacion": "opcional",
-      "tema": "apariencia"
+      "tema": "modo-oscuro"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -25,7 +25,7 @@
       ],
       "id": "apariencia.sin-transparencias",
       "recomendacion": "opcional",
-      "tema": "apariencia"
+      "tema": "escritorio"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -115,7 +115,7 @@
       ],
       "id": "barra.inicio-sin-sugerencias",
       "recomendacion": "opcional",
-      "tema": "barra"
+      "tema": "escritorio"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -215,23 +215,30 @@
   "temas": [
     {
       "id": "privacidad",
-      "orden": 10
+      "orden": 100
     },
     {
-      "id": "archivos",
-      "orden": 20
+      "id": "escritorio",
+      "orden": 200
     },
     {
       "id": "barra",
-      "orden": 30
+      "orden": 210,
+      "padre": "escritorio"
     },
     {
-      "id": "apariencia",
-      "orden": 40
+      "id": "archivos",
+      "orden": 220,
+      "padre": "escritorio"
+    },
+    {
+      "id": "modo-oscuro",
+      "orden": 230,
+      "padre": "escritorio"
     },
     {
       "id": "uso",
-      "orden": 50
+      "orden": 300
     }
   ],
   "version_esquema": "1.0.0"
