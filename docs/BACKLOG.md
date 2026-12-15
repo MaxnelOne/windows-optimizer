@@ -47,6 +47,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | Id | Tema | Cuándo |
 |---|---|---|
 | X-01 | Claves que Windows no deja leer ni a un administrador (por ejemplo, de Defender). Por ahora se omiten y se listan con su causa. Pista a probar en la VM: abrirlas con el privilegio de copia de seguridad. | Al final, por decisión del usuario (2026-12-15) |
+| X-02 | Revisar las opciones descartadas por contradictorias, sin efecto o dañinas (P-24). Hoy están en `fuentes/COBERTURA.md` y `fuentes/decisiones/`. | Después de la versión 1.0 de PowerShell, o antes si aparece evidencia nueva |
 
 ## Decisiones del usuario
 
@@ -70,6 +71,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-21 | Un respaldo dañado se avisa y no frena el programa, salvo que sea el que se quiere revertir. Quedan aprobados los ADR 0014 y 0015. | 2026-12-15 |
 | P-22 | Se mantienen los 5 ajustes que Microsoft no documenta y que están en las tres fuentes. | 2026-12-15 |
 | P-23 | **Solo se confía en archivos creados por el proyecto.** Nunca se usa ni se distribuye un archivo `hosts` (ni otro archivo listo para usar) de una fuente; si hace falta uno, se crea propio. Se borraron las tres copias que marcaba Defender. | 2026-12-15 |
+| P-24 | Las opciones contradictorias, sin efecto o dañinas se descartan **con su motivo anotado** y quedan en una lista para revisarlas más adelante. Ninguna se descarta sin registro. | 2026-12-15 |
 | P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
 | P-16 | **Los enlaces de registro se respaldan como enlaces y se recrean al revertir** (destino, bytes originales y permisos), así que la opción es reversible. Nunca se sigue el enlace: no se lee ni se borra nada del destino como si fuera propio. Solo si el ensayo en la VM muestra que Windows no deja recrear cierto tipo de enlace, ese caso se trata como irreversible (P-10). Reemplaza la versión anterior, que los daba por irreversibles. | 2026-12-15 |
 | P-17 | **Primero se respalda todo, después se cambia.** Antes de tocar nada: se lee el estado previo de todos los cambios elegidos, se calcula el espacio necesario y se comprueba que alcance con margen para todo el proceso, se escribe el respaldo completo y se relee. Si algo de eso falla, se avisa la causa y no se cambia nada hasta resolverla. | 2026-12-15 |
