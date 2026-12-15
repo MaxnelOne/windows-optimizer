@@ -257,7 +257,14 @@ function Show-Inicio($App) {
     if ($s.UsuarioDestino) { Write-Texto $App 'ui.inicio.usuario' @{ usuario = $s.UsuarioDestino.nombre } 'DarkGray' } else { Write-Texto $App 'ui.inicio.sin_usuario' @{} 'Yellow' }
     if ($e.administracion.dominio -or $e.administracion.mdm) { Write-Texto $App 'ui.inicio.administrado' @{} 'Yellow' }
     foreach ($a in $App.Sesion.Avisos) { Write-Aviso $App $a }
-    foreach ($r in $App.Sesion.Cerrados) { Write-Texto $App 'ui.inicio.interrumpida' @{ fecha = (Format-Fecha $r.Doc.creado_utc); tecla = (Get-Texto $t 'ui.tecla.revertir') } 'Yellow' }
+    foreach ($r in $App.Sesion.Cerrados) {
+        Write-Texto $App 'ui.inicio.interrumpida' @{ fecha = (Format-Fecha $r.Doc.creado_utc); tecla = (Get-Texto $t 'ui.tecla.revertir') } 'Yellow'
+        foreach ($x in $r.Doc.entradas) {
+            if (-not (Test-Revertible $x)) { continue }
+            $m = Get-Texto $t 'ui.estado.aplicado'; if ($x.error) { $m = Format-Error $App $x.error $x }
+            Write-Texto $App 'ui.resultado.problema' @{ titulo = (Format-Titulo $App $x.id_atomo); motivo = $m } '' 2
+        }
+    }
     if ($App.Sesion.Bloqueo) { Write-Aviso $App $App.Sesion.Bloqueo 'Red' }
     if ($App.Deshechos.Count) { Write-Texto $App 'ui.inicio.deshechos' @{ n = $App.Deshechos.Count } 'Yellow' }
 }
