@@ -2,7 +2,7 @@
 
 No es asesoramiento legal. Fundamento en [`analisis.md`](analisis.md); datos legibles por máquina en [`fuentes.json`](fuentes.json) (campo `permitido_tomar` de cada fuente).
 
-Decisiones del usuario que aplican estas reglas (BACKLOG, "Decisiones del usuario"): código **GPL-3.0-or-later**, nunca cerrado ni comercial (P-04); catálogo de hechos **CC0**, sin exigir atribución (P-08); **ningún código ni texto se copia literal de una fuente** (P-08, RF-13); HoneCtrl y tiny11builder entran, como mucho, como fuentes de hechos (P-05, P-06); no se pide permiso a nadie (P-06); se publica desde Argentina (P-07).
+Decisiones del usuario que aplican estas reglas (BACKLOG, "Decisiones del usuario"): código **GPL-3.0-or-later**, nunca cerrado ni comercial (P-04); catálogo de hechos **CC0**, sin exigir atribución (P-08); **ningún código ni texto se copia literal de una fuente** (P-08, RF-13); tiny11builder entra solo como fuente de hechos (P-06); HoneCtrl está excluido por completo (P-05); no se pide permiso a nadie (P-06); se publica desde Argentina (P-07).
 
 ## Qué se toma y qué no
 
@@ -12,7 +12,7 @@ Decisiones del usuario que aplican estas reglas (BACKLOG, "Decisiones del usuari
 | Nombre de un servicio y tipo de inicio | Textos: títulos, descripciones, advertencias, comentarios, traducciones o paráfrasis cercanas |
 | Ruta de una tarea programada y estado | Categorías, orden, agrupación, presets ("recomendado", "estricto"), niveles de riesgo |
 | Nombre de paquete appx, característica o capacidad | Binarios, tipografías, iconos, logos, fondos, marcas |
-| Ruta de archivo o carpeta que se borra o modifica | Archivos de configuración enteros o por bloques (`.reg`, `.cfg`, `.ini`, `.usf`, `.veg`, `.xml`, `.json`, `.yaml`) |
+| Ruta de archivo o carpeta que se borra o modifica | Archivos de configuración enteros o por bloques (`.reg`, `.cfg`, `.ini`, `.xml`, `.json`, `.yaml`) |
 | Herramienta de Windows invocada y sus parámetros, como datos | Listas de terceros (`winapp2.ini`, listas de dominios o `hosts`) |
 | Restricción de versión o edición observada en la fuente | |
 
@@ -81,7 +81,7 @@ Respaldo: [método `SetTcpipNetbios`](https://learn.microsoft.com/en-us/windows/
 
 **R7. Nada copiado en ningún lugar del repo.** No hay carpeta `codigo/<SPDX>/` ni fragmentos "separados por licencia". Vale para `catalogo/`, el motor, la GUI, las pruebas y sus datos de ejemplo.
 
-**R8. Hone (`honectrl`): veredicto `dudoso`, en espera.** La licencia del repo no restringe el uso de la información, pero los términos de hone.gg sí podrían (detalle en [`analisis.md`](analisis.md#3-hone-veredicto)). Hasta que el usuario resuelva: **no se extrae nada** y ningún átomo lleva `honectrl` en su procedencia, tampoco como fuente secundaria. Si se resuelve a favor, rige lo de tiny11builder (solo hechos; nunca `.cfg`, `.ini`, `.usf`, `.veg`, binarios ni textos).
+**R8. HoneCtrl (`honectrl`): excluido (P-05, decisión final).** No es fuente ni pista: no se lee, no se extrae y ningún átomo lo lleva en su procedencia, ni como única fuente ni como secundaria. Su entrada en `fuentes.json` (`activa: false`) es solo el registro de la auditoría; las fuentes activas son 14. Motivo en [`analisis.md`](analisis.md#3-honectrl-excluido).
 
 **R9. tiny11builder: solo hechos** (P-06). Sus comandos nunca entran como átomos `comando`; si hace falta código, se redacta según R6 con respaldo de Microsoft.
 
@@ -115,7 +115,7 @@ Si una página no documenta exactamente la clave o el valor (documenta la direct
 | Textos propios del catálogo (`atomo.*`, `tema.*`) | sí | CC0-1.0 |
 | Procedencia (ids, rutas, líneas, URLs) | sí | CC0-1.0 |
 | `codigo_copiado`, `texto_copiado` | **no** | — |
-| Hone (mientras esté en espera o si queda excluido) | **no** | — |
+| Cualquier cosa de una fuente `excluido` (R8) | **no** | — |
 | Motor, GUI, herramientas, pruebas y textos de interfaz (`ui.*`, `error.*`) | no son catálogo | GPL-3.0-or-later |
 
 Qué rompe el CC0:
@@ -123,8 +123,10 @@ Qué rompe el CC0:
 1. **Código o texto copiado**, aunque sea de una fuente MIT (exige su aviso) o de documentación CC BY (exige atribución). GPL, AGPL y BY-SA además imponen copyleft.
 2. **Traducir o parafrasear de cerca** una descripción: es una obra derivada.
 3. **Replicar la selección o la organización** de una fuente: sus categorías, su orden o sus presets.
-4. **Extracción sustancial de una sola fuente.** Aunque cada dato sea un hecho, tomar casi todas las opciones de una colección puede alcanzar su derecho de compilación o, en la UE, el derecho sobre bases de datos. CC0 solo renuncia a derechos **propios**: [no despeja los de terceros](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en). El plan de extraer las 15 fuentes completas (etapa 4) hace que este riesgo exista por diseño; mezclar fuentes, respaldar en Microsoft y organizar con criterio propio lo reduce.
+4. **Extracción sustancial de una sola fuente.** Aunque cada dato sea un hecho, tomar casi todas las opciones de una colección puede alcanzar su derecho de compilación o, en la UE, el derecho sobre bases de datos. CC0 solo renuncia a derechos **propios**: [no despeja los de terceros](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en). El plan de extraer las 14 fuentes completas (etapa 4) hace que este riesgo exista por diseño; mezclar fuentes, respaldar en Microsoft y organizar con criterio propio lo reduce.
 5. **Aportes de terceros sin CC0.** Quien contribuya al catálogo tiene que aceptar publicarlo como CC0.
+
+Los textos de interfaz (`ui.*`, `error.*`) van en GPL-3.0-or-later porque son parte del programa (criterio confirmado por la orquestadora).
 
 CC0 tampoco cubre marcas ni patentes, ni da garantías.
 
