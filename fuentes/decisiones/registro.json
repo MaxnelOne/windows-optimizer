@@ -794,6 +794,90 @@
           "ruta": "Software\\Policies\\Microsoft\\Windows\\OneDrive"
         }
       ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "Value",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\bluetoothSync"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "Value",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\LooselyCoupled"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Value",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Value",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation"
+        }
+      ]
+    },
+    {
+      "motivo": "otra_tanda",
+      "nota": "Apaga la ubicación de todo el equipo, no solo la de las aplicaciones: se decide con Ubicación y sensores.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Value",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Input\\TIPC"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Input\\TIPC"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "PreventHandwritingDataSharing",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\TabletPC"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowInputPersonalization",
+          "ruta": "Software\\Policies\\Microsoft\\InputPersonalization"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "RestrictImplicitInkCollection",
+          "ruta": "Software\\Policies\\Microsoft\\InputPersonalization"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "RestrictImplicitTextCollection",
+          "ruta": "Software\\Policies\\Microsoft\\InputPersonalization"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_saber",
+      "nota": "La plantilla es de la herramienta Recortes de Windows Vista, y no dice si alcanza a la aplicación actual.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableSnippingTool",
+          "ruta": "Software\\Policies\\Microsoft\\TabletPC"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -822,7 +906,10 @@
     "Explorador de archivos",
     "Menú Inicio",
     "Barra de tareas",
-    "Sincronización y cuenta"
+    "Sincronización y cuenta",
+    "Permisos de las aplicaciones",
+    "Voz y escritura",
+    "Microsoft Defender y seguridad de Windows"
   ],
   "incluir": [
     {
@@ -4423,7 +4510,470 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments",
+      "textos": {
+        "descripcion": "Ninguna aplicación de la tienda puede leer ni agregar citas.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no vean tu calendario"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks",
+      "textos": {
+        "descripcion": "Ninguna aplicación de la tienda puede leer tu lista de tareas.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no vean tus tareas"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation",
+      "textos": {
+        "descripcion": "Tu nombre, tu foto y otros datos de la cuenta no se comparten con las aplicaciones de la tienda.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no vean los datos de tu cuenta"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat",
+      "textos": {
+        "descripcion": "Ninguna aplicación de la tienda puede leer ni mandar SMS.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no lean tus mensajes"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary",
+      "textos": {
+        "descripcion": "Las aplicaciones de la tienda no pueden recorrer esa carpeta por su cuenta.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no entren a Documentos"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary",
+      "textos": {
+        "descripcion": "Las aplicaciones de la tienda no pueden recorrer esa carpeta por su cuenta.",
+        "riesgo": "La aplicación Fotos y otras parecidas pueden dejar de mostrar tus imágenes.",
+        "titulo": "Que las aplicaciones no entren a Imágenes"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary",
+      "textos": {
+        "descripcion": "Las aplicaciones de la tienda no pueden recorrer esa carpeta por su cuenta.",
+        "riesgo": "Los reproductores de la tienda pueden dejar de mostrar tus videos.",
+        "titulo": "Que las aplicaciones no entren a Videos"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess",
+      "textos": {
+        "descripcion": "Ninguna aplicación de la tienda puede recorrer el disco completo.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no entren a todos tus archivos"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+      "textos": {
+        "descripcion": "Niega la ubicación a las aplicaciones de tu cuenta.",
+        "riesgo": "Mapas, clima y otras aplicaciones no van a saber dónde estás.",
+        "titulo": "Que las aplicaciones no sepan dónde estás"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity",
+      "textos": {
+        "descripcion": "Niega el acceso a lo que registran los sensores de movimiento.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no vean tus datos de movimiento"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios",
+      "textos": {
+        "descripcion": "Ninguna aplicación de la tienda puede prender o apagar las conexiones inalámbricas.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que las aplicaciones no manejen Bluetooth ni wifi"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Value",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics",
+      "textos": {
+        "descripcion": "Ninguna aplicación de la tienda puede consultar qué otras están abiertas.",
+        "riesgo": "Las aplicaciones que lo necesiten pierden esa función hasta que les devuelvas el permiso en Configuración.",
+        "titulo": "Que una aplicación no vea datos de las otras"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "GlobalUserDisabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+      "textos": {
+        "descripcion": "No trabajan mientras no las estás usando. Es el ajuste que Windows 10 mostraba en Configuración.",
+        "riesgo": "Correo, alarmas y mensajes de aplicaciones de la tienda pueden no avisarte.",
+        "titulo": "Aplicaciones de la tienda sin segundo plano"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LetAppsActivateWithVoice",
+          "referencia": "AppPrivacy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Privacy/LetAppsActivateWithVoice",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "LetAppsActivateWithVoice",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+      "textos": {
+        "descripcion": "Ninguna aplicación queda escuchando una palabra para abrirse. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los asistentes de voz solo responden si los abrís vos.",
+        "titulo": "Que las aplicaciones no se activen con tu voz"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LetAppsSyncWithDevices",
+          "referencia": "AppPrivacy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Privacy/LetAppsSyncWithDevices",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "LetAppsSyncWithDevices",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+      "textos": {
+        "descripcion": "No pueden intercambiar datos con aparatos inalámbricos que no emparejaste. Vale para todas las cuentas del equipo.",
+        "titulo": "Que las aplicaciones no hablen con dispositivos cercanos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "InsightsEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Input\\Settings",
+      "textos": {
+        "descripcion": "Windows no cuenta cuántas palabras te completó o corrigió.",
+        "titulo": "Sin estadísticas de escritura"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "InternetManagement_RestrictCommunication_2",
+          "referencia": "ICM.admx",
+          "respalda": "relacionado",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "PreventHandwritingDataSharing",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\TabletPC",
+      "textos": {
+        "descripcion": "Los trazos que dibujás con el lápiz no se mandan a Microsoft. Vale para todas las cuentas del equipo.",
+        "titulo": "No compartir muestras de escritura a mano"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowSpeechModelUpdate",
+          "referencia": "Speech.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AllowSpeechModelUpdate",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Speech",
+      "textos": {
+        "descripcion": "Windows se queda con los que ya tiene para reconocer y leer en voz alta. Vale para todas las cuentas del equipo.",
+        "riesgo": "El dictado y la lectura en voz alta no mejoran con el tiempo.",
+        "titulo": "No bajar modelos de voz nuevos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableAutocorrection",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+      "textos": {
+        "descripcion": "Windows no cambia por su cuenta lo que escribís.",
+        "titulo": "Sin autocorrección"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableSpellchecking",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+      "textos": {
+        "descripcion": "Windows no subraya las palabras que no conoce. Word y los navegadores tienen su propio corrector.",
+        "titulo": "Sin marcar los errores de ortografía"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableTextPrediction",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+      "textos": {
+        "descripcion": "El teclado táctil no sugiere palabras mientras escribís.",
+        "titulo": "No proponer palabras"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnablePredictionSpaceInsertion",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+      "textos": {
+        "descripcion": "El teclado táctil no agrega el espacio al elegir una palabra.",
+        "titulo": "No agregar un espacio tras la sugerencia"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableDoubleTapSpace",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+      "textos": {
+        "descripcion": "Tocar dos veces la barra espaciadora escribe dos espacios.",
+        "titulo": "No poner punto con dos espacios"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ExploitGuard_EnableNetworkProtection",
+          "referencia": "WindowsDefender.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableNetworkProtection",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
+      "textos": {
+        "descripcion": "Defender corta la conexión a sitios con estafas o programas dañinos, no solo en Edge. Necesita que Microsoft Defender sea tu antivirus. Vale para todas las cuentas del equipo.",
+        "riesgo": "Puede bloquear por error un sitio o programa que usás.",
+        "titulo": "Bloquear sitios peligrosos en todos los programas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "SignatureUpdate_UpdateOnStartup",
+          "referencia": "WindowsDefender.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_MicrosoftDefenderAntivirus/SignatureUpdate_UpdateOnStartup",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "UpdateOnStartUp",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+      "textos": {
+        "descripcion": "Defender revisa si hay novedades apenas empieza a funcionar, sin esperar a su horario. Vale para todas las cuentas del equipo.",
+        "titulo": "Buscar definiciones de virus al arrancar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
+  ],
+  "regla_seguridad": [
+    "Microsoft Defender y seguridad de Windows"
   ],
   "tipo": "registro"
 }

@@ -173,6 +173,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-04d87916a3839d15": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-04d87916a3839d15",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
     "reg-095c19f5c479fb2c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -292,6 +348,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-0c9fad9f33cb0fdf": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0c9fad9f33cb0fdf",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "InsightsEnabled",
+        "ruta": "Software\\Microsoft\\Input\\Settings",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-0d47678ed833c3e3": {
       "accion": "establecer_valor",
@@ -933,6 +1045,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-2070d93bc4f731e0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-2070d93bc4f731e0",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableSpellchecking",
+        "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-23cd5bc80a0c0065": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1048,6 +1216,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-2a69c174a747bd9f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-2a69c174a747bd9f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowSpeechModelUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Speech",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-2c6a1d0adb473681": {
       "accion": "establecer_valor",
@@ -1457,6 +1685,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 2
     },
+    "reg-3b90dca58b3c5d6f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-3b90dca58b3c5d6f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UpdateOnStartUp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-3d40cc8d4f8f554e": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1759,6 +2047,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-449a738275c3a6a9": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-449a738275c3a6a9",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "GlobalUserDisabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-461d671c04c48585": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -2021,6 +2365,118 @@
         "colmena": "HKCU",
         "nombre": "IsEnabled",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-4c5e1c835e344623": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-4c5e1c835e344623",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableTextPrediction",
+        "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-4cbc8a96d58bb53a": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-4cbc8a96d58bb53a",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnablePredictionSpaceInsertion",
+        "ruta": "Software\\Microsoft\\TabletTip\\1.7",
         "vista": "nativa"
       },
       "relaciones": {
@@ -2541,6 +2997,118 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-52dd2d2b6edfb3cc": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-52dd2d2b6edfb3cc",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    "reg-544486e6de5a0d85": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-544486e6de5a0d85",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
     },
     "reg-5a7f510b7842527a": {
       "accion": "establecer_valor",
@@ -3243,6 +3811,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-716ad1833b149e67": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-716ad1833b149e67",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
     },
     "reg-726eef72872d247f": {
       "accion": "establecer_valor",
@@ -4000,6 +4624,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-8554cc3cfc1ad42d": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-8554cc3cfc1ad42d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableNetworkProtection",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-85dc7e1b8cc9d506": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -4530,6 +5214,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-93de9b722cde5c2c": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-93de9b722cde5c2c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableDoubleTapSpace",
+        "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-942bcd37488e7347": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -4651,6 +5391,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-973780b34610d3e5": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-973780b34610d3e5",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
     },
     "reg-9aea14dce1eff7ba": {
       "accion": "establecer_valor",
@@ -5023,6 +5819,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-a3d5f68efd6fd78d": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-a3d5f68efd6fd78d",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
     },
     "reg-a588b26b125c5196": {
       "accion": "establecer_valor",
@@ -5442,6 +6294,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-b1777aade38b8879": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-b1777aade38b8879",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
     "reg-b507fed3b670e7dc": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -5674,6 +6582,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-b9d32afd44a2d3cb": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-b9d32afd44a2d3cb",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableAutocorrection",
+        "ruta": "Software\\Microsoft\\TabletTip\\1.7",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-bc7f093c39f64942": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -5841,6 +6805,182 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-c16131829ef0a630": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c16131829ef0a630",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PreventHandwritingDataSharing",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\TabletPC",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-c1e10343db3edf0a": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-c1e10343db3edf0a",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    "reg-c29c823c620a8f61": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-c29c823c620a8f61",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "LetAppsActivateWithVoice",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
     },
     "reg-c37bf0b45e93b2e4": {
       "accion": "establecer_valor",
@@ -7426,6 +8566,118 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-e64672df1f89951b": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-e64672df1f89951b",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    "reg-e6879862b9b10ba2": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-e6879862b9b10ba2",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
     "reg-e8bc44bba08580a3": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -7551,6 +8803,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-eac9e4d1a58a1e8b": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-eac9e4d1a58a1e8b",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
     },
     "reg-eecbff5df42cdfc3": {
       "accion": "establecer_valor",
@@ -8311,6 +9619,122 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-fdffca957f2a8d55": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-fdffca957f2a8d55",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Value",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "Deny"
+    },
+    "reg-fe95fd582fc9a96d": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-fe95fd582fc9a96d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "LetAppsSyncWithDevices",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
     }
   },
   "casos": [
@@ -8789,6 +10213,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-04d87916a3839d15",
+      "caso": "reg-04d87916a3839d15-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-04d87916a3839d15",
+      "caso": "reg-04d87916a3839d15-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-04d87916a3839d15",
+      "caso": "reg-04d87916a3839d15-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-04d87916a3839d15",
+      "caso": "reg-04d87916a3839d15-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-04d87916a3839d15",
+      "caso": "reg-04d87916a3839d15-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-095c19f5c479fb2c",
       "caso": "reg-095c19f5c479fb2c-otro-dato",
       "espera": {
@@ -9099,6 +10681,164 @@
           "DisableWindowsSettingSyncUserOverride": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-0c9fad9f33cb0fdf",
+      "caso": "reg-0c9fad9f33cb0fdf-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+            "InsightsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+          "InsightsEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-0c9fad9f33cb0fdf",
+      "caso": "reg-0c9fad9f33cb0fdf-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+            "InsightsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+          "InsightsEnabled": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-0c9fad9f33cb0fdf",
+      "caso": "reg-0c9fad9f33cb0fdf-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+            "InsightsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-0c9fad9f33cb0fdf",
+      "caso": "reg-0c9fad9f33cb0fdf-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+            "InsightsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-0c9fad9f33cb0fdf",
+      "caso": "reg-0c9fad9f33cb0fdf-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Input\\Settings": {
+          "InsightsEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
           }
         }
       },
@@ -10843,6 +12583,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-2070d93bc4f731e0",
+      "caso": "reg-2070d93bc4f731e0-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableSpellchecking": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableSpellchecking": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2070d93bc4f731e0",
+      "caso": "reg-2070d93bc4f731e0-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableSpellchecking": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableSpellchecking": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2070d93bc4f731e0",
+      "caso": "reg-2070d93bc4f731e0-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableSpellchecking": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2070d93bc4f731e0",
+      "caso": "reg-2070d93bc4f731e0-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableSpellchecking": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2070d93bc4f731e0",
+      "caso": "reg-2070d93bc4f731e0-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableSpellchecking": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-23cd5bc80a0c0065",
       "caso": "reg-23cd5bc80a0c0065-otro-dato",
       "espera": {
@@ -11153,6 +13051,164 @@
           "DisableCredentialsSettingSyncUserOverride": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2a69c174a747bd9f",
+      "caso": "reg-2a69c174a747bd9f-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+            "AllowSpeechModelUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+          "AllowSpeechModelUpdate": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2a69c174a747bd9f",
+      "caso": "reg-2a69c174a747bd9f-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+            "AllowSpeechModelUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+          "AllowSpeechModelUpdate": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2a69c174a747bd9f",
+      "caso": "reg-2a69c174a747bd9f-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+            "AllowSpeechModelUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Speech": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2a69c174a747bd9f",
+      "caso": "reg-2a69c174a747bd9f-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+            "AllowSpeechModelUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2a69c174a747bd9f",
+      "caso": "reg-2a69c174a747bd9f-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Speech": {
+          "AllowSpeechModelUpdate": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
           }
         }
       },
@@ -12265,6 +14321,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-3b90dca58b3c5d6f",
+      "caso": "reg-3b90dca58b3c5d6f-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "UpdateOnStartUp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+          "UpdateOnStartUp": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-3b90dca58b3c5d6f",
+      "caso": "reg-3b90dca58b3c5d6f-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "31000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "UpdateOnStartUp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+          "UpdateOnStartUp": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-3b90dca58b3c5d6f",
+      "caso": "reg-3b90dca58b3c5d6f-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "UpdateOnStartUp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-3b90dca58b3c5d6f",
+      "caso": "reg-3b90dca58b3c5d6f-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "UpdateOnStartUp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-3b90dca58b3c5d6f",
+      "caso": "reg-3b90dca58b3c5d6f-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+          "UpdateOnStartUp": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-3d40cc8d4f8f554e",
       "caso": "reg-3d40cc8d4f8f554e-otro-dato",
       "espera": {
@@ -13055,6 +15269,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-449a738275c3a6a9",
+      "caso": "reg-449a738275c3a6a9-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+            "GlobalUserDisabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+          "GlobalUserDisabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-449a738275c3a6a9",
+      "caso": "reg-449a738275c3a6a9-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "31000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+            "GlobalUserDisabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+          "GlobalUserDisabled": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-449a738275c3a6a9",
+      "caso": "reg-449a738275c3a6a9-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+            "GlobalUserDisabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-449a738275c3a6a9",
+      "caso": "reg-449a738275c3a6a9-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+            "GlobalUserDisabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-449a738275c3a6a9",
+      "caso": "reg-449a738275c3a6a9-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications": {
+          "GlobalUserDisabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-461d671c04c48585",
       "caso": "reg-461d671c04c48585-otro-dato",
       "espera": {
@@ -13837,6 +16209,322 @@
       "registro": {
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe": {
           "IsEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4c5e1c835e344623",
+      "caso": "reg-4c5e1c835e344623-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableTextPrediction": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableTextPrediction": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4c5e1c835e344623",
+      "caso": "reg-4c5e1c835e344623-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableTextPrediction": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableTextPrediction": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4c5e1c835e344623",
+      "caso": "reg-4c5e1c835e344623-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableTextPrediction": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4c5e1c835e344623",
+      "caso": "reg-4c5e1c835e344623-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableTextPrediction": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4c5e1c835e344623",
+      "caso": "reg-4c5e1c835e344623-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableTextPrediction": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4cbc8a96d58bb53a",
+      "caso": "reg-4cbc8a96d58bb53a-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnablePredictionSpaceInsertion": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnablePredictionSpaceInsertion": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4cbc8a96d58bb53a",
+      "caso": "reg-4cbc8a96d58bb53a-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnablePredictionSpaceInsertion": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnablePredictionSpaceInsertion": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4cbc8a96d58bb53a",
+      "caso": "reg-4cbc8a96d58bb53a-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnablePredictionSpaceInsertion": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4cbc8a96d58bb53a",
+      "caso": "reg-4cbc8a96d58bb53a-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnablePredictionSpaceInsertion": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-4cbc8a96d58bb53a",
+      "caso": "reg-4cbc8a96d58bb53a-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnablePredictionSpaceInsertion": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
           }
@@ -15103,6 +17791,322 @@
           "UseNexusForGameBarEnabled": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-52dd2d2b6edfb3cc",
+      "caso": "reg-52dd2d2b6edfb3cc-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-52dd2d2b6edfb3cc",
+      "caso": "reg-52dd2d2b6edfb3cc-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-52dd2d2b6edfb3cc",
+      "caso": "reg-52dd2d2b6edfb3cc-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-52dd2d2b6edfb3cc",
+      "caso": "reg-52dd2d2b6edfb3cc-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-52dd2d2b6edfb3cc",
+      "caso": "reg-52dd2d2b6edfb3cc-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-544486e6de5a0d85",
+      "caso": "reg-544486e6de5a0d85-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-544486e6de5a0d85",
+      "caso": "reg-544486e6de5a0d85-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-544486e6de5a0d85",
+      "caso": "reg-544486e6de5a0d85-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-544486e6de5a0d85",
+      "caso": "reg-544486e6de5a0d85-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-544486e6de5a0d85",
+      "caso": "reg-544486e6de5a0d85-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
           }
         }
       },
@@ -16999,6 +20003,164 @@
           "IsResumeAllowed": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-716ad1833b149e67",
+      "caso": "reg-716ad1833b149e67-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-716ad1833b149e67",
+      "caso": "reg-716ad1833b149e67-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-716ad1833b149e67",
+      "caso": "reg-716ad1833b149e67-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-716ad1833b149e67",
+      "caso": "reg-716ad1833b149e67-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-716ad1833b149e67",
+      "caso": "reg-716ad1833b149e67-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
           }
         }
       },
@@ -19059,6 +22221,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-8554cc3cfc1ad42d",
+      "caso": "reg-8554cc3cfc1ad42d-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+            "EnableNetworkProtection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+          "EnableNetworkProtection": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8554cc3cfc1ad42d",
+      "caso": "reg-8554cc3cfc1ad42d-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "31000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+            "EnableNetworkProtection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+          "EnableNetworkProtection": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8554cc3cfc1ad42d",
+      "caso": "reg-8554cc3cfc1ad42d-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+            "EnableNetworkProtection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8554cc3cfc1ad42d",
+      "caso": "reg-8554cc3cfc1ad42d-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+            "EnableNetworkProtection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8554cc3cfc1ad42d",
+      "caso": "reg-8554cc3cfc1ad42d-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection": {
+          "EnableNetworkProtection": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-85dc7e1b8cc9d506",
       "caso": "reg-85dc7e1b8cc9d506-otro-dato",
       "espera": {
@@ -20481,6 +23801,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-93de9b722cde5c2c",
+      "caso": "reg-93de9b722cde5c2c-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableDoubleTapSpace": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableDoubleTapSpace": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-93de9b722cde5c2c",
+      "caso": "reg-93de9b722cde5c2c-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableDoubleTapSpace": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableDoubleTapSpace": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-93de9b722cde5c2c",
+      "caso": "reg-93de9b722cde5c2c-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableDoubleTapSpace": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-93de9b722cde5c2c",
+      "caso": "reg-93de9b722cde5c2c-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableDoubleTapSpace": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-93de9b722cde5c2c",
+      "caso": "reg-93de9b722cde5c2c-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableDoubleTapSpace": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-942bcd37488e7347",
       "caso": "reg-942bcd37488e7347-otro-dato",
       "espera": {
@@ -20791,6 +24269,164 @@
           "System.IsPinnedToNameSpaceTree": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-973780b34610d3e5",
+      "caso": "reg-973780b34610d3e5-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-973780b34610d3e5",
+      "caso": "reg-973780b34610d3e5-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-973780b34610d3e5",
+      "caso": "reg-973780b34610d3e5-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-973780b34610d3e5",
+      "caso": "reg-973780b34610d3e5-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-973780b34610d3e5",
+      "caso": "reg-973780b34610d3e5-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
           }
         }
       },
@@ -21739,6 +25375,164 @@
           "DisableWidgetsBoard": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-a3d5f68efd6fd78d",
+      "caso": "reg-a3d5f68efd6fd78d-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-a3d5f68efd6fd78d",
+      "caso": "reg-a3d5f68efd6fd78d-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-a3d5f68efd6fd78d",
+      "caso": "reg-a3d5f68efd6fd78d-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-a3d5f68efd6fd78d",
+      "caso": "reg-a3d5f68efd6fd78d-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-a3d5f68efd6fd78d",
+      "caso": "reg-a3d5f68efd6fd78d-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
           }
         }
       },
@@ -22851,6 +26645,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-b1777aade38b8879",
+      "caso": "reg-b1777aade38b8879-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b1777aade38b8879",
+      "caso": "reg-b1777aade38b8879-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b1777aade38b8879",
+      "caso": "reg-b1777aade38b8879-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b1777aade38b8879",
+      "caso": "reg-b1777aade38b8879-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b1777aade38b8879",
+      "caso": "reg-b1777aade38b8879-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-b507fed3b670e7dc",
       "caso": "reg-b507fed3b670e7dc-otro-dato",
       "espera": {
@@ -23483,6 +27435,164 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-b9d32afd44a2d3cb",
+      "caso": "reg-b9d32afd44a2d3cb-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableAutocorrection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableAutocorrection": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b9d32afd44a2d3cb",
+      "caso": "reg-b9d32afd44a2d3cb-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "30000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "0",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableAutocorrection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableAutocorrection": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b9d32afd44a2d3cb",
+      "caso": "reg-b9d32afd44a2d3cb-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableAutocorrection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b9d32afd44a2d3cb",
+      "caso": "reg-b9d32afd44a2d3cb-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+            "EnableAutocorrection": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-b9d32afd44a2d3cb",
+      "caso": "reg-b9d32afd44a2d3cb-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\TabletTip\\1.7": {
+          "EnableAutocorrection": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-bc7f093c39f64942",
       "caso": "reg-bc7f093c39f64942-otro-dato",
       "espera": {
@@ -23951,6 +28061,480 @@
           "Start_TrackDocs": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c16131829ef0a630",
+      "caso": "reg-c16131829ef0a630-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+            "PreventHandwritingDataSharing": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+          "PreventHandwritingDataSharing": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c16131829ef0a630",
+      "caso": "reg-c16131829ef0a630-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "31000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+            "PreventHandwritingDataSharing": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+          "PreventHandwritingDataSharing": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c16131829ef0a630",
+      "caso": "reg-c16131829ef0a630-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+            "PreventHandwritingDataSharing": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c16131829ef0a630",
+      "caso": "reg-c16131829ef0a630-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+            "PreventHandwritingDataSharing": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c16131829ef0a630",
+      "caso": "reg-c16131829ef0a630-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC": {
+          "PreventHandwritingDataSharing": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c1e10343db3edf0a",
+      "caso": "reg-c1e10343db3edf0a-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c1e10343db3edf0a",
+      "caso": "reg-c1e10343db3edf0a-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c1e10343db3edf0a",
+      "caso": "reg-c1e10343db3edf0a-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c1e10343db3edf0a",
+      "caso": "reg-c1e10343db3edf0a-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c1e10343db3edf0a",
+      "caso": "reg-c1e10343db3edf0a-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c29c823c620a8f61",
+      "caso": "reg-c29c823c620a8f61-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsActivateWithVoice": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+          "LetAppsActivateWithVoice": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c29c823c620a8f61",
+      "caso": "reg-c29c823c620a8f61-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "32000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "2",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsActivateWithVoice": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+          "LetAppsActivateWithVoice": {
+            "tipo_dato": "REG_SZ",
+            "valor": "2"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c29c823c620a8f61",
+      "caso": "reg-c29c823c620a8f61-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsActivateWithVoice": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c29c823c620a8f61",
+      "caso": "reg-c29c823c620a8f61-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsActivateWithVoice": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-c29c823c620a8f61",
+      "caso": "reg-c29c823c620a8f61-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "02000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 2,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+          "LetAppsActivateWithVoice": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 2
           }
         }
       },
@@ -28223,6 +32807,322 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-e64672df1f89951b",
+      "caso": "reg-e64672df1f89951b-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e64672df1f89951b",
+      "caso": "reg-e64672df1f89951b-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e64672df1f89951b",
+      "caso": "reg-e64672df1f89951b-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e64672df1f89951b",
+      "caso": "reg-e64672df1f89951b-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e64672df1f89951b",
+      "caso": "reg-e64672df1f89951b-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e6879862b9b10ba2",
+      "caso": "reg-e6879862b9b10ba2-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e6879862b9b10ba2",
+      "caso": "reg-e6879862b9b10ba2-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e6879862b9b10ba2",
+      "caso": "reg-e6879862b9b10ba2-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e6879862b9b10ba2",
+      "caso": "reg-e6879862b9b10ba2-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-e6879862b9b10ba2",
+      "caso": "reg-e6879862b9b10ba2-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-e8bc44bba08580a3",
       "caso": "reg-e8bc44bba08580a3-otro-dato",
       "espera": {
@@ -28553,6 +33453,164 @@
           "DisableAIDataAnalysis": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-eac9e4d1a58a1e8b",
+      "caso": "reg-eac9e4d1a58a1e8b-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-eac9e4d1a58a1e8b",
+      "caso": "reg-eac9e4d1a58a1e8b-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-eac9e4d1a58a1e8b",
+      "caso": "reg-eac9e4d1a58a1e8b-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-eac9e4d1a58a1e8b",
+      "caso": "reg-eac9e4d1a58a1e8b-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-eac9e4d1a58a1e8b",
+      "caso": "reg-eac9e4d1a58a1e8b-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
           }
         }
       },
@@ -30607,6 +35665,322 @@
           "DisableWebBrowserSettingSyncUserOverride": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fdffca957f2a8d55",
+      "caso": "reg-fdffca957f2a8d55-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e00790031000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fdffca957f2a8d55",
+      "caso": "reg-fdffca957f2a8d55-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 2
+          },
+          "tipo_dato": "REG_EXPAND_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+          "Value": {
+            "tipo_dato": "REG_EXPAND_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fdffca957f2a8d55",
+      "caso": "reg-fdffca957f2a8d55-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fdffca957f2a8d55",
+      "caso": "reg-fdffca957f2a8d55-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+            "Value": {
+              "tipo_dato": "REG_SZ",
+              "valor": "Deny"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fdffca957f2a8d55",
+      "caso": "reg-fdffca957f2a8d55-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "440065006e0079000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "Deny",
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat": {
+          "Value": {
+            "tipo_dato": "REG_SZ",
+            "valor": "Deny"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fe95fd582fc9a96d",
+      "caso": "reg-fe95fd582fc9a96d-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsSyncWithDevices": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+          "LetAppsSyncWithDevices": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fe95fd582fc9a96d",
+      "caso": "reg-fe95fd582fc9a96d-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "32000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "2",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsSyncWithDevices": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+          "LetAppsSyncWithDevices": {
+            "tipo_dato": "REG_SZ",
+            "valor": "2"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fe95fd582fc9a96d",
+      "caso": "reg-fe95fd582fc9a96d-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsSyncWithDevices": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fe95fd582fc9a96d",
+      "caso": "reg-fe95fd582fc9a96d-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+            "LetAppsSyncWithDevices": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-fe95fd582fc9a96d",
+      "caso": "reg-fe95fd582fc9a96d-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "02000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 2,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppPrivacy": {
+          "LetAppsSyncWithDevices": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 2
           }
         }
       },
