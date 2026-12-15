@@ -50,29 +50,29 @@ El caso más simple que recorre todo el sistema. Incluye desde el inicio el pedi
 
 **Salida medible:** 100% de vectores en verde en PS 5.1 y 7; ida y vuelta aplicar → revertir deja el registro idéntico (diff vacío); 0 literales en la interfaz.
 
-### Etapa 2 · Rebanada vertical 2: registro HKLM y directivas
-Ejercita los cambios de todo el sistema, las claves de directiva y la elevación con otra cuenta (RF-05).
+### Alcance de la 1.0.0 (P-27)
+Solo **PowerShell, Windows 11 Pro x64 y español**. Cada etapa deja una versión que se puede usar, así que se puede frenar en cualquiera sin perder lo hecho. Orden de prioridad:
 
-### Etapa 2b · Primera versión utilizable (0.1), solo PowerShell
-Apenas cierra la etapa 2 se publica para uso propio una versión con lo que ya está probado: ajustes de registro, con respaldo y reversión.
-- A: extracción de átomos de registro de las 14 fuentes, agrupados en temas.
-- B: interfaz de consola completa para ese catálogo y el lanzador.
-- D: prueba de punta a punta en la VM con el catálogo completo de registro.
-- F: armado del paquete portable.
+### Etapa 2 · Versión 0.1: registro completo
+- A: extracción de registro (usuario, sistema y directivas) de las 14 fuentes, solo lo que sirve en Windows 11 Pro x64, ordenado según RF-17 a RF-19. Lo que es de otra edición o versión se anota y se deja para después.
+- B: consola desplegable, interruptor "Opciones avanzadas" y paquete portable.
+- R: una sola revisión, al final de la etapa.
 
-Los demás tipos se agregan después, en versiones 0.x.
+### Etapa 3 · Versiones 0.2 y 0.3: los demás tipos
+- 0.2: servicios y tareas programadas.
+- 0.3: aplicaciones preinstaladas, características de Windows y comandos que se puedan revertir. Los irreversibles van en "Opciones avanzadas".
 
-### Etapa 3 · Rebanadas por tipo
-Servicios, tareas programadas, appx, características y capacidades, archivos, hosts y firewall, y comandos opacos. Una rebanada por tipo, con el mismo patrón.
+### Etapa 4 · Versión 1.0.0
+Corrección de lo que aparezca en uso, revisión final y paquete.
 
-### Etapa 4 · Clasificación y escala
-Requisitos de edición y build con evidencia (ADMX → Policy CSP → código de los proyectos → manual), y extracción de las 14 fuentes para los tipos que falten.
+### Después de la 1.0.0
+Otras ediciones y versiones de Windows, arm64, Windows Server, equipos administrados por una empresa, CI, otros idiomas, opciones descartadas (X-02) y la versión C# (P-19, P-26).
 
-### Etapa 5 · Producto PowerShell 1.0
-Release, CI e idiomas adicionales.
-
-### Etapa 6 · Versión C# (pospuesta, P-19)
-Motor y GUI en C#. No empieza hasta que la versión PowerShell esté en uso. R ya comprobó que el contrato se lee y se ejecuta igual desde C# (`docs/revisiones/T-004.md`), así que posponerla no obliga a rehacer nada. Incluye la firma del ejecutable.
+### Cómo se ahorra uso (P-28)
+- Trabajan solo A y B. D y R, solo cuando hace falta.
+- Una revisión por versión, no por tarea.
+- Las pruebas completas en la VM se corren una vez, al cerrar cada versión; en el medio, solo las de lo que cambió.
+- Reportes de hasta 15 renglones, sin documentos nuevos salvo los que pide el contrato.
 
 ## Formato de reporte de cada sesión
 

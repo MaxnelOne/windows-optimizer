@@ -24,6 +24,20 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 | RF-13 | Cumplir las licencias de las fuentes según `docs/licencias/`. El código se licencia **GPL-3.0-or-later** y no habrá versión cerrada ni comercial. El catálogo de hechos se publica como **CC0** (sin exigir atribución). Para que todo el catálogo pueda ser CC0, **ningún fragmento de código se copia literal de una fuente**: todo comando o script lo redacta el proyecto a partir de la documentación de Microsoft o de los hechos extraídos. | Checklist de `docs/licencias/reglas-para-el-catalogo.md` en verde. |
 | RF-15 | **Consola de PowerShell: manejo con teclado.** Las opciones se recorren con las flechas, se marcan o desmarcan con espacio y se aplican con `A`, sin escribir números ni apretar Enter para elegir. Todo se maneja con teclas sueltas, también revertir. | Todas las acciones alcanzables solo con flechas, espacio y teclas sueltas; 0 preguntas que pidan escribir un número. |
 | RF-16 | **Interfaz gráfica de C#: interruptores.** Cada opción es un interruptor que se activa y desactiva con el mouse y también con el teclado. No copia el manejo de la consola (RF-15). | 100% de las opciones y acciones alcanzables solo con el mouse, y también solo con el teclado. |
+| RF-17 | **Lista desplegable.** Los temas contienen grupos y los grupos contienen opciones. Un grupo se puede marcar completo o desplegar para elegir qué partes aplicar. Ver detalle abajo. | 100% de los grupos se pueden marcar completos y por partes; marcar un grupo da el mismo plan que marcar todas sus partes visibles. |
+| RF-18 | **Un grupo por característica o aplicación.** Todo lo que modifica la misma característica o aplicación de Windows, venga de la fuente que venga, está junto en un grupo con su nombre (por ejemplo, "Desactivar Copilot"). | 0 características o aplicaciones repartidas en dos grupos; 0 cambios repetidos dentro de un grupo. |
+| RF-19 | **Opciones avanzadas.** Lo irreversible está oculto por defecto y solo aparece al activar "Opciones avanzadas". Se apaga de nuevo cada vez que se abre el programa. | Con el interruptor apagado, 0 cambios irreversibles visibles y 0 incluidos en el plan, aunque se marque un grupo completo. |
+
+### Detalle de RF-17 a RF-19 (orden de las opciones)
+
+- **Dividir:** si una opción de una fuente hace varias cosas, se divide en las opciones más chicas que sirven por sí solas. Los cambios que solo funcionan juntos (por ejemplo, dos valores que Windows lee a la vez) siguen siendo una sola opción.
+- **Conservar el conjunto:** esas partes quedan adentro de la opción original, que pasa a ser un grupo desplegable. El nombre y los textos los escribe el proyecto; no se copian de la fuente.
+- **Agrupar:** si varias fuentes tocan la misma característica o aplicación, se unen en un solo grupo sin repetir cambios. Este criterio manda sobre el anterior.
+- **Conjuntos que tocan varias aplicaciones:** cada parte vive en el grupo de su aplicación. El conjunto original también se ofrece como grupo y apunta a esas mismas partes: marcarla en un lugar la muestra marcada en el otro, y se aplica una sola vez.
+- **Estados de un grupo:** nada marcado, marcado en parte y marcado completo. También muestra cuántas de sus partes ya están aplicadas.
+- **Partes ocultas:** si un grupo tiene partes irreversibles ocultas, dice cuántas son. Marcar el grupo completo marca solo lo visible.
+- **Opciones que se excluyen entre sí** (por ejemplo, buscador oculto o solo como icono): marcar el grupo completo no elige por la persona; se avisa y se elige a mano.
+- **Teclas en la consola:** flecha derecha despliega, flecha izquierda pliega, espacio marca o desmarca la opción o el grupo entero. Los grupos empiezan plegados.
 
 ### Detalle de RF-08 (multi idioma)
 
@@ -43,5 +57,5 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 | RNF-02 | **Medible:** cada fase tiene métricas numéricas de terminado, y quien entrega las informa. | Cada reporte de sesión incluye la tabla de métricas. |
 | RNF-03 | **Trazable:** cada decisión de diseño está en un ADR; cada tarea en el BACKLOG con su criterio de terminado. | Revisión cruzada: 0 decisiones sin ADR. |
 | RNF-04 | Motor PowerShell compatible con **Windows PowerShell 5.1** (el que trae Windows) y con PowerShell 7. | Las pruebas Pester corren en los dos. |
-| RNF-05 | Plataformas soportadas: Windows 10 22H2, Windows 11 y Windows Server (ediciones con experiencia de escritorio), x64 y arm64. | Matriz del laboratorio. |
+| RNF-05 | **Para la 1.0.0: Windows 11 Pro x64** (P-27). Después: Windows 10 22H2, Windows 11 y Windows Server (ediciones con experiencia de escritorio), x64 y arm64. | Pruebas en la VM del laboratorio y uso en la PC del usuario; después, Matriz del laboratorio. |
 | RNF-06 | Portable: sin instalador; no deja nada fuera de su carpeta salvo los respaldos y el registro de auditoría, en una ruta documentada. | Diff del sistema de archivos antes y después en VM. |
