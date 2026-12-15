@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 105 |
-| Sobre valores de registro distintos | 104 |
-| En HKCU / HKLM | 61 / 44 |
-| Respaldados por 2 o más proyectos | 90 |
-| Respaldados por 1 proyecto y Microsoft | 15 |
+| Átomos | 116 |
+| Sobre valores de registro distintos | 115 |
+| En HKCU / HKLM | 69 / 47 |
+| Respaldados por 2 o más proyectos | 99 |
+| Respaldados por 1 proyecto y Microsoft | 17 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 57 (54 %) |
-| Microsoft documenta la función, no este cambio exacto | 12 (11 %) |
-| Sin documentación de Microsoft | 36 (34 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `91efc3163b35ef452c77021d52d56e9711a3b8ea291f00e25454a4a64310f97a` |
+| Microsoft documenta el cambio exacto (RF-14) | 63 (54 %) |
+| Microsoft documenta la función, no este cambio exacto | 12 (10 %) |
+| Sin documentación de Microsoft | 41 (35 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `890d858f25bfe1119b112b4d7fb29fef4e58b77b79c465a8d06a7c92d3e68214` |
 
 ## Por fuente (regla R14)
 
@@ -25,19 +25,19 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 74 | 74 |
-| bloatynosy | 176 | 52 | 53 |
+| atlas | 416 | 81 | 81 |
+| bloatynosy | 176 | 56 | 57 |
 | debloat-windows-10 | 162 | 12 | 12 |
 | optimizer | 312 | 57 | 57 |
 | privacy-sexy | 590 | 29 | 29 |
-| revi-playbook | 552 | 59 | 59 |
-| sophia | 111 | 30 | 30 |
-| thisiswin11 | 61 | 19 | 19 |
+| revi-playbook | 552 | 60 | 60 |
+| sophia | 111 | 32 | 32 |
+| thisiswin11 | 61 | 20 | 20 |
 | tiny11builder | 55 | 15 | 15 |
-| win11debloat | 248 | 56 | 57 |
+| win11debloat | 248 | 61 | 62 |
 | windows10debloater | 35 | 8 | 8 |
-| winutil | 117 | 25 | 26 |
-| xd-antispy | 50 | 18 | 18 |
+| winutil | 117 | 27 | 28 |
+| xd-antispy | 50 | 20 | 20 |
 
 ## Átomos
 
@@ -75,26 +75,34 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-4e22db23d672525b` | Que agitar una ventana no minimice las demás | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `DisallowShaking` | REG_DWORD `1` | 3 | sin respaldo | bajo |
 | `reg-b507fed3b670e7dc` | Mostrar los archivos ocultos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Hidden` | REG_DWORD `1` | 8 | relacionado | bajo |
 | `reg-bc7f093c39f64942` | Mostrar las extensiones de los archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `HideFileExt` | REG_DWORD `0` | 9 | relacionado | bajo |
+| `reg-31ee0c156b4a17bd` | Un clic abre la última ventana usada | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LastActiveClick` | REG_DWORD `1` | 2 | sin respaldo | bajo |
 | `reg-8ab34d60af0d8aba` | Abrir el Explorador en Este equipo | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LaunchTo` | REG_DWORD `1` | 7 | sin respaldo | bajo |
 | `reg-e40104c3f6e76cc4` | Quitar los avisos de servicios en la nube del Explorador | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowSyncProviderNotifications` | REG_DWORD `0` | 9 | sin respaldo | medio |
 | `reg-690b345894a58fc8` | Ocultar el botón Vista de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowTaskViewButton` | REG_DWORD `0` | 9 | relacionado | bajo |
 | `reg-6f4a47dabef15bca` | Quitar los avisos de cuenta del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_AccountNotifications` | REG_DWORD `0` | 4 | sin respaldo | medio |
 | `reg-4ea60cdaabb79f34` | Quitar las sugerencias del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_IrisRecommendations` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-6930395eeb3aebd6` | Inicio con más lugar para tus anclados | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_Layout` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-c11ff9275fe8da69` | No mostrar archivos abiertos hace poco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackDocs` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-cee817213f454dbe` | No registrar qué aplicaciones abrís | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackProgs` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-a5d43ce1f457b160` | Alinear a la izquierda los iconos de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAl` | REG_DWORD `0` | 7 | relacionado | bajo |
+| `reg-047eca31bd25371e` | Barra de tareas sin animaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAnimations` | REG_DWORD `0` | 4 | sin respaldo | bajo |
 | `reg-9f0649ad21b19c42` | Agregar Finalizar tarea a la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings` → `TaskbarEndTask` | REG_DWORD `1` | 6 | relacionado | bajo |
 | `reg-0ed3494383ff16cc` | Ver el detalle al copiar archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager` → `EnthusiastMode` | REG_DWORD `1` | 4 | sin respaldo | bajo |
+| `reg-b52d89ff38531649` | Abrir sin espera los programas del inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize` → `StartupDelayInMSec` | REG_DWORD `0` | 2 | sin respaldo | medio |
 | `reg-1b66e1483f00f997` | Desactivar las capturas de la barra de juegos | `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `AppCaptureEnabled` | REG_DWORD `0` | 6 | sin respaldo | medio |
 | `reg-83a30c679523f67f` | Desactivar las notificaciones sugeridas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
 | `reg-3d40cc8d4f8f554e` | No volver a la ubicación original | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `LinkResolveIgnoreLinkInfo` | REG_DWORD `1` | 2 | cambio | medio |
 | `reg-f767dd11d3d508d8` | Sin aviso de poco espacio en disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoLowDiskSpaceChecks` | REG_DWORD `1` | 3 | sin respaldo | medio |
 | `reg-15c86ef6b6b9466d` | No recorrer el disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveSearch` | REG_DWORD `1` | 3 | cambio | medio |
 | `reg-5178d161085e2c96` | No usar el rastreo de NTFS | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveTrack` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-f29ce0c274adde1c` | Inicio sin la lista de todas las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMorePrograms` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-0d47678ed833c3e3` | Desactivar las experiencias personalizadas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` → `TailoredExperiencesWithDiagnosticDataEnabled` | REG_DWORD `0` | 10 | relacionado | bajo |
 | `reg-aa58ea9d7b739878` | Desactivar los avisos de las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications` → `ToastEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
 | `reg-00a288ec22c7786e` | Quitar los resultados de Bing de la búsqueda | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `BingSearchEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
 | `reg-c808cf3656af00d9` | Ocultar la búsqueda de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `0` | 7 | relacionado | bajo |
 | `reg-751ca6fd29635d9f` | Mostrar la búsqueda solo como icono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `1` | 5 | relacionado | bajo |
+| `reg-8d1b1aff3d57b2cd` | Todas las aplicaciones en una lista | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `AllAppsViewMode` | REG_DWORD `2` | 2 | sin respaldo | bajo |
+| `reg-49730132f473db26` | Inicio sin el panel del teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe` → `IsEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
 | `reg-5b2f19fafab8081a` | Usar el modo oscuro en las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `AppsUseLightTheme` | REG_DWORD `0` | 6 | relacionado | bajo |
 | `reg-1d9068da230966b9` | Desactivar las transparencias | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `EnableTransparency` | REG_DWORD `0` | 4 | cambio | bajo |
 | `reg-85dc7e1b8cc9d506` | Usar el modo oscuro en Windows | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `SystemUsesLightTheme` | REG_DWORD `0` | 5 | relacionado | bajo |
@@ -131,8 +139,11 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-d7c2a9ea8313378a` | No juntar registros de diagnóstico adicionales | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDiagnosticLogCollection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDumpCollection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-c37bf0b45e93b2e4` | Explorador sin archivos de tu cuenta en la nube | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-726eef72872d247f` | Inicio sin la lista de aplicaciones nuevas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-5e4480678e8ed232` | Inicio sin la sección Recomendado | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-b6a321f65816bdcf` | Sin reproducción automática en cámaras y teléfonos | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoplayfornonVolume` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-f75af47300341c6a` | Inicio sin la lista de más usadas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ShowOrHideMostUsedApps` | REG_DWORD `2` | 3 | cambio | bajo |
 | `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `HKLM\Software\Policies\Microsoft\Windows\GameDVR` → `AllowGameDVR` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-160e4d3c227de64e` | No guardar mensajes de texto en la nube | `HKLM\Software\Policies\Microsoft\Windows\Messaging` → `AllowMessageSync` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-8bca7ac3bcefc54b` | Sin la revisión automática de problemas | `HKLM\Software\Policies\Microsoft\Windows\ScheduledDiagnostics` → `EnabledExecution` | REG_DWORD `0` | 1 | cambio | medio |
@@ -151,24 +162,26 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 ## Excluidos (P-24)
 
-Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos. Cada valor de esos grupos está en el
+Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos, Menú Inicio, Barra de tareas. Cada valor de esos grupos está en el
 catálogo o en esta sección.
 
 | Motivo | Valores |
 |---|--:|
-| Una sola fuente, sin el cambio exacto en Microsoft | 139 |
-| Windows 11 lo ignora | 32 |
-| Repetido | 21 |
+| Una sola fuente, sin el cambio exacto en Microsoft | 178 |
+| Windows 11 lo ignora | 35 |
+| Repetido | 22 |
 | Otra edición de Windows | 17 |
-| Las fuentes se contradicen | 14 |
-| Sin efecto propio | 14 |
+| Las fuentes se contradicen | 15 |
+| Sin efecto propio | 15 |
 | Debilita la seguridad (P-31) | 4 |
 | No se sabe qué hace | 3 |
 | Duda sobre la seguridad (P-31) | 2 |
+| No se puede expresar como una opción | 1 |
 | Se decide en otra tanda | 1 |
 
 | Valor | Datos que ponen las fuentes | Motivo |
 |---|---|---|
+| `HKCU\Control Panel\Accessibility\SlateLaunch` → `LaunchAT` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Control Panel\Accessibility\StickyKeys` → `Flags` | `REG_SZ 506` (5); `REG_DWORD 506` (2); `REG_DWORD 58` (1); `REG_SZ 0` (1) | Las fuentes se contradicen: Las fuentes difieren en el tipo (REG_DWORD y REG_SZ) y el valor junta varias banderas: escribirlo entero apaga Teclas especiales a quien las necesita. |
 | `HKCU\Control Panel\Mouse` → `MouseThreshold1` | `REG_SZ 0` (5); `REG_DWORD 0` (1); `REG_SZ 6` (1) | Sin efecto propio: Con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
 | `HKCU\Control Panel\Mouse` → `MouseThreshold2` | `REG_SZ 0` (5); `REG_DWORD 0` (1); `REG_SZ 10` (1) | Sin efecto propio: Con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
@@ -206,6 +219,9 @@ catálogo o en esta sección.
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `IsBatteryPercentageEnabled` | `REG_DWORD 1` (1); `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ListviewAlphaSelect` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ListviewShadow` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `MMTaskbarEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `MMTaskbarGlomLevel` | `REG_DWORD 0` (1); `REG_DWORD 1` (1); `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `MMTaskbarMode` | `REG_DWORD 0` (1); `REG_DWORD 1` (1); `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `NavPaneExpandToCurrentFolder` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `PersistBrowsers` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `RecallPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -214,14 +230,25 @@ catálogo o en esta sección.
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowInfoTip` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowSecondsInSystemClock` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowTypeOverlay` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAppsVisibleInTabletMode` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAutoHideInTabletMode` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarCompanion` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarDa` | `REG_DWORD 0` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarGlomLevel` | `REG_DWORD 0` (2); `REG_DWORD 1` (1); `REG_DWORD 2` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia: combinar siempre los botones. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarLocation` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarMn` | `REG_DWORD 0` (7) | Windows 11 lo ignora: Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarSi` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarSmallIcons` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `UseCompactMode` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete` → `Append Completion` | `REG_SZ yes` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoComplete` → `AutoSuggest` | `REG_SZ yes` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\CabinetState` → `FullPath` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel` → `AllItemsIconView` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel` → `StartupPage` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\NamingTemplates` → `ShortcutNameTemplate` | `REG_SZ "%s.lnk"` (1); `REG_SZ %s.lnk` (1) | Las fuentes se contradicen |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband` → `FavoritesVersion` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband\AuxilliaryPins` → `CopilotPWAPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband\AuxilliaryPins` → `MailPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects` → `VisualFXSetting` | `REG_DWORD 3` (3); `REG_DWORD 0` (1); `REG_DWORD 2` (1) | Las fuentes se contradicen: Tres fuentes piden el modo personalizado, que solo tiene sentido con otros valores; otras dos, modos distintos. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `AudioCaptureEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `CursorCaptureEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -248,6 +275,9 @@ catálogo o en esta sección.
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsStoreSuggestionsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `IsWebSuggestionsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings` → `SafeSearchMode` | `REG_DWORD 0` (2) | Debilita la seguridad (P-31): Apaga el filtro de contenido para adultos de la búsqueda. |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `RightCompanionToggledOpen` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowFrequentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowRecentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\Shell\Copilot\BingChat` → `IsUserEligible` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `ConfigureWindowsSpotlight` | `REG_DWORD 2` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
@@ -260,6 +290,7 @@ catálogo o en esta sección.
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `IncludeEnterpriseSpotlight` | `REG_DWORD 0` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
 | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HidePeopleBar` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HideSCAMeetNow` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoTrayNotify` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
@@ -274,6 +305,26 @@ catálogo o en esta sección.
 | `HKCU\System\GameConfigStore` → `GameDVR_HonorUserFSEBehaviorMode` | `REG_DWORD 0` (2); `REG_DWORD 1` (1) | Las fuentes se contradicen: Unas fuentes ponen 0 y otra 1, y Microsoft no lo documenta. |
 | `HKCU\System\GameConfigStore` → `Win32_AutoGameModeDefaultProfile` | `REG_BINARY 0100010000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\System\GameConfigStore` → `Win32_GameModeRelatedProcesses` | `REG_BINARY 0100000000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDocuments` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDocuments_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDownloads` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderDownloads_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderFileExplorer` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderFileExplorer_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderMusic` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderMusic_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderNetwork` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderNetwork_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPersonalFolder` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPersonalFolder_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPictures` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderPictures_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderSettings` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderSettings_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderVideos` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `AllowPinnedFolderVideos_ProviderSet` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `ConfigureStartPins` | `REG_SZ {"pinnedList": [{}]}` (1); `REG_SZ {"pinnedList":[{"packagedAppI…` (1); `eliminar_valor` (1) | Las fuentes se contradicen |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `HideRecommendedSection` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR` → `value` | `REG_DWORD 0` (3); `REG_DWORD 1` (1) | Sin efecto propio: Es una copia interna de las directivas: la vía que documenta Microsoft es AllowGameDVR en Policies. |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowTelemetry` → `value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\SQMClient` → `UploadDisableFlag` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -329,6 +380,7 @@ catálogo o en esta sección.
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoOnlinePrintsWizard` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoPhysicalCameraLED` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoPublishingWizard` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMFUprogramsList` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto. |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{1d27f844-3a1f-4410-85ac-14651078412d}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{7AD84985-87B4-4a16-BE58-8B72A5B390F7}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked` → `{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -376,14 +428,14 @@ catálogo o en esta sección.
 | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitEnhancedDiagnosticDataWindowsAnalytics` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
 | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `MaxTelemetryAllowed` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `MicrosoftEdgeDataOptIn` | `REG_DWORD 0` (2) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
-| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPins` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPins` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Necesita además la lista de aplicaciones a anclar, que depende de cada persona. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPinsJSON` | `REG_EXPAND_SZ %SystemRoot%\AtlasModu…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchHistory` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoDataExecutionPrevention` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `NoRemoteDestinations` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Chat` → `ChatIcon` | `REG_DWORD 3` (2) | Windows 11 lo ignora: Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto. |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `AutoApproveOSDumps` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontShowUI` | `REG_DWORD 1` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `LoggingDisabled` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Deja de anotar las fallas en el registro de eventos, que sirve para investigar un problema o un ataque. |
@@ -415,13 +467,19 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `DisableEngine` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `SbEnable` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\SetupPlatformTel` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\Diagnostics\Performance` → `DisableDiagnosticTracing` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 
-Quedan 961 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 243 están en dos o más fuentes.
+Quedan 904 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 230 están en dos o más fuentes.
 
 ## Comparación del dato entre fuentes
 
-De los valores publicados, en 27 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
+De los valores publicados, en 32 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
 | Valor | Datos |
 |---|---|
@@ -441,14 +499,19 @@ De los valores publicados, en 27 las fuentes ponen más de un dato. Entre parén
 | `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `launchto` | `REG_DWORD 1` (7); `REG_DWORD 2` (1); `REG_DWORD 3` (1); `REG_DWORD 4` (1) |
 | `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `showtaskviewbutton` | `REG_DWORD 0` (9); `REG_DWORD 1` (1) |
 | `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `taskbaral` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
+| `HKCU\software\microsoft\windows\currentversion\explorer\advanced` → `taskbaranimations` | `REG_DWORD 0` (4); `eliminar_valor` (1) |
 | `HKCU\software\microsoft\windows\currentversion\gamedvr` → `appcaptureenabled` | `REG_DWORD 0` (6); `eliminar_valor` (1) |
+| `HKCU\software\microsoft\windows\currentversion\policies\explorer` → `nostartmenumoreprograms` | `REG_DWORD 1` (1); `eliminar_valor` (1) |
 | `HKCU\software\microsoft\windows\currentversion\pushnotifications` → `toastenabled` | `REG_DWORD 0` (4); `eliminar_valor` (1) |
 | `HKCU\software\microsoft\windows\currentversion\search` → `bingsearchenabled` | `REG_DWORD 0` (7); `REG_DWORD 1` (1) |
 | `HKCU\software\microsoft\windows\currentversion\search` → `searchboxtaskbarmode` | `REG_DWORD 0` (7); `REG_DWORD 1` (5); `REG_DWORD 2` (1); `REG_DWORD 3` (1) |
+| `HKCU\software\microsoft\windows\currentversion\start` → `allappsviewmode` | `REG_DWORD 2` (2); `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `appsuselighttheme` | `REG_DWORD 0` (6); `REG_DWORD 1` (1) |
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `systemuseslighttheme` | `REG_DWORD 0` (5); `REG_DWORD 1` (1) |
 | `HKCU\system\gameconfigstore` → `gamedvr_enabled` | `REG_DWORD 0` (10); `REG_DWORD 1` (1) |
 | `HKLM\software\microsoft\windows\currentversion\policies\explorer` → `settingspagevisibility` | `REG_SZ hide:home` (2); `REG_SZ hide:aicomponents` (1) |
 | `HKLM\software\policies\microsoft\windows\datacollection` → `allowtelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
+| `HKLM\software\policies\microsoft\windows\explorer` → `hiderecommendedsection` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) |
+| `HKLM\software\policies\microsoft\windows\explorer` → `showorhidemostusedapps` | `REG_DWORD 2` (3); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\system` → `enableactivityfeed` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\windows search` → `allowcloudsearch` | `REG_DWORD 0` (3); `REG_DWORD 2` (1) |

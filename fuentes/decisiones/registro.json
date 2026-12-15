@@ -713,6 +713,60 @@
           "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects"
         }
       ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "HideRecommendedSection",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es del menú Inicio de Windows 7 y 10, o del botón Chat que Windows 11 ya no tiene y Microsoft marca obsoleto.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "NoStartMenuMFUprogramsList",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "TaskbarMn",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ChatIcon",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Chat"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia: combinar siempre los botones.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "TaskbarGlomLevel",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Necesita además la lista de aplicaciones a anclar, que depende de cada persona.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ConfigureStartPins",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -738,7 +792,9 @@
     "Búsqueda",
     "Barra de juegos y grabación",
     "Diagnóstico y telemetría",
-    "Explorador de archivos"
+    "Explorador de archivos",
+    "Menú Inicio",
+    "Barra de tareas"
   ],
   "incluir": [
     {
@@ -3380,6 +3436,262 @@
       },
       "tipo_dato": "REG_SZ",
       "valor": "hide:home"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - Start - Layout: Start_Layout",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "cambio",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "Start_Layout",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Achica la sección Recomendado y agranda la de aplicaciones ancladas.",
+        "titulo": "Inicio con más lugar para tus anclados"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "StartMenu.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "HideRecommendedSection",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Start/HideRecommendedSection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "HideRecommendedSection",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "La saca entera, con archivos recientes y aplicaciones nuevas. Vale para todas las cuentas del equipo.",
+        "titulo": "Inicio sin la sección Recomendado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.1 General: Start_TrackDocs",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "Start_TrackDocs",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Los saca de Inicio, del Explorador y del clic derecho sobre los iconos de la barra.",
+        "riesgo": "Perdés un acceso rápido a lo último que usaste.",
+        "titulo": "No mostrar archivos abiertos hace poco"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "HideRecentlyAddedApps",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Start/HideRecentlyAddedApps",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "HideRecentlyAddedApps",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "No destaca lo que se instaló hace poco. Vale para todas las cuentas del equipo.",
+        "titulo": "Inicio sin la lista de aplicaciones nuevas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ShowOrHideMostUsedApps",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Start/ShowOrHideMostUsedApps",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "ShowOrHideMostUsedApps",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "La oculta y no se puede volver a activar desde Configuración. Vale para todas las cuentas del equipo.",
+        "titulo": "Inicio sin la lista de más usadas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AllAppsViewMode",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+      "textos": {
+        "descripcion": "Las ordena alfabéticamente, en lugar de agruparlas por categoría.",
+        "titulo": "Todas las aplicaciones en una lista"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoMoreProgramsList",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_StartMenu/NoMoreProgramsList",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-startmenu",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoStartMenuMorePrograms",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Queda solo lo anclado y lo recomendado.",
+        "riesgo": "Lo que no esté anclado hay que abrirlo con la búsqueda.",
+        "titulo": "Inicio sin la lista de todas las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "IsEnabled",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe",
+      "textos": {
+        "descripcion": "Saca la columna de Enlace Móvil que aparece al costado.",
+        "titulo": "Inicio sin el panel del teléfono"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "TaskbarAnimations",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Los botones aparecen y cambian sin movimiento.",
+        "titulo": "Barra de tareas sin animaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "LastActiveClick",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Si un programa tiene varias ventanas, el clic en su icono va directo a la última, sin mostrar las miniaturas.",
+        "titulo": "Un clic abre la última ventana usada"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "StartupDelayInMSec",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+      "textos": {
+        "descripcion": "Los que se abren al encender arrancan enseguida después de iniciar sesión.",
+        "riesgo": "Los primeros segundos después de iniciar sesión pueden sentirse más lentos.",
+        "titulo": "Abrir sin espera los programas del inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     }
   ],
   "tipo": "registro"

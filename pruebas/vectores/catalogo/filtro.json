@@ -57,6 +57,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-047eca31bd25371e": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-047eca31bd25371e",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TaskbarAnimations",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-095c19f5c479fb2c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -869,6 +925,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-31ee0c156b4a17bd": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-31ee0c156b4a17bd",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "LastActiveClick",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-3614294336d84c35": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -1413,6 +1525,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-49730132f473db26": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-49730132f473db26",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "IsEnabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-4e22db23d672525b": {
       "accion": "establecer_valor",
@@ -2066,6 +2234,72 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-5e4480678e8ed232": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5e4480678e8ed232",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HideRecommendedSection",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "StartMenu.admx"
+          },
+          "rangos": [
+            {
+              "minimo": 22621
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-5e5e3f4215f696db": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -2302,6 +2536,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-6930395eeb3aebd6": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-6930395eeb3aebd6",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Start_Layout",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-6f4a47dabef15bca": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -2357,6 +2647,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-726eef72872d247f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-726eef72872d247f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HideRecentlyAddedApps",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-72cf5822f9e81bc5": {
       "accion": "establecer_valor",
@@ -3402,6 +3752,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-8d1b1aff3d57b2cd": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8d1b1aff3d57b2cd",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "AllAppsViewMode",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-937e653bc751f875": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -4316,6 +4722,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-b52d89ff38531649": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-b52d89ff38531649",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "StartupDelayInMSec",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-b6a321f65816bdcf": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -4447,6 +4909,62 @@
         "colmena": "HKCU",
         "nombre": "SoftLandingEnabled",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-c11ff9275fe8da69": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "medio"
+      },
+      "id": "reg-c11ff9275fe8da69",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Start_TrackDocs",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         "vista": "nativa"
       },
       "relaciones": {
@@ -5842,6 +6360,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-f29ce0c274adde1c": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "medio"
+      },
+      "id": "reg-f29ce0c274adde1c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "NoStartMenuMorePrograms",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-f504bb91336c2ecd": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6070,6 +6648,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-f75af47300341c6a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f75af47300341c6a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowOrHideMostUsedApps",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-f767dd11d3d508d8": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6208,6 +6846,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6222,6 +6861,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6231,6 +6871,7 @@
         "reg-43c430b78de88531": "BUILD",
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -6242,11 +6883,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": "BUILD",
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -6265,6 +6909,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": "BUILD",
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": "BUILD",
@@ -6280,9 +6925,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": "BUILD",
         "reg-c395a65a0f11beaf": "BUILD",
         "reg-c808cf3656af00d9": null,
@@ -6306,10 +6953,12 @@
         "reg-e94692350529ed48": "BUILD",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -6336,6 +6985,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6350,6 +7000,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6359,6 +7010,7 @@
         "reg-43c430b78de88531": "BUILD",
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -6370,11 +7022,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": "BUILD",
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -6393,6 +7048,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": "BUILD",
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": "BUILD",
@@ -6408,9 +7064,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": "BUILD",
         "reg-c395a65a0f11beaf": "BUILD",
         "reg-c808cf3656af00d9": null,
@@ -6434,10 +7092,12 @@
         "reg-e94692350529ed48": "BUILD",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -6464,6 +7124,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6478,6 +7139,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6487,6 +7149,7 @@
         "reg-43c430b78de88531": "BUILD",
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -6498,11 +7161,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": "BUILD",
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -6521,6 +7187,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -6536,9 +7203,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": "BUILD",
         "reg-c395a65a0f11beaf": "BUILD",
         "reg-c808cf3656af00d9": null,
@@ -6562,10 +7231,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -6592,6 +7263,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6606,6 +7278,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6615,6 +7288,7 @@
         "reg-43c430b78de88531": "BUILD",
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -6626,11 +7300,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": "BUILD",
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -6649,6 +7326,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -6664,9 +7342,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": "BUILD",
         "reg-c395a65a0f11beaf": "BUILD",
         "reg-c808cf3656af00d9": null,
@@ -6690,10 +7370,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -6720,6 +7402,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6734,6 +7417,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6743,6 +7427,7 @@
         "reg-43c430b78de88531": "BUILD",
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -6754,11 +7439,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": "BUILD",
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -6777,6 +7465,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -6792,9 +7481,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": "BUILD",
         "reg-c395a65a0f11beaf": "BUILD",
         "reg-c808cf3656af00d9": null,
@@ -6818,10 +7509,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -6848,6 +7541,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6862,6 +7556,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6871,6 +7566,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -6882,11 +7578,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -6905,6 +7604,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -6920,9 +7620,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -6946,10 +7648,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -6976,6 +7680,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -6990,6 +7695,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -6999,6 +7705,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7010,11 +7717,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7033,6 +7743,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7048,9 +7759,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7074,10 +7787,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7104,6 +7819,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7118,6 +7834,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7127,6 +7844,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7138,11 +7856,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7161,6 +7882,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7176,9 +7898,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7202,10 +7926,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7232,6 +7958,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7246,6 +7973,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7255,6 +7983,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7266,11 +7995,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7289,6 +8021,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7304,9 +8037,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7330,10 +8065,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7360,6 +8097,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7374,6 +8112,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7383,6 +8122,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7394,11 +8134,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7417,6 +8160,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7432,9 +8176,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7458,10 +8204,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7488,6 +8236,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7502,6 +8251,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7511,6 +8261,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7522,11 +8273,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7545,6 +8299,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7560,9 +8315,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7586,10 +8343,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7616,6 +8375,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7630,6 +8390,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7639,6 +8400,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7650,11 +8412,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7673,6 +8438,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7688,9 +8454,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7714,10 +8482,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7744,6 +8514,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7758,6 +8529,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7767,6 +8539,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7778,11 +8551,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7801,6 +8577,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7816,9 +8593,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7842,10 +8621,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -7872,6 +8653,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -7886,6 +8668,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -7895,6 +8678,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -7906,11 +8690,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -7929,6 +8716,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -7944,9 +8732,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -7970,10 +8760,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8000,6 +8792,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8014,6 +8807,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8023,6 +8817,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8034,11 +8829,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8057,6 +8855,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8072,9 +8871,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8098,10 +8899,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8128,6 +8931,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8142,6 +8946,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8151,6 +8956,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8162,11 +8968,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8185,6 +8994,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8200,9 +9010,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8226,10 +9038,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8256,6 +9070,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8270,6 +9085,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8279,6 +9095,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8290,11 +9107,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8313,6 +9133,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8328,9 +9149,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8354,10 +9177,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8384,6 +9209,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8398,6 +9224,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8407,6 +9234,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8418,11 +9246,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8441,6 +9272,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8456,9 +9288,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8482,10 +9316,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8512,6 +9348,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8526,6 +9363,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8535,6 +9373,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8546,11 +9385,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8569,6 +9411,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8584,9 +9427,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8610,10 +9455,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8640,6 +9487,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8654,6 +9502,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8663,6 +9512,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8674,11 +9524,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8697,6 +9550,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8712,9 +9566,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8738,10 +9594,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8768,6 +9626,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8782,6 +9641,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8791,6 +9651,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8802,11 +9663,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8825,6 +9689,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8840,9 +9705,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8866,10 +9733,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -8896,6 +9765,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -8910,6 +9780,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -8919,6 +9790,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -8930,11 +9802,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -8953,6 +9828,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -8968,9 +9844,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -8994,10 +9872,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9024,6 +9904,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9038,6 +9919,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9047,6 +9929,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9058,11 +9941,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9081,6 +9967,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9096,9 +9983,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9122,10 +10011,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9152,6 +10043,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9166,6 +10058,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9175,6 +10068,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9186,11 +10080,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9209,6 +10106,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9224,9 +10122,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9250,10 +10150,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9280,6 +10182,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9294,6 +10197,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9303,6 +10207,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9314,11 +10219,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9337,6 +10245,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9352,9 +10261,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9378,10 +10289,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9408,6 +10321,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9422,6 +10336,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9431,6 +10346,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9442,11 +10358,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9465,6 +10384,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9480,9 +10400,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9506,10 +10428,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9535,6 +10459,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9549,6 +10474,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9558,6 +10484,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9569,11 +10496,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9592,6 +10522,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9607,9 +10538,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9633,10 +10566,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9663,6 +10598,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9677,6 +10613,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9686,6 +10623,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9697,11 +10635,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9720,6 +10661,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9735,9 +10677,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9761,10 +10705,12 @@
         "reg-e94692350529ed48": null,
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9793,6 +10739,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9807,6 +10754,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9816,6 +10764,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9827,11 +10776,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9850,6 +10802,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9865,9 +10818,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -9891,10 +10846,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -9921,6 +10878,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": null,
+        "reg-047eca31bd25371e": null,
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": null,
         "reg-0ed3494383ff16cc": null,
@@ -9935,6 +10893,7 @@
         "reg-23cd5bc80a0c0065": null,
         "reg-2c6a1d0adb473681": null,
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": null,
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": null,
         "reg-3d40cc8d4f8f554e": null,
@@ -9944,6 +10903,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": null,
         "reg-4e22db23d672525b": null,
         "reg-4e50e2efe3f6a987": null,
         "reg-4e9bc879df247085": null,
@@ -9955,11 +10915,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": null,
         "reg-5b2f19fafab8081a": null,
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": null,
+        "reg-6930395eeb3aebd6": null,
         "reg-6f4a47dabef15bca": null,
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": null,
         "reg-735cf65a32843f26": null,
         "reg-736d9c532d7d7767": null,
@@ -9978,6 +10941,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": null,
+        "reg-8d1b1aff3d57b2cd": null,
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": null,
@@ -9993,9 +10957,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": null,
+        "reg-b52d89ff38531649": null,
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": null,
         "reg-bfe89973b77fa1b7": null,
+        "reg-c11ff9275fe8da69": null,
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": null,
@@ -10019,10 +10985,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": null,
         "reg-efeaa5b8579c1ffc": null,
+        "reg-f29ce0c274adde1c": null,
         "reg-f504bb91336c2ecd": null,
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": null,
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": null,
         "reg-f8ca846fba9f4910": null
       },
@@ -10048,6 +11016,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": "USUARIO_DESTINO",
+        "reg-047eca31bd25371e": "USUARIO_DESTINO",
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": "USUARIO_DESTINO",
         "reg-0ed3494383ff16cc": "USUARIO_DESTINO",
@@ -10062,6 +11031,7 @@
         "reg-23cd5bc80a0c0065": "USUARIO_DESTINO",
         "reg-2c6a1d0adb473681": "USUARIO_DESTINO",
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": "USUARIO_DESTINO",
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": "USUARIO_DESTINO",
         "reg-3d40cc8d4f8f554e": "USUARIO_DESTINO",
@@ -10071,6 +11041,7 @@
         "reg-43c430b78de88531": null,
         "reg-461d671c04c48585": null,
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": "USUARIO_DESTINO",
         "reg-4e22db23d672525b": "USUARIO_DESTINO",
         "reg-4e50e2efe3f6a987": "USUARIO_DESTINO",
         "reg-4e9bc879df247085": null,
@@ -10082,11 +11053,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": "USUARIO_DESTINO",
         "reg-5b2f19fafab8081a": "USUARIO_DESTINO",
+        "reg-5e4480678e8ed232": null,
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": "USUARIO_DESTINO",
+        "reg-6930395eeb3aebd6": "USUARIO_DESTINO",
         "reg-6f4a47dabef15bca": "USUARIO_DESTINO",
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": "USUARIO_DESTINO",
         "reg-735cf65a32843f26": "USUARIO_DESTINO",
         "reg-736d9c532d7d7767": "USUARIO_DESTINO",
@@ -10105,6 +11079,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": "USUARIO_DESTINO",
+        "reg-8d1b1aff3d57b2cd": "USUARIO_DESTINO",
         "reg-937e653bc751f875": null,
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": "USUARIO_DESTINO",
@@ -10120,9 +11095,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": "USUARIO_DESTINO",
+        "reg-b52d89ff38531649": "USUARIO_DESTINO",
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": "USUARIO_DESTINO",
         "reg-bfe89973b77fa1b7": "USUARIO_DESTINO",
+        "reg-c11ff9275fe8da69": "USUARIO_DESTINO",
         "reg-c37bf0b45e93b2e4": null,
         "reg-c395a65a0f11beaf": null,
         "reg-c808cf3656af00d9": "USUARIO_DESTINO",
@@ -10146,10 +11123,12 @@
         "reg-e94692350529ed48": "IRREVERSIBLE",
         "reg-eecbff5df42cdfc3": "USUARIO_DESTINO",
         "reg-efeaa5b8579c1ffc": "USUARIO_DESTINO",
+        "reg-f29ce0c274adde1c": "USUARIO_DESTINO",
         "reg-f504bb91336c2ecd": "USUARIO_DESTINO",
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": "USUARIO_DESTINO",
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": "USUARIO_DESTINO",
         "reg-f8ca846fba9f4910": "USUARIO_DESTINO"
       },
@@ -10175,6 +11154,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": "USUARIO_DESTINO",
+        "reg-047eca31bd25371e": "USUARIO_DESTINO",
         "reg-095c19f5c479fb2c": null,
         "reg-0d47678ed833c3e3": "USUARIO_DESTINO",
         "reg-0ed3494383ff16cc": "USUARIO_DESTINO",
@@ -10189,6 +11169,7 @@
         "reg-23cd5bc80a0c0065": "USUARIO_DESTINO",
         "reg-2c6a1d0adb473681": "USUARIO_DESTINO",
         "reg-2d1db6f8357b0c4a": null,
+        "reg-31ee0c156b4a17bd": "USUARIO_DESTINO",
         "reg-3614294336d84c35": null,
         "reg-3aeaadff7652b61b": "USUARIO_DESTINO",
         "reg-3d40cc8d4f8f554e": "USUARIO_DESTINO",
@@ -10198,6 +11179,7 @@
         "reg-43c430b78de88531": "BUILD",
         "reg-461d671c04c48585": "BUILD",
         "reg-47672954b2b6f174": null,
+        "reg-49730132f473db26": "USUARIO_DESTINO",
         "reg-4e22db23d672525b": "USUARIO_DESTINO",
         "reg-4e50e2efe3f6a987": "USUARIO_DESTINO",
         "reg-4e9bc879df247085": null,
@@ -10209,11 +11191,14 @@
         "reg-5aafa655c83e8d9a": null,
         "reg-5af8eee3a21639b0": "USUARIO_DESTINO",
         "reg-5b2f19fafab8081a": "USUARIO_DESTINO",
+        "reg-5e4480678e8ed232": "BUILD",
         "reg-5e5e3f4215f696db": null,
         "reg-5fa0b7dc5a5cbc29": null,
         "reg-646322d25cd58191": null,
         "reg-690b345894a58fc8": "USUARIO_DESTINO",
+        "reg-6930395eeb3aebd6": "USUARIO_DESTINO",
         "reg-6f4a47dabef15bca": "USUARIO_DESTINO",
+        "reg-726eef72872d247f": null,
         "reg-72cf5822f9e81bc5": "USUARIO_DESTINO",
         "reg-735cf65a32843f26": "USUARIO_DESTINO",
         "reg-736d9c532d7d7767": "USUARIO_DESTINO",
@@ -10232,6 +11217,7 @@
         "reg-8bca7ac3bcefc54b": null,
         "reg-8c16698dd82c23ec": null,
         "reg-8ce2083801fd4c95": "USUARIO_DESTINO",
+        "reg-8d1b1aff3d57b2cd": "USUARIO_DESTINO",
         "reg-937e653bc751f875": "BUILD",
         "reg-942bcd37488e7347": null,
         "reg-95f9a7d5504107df": "BUILD",
@@ -10247,9 +11233,11 @@
         "reg-acbac06574e0ebd5": null,
         "reg-ae687143c0090ae4": null,
         "reg-b507fed3b670e7dc": "USUARIO_DESTINO",
+        "reg-b52d89ff38531649": "USUARIO_DESTINO",
         "reg-b6a321f65816bdcf": null,
         "reg-bc7f093c39f64942": "USUARIO_DESTINO",
         "reg-bfe89973b77fa1b7": "USUARIO_DESTINO",
+        "reg-c11ff9275fe8da69": "USUARIO_DESTINO",
         "reg-c37bf0b45e93b2e4": "BUILD",
         "reg-c395a65a0f11beaf": "BUILD",
         "reg-c808cf3656af00d9": "USUARIO_DESTINO",
@@ -10273,10 +11261,12 @@
         "reg-e94692350529ed48": "BUILD",
         "reg-eecbff5df42cdfc3": "USUARIO_DESTINO",
         "reg-efeaa5b8579c1ffc": "USUARIO_DESTINO",
+        "reg-f29ce0c274adde1c": "USUARIO_DESTINO",
         "reg-f504bb91336c2ecd": "USUARIO_DESTINO",
         "reg-f568f62be93da675": null,
         "reg-f5ef0a260740a48e": "USUARIO_DESTINO",
         "reg-f74956629eda4d99": null,
+        "reg-f75af47300341c6a": null,
         "reg-f767dd11d3d508d8": "USUARIO_DESTINO",
         "reg-f8ca846fba9f4910": "USUARIO_DESTINO"
       },
@@ -10302,6 +11292,7 @@
       },
       "espera": {
         "reg-00a288ec22c7786e": "MOTOR",
+        "reg-047eca31bd25371e": "MOTOR",
         "reg-095c19f5c479fb2c": "MOTOR",
         "reg-0d47678ed833c3e3": "MOTOR",
         "reg-0ed3494383ff16cc": "MOTOR",
@@ -10316,6 +11307,7 @@
         "reg-23cd5bc80a0c0065": "MOTOR",
         "reg-2c6a1d0adb473681": "MOTOR",
         "reg-2d1db6f8357b0c4a": "MOTOR",
+        "reg-31ee0c156b4a17bd": "MOTOR",
         "reg-3614294336d84c35": "MOTOR",
         "reg-3aeaadff7652b61b": "MOTOR",
         "reg-3d40cc8d4f8f554e": "MOTOR",
@@ -10325,6 +11317,7 @@
         "reg-43c430b78de88531": "MOTOR",
         "reg-461d671c04c48585": "MOTOR",
         "reg-47672954b2b6f174": "MOTOR",
+        "reg-49730132f473db26": "MOTOR",
         "reg-4e22db23d672525b": "MOTOR",
         "reg-4e50e2efe3f6a987": "MOTOR",
         "reg-4e9bc879df247085": "MOTOR",
@@ -10336,11 +11329,14 @@
         "reg-5aafa655c83e8d9a": "MOTOR",
         "reg-5af8eee3a21639b0": "MOTOR",
         "reg-5b2f19fafab8081a": "MOTOR",
+        "reg-5e4480678e8ed232": "MOTOR",
         "reg-5e5e3f4215f696db": "MOTOR",
         "reg-5fa0b7dc5a5cbc29": "MOTOR",
         "reg-646322d25cd58191": "MOTOR",
         "reg-690b345894a58fc8": "MOTOR",
+        "reg-6930395eeb3aebd6": "MOTOR",
         "reg-6f4a47dabef15bca": "MOTOR",
+        "reg-726eef72872d247f": "MOTOR",
         "reg-72cf5822f9e81bc5": "MOTOR",
         "reg-735cf65a32843f26": "MOTOR",
         "reg-736d9c532d7d7767": "MOTOR",
@@ -10359,6 +11355,7 @@
         "reg-8bca7ac3bcefc54b": "MOTOR",
         "reg-8c16698dd82c23ec": "MOTOR",
         "reg-8ce2083801fd4c95": "MOTOR",
+        "reg-8d1b1aff3d57b2cd": "MOTOR",
         "reg-937e653bc751f875": "MOTOR",
         "reg-942bcd37488e7347": "MOTOR",
         "reg-95f9a7d5504107df": "MOTOR",
@@ -10374,9 +11371,11 @@
         "reg-acbac06574e0ebd5": "MOTOR",
         "reg-ae687143c0090ae4": "MOTOR",
         "reg-b507fed3b670e7dc": "MOTOR",
+        "reg-b52d89ff38531649": "MOTOR",
         "reg-b6a321f65816bdcf": "MOTOR",
         "reg-bc7f093c39f64942": "MOTOR",
         "reg-bfe89973b77fa1b7": "MOTOR",
+        "reg-c11ff9275fe8da69": "MOTOR",
         "reg-c37bf0b45e93b2e4": "MOTOR",
         "reg-c395a65a0f11beaf": "MOTOR",
         "reg-c808cf3656af00d9": "MOTOR",
@@ -10400,10 +11399,12 @@
         "reg-e94692350529ed48": "MOTOR",
         "reg-eecbff5df42cdfc3": "MOTOR",
         "reg-efeaa5b8579c1ffc": "MOTOR",
+        "reg-f29ce0c274adde1c": "MOTOR",
         "reg-f504bb91336c2ecd": "MOTOR",
         "reg-f568f62be93da675": "MOTOR",
         "reg-f5ef0a260740a48e": "MOTOR",
         "reg-f74956629eda4d99": "MOTOR",
+        "reg-f75af47300341c6a": "MOTOR",
         "reg-f767dd11d3d508d8": "MOTOR",
         "reg-f8ca846fba9f4910": "MOTOR"
       },
