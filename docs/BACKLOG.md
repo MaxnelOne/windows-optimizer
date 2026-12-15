@@ -21,8 +21,8 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 |---|---|---|---|---|---|
 | T-005 | Lock de fuentes (`fuentes/fuentes.lock.json`) y clonado reproducible de los 14 repos | A | T-004 | en revisión | 14/14 con URL y SHA; el script clona exactamente esos commits; dos corridas, mismo resultado |
 | T-006 | Extracción de átomos de registro HKCU de 2–3 fuentes, con textos `es` | A | T-005 | en revisión | 10–30 átomos; 0 inválidos; cobertura por fuente informada; porcentaje con respaldo de Microsoft informado (RF-14); dos corridas con el mismo hash |
-| T-007 | Vectores compartidos para los átomos de T-006 | A | T-006 | en curso | ≥1 vector por átomo y por regla de filtrado (edición, build, alcance); resueltos los puntos 2 a 5 de "Para tareas posteriores" de `docs/revisiones/T-004.md` |
-| T-009a | Laboratorio mínimo: VM descartable que arranca, corre un script, devuelve resultados y se destruye con un solo comando; control que impide correr pruebas de escritura fuera de la VM (P-14) | D | T-004 | en curso | Dos corridas seguidas desde cero con el mismo resultado; la prueba de escritura se niega a correr en la PC del usuario; ensayo de respaldo en crudo de una clave con permisos propios, tipos raros y más de 25 niveles: borrar → restaurar la deja idéntica; lo mismo con un enlace, comprobando que el destino no cambia; con el disco de la VM casi lleno no se aplica ni se revierte nada |
+| T-007 | Vectores compartidos para los átomos de T-006 | A | T-006 | en revisión | ≥1 vector por átomo y por regla de filtrado (edición, build, alcance); resueltos los puntos 2 a 5 de "Para tareas posteriores" de `docs/revisiones/T-004.md` |
+| T-009a | Laboratorio mínimo: VM descartable que arranca, corre un script, devuelve resultados y se destruye con un solo comando; control que impide correr pruebas de escritura fuera de la VM (P-14) | D | T-004 | en revisión | Dos corridas seguidas desde cero con el mismo resultado; la prueba de escritura se niega a correr en la PC del usuario; ensayo de respaldo en crudo de una clave con permisos propios, tipos raros y más de 25 niveles: borrar → restaurar la deja idéntica; lo mismo con un enlace, comprobando que el destino no cambia; con el disco de la VM casi lleno no se aplica ni se revierte nada |
 | T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004, T-009a (puede empezar con ejemplos del esquema y estado simulado) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde, con las pruebas que escriben corridas solo en la VM; resueltos los puntos 1 y 6 a 9 de "Para tareas posteriores" de `docs/revisiones/T-004.md` (el texto del contrato lo escribe A) |
 | T-009 | Prueba de punta a punta en la VM del laboratorio | D | T-006, T-008, T-009a | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
 | T-010 | Revisión cruzada de la rebanada 1 | R | T-006…T-009 | pendiente | Informe en `docs/revisiones/T-010.md`; 0 hallazgos bloqueantes |
@@ -40,6 +40,10 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Pregunta | Afecta a |
 |---|---|---|
+| P-20 | ¿Se descarga el paquete oficial `PowerShell-7.7.1-win-x64.zip` (115 MB, de `github.com/PowerShell/PowerShell`) para probar también PowerShell 7 dentro de la VM? Sin eso, en la VM solo se prueba la 5.1. | T-009 |
+| P-21 | Aprobar el ADR 0014. Lo discutible: si un respaldo viejo está dañado, el programa avisa y sigue; solo se frena si es el que se quiere revertir. | T-008 |
+| P-22 | ¿Se mantienen los 5 ajustes sin documentación de Microsoft, presentes en las tres fuentes? Ocultar Galería, ocultar Inicio del panel del Explorador, no usar los contactos, abrir en Este equipo y desactivar los avisos. | T-006 |
+| P-23 | Defender marca copias viejas de un archivo `hosts` de revi-playbook en `D:\optrepos\playbook` y en carpetas temporales. ¿Se borran? | Nada; es limpieza |
 
 ## Diferido a propósito
 
@@ -88,3 +92,5 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | D-12 | `vista: 32` se rechaza por defecto en 1.0.0 y solo se admite en una lista cerrada de ramas que Windows redirige de verdad, con evidencia de Microsoft. | N-01 de la revisión T-004: en las claves compartidas, un mismo cambio tenía dos ids. Ampliar la lista después es compatible; achicarla, no. |
 | D-13 | Los 5 respaldos imposibles que el validador acepta (punto 1 de la revisión T-004) se controlan en las pruebas de los motores, no en el esquema. | Recomendación de R. Ningún motor correcto los escribe, y endurecer el esquema reabriría la revisión sin beneficio para el usuario. |
 | D-14 | Apenas cierren las rebanadas de registro se arma una versión 0.1 utilizable solo con ajustes de registro; los demás tipos se suman después (etapa 2b). | Lleva a la práctica P-19. El registro es el tipo con más opciones y el único congelado. |
+| D-15 | Al aplicar se exige espacio para aplicar **y** para revertir todo después. | Hallazgo H4 de T-009a: con el espacio justo se podía aplicar y no revertir. Cumple P-17. |
+| D-16 | Si otra cuenta ocupó la carpeta de respaldos o el bloqueo del programa, no se borra nada ajeno: se frena y se dice qué lo impide y cómo resolverlo. | Hallazgo H5 de T-009a: no hay pérdida de datos ni permisos de más, solo un bloqueo. |
