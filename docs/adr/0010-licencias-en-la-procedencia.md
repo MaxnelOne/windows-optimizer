@@ -1,41 +1,50 @@
-# 0010. Licencias en la procedencia
+# 0010. Licencias y fuentes en la procedencia
 
-Estado: aceptado (fase A1), sujeto a la revisión de T-004 con la sesión E.
+Estado: aceptado (A1), reescrito en T-004 (H-07, H-22, P-04, P-05, P-08, RF-13, RF-14).
 
 ## Contexto
-La sesión E escribió `docs/licencias/reglas-para-el-catalogo.md` y `docs/licencias/fuentes.json`.
-Mientras el usuario no elija la licencia del proyecto, rige la opción más restrictiva para copiar.
-El contrato tiene que poder registrar lo que esas reglas piden y hacer que el validador falle cuando
-no se cumplen, sin romper la reproducibilidad byte a byte (RNF-01).
+El usuario decidió: código GPL-3.0-or-later (P-04), catálogo CC0 sin exigir atribución y nada copiado
+(P-08, RF-13), HoneCtrl excluido (P-05), y la documentación de Microsoft como fuente preferida de los
+hechos (RF-14). Las reglas completas son de la sesión E (`docs/licencias/`). El validador tiene que
+fallar cuando no se cumplen.
 
 ## Decisión
-- Ids de proyecto: **los mismos que `docs/licencias/fuentes.json`** (R-PRY-LICENCIAS). Por eso
-  ReviOS es `revi-playbook` y Hone apunta a `auraside/Hone`.
-- Cada fuente de procedencia lleva, además de proyecto/commit/archivo/línea/opción/extractor:
-  - `spdx`: licencia efectiva de esa ruta en ese commit (con las excepciones de `fuentes.json`);
-  - `clase`: `hecho`, `codigo_propio`, `codigo_copiado`, `texto_copiado`;
-  - `pendiente_licencia` (opcional): la opción depende de lógica GPL/AGPL/CC-BY-SA no copiable aún.
-- Correspondencia con la tabla R4 de licencias: `fuente_id` = `proyecto`, `ruta` = `archivo`,
-  `lineas` = `linea.desde`–`linea.hasta`.
-- `url` **no se guarda**: se deriva siempre igual de `proyectos.json` + commit + archivo + líneas
-  (`https://github.com/{repo}/blob/{commit}/{archivo}#L{desde}-L{hasta}`).
-- `extraido_el` **no se guarda en el átomo**: una fecha de corrida rompe la igualdad byte a byte
-  entre dos corridas. La fecha de extracción va en el manifiesto de cada corrida del pipeline
-  (A2), fuera del catálogo. Pendiente de acordar con E.
-- En la versión 1 solo se admiten `hecho` y `codigo_propio` (R-PROC-SIN-COPIA): nada copiado vive
-  en `catalogo/` (R7). Cuando se defina `codigo/<SPDX>/` (T-004) se agrega, en versión MENOR, la
-  referencia del átomo a ese archivo y se habilitan las clases `*_copiado`.
-- Un átomo cuya única procedencia es `honectrl` no entra (R-PROC-HONE, regla R8).
-- La coincidencia de `commit` y `spdx` con `fuentes.json` (validaciones 2 y 3 de E) y el umbral de 8
-  palabras (validación 6) los implementa el pipeline en A2, que es quien tiene los clones.
+**Catálogo CC0-1.0**: texto en `catalogo/LICENSES/CC0-1.0.txt` y alcance en `catalogo/LICENCIA.md`.
+`ui.json`, `error.json` y los esquemas van con el código.
+
+**Tres clases de fuente** (`procedencia[].clase_fuente`), cada una con sus campos y ninguno ajeno:
+
+| `clase_fuente` | Para qué | Campos |
+|---|---|---|
+| `proyecto` | dónde se descubrió el cambio | `proyecto`, `commit`, `archivo`, `linea`, `opcion`, `extractor`, `spdx` |
+| `microsoft` | documentación oficial del hecho | `documento`, `referencia`, `identificador`, `version`, `respalda` |
+| `manual` | material de este repo | `archivo`, `opcion` |
+
+- `documento`: `admx`, `policy_csp`, `learn` o `ayuda_cmdlet`. `referencia`: el nombre del `.admx`, o una
+  URL https de `microsoft.com` o de `github.com/MicrosoftDocs`.
+- `respalda`: `cambio` si el documento dice exactamente el objetivo y el valor; `relacionado` si documenta
+  la función pero no el dato. **La métrica de RF-14 cuenta los átomos con al menos un `cambio`.**
+- `clase`: `hecho` o `codigo_propio`. `codigo_propio` solo con `manual`, y todo `comando` lleva al menos
+  una fuente así: alguien de este repo afirma que lo escribió.
+
+**Fuentes admitidas**: `catalogo/datos/proyectos.json` tiene exactamente los proyectos con
+`permitido_tomar.estado = solo_hechos` en `docs/licencias/fuentes.json` (R-PRY-LICENCIAS), y toda
+procedencia tiene que ser de uno de ellos (R-PROC-PROYECTO). **Cualquier otro estado** (`dudoso`,
+`excluido` o uno futuro) es no permitido, también como fuente secundaria. Hoy son 14.
+
+**No se guardan** `url` (se deriva de repo + commit + archivo + líneas) ni la fecha de extracción, que
+rompería la igualdad entre corridas (RNF-01); va en el informe de cada corrida. E lo aceptó.
+
+La coincidencia de `commit` y `spdx` con `fuentes.json` y el umbral de palabras iguales los comprueba el
+pipeline, que es quien tiene los clones (T-005 y T-006).
 
 ## Alternativas
-- Copiar los nombres de campo de la tabla R4 (`fuente_id`, `ruta`, `lineas`): los nombres actuales
-  ya estaban en el esquema y la correspondencia es uno a uno. Se puede renombrar en T-004 si E lo
-  pide.
-- Guardar `url` y `extraido_el` en el átomo: redundante el primero, no reproducible el segundo.
-  Descartado.
+- Nombrar a HoneCtrl en una regla propia: si E excluye otra fuente, habría que cambiar el validador. La
+  lista de estados permitidos lo resuelve sola.
+- Mantener `codigo_copiado`, `texto_copiado` y `pendiente_licencia`: P-08 descartó copiar (S-06).
+- Poner a Microsoft como un proyecto más: no tiene commit, líneas ni SPDX de un repo. Descartado.
 
 ## Consecuencias
-- Los ejemplos de `pruebas/esquema/` usan `spdx` reales de `fuentes.json` y un commit ficticio.
-- Si E cambia un id en `fuentes.json`, el validador falla hasta alinear `proyectos.json`.
+- Si E cambia el estado de una fuente, el validador falla hasta alinear `proyectos.json` y los átomos.
+- El contrato es más estricto que las reglas de E en un punto: `codigo_propio` nunca lleva
+  `clase_fuente: proyecto`. La idea tomada de un proyecto se anota como otra fuente, con `clase: hecho`.
