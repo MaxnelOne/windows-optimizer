@@ -184,7 +184,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-c08a694b77a1d320` | Páginas de error sin sugerencias | `HKLM\Software\Policies\Microsoft\Edge` → `AlternateErrorPagesEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-bacd71256230b7ca` | No iniciar sesión en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `BrowserSignin` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-24b63152d0a9bb20` | Pedir a los sitios que no te rastreen | `HKLM\Software\Policies\Microsoft\Edge` → `ConfigureDoNotTrack` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-5820a5a19430ab11` | Que no pida ser tu navegador ni usar Bing | `HKLM\Software\Policies\Microsoft\Edge` → `DefaultBrowserSettingsCampaignEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-5820a5a19430ab11` | Que Edge no pida ser el navegador ni usar Bing | `HKLM\Software\Policies\Microsoft\Edge` → `DefaultBrowserSettingsCampaignEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-33a297871ee557d8` | Que Edge no mande datos de diagnóstico | `HKLM\Software\Policies\Microsoft\Edge` → `DiagnosticData` | REG_DWORD `0` | 3 | cambio | medio |
 | `reg-305a16bce13d8f8f` | Buscar en el historial sin IA | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeHistoryAISearchEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
 | `reg-0b79a2da678dc1bb` | Edge sin asistente de compras | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeShoppingAssistantEnabled` | REG_DWORD `0` | 5 | cambio | bajo |
@@ -196,7 +196,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-90072c5be9d7f3f9` | Nueva pestaña sin Copilot | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageBingChatEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-ecd119d46d39fe23` | Nueva pestaña sin sitios puestos por Edge | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageHideDefaultTopSites` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-273323ed2573af2a` | Nueva pestaña sin accesos rápidos | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageQuickLinksEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-b50bc30a3c68fb3b` | Que no usen tu navegación para personalizar anuncios | `HKLM\Software\Policies\Microsoft\Edge` → `PersonalizationReportingEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-b50bc30a3c68fb3b` | Que Edge no personalice anuncios con la navegación | `HKLM\Software\Policies\Microsoft\Edge` → `PersonalizationReportingEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
 | `reg-0901fda4acb7a927` | PDF sin publicidad de Acrobat | `HKLM\Software\Policies\Microsoft\Edge` → `ShowAcrobatSubscriptionButton` | REG_DWORD `0` | 2 | cambio | bajo |
 | `reg-0b594c57c1d8161f` | Edge sin Microsoft Rewards | `HKLM\Software\Policies\Microsoft\Edge` → `ShowMicrosoftRewards` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-ec8d5a093fc58272` | Edge sin recomendaciones de funciones | `HKLM\Software\Policies\Microsoft\Edge` → `ShowRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
@@ -220,7 +220,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-3614294336d84c35` | Sin el asistente de compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | REG_DWORD `1` | 4 | cambio | medio |
 | `reg-d9d86953c0756116` | Sin la pestaña Compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePropPage` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-646322d25cd58191` | Desactivar la Grabación de acciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableUAR` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-c29c823c620a8f61` | Que las aplicaciones no se activen con tu voz | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsActivateWithVoice` | REG_DWORD `2` | 1 | cambio | medio |
+| `reg-c29c823c620a8f61` | Que las aplicaciones no se activen con la voz | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsActivateWithVoice` | REG_DWORD `2` | 1 | cambio | medio |
 | `reg-fe95fd582fc9a96d` | Que las aplicaciones no hablen con dispositivos cercanos | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsSyncWithDevices` | REG_DWORD `2` | 1 | cambio | bajo |
 | `reg-adbbb4c8ce7cddd6` | No archivar las aplicaciones que usás poco | `HKLM\Software\Policies\Microsoft\Windows\Appx` → `AllowAutomaticAppArchiving` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-6e0ee6b004443ada` | Que nadie proyecte su pantalla en este equipo | `HKLM\Software\Policies\Microsoft\Windows\Connect` → `AllowProjectionToPC` | REG_DWORD `0` | 1 | cambio | bajo |
@@ -232,7 +232,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDumpCollection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-8b45bb38bdf766e2` | No compartir actualizaciones con otros equipos | `HKLM\Software\Policies\Microsoft\Windows\DeliveryOptimization` → `DODownloadMode` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-98f1a3a426c0078d` | No bajar los programas que pide un dispositivo | `HKLM\Software\Policies\Microsoft\Windows\Device Metadata` → `PreventDeviceMetadataFromNetwork` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-c37bf0b45e93b2e4` | Explorador sin archivos de tu cuenta en la nube | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-c37bf0b45e93b2e4` | Explorador sin archivos de la cuenta en la nube | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-726eef72872d247f` | Inicio sin la lista de aplicaciones nuevas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-5e4480678e8ed232` | Inicio sin la sección Recomendado | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
@@ -276,7 +276,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-e231fd8e29e0a8dc` | Fondo nítido al escribir la contraseña | `HKLM\Software\Policies\Microsoft\Windows\System` → `DisableAcrylicBackgroundOnLogon` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-d8b2ab34f205ee50` | Sin avisos en la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Windows\System` → `DisableLockScreenAppNotifications` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-ceb8fa2e35e44d50` | Desactivar el registro de actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableActivityFeed` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-60aeceefe1504eb9` | Que tus otros equipos no encuentren este | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableCdp` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-60aeceefe1504eb9` | No seguir tareas entre equipos de la misma cuenta | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableCdp` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-05e3d6f8e19039f5` | No vincular un teléfono | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableMmx` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-776b6154624c9da1` | No anotar las actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `PublishUserActivities` | REG_DWORD `0` | 6 | cambio | bajo |
 | `reg-ee74a035540129e1` | No anotar las directivas aplicadas | `HKLM\Software\Policies\Microsoft\Windows\System` → `RSoPLogging` | REG_DWORD `0` | 3 | cambio | medio |
@@ -303,7 +303,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-30b60167a836dd4f` | Mostrar los datos del error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisplayParameters` | REG_DWORD `1` | 4 | sin respaldo | bajo |
 | `reg-5f6e8b5cb101a615` | Permitir rutas de más de 260 caracteres | `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem` → `LongPathsEnabled` | REG_DWORD `1` | 5 | cambio | medio |
 | `reg-ed6504dd3cbeb621` | Que la placa de video organice su trabajo | `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` → `HwSchMode` | REG_DWORD `2` | 3 | sin respaldo | medio |
-| `reg-89a9f642c868bf73` | Que un desconocido no liste tus cuentas ni carpetas | `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` → `RestrictAnonymous` | REG_DWORD `1` | 2 | relacionado | medio |
+| `reg-89a9f642c868bf73` | Que un desconocido no liste cuentas ni carpetas | `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` → `RestrictAnonymous` | REG_DWORD `1` | 2 | relacionado | medio |
 | `reg-854b6c62227ca30e` | No frenar los programas en segundo plano | `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling` → `PowerThrottlingOff` | REG_DWORD `1` | 4 | cambio | medio |
 | `reg-fd26b227c143059e` | No permitir el control remoto | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowFullControl` | REG_DWORD `0` | 2 | sin respaldo | medio |
 | `reg-c620b4be7e6fcb3f` | No permitir invitaciones | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowToGetHelp` | REG_DWORD `0` | 3 | sin respaldo | medio |
