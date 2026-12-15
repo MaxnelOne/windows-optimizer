@@ -1,7 +1,8 @@
 ﻿# Cortes en cada paso y los puntos 1 y 6 a 9 de la revisión T-004. Todo en memoria.
 . ([IO.Path]::Combine($PSScriptRoot, 'comun.ps1'))
 
-$modelo = (Open-Catalogo "$Repo\catalogo").Atomos[0]
+# Uno de la cuenta, cualquiera
+$modelo = @((Open-Catalogo "$Repo\catalogo").Atomos | Where-Object { $_.objetivo.colmena -ceq 'HKCU' -and $_.tipo_dato -ceq 'REG_DWORD' })[0]
 function New-Atomo([int]$N, [string]$Accion, [string]$Ruta, $Nombre, $Valor, $DependeDe = @()) {
     $a = [OptimizerRebuild.Json]::Copiar($modelo); $a.id = 'reg-{0:x16}' -f $N; $a.accion = $Accion; $a.objetivo.ruta = $Ruta
     foreach ($k in 'valor', 'tipo_dato') { [void]$a.Remove($k) }

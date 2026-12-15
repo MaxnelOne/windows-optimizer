@@ -183,7 +183,8 @@ function Show-Plan($App) {
     if ($App.Sistema.UsuarioDestino) { $l += New-Linea $App 'ui.plan.usuario' @{ usuario = $App.Sistema.UsuarioDestino.nombre } }
     if ($cambian.Count) { $l += Get-LineaRequiere $App @($cambian | ForEach-Object { , @('aplicado', $_.requiere) }) } else { $l += New-Linea $App 'ui.plan.nada' @{} 'Yellow' }
     # Agrupado como en la lista: un título cada vez que cambia el grupo
-    $temas = @{}; foreach ($x in $App.Arbol.Visibles) { $c = $App.PorCaracteristica[$x]; foreach ($y in $c.atomos) { if (-not $temas[$y]) { $temas[$y] = $c.tema } } }
+    $temas = @{}; $de = @{}; $dichos = @{}
+    foreach ($x in @($App.Eleccion) + $App.Arbol.Visibles) { $c = $App.PorCaracteristica[$x]; foreach ($y in $c.atomos) { if (-not $temas[$y]) { $temas[$y] = $c.tema; $de[$y] = $x } } }
     # Una que se agregó por dependencia va con la que la necesita
     foreach ($a in $atomos) { foreach ($d in $a.relaciones.depende_de) { if (-not $temas[$d]) { $temas[$d] = $temas[$a.id] } } }
     # Cada grupo una sola vez, en el orden en que aparece. Esto es solo cómo se ve: se aplica en el orden del plan
@@ -213,7 +214,8 @@ function Show-Plan($App) {
             'eliminar_valor' { $l += New-Linea $App 'ui.plan.borra' @{ antes = (Format-Valor $App $q $true) } '' 4 }
             'crear_clave' { $l += New-Linea $App 'ui.plan.crea' @{} '' 4 }
         }
-        $l += @(Get-AvisosCambio $App $a)
+        # Los cambios de una misma opción suelen compartir el aviso: va una vez por opción
+        foreach ($x in Get-AvisosCambio $App $a) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
     }
     if (-not $cambian.Count) { [void](Show-Pagina $App 'ui.titulo.plan' $l); return }
     if (-not (Show-Pagina $App 'ui.titulo.plan' $l (New-Pie 'ui.pregunta.aplicar' @{ n = $cambian.Count }))) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }

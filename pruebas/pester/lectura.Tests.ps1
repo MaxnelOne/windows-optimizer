@@ -138,6 +138,17 @@ Describe 'Revisión T-010, parte 2' {
         foreach ($c in $p.Cuadros) { "$($c.Count) $(($c -join "`n").Contains($pregunta))" | Should BeExactly '20 True' }
         $p.Cuadros[0] -join "`n" -ceq ($p.Cuadros[1] -join "`n") | Should Be $false
     }
+    It 'un riesgo o advertencia que comparten varios cambios de una opción sale una sola vez' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $p = New-PantallaPrueba @() $catalogo.Textos 3000 400; $app = New-App $catalogo $s (Open-Sesion $s) $p; $n = 0
+        foreach ($x in $app.Arbol.Visibles) {
+            $t = @{}; $veces = 0
+            foreach ($y in $app.PorCaracteristica[$x].atomos) { foreach ($l in Get-AvisosCambio $app $catalogo.PorId[$y]) { $t[$l.t] = 1; $veces++ } }
+            if ($veces -eq $t.Count) { continue }
+            $n++; $p.Cuadros.Clear(); $p.Cola.Enqueue('Esc'); $app.Eleccion = @($x); Show-Plan $app
+            foreach ($de in $p.Cuadros[0], @(Get-DetalleOpcion $app (New-FilaOpcion $app $x) | ForEach-Object { $_.t })) { foreach ($k in $t.Keys) { "$x $(@($de | Where-Object { $_.Trim() -ceq $k }).Count)" | Should BeExactly "$x 1" } }
+        }
+        $n -gt 0 | Should Be $true
+    }
     It 'M2-03: también dice que no se puede deshacer' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $app = New-App $catalogo $s (Open-Sesion $s) @{}
         foreach ($x in @('irreversible', 'ui.opcion.irreversible'), @('desconocida', 'ui.opcion.reversion_desconocida')) {

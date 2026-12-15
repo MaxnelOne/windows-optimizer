@@ -7,7 +7,7 @@ Import-Module "$PSScriptRoot\..\..\laboratorio\vm\control.psm1" -Force
 Assert-Laboratorio
 $repo = [IO.Path]::GetFullPath("$PSScriptRoot\..\..\..")
 Import-Module "$repo\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
-$catalogo = Open-Catalogo "$repo\catalogo"; $sid = Get-SidProceso; $atomos = @($catalogo.Atomos | Select-Object -First 3)
+$catalogo = Open-Catalogo "$repo\catalogo"; $sid = Get-SidProceso; $atomos = @($catalogo.Atomos | Where-Object { $_.objetivo.colmena -ceq 'HKCU' } | Select-Object -First 3)
 
 if ($Que) {
     $l = @{}

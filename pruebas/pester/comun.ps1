@@ -232,7 +232,7 @@ function Test-VectorPlan($c, $at, $doc) {
     $o, $c.espera
 }
 function Test-VectorVista($c, $at, $doc) {
-    $s = New-SistemaPrueba (New-RegistroSimulado $c.registro) $c.usuario_destino
+    $s = New-SistemaPrueba (New-RegistroSimulado $c.registro $c.fallas) $c.usuario_destino
     $otro = $c.registro; if ($c.ContainsKey('registro_independiente')) { $otro = $c.registro_independiente }
     $s.Afuera = New-LecturaDe (New-RegistroSimulado $otro $c.fallas_independiente)
     $n = @{}; foreach ($k in $at.Keys) { $n[$at[$k].id] = $k }
