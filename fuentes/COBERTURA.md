@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 65 |
-| Sobre valores de registro distintos | 64 |
-| En HKCU / HKLM | 48 / 17 |
-| Respaldados por 2 o más proyectos | 60 |
+| Átomos | 66 |
+| Sobre valores de registro distintos | 65 |
+| En HKCU / HKLM | 48 / 18 |
+| Respaldados por 2 o más proyectos | 61 |
 | Respaldados por 1 proyecto y Microsoft | 5 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 26 (40 %) |
+| Microsoft documenta el cambio exacto (RF-14) | 27 (40 %) |
 | Microsoft documenta la función, no este cambio exacto | 12 (18 %) |
-| Sin documentación de Microsoft | 27 (41 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `9b0e4e7a58bf8eeea95a0a073d6efe9eb2b294c41e8899238e86e297d6271fc8` |
+| Sin documentación de Microsoft | 27 (40 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `2f7175906c9a7152cd2dcce8028c7a98045e5768a492bc07cc8c9708c4630cd2` |
 
 ## Por fuente (regla R14)
 
@@ -25,19 +25,19 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 51 | 51 |
-| bloatynosy | 176 | 46 | 47 |
+| atlas | 416 | 52 | 52 |
+| bloatynosy | 176 | 47 | 48 |
 | debloat-windows-10 | 162 | 11 | 11 |
-| optimizer | 312 | 38 | 38 |
+| optimizer | 312 | 39 | 39 |
 | privacy-sexy | 590 | 16 | 16 |
-| revi-playbook | 552 | 31 | 31 |
+| revi-playbook | 552 | 32 | 32 |
 | sophia | 111 | 25 | 25 |
 | thisiswin11 | 61 | 19 | 19 |
 | tiny11builder | 55 | 15 | 15 |
-| win11debloat | 248 | 50 | 51 |
+| win11debloat | 248 | 51 | 52 |
 | windows10debloater | 35 | 8 | 8 |
 | winutil | 117 | 23 | 24 |
-| xd-antispy | 50 | 16 | 16 |
+| xd-antispy | 50 | 17 | 17 |
 
 ## Átomos
 
@@ -107,6 +107,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-5aafa655c83e8d9a` | Quitar los destacados de la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `EnableDynamicContentInWSB` | REG_DWORD `0` | 2 | cambio | bajo |
 | `reg-5e5e3f4215f696db` | Pausar la indización con batería | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventIndexOnBattery` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-43820ae7fe04bca8` | Impedir las consultas remotas al índice | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-e94692350529ed48` | Sin Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
 | `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
 
 ## Excluidos (P-24)
@@ -119,10 +120,9 @@ catálogo o en esta sección.
 | Una sola fuente, sin el cambio exacto en Microsoft | 45 |
 | Otra edición de Windows | 16 |
 | Windows 11 lo ignora | 15 |
-| Repetido | 10 |
+| Repetido | 12 |
 | Las fuentes se contradicen | 7 |
 | Sin efecto propio | 7 |
-| Borra datos que no se recuperan | 3 |
 | No se sabe qué hace | 3 |
 | Debilita la seguridad (P-31) | 1 |
 | Se decide en otra tanda | 1 |
@@ -187,7 +187,7 @@ catálogo o en esta sección.
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnSettings` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightWindowsWelcomeExperience` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `IncludeEnterpriseSpotlight` | `REG_DWORD 0` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
-| `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | `REG_DWORD 1` (3) | Borra datos que no se recuperan: Microsoft dice que al activarla se borran las capturas de Recall ya guardadas: el valor se repone, las capturas no. |
+| `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | `REG_DWORD 1` (3) | Repetido: Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente. |
 | `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | `REG_DWORD 1` (2); `eliminar_valor` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (5) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |
 | `HKCU\System\GameConfigStore` → `GameDVR_DSEBehavior` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -230,8 +230,7 @@ catálogo o en esta sección.
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `ConnectedSearchUseWebOverMeteredConnections` | `REG_DWORD 0` (3) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `DisableWebSearch` | `REG_DWORD 1` (5) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search` → `PreventUnwantedAddIns` | `REG_SZ  ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `AllowRecallEnablement` | `REG_DWORD 0` (3) | Borra datos que no se recuperan: Microsoft dice que al activarla se borran las capturas de Recall ya guardadas: el valor se repone, las capturas no. |
-| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | `REG_DWORD 1` (6) | Borra datos que no se recuperan: Microsoft dice que al activarla se borran las capturas de Recall ya guardadas: el valor se repone, las capturas no. |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `AllowRecallEnablement` | `REG_DWORD 0` (3) | Repetido: Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente. |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableSettingsAgent` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `RemoveMicrosoftCopilotApp` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI` → `TurnOffSavingSnapshots` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |

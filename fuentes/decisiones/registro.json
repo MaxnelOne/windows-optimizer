@@ -28,14 +28,9 @@
       ]
     },
     {
-      "motivo": "borra_datos",
-      "nota": "Microsoft dice que al activarla se borran las capturas de Recall ya guardadas: el valor se repone, las capturas no.",
+      "motivo": "repetido",
+      "nota": "Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente.",
       "valores": [
-        {
-          "colmena": "HKLM",
-          "nombre": "DisableAIDataAnalysis",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
-        },
         {
           "colmena": "HKCU",
           "nombre": "DisableAIDataAnalysis",
@@ -1259,7 +1254,7 @@
       "riesgo": "bajo",
       "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
       "textos": {
-        "descripcion": "Paint deja de ofrecer el borrado de objetos con fondo inventado por IA. Sin documentación de Microsoft. Vale para todas las cuentas del equipo.",
+        "descripcion": "Paint deja de ofrecer el borrado de objetos con fondo inventado por IA. Vale para todas las cuentas del equipo.",
         "titulo": "Desactivar el borrado generativo de Paint"
       },
       "tipo_dato": "REG_DWORD",
@@ -1274,7 +1269,7 @@
       "riesgo": "bajo",
       "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
       "textos": {
-        "descripcion": "Paint deja de ofrecer el recorte automático de la figura principal. Sin documentación de Microsoft. Vale para todas las cuentas del equipo.",
+        "descripcion": "Paint deja de ofrecer el recorte automático de la figura principal. Vale para todas las cuentas del equipo.",
         "titulo": "Desactivar Quitar fondo en Paint"
       },
       "tipo_dato": "REG_DWORD",
@@ -1715,7 +1710,7 @@
       "riesgo": "bajo",
       "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
       "textos": {
-        "descripcion": "La búsqueda de Windows deja de traer resultados web. Sin documentación de Microsoft.",
+        "descripcion": "La búsqueda de Windows deja de traer resultados web.",
         "titulo": "Quitar los resultados de Bing de la búsqueda"
       },
       "tipo_dato": "REG_DWORD",
@@ -1869,7 +1864,7 @@
       "riesgo": "medio",
       "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
       "textos": {
-        "descripcion": "El servicio que cataloga tus archivos tiene en cuenta el modo de energía elegido. Sin documentación de Microsoft. Vale para todas las cuentas del equipo.",
+        "descripcion": "El servicio que cataloga tus archivos tiene en cuenta el modo de energía elegido. Vale para todas las cuentas del equipo.",
         "riesgo": "Los archivos nuevos pueden tardar más en aparecer en las búsquedas.",
         "titulo": "Ajustar la indización al modo de energía"
       },
@@ -2004,6 +1999,50 @@
       "textos": {
         "descripcion": "Mientras jugás, Windows reduce la actividad de fondo para favorecer al juego.",
         "titulo": "Activar el Modo de juego"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "irreversible": true,
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableAIDataAnalysis",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/DisableAIDataAnalysis",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableAIDataAnalysis",
+      "requiere": "cerrar_sesion",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "textos": {
+        "descripcion": "Windows no guarda capturas de tu pantalla para buscar en ellas. Borra las que ya tengas, y el programa no puede devolverlas. Vale para todas las cuentas del equipo.",
+        "riesgo": "Windows borra las capturas de Recall ya guardadas. Ni esas capturas ni el ajuste se pueden reponer desde este programa.",
+        "titulo": "Sin Recall"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1

@@ -120,6 +120,15 @@ class Armar(unittest.TestCase):
         for crudos, motivo in (([crudo('a')], 'una_fuente'), ([crudo('a'), crudo('b', '2')], 'contradictorio'), ([crudo('a'), crudo('b')], None)):
             self.assertEqual(list(X.sin_decidir(pares(*crudos), decisiones()).values()), [motivo])
 
+    def test_regla_de_seguridad(self):
+        d = {**decisiones(), 'regla_seguridad': ['Sin clasificar']}
+        self.assertEqual(list(X.sin_decidir(pares(crudo('a'), crudo('b')), d).values()), ['protegido'])
+
+    def test_irreversible_y_sin_verificar(self):
+        atomos, textos = X.armar(pares(crudo('a'), crudo('b')), decisiones(decision(irreversible=True)), LOCK, AUDITORIA)
+        self.assertEqual(atomos[0]['reversion']['reversibilidad'], 'irreversible')
+        self.assertIn('Sin verificar', textos[f'atomo.{atomos[0]["id"]}.descripcion'])
+
     def test_equipo(self):
         datos = pares(*(crudo(i, clave='HKLM:\\' + RUTA) for i in 'ab'))
         a = X.armar(datos, decisiones(decision(colmena='HKLM')), LOCK, AUDITORIA)[0][0]

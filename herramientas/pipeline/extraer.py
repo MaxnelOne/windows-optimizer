@@ -31,12 +31,14 @@ TEXTOS = os.path.join(RAIZ, 'catalogo', 'i18n', 'es', 'catalogo.json')
 INFORME = os.path.join(RAIZ, 'fuentes', 'COBERTURA.md')
 EXTRACTOR = {'nombre': 'registro', 'version': '1.1.0'}
 MINIMO_FUENTES = 2
+SIN_VERIFICAR = ' Sin verificar: Microsoft no documenta este ajuste.'
 PALABRAS_IGUALES = 8  # umbral de docs/licencias/reglas-para-el-catalogo.md
 
 MOTIVOS = {
     'una_fuente': 'Una sola fuente, sin el cambio exacto en Microsoft', 'contradictorio': 'Las fuentes se contradicen', 'otra_edicion': 'Otra edición de Windows',
-    'ignorado': 'Windows 11 lo ignora', 'sin_efecto': 'Sin efecto propio', 'repetido': 'Repetido', 'borra_datos': 'Borra datos que no se recuperan',
-    'debilita_seguridad': 'Debilita la seguridad (P-31)', 'sin_saber': 'No se sabe qué hace', 'otra_tanda': 'Se decide en otra tanda'}
+    'ignorado': 'Windows 11 lo ignora', 'sin_efecto': 'Sin efecto propio', 'repetido': 'Repetido', 'no_expresable': 'No se puede expresar como una opción',
+    'debilita_seguridad': 'Debilita la seguridad (P-31)', 'duda_seguridad': 'Duda sobre la seguridad (P-31)',
+    'protegido': 'Toca una protección de Windows y no consta que la mejore (P-31)', 'sin_saber': 'No se sabe qué hace', 'otra_tanda': 'Se decide en otra tanda'}
 
 COLMENAS = {'hkcu': 'HKCU', 'hkey_current_user': 'HKCU', 'hklm': 'HKLM', 'hkey_local_machine': 'HKLM',
             'hku': 'HKU', 'hkey_users': 'HKU', 'hkcr': 'HKCR', 'hkey_classes_root': 'HKCR'}
@@ -143,10 +145,13 @@ def armar(normalizados, decisiones, lock, auditoria):
             'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']},
                            'build': d.get('build', {'evidencia': desconocida}),
                            'ediciones': {'evidencia': desconocida, 'incluye': ['*']}},
-            'reversion': {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'},
+            'reversion': {'estrategia': 'ninguna', 'motivo': 'datos_eliminados', 'reversibilidad': 'irreversible'} if d.get('irreversible') else
+                         {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'},
             'procedencia': procedencia(registros, d['microsoft'], lock, auditoria)})
         atomos.append(atomo)
         textos.update({f'atomo.{atomo["id"]}.{k}': v for k, v in d['textos'].items()})
+        if not d['microsoft']:
+            textos[f'atomo.{atomo["id"]}.descripcion'] += SIN_VERIFICAR
     mismos = collections.defaultdict(list)
     for a in atomos:
         mismos[idatomo.clave_propiedad(a)].append(a['id'])
@@ -166,11 +171,15 @@ def datos_por_valor(normalizados):
 
 
 def sin_decidir(normalizados, decisiones):
-    """{valor: motivo} de los valores de los grupos cerrados sin decisión propia. Con 2 fuentes de acuerdo, el motivo es None."""
+    """{valor: motivo} de los valores de los grupos cerrados sin decisión propia. Con 2 fuentes de acuerdo, el motivo es None:
+    hay que decidir. En los grupos de `regla_seguridad` nunca: lo que no se rescató a mano queda afuera (P-31)."""
     decididos = {clave(d) for d in decisiones['incluir']} | {clave(v) for e in decisiones['excluir'] for v in e['valores']}
     salida = {}
     for k, datos in sorted(datos_por_valor(normalizados).items()):
         if k in decididos or k[2] == '*' or inventario.grupo(inventario.Op(*k)) not in [('aplica', g) for g in decisiones['grupos_cerrados']]:
+            continue
+        if inventario.grupo(inventario.Op(*k))[1] in decisiones.get('regla_seguridad', []):
+            salida[k] = 'protegido'
             continue
         acuerdo = max(len(p) for p in datos.values()) >= MINIMO_FUENTES
         salida[k] = None if acuerdo else 'una_fuente' if len(set().union(*datos.values())) == 1 else 'contradictorio'
