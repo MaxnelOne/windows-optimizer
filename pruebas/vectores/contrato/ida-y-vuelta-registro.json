@@ -1,59 +1,6 @@
 {
   "adr": "0007",
   "atomos": {
-    "borrar-clave": {
-      "accion": "eliminar_clave",
-      "alcance": "usuario",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "nada",
-        "riesgo": "bajo"
-      },
-      "id": "reg-1fedaf1ff343240f",
-      "objetivo": {
-        "colmena": "HKCU",
-        "ruta": "Software\\Ejemplo",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro"
-    },
     "copilot": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -337,6 +284,10 @@
       "espera": {
         "estado_previo": {
           "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
           "tipo_dato": "REG_DWORD",
           "valor": 1,
           "valor_existia": true
@@ -371,6 +322,10 @@
       "espera": {
         "estado_previo": {
           "clave_existia": true,
+          "crudo": {
+            "datos": "31000000",
+            "tipo": 1
+          },
           "tipo_dato": "REG_SZ",
           "valor": "1",
           "valor_existia": true
@@ -405,6 +360,10 @@
       "espera": {
         "estado_previo": {
           "clave_existia": true,
+          "crudo": {
+            "datos": "2500540045004d00500025000000",
+            "tipo": 2
+          },
           "tipo_dato": "REG_EXPAND_SZ",
           "valor": "%TEMP%",
           "valor_existia": true
@@ -602,6 +561,10 @@
       "espera": {
         "estado_previo": {
           "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
           "tipo_dato": "REG_DWORD",
           "valor": 1,
           "valor_existia": true
@@ -620,59 +583,6 @@
           "Enabled": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "borrar-clave",
-      "caso": "eliminar-clave-con-hijas",
-      "espera": {
-        "estado_previo": {
-          "arbol": {
-            "subclaves": {
-              "Hija": {
-                "subclaves": {},
-                "valores": [
-                  {
-                    "nombre": "",
-                    "tipo_dato": "REG_BINARY",
-                    "valor": "00ff"
-                  }
-                ]
-              }
-            },
-            "valores": [
-              {
-                "nombre": "a",
-                "tipo_dato": "REG_SZ",
-                "valor": "x"
-              }
-            ]
-          },
-          "clave_existia": true
-        },
-        "registro_aplicado": {
-          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {}
-        },
-        "resultado": "aplicado",
-        "reversion": {
-          "resultado": "revertido"
-        }
-      },
-      "hallazgo": "H-01",
-      "registro": {
-        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo": {
-          "a": {
-            "tipo_dato": "REG_SZ",
-            "valor": "x"
-          }
-        },
-        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo\\Hija": {
-          "": {
-            "tipo_dato": "REG_BINARY",
-            "valor": "00ff"
           }
         }
       },
@@ -736,6 +646,10 @@
       "espera": {
         "estado_previo": {
           "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
           "tipo_dato": "REG_DWORD",
           "valor": 0,
           "valor_existia": true
@@ -777,21 +691,6 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
-      "atomo": "borrar-clave",
-      "caso": "arbol-de-mas-de-25-niveles-no-se-aplica",
-      "espera": {
-        "error": {
-          "codigo": "CAPTURA_IMPOSIBLE"
-        },
-        "resultado": "omitido"
-      },
-      "hallazgo": "H-25",
-      "registro": {
-        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25": {}
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
       "atomo": "publicidad-0",
       "caso": "escritura-que-no-queda",
       "espera": {
@@ -800,6 +699,10 @@
         },
         "estado_previo": {
           "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
           "tipo_dato": "REG_DWORD",
           "valor": 1,
           "valor_existia": true
@@ -908,6 +811,396 @@
             "valor": 1
           }
         }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "previo-sz-sin-nulo-final",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "410062006300",
+            "tipo": 1
+          },
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "P-15",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "410062006300",
+            "tipo": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "previo-sz-de-0-bytes",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "",
+            "tipo": 1
+          },
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "P-15",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "",
+            "tipo": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "previo-multi-sz-sin-doble-cierre",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "61000000",
+            "tipo": 7
+          },
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "P-15",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "61000000",
+            "tipo": 7
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "previo-multi-sz-con-cadena-vacia-adentro",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "610000000000620000000000",
+            "tipo": 7
+          },
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "P-15",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "610000000000620000000000",
+            "tipo": 7
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "previo-sz-con-cantidad-impar-de-bytes",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "4100000000",
+            "tipo": 1
+          },
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "P-15",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "4100000000",
+            "tipo": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "previo-tipo-desconocido",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "0100ff",
+            "tipo": 9
+          },
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "P-15",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "0100ff",
+            "tipo": 9
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "cambios_externos": [
+        {
+          "borrar": true,
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"
+        }
+      ],
+      "caso": "clave-borrada-por-fuera-sin-confirmar",
+      "espera": {
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {}
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "MODIFICADO_DESPUES"
+          },
+          "resultado": "omitido"
+        }
+      },
+      "hallazgo": "N-03",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "cambios_externos": [
+        {
+          "borrar": true,
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"
+        }
+      ],
+      "caso": "clave-borrada-por-fuera-se-recrea",
+      "confirma": true,
+      "espera": {
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "N-03",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-borrar",
+      "cambios_externos": [
+        {
+          "borrar": true,
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"
+        }
+      ],
+      "caso": "valor-eliminado-y-clave-borrada-por-fuera",
+      "espera": {
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {}
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "N-03",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "relectura-imposible",
+      "espera": {
+        "error": {
+          "codigo": "ACCESO_DENEGADO"
+        },
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "resultado": "fallido",
+        "reversion": {
+          "error": {
+            "codigo": "ACCESO_DENEGADO"
+          },
+          "resultado": "fallido"
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "ilegible_al_releer"
+      },
+      "hallazgo": "N-05",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "colmena-no-cargada-no-se-aplica",
+      "espera": {
+        "error": {
+          "codigo": "COLMENA_NO_CARGADA"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "N-06",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-500": {}
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },

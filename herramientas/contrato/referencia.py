@@ -1,33 +1,39 @@
 """Implementación de referencia del comportamiento del contrato, sobre un registro en memoria.
 
-No es un motor: no toca Windows. Fija, sin ambigüedad, lo que los ADR 0004, 0006, 0007, 0008 y 0011
+No es un motor: no toca Windows. Fija, sin ambigüedad, lo que los ADR 0004 a 0008, 0011 y 0012
 dicen en prosa, y comprueba los vectores de pruebas/vectores/contrato/ (ver su README). Cubre solo el
 núcleo y el tipo registro. Si un ADR y este archivo se contradicen, es un error del contrato: se
 corrige, no se elige.
 """
+import hashlib
+
 if __package__ in (None, ''):
-    from contrato import canonico, idatomo, semantica
+    from contrato import canonico, crudo, idatomo, semantica
 else:
-    from . import canonico, idatomo, semantica
+    from . import canonico, crudo, idatomo, semantica
 
 MOTIVOS = ['MOTOR', 'EDICION', 'BUILD', 'ARQUITECTURA', 'USUARIO_DESTINO', 'IRREVERSIBLE', 'NO_APLICABLE', 'DEPENDENCIA']
 DE_VALOR = ('establecer_valor', 'eliminar_valor')
 m = canonico.minus_ascii
+cumple = semantica.cumple
 
 
 # ---------- registro en memoria ----------
 class Registro:
-    """claves: {ruta completa: {nombre: {tipo_dato, valor}}}. La ruta empieza con la raíz: HKLM,
-    HKLM(32) para la vista de 32 bits, o HKU\\<sid>. Los ancestros de una clave existen siempre.
-    fallas: {ruta completa: 'ilegible' | 'no_conserva'} simula una clave que no se puede leer o que
-    descarta las escrituras sin dar error."""
+    """claves: {ruta completa: {nombre: valor}}, con valor {tipo, datos} en crudo, como se guarda, o
+    {tipo_dato, valor}, que se codifica. La ruta empieza con la raíz: HKLM, HKLM(32) para la vista de
+    32 bits, o HKU\\<sid>. Los ancestros de una clave existen siempre.
+    fallas: {ruta completa: falla} simula una clave que no se puede leer ('ilegible'), que deja de
+    poder leerse después de escribirla ('ilegible_al_releer') o que descarta las escrituras sin dar
+    error ('no_conserva')."""
 
     def __init__(self, claves, fallas=None):
         self.claves = {}
         self.fallas = {m(k): v for k, v in (fallas or {}).items()}
         for ruta, valores in claves.items():
             self.crear(ruta)
-            self.claves[m(ruta)][1].update({m(n): (n, v) for n, v in valores.items()})
+            for n, v in valores.items():
+                self.poner(ruta, n, v if 'datos' in v else crudo.codificar(v['tipo_dato'], v['valor']))
 
     def existe(self, ruta):
         return m(ruta) in self.claves
@@ -37,6 +43,14 @@ class Registro:
         for i in range(1, len(partes) + 1):
             r = '\\'.join(partes[:i])
             self.claves.setdefault(m(r), (r, {}))
+
+    def poner(self, ruta, nombre, valor_crudo):
+        """Crea las claves que falten y escribe tipo y bytes tal cual."""
+        self.crear(ruta)
+        self.claves[m(ruta)][1][m(nombre)] = (nombre, valor_crudo)
+
+    def quitar(self, ruta, nombre):
+        self.claves[m(ruta)][1].pop(m(nombre), None)
 
     def hijas(self, ruta):
         pre = m(ruta) + '\\'
@@ -54,26 +68,18 @@ class Registro:
         return v[1] if v else None
 
     def arbol(self, ruta):
-        return {'valores': [{'nombre': n, **v} for _, (n, v) in sorted(self.claves[m(ruta)][1].items())],
+        return {'valores': [{'nombre': n, **crudo.legible(v)} for _, (n, v) in sorted(self.claves[m(ruta)][1].items())],
                 'subclaves': {self.claves[h][0].rsplit('\\', 1)[1]: self.arbol(h) for h in sorted(self.hijas(ruta))}}
 
     def poner_arbol(self, ruta, arbol):
         self.crear(ruta)
-        self.claves[m(ruta)][1].update({m(v['nombre']): (v['nombre'], {k: v[k] for k in ('tipo_dato', 'valor')}) for v in arbol['valores']})
+        for v in arbol['valores']:
+            self.poner(ruta, v['nombre'], crudo.codificar(v['tipo_dato'], v['valor']))
         for n, h in arbol['subclaves'].items():
             self.poner_arbol(ruta + '\\' + n, h)
 
     def volcado(self):
         return {r: {n: v for _, (n, v) in sorted(vs.items())} for _, (r, vs) in sorted(self.claves.items())}
-
-
-def sin_signo(tipo_dato, leido):
-    """.NET entrega DWORD y QWORD con signo; el contrato los guarda sin signo (ADR 0004)."""
-    if tipo_dato == 'REG_DWORD':
-        return leido % 2**32
-    if tipo_dato == 'REG_QWORD':
-        return str(int(leido) % 2**64)
-    return leido
 
 
 # ---------- detectar, aplicar, revertir (ADR 0004 y 0007) ----------
@@ -106,25 +112,27 @@ def capturar(accion, resuelto, reg):
     if accion in DE_VALOR:
         v = reg.leer(ruta, resuelto['nombre'])
         previo['valor_existia'] = v is not None
-        previo.update(v or {})
+        if v:
+            previo.update(crudo=v, **crudo.legible(v))
     elif accion == 'eliminar_clave' and previo['clave_existia']:
         previo['arbol'] = reg.arbol(ruta)
-        if semantica.niveles(previo['arbol']) > semantica.MAX_NIVELES:
+        if semantica.niveles(previo['arbol']) > semantica.MAX_NIVELES or not _todo_legible(previo['arbol']):
             return None
     return previo
 
 
-def cumple(accion, deseado, actual):
-    """True si el estado capturado es el que deja la acción. Para las que eliminan, ausente = aplicado."""
-    if accion == 'establecer_valor':
-        return actual['valor_existia'] and all(actual[k] == deseado[k] for k in ('tipo_dato', 'valor'))
-    if accion == 'eliminar_valor':
-        return not actual['valor_existia']
-    return actual['clave_existia'] == (accion == 'crear_clave')
+def _todo_legible(arbol):
+    return all('valor' in v for v in arbol['valores']) and all(_todo_legible(h) for h in arbol['subclaves'].values())
+
+
+def sin_colmena(resuelto, reg):
+    """La colmena del usuario destino no está cargada: en 1.0.0 nunca se carga (ADR 0005)."""
+    return 'sid' in resuelto and not reg.existe(raiz(resuelto))
 
 
 def detectar(atomo, reg, sid):
-    actual = capturar(atomo['accion'], resolver(atomo, sid), reg)
+    o = resolver(atomo, sid)
+    actual = None if sin_colmena(o, reg) else capturar(atomo['accion'], o, reg)
     if actual is None:
         return 'desconocido'
     return 'aplicado' if cumple(atomo['accion'], atomo, actual) else 'no_aplicado'
@@ -136,6 +144,8 @@ def aplicar(atomo, reg, sid):
     e = {'id_atomo': idatomo.derivar_id(atomo), 'tipo': atomo['tipo'], 'accion': accion, 'objetivo_resuelto': o,
          'requiere': atomo['efectos']['requiere'], 'estrategia': atomo['reversion']['estrategia']}
     e.update({k: atomo[k] for k in ('valor', 'tipo_dato') if k in atomo})
+    if sin_colmena(o, reg):
+        return {**e, 'resultado': 'omitido', 'error': {'codigo': 'COLMENA_NO_CARGADA'}}
     previo = capturar(accion, o, reg)
     if previo is None:
         return {**e, 'resultado': 'omitido', 'error': {'codigo': 'CAPTURA_IMPOSIBLE'}}
@@ -145,15 +155,19 @@ def aplicar(atomo, reg, sid):
     ruta = raiz(o) + '\\' + o['ruta']
     if reg.fallas.get(m(ruta)) != 'no_conserva':
         if accion == 'establecer_valor':
-            reg.crear(ruta)
-            reg.claves[m(ruta)][1][m(o['nombre'])] = (o['nombre'], {k: atomo[k] for k in ('tipo_dato', 'valor')})
+            reg.poner(ruta, o['nombre'], crudo.codificar(atomo['tipo_dato'], atomo['valor']))
         elif accion == 'eliminar_valor':
-            del reg.claves[m(ruta)][1][m(o['nombre'])]
+            reg.quitar(ruta, o['nombre'])
         elif accion == 'crear_clave':
             reg.crear(ruta)
         else:
             reg.borrar(ruta)
-    if cumple(accion, atomo, capturar(accion, o, reg)):
+    if reg.fallas.get(m(ruta)) == 'ilegible_al_releer':
+        reg.fallas[m(ruta)] = 'ilegible'
+    despues = capturar(accion, o, reg)
+    if despues is None:
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
+    if cumple(accion, atomo, despues):
         return {**e, 'resultado': 'aplicado'}
     return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
 
@@ -178,18 +192,19 @@ def revertir(entrada, reg, confirma=False):
     accion, o, previo = entrada['accion'], entrada['objetivo_resuelto'], entrada['estado_previo']
     base = raiz(o)
     ruta = base + '\\' + o['ruta']
+    if sin_colmena(o, reg):
+        return {'resultado': 'omitido', 'error': {'codigo': 'COLMENA_NO_CARGADA'}}
     actual = capturar(accion, o, reg)
     if actual is None:
         return {'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
-    campos = ('valor_existia', 'tipo_dato', 'valor') if accion in DE_VALOR else ('clave_existia', 'arbol')
+    campos = ('valor_existia', 'crudo') if accion in DE_VALOR else ('clave_existia', 'arbol')
     if any(actual.get(k) != previo.get(k) for k in campos):
         if not cumple(accion, entrada, actual) and not confirma:
             return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}
         if accion in DE_VALOR and previo['valor_existia']:
-            reg.crear(ruta)
-            reg.claves[m(ruta)][1][m(o['nombre'])] = (o['nombre'], {k: previo[k] for k in ('tipo_dato', 'valor')})
+            reg.poner(ruta, o['nombre'], previo['crudo'])
         elif accion in DE_VALOR:
-            reg.claves[m(ruta)][1].pop(m(o['nombre']), None)
+            reg.quitar(ruta, o['nombre'])
         elif accion == 'eliminar_clave':
             reg.borrar(ruta)
             reg.poner_arbol(ruta, previo['arbol'])
@@ -201,19 +216,30 @@ def revertir(entrada, reg, confirma=False):
     return {'resultado': 'revertido', **({'claves_restantes': quedan} if quedan else {})}
 
 
-def revertir_varias(entradas, orden, reg):
-    """Revierte las entradas (por índice) en el orden dado. Después de cada una reintenta las
-    claves_restantes de las reversiones anteriores."""
+def revertir_entrada(entrada, reg, motor_acciones, esquemas, confirma=False):
+    """revertir, con una entrada que pudo escribir otro motor o una versión más nueva (ADR 0008)."""
+    if entrada['accion'] not in motor_acciones.get(entrada['tipo'], []) or not esquemas.entrada_conocida(entrada):
+        return {'resultado': 'omitido', 'error': {'codigo': 'NO_SOPORTADO_EN_MOTOR'}}
+    return revertir(entrada, reg, confirma)
+
+
+def revertir_varias(entradas, orden, reg, falla=None):
+    """Revierte las entradas (por índice) en el orden dado y devuelve los intentos guardados. Después
+    de cada una reintenta las claves_restantes de las reversiones anteriores. falla (ADR 0007):
+    'inicio' si el respaldo no se puede guardar antes de empezar, o el índice de la entrada cuyo
+    intento no se pudo guardar. En los dos casos se frena ahí."""
     intentos = {}
-    for i in orden:
+    for i in () if falla == 'inicio' else orden:
         r = revertir(entradas[i], reg)
+        if i == falla:
+            break
         intentos[i] = r
         for j, previo in intentos.items():
             if j != i and previo and 'claves_restantes' in previo:
                 quedan = limpiar(raiz(entradas[j]['objetivo_resuelto']), previo.pop('claves_restantes'), reg)
                 if quedan:
                     previo['claves_restantes'] = quedan
-    return [intentos[i] for i in orden]
+    return list(intentos.values())
 
 
 # ---------- compatibilidad (ADR 0008) ----------
@@ -246,7 +272,7 @@ def _build(requisito, entorno):
 
 
 def motivo_propio(atomo, entorno, opciones, deteccion, esquemas):
-    if not entiende(atomo, esquemas) or atomo['tipo'] not in entorno['motor_tipos']:
+    if not entiende(atomo, esquemas) or atomo['accion'] not in entorno['motor_acciones'].get(atomo['tipo'], []):
         return 'MOTOR'
     req = atomo['requisitos']
     if req['ediciones']['incluye'] != ['*'] and entorno.get('familia') not in req['ediciones']['incluye']:
@@ -314,23 +340,69 @@ def planificar(seleccion, agrupacion, atomos, motivos):
     return {'orden': orden, 'arrastrados': sorted(set(peso) - elegidos)}
 
 
-def ejecutar(orden, atomos, resultados):
-    """Resultado de cada átomo del plan. resultados: {id: resultado} de los que no dan 'aplicado' por
-    sí mismos. Un fallo corta solo a sus dependientes."""
+def ejecutar(orden, atomos, resultados, falla=None):
+    """(guardado, escritos): el resultado de cada átomo en el respaldo, y los que se escribieron en el
+    sistema. resultados: {id: resultado} de los que no dan 'aplicado' por sí mismos. Un fallo corta
+    solo a sus dependientes. falla (ADR 0007), cuando el respaldo no se puede guardar: 'inicio',
+    {'antes': id} al guardar la entrada o {'despues': id} al anotar su resultado. Se frena ahí."""
     deps = {a['id']: a['relaciones']['depende_de'] for a in atomos}
-    salida = {}
-    for x in orden:
-        if any(salida[d] in ('fallido', 'omitido') for d in deps[x]):
-            salida[x] = 'omitido'
-        else:
-            salida[x] = resultados.get(x, 'aplicado')
-    return salida
+    guardado, escritos = {}, []
+    for x in () if falla == 'inicio' else orden:
+        if falla == {'antes': x}:
+            break
+        if any(guardado[d] in ('fallido', 'omitido') for d in deps[x]):
+            guardado[x] = 'omitido'
+            continue
+        guardado[x] = resultados.get(x, 'aplicado')
+        if guardado[x] in ('aplicado', 'fallido'):
+            escritos.append(x)
+            if falla == {'despues': x}:
+                guardado[x] = 'pendiente'
+                break
+    return guardado, escritos
+
+
+FUERZA = ['nada', 'reiniciar_explorer', 'cerrar_sesion', 'reiniciar']
+
+
+def juntar_requiere(entradas):
+    """Lo único que se pide al terminar. entradas: [(resultado, requiere)]."""
+    return max((r if r in FUERZA else 'reiniciar' for res, r in entradas if res in ('aplicado', 'fallido')), key=FUERZA.index, default='nada')
+
+
+def deshecho_por_fuera(id_atomo, objetivo, entradas, deteccion):
+    """RF-10. entradas: las de todos los respaldos, de la más vieja a la más nueva. Se mira la última
+    que tocó el mismo objetivo, sea de este átomo o de otro."""
+    def clave(o):
+        return {k: m(v) for k, v in o.items()}
+    sobre = [e for e in entradas if e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and clave(e['objetivo_resuelto']) == clave(objetivo)]
+    if not sobre or deteccion != 'no_aplicado':
+        return False
+    u = sobre[-1]
+    return u['resultado'] == 'aplicado' and u['id_atomo'] == id_atomo and 'revertido' not in u.get('reversiones', [])
 
 
 def cerrar_interrumpida(entradas):
     """Cierre de un respaldo en_curso encontrado al abrir. entradas: [(resultado, detección actual)].
     No escribe en el sistema."""
     return ['aplicado' if r == 'pendiente' and d == 'aplicado' else 'fallido' if r == 'pendiente' else r for r, d in entradas]
+
+
+# ---------- apertura del catálogo y de un respaldo (ADR 0008 y 0012) ----------
+def version_admitida(version_esquema):
+    return version_esquema.split('.')[0] == '1'
+
+
+def abrir_catalogo(manifiesto, contenido):
+    """contenido: {ruta: texto}. Las clases desconocidas se ignoran."""
+    if not version_admitida(manifiesto['version_esquema']):
+        return 'rechazar'
+    for f in manifiesto['archivos']:
+        if f['clase'] in ('agrupacion', 'ediciones', 'lote', 'textos'):
+            texto = contenido.get(f['ruta'])
+            if texto is None or hashlib.sha256(texto.encode('utf-8')).hexdigest() != f['sha256']:
+                return 'rechazar'
+    return 'usar'
 
 
 # ---------- raíz de respaldos (ADR 0007) ----------

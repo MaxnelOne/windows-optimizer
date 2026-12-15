@@ -193,6 +193,62 @@
         0
       ],
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "respaldo-que-no-se-puede-guardar-al-empezar",
+      "espera": [],
+      "falla_respaldo": "inicio",
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "intento-que-no-se-puede-guardar-frena",
+      "espera": [],
+      "falla_respaldo": 1,
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     }
   ],
   "formato": "vectores-contrato",

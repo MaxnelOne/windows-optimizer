@@ -1,0 +1,84 @@
+{
+  "adr": "0004",
+  "atomos": {
+    "borrar-clave": {
+      "accion": "eliminar_clave",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-1fedaf1ff343240f",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Ejemplo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro"
+    }
+  },
+  "casos": [
+    {
+      "atomo": "borrar-clave",
+      "caso": "eliminar-clave-ausente-es-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "H-05",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "borrar-clave",
+      "caso": "eliminar-clave-presente",
+      "espera": "no_aplicado",
+      "hallazgo": "H-05",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "estado": "provisional",
+  "formato": "vectores-contrato",
+  "tema": "deteccion",
+  "version_esquema": "1.0.0"
+}

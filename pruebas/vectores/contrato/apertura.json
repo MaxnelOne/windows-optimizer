@@ -1,0 +1,168 @@
+{
+  "adr": "0012",
+  "casos": [
+    {
+      "caso": "hashes-iguales",
+      "contenido": {
+        "atomos/registro.json": "{}\n",
+        "i18n/es/ui.json": "{\"ñ\": 1}\n"
+      },
+      "espera": "usar",
+      "hallazgo": "N-03",
+      "manifiesto": {
+        "archivos": [
+          {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "clase": "textos",
+            "ruta": "i18n/es/ui.json",
+            "sha256": "077860dcd19aace015985731ff5af9a504e7cf0207267ccb97fdc6800dd37126"
+          }
+        ],
+        "version_esquema": "1.0.0"
+      }
+    },
+    {
+      "caso": "un-hash-no-coincide",
+      "contenido": {
+        "atomos/registro.json": "{}\n",
+        "i18n/es/ui.json": "{\"ñ\": 2}\n"
+      },
+      "espera": "rechazar",
+      "hallazgo": "N-03",
+      "manifiesto": {
+        "archivos": [
+          {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "clase": "textos",
+            "ruta": "i18n/es/ui.json",
+            "sha256": "077860dcd19aace015985731ff5af9a504e7cf0207267ccb97fdc6800dd37126"
+          }
+        ],
+        "version_esquema": "1.0.0"
+      }
+    },
+    {
+      "caso": "falta-un-archivo",
+      "contenido": {
+        "atomos/registro.json": "{}\n"
+      },
+      "espera": "rechazar",
+      "hallazgo": "N-03",
+      "manifiesto": {
+        "archivos": [
+          {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "clase": "textos",
+            "ruta": "i18n/es/ui.json",
+            "sha256": "077860dcd19aace015985731ff5af9a504e7cf0207267ccb97fdc6800dd37126"
+          }
+        ],
+        "version_esquema": "1.0.0"
+      }
+    },
+    {
+      "caso": "clase-desconocida-se-ignora",
+      "contenido": {
+        "atomos/registro.json": "{}\n",
+        "i18n/es/ui.json": "{\"ñ\": 1}\n"
+      },
+      "espera": "usar",
+      "hallazgo": "N-03",
+      "manifiesto": {
+        "archivos": [
+          {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "clase": "textos",
+            "ruta": "i18n/es/ui.json",
+            "sha256": "077860dcd19aace015985731ff5af9a504e7cf0207267ccb97fdc6800dd37126"
+          },
+          {
+            "clase": "nueva",
+            "ruta": "x/y.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "version_esquema": "1.0.0"
+      }
+    },
+    {
+      "caso": "menor-mas-nueva",
+      "contenido": {
+        "atomos/registro.json": "{}\n",
+        "i18n/es/ui.json": "{\"ñ\": 1}\n"
+      },
+      "espera": "usar",
+      "hallazgo": "N-03",
+      "manifiesto": {
+        "archivos": [
+          {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "clase": "textos",
+            "ruta": "i18n/es/ui.json",
+            "sha256": "077860dcd19aace015985731ff5af9a504e7cf0207267ccb97fdc6800dd37126"
+          }
+        ],
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "mayor-distinta",
+      "contenido": {
+        "atomos/registro.json": "{}\n",
+        "i18n/es/ui.json": "{\"ñ\": 1}\n"
+      },
+      "espera": "rechazar",
+      "hallazgo": "N-03",
+      "manifiesto": {
+        "archivos": [
+          {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "clase": "textos",
+            "ruta": "i18n/es/ui.json",
+            "sha256": "077860dcd19aace015985731ff5af9a504e7cf0207267ccb97fdc6800dd37126"
+          }
+        ],
+        "version_esquema": "2.0.0"
+      }
+    },
+    {
+      "caso": "respaldo-de-una-menor-mas-nueva",
+      "espera": "usar",
+      "hallazgo": "N-03",
+      "respaldo_version_esquema": "1.4.0"
+    },
+    {
+      "caso": "respaldo-de-otra-mayor",
+      "espera": "rechazar",
+      "hallazgo": "N-03",
+      "respaldo_version_esquema": "2.0.0"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "apertura",
+  "version_esquema": "1.0.0"
+}

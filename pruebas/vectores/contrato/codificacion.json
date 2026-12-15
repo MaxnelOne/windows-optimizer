@@ -1,0 +1,317 @@
+{
+  "adr": "0004",
+  "casos": [
+    {
+      "caso": "sz",
+      "crudo": {
+        "datos": "4100620063000000",
+        "tipo": 1
+      },
+      "espera": {
+        "tipo_dato": "REG_SZ",
+        "valor": "Abc"
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-vacio",
+      "crudo": {
+        "datos": "0000",
+        "tipo": 1
+      },
+      "espera": {
+        "tipo_dato": "REG_SZ",
+        "valor": ""
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-tilde-y-emoji",
+      "crudo": {
+        "datos": "f1003dd800de0000",
+        "tipo": 1
+      },
+      "espera": {
+        "tipo_dato": "REG_SZ",
+        "valor": "ñ😀"
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "expand-sz-sin-expandir",
+      "crudo": {
+        "datos": "25005500530045005200500052004f00460049004c00450025005c0078000000",
+        "tipo": 2
+      },
+      "espera": {
+        "tipo_dato": "REG_EXPAND_SZ",
+        "valor": "%USERPROFILE%\\x"
+      },
+      "hallazgo": "H-06"
+    },
+    {
+      "caso": "dword",
+      "crudo": {
+        "datos": "01000000",
+        "tipo": 4
+      },
+      "espera": {
+        "tipo_dato": "REG_DWORD",
+        "valor": 1
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "dword-bit-alto-sin-signo",
+      "crudo": {
+        "datos": "00000080",
+        "tipo": 4
+      },
+      "espera": {
+        "tipo_dato": "REG_DWORD",
+        "valor": 2147483648
+      },
+      "hallazgo": "H-06"
+    },
+    {
+      "caso": "dword-maximo-sin-signo",
+      "crudo": {
+        "datos": "ffffffff",
+        "tipo": 4
+      },
+      "espera": {
+        "tipo_dato": "REG_DWORD",
+        "valor": 4294967295
+      },
+      "hallazgo": "H-06"
+    },
+    {
+      "caso": "qword",
+      "crudo": {
+        "datos": "0500000000000000",
+        "tipo": 11
+      },
+      "espera": {
+        "tipo_dato": "REG_QWORD",
+        "valor": "5"
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "qword-maximo-sin-signo",
+      "crudo": {
+        "datos": "ffffffffffffffff",
+        "tipo": 11
+      },
+      "espera": {
+        "tipo_dato": "REG_QWORD",
+        "valor": "18446744073709551615"
+      },
+      "hallazgo": "H-06"
+    },
+    {
+      "caso": "binary",
+      "crudo": {
+        "datos": "00ff",
+        "tipo": 3
+      },
+      "espera": {
+        "tipo_dato": "REG_BINARY",
+        "valor": "00ff"
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "binary-de-0-bytes",
+      "crudo": {
+        "datos": "",
+        "tipo": 3
+      },
+      "espera": {
+        "tipo_dato": "REG_BINARY",
+        "valor": ""
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "none",
+      "crudo": {
+        "datos": "0a",
+        "tipo": 0
+      },
+      "espera": {
+        "tipo_dato": "REG_NONE",
+        "valor": "0a"
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "none-de-0-bytes",
+      "crudo": {
+        "datos": "",
+        "tipo": 0
+      },
+      "espera": {
+        "tipo_dato": "REG_NONE",
+        "valor": ""
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "multi-sz",
+      "crudo": {
+        "datos": "610000006200630000000000",
+        "tipo": 7
+      },
+      "espera": {
+        "tipo_dato": "REG_MULTI_SZ",
+        "valor": [
+          "a",
+          "bc"
+        ]
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "multi-sz-vacio",
+      "crudo": {
+        "datos": "0000",
+        "tipo": 7
+      },
+      "espera": {
+        "tipo_dato": "REG_MULTI_SZ",
+        "valor": []
+      },
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-sin-nulo-final",
+      "crudo": {
+        "datos": "410062006300",
+        "tipo": 1
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-de-0-bytes",
+      "crudo": {
+        "datos": "",
+        "tipo": 1
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "multi-sz-sin-doble-cierre",
+      "crudo": {
+        "datos": "61000000",
+        "tipo": 7
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "multi-sz-con-cadena-vacia-adentro",
+      "crudo": {
+        "datos": "610000000000620000000000",
+        "tipo": 7
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-con-cantidad-impar-de-bytes",
+      "crudo": {
+        "datos": "4100000000",
+        "tipo": 1
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "tipo-desconocido",
+      "crudo": {
+        "datos": "0100ff",
+        "tipo": 9
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-con-nulo-adentro",
+      "crudo": {
+        "datos": "6100000062000000",
+        "tipo": 1
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "sz-utf-16-invalido",
+      "crudo": {
+        "datos": "00d80000",
+        "tipo": 1
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "multi-sz-vacio-con-dos-ceros",
+      "crudo": {
+        "datos": "00000000",
+        "tipo": 7
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "multi-sz-de-0-bytes",
+      "crudo": {
+        "datos": "",
+        "tipo": 7
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "dword-de-2-bytes",
+      "crudo": {
+        "datos": "0100",
+        "tipo": 4
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "qword-de-4-bytes",
+      "crudo": {
+        "datos": "01000000",
+        "tipo": 11
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "dword-big-endian-no-es-dword",
+      "crudo": {
+        "datos": "00000001",
+        "tipo": 5
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    },
+    {
+      "caso": "numero-de-tipo-maximo",
+      "crudo": {
+        "datos": "",
+        "tipo": 4294967295
+      },
+      "espera": null,
+      "hallazgo": "P-15"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "codificacion",
+  "version_esquema": "1.0.0"
+}

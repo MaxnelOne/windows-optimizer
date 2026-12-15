@@ -290,6 +290,61 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "deteccion-nueva": {
+      "accion": "ejecutar",
+      "alcance": "sistema",
+      "deteccion": {
+        "modo": "por_evento"
+      },
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "cmd-56273a1be44c03d0",
+      "objetivo": {
+        "interprete": "powershell"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "depende_del_entorno",
+        "reversibilidad": "desconocida"
+      },
+      "tipo": "comando",
+      "valor": "y"
+    },
     "estrategia-nueva": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -459,6 +514,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "motivo-nuevo": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-6624c28122b04c98",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "f11",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "otro_motivo",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "relacion-nueva": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -572,6 +683,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "tipo-dato-nuevo": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-dccd5cc48b469327",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "f12",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_LINK",
+      "valor": 0
+    },
     "tipo-nuevo": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -627,6 +794,64 @@
       "tipo": "impresora",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "valor-con-otra-forma": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c2b3dadafb3b0dd2",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "f13",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": {
+        "entero": 0
+      }
     }
   },
   "casos": [
@@ -637,13 +862,25 @@
         "arquitectura": "x64",
         "build": 26100,
         "familia": "Pro",
-        "motor_tipos": [
-          "registro",
-          "servicio",
-          "archivo",
-          "capacidad",
-          "comando"
-        ],
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
         "ubr": 2605,
         "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
@@ -653,10 +890,13 @@
         "alcance-nuevo": "MOTOR",
         "campo-nuevo-en-objetivo": "MOTOR",
         "campo-nuevo-en-requisitos": "MOTOR",
+        "deteccion-nueva": "MOTOR",
         "estrategia-nueva": "MOTOR",
         "familia-nueva": "MOTOR",
         "relacion-nueva": "MOTOR",
-        "tipo-nuevo": "MOTOR"
+        "tipo-dato-nuevo": "MOTOR",
+        "tipo-nuevo": "MOTOR",
+        "valor-con-otra-forma": "MOTOR"
       },
       "hallazgo": "H-08",
       "opciones": {}
@@ -668,13 +908,25 @@
         "arquitectura": "x64",
         "build": 26100,
         "familia": "Pro",
-        "motor_tipos": [
-          "registro",
-          "servicio",
-          "archivo",
-          "capacidad",
-          "comando"
-        ],
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
         "ubr": 2605,
         "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
@@ -682,6 +934,7 @@
       "espera": {
         "campo-nuevo-en-la-raiz": null,
         "fuente-de-evidencia-nueva": null,
+        "motivo-nuevo": null,
         "requiere-nuevo": null
       },
       "hallazgo": "H-08",

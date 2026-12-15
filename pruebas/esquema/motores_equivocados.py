@@ -1,0 +1,133 @@
+"""Comprueba que los vectores distinguen un motor bueno de uno equivocado (N-03 de T-004).
+
+    python -I pruebas/esquema/motores_equivocados.py
+
+Cada motor equivocado es la implementación de referencia con un solo cambio, hecho en memoria: no
+escribe nada. Está detectado si al menos un vector da otra cosa. El primer grupo son los 16 que
+pasaban los 85 vectores de la entrega anterior.
+"""
+import os
+import sys
+import types
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(DIR))
+sys.path.insert(0, os.path.join(RAIZ, 'herramientas'))
+from contrato import vectores  # noqa: E402
+from contrato.esquemas import Esquemas  # noqa: E402
+
+REF = os.path.join(RAIZ, 'herramientas', 'contrato', 'referencia.py')
+VECTORES = os.path.join(RAIZ, 'pruebas', 'vectores', 'contrato')
+
+_CUMPLE = 'cumple = semantica.cumple\n'
+_COMPARAR = '''def cumple(accion, deseado, actual):
+    if accion != 'establecer_valor' or not actual['valor_existia']:
+        return semantica.cumple(accion, deseado, actual)
+    a, b = actual['crudo'], crudo.codificar(deseado['tipo_dato'], deseado['valor'])
+    return %s
+'''
+_ORDEN = ('    orden, faltan = [], set(peso)\n    while faltan:\n', '''    orden, faltan = [], set(peso)
+
+    def poner(x):
+        for d in sorted(por_id[x]['relaciones']['depende_de'], key=peso.get):
+            poner(d)
+        if x not in orden:
+            orden.append(x)
+    for x in sorted(peso, key=peso.get):
+        poner(x)
+    faltan.clear()
+    while faltan:
+''')
+
+N03 = [
+    ('no compara el tipo del valor', _CUMPLE, _COMPARAR % "a['datos'] == b['datos']"),
+    ('compara textos sin distinguir mayúsculas', _CUMPLE,
+     _COMPARAR % "a == b or 'valor' in crudo.legible(a) and a['tipo'] == b['tipo'] and m(str(crudo.legible(a)['valor'])) == m(str(deseado['valor']))"),
+    ('pone una dependencia justo antes de quien la pide', *_ORDEN),
+    ('no ve conflictos con átomos arrastrados', "for x in peso for y in por_id[x]['relaciones']['conflictos'] if y in peso", "for x in elegidos for y in por_id[x]['relaciones']['conflictos'] if y in elegidos"),
+    ('usa la última característica en lugar de la primera', 'min(peso.get(x, k), k)', 'max(peso.get(x, k), k)'),
+    ('no desempata por id del tema', "k = (0, temas[c['tema']], c['tema'],", "k = (0, temas[c['tema']], '',"),
+    ('revierte con estrategia ninguna', " or entrada['estrategia'] == 'ninguna'", ''),
+    ('no repone un valor si alguien borró su clave', "            reg.poner(ruta, o['nombre'], previo['crudo'])", "            if reg.existe(ruta):\n                reg.poner(ruta, o['nombre'], previo['crudo'])"),
+    ('ignora una dependencia que no está en el catálogo', "motivos.get(d, 'MOTOR')", 'motivos.get(d)'),
+    ('DEPENDENCIA pisa otro motivo', "if motivos[a['id']] is None and any(", "if motivos[a['id']] != 'DEPENDENCIA' and any("),
+    ('trata motivo como campo crítico', "INFORMATIVOS = {'evidencia', 'motivo'}", "INFORMATIVOS = {'evidencia'}"),
+    ('no trata valor ni tipo_dato como campos críticos', "'valor', 'tipo_dato', 'alcance'", "'alcance'"),
+    ('no trata deteccion como campo crítico', "'alcance', 'deteccion',", "'alcance',"),
+    ('corta en 24 niveles', '> semantica.MAX_NIVELES', '> semantica.MAX_NIVELES - 1'),
+    ('rechaza una raíz cuyo dueño es SYSTEM', "carpeta['propietario'] in CONFIABLES", "carpeta['propietario'] == 'S-1-5-32-544'"),
+    ('pisa una clave recreada sin avisar', 'if not cumple(accion, entrada, actual) and not confirma', 'if accion in DE_VALOR and not cumple(accion, entrada, actual) and not confirma'),
+]
+OTROS = [
+    ('revierte con la forma legible y no con el crudo', "reg.poner(ruta, o['nombre'], previo['crudo'])", "reg.poner(ruta, o['nombre'], crudo.codificar(previo.get('tipo_dato', 'REG_SZ'), previo.get('valor', '')))"),
+    ('no limpia las claves que creó', "quedan = limpiar(base", 'quedan = [] and limpiar(base'),
+    ('borra una clave creada aunque tenga algo', 'if reg.vacia(completa):', 'if True:'),
+    ('no reintenta claves_restantes', 'for j, previo in intentos.items():', 'for j, previo in ():'),
+    ('revierte lo que ya estaba aplicado', "not in ('pendiente', 'aplicado', 'fallido') or", "not in ('pendiente', 'aplicado', 'fallido', 'ya_estaba_aplicado') or"),
+    ('no revierte un fallido', "not in ('pendiente', 'aplicado', 'fallido') or", "not in ('pendiente', 'aplicado') or"),
+    ('pisa sin avisar lo que se cambió después', 'and not confirma:', 'and False:'),
+    ('escribe en la HKCU del proceso', "'colmena': 'HKU', 'sid': sid", "'colmena': 'HKU', 'sid': 'S-1-5-21-1111111111-2222222222-3333333333-500'"),
+    ('no mira si la colmena está cargada', "return 'sid' in resuelto and not reg.existe(raiz(resuelto))", 'return False'),
+    ('da por aplicado lo que no pudo releer', "    if despues is None:\n", "    if despues is None:\n        return {**e, 'resultado': 'aplicado'}\n    if False:\n"),
+    ('filtra por tipo y no por acción', "atomo['accion'] not in entorno['motor_acciones'].get(atomo['tipo'], [])", "atomo['tipo'] not in entorno['motor_acciones']"),
+    ('revierte una acción que no conoce', "entrada['accion'] not in motor_acciones.get(entrada['tipo'], []) or ", ''),
+    ('revierte una entrada con un campo que no conoce', 'or not esquemas.entrada_conocida(entrada)', ''),
+    ('compara el UBR en todo el rango', "entorno['build'] == r['minimo'] and", ''),
+    ('no propaga la dependencia', "= 'DEPENDENCIA'\n                cambio = True", "= 'DEPENDENCIA'"),
+    ('trata evidencia como campo crítico', "INFORMATIVOS = {'evidencia', 'motivo'}", "INFORMATIVOS = {'motivo'}"),
+    ('un omitido no corta a sus dependientes', "in ('fallido', 'omitido') for d", "in ('fallido',) for d"),
+    ('sigue si no puede guardar el respaldo al empezar', "for x in () if falla == 'inicio' else orden:", 'for x in orden:'),
+    ('escribe aunque no pudo guardar la entrada', "        if falla == {'antes': x}:\n            break\n", ''),
+    ('sigue si no pudo anotar el resultado', "                guardado[x] = 'pendiente'\n                break", "                guardado[x] = 'pendiente'"),
+    ('revierte aunque no puede guardar el respaldo', "for i in () if falla == 'inicio' else orden:", 'for i in orden:'),
+    ('sigue revirtiendo si no pudo anotar el intento', '        if i == falla:\n            break', '        if i == falla:\n            continue'),
+    ('RF-10: mira solo las entradas del propio átomo', "e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and", "e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and e['id_atomo'] == id_atomo and"),
+    ('RF-10: cuenta ya_estaba_aplicado', "not in ('ya_estaba_aplicado', 'omitido') and clave", "not in ('omitido',) and clave"),
+    ('RF-10: avisa de lo ya revertido', " and 'revertido' not in u.get('reversiones', [])", ''),
+    ('RF-10: no mira el objetivo', " and clave(e['objetivo_resuelto']) == clave(objetivo)", ''),
+    ('usa un catálogo con un hash que no coincide', "texto is None or hashlib.sha256(texto.encode('utf-8')).hexdigest() != f['sha256']", 'texto is None'),
+    ('abre una versión MAYOR que no es la suya', "return version_esquema.split('.')[0] == '1'", 'return True'),
+    ('junta el requiere de lo que no escribió', "if res in ('aplicado', 'fallido')", 'if True'),
+    ('cierra como aplicado todo lo pendiente', "r == 'pendiente' and d == 'aplicado'", "r == 'pendiente'"),
+    ('usa una raíz de respaldos que es un enlace', "not carpeta['es_enlace'] and", ''),
+]
+
+
+def detectan(fuente, esq):
+    """Casos que un motor con esta fuente da mal."""
+    mod = types.ModuleType('contrato.referencia_equivocada')
+    mod.__package__ = 'contrato'
+    exec(compile(fuente, 'referencia', 'exec'), mod.__dict__)
+    vectores.ref, vectores.Registro = mod, mod.Registro
+    try:
+        return [f'{f[0]}:{f[1]}' for f in vectores.correr(VECTORES, esq)[0] if f[3] != f[4]]
+    except Exception as e:  # un motor que se cae también está detectado
+        return [f'se cae con {type(e).__name__}']
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    with open(REF, encoding='utf-8') as f:
+        fuente = f.read()
+    esq = Esquemas()
+    problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS)):
+        bien = 0
+        for nombre, antes, despues in motores:
+            if fuente.count(antes) != 1:
+                problemas.append(f'{nombre}: el texto a cambiar aparece {fuente.count(antes)} veces')
+                continue
+            casos = detectan(fuente.replace(antes, despues), esq)
+            bien += bool(casos)
+            print(f'{"detectado" if casos else "PASA     "} {nombre}: {casos[0] if casos else "ningún vector lo distingue"}')
+            if not casos:
+                problemas.append(nombre)
+        print(f'{grupo}: {bien}/{len(motores)}')
+    for p in problemas:
+        print('  -', p)
+    print('RESULTADO:', 'FALLA' if problemas else 'OK')
+    return 1 if problemas else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

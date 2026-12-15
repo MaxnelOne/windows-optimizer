@@ -1,0 +1,337 @@
+{
+  "adr": "0008",
+  "casos": [
+    {
+      "caso": "entrada-normal",
+      "entrada": {
+        "accion": "establecer_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-7b16d9901565d668",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_DWORD",
+        "valor": 0
+      },
+      "espera": {
+        "resultado": "revertido"
+      },
+      "hallazgo": "N-03",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      }
+    },
+    {
+      "caso": "el-crudo-de-otro-motor-vuelve-igual",
+      "entrada": {
+        "accion": "establecer_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "0011",
+            "tipo": 8
+          },
+          "valor_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-7b16d9901565d668",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_DWORD",
+        "valor": 0
+      },
+      "espera": {
+        "resultado": "revertido"
+      },
+      "hallazgo": "P-15",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "0011",
+            "tipo": 8
+          }
+        }
+      }
+    },
+    {
+      "caso": "estrategia-ninguna-no-se-revierte",
+      "entrada": {
+        "accion": "establecer_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "estrategia": "ninguna",
+        "id_atomo": "reg-7b16d9901565d668",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_DWORD",
+        "valor": 0
+      },
+      "espera": null,
+      "hallazgo": "N-03",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      }
+    },
+    {
+      "caso": "accion-que-el-motor-no-conoce",
+      "entrada": {
+        "accion": "renombrar_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-7b16d9901565d668",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_DWORD",
+        "valor": 0
+      },
+      "espera": {
+        "error": {
+          "codigo": "NO_SOPORTADO_EN_MOTOR"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "D-09",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      }
+    },
+    {
+      "caso": "campo-que-el-motor-no-conoce",
+      "entrada": {
+        "accion": "establecer_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-7b16d9901565d668",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_DWORD",
+        "transaccion": "x",
+        "valor": 0
+      },
+      "espera": {
+        "error": {
+          "codigo": "NO_SOPORTADO_EN_MOTOR"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "N-03",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      }
+    },
+    {
+      "caso": "colmena-no-cargada",
+      "entrada": {
+        "accion": "establecer_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-7b16d9901565d668",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_DWORD",
+        "valor": 0
+      },
+      "espera": {
+        "error": {
+          "codigo": "COLMENA_NO_CARGADA"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "N-06",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-500": {}
+      }
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "reversion_entrada",
+  "version_esquema": "1.0.0"
+}
