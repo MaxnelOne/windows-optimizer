@@ -84,7 +84,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laborato
 
 - La versión 3.4.0 se escribe `Should Be`, **sin guion**. `Should -Be` es de la 4 en adelante y acá falla.
 - El encabezado del control va arriba del `Describe`.
-- Termina mal si alguna prueba falla y también si no encuentra ninguna.
+- Termina mal si una prueba falla, se saltea, queda pendiente o no da resultado, y también si un archivo no
+  carga, no tiene ninguna prueba o corre menos pruebas que los `It` que tiene escritos (por ejemplo, por un `exit`).
+- Para permitir que una no corra hay que nombrarla: `-Permitidas <archivo del repo>`, con una por línea, escrita
+  `Describe > Context > It`. Ejemplo: `pruebas/pester-falsos/permitidas.txt`.
 
 Para el motor: `-Incluir pruebas\pester,src\powershell,catalogo -Argumentos "-Ruta pruebas\pester"`.
 
@@ -98,6 +101,9 @@ Para el motor: `-Incluir pruebas\pester,src\powershell,catalogo -Argumentos "-Ru
 - La VM es Windows 11 **Enterprise, compilación 26100**; la PC es Pro 26300. No sirve para probar diferencias
   entre ediciones o compilaciones.
 - Defender está desactivado en la VM, de fábrica.
+- El portapapeles compartido está cerrado **por configuración** (`ClipboardRedirection` en `Disable`). No está probado:
+  habría que leer o pisar el portapapeles de la persona. Lo mismo vale para impresoras, audio y video. Lo que sí se
+  prueba es que no hay adaptadores de red y que la carpeta de entrada es de solo lectura.
 - UAC viene apagado (`EnableLUA` = 0) y no hay escritorio: no se puede probar el pedido de administrador, un
   administrador sin elevar ni la interfaz gráfica.
 - No se puede reiniciar ni simular un corte de luz: la VM se destruye.
@@ -108,7 +114,10 @@ Para el motor: `-Incluir pruebas\pester,src\powershell,catalogo -Argumentos "-Ru
 | Comando (`powershell -NoProfile -ExecutionPolicy Bypass -File ...`) | Qué comprueba | Tarda |
 |---|---|---|
 | `pruebas\laboratorio\pruebas\control-en-pc.ps1` | en la PC, que el control se niega, con una escritura simulada | 2 min |
-| `pruebas\laboratorio\pruebas\lanzador.ps1` | los códigos de salida, el aislamiento, Pester y que el control deja pasar en la VM | 6 min |
+| `pruebas\laboratorio\pruebas\lanzador.ps1` | los códigos de salida, que no hay red, que la entrada es de solo lectura, Pester, que el control deja pasar en la VM y que un fallo provocado nunca da `ok` | 10 min |
 | `pruebas\laboratorio\foto-pc.ps1 -Guardar a.json`, y después `-Comparar a.json` | que la PC quedó igual. Solo lee | 1 min |
+
+`pruebas\fallos-provocados.ps1` es la parte de los fallos, y corre en la VM: ensayos con casos fallados, faltantes o que
+se cortan, pruebas de Pester que no corren y un adaptador de red simulado.
 
 Los ensayos de escritura del contrato están en `ensayos/` y sus resultados en `ENSAYOS.md`.

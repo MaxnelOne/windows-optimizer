@@ -81,4 +81,4 @@ $fugaz = New-CuentaLab -Nombre 'OptLabFugaz'; [void](Wait-ComoCuenta (Start-Como
 Add-Medida 'colmena cargada 20 s despues de cerrar la sesion' (Test-Colmena)
 Add-Medida 'lo mismo con una cuenta que este ensayo no toco' ([Lab]::Existe("HKU\$($fugaz.Sid)"))
 Add-Dato 'UAC en la VM (EnableLUA)' (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System').EnableLUA
-Save-Ensayo '2-otra-cuenta'
+Save-Ensayo '2-otra-cuenta' 12

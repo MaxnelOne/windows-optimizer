@@ -53,4 +53,4 @@ foreach ($n in '', 'con\barra', ([string][char]0xD800 + 'x'), ('n' * 16383)) {
 }
 Add-Dato 'nombre de 16384 caracteres' "error $([Lab]::EscribirValor($k, 'n' * 16384, 1, (ConvertFrom-Hex '4100'), 255))"
 [void][Lab]::BorrarArbol($k)
-Save-Ensayo '1-crudo'
+Save-Ensayo '1-crudo' 8

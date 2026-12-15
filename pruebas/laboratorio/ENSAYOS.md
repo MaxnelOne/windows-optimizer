@@ -1,4 +1,4 @@
-# Ensayos de escritura en la VM (T-009a)
+# Ensayos de escritura en la VM (T-009a, corregidos con T-010)
 
 Contrato 1.0.0, commit `c8e4461`. VM: Windows Sandbox, Windows 11 Enterprise 26100.10251, PowerShell
 5.1.26100.10248, administrador elevado, sin red. Cada ensayo hace el cambio, lo revierte y compara.
@@ -12,28 +12,29 @@ Contrato 1.0.0, commit `c8e4461`. VM: Windows Sandbox, Windows 11 Enterprise 261
 | 3 | Claves enteras | funciona, **si se borra sin seguir enlaces y se comprueba el hash** (H2, H3) | 16/16 |
 | 4 | Enlaces de registro | funciona en las 25 combinaciones | 27/27 |
 | 5 | Carpeta de respaldos | funciona; un usuario común puede bloquear el programa (H5) | 22/22 |
-| 6 | Disco casi lleno | funciona; **después de aplicar con lo justo no se puede revertir** (H4) | 21/21 |
-| 7 | Proceso cortado en cada paso | funciona | 46/46 |
+| 6 | Disco casi lleno | funciona; con la cuenta de D-15, lo aplicado con lo justo se puede revertir enseguida (H4) | 23/23 |
+| 7 | Proceso cortado en cada paso, y qué se hace al abrir | funciona | 64/64 |
 | 7b | Corte de luz real | **no se puede probar** en Sandbox: la VM se destruye | — |
 | 8 | Privilegio de copia de seguridad (X-01) | funciona; no se puede probar con Defender activo | 3/3 |
 
-Para repetirlos (unos 9 minutos), desde la raíz del repo:
+Para repetirlos (unos 10 minutos), desde la raíz del repo:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\laboratorio\ensayos\todos.ps1 -Incluir pruebas\laboratorio\ensayos,pruebas\vectores\contrato -TiempoLimite 1800
 ```
 
-Con `-Argumentos "-Cuales 3,4"` corren solo esos. El detalle queda en `resultados\...\salida\`: un archivo por
+Termina con 0 solo si cada ensayo corrió todos los casos que declara y todos dieron bien. Con `-Argumentos "-Cuales 3,4"` corren solo esos. El detalle queda en `resultados\...\salida\`: un archivo por
 ensayo, y en `*.medidas.json` lo que puede variar de una corrida a otra.
 
 ## Comprobaciones
 
 | Qué | Resultado |
 |---|---|
-| Dos corridas completas seguidas, cada una en una VM nueva | `resultado.json` idéntico byte a byte (`a4e284a3…`), 155/155 casos; 518 y 528 s |
+| Dos corridas completas seguidas, cada una en una VM nueva | `resultado.json` idéntico byte a byte (`30dbe2c4…`), 175/175 casos; 573 y 569 s |
 | El control en la PC | se niega en 48/48 procesos: 16 casos en PowerShell 5.1, 5.1 de 32 bits y 7 |
 | El control en la VM | deja pasar 6/6: 3 cuentas en 5.1 y 5.1 de 32 bits. PowerShell 7 en la VM: sin probar, falta el paquete |
-| Códigos de salida del lanzador | 11/11, más "ocupado" y `-Limpiar` después de matar el lanzador |
+| Códigos de salida del lanzador | 14/14, más "ocupado" y `-Limpiar` después de matar el lanzador |
+| Fallos provocados (`fallos-provocados.ps1`) | 21/21: ensayos con casos fallados, faltantes o cortados, Pester que no corre y un adaptador de red simulado nunca dan `ok` |
 | La PC, antes y después (`foto-pc.ps1`) | 0 nombres con la marca de los ensayos en el registro legible; 0 cambios en ProgramData, cuentas, tareas, características, inicio, entorno y UAC |
 | Servicios de la PC | 2 cambios ajenos: `WUDFWpdMtp` nuevo y `StiSvc` en automático. Los hizo Windows a las 05:01:59 al conectar un celular por USB (`setupapi.dev.log` y eventos 7045 y 7040) |
 | VM abiertas al terminar | 0 |
@@ -77,13 +78,21 @@ nivel. Vale también para las claves vacías que se limpian al revertir, que ya 
 cambiado, también 0. **Qué hacer:** guardar el hash de cada copia y comprobarlo antes de borrar la clave y antes de
 reponerla. El ADR 0007 ya prevé "ruta y hash"; tiene que ser obligatorio.
 
-### H4. Si se aplica con el espacio justo, la reversión no empieza · para A
-La cuenta `3 × maximo + 16 MiB` alcanza de sobra para aplicar: con 20 cambios se usaron 0,2 MiB de los 16,5 pedidos,
-sin tocar el margen. Pero para revertir se piden otra vez los mismos bytes, y el respaldo ya guardado ocupa una
-parte. Aplicando con lo justo, revertir enseguida da "no empezó: falta lugar"; liberando lo que ocupó el
-respaldo, revierte bien. Según D-10 es correcto, pero deja a la persona con los cambios puestos y sin poder
-sacarlos. **Propuesta:** al aplicar, pedir también el tamaño del respaldo, o al revertir no contar el archivo
-que ya existe.
+### H4. Si se aplicaba con el espacio justo, la reversión no empezaba · resuelto con D-15
+La cuenta anterior, `3 × maximo + 16 MiB`, alcanzaba de sobra para aplicar, pero para revertir se piden otra vez esos
+bytes y el respaldo ya guardado ocupa una parte: la persona quedaba con los cambios puestos y sin poder sacarlos.
+
+Con la cuenta nueva (ADR 0007, D-15), medido con 20 cambios:
+
+| | Bytes |
+|---|--:|
+| cuenta anterior | 17.302.759: ahora no aplica |
+| cuenta de D-15 | 34.757.476: aplica y revierte enseguida, sin liberar nada |
+| mínimo libre al aplicar | 34.562.048 |
+| mínimo libre al revertir | 34.557.952 |
+
+Los dos márgenes de 16 MiB quedan sin tocar. La cuenta del ensayo da lo mismo que el vector `aplicar-alcanza-justo`
+(33.710.920).
 
 ### H5. Un usuario común puede impedir que el programa aplique · decisión de A y del usuario
 Cualquier cuenta puede crear antes `%ProgramData%\OptimizerRebuild`, como carpeta, enlace o archivo. El motor la
@@ -155,6 +164,7 @@ También vuelven idénticos un enlace cuyo destino no existe y el `Software\Clas
 
 ### 6. Disco casi lleno
 Volumen virtual NTFS de 128 MiB dentro de la VM, con 20 cambios de registro reales:
+- con los bytes justos de D-15: aplica y revierte enseguida, idéntico; con los de la cuenta anterior, no aplica;
 - faltan 8 KiB: no aplica, y no cambian ni el registro ni el disco;
 - se llena en 4 momentos de la preparación: no aplica y borra lo escrito;
 - se llena en el cambio 10: se frena, anota usando la reserva y deja 10 aplicados y 10 omitidos; con el disco lleno
@@ -166,8 +176,9 @@ Volumen virtual NTFS de 128 MiB dentro de la VM, con 20 cambios de registro real
 
 ### 7. Proceso cortado
 Se mata el proceso parado en el paso exacto y después se abre otra vez.
-- Al aplicar, 29 cortes: en los 6 anteriores al primer reemplazo no hay respaldo ni cambios; en los otros 23 el
-  respaldo está entero y al revertir vuelve idéntico.
+- Al aplicar, 30 cortes. En los 4 anteriores a tener el temporal entero se borra la carpeta: no se había tocado nada. En los
+  3 con el temporal entero y sin `respaldo.json`, el temporal pasa a ser el respaldo. En los otros 23 el respaldo está
+  entero. Los 30 terminan idénticos al principio.
 - Al revertir, 16 cortes: repetir la reversión vuelve idéntico en los 16.
 - 25 cortes al azar durante reemplazos continuos: 25 respaldos enteros.
 
@@ -175,13 +186,30 @@ Qué queda en la carpeta, para los puntos 7 y 8 de la revisión de T-004:
 
 | Corte | Archivos que quedan | `estado` |
 |---|---|---|
-| preparando, antes del primer reemplazo | nada, `reserva.bin`, o `reserva.bin` y el temporal | sin respaldo: no se tocó nada |
+| preparando, antes de terminar el temporal | nada, `reserva.bin`, o `reserva.bin` y el temporal cortado | sin respaldo: no se tocó nada |
+| preparando, con el temporal entero | `reserva.bin` y el temporal | `en_curso` |
 | aplicando | `reserva.bin`, respaldo, a veces el temporal | `en_curso` |
 | entre cerrar el respaldo y borrar la reserva | `reserva.bin` y respaldo | `completo` |
 | revirtiendo | `reserva.bin`, respaldo, a veces el temporal | **`completo`**: nada dice que hubo un corte |
 
-**Propuesta para A:** al abrir, con el mutex tomado, borrar las carpetas sin `respaldo.json` y, en las demás, cualquier
-`reserva.bin` y temporal, sea cual sea el `estado`.
+**Al abrir** se probó la regla del ADR 0007 con M-05 y M-06. Un corte de luz que pierde el cambio de nombre no se puede
+provocar, así que se armó a mano cómo quedaría la carpeta, después de un corte real del proceso:
+
+| `respaldo.json` | Temporal | Qué se hace | Casos |
+|---|---|---|--:|
+| falta | entero, `en_curso`, con cambios ya hechos | se recupera y revierte idéntico; un archivo ajeno no se toca | 3 |
+| falta | entero, **`completo`** (M-06) | se recupera, sigue `completo` y revierte idéntico | 2 |
+| falta | bloqueado, sin permiso de lectura o de una versión más nueva (M-05) | se saltea y no se borra nada | 3 |
+| falta | cortado, de 0 bytes o lleno de ceros | se borra la carpeta | 3 |
+| falta | cortado, y hay un archivo ajeno | se saltea y no se borra nada | 1 |
+| dañado o bloqueado | entero o ninguno | se saltea y no se borra ni se repara nada | 2 |
+
+En los 3 casos de bloqueo o permiso, cuando el archivo se puede leer otra vez, se recupera y revierte idéntico. Abrir no
+tocó el registro en ninguno de los 14.
+
+**Precisión para A (M-05):** para saber si el temporal falta no alcanza con `File.Exists`, que puede decir que no por falta de
+permiso; el ensayo mira la lista de la carpeta. "Cortado" es que se leyó y el JSON no está completo. Si el JSON está completo
+pero no cumple el esquema, el ensayo lo trata como ilegible y no lo borra.
 
 Matar el proceso no prueba un corte de luz: lo que ya recibió Windows se termina de escribir. El volcado y el reemplazo
 están, pero su efecto ante un corte real queda **no probado**. Haría falta Hyper-V.

@@ -25,4 +25,4 @@ $def = @($negadas | Where-Object { $_ -match 'Windows Defender|WinDefend|WdFilte
 Add-Dato 'negadas que son de Defender' @($def | Sort-Object)
 Add-Dato 'ramas de Defender que existen en la VM' @('HKLM\SOFTWARE\Microsoft\Windows Defender', 'HKLM\SYSTEM\CurrentControlSet\Services\WinDefend', 'HKLM\SYSTEM\CurrentControlSet\Services\WdFilter' | ForEach-Object { "$_`: $([Lab]::Existe($_))" })
 Add-Dato 'Defender en la VM' "servicio $((Get-Service WinDefend).Status), inicio $((Get-Service WinDefend).StartType); controlador WdFilter cargado: $([bool](Get-CimInstance Win32_SystemDriver -Filter "Name='WdFilter' AND State='Running'"))"
-Save-Ensayo '8-privilegio-de-copia'
+Save-Ensayo '8-privilegio-de-copia' 3

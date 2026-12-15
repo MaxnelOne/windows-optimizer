@@ -40,20 +40,26 @@ Add-Caso 'con lugar: revierte' 'revertido' (Invoke-Revertir 'V:\s1')
 Add-Caso 'el registro quedo como al principio' 'identica' (Compare-Foto $inicio ([Lab]::Foto($base, $true)))
 Add-Dato 'bytes que pide la cuenta del ADR para 20 cambios' $nec
 
-# 2. Con los bytes justos alcanza todo el recorrido; se mide el minimo libre
+# 2. Con los bytes justos de D-15 se aplica y enseguida se revierte, sin liberar nada. Se mide el minimo libre
+Add-Caso 'la cuenta de D-15 da lo mismo que el vector aplicar-alcanza-justo' 33710920 (Get-NecesarioAplicar 10000 @(100, 0))
 Clear-Volumen; $plan = New-Plan 20; Set-Libre ($nec + 8192)
 $alEmpezar = [Lab]::Libre('V:\')
 $global:minimoLibre = [long]::MaxValue
-Set-AlPaso { param($n) $l = [Lab]::Libre('V:\'); if ($l -lt $global:minimoLibre) { $global:minimoLibre = $l } }
-$a = Invoke-Aplicar 'V:\s2' $plan; Set-AlPaso { }
+$medir = { param($n) $l = [Lab]::Libre('V:\'); if ($l -lt $global:minimoLibre) { $global:minimoLibre = $l } }
+Set-AlPaso $medir
+$a = Invoke-Aplicar 'V:\s2' $plan; $minAplicar = $global:minimoLibre
 Add-Caso 'con los bytes justos: aplica' 'completo' $a.resultado
-# Para revertir se piden otra vez los mismos bytes, y el respaldo ya guardado ocupo una parte
-Add-Dato 'y revertir enseguida, sin liberar nada' (Invoke-Revertir 'V:\s2')
-Set-Libre ($nec + 8192)
-Add-Caso 'liberando lo que ocupo el respaldo, revierte' 'revertido, identica' "$(Invoke-Revertir 'V:\s2'), $(Compare-Foto $inicio ([Lab]::Foto($base, $true)))"
-Add-Medida 'libres al empezar' $alEmpezar; Add-Medida 'minimo libre durante el proceso' $global:minimoLibre
-Add-Medida 'uso maximo' ($alEmpezar - $global:minimoLibre)
-Add-Caso 'el uso maximo entra en 3 veces el maximo, sin tocar los 16 MiB de margen' $true (($alEmpezar - $global:minimoLibre) -le ($nec - 16MB))
+$quedan = [Lab]::Libre('V:\'); $global:minimoLibre = [long]::MaxValue
+Add-Caso 'con los bytes justos: revierte enseguida, sin liberar nada' 'revertido, identica' "$(Invoke-Revertir 'V:\s2'), $(Compare-Foto $inicio ([Lab]::Foto($base, $true)))"
+Set-AlPaso { }
+Add-Medida 'libres al empezar' $alEmpezar; Add-Medida 'minimo libre al aplicar' $minAplicar
+Add-Medida 'libres antes de revertir' $quedan; Add-Medida 'minimo libre al revertir' $global:minimoLibre
+Add-Caso 'los 16 MiB de margen quedan enteros, al aplicar y al revertir' 'True True' "$($minAplicar -ge 16MB) $($global:minimoLibre -ge 16MB)"
+# La cuenta de antes de D-15: con esos bytes se aplicaba y despues no se podia revertir
+$vieja = Get-Necesario $a.maximo
+Clear-Volumen; $plan = New-Plan 20; Set-Libre ($vieja + 8192)
+Add-Caso 'con los bytes de la cuenta anterior a D-15: no aplica' 'no empezo: falta lugar; identica' "$((Invoke-Aplicar 'V:\s2' $plan).resultado); $(Compare-Foto $inicio ([Lab]::Foto($base, $true)))"
+Add-Dato 'bytes que pedia la cuenta anterior a D-15' $vieja
 
 # 3. Falta un poco: no empieza y no toca nada
 Clear-Volumen; $plan = New-Plan 20; Set-Libre ($nec - 8192); $antes = (Get-ChildItem 'V:\' -Force | ForEach-Object Name) -join '|'
@@ -88,7 +94,7 @@ $a = Invoke-Aplicar 'V:\s6' $plan; Set-AlPaso { }; $j = Read-Json 'V:\s6'
 Add-Caso 'ni con la reserva: se frena y el respaldo anterior sigue entero' 'se freno en la entrada 10, guardado: no; en_curso; aplicado 9' "$($a.resultado); $($j.estado); aplicado $(@($j.entradas | Where-Object resultado -eq 'aplicado').Count)"
 Get-ChildItem 'V:\*.bin' | Remove-Item -Force
 $rec = Invoke-Recuperar 'V:\s6'
-Add-Caso 'al volver a abrir se recupera y revierte' 'en_curso; revertido; identica' "$($rec.respaldo); $(Invoke-Revertir 'V:\s6'); $(Compare-Foto $inicio ([Lab]::Foto($base, $true)))"
+Add-Caso 'al volver a abrir se recupera y revierte' 'en_curso; revertido; identica' "$($rec.estado); $(Invoke-Revertir 'V:\s6'); $(Compare-Foto $inicio ([Lab]::Foto($base, $true)))"
 
 # 7. La reserva: con que bytes aparta lugar de verdad, en una carpeta comprimida
 Clear-Volumen; [void][IO.Directory]::CreateDirectory('V:\comp'); & compact.exe /c 'V:\comp' | Out-Null
@@ -108,4 +114,4 @@ Add-Caso 'borrar la reserva y escribir lo mismo (menos 8 KiB) enseguida, 20 vece
 
 [void][Lab]::BorrarArbol($base)
 [IO.File]::WriteAllLines('C:\OptLab\e6\sacar.txt', [string[]]@('select vdisk file=C:\OptLab\e6\chico.vhdx', 'detach vdisk')); & $dp /s 'C:\OptLab\e6\sacar.txt' | Out-Null
-Save-Ensayo '6-disco-lleno'
+Save-Ensayo '6-disco-lleno' 23

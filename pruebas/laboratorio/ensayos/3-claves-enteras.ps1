@@ -130,4 +130,4 @@ foreach ($b in $borradores.Keys) {
 $todos = @($lugares.Values) + $destino
 foreach ($x in $todos) { [void][Lab]::BorrarArbol($x) }
 Add-Caso 'limpio al terminar' 0 @($todos | Where-Object { [Lab]::Existe($_) }).Count
-Save-Ensayo '3-claves-enteras'
+Save-Ensayo '3-claves-enteras' 16

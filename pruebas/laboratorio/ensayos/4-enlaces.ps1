@@ -68,4 +68,4 @@ $e3 = [Lab]::PonerPermisos($x, $sd, $true)
 Add-Caso 'borrar y recrear el Software\Classes real de la cuenta' 'errores 0 0 0; identica; destino intacto True; se sigue True' "errores $e1 $e2 $e3; $(Compare-Foto $foto ([Lab]::Foto($x, $true))); destino intacto $([Lab]::Existe($prueba)); se sigue $([Lab]::Existe("$x\OptLab4"))"
 Add-Dato 'como se recreo Software\Classes' $tipo
 [void][Lab]::BorrarArbol($prueba)
-Save-Ensayo '4-enlaces'
+Save-Ensayo '4-enlaces' 27

@@ -111,4 +111,4 @@ foreach ($m in $nombres.Keys) {
 }
 Remove-App
 Add-Caso 'limpio al terminar' $false (Test-Path -LiteralPath $app)
-Save-Ensayo '5-carpeta-respaldos'
+Save-Ensayo '5-carpeta-respaldos' 22

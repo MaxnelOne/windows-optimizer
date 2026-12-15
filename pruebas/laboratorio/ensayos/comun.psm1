@@ -24,12 +24,14 @@ function Add-Caso([string]$nombre, $esperado, $obtenido) {
 function Add-Dato([string]$nombre, $valor) { $datos[$nombre] = $valor }
 # Numeros que pueden cambiar entre corridas (tiempos, tamanos). Van a otro archivo.
 function Add-Medida([string]$nombre, $valor) { $medidas[$nombre] = $valor }
-function Save-Ensayo([string]$nombre) {
-    $r = [ordered]@{ ensayo = $nombre; casos = $casos.Count; bien = @($casos | Where-Object { $_.bien }).Count; detalle = $casos; datos = $datos }
+# $esperados: cuantos casos tiene el ensayo. Si corrieron otros, o alguno no dio lo esperado, termina con 1.
+function Save-Ensayo([string]$nombre, [int]$esperados) {
+    $r = [ordered]@{ ensayo = $nombre; esperados = $esperados; casos = $casos.Count; bien = @($casos | Where-Object { $_.bien }).Count; detalle = $casos; datos = $datos }
     [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\$nombre.json", (ConvertTo-Json -InputObject $r -Depth 8))
     [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\$nombre.medidas.json", (ConvertTo-Json -InputObject $medidas -Depth 6))
-    "$nombre`: $($r.bien)/$($r.casos)"
+    "$nombre`: $($r.bien)/$($r.casos), de $esperados esperados"
     $casos | Where-Object { -not $_.bien } | ForEach-Object { "  DISTINTO $($_.caso): esperado $($_.esperado), obtenido $($_.obtenido)" }
+    if (-not $esperados -or $r.casos -ne $esperados -or $r.bien -ne $r.casos) { exit 1 }
 }
 function ConvertFrom-Hex([string]$h) {
     $b = New-Object byte[] ($h.Length / 2)
