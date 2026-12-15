@@ -5,13 +5,21 @@
   "textos": {
     "ui.alcance.sistema": "a todas las cuentas del equipo",
     "ui.alcance.usuario": "solo a tu cuenta",
+    "ui.alerta.advertencia": "atención",
+    "ui.alerta.irreversible": "no se deshace",
+    "ui.alerta.reversion_desconocida": "quizá no se deshace",
+    "ui.alerta.riesgo_alto": "riesgo alto",
+    "ui.alerta.riesgo_bajo": "riesgo bajo",
+    "ui.alerta.riesgo_medio": "riesgo medio",
     "ui.avance": "{n} de {total}: {titulo}",
-    "ui.aviso.cancelar": "Trabajando. Para cancelar, apretá Esc.",
     "ui.aviso.choque": "Desmarcamos «{anterior}» porque no se puede usar junto con «{nueva}».",
+    "ui.aviso.hay_mas": "Hay más. Apretá {tecla} para ver todo.",
     "ui.aviso.nada_cambiado": "No se cambió nada.",
-    "ui.aviso.nada_elegido": "Todavía no elegiste ninguna opción. Entrá a un tema y marcá las que quieras.",
+    "ui.aviso.nada_elegido": "Todavía no marcaste ninguna opción. Movete con las flechas y marcá con Espacio.",
+    "ui.aviso.nada_marcado": "No hay nada marcado. Marcá con Espacio lo que quieras revertir.",
     "ui.aviso.nada_para_revertir": "No hay cambios para revertir.",
-    "ui.aviso.no_entendido": "No entendimos «{respuesta}». Escribí una de las opciones que se muestran.",
+    "ui.aviso.tecla": "Esa tecla no hace nada acá. Abajo están las que podés usar.",
+    "ui.aviso.ventana_chica": "La ventana es muy chica. Agrandala hasta que tenga al menos {ancho} columnas y {alto} renglones. Con Esc volvés.",
     "ui.bloqueo.carpeta": "No se puede guardar el respaldo, así que no se aplicó nada. {ruta} la creó o la puede modificar otra cuenta, y el programa no toca lo que no es suyo. Con una cuenta de administrador, revisá qué hay ahí y cambiale el nombre. Después volvé a abrir el programa.",
     "ui.bloqueo.catalogo": "No se puede usar la lista de opciones: falta un archivo, alguien lo cambió o es de otra versión. No se cambió nada. Volvé a bajar el programa completo. Detalle: {detalle}",
     "ui.bloqueo.espacio": "Falta espacio en {unidad}: hay {libre} libres y hacen falta {necesario}, para aplicar los cambios y para poder revertirlos después. No se aplicó nada. Liberá espacio y probá de nuevo.",
@@ -20,6 +28,7 @@
     "ui.bloqueo.mutex": "Otra cuenta u otro programa está usando {bloqueo}, que sirve para que no haya dos sesiones a la vez. No se cambió nada. Cerrá el programa en las demás cuentas; si sigue igual, reiniciá el equipo.",
     "ui.bloqueo.otra_sesion": "El programa ya está abierto en este equipo. Cerrá la otra ventana para seguir.",
     "ui.bloqueo.server_core": "Este Windows Server no tiene escritorio y el programa no lo admite. Podés ver las opciones, pero no aplicarlas.",
+    "ui.bloqueo.sin_consola": "El programa se maneja con el teclado y acá no puede leerlo. Abrilo en una ventana de PowerShell o de Terminal, sin redirigir la entrada ni la salida. No se cambió nada.",
     "ui.despues.cerrar_sesion": "se ve al volver a iniciar sesión",
     "ui.despues.nada": "se ve enseguida",
     "ui.despues.reiniciar": "se ve al reiniciar el equipo",
@@ -27,10 +36,11 @@
     "ui.elevacion.pidiendo": "El programa necesita permiso de administrador. Windows te lo va a pedir en otra ventana.",
     "ui.elevacion.rechazada": "No diste permiso de administrador, así que el programa no puede seguir. No se cambió nada.",
     "ui.elevacion.sin_permiso": "El programa se abrió sin permiso de administrador. No se cambió nada. Cerralo y abrilo de nuevo.",
-    "ui.estado.aplicado": "Ya está aplicada",
-    "ui.estado.desconocido": "No se pudo saber si está aplicada",
-    "ui.estado.no_aplicado": "Sin aplicar",
-    "ui.estado.parcial": "Aplicada en parte",
+    "ui.estado.aplicado": "aplicada",
+    "ui.estado.desconocido": "no se sabe",
+    "ui.estado.deshecha": "se deshizo",
+    "ui.estado.no_aplicado": "sin aplicar",
+    "ui.estado.parcial": "aplicada en parte",
     "ui.filtro.arquitectura": "No está disponible en la arquitectura de tu equipo.",
     "ui.filtro.build": "No está disponible en tu versión de Windows.",
     "ui.filtro.dependencia": "Necesita otra opción que no está disponible.",
@@ -39,51 +49,64 @@
     "ui.filtro.motor": "Esta versión del programa no conoce esta opción.",
     "ui.filtro.no_aplicable": "Lo que cambia no existe en este equipo.",
     "ui.filtro.usuario_destino": "No se puede aplicar al usuario que abrió el programa.",
+    "ui.formato.elemento": "· {titulo}",
     "ui.formato.mb": "{n} MB",
     "ui.formato.oculta": "{titulo}: {motivo}",
     "ui.formato.sin_titulo": "Cambio {id}",
     "ui.formato.sin_usuario": "sin usuario",
+    "ui.formato.tema": "{titulo}: {descripcion}",
+    "ui.formato.tramo": "{desde} a {hasta} de {total}",
     "ui.inicio.administrado": "Este equipo lo administra una organización. Sus reglas pueden deshacer algunos cambios.",
     "ui.inicio.deshechos": {
       "formas": {
-        "one": "Se deshizo por fuera del programa {n} cambio que habías aplicado. Puede haber sido una actualización de Windows. Está marcado en su tema.",
-        "other": "Se deshicieron por fuera del programa {n} cambios que habías aplicado. Puede haber sido una actualización de Windows. Están marcados en sus temas."
+        "one": "Se deshizo por fuera del programa {n} cambio que habías aplicado. Puede haber sido una actualización de Windows. En la lista dice «se deshizo».",
+        "other": "Se deshicieron por fuera del programa {n} cambios que habías aplicado. Puede haber sido una actualización de Windows. En la lista dice «se deshizo»."
       },
       "variable": "n"
     },
-    "ui.inicio.equipo": "Windows {edicion}, compilación {build}.{ubr}, {arquitectura}",
-    "ui.inicio.interrumpida": "El programa se cerró mientras aplicaba los cambios del {fecha}. El respaldo está completo. Con {tecla} podés revertir los que se llegaron a hacer.",
+    "ui.inicio.equipo": "Windows {edicion}, compilación {build}.{ubr}, {arquitectura}. Los cambios de usuario van a {usuario}.",
+    "ui.inicio.equipo_sin_usuario": "Windows {edicion}, compilación {build}.{ubr}, {arquitectura}",
+    "ui.inicio.interrumpida": "El programa se cerró mientras aplicaba los cambios del {fecha}. El respaldo está completo. Con {tecla}, en la lista principal, podés revertir los que se llegaron a hacer.",
     "ui.inicio.sin_usuario": "No se pudo saber quién abrió el programa. Las opciones que cambian algo en una sola cuenta no se muestran.",
-    "ui.inicio.usuario": "Los cambios de usuario se aplican a {usuario}.",
+    "ui.marca.cursor": ">",
     "ui.marca.no": "[ ]",
+    "ui.marca.raya": "─",
+    "ui.marca.recorte": "…",
     "ui.marca.si": "[x]",
-    "ui.menu.aplicar": {
-      "formas": {
-        "one": "{tecla}. Ver el plan y aplicar ({n} elegida)",
-        "other": "{tecla}. Ver el plan y aplicar ({n} elegidas)"
-      },
-      "variable": "n"
-    },
-    "ui.menu.mostrar_irreversibles": "{tecla}. Mostrar también los cambios que no se pueden deshacer",
-    "ui.menu.ocultar_irreversibles": "{tecla}. Ocultar los cambios que no se pueden deshacer",
-    "ui.menu.ocultas": {
-      "formas": {
-        "one": "{tecla}. Ver la opción que no está disponible y por qué ({n})",
-        "other": "{tecla}. Ver las opciones que no están disponibles y por qué ({n})"
-      },
-      "variable": "n"
-    },
-    "ui.menu.revertir": "{tecla}. Revertir cambios",
-    "ui.menu.salir": "{tecla}. Salir",
-    "ui.menu.tema": "{n}. {titulo} ({elegidas} de {total} elegidas)",
     "ui.opcion.advertencia": "Atención: {texto}",
     "ui.opcion.deshecha": "La habías aplicado y se deshizo por fuera del programa.",
     "ui.opcion.detalle": "Afecta {alcance}; {despues}.",
     "ui.opcion.irreversible": "No se puede deshacer.",
-    "ui.opcion.linea": "{n}. {marca} {titulo}. {estado}.",
     "ui.opcion.pisable": "La organización que administra este equipo puede deshacerla.",
     "ui.opcion.reversion_desconocida": "No sabemos si se puede deshacer por completo.",
     "ui.opcion.sin_verificar": "Sin verificar en tu versión de Windows.",
+    "ui.pie.aplicar": {
+      "formas": {
+        "one": "{tecla}: aplicar ({n} marcada)",
+        "other": "{tecla}: aplicar ({n} marcadas)"
+      },
+      "variable": "n"
+    },
+    "ui.pie.cancelar": "Esc: cancelar",
+    "ui.pie.desplazar": "Flechas: ver más",
+    "ui.pie.detalle": "{tecla}: detalle",
+    "ui.pie.marcar": "Espacio: marcar",
+    "ui.pie.mostrar_irreversibles": "{tecla}: mostrar lo que no se deshace",
+    "ui.pie.mover": "Flechas: mover",
+    "ui.pie.ocultar_irreversibles": "{tecla}: ocultar lo que no se deshace",
+    "ui.pie.ocultas": "{tecla}: no disponibles ({cantidad})",
+    "ui.pie.revertir": "{tecla}: revertir",
+    "ui.pie.revertir_marcados": {
+      "formas": {
+        "one": "Enter: seguir ({n} marcado)",
+        "other": "Enter: seguir ({n} marcados)"
+      },
+      "variable": "n"
+    },
+    "ui.pie.salir": "Esc: salir",
+    "ui.pie.seguir": "Enter: seguir",
+    "ui.pie.todos": "{tecla}: todos o ninguno",
+    "ui.pie.volver": "Esc: volver",
     "ui.plan.arrastrado": "Se agregó porque la necesita «{titulo}».",
     "ui.plan.borra": "Ahora: {antes}. Se borra.",
     "ui.plan.cambio": "Ahora: {antes}. Queda: {despues}.",
@@ -97,21 +120,17 @@
     "ui.plan.ya_estaba": "Ya está así. No se toca.",
     "ui.pregunta.aplicar": {
       "formas": {
-        "one": "¿Aplicar {n} cambio? Antes se guarda un respaldo. Escribí {si} para confirmar:",
-        "other": "¿Aplicar {n} cambios? Antes se guarda un respaldo. Escribí {si} para confirmar:"
+        "one": "{tecla}: aplicar {n} cambio, con respaldo",
+        "other": "{tecla}: aplicar {n} cambios, con respaldo"
       },
       "variable": "n"
     },
     "ui.pregunta.cerrar": "Apretá Enter para cerrar.",
-    "ui.pregunta.cuales": "Escribí los números que querés revertir, {todos} para todos o {volver} para volver:",
-    "ui.pregunta.menu": "Escribí un número o una letra:",
-    "ui.pregunta.opciones": "Escribí los números que querés marcar o desmarcar (por ejemplo, 1 3), o {volver} para volver:",
-    "ui.pregunta.pisar": "¿Revertirlos igual? Se pierde el valor que tienen ahora. Escribí {si} para confirmar:",
-    "ui.pregunta.respaldo": "Escribí el número del respaldo, {todos} para todos o {volver} para volver:",
+    "ui.pregunta.pisar": "{tecla}: revertir igual y perder el valor de ahora",
     "ui.pregunta.revertir": {
       "formas": {
-        "one": "¿Revertir {n} cambio? Escribí {si} para confirmar:",
-        "other": "¿Revertir {n} cambios? Escribí {si} para confirmar:"
+        "one": "{tecla}: revertir {n} cambio",
+        "other": "{tecla}: revertir {n} cambios"
       },
       "variable": "n"
     },
@@ -120,14 +139,16 @@
     "ui.requiere.reiniciar": "Para ver todos los cambios, reiniciá el equipo.",
     "ui.requiere.reiniciar_explorer": "Para ver todos los cambios, reiniciá el Explorador de Windows desde el Administrador de tareas, o cerrá la sesión y volvé a entrar.",
     "ui.respaldo.ajeno": "La carpeta {ruta} no tiene un respaldo, pero sí archivos que no son del programa. No se tocó. Revisá si los necesitás; si no, podés borrar la carpeta.",
-    "ui.respaldo.ilegible": "No se puede leer el respaldo {ruta}. Puede que otro programa lo esté usando, que falte permiso, que esté dañado o que lo haya hecho una versión más nueva. No se tocó. Cerrá otros programas y volvé a abrir este. Mientras no se pueda leer, los cambios de ese respaldo no se pueden revertir; el resto sigue funcionando.",
-    "ui.respaldo.linea": {
+    "ui.respaldo.cambios": {
       "formas": {
-        "one": "{n}. {fecha}, {usuario}: {cambios} cambio para revertir",
-        "other": "{n}. {fecha}, {usuario}: {cambios} cambios para revertir"
+        "one": "{n} cambio",
+        "other": "{n} cambios"
       },
-      "variable": "cambios"
+      "variable": "n"
     },
+    "ui.respaldo.del": "Del respaldo del {fecha}",
+    "ui.respaldo.ilegible": "No se puede leer el respaldo {ruta}. Puede que otro programa lo esté usando, que falte permiso, que esté dañado o que lo haya hecho una versión más nueva. No se tocó. Cerrá otros programas y volvé a abrir este. Mientras no se pueda leer, los cambios de ese respaldo no se pueden revertir; el resto sigue funcionando.",
+    "ui.respaldo.linea": "{fecha}, {usuario}",
     "ui.resultado.aplicado": {
       "formas": {
         "one": "{n} cambio aplicado.",
@@ -136,7 +157,7 @@
       "variable": "n"
     },
     "ui.resultado.cancelado": "Cancelaste. Lo que ya se había aplicado queda aplicado y se puede revertir.",
-    "ui.resultado.como_revertir": "Para deshacer estos cambios, usá {tecla} en el menú.",
+    "ui.resultado.como_revertir": "Para deshacer estos cambios, apretá {tecla} en la lista principal.",
     "ui.resultado.fallido": {
       "formas": {
         "one": "{n} cambio falló.",
@@ -192,19 +213,22 @@
     "ui.simulacion.aviso": "Simulación: nada de esto cambia tu equipo.",
     "ui.simulacion.respaldos": "Simulación: solo se ven los respaldos simulados desde que abriste el programa.",
     "ui.tecla.aplicar": "A",
+    "ui.tecla.confirmar": "S",
+    "ui.tecla.detalle": "D",
     "ui.tecla.irreversibles": "I",
     "ui.tecla.ocultas": "O",
     "ui.tecla.revertir": "R",
-    "ui.tecla.salir": "S",
-    "ui.tecla.si": "SI",
     "ui.tecla.todos": "T",
-    "ui.tecla.volver": "V",
+    "ui.titulo.avisos": "Antes de empezar",
+    "ui.titulo.cambios": "Elegí qué cambios revertir",
+    "ui.titulo.detalle": "Detalle",
     "ui.titulo.ocultas": "Opciones que no están disponibles en este equipo",
     "ui.titulo.plan": "Lo que se va a hacer",
     "ui.titulo.programa": "Optimizer-Rebuild {version}",
-    "ui.titulo.respaldos": "Cambios que se pueden revertir",
+    "ui.titulo.respaldos": "Elegí qué respaldos revertir",
     "ui.titulo.resultado": "Resultado",
-    "ui.titulo.tema": "{titulo}",
+    "ui.titulo.revertir": "Lo que se va a revertir",
+    "ui.titulo.trabajando": "Trabajando",
     "ui.valor.no_existe": "no existe",
     "ui.valor.otro": "un dato que no se puede mostrar (tipo {tipo}, {n} bytes)",
     "ui.valor.vacio": "vacío"

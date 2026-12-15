@@ -13,12 +13,33 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\powershell\Optimizador.p
 
 De verdad: doble clic en `Optimizador.cmd`. Pide administrador y aplica los cambios a la cuenta que lo abrió.
 
+## Usarlo
+
+Todo se maneja con teclas sueltas. Abajo de cada pantalla están las que valen ahí.
+
+| Tecla | Qué hace |
+|---|---|
+| Flechas, RePág, AvPág, Inicio, Fin | mueven el cursor |
+| Espacio | marca o desmarca |
+| A | muestra lo que se va a hacer con lo marcado. Todavía no cambia nada |
+| S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman |
+| D | muestra entero el detalle de la opción |
+| R | elige respaldos y cambios para revertir. Enter pasa a la pantalla siguiente |
+| T | marca todo o nada, al revertir |
+| O, I | muestran las opciones que no se pueden usar acá y las que no se deshacen, si hay |
+| Esc | vuelve. En la lista principal, sale. Mientras trabaja, cancela |
+
+Necesita una ventana de al menos 61 columnas y 20 renglones. Con la entrada o la salida redirigida, o en ISE, lo
+avisa y sale con 1.
+
 ## Cómo está armado
 
 | Parte | Qué hace |
 |---|---|
 | `Optimizador.ps1`, `Optimizador.cmd` | abren el programa |
-| `interfaz/` | la consola. Todo texto sale de una clave `ui.*`, `error.*` o del catálogo |
+| `interfaz/consola.ps1` | las pantallas y en qué orden van. Todo texto sale de una clave `ui.*`, `error.*` o del catálogo |
+| `interfaz/lista.ps1` | la lista: qué cambia con cada tecla (`Get-Paso`) y cómo se ve (`Get-Cuadro`), sin tocar la consola |
+| `interfaz/salida.ps1`, `interfaz/Dibujo.cs` | la consola de verdad: leer teclas y escribir renglones |
 | `motor/` | la lógica: catálogo, filtro, plan, registro, respaldo, aplicar y revertir |
 | `motor/sistema.ps1` | arma el equipo, real o simulado, que usa la lógica |
 | `nativo/Datos.cs` | JSON canónico y validador de esquemas |
@@ -29,7 +50,8 @@ Lo que el contrato no termina de definir está en [PENDIENTES-CONTRATO.md](PENDI
 
 ## Probarlo
 
-Todas las pruebas, en las dos versiones de PowerShell. No escriben en el registro ni en el sistema:
+Todas las pruebas, en las dos versiones de PowerShell. No escriben en el registro ni en el sistema.
+Incluyen abrir el programa en una consola oculta, con `-Simular`, y manejarlo con teclas de verdad:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\pester\correr.ps1
@@ -38,5 +60,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\pester\correr.ps1
 Aplicar y revertir de verdad, dentro de la VM del laboratorio:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo
+powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo,pruebas\pester
 ```

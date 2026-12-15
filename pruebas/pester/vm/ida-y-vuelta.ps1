@@ -1,16 +1,17 @@
 ﻿# Aplica y revierte de verdad, dentro de la VM del laboratorio. ESCRIBE EN EL REGISTRO: fuera de la VM el
 # control termina el proceso. Se lanza desde la raíz del repo:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo
+#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo,pruebas\pester
 # Con -PowerShell7 al final, lo mismo en PowerShell 7.
-# Maneja el lanzador real por teclado. El programa corre como administrador y los cambios van a otra cuenta,
+# Maneja el lanzador real en una consola real, con flechas, espacio y letras. El programa corre como administrador y los cambios van a otra cuenta,
 # común, así que también prueba RF-05.
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\..\..\laboratorio\vm\control.psm1" -Force
 Assert-Laboratorio
 Import-Module "$PSScriptRoot\..\..\laboratorio\vm\cuentas.psm1" -Force
+Import-Module "$PSScriptRoot\..\teclado.psm1"
 Import-Module "$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
 
-# El programa se abre con la misma versión de PowerShell que corre esta prueba
+# Invoke-Teclas abre el programa con la misma versión de PowerShell que corre esta prueba
 $ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $programa = "$env:OPTLAB_REPO\src\powershell\Optimizador.ps1"
 $tmp = "$env:TEMP\ida-y-vuelta"; [void][IO.Directory]::CreateDirectory($tmp)
 $r = [ordered]@{ resultado = ''; powershell = "$($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"; casos = @() }
@@ -34,11 +35,11 @@ function Get-Foto([string]$Cual) {
     [IO.File]::ReadAllText($f)
 }
 function Get-Diferencia([string]$A, [string]$B) { @(Compare-Object $A.Split("`n") $B.Split("`n") | Select-Object -First 6 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject.Trim())" }) -join ' | ' }
-function Invoke-Programa([string[]]$Teclas) {
-    [IO.File]::WriteAllLines("$tmp\teclas.txt", $Teclas)
-    $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$programa`" -UsuarioDestinoSid $sid" -RedirectStandardInput "$tmp\teclas.txt" -RedirectStandardOutput "$tmp\salida.txt" -NoNewWindow -PassThru
-    [void]$p.Handle; if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'el programa no terminó' }
-    @{ codigo = $p.ExitCode; texto = [IO.File]::ReadAllText("$tmp\salida.txt", [Console]::OutputEncoding) }
+# Maneja el programa con teclas. El texto es el de todas sus fotos
+function Invoke-Programa([string[]]$Pasos) {
+    $x = Invoke-Teclas "& '$programa' -UsuarioDestinoSid $sid" $Pasos
+    $t = @($x.fotos.Values) -join "`n"; if ($x.codigo -lt 0) { $t += $x.fin }
+    @{ codigo = $x.codigo; texto = $t }
 }
 $catalogo = Open-Catalogo "$env:OPTLAB_REPO\catalogo"
 # Cuántos átomos están como pide el catálogo, leídos con .NET y no con el motor
@@ -51,8 +52,12 @@ function Get-Aplicados {
     }
     $n
 }
-$elegir = '1', '1 2 3 4 5 6', 'v', '2', '1 2 3 4 5', 'v', '3', '1 2 3 4 5 6', 'v', '4', '1 2 3', 'v', '5', '1 2 3', 'v'
-$aplicar = 'a', 'si', 's'; $revertir = 'r', 't', 't', 'si', 's'
+$principal = 'espera Esc: salir'
+$aplicar = @($principal, 'tecla Espacio') + @(1..22 | ForEach-Object { 'tecla Abajo'; 'tecla Espacio' }) + @('espera (22 marcadas)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', $principal, 'tecla Esc')
+# El respaldo más nuevo y todos sus cambios ya vienen marcados
+$deshacer = 'letra r', 'espera Elegí qué respaldos', 'tecla Enter', 'espera Elegí qué cambios', 'tecla Enter', 'espera Lo que se va a revertir', 'letra s', 'espera Resultado', 'foto revertido', 'tecla Enter', $principal, 'tecla Esc'
+$revertir = @($principal) + $deshacer
+$traslacorte = @('espera Antes de empezar', 'foto aviso', 'tecla Enter', $principal) + $deshacer
 $real = New-Object OptimizerRebuild.RegistroWindows
 
 foreach ($vuelta in 'limpia', 'con datos raros') {
@@ -62,10 +67,10 @@ foreach ($vuelta in 'limpia', 'con datos raros') {
         $i = 0; foreach ($a in $catalogo.Atomos) { $x = $raros[$i++ % $raros.Count]; $k = "HKU\$sid\$($a.objetivo.ruta)"; if ($real.CrearClave($k) -or $real.Escribir($k, $a.objetivo.nombre, $x[0], $x[1])) { throw 'no se pudo sembrar' } }
     }
     $antes = Get-Foto $sid; $mio = Get-Foto $yo; $base = Get-Aplicados
-    $s = Invoke-Programa ($elegir + $aplicar); $n = Get-Aplicados
-    Add-Caso "$($vuelta): aplica 25 de 26 (dos se excluyen entre sí)" ($s.codigo -eq 0 -and $n -eq 25) "antes $base, después $n"
+    $s = Invoke-Programa $aplicar; $n = Get-Aplicados
+    Add-Caso "$($vuelta): aplica 25 de 26 (dos se excluyen entre sí)" ($s.codigo -eq 0 -and $n -eq 25) "antes $base, después $n, código $($s.codigo) $(if ($s.codigo) { $s.texto })"
     $s2 = Invoke-Programa $revertir; $ahora = Get-Foto $sid
-    Add-Caso "$($vuelta): revertir deja el registro idéntico" ($s2.codigo -eq 0 -and $ahora -ceq $antes) (Get-Diferencia $antes $ahora)
+    Add-Caso "$($vuelta): revertir deja el registro idéntico" ($s2.codigo -eq 0 -and $ahora -ceq $antes) "código $($s2.codigo) $(if ($s2.codigo) { $s2.texto }) $(Get-Diferencia $antes $ahora)"
     Add-Caso "$($vuelta): la cuenta que administra no cambia" ((Get-Foto $yo) -ceq $mio) (Get-Diferencia $mio (Get-Foto $yo))
 }
 
@@ -80,8 +85,8 @@ Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$e
 "@)
     $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\muere.ps1`"" -NoNewWindow -PassThru -Wait
     $cambio = (Get-Foto $sid) -cne $antes
-    $s = Invoke-Programa $revertir; $ahora = Get-Foto $sid
-    Add-Caso "muere antes del átomo $($en): lo dice al abrir" ($p.ExitCode -ne 0 -and $cambio -eq ($en -gt 0) -and $s.texto -match 'se cerró mientras\s+aplicaba')
+    $s = Invoke-Programa $traslacorte; $ahora = Get-Foto $sid
+    Add-Caso "muere antes del átomo $($en): lo dice al abrir" ($p.ExitCode -ne 0 -and $cambio -eq ($en -gt 0) -and $s.texto -match 'se cerró mientras\s+aplicaba') "código $($s.codigo)"
     Add-Caso "muere antes del átomo $($en): revertir deja el registro idéntico" ($ahora -ceq $antes) (Get-Diferencia $antes $ahora)
 }
 
@@ -97,10 +102,10 @@ $d = New-Object OptimizerRebuild.DiscoWindows; $comun = "$env:ProgramData\carpet
 Add-Caso 'distingue una carpeta segura de una que no lo es' ((Test-Raiz $d.Carpeta($raiz)) -ceq 'usar' -and (Test-Raiz $d.Carpeta($comun)) -ceq 'rechazar')
 
 # Con otra ventana abierta no se puede usar; después sí
-$b = Enter-Bloqueo; $s = Invoke-Programa @('s'); Exit-Bloqueo $b
+$b = Enter-Bloqueo; $s = Invoke-Programa @('espera ya está abierto', 'foto aviso', 'tecla Enter'); Exit-Bloqueo $b
 Add-Caso 'con otra sesión abierta avisa y sale' ($s.codigo -eq 1 -and $s.texto -match 'ya está abierto')
 # Un SID que no es de nadie: no se ofrece ningún cambio de usuario
-$guardado = $sid; $sid = 'S-1-5-21-1-2-3-4'; $s = Invoke-Programa @('s'); $sid = $guardado
+$guardado = $sid; $sid = 'S-1-5-21-1-2-3-4'; $s = Invoke-Programa @('espera Antes de empezar', 'foto aviso', 'tecla Enter', $principal, 'tecla Esc'); $sid = $guardado
 Add-Caso 'sin usuario destino lo dice y no ofrece cambios de usuario' ($s.codigo -eq 0 -and $s.texto -match 'No se pudo saber quién abrió')
 
 Stop-ScheduledTask -TaskName $tarea
