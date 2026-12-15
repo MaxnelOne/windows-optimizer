@@ -1341,6 +1341,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-223c6aeb937976d9": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-223c6aeb937976d9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HideInsiderPage",
+        "ruta": "Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-227104343ee67024": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -1476,6 +1532,62 @@
         "colmena": "HKLM",
         "nombre": "ConfigureDoNotTrack",
         "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-272167f03d219251": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-272167f03d219251",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableCoInstallers",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer",
         "vista": "nativa"
       },
       "relaciones": {
@@ -2048,6 +2160,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-346142e211d78705": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-346142e211d78705",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoAutoRebootWithLoggedOnUsers",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-3614294336d84c35": {
       "accion": "establecer_valor",
@@ -5162,6 +5334,122 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-7df780f6f82eb90f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-7df780f6f82eb90f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "IsContinuousInnovationOptedIn",
+        "ruta": "Software\\Microsoft\\WindowsUpdate\\UX\\Settings",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-800dae90bf05b8ee": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-800dae90bf05b8ee",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AUOptions",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 4
+    },
     "reg-8139a038ce59d497": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -5635,6 +5923,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-8b45bb38bdf766e2": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-8b45bb38bdf766e2",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DODownloadMode",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-8bca7ac3bcefc54b": {
       "accion": "establecer_valor",
@@ -6347,6 +6695,126 @@
       "tipo": "registro",
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
+    },
+    "reg-989d1a942ed984ef": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-989d1a942ed984ef",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoAutoUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-98f1a3a426c0078d": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-98f1a3a426c0078d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PreventDeviceMetadataFromNetwork",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Device Metadata",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-9aea14dce1eff7ba": {
       "accion": "establecer_valor",
@@ -12730,6 +13198,71 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-223c6aeb937976d9",
+      "caso": "reg-223c6aeb937976d9-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {
+          "HideInsiderPage": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-223c6aeb937976d9",
+      "caso": "reg-223c6aeb937976d9-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {
+          "HideInsiderPage": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-223c6aeb937976d9",
+      "caso": "reg-223c6aeb937976d9-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {
+          "HideInsiderPage": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-223c6aeb937976d9",
+      "caso": "reg-223c6aeb937976d9-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-223c6aeb937976d9",
+      "caso": "reg-223c6aeb937976d9-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-227104343ee67024",
       "caso": "reg-227104343ee67024-aplicado",
       "espera": "aplicado",
@@ -12933,6 +13466,71 @@
     {
       "atomo": "reg-24b63152d0a9bb20",
       "caso": "reg-24b63152d0a9bb20-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-272167f03d219251",
+      "caso": "reg-272167f03d219251-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer": {
+          "DisableCoInstallers": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-272167f03d219251",
+      "caso": "reg-272167f03d219251-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer": {
+          "DisableCoInstallers": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-272167f03d219251",
+      "caso": "reg-272167f03d219251-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer": {
+          "DisableCoInstallers": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-272167f03d219251",
+      "caso": "reg-272167f03d219251-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-272167f03d219251",
+      "caso": "reg-272167f03d219251-clave-ausente",
       "espera": "no_aplicado",
       "hallazgo": "T-007",
       "registro": {
@@ -13550,6 +14148,71 @@
     {
       "atomo": "reg-33a297871ee557d8",
       "caso": "reg-33a297871ee557d8-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-346142e211d78705",
+      "caso": "reg-346142e211d78705-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoRebootWithLoggedOnUsers": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-346142e211d78705",
+      "caso": "reg-346142e211d78705-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoRebootWithLoggedOnUsers": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-346142e211d78705",
+      "caso": "reg-346142e211d78705-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoRebootWithLoggedOnUsers": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-346142e211d78705",
+      "caso": "reg-346142e211d78705-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-346142e211d78705",
+      "caso": "reg-346142e211d78705-clave-ausente",
       "espera": "no_aplicado",
       "hallazgo": "T-007",
       "registro": {
@@ -17467,6 +18130,136 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-7df780f6f82eb90f",
+      "caso": "reg-7df780f6f82eb90f-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsUpdate\\UX\\Settings": {
+          "IsContinuousInnovationOptedIn": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-7df780f6f82eb90f",
+      "caso": "reg-7df780f6f82eb90f-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsUpdate\\UX\\Settings": {
+          "IsContinuousInnovationOptedIn": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-7df780f6f82eb90f",
+      "caso": "reg-7df780f6f82eb90f-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsUpdate\\UX\\Settings": {
+          "IsContinuousInnovationOptedIn": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-7df780f6f82eb90f",
+      "caso": "reg-7df780f6f82eb90f-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Microsoft\\WindowsUpdate\\UX\\Settings": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-7df780f6f82eb90f",
+      "caso": "reg-7df780f6f82eb90f-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-800dae90bf05b8ee",
+      "caso": "reg-800dae90bf05b8ee-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "AUOptions": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 4
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-800dae90bf05b8ee",
+      "caso": "reg-800dae90bf05b8ee-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "AUOptions": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-800dae90bf05b8ee",
+      "caso": "reg-800dae90bf05b8ee-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "AUOptions": {
+            "tipo_dato": "REG_SZ",
+            "valor": "4"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-800dae90bf05b8ee",
+      "caso": "reg-800dae90bf05b8ee-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-800dae90bf05b8ee",
+      "caso": "reg-800dae90bf05b8ee-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-8139a038ce59d497",
       "caso": "reg-8139a038ce59d497-aplicado",
       "espera": "aplicado",
@@ -18031,6 +18824,71 @@
             "valor": 1
           }
         }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8b45bb38bdf766e2",
+      "caso": "reg-8b45bb38bdf766e2-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization": {
+          "DODownloadMode": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8b45bb38bdf766e2",
+      "caso": "reg-8b45bb38bdf766e2-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization": {
+          "DODownloadMode": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8b45bb38bdf766e2",
+      "caso": "reg-8b45bb38bdf766e2-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization": {
+          "DODownloadMode": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8b45bb38bdf766e2",
+      "caso": "reg-8b45bb38bdf766e2-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-8b45bb38bdf766e2",
+      "caso": "reg-8b45bb38bdf766e2-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
@@ -18891,6 +19749,136 @@
             "valor": "Deny"
           }
         }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-989d1a942ed984ef",
+      "caso": "reg-989d1a942ed984ef-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoUpdate": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-989d1a942ed984ef",
+      "caso": "reg-989d1a942ed984ef-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoUpdate": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-989d1a942ed984ef",
+      "caso": "reg-989d1a942ed984ef-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoUpdate": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-989d1a942ed984ef",
+      "caso": "reg-989d1a942ed984ef-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-989d1a942ed984ef",
+      "caso": "reg-989d1a942ed984ef-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-98f1a3a426c0078d",
+      "caso": "reg-98f1a3a426c0078d-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\Device Metadata": {
+          "PreventDeviceMetadataFromNetwork": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-98f1a3a426c0078d",
+      "caso": "reg-98f1a3a426c0078d-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\Device Metadata": {
+          "PreventDeviceMetadataFromNetwork": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-98f1a3a426c0078d",
+      "caso": "reg-98f1a3a426c0078d-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\Device Metadata": {
+          "PreventDeviceMetadataFromNetwork": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-98f1a3a426c0078d",
+      "caso": "reg-98f1a3a426c0078d-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\Device Metadata": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-98f1a3a426c0078d",
+      "caso": "reg-98f1a3a426c0078d-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },

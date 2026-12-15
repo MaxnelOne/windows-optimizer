@@ -1008,6 +1008,201 @@
           "ruta": "Software\\Policies\\Microsoft\\Edge"
         }
       ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Deja sin controladores de Windows Update, que también traen arreglos de seguridad.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Update"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "value",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\ExcludeWUDriversInQualityUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DontSearchWindowsUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DriverServerSelection",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SearchOrderConfig",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SearchOrderConfig",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DriverSearching"
+        }
+      ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Oculta también el aviso de que falta reiniciar para terminar una actualización.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "UpdateNotificationLevel",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Atrasa los arreglos de seguridad, o deja sin actualizar las aplicaciones de la tienda.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DeferQualityUpdates",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AutoDownload",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsStore"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DODownloadMode",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "PreventDeviceMetadataFromNetwork",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Device Metadata"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "OptedIn",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Mobility"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Solo no hace nada: necesita además una cantidad de días o una versión de Windows.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DeferFeatureUpdates",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "TargetReleaseVersion",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "SetDisablePauseUXAccess",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AlwaysAutoRebootAtScheduledTime",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Son marcas internas que evitan instalar una aplicación que Windows 11 ya trae o que Microsoft retiró.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "workCompleted",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\UScheduler\\DevHomeUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "workCompleted",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\UScheduler\\OutlookUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Las plantillas de Microsoft la limitan a Windows 10 1703 y anteriores, o a Windows 8.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowBuildPreview",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PreviewBuilds"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableOSUpgrade",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsStore"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_saber",
+      "nota": "Microsoft no lo documenta y las fuentes no explican qué cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableConfigFlighting",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PreviewBuilds"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableExperimentation",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PreviewBuilds"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "HideMCTLink",
+          "ruta": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings"
+        }
+      ]
+    },
+    {
+      "motivo": "otra_tanda",
+      "nota": "El almacenamiento reservado se cambia con un comando de Windows (T-017): el valor solo cuenta al instalar.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ShippedWithReserves",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ReserveManager"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -1040,7 +1235,8 @@
     "Permisos de las aplicaciones",
     "Voz y escritura",
     "Microsoft Defender y seguridad de Windows",
-    "Edge"
+    "Edge",
+    "Windows Update y controladores"
   ],
   "incluir": [
     {
@@ -5611,6 +5807,180 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutoUpdateCfg",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoAutoUpdate",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Windows busca e instala las actualizaciones solo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
+        "titulo": "Mantener las actualizaciones automáticas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutoUpdateCfg",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AUOptions",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Es la forma de instalar en la que rige esperar el reinicio. Vale para todas las cuentas del equipo.",
+        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
+        "titulo": "Bajar solas e instalar según un horario"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 4
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoAutoRebootWithLoggedOnUsers_Title",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoAutoRebootWithLoggedOnUsers",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Windows avisa y no reinicia solo si hay una sesión abierta. Vale para todas las cuentas del equipo.",
+        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
+        "titulo": "Esperar a que una persona reinicie"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DownloadMode",
+          "referencia": "DeliveryOptimization.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DODownloadMode",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+      "textos": {
+        "descripcion": "Windows las baja solo de internet, sin intercambiar partes con equipos de tu red ni de afuera. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si tenés varios equipos, cada uno va a bajar todo de nuevo.",
+        "titulo": "No compartir actualizaciones con otros equipos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "IsContinuousInnovationOptedIn",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "cambio",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "IsContinuousInnovationOptedIn",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\WindowsUpdate\\UX\\Settings",
+      "textos": {
+        "descripcion": "Apaga el interruptor para tener lo último apenas sale. Los arreglos de seguridad llegan igual. Vale para todas las cuentas del equipo.",
+        "titulo": "No recibir las novedades antes que los demás"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "HideInsiderPage",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility",
+      "textos": {
+        "descripcion": "Oculta la página para anotarse en las versiones de prueba. Si ya estás anotado, no te saca. Vale para todas las cuentas del equipo.",
+        "titulo": "Configuración sin la página del programa Insider"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DeviceMetadata_PreventDeviceMetadataFromNetwork",
+          "referencia": "DeviceSetup.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "PreventDeviceMetadataFromNetwork",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Device Metadata",
+      "textos": {
+        "descripcion": "Al conectar algo, Windows no descarga la aplicación del fabricante. El controlador se instala igual. Vale para todas las cuentas del equipo.",
+        "riesgo": "Algunos dispositivos se ven con un icono y un nombre genéricos.",
+        "titulo": "No bajar los programas que pide un dispositivo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableCoInstallers",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer",
+      "textos": {
+        "descripcion": "Windows no ejecuta los instaladores que algunos fabricantes suman al controlador. Vale para todas las cuentas del equipo.",
+        "riesgo": "Algún dispositivo puede quedar sin una función hasta que instales su programa a mano.",
+        "titulo": "Que los controladores no instalen programas extra"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
   ],
   "regla_seguridad": [
