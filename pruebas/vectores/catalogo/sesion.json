@@ -6616,6 +6616,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 10
     },
+    "reg-706228b8b7951b72": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-706228b8b7951b72",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowFindMyDevice",
+        "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-70a6407bea176fe5": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -15649,6 +15709,7 @@
         "reg-6f4a47dabef15bca",
         "reg-7041c8d262aa55e4",
         "reg-704b67228cf60aea",
+        "reg-706228b8b7951b72",
         "reg-70a6407bea176fe5",
         "reg-716ad1833b149e67",
         "reg-71c07f58e47e83c0",
@@ -17268,6 +17329,19 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -20013,6 +20087,9 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -20284,6 +20361,12 @@
             "MicrosoftEventVwrDisableLinks": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
+            "AllowFindMyDevice": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9": {
@@ -21580,6 +21663,12 @@
             "valor": 0
           }
         },
+        "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
+          "AllowFindMyDevice": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
         "HKLM\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9": {
           "ACSettingIndex": {
             "tipo_dato": "REG_DWORD",
@@ -22718,6 +22807,7 @@
         "reg-6f4a47dabef15bca",
         "reg-7041c8d262aa55e4",
         "reg-704b67228cf60aea",
+        "reg-706228b8b7951b72",
         "reg-70a6407bea176fe5",
         "reg-716ad1833b149e67",
         "reg-71c07f58e47e83c0",
@@ -22872,6 +22962,14 @@
       "caso": "todo-el-catalogo-sobre-un-perfil-vacio",
       "espera": {
         "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
           {
             "estado_previo": {
               "ancestro_existente": "",
@@ -25767,6 +25865,9 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -26038,6 +26139,12 @@
             "MicrosoftEventVwrDisableLinks": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
+            "AllowFindMyDevice": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9": {

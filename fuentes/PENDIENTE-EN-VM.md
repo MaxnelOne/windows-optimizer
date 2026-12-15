@@ -290,6 +290,7 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `StartupBoostEnabled` | nada | sí |
 | `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `UserFeedbackAllowed` | nada | sí |
 | `reg-70a6407bea176fe5` | Visor de eventos sin enlaces a internet | `MicrosoftEventVwrDisableLinks` | nada | sí |
+| `reg-706228b8b7951b72` | Desactivar Encontrar mi dispositivo | `AllowFindMyDevice` | nada | sí |
 | `reg-0474e8f244459d9a` | Sin red en suspensión, enchufado | `ACSettingIndex` | reiniciar | sí |
 | `reg-63c6189d452b3fad` | Sin red en suspensión, con batería | `DCSettingIndex` | reiniciar | sí |
 | `reg-45619c2b5f59eb14` | No instalar aplicaciones desde otro dispositivo | `DisablePushToInstall` | nada | sí |

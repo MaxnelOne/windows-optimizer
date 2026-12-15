@@ -6616,6 +6616,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 10
     },
+    "reg-706228b8b7951b72": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-706228b8b7951b72",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowFindMyDevice",
+        "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-70a6407bea176fe5": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -15666,6 +15726,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -15954,6 +16015,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -16242,6 +16304,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -16530,6 +16593,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -16818,6 +16882,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -17106,6 +17171,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -17394,6 +17460,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -17682,6 +17749,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -17970,6 +18038,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -18258,6 +18327,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -18546,6 +18616,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -18834,6 +18905,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -19122,6 +19194,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -19410,6 +19483,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -19698,6 +19772,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -19986,6 +20061,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -20274,6 +20350,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -20562,6 +20639,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -20850,6 +20928,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -21138,6 +21217,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -21426,6 +21506,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -21714,6 +21795,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -22002,6 +22084,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -22290,6 +22373,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -22578,6 +22662,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -22866,6 +22951,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -23153,6 +23239,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -23441,6 +23528,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -23731,6 +23819,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -24019,6 +24108,7 @@
         "reg-6f4a47dabef15bca": null,
         "reg-7041c8d262aa55e4": null,
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": null,
         "reg-71c07f58e47e83c0": null,
@@ -24306,6 +24396,7 @@
         "reg-6f4a47dabef15bca": "USUARIO_DESTINO",
         "reg-7041c8d262aa55e4": "USUARIO_DESTINO",
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": "USUARIO_DESTINO",
         "reg-71c07f58e47e83c0": null,
@@ -24593,6 +24684,7 @@
         "reg-6f4a47dabef15bca": "USUARIO_DESTINO",
         "reg-7041c8d262aa55e4": "USUARIO_DESTINO",
         "reg-704b67228cf60aea": null,
+        "reg-706228b8b7951b72": null,
         "reg-70a6407bea176fe5": null,
         "reg-716ad1833b149e67": "USUARIO_DESTINO",
         "reg-71c07f58e47e83c0": null,
@@ -24880,6 +24972,7 @@
         "reg-6f4a47dabef15bca": "MOTOR",
         "reg-7041c8d262aa55e4": "MOTOR",
         "reg-704b67228cf60aea": "MOTOR",
+        "reg-706228b8b7951b72": "MOTOR",
         "reg-70a6407bea176fe5": "MOTOR",
         "reg-716ad1833b149e67": "MOTOR",
         "reg-71c07f58e47e83c0": "MOTOR",
