@@ -6,6 +6,7 @@ núcleo y el tipo registro. Si un ADR y este archivo se contradicen, es un error
 corrige, no se elige.
 """
 import hashlib
+import json
 
 if __package__ in (None, ''):
     from contrato import canonico, crudo, idatomo, semantica
@@ -219,9 +220,10 @@ def aplicar_plan(atomos, reg, sid, falla=None, entre_fases=lambda: None, cancela
     atomos: en el orden del plan. falla (ADR 0007): 'preparar', si no se puede guardar el respaldo
     completo; {'en': i, 'reserva': bool}, si no se pudo anotar el resultado del átomo i. Con la reserva
     se anota y se cierra; sin ella, o con un corte de luz, queda lo último que se guardó. cancela: el
-    átomo en curso cuando la persona canceló; se termina y se cierra."""
+    átomo en curso cuando la persona canceló; se termina y se cierra. 'preparar': canceló antes del
+    primer cambio. Un plan vacío tampoco deja respaldo (ADR 0014)."""
     disco = preparar(atomos, reg, sid)
-    if falla == 'preparar':
+    if falla == 'preparar' or cancela == 'preparar' or not atomos:
         return None, []
     entre_fases()
     creadas = set()
@@ -248,11 +250,19 @@ MARGEN, POR_ENTRADA = 16 * 2**20, 8192
 
 
 def espacio_necesario(tamano, claves_creadas):
-    """Bytes libres que hacen falta para empezar (ADR 0007). tamano: bytes del respaldo listo para
+    """Bytes libres que hacen falta para una operación; es lo que se pide al revertir (ADR 0007). tamano: bytes del respaldo listo para
     guardar. claves_creadas: por cada entrada que va a recibir un resultado o un intento, la suma de
     los largos, en caracteres, de las rutas de las claves que puede llevar en claves_restantes."""
     maximo = tamano + sum(POR_ENTRADA + 6 * c for c in claves_creadas)
     return 3 * maximo + MARGEN
+
+
+def espacio_para_aplicar(tamano, claves_creadas, otros=0):
+    """Bytes libres para aplicar y además poder revertir todo después (D-15). claves_creadas: por cada
+    entrada pendiente, la suma de los largos de las rutas que puede crear. otros: bytes de los demás
+    respaldos con claves_restantes, que una reversión también actualiza."""
+    escrito = tamano + POR_ENTRADA * len(claves_creadas)
+    return escrito + MARGEN + espacio_necesario(escrito + otros, claves_creadas)
 
 
 def limpiar(base, rutas, reg):
@@ -306,11 +316,12 @@ def revertir_entrada(entrada, reg, motor_acciones, esquemas, confirma=False):
     return revertir(entrada, reg, confirma)
 
 
-def revertir_varias(entradas, orden, reg, falla=None):
+def revertir_varias(entradas, orden, reg, falla=None, cancela=None):
     """Revierte las entradas (por índice) en el orden dado y devuelve los intentos guardados. Después
     de cada una reintenta las claves_restantes de las reversiones anteriores. falla (D-10): 'inicio' si
     el respaldo no se puede leer entero o no hay espacio; {'en': índice, 'reserva': bool} si no se pudo
-    anotar ese intento, que se guarda solo si alcanza la reserva. En todos los casos se frena ahí."""
+    anotar ese intento, que se guarda solo si alcanza la reserva. cancela: la entrada en curso cuando la
+    persona canceló, que se termina y se anota. En todos los casos se frena ahí."""
     intentos = {}
     for i in () if falla == 'inicio' else orden:
         r = revertir(entradas[i], reg)
@@ -323,9 +334,43 @@ def revertir_varias(entradas, orden, reg, falla=None):
                 quedan = limpiar(raiz(entradas[j]['objetivo_resuelto']), previo.pop('claves_restantes'), reg)
                 if quedan:
                     previo['claves_restantes'] = quedan
-        if frena:
+        if frena or cancela == i:
             break
     return list(intentos.values())
+
+
+def leer_archivo(x, esquemas):
+    """(cómo está, estado) de un respaldo.json o su temporal, a partir de su texto."""
+    try:
+        doc = json.loads(x['texto'])
+    except ValueError:
+        return 'cortado', None
+    if esquemas.validar('respaldo', doc):  # incluye lo que no es un objeto y otra MAYOR
+        return 'ilegible', None
+    return 'entero', doc['estado']
+
+
+def abrir_carpeta(c, esquemas):
+    """Qué hacer al abrir con una carpeta de la raíz (ADR 0007). c: respaldo = 'entero' o
+    'ilegible'; temporal = 'entero', 'cortado' (se leyó y no es un JSON completo) o 'ilegible'; sin el
+    campo, el archivo no está. estado: el del respaldo entero o, si falta, el del temporal entero.
+    En vez de cómo está, un archivo puede traer {texto}, que se clasifica acá. listable: false si no se pudo
+    listar la carpeta. reserva y otros (archivos que no son del programa), si los hay. Devuelve la acción y los archivos que se borran."""
+    if c.get('listable') is False:
+        return {'accion': 'saltear', 'borra': []}
+    c = dict(c)
+    for k in ('temporal', 'respaldo'):
+        if isinstance(c.get(k), dict):
+            c[k], estado = leer_archivo(c[k], esquemas)
+            c['estado'] = estado or c.get('estado')
+    sobra = (['respaldo.json.tmp'] if 'temporal' in c else []) + (['reserva.bin'] if c.get('reserva') else [])
+    if c.get('respaldo') == 'entero':
+        return {'accion': 'cerrar' if c['estado'] == 'en_curso' else 'usar', 'borra': sobra}
+    if 'respaldo' in c:
+        return {'accion': 'saltear', 'borra': []}
+    if c.get('temporal') == 'entero':
+        return {'accion': 'recuperar_y_cerrar' if c['estado'] == 'en_curso' else 'recuperar_y_usar', 'borra': [x for x in sobra if x == 'reserva.bin']}
+    return {'accion': 'saltear' if c.get('otros') or c.get('temporal') == 'ilegible' else 'borrar_carpeta', 'borra': []}
 
 
 # ---------- compatibilidad (ADR 0008) ----------

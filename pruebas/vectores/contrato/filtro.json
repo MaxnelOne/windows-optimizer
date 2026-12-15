@@ -1794,6 +1794,619 @@
       },
       "hallazgo": "H-05",
       "opciones": {}
+    },
+    {
+      "caso": "edicion-incluida-y-build-minimo-justo",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 30000,
+        "familia": "Enterprise",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "enterprise": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "la-otra-edicion-incluida",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 30000,
+        "familia": "Education",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "enterprise": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-incluida-y-un-build-menos",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 29999,
+        "familia": "Enterprise",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "enterprise": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "edicion-no-incluida-con-build-valido",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 30000,
+        "familia": "Home",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "enterprise": "EDICION"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "arquitectura-incluida",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "arm64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arm64": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "build-menor-que-el-primer-rango",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19043,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "primer-rango-ubr-insuficiente",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19044,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 3757,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "primer-rango-ubr-justo",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19044,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 3758,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "segundo-rango-ubr-insuficiente",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19045,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 3757,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "segundo-rango-ubr-justo",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19045,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 3758,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "un-build-mas-que-el-maximo",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 19046,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "un-build-menos-que-el-ultimo-minimo",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22630,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rangos": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "rango-abierto-un-build-menos",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22620,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 9999,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rango-abierto": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "rango-abierto-un-build-mas-sin-ubr",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 22622,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 0,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rango-abierto": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "servidor-un-build-mas",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 20349,
+        "familia": "Server",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "rango-servidor": "BUILD"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "con-usuario-destino",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "maquina": null,
+        "todos": null
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
+    },
+    {
+      "caso": "sin-usuario-destino-ni-comando",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 1
+      },
+      "espera": {
+        "maquina": null,
+        "todos": "USUARIO_DESTINO"
+      },
+      "hallazgo": "T-007",
+      "opciones": {}
     }
   ],
   "formato": "vectores-contrato",

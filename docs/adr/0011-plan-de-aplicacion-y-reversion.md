@@ -1,6 +1,6 @@
 # 0011. Plan de aplicación y de reversión
 
-Estado: aceptado (T-004). Cierra H-11, parte de H-12 y N-02; incorpora P-17 y D-10.
+Estado: aceptado (T-004). Cierra H-11, parte de H-12 y N-02; incorpora P-17 y D-10. Aclarado en T-007 (ADR 0014).
 
 ## Contexto
 Misma selección, dos motores: sin un orden escrito darían dos secuencias, dos respaldos y quizás dos
@@ -24,16 +24,19 @@ cortes de luz, ni qué hacer si al revertir alguien cambió lo mismo después. T
 cambia.
 - Un átomo `fallido` u `omitido` deja `omitido` con `DEPENDENCIA_FALLIDA` a los que dependen de él. **El
   resto continúa.** No hay vuelta atrás automática: al final se muestra el resultado y la persona decide.
-- `ya_estaba_aplicado` cumple la dependencia.
+- `ya_estaba_aplicado` cumple la dependencia, aunque él mismo dependa de uno que falló en la fase 2.
 - **La excepción es el respaldo** (P-17): si no se puede guardar, no se empieza; si deja de poder guardarse a
   mitad del plan, se frena todo. Qué queda en cada caso: ADR 0007.
 - Si algo cambió por fuera después de la captura, ese átomo no se toca: `omitido` con `MODIFICADO_ANTES`.
 - Los `requiere` de lo que se escribió (`aplicado` o `fallido`) se juntan y se pide una sola vez el más
   fuerte: reiniciar > cerrar_sesion > reiniciar_explorer > nada.
 - Cancelar termina el átomo en curso; los que faltaban quedan `omitido` con `CANCELADO` y el respaldo se
-  cierra `incompleto`.
+  cierra `incompleto`, también si era el último. Al cancelar o frenar, **todos** los que faltaban llevan ese
+  motivo (`CANCELADO` o `RESPALDO_NO_DISPONIBLE`), también los que dependían de uno que falló. Los que ya habían
+  quedado `omitido` en la fase 1 conservan el suyo.
 
-**Sesión interrumpida.** Si al abrir hay un respaldo `en_curso` y el mutex está libre, hubo un corte.
+**Sesión interrumpida.** Al abrir se busca **siempre** un respaldo `en_curso`, sin esperar un aviso del mutex (ADR
+0007). Si hay uno y el mutex está libre, hubo un corte.
 Por cada entrada `pendiente` se detecta el estado actual: si el cambio está, `aplicado`; si no está o no
 se puede leer, `fallido` con `SESION_INTERRUMPIDA`, aunque no se haya llegado a escribir: no se puede
 saber. El respaldo queda `incompleto` y se borra la reserva. **No se escribe nada en el sistema**; se
