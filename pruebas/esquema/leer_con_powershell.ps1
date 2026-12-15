@@ -138,16 +138,54 @@ foreach ($a in $man.archivos) {
 $h = ($sha.ComputeHash($utf8.GetBytes((ConvertTo-Canonico ([object[]]$man.archivos)))) | ForEach-Object { $_.ToString('x2') }) -join ''
 if ($h -cne $man.sha256) { $mal.Add('hash total distinto') }
 
-# 4. vectores de lectura: DWORD y QWORD sin signo
-$lectura = (Read-Doc (Join-Path $raiz 'pruebas\vectores\contrato\lectura.json')).casos
-$leidos = 0
-foreach ($c in $lectura) {
-    switch ($c.tipo_dato) {
-        'REG_DWORD' { $r = [BitConverter]::ToUInt32([BitConverter]::GetBytes([int]$c.leido), 0) }
-        'REG_QWORD' { $r = [BitConverter]::ToUInt64([BitConverter]::GetBytes([long]$c.leido), 0).ToString() }
-        default { $r = $c.leido }
+# 4. codificacion de los valores de registro: de bytes a forma legible y de vuelta (ADR 0004)
+$numero = @{ REG_NONE = 0; REG_SZ = 1; REG_EXPAND_SZ = 2; REG_BINARY = 3; REG_DWORD = 4; REG_MULTI_SZ = 7; REG_QWORD = 11 }
+$nombre = @{}; foreach ($k in $numero.Keys) { $nombre[[string]$numero[$k]] = $k }
+$utf16 = New-Object Text.UnicodeEncoding($false, $false, $true)
+function ConvertTo-Hex([byte[]]$b) { -join ($b | ForEach-Object { $_.ToString('x2') }) }
+function ConvertFrom-Hex([string]$h) { $b = New-Object byte[] ($h.Length / 2); for ($i = 0; $i -lt $b.Length; $i++) { $b[$i] = [Convert]::ToByte($h.Substring(2 * $i, 2), 16) }; return , $b }
+function ConvertTo-Datos([string]$tipo, $valor) {
+    $nulo = [string][char]0
+    switch ($tipo) {
+        { $_ -in 'REG_SZ', 'REG_EXPAND_SZ' } { return ConvertTo-Hex $utf16.GetBytes($valor + $nulo) }
+        'REG_MULTI_SZ' { $t = ''; foreach ($x in $valor) { $t += $x + $nulo }; return ConvertTo-Hex $utf16.GetBytes($t + $nulo) }
+        'REG_DWORD' { return ConvertTo-Hex ([BitConverter]::GetBytes([uint32]$valor)) }
+        'REG_QWORD' { return ConvertTo-Hex ([BitConverter]::GetBytes([uint64]::Parse($valor))) }
+        default { return $valor }
     }
-    if ("$r" -ceq "$($c.espera)") { $leidos++ } else { $mal.Add("lectura: $($c.caso)") }
+}
+# $null si no tiene forma legible exacta
+function Get-Legible($crudo) {
+    $tipo = $nombre[[string]$crudo.tipo]
+    if (-not $tipo) { return $null }
+    $b = ConvertFrom-Hex $crudo.datos
+    switch ($tipo) {
+        { $_ -in 'REG_NONE', 'REG_BINARY' } { $v = $crudo.datos }
+        'REG_DWORD' { if ($b.Length -ne 4) { return $null }; $v = [long][BitConverter]::ToUInt32($b, 0) }
+        'REG_QWORD' { if ($b.Length -ne 8) { return $null }; $v = [BitConverter]::ToUInt64($b, 0).ToString() }
+        default {
+            if ($b.Length -lt 2 -or $b.Length % 2) { return $null }
+            try { $t = $utf16.GetString($b) } catch { return $null }
+            if ([int]$t[$t.Length - 1] -ne 0) { return $null }
+            $t = $t.Substring(0, $t.Length - 1)
+            if ($tipo -ne 'REG_MULTI_SZ') { if ($t.IndexOf([char]0) -ge 0) { return $null }; $v = $t }
+            elseif ($t.Length -eq 0) { $v = [object[]]@() }  # no -eq '': compara segun el idioma e ignora U+0000
+            else {
+                if ([int]$t[$t.Length - 1] -ne 0) { return $null }
+                $v = [object[]]$t.Substring(0, $t.Length - 1).Split([char]0)
+                if (@($v | Where-Object { $_.Length -eq 0 }).Count) { return $null }
+            }
+        }
+    }
+    [pscustomobject]@{ tipo_dato = $tipo; valor = $v }
+}
+$codificacion = (Read-Doc (Join-Path $raiz 'pruebas\vectores\contrato\codificacion.json')).casos
+$codificados = 0
+foreach ($c in $codificacion) {
+    $r = Get-Legible $c.crudo
+    $ok = (ConvertTo-Canonico $r) -ceq (ConvertTo-Canonico $c.espera)
+    if ($ok -and $null -ne $r) { $ok = (ConvertTo-Datos $c.espera.tipo_dato $c.espera.valor) -ceq $c.crudo.datos -and $numero[$c.espera.tipo_dato] -eq $c.crudo.tipo }
+    if ($ok) { $codificados++ } else { $mal.Add("codificacion: $($c.caso) $(ConvertTo-Canonico $r)") }
 }
 
 "PowerShell $($PSVersionTable.PSVersion)"
@@ -155,7 +193,7 @@ foreach ($c in $lectura) {
 "ejemplos de registro leidos con id igual: $regBien/$regTotal"
 "ids iguales en total, con los casos dificiles: $bien/$total"
 "hashes del manifiesto: $hashes/$(@($man.archivos).Count)"
-"vectores de lectura: $leidos/$(@($lectura).Count)"
+"vectores de codificacion: $codificados/$(@($codificacion).Count)"
 $mal
 if ($mal.Count) { 'RESULTADO: FALLA'; exit 1 }
 'RESULTADO: OK'
