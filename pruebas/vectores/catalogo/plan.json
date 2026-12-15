@@ -622,6 +622,15 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "reg-0d0f1c76095f5230"
+        ],
+        "id": "diagnostico.volcado-chico",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-c08a694b77a1d320"
         ],
         "id": "edge.errores-simples",
@@ -820,6 +829,52 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "reg-704b67228cf60aea"
+        ],
+        "id": "energia.prioridad-multimedia",
+        "recomendacion": "opcional",
+        "tema": "energia"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-2c95f2e29a0cbcb0"
+        ],
+        "id": "energia.sin-despertar-por-mantenimiento",
+        "recomendacion": "opcional",
+        "tema": "energia"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-c1fc36b0f31d859c"
+        ],
+        "id": "energia.sin-inicio-rapido",
+        "recomendacion": "opcional",
+        "tema": "energia"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-854b6c62227ca30e"
+        ],
+        "id": "energia.sin-limite-de-fondo",
+        "recomendacion": "opcional",
+        "tema": "energia"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad"
+        ],
+        "id": "energia.sin-red-en-suspension",
+        "recomendacion": "opcional",
+        "tema": "energia"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-4e22db23d672525b"
         ],
         "id": "escritorio.sin-agitar",
@@ -971,6 +1026,15 @@
         "id": "inicio.todas-en-lista",
         "recomendacion": "opcional",
         "tema": "inicio"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-ed6504dd3cbeb621"
+        ],
+        "id": "juegos.gpu-por-hardware",
+        "recomendacion": "opcional",
+        "tema": "juegos"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -1343,9 +1407,27 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "reg-dd58eba3ce10f029"
+        ],
+        "id": "seguridad.registrar-powershell",
+        "recomendacion": "opcional",
+        "tema": "seguridad"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-40d32ade44cddb43"
         ],
         "id": "seguridad.sin-asistentes-de-publicacion",
+        "recomendacion": "opcional",
+        "tema": "seguridad"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-f32a7efa5baae36c"
+        ],
+        "id": "seguridad.sin-programa-de-fabrica",
         "recomendacion": "opcional",
         "tema": "seguridad"
       },
@@ -1591,7 +1673,7 @@
         ],
         "id": "uso.arranque-sin-espera",
         "recomendacion": "opcional",
-        "tema": "uso"
+        "tema": "energia"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -1601,6 +1683,16 @@
         "id": "uso.control-sin-barra-de-juegos",
         "recomendacion": "opcional",
         "tema": "juegos"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac"
+        ],
+        "id": "uso.error-con-detalles",
+        "recomendacion": "opcional",
+        "tema": "uso"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -1767,6 +1859,11 @@
         "padre": "uso"
       },
       {
+        "id": "energia",
+        "orden": 320,
+        "padre": "uso"
+      },
+      {
         "id": "seguridad",
         "orden": 400
       },
@@ -1853,6 +1950,66 @@
         "colmena": "HKCU",
         "nombre": "BingSearchEnabled",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-0474e8f244459d9a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-0474e8f244459d9a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ACSettingIndex",
+        "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
         "vista": "nativa"
       },
       "relaciones": {
@@ -2361,6 +2518,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-0d0f1c76095f5230": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-0d0f1c76095f5230",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "CrashDumpEnabled",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 3
     },
     "reg-0d47678ed833c3e3": {
       "accion": "establecer_valor",
@@ -3642,6 +3855,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-2c95f2e29a0cbcb0": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-2c95f2e29a0cbcb0",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WakeUp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-2d1db6f8357b0c4a": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -3821,6 +4094,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-30b60167a836dd4f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-30b60167a836dd4f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisplayParameters",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-3104369157402d62": {
       "accion": "establecer_valor",
@@ -6433,6 +6762,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-63c6189d452b3fad": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-63c6189d452b3fad",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DCSettingIndex",
+        "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-646322d25cd58191": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -6832,6 +7221,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-704b67228cf60aea": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-704b67228cf60aea",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SystemResponsiveness",
+        "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 10
     },
     "reg-716ad1833b149e67": {
       "accion": "establecer_valor",
@@ -7880,6 +8325,62 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-854b6c62227ca30e": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-854b6c62227ca30e",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PowerThrottlingOff",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-8554cc3cfc1ad42d": {
       "accion": "establecer_valor",
@@ -10895,6 +11396,62 @@
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
     },
+    "reg-c1fc36b0f31d859c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-c1fc36b0f31d859c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HiberbootEnabled",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-c29c823c620a8f61": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -12255,6 +12812,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-dd58eba3ce10f029": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-dd58eba3ce10f029",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableScriptBlockLogging",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-df6d25f7707a5d81": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -13069,6 +13686,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-ed6504dd3cbeb621": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-ed6504dd3cbeb621",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HwSchMode",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
     "reg-eecbff5df42cdfc3": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -13264,6 +13937,118 @@
         "colmena": "HKCU",
         "nombre": "NoStartMenuMorePrograms",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-f32a7efa5baae36c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-f32a7efa5baae36c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWpbtExecution",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-f35bbf4d7a7bd9ac": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f35bbf4d7a7bd9ac",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableEmoticon",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
         "vista": "nativa"
       },
       "relaciones": {
@@ -15115,6 +15900,34 @@
       "hallazgo": "T-007",
       "seleccion": [
         "diagnostico.sin-revision-programada"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.volcado-chico",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-0d0f1c76095f5230"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.volcado-chico"
       ]
     },
     {
@@ -18475,7 +19288,7 @@
       ]
     },
     {
-      "caso": "sola-uso.arranque-sin-espera",
+      "caso": "sola-uso.error-con-detalles",
       "entorno": {
         "arquitectura": "x64",
         "build": 26100,
@@ -18494,12 +19307,13 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "reg-b52d89ff38531649"
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac"
         ]
       },
       "hallazgo": "T-007",
       "seleccion": [
-        "uso.arranque-sin-espera"
+        "uso.error-con-detalles"
       ]
     },
     {
@@ -18584,6 +19398,34 @@
       "hallazgo": "T-007",
       "seleccion": [
         "uso.sin-avisos"
+      ]
+    },
+    {
+      "caso": "sola-juegos.gpu-por-hardware",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-ed6504dd3cbeb621"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "juegos.gpu-por-hardware"
       ]
     },
     {
@@ -18728,6 +19570,175 @@
       ]
     },
     {
+      "caso": "sola-energia.prioridad-multimedia",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-704b67228cf60aea"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.prioridad-multimedia"
+      ]
+    },
+    {
+      "caso": "sola-energia.sin-despertar-por-mantenimiento",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-2c95f2e29a0cbcb0"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.sin-despertar-por-mantenimiento"
+      ]
+    },
+    {
+      "caso": "sola-energia.sin-inicio-rapido",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-c1fc36b0f31d859c"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.sin-inicio-rapido"
+      ]
+    },
+    {
+      "caso": "sola-energia.sin-limite-de-fondo",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-854b6c62227ca30e"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.sin-limite-de-fondo"
+      ]
+    },
+    {
+      "caso": "sola-energia.sin-red-en-suspension",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.sin-red-en-suspension"
+      ]
+    },
+    {
+      "caso": "sola-uso.arranque-sin-espera",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-b52d89ff38531649"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "uso.arranque-sin-espera"
+      ]
+    },
+    {
       "caso": "sola-seguridad.definiciones-al-arrancar",
       "entorno": {
         "arquitectura": "x64",
@@ -18784,6 +19795,34 @@
       ]
     },
     {
+      "caso": "sola-seguridad.registrar-powershell",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-dd58eba3ce10f029"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "seguridad.registrar-powershell"
+      ]
+    },
+    {
       "caso": "sola-seguridad.sin-asistentes-de-publicacion",
       "entorno": {
         "arquitectura": "x64",
@@ -18809,6 +19848,34 @@
       "hallazgo": "T-007",
       "seleccion": [
         "seguridad.sin-asistentes-de-publicacion"
+      ]
+    },
+    {
+      "caso": "sola-seguridad.sin-programa-de-fabrica",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-f32a7efa5baae36c"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "seguridad.sin-programa-de-fabrica"
       ]
     },
     {
@@ -19127,6 +20194,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -19246,18 +20314,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -19365,6 +20442,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -19500,19 +20578,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -19566,6 +20655,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -19684,18 +20774,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -19772,6 +20871,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -19907,19 +21007,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -19945,18 +21056,27 @@
         "red.sin-imprimir-por-http",
         "red.sin-asistencia-remota",
         "seguridad.sin-reproduccion-automatica",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.registrar-powershell",
         "seguridad.proteccion-de-red",
         "seguridad.definiciones-al-arrancar",
+        "uso.arranque-sin-espera",
+        "energia.sin-red-en-suspension",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-inicio-rapido",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.prioridad-multimedia",
         "uso.control-sin-barra-de-juegos",
         "juegos.sin-grabacion",
         "juegos.sin-consejos",
         "juegos.modo-juego",
         "juegos.grabacion-bloqueada",
+        "juegos.gpu-por-hardware",
         "uso.sin-avisos",
         "uso.mouse-sin-aceleracion",
         "uso.impresora-fija",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "actualizaciones.sin-reinicio-con-sesion",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-pagina-insider",
@@ -20075,6 +21195,7 @@
         "permisos.diagnostico",
         "permisos.cuenta",
         "permisos.calendario",
+        "diagnostico.volcado-chico",
         "diagnostico.sin-revision-programada",
         "diagnostico.sin-proxy",
         "diagnostico.sin-programa-de-mejora",
@@ -20177,6 +21298,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -20299,19 +21421,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -20365,6 +21498,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -20483,18 +21617,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -20571,6 +21714,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -20705,19 +21849,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -20771,6 +21926,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -20889,18 +22045,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -20977,6 +22142,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -21112,19 +22278,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -21178,6 +22355,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -21296,18 +22474,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -21384,6 +22571,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -21519,19 +22707,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -21557,18 +22756,27 @@
         "red.sin-imprimir-por-http",
         "red.sin-asistencia-remota",
         "seguridad.sin-reproduccion-automatica",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.registrar-powershell",
         "seguridad.proteccion-de-red",
         "seguridad.definiciones-al-arrancar",
+        "uso.arranque-sin-espera",
+        "energia.sin-red-en-suspension",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-inicio-rapido",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.prioridad-multimedia",
         "uso.control-sin-barra-de-juegos",
         "juegos.sin-grabacion",
         "juegos.sin-consejos",
         "juegos.modo-juego",
         "juegos.grabacion-bloqueada",
+        "juegos.gpu-por-hardware",
         "uso.sin-avisos",
         "uso.mouse-sin-aceleracion",
         "uso.impresora-fija",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "actualizaciones.sin-reinicio-con-sesion",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-pagina-insider",
@@ -21687,6 +22895,7 @@
         "permisos.diagnostico",
         "permisos.cuenta",
         "permisos.calendario",
+        "diagnostico.volcado-chico",
         "diagnostico.sin-revision-programada",
         "diagnostico.sin-proxy",
         "diagnostico.sin-programa-de-mejora",
@@ -21789,6 +22998,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -21911,19 +23121,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -21977,6 +23198,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -22095,18 +23317,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -22183,6 +23414,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
           "reg-b1777aade38b8879",
           "reg-52dd2d2b6edfb3cc",
@@ -22317,19 +23549,30 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
           "reg-1b66e1483f00f997",
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -22383,6 +23626,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -22501,18 +23745,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",
@@ -22698,7 +23951,8 @@
           "reg-1abd4f98db40e5a5",
           "reg-88bf6bb65a71203b",
           "reg-942bcd37488e7347",
-          "reg-8bca7ac3bcefc54b"
+          "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230"
         ]
       },
       "hallazgo": "T-007",
@@ -22716,7 +23970,8 @@
         "diagnostico.sin-muestras-de-escritura",
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
-        "diagnostico.sin-revision-programada"
+        "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico"
       ]
     },
     {
@@ -23507,7 +24762,8 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "reg-b52d89ff38531649",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
           "reg-68f5525ac2254e67",
           "reg-a0539871c23b629d",
           "reg-aa58ea9d7b739878"
@@ -23515,7 +24771,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos"
@@ -23541,6 +24797,7 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-e569ec3de4cf7ef4",
           "reg-dcab27f06403901f",
@@ -23551,11 +24808,51 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos"
+      ]
+    },
+    {
+      "caso": "tema-energia",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
+          "reg-b52d89ff38531649"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera"
       ]
     },
     {
@@ -23580,7 +24877,9 @@
         "orden": [
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf"
@@ -23590,7 +24889,9 @@
       "seleccion": [
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica"
       ]
     },
@@ -23679,6 +24980,7 @@
           "reg-646322d25cd58191",
           "reg-942bcd37488e7347",
           "reg-8bca7ac3bcefc54b",
+          "reg-0d0f1c76095f5230",
           "reg-fe95fd582fc9a96d",
           "reg-c29c823c620a8f61",
           "reg-c16131829ef0a630",
@@ -23755,10 +25057,21 @@
           "reg-989d1a942ed984ef",
           "reg-800dae90bf05b8ee",
           "reg-346142e211d78705",
+          "reg-30b60167a836dd4f",
+          "reg-f35bbf4d7a7bd9ac",
+          "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
+          "reg-704b67228cf60aea",
+          "reg-2c95f2e29a0cbcb0",
+          "reg-c1fc36b0f31d859c",
+          "reg-854b6c62227ca30e",
+          "reg-0474e8f244459d9a",
+          "reg-63c6189d452b3fad",
           "reg-3b90dca58b3c5d6f",
           "reg-8554cc3cfc1ad42d",
+          "reg-dd58eba3ce10f029",
           "reg-40d32ade44cddb43",
+          "reg-f32a7efa5baae36c",
           "reg-dab2bdfd0d81ebcb",
           "reg-4ef52e42633d73d7",
           "reg-b6a321f65816bdcf",
@@ -23812,6 +25125,7 @@
         "diagnostico.sin-programa-de-mejora",
         "diagnostico.sin-proxy",
         "diagnostico.sin-revision-programada",
+        "diagnostico.volcado-chico",
         "permisos.calendario",
         "permisos.cuenta",
         "permisos.diagnostico",
@@ -23930,18 +25244,27 @@
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-reinicio-con-sesion",
-        "uso.arranque-sin-espera",
+        "uso.error-con-detalles",
         "uso.impresora-fija",
         "uso.mouse-sin-aceleracion",
         "uso.sin-avisos",
+        "juegos.gpu-por-hardware",
         "juegos.grabacion-bloqueada",
         "juegos.modo-juego",
         "juegos.sin-consejos",
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
+        "energia.prioridad-multimedia",
+        "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-inicio-rapido",
+        "energia.sin-limite-de-fondo",
+        "energia.sin-red-en-suspension",
+        "uso.arranque-sin-espera",
         "seguridad.definiciones-al-arrancar",
         "seguridad.proteccion-de-red",
+        "seguridad.registrar-powershell",
         "seguridad.sin-asistentes-de-publicacion",
+        "seguridad.sin-programa-de-fabrica",
         "seguridad.sin-reproduccion-automatica",
         "red.sin-asistencia-remota",
         "red.sin-imprimir-por-http",

@@ -293,6 +293,94 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-0474e8f244459d9a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ACSettingIndex",
+        "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "ACConnectivityInStandby_2",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Regfiles/Disable_Modern_Standby_Networking.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4,
+            "hasta": 4
+          },
+          "opcion": "Disable_Modern_Standby_Networking",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -1279,6 +1367,107 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-0d0f1c76095f5230",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "CrashDumpEnabled",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "CrashControl: CrashDumpEnabled 0x3",
+          "referencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "respalda": "cambio",
+          "version": "02cb930d7f12936969120865c90c21998265bf30"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/system/crash-control-qol.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7,
+            "hasta": 7
+          },
+          "opcion": "crash-control-qol",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 35,
+            "hasta": 35
+          },
+          "opcion": "EnablePerformanceTweaks",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 3
     },
     {
       "accion": "establecer_valor",
@@ -4173,6 +4362,94 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-2c95f2e29a0cbcb0",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WakeUp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "WakeUpPolicy",
+          "referencia": "msched.admx",
+          "respalda": "cambio",
+          "version": "1.1"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/performance/config-automatic-maintenance.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7,
+            "hasta": 7
+          },
+          "opcion": "config-automatic-maintenance",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "cerrar_sesion",
         "riesgo": "bajo"
       },
@@ -4536,6 +4813,132 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-30b60167a836dd4f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisplayParameters",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/system/crash-control-qol.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10,
+            "hasta": 10
+          },
+          "opcion": "crash-control-qol",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 800,
+            "hasta": 803
+          },
+          "opcion": "DisplayParameters",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4709,
+            "hasta": 4709
+          },
+          "opcion": "BSoDStopError -Enable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1444,
+            "hasta": 1451
+          },
+          "opcion": "WPFToggleDetailedBSoD",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -9952,6 +10355,94 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-63c6189d452b3fad",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DCSettingIndex",
+        "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DCConnectivityInStandby_2",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Regfiles/Disable_Modern_Standby_Networking.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5,
+            "hasta": 5
+          },
+          "opcion": "Disable_Modern_Standby_Networking",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "cerrar_sesion",
         "riesgo": "medio"
       },
@@ -10816,6 +11307,107 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-704b67228cf60aea",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SystemResponsiveness",
+        "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "SystemResponsiveness",
+          "referencia": "https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service",
+          "respalda": "cambio",
+          "version": "3aee48ac3f48e187d17bdfd56951741737331749"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/performance/config-mmcss.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9,
+            "hasta": 9
+          },
+          "opcion": "config-mmcss",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 874,
+            "hasta": 877
+          },
+          "opcion": "SystemResponsiveness",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 10
     },
     {
       "accion": "establecer_valor",
@@ -13405,6 +13997,141 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-854b6c62227ca30e",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PowerThrottlingOff",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "PowerThrottlingTurnOff",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 629,
+            "hasta": 632
+          },
+          "opcion": "PowerThrottlingOff",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "utils/lower-ram-usage.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 104,
+            "hasta": 104
+          },
+          "opcion": "lower-ram-usage",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "src/TIW11/Modules/OpenTweaks/Assessments/Gaming/PowerThrottling.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "24e8f2a0bff240134afe3771646d67a78fb97b9f",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 35,
+            "hasta": 35
+          },
+          "opcion": "PowerThrottling",
+          "proyecto": "thisiswin11",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Gaming/PowerThrottling.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 31,
+            "hasta": 31
+          },
+          "opcion": "PowerThrottling",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -20011,6 +20738,132 @@
       "alcance": "sistema",
       "efectos": {
         "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-c1fc36b0f31d859c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HiberbootEnabled",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/scripts/set-power-settings.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "set-power-settings",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 835,
+            "hasta": 837
+          },
+          "opcion": "HibernateEnabled",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "utils/lower-ram-usage.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 101,
+            "hasta": 101
+          },
+          "opcion": "lower-ram-usage",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Regfiles/Disable_Fast_Startup.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4,
+            "hasta": 4
+          },
+          "opcion": "Disable_Fast_Startup",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
           "es_directiva": true,
           "pisable_por": [
             "gpo_dominio",
@@ -23032,6 +23885,94 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-dd58eba3ce10f029",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableScriptBlockLogging",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "EnableScriptBlockLogging",
+          "referencia": "PowerShellExecutionPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9297,
+            "hasta": 9297
+          },
+          "opcion": "EventViewerCustomView -Enable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -24883,6 +25824,115 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-ed6504dd3cbeb621",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HwSchMode",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Plugins/Packs/Gaming.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10,
+            "hasta": 13
+          },
+          "opcion": "HwSchMode",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 810,
+            "hasta": 810
+          },
+          "opcion": "EnableGamingMode",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 8299,
+            "hasta": 8299
+          },
+          "opcion": "GPUScheduling -Enable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -25383,6 +26433,207 @@
           },
           "opcion": "Disable_Start_All_Apps",
           "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-f32a7efa5baae36c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWpbtExecution",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/system/disable-wpbt.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 8,
+            "hasta": 8
+          },
+          "opcion": "disable-wpbt",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Device_Auto_App_Download.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "Disable_Device_Auto_App_Download",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1014,
+            "hasta": 1020
+          },
+          "opcion": "WPFTweaksWPBT",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f35bbf4d7a7bd9ac",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableEmoticon",
+        "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 806,
+            "hasta": 809
+          },
+          "opcion": "DisplayParameters",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1452,
+            "hasta": 1459
+          },
+          "opcion": "WPFToggleDetailedBSoD",
+          "proyecto": "winutil",
           "spdx": "MIT"
         }
       ],

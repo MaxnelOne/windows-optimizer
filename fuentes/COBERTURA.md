@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 209 |
-| Sobre valores de registro distintos | 208 |
-| En HKCU / HKLM | 92 / 117 |
-| Respaldados por 2 o más proyectos | 175 |
-| Respaldados por 1 proyecto y Microsoft | 34 |
+| Átomos | 221 |
+| Sobre valores de registro distintos | 220 |
+| En HKCU / HKLM | 92 / 129 |
+| Respaldados por 2 o más proyectos | 183 |
+| Respaldados por 1 proyecto y Microsoft | 38 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 128 (61 %) |
+| Microsoft documenta el cambio exacto (RF-14) | 135 (61 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (6 %) |
-| Sin documentación de Microsoft | 67 (32 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `b12fbfe0efeff5d7144d4af8d0a72d8449ade2d1318e850ca18f44603a1e2535` |
+| Sin documentación de Microsoft | 72 (32 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `cde5d79d396a9197a8f0ca7e5ecdadf7a871a2b40a62a80a05f1bf7d31489760` |
 
 ## Por fuente (regla R14)
 
@@ -25,19 +25,19 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 104 | 104 |
-| bloatynosy | 176 | 72 | 73 |
-| debloat-windows-10 | 162 | 13 | 13 |
-| optimizer | 312 | 87 | 87 |
+| atlas | 416 | 110 | 110 |
+| bloatynosy | 176 | 78 | 79 |
+| debloat-windows-10 | 162 | 15 | 15 |
+| optimizer | 312 | 89 | 89 |
 | privacy-sexy | 590 | 82 | 82 |
 | revi-playbook | 552 | 102 | 102 |
-| sophia | 111 | 34 | 34 |
-| thisiswin11 | 61 | 32 | 32 |
+| sophia | 111 | 37 | 37 |
+| thisiswin11 | 61 | 33 | 33 |
 | tiny11builder | 55 | 17 | 17 |
-| win11debloat | 248 | 82 | 83 |
+| win11debloat | 248 | 86 | 87 |
 | windows10debloater | 35 | 9 | 9 |
-| winutil | 117 | 42 | 43 |
-| xd-antispy | 50 | 28 | 28 |
+| winutil | 117 | 45 | 46 |
+| xd-antispy | 50 | 29 | 29 |
 
 ## Átomos
 
@@ -136,6 +136,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-efeaa5b8579c1ffc` | No ofrecer la tienda para abrir un archivo | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-23cd5bc80a0c0065` | Desactivar la grabación de juegos | `HKCU\System\GameConfigStore` → `GameDVR_Enabled` | REG_DWORD `0` | 10 | sin respaldo | medio |
 | `reg-323b168dda51c426` | No conectarse a redes wifi abiertas sugeridas | `HKLM\Software\Microsoft\WcmSvc\wifinetworkmanager\config` → `AutoConnectAllowedOEM` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-704b67228cf60aea` | Más procesador para audio, video y juegos | `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `SystemResponsiveness` | REG_DWORD `10` | 2 | cambio | medio |
 | `reg-f568f62be93da675` | Ajustar la indización al modo de energía | `HKLM\Software\Microsoft\Windows Search\Gather\Windows\SystemIndex` → `RespectPowerModes` | REG_DWORD `1` | 2 | sin respaldo | medio |
 | `reg-272167f03d219251` | Que los controladores no instalen programas extra | `HKLM\Software\Microsoft\Windows\CurrentVersion\Device Installer` → `DisableCoInstallers` | REG_DWORD `1` | 2 | sin respaldo | medio |
 | `reg-acbac06574e0ebd5` | Configuración sin ayuda por internet | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `AllowOnlineTips` | REG_DWORD `0` | 3 | cambio | medio |
@@ -176,6 +177,8 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-f0194648259788a8` | Edge sin consejos de servicios de Microsoft | `HKLM\Software\Policies\Microsoft\Edge` → `SpotlightExperiencesAndRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `HKLM\Software\Policies\Microsoft\Edge` → `StartupBoostEnabled` | REG_DWORD `0` | 3 | cambio | medio |
 | `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `HKLM\Software\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-0474e8f244459d9a` | Sin red en suspensión, enchufado | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `ACSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-63c6189d452b3fad` | Sin red en suspensión, con batería | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `DCSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-2a69c174a747bd9f` | No bajar modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-88bf6bb65a71203b` | Fuera del programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
@@ -209,6 +212,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-8dd70fe37086784f` | Sin revisiones periódicas | `HKLM\Software\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator` → `DisablePassivePolling` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-71ecb06b98de45bd` | Sin pruebas activas | `HKLM\Software\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator` → `NoActiveProbe` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-b558d7b70d446dec` | No usar OneDrive en este equipo | `HKLM\Software\Policies\Microsoft\Windows\OneDrive` → `DisableFileSyncNGSC` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-dd58eba3ce10f029` | Anotar lo que ejecuta PowerShell | `HKLM\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging` → `EnableScriptBlockLogging` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-8bca7ac3bcefc54b` | Sin la revisión automática de problemas | `HKLM\Software\Policies\Microsoft\Windows\ScheduledDiagnostics` → `EnabledExecution` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-f8e3827591345426` | No sincronizar los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
 | `reg-5a7f510b7842527a` | Impedir que se reactive: los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | bajo |
@@ -235,6 +239,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-776b6154624c9da1` | No anotar las actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `PublishUserActivities` | REG_DWORD `0` | 6 | cambio | bajo |
 | `reg-2d1db6f8357b0c4a` | No subir las actividades a la nube | `HKLM\Software\Policies\Microsoft\Windows\System` → `UploadUserActivities` | REG_DWORD `0` | 5 | cambio | bajo |
 | `reg-c16131829ef0a630` | No compartir muestras de escritura a mano | `HKLM\Software\Policies\Microsoft\Windows\TabletPC` → `PreventHandwritingDataSharing` | REG_DWORD `1` | 5 | relacionado | bajo |
+| `reg-2c95f2e29a0cbcb0` | Que el mantenimiento no despierte el equipo | `HKLM\Software\Policies\Microsoft\Windows\Task Scheduler\Maintenance` → `WakeUp` | REG_DWORD `0` | 1 | cambio | bajo |
 | `reg-2e635cf451e6b2dd` | Apagar Conectar ahora de Windows | `HKLM\Software\Policies\Microsoft\Windows\WCN\Registrars` → `EnableRegistrars` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-77ee773b0e747be4` | Sacar sus asistentes | `HKLM\Software\Policies\Microsoft\Windows\WCN\UI` → `DisableWcnUi` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-f74956629eda4d99` | No mandar informes de errores | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | REG_DWORD `1` | 5 | cambio | medio |
@@ -249,29 +254,36 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-800dae90bf05b8ee` | Bajar solas e instalar según un horario | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | REG_DWORD `4` | 1 | cambio | medio |
 | `reg-346142e211d78705` | Esperar a que una persona reinicie | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | REG_DWORD `1` | 4 | cambio | medio |
 | `reg-989d1a942ed984ef` | Mantener las actualizaciones automáticas | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-0d0f1c76095f5230` | Guardar poco cuando Windows se cae | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `CrashDumpEnabled` | REG_DWORD `3` | 2 | cambio | medio |
+| `reg-f35bbf4d7a7bd9ac` | Sacar la carita | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisableEmoticon` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-30b60167a836dd4f` | Mostrar los datos del error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisplayParameters` | REG_DWORD `1` | 4 | sin respaldo | bajo |
+| `reg-ed6504dd3cbeb621` | Que la placa de video organice su trabajo | `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` → `HwSchMode` | REG_DWORD `2` | 3 | sin respaldo | medio |
 | `reg-89a9f642c868bf73` | Que un desconocido no liste tus cuentas ni carpetas | `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` → `RestrictAnonymous` | REG_DWORD `1` | 2 | relacionado | medio |
+| `reg-854b6c62227ca30e` | No frenar los programas en segundo plano | `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling` → `PowerThrottlingOff` | REG_DWORD `1` | 4 | cambio | medio |
 | `reg-fd26b227c143059e` | No permitir el control remoto | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowFullControl` | REG_DWORD `0` | 2 | sin respaldo | medio |
 | `reg-c620b4be7e6fcb3f` | No permitir invitaciones | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowToGetHelp` | REG_DWORD `0` | 3 | sin respaldo | medio |
+| `reg-f32a7efa5baae36c` | Que la placa madre no instale programas | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` → `DisableWpbtExecution` | REG_DWORD `1` | 3 | sin respaldo | medio |
+| `reg-c1fc36b0f31d859c` | Apagar de verdad (sin inicio rápido) | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power` → `HiberbootEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
 
 ## Excluidos (P-24)
 
-Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos, Menú Inicio, Barra de tareas, Sincronización y cuenta, Permisos de las aplicaciones, Voz y escritura, Microsoft Defender y seguridad de Windows, Edge, Windows Update y controladores, Red, Impresoras y asistencia remota. Cada valor de esos grupos está en el
+Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos, Menú Inicio, Barra de tareas, Sincronización y cuenta, Permisos de las aplicaciones, Voz y escritura, Microsoft Defender y seguridad de Windows, Edge, Windows Update y controladores, Red, Impresoras y asistencia remota, Juegos y rendimiento, Energía. Cada valor de esos grupos está en el
 catálogo o en esta sección.
 
 | Motivo | Valores |
 |---|--:|
-| Una sola fuente, sin el cambio exacto en Microsoft | 377 |
+| Una sola fuente, sin el cambio exacto en Microsoft | 469 |
 | Toca una protección de Windows y no consta que la mejore (P-31) | 148 |
 | Windows 11 lo ignora | 55 |
 | Repetido | 40 |
-| Sin efecto propio | 24 |
-| Las fuentes se contradicen | 20 |
+| Sin efecto propio | 28 |
+| Las fuentes se contradicen | 21 |
 | Otra edición de Windows | 17 |
 | Debilita la seguridad (P-31) | 12 |
 | Duda sobre la seguridad (P-31) | 12 |
-| No se sabe qué hace | 7 |
+| No se sabe qué hace | 8 |
 | Solo con cuenta de trabajo o equipo administrado | 6 |
-| No se puede expresar como una opción | 3 |
+| No se puede expresar como una opción | 4 |
 | Se decide en otra tanda | 3 |
 
 | Valor | Datos que ponen las fuentes | Motivo |
@@ -284,6 +296,7 @@ catálogo o en esta sección.
 | `HKCU\Printers\Defaults` → `NetID` | `REG_SZ {00000000    }` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Clipboard` → `CloudClipboardAutomaticUpload` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Clipboard` → `EnableClipboardHistory` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\DirectX\UserGpuPreferences` → `C:\Windows\explorer.exe` | `REG_SZ GpuPreference=2;` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Edge\SmartScreenEnabled` → `` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Edge\SmartScreenPuaEnabled` → `` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\GameBar` → `AllowAutoGameMode` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) | Sin efecto propio: Nombre anterior del Modo de juego: el que documenta Microsoft es AutoGameModeEnabled. |
@@ -426,6 +439,7 @@ catálogo o en esta sección.
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `RightCompanionToggledOpen` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowFrequentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowRecentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Microsoft\Windows\DWM` → `AlwaysHibernateThumbnails` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\Shell\Copilot\BingChat` → `IsUserEligible` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Assistance\Client\1.0` → `NoExplicitFeedback` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es del centro de ayuda de Windows Vista y 7, que Windows 11 no tiene. |
 | `HKCU\Software\Policies\Microsoft\Assistance\Client\1.0` → `NoImplicitFeedback` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es del centro de ayuda de Windows Vista y 7, que Windows 11 no tiene. |
@@ -436,6 +450,7 @@ catálogo o en esta sección.
 | `HKCU\SOFTWARE\Policies\Microsoft\Edge` → `SpotlightExperiencesAndRecommendationsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\SOFTWARE\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\SOFTWARE\Policies\Microsoft\InputPersonalization` → `AllowInputPersonalization` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `ACSettingIndex` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows NT\Printers` → `DisableHTTPPrinting` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKCU\Software\Policies\Microsoft\Windows NT\Printers` → `DisableWebPnPDownload` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
@@ -530,6 +545,71 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet` → `SpyNetReporting` | `REG_DWORD 0` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet` → `SubmitSamplesConsent` | `REG_DWORD 0` (1); `REG_DWORD 2` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Microsoft\Windows Defender\UX Configuration` → `DisablePrivacyMode` | `REG_DWORD 1` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `AlwaysOn` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `NetworkThrottlingIndex` | `REG_DWORD 4294967295` (2); `REG_DWORD 10` (1) | Las fuentes se contradicen: Las fuentes ponen valores distintos y Microsoft no dice cuál conviene. |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `NoLazyMode` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `Background Only` | `REG_SZ True` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `Priority` | `REG_DWORD 6` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `Scheduling Category` | `REG_SZ Medium` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `Background Only` | `REG_SZ True` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `Priority` | `REG_DWORD 5` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `Scheduling Category` | `REG_SZ Medium` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Capture` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `Background Only` | `REG_SZ True` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `BackgroundPriority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `Scheduling Category` | `REG_SZ High` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\DisplayPostProcessing` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `Background Only` | `REG_SZ True` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `Priority` | `REG_DWORD 4` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `Scheduling Category` | `REG_SZ Medium` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Distribution` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `Background Only` | `REG_SZ False` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `GPU Priority` | `REG_DWORD 8` (2) | Sin efecto propio: Microsoft dice que no se usa, o que con la categoría en High el número no cuenta. |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `Priority` | `REG_DWORD 6` (3) | Sin efecto propio: Microsoft dice que no se usa, o que con la categoría en High el número no cuenta. |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `Scheduling Category` | `REG_SZ High` (3) | Sin efecto propio: Solo alcanza a los juegos que se anotan en esa tarea, y ninguna fuente muestra una mejora medida. |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` → `SFIO Priority` | `REG_SZ High` (3) | Sin efecto propio: Microsoft dice que no se usa, o que con la categoría en High el número no cuenta. |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Low Latency` → `GPU Priority` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Low Latency` → `Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Low Latency` → `Scheduling Category` | `REG_SZ Medium` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Low Latency` → `SFIO Priority` | `REG_SZ High` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `Background Only` | `REG_SZ False` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `BackgroundPriority` | `REG_DWORD 4` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `Priority` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `Scheduling Category` | `REG_SZ Medium` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Playback` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `Background Only` | `REG_SZ False` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `Priority` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `Scheduling Category` | `REG_SZ High` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `Affinity` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `Background Only` | `REG_SZ True` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `Clock Rate` | `REG_DWORD 10000` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `GPU Priority` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `Priority` | `REG_DWORD 5` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `Scheduling Category` | `REG_SZ Medium` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Window Manager` → `SFIO Priority` | `REG_SZ Normal` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Windows NT\CurrentVersion\UnattendSettings\SQMClient` → `CEIPEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Id` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -895,6 +975,7 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `NoRemoteDestinations` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\Windows\OneDrive` → `DisableFileSync` | `REG_DWORD 1` (1) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1. |
+| `HKLM\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging` → `EnableModuleLogging` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Necesita además la lista de módulos a registrar. |
 | `HKLM\Software\Policies\Microsoft\Windows\PreviewBuilds` → `AllowBuildPreview` | `REG_DWORD 0` (3) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 10 1703 y anteriores, o a Windows 8. |
 | `HKLM\Software\Policies\Microsoft\Windows\PreviewBuilds` → `EnableConfigFlighting` | `REG_DWORD 0` (3) | No se sabe qué hace: Microsoft no lo documenta y las fuentes no explican qué cambia. |
 | `HKLM\Software\Policies\Microsoft\Windows\PreviewBuilds` → `EnableExperimentation` | `REG_DWORD 0` (2) | No se sabe qué hace: Microsoft no lo documenta y las fuentes no explican qué cambia. |
@@ -975,10 +1056,17 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\WindowsUpdate\AU` → `ScheduledInstallDay` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\WindowsUpdate\AU` → `ScheduledInstallTime` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\CrashControl` → `AutoReboot` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\CrashControl` → `CrashDumpEnabled` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\PriorityControl` → `Win32PrioritySeparation` | `REG_DWORD 38` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\ControlSet001\Control\Session Manager` → `DisableWpbtExecution` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\ControlSet001\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\SetupPlatformTel` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\ControlSet001\Control\WMI\Autologger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `AutoReboot` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `LogEvent` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl\StorageTelemetry` → `DeviceDumpEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `EnableVirtualizationBasedSecurity` | `REG_DWORD 0` (2) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `Locked` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard` → `Mandatory` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
@@ -991,21 +1079,44 @@ catálogo o en esta sección.
 | `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity` → `Locked` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\SystemGuard` → `Enabled` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SYSTEM\CurrentControlSet\Control\Diagnostics\Performance` → `DisableDiagnosticTracing` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` → `DisableOverlays` | `REG_DWORD 1` (1); `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power` → `HibernateEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power` → `HibernateEnabledDefault` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power` → `PlatformAoAcOverride` | `REG_DWORD 0` (2); `eliminar_valor` (1) | No se sabe qué hace: Cambia el tipo de suspensión sin documentación de Microsoft, y puede dejar al equipo sin poder suspenderse. |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\2a737441-1930-4402-8d77-b2bebba308a3\d4e98f31-5ffe-4ce1-be31-1b38b384c009\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e` → `ACSettingIndex` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\2a737441-1930-4402-8d77-b2bebba308a3\d4e98f31-5ffe-4ce1-be31-1b38b384c009\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e` → `DCSettingIndex` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\2a737441-1930-4402-8d77-b2bebba308a3\d4e98f31-5ffe-4ce1-be31-1b38b384c009\DefaultPowerSchemeValues\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c` → `ACSettingIndex` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e` → `ACSettingIndex` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\DefaultPowerSchemeValues\381b4222-f694-41f0-9685-ff5bb260df2e` → `DCSettingIndex` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb\DefaultPowerSchemeValues\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c` → `ACSettingIndex` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\943c8cb6-6f93-4227-ad87-e9a3feec08d1` → `Attributes` | `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl` → `Win32PrioritySeparation` | `REG_DWORD 38` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` → `AllowInsecureRenegoClients` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` → `AllowInsecureRenegoServers` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` → `DisableRenegoOnClient` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` → `DisableRenegoOnServer` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL` → `UseScsvForTls` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager` → `EnablePeriodicBackup` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment` → `__COMPAT_LAYER` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment` → `DOTNET_CLI_TELEMETRY_OPTOUT` | `REG_SZ 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel` → `DisableExceptionChainValidation` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel` → `GlobalTimerResolutionRequests` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management` → `FeatureSettingsOverride` | `REG_DWORD 0` (1); `REG_DWORD 64` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management` → `FeatureSettingsOverrideMask` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters` → `EnablePrefetcher` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters` → `EnableSuperfetch` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters` → `SfTracingState` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\System\CurrentControlSet\Control\Session Manager\Power` → `HibernateEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\System\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger` → `Start` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\System\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger` → `Start` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 
-Quedan 380 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 84 están en dos o más fuentes.
+Quedan 269 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 70 están en dos o más fuentes.
 
 ## Comparación del dato entre fuentes
 
-De los valores publicados, en 37 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
+De los valores publicados, en 40 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
 | Valor | Datos |
 |---|---|
@@ -1035,6 +1146,7 @@ De los valores publicados, en 37 las fuentes ponen más de un dato. Entre parén
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `appsuselighttheme` | `REG_DWORD 0` (6); `REG_DWORD 1` (1) |
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `systemuseslighttheme` | `REG_DWORD 0` (5); `REG_DWORD 1` (1) |
 | `HKCU\system\gameconfigstore` → `gamedvr_enabled` | `REG_DWORD 0` (10); `REG_DWORD 1` (1) |
+| `HKLM\software\microsoft\windows nt\currentversion\multimedia\systemprofile` → `systemresponsiveness` | `REG_DWORD 10` (2); `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
 | `HKLM\software\microsoft\windows\currentversion\policies\explorer` → `settingspagevisibility` | `REG_SZ hide:home` (2); `REG_SZ hide:aicomponents` (1) |
 | `HKLM\software\policies\microsoft\edge` → `newtabpagehidedefaulttopsites` | `REG_DWORD 0` (2); `REG_DWORD 1` (2) |
 | `HKLM\software\policies\microsoft\windows\datacollection` → `allowtelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
@@ -1046,3 +1158,5 @@ De los valores publicados, en 37 las fuentes ponen más de un dato. Entre parén
 | `HKLM\software\policies\microsoft\windows\windows search` → `allowcloudsearch` | `REG_DWORD 0` (3); `REG_DWORD 2` (1) |
 | `HKLM\software\policies\microsoft\windows\windowsupdate\au` → `auoptions` | `REG_DWORD 2` (3); `REG_DWORD 3` (1); `REG_DWORD 4` (1) |
 | `HKLM\software\policies\microsoft\windows\windowsupdate\au` → `noautoupdate` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
+| `HKLM\system\currentcontrolset\control\crashcontrol` → `disableemoticon` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) |
+| `HKLM\system\currentcontrolset\control\crashcontrol` → `displayparameters` | `REG_DWORD 1` (4); `REG_DWORD 0` (1) |

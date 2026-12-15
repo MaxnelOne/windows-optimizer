@@ -620,6 +620,15 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-0d0f1c76095f5230"
+      ],
+      "id": "diagnostico.volcado-chico",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-c08a694b77a1d320"
       ],
       "id": "edge.errores-simples",
@@ -818,6 +827,52 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-704b67228cf60aea"
+      ],
+      "id": "energia.prioridad-multimedia",
+      "recomendacion": "opcional",
+      "tema": "energia"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-2c95f2e29a0cbcb0"
+      ],
+      "id": "energia.sin-despertar-por-mantenimiento",
+      "recomendacion": "opcional",
+      "tema": "energia"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-c1fc36b0f31d859c"
+      ],
+      "id": "energia.sin-inicio-rapido",
+      "recomendacion": "opcional",
+      "tema": "energia"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-854b6c62227ca30e"
+      ],
+      "id": "energia.sin-limite-de-fondo",
+      "recomendacion": "opcional",
+      "tema": "energia"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-0474e8f244459d9a",
+        "reg-63c6189d452b3fad"
+      ],
+      "id": "energia.sin-red-en-suspension",
+      "recomendacion": "opcional",
+      "tema": "energia"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-4e22db23d672525b"
       ],
       "id": "escritorio.sin-agitar",
@@ -969,6 +1024,15 @@
       "id": "inicio.todas-en-lista",
       "recomendacion": "opcional",
       "tema": "inicio"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-ed6504dd3cbeb621"
+      ],
+      "id": "juegos.gpu-por-hardware",
+      "recomendacion": "opcional",
+      "tema": "juegos"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -1341,9 +1405,27 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-dd58eba3ce10f029"
+      ],
+      "id": "seguridad.registrar-powershell",
+      "recomendacion": "opcional",
+      "tema": "seguridad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-40d32ade44cddb43"
       ],
       "id": "seguridad.sin-asistentes-de-publicacion",
+      "recomendacion": "opcional",
+      "tema": "seguridad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-f32a7efa5baae36c"
+      ],
+      "id": "seguridad.sin-programa-de-fabrica",
       "recomendacion": "opcional",
       "tema": "seguridad"
     },
@@ -1589,7 +1671,7 @@
       ],
       "id": "uso.arranque-sin-espera",
       "recomendacion": "opcional",
-      "tema": "uso"
+      "tema": "energia"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -1599,6 +1681,16 @@
       "id": "uso.control-sin-barra-de-juegos",
       "recomendacion": "opcional",
       "tema": "juegos"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-30b60167a836dd4f",
+        "reg-f35bbf4d7a7bd9ac"
+      ],
+      "id": "uso.error-con-detalles",
+      "recomendacion": "opcional",
+      "tema": "uso"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -1763,6 +1855,11 @@
     {
       "id": "juegos",
       "orden": 310,
+      "padre": "uso"
+    },
+    {
+      "id": "energia",
+      "orden": 320,
       "padre": "uso"
     },
     {

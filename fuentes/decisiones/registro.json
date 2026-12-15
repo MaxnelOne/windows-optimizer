@@ -1324,6 +1324,71 @@
           "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers"
         }
       ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes ponen valores distintos y Microsoft no dice cuál conviene.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "NetworkThrottlingIndex",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Microsoft dice que no se usa, o que con la categoría en High el número no cuenta.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Priority",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "GPU Priority",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SFIO Priority",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Solo alcanza a los juegos que se anotan en esa tarea, y ninguna fuente muestra una mejora medida.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Scheduling Category",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_saber",
+      "nota": "Cambia el tipo de suspensión sin documentación de Microsoft, y puede dejar al equipo sin poder suspenderse.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "PlatformAoAcOverride",
+          "ruta": "SYSTEM\\CurrentControlSet\\Control\\Power"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Necesita además la lista de módulos a registrar.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableModuleLogging",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -1359,7 +1424,9 @@
     "Edge",
     "Windows Update y controladores",
     "Red",
-    "Impresoras y asistencia remota"
+    "Impresoras y asistencia remota",
+    "Juegos y rendimiento",
+    "Energía"
   ],
   "incluir": [
     {
@@ -6422,6 +6489,251 @@
       "textos": {
         "descripcion": "Queda siempre la que elegiste, y no la última que usaste.",
         "titulo": "Que Windows no cambie tu impresora predeterminada"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "HiberbootEnabled",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+      "textos": {
+        "descripcion": "Al apagar, Windows cierra todo en lugar de guardar una parte en el disco. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo tarda más en encender, sobre todo con disco mecánico.",
+        "titulo": "Apagar de verdad (sin inicio rápido)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PowerThrottlingTurnOff",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "PowerThrottlingOff",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+      "textos": {
+        "descripcion": "Windows deja de bajarles la potencia para ahorrar energía. Vale para todas las cuentas del equipo.",
+        "riesgo": "En una notebook la batería dura menos y calienta más.",
+        "titulo": "No frenar los programas en segundo plano"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ACConnectivityInStandby_2",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "ACSettingIndex",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+      "textos": {
+        "descripcion": "Windows no mantiene la red al suspender con corriente. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los correos, mensajes y descargas esperan a que lo despiertes.",
+        "titulo": "Sin red en suspensión, enchufado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DCConnectivityInStandby_2",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DCSettingIndex",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+      "textos": {
+        "descripcion": "Windows no mantiene la red al suspender con batería. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los correos, mensajes y descargas esperan a que lo despiertes.",
+        "titulo": "Sin red en suspensión, con batería"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WakeUpPolicy",
+          "referencia": "msched.admx",
+          "respalda": "cambio",
+          "version": "1.1"
+        }
+      ],
+      "nombre": "WakeUp",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance",
+      "textos": {
+        "descripcion": "Las tareas automáticas esperan a que el equipo esté encendido. Vale para todas las cuentas del equipo.",
+        "titulo": "Que el mantenimiento no despierte el equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "SystemResponsiveness",
+          "referencia": "https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service",
+          "respalda": "cambio",
+          "version": "3aee48ac3f48e187d17bdfd56951741737331749"
+        }
+      ],
+      "nombre": "SystemResponsiveness",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+      "textos": {
+        "descripcion": "Reserva el 10 % del procesador para las tareas de fondo, en lugar del 20 %. Solo cuenta en los programas que usan ese servicio de Windows. Vale para todas las cuentas del equipo.",
+        "riesgo": "Las tareas de fondo pueden ir más lentas mientras jugás. La mejora puede no notarse.",
+        "titulo": "Más procesador para audio, video y juegos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 10
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "HwSchMode",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+      "textos": {
+        "descripcion": "Activa la programación de GPU acelerada por hardware. Solo cuenta si la placa y su controlador la admiten. Vale para todas las cuentas del equipo.",
+        "riesgo": "Con algunas placas puede haber tirones o fallas. Si pasa, revertilo.",
+        "titulo": "Que la placa de video organice su trabajo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisplayParameters",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "textos": {
+        "descripcion": "La pantalla de error agrega sus códigos. Vale para todas las cuentas del equipo.",
+        "titulo": "Mostrar los datos del error"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableEmoticon",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "textos": {
+        "descripcion": "La pantalla de error no muestra el dibujo. Vale para todas las cuentas del equipo.",
+        "titulo": "Sacar la carita"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "CrashControl: CrashDumpEnabled 0x3",
+          "referencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "respalda": "cambio",
+          "version": "02cb930d7f12936969120865c90c21998265bf30"
+        }
+      ],
+      "nombre": "CrashDumpEnabled",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "textos": {
+        "descripcion": "Guarda un archivo chico con lo básico del error, y no una copia de la memoria. Vale para todas las cuentas del equipo.",
+        "riesgo": "Puede faltar información para encontrar la causa de una falla.",
+        "titulo": "Guardar poco cuando Windows se cae"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 3
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableWpbtExecution",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+      "textos": {
+        "descripcion": "Windows no ejecuta el programa que algunos fabricantes guardan en el equipo y que vuelve aunque reinstales. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si tu equipo tiene un rastreador antirrobo de fábrica, puede dejar de funcionar.",
+        "titulo": "Que la placa madre no instale programas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableScriptBlockLogging",
+          "referencia": "PowerShellExecutionPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableScriptBlockLogging",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+      "textos": {
+        "descripcion": "Queda un registro en el Visor de eventos, que ayuda a saber si algo corrió sin que lo notes. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si un comando lleva una contraseña escrita, también queda anotada.",
+        "titulo": "Anotar lo que ejecuta PowerShell"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
