@@ -822,17 +822,6 @@
       ]
     },
     {
-      "motivo": "otra_tanda",
-      "nota": "Apaga la ubicación de todo el equipo, no solo la de las aplicaciones: se decide con Ubicación y sensores.",
-      "valores": [
-        {
-          "colmena": "HKLM",
-          "nombre": "Value",
-          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location"
-        }
-      ]
-    },
-    {
       "motivo": "repetido",
       "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
       "valores": [
@@ -878,6 +867,936 @@
           "ruta": "Software\\Policies\\Microsoft\\TabletPC"
         }
       ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "HubsSidebarEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        }
+      ]
+    },
+    {
+      "motivo": "equipo_administrado",
+      "nota": "La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "CopilotPageContext",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EdgeEntraCopilotPageContext",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Microsoft365CopilotChatIconEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ComposeInlineEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "InstallDefault",
+          "ruta": "Software\\Policies\\Microsoft\\EdgeUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+          "ruta": "Software\\Policies\\Microsoft\\EdgeUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "CopilotCDPPageContext",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EdgeCollectionsEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "GamerModeEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "MetricsReportingEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "WalletDonationEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "WebWidgetAllowed",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DefaultBrowserSettingEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DoNotUpdateToEdgeWithChromium",
+          "ruta": "SOFTWARE\\Microsoft\\EdgeUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Las plantillas de Microsoft la limitan a Windows 8 y 8.1.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableMFUTracking",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableRecentApps",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "TurnOffBackstack",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableHelpSticker",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga SmartScreen, que avisa de sitios y descargas peligrosos.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "SmartScreenEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        }
+      ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Deja sin controladores de Windows Update, que también traen arreglos de seguridad.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Update"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "value",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\ExcludeWUDriversInQualityUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DontSearchWindowsUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DriverServerSelection",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SearchOrderConfig",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SearchOrderConfig",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DriverSearching"
+        }
+      ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Oculta también el aviso de que falta reiniciar para terminar una actualización.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "UpdateNotificationLevel",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Atrasa los arreglos de seguridad, o deja sin actualizar las aplicaciones de la tienda.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DeferQualityUpdates",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AutoDownload",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsStore"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DODownloadMode",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "PreventDeviceMetadataFromNetwork",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Device Metadata"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "OptedIn",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Mobility"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Solo no hace nada: necesita además una cantidad de días o una versión de Windows.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DeferFeatureUpdates",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "TargetReleaseVersion",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "SetDisablePauseUXAccess",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AlwaysAutoRebootAtScheduledTime",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Son marcas internas que evitan instalar una aplicación que Windows 11 ya trae o que Microsoft retiró.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "workCompleted",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\UScheduler\\DevHomeUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "workCompleted",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\UScheduler\\OutlookUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Las plantillas de Microsoft la limitan a Windows 10 1703 y anteriores, o a Windows 8.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowBuildPreview",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PreviewBuilds"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableOSUpgrade",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsStore"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_saber",
+      "nota": "Microsoft no lo documenta y las fuentes no explican qué cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableConfigFlighting",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PreviewBuilds"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableExperimentation",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PreviewBuilds"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "HideMCTLink",
+          "ruta": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings"
+        }
+      ]
+    },
+    {
+      "motivo": "otra_tanda",
+      "nota": "El almacenamiento reservado se cambia con un comando de Windows (T-017): el valor solo cuenta al instalar.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ShippedWithReserves",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ReserveManager"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de Internet Explorer, que Windows 11 ya no abre.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableSSL3Fallback",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "PreventIgnoreCertErrors",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga el filtro SmartScreen en una zona de internet.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\0"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\1"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\2"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\3"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "2301",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\4"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Con la configuración rápida apagada ya no cuentan; en 0, además, es lo que Windows ya hace.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableFlashConfigRegistrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableInBand802DOT11Registrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableUPnPRegistrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableWPDRegistrar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es la plantilla interna de las directivas de administración, no el ajuste.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "value",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es del centro de ayuda de Windows Vista y 7, que Windows 11 no tiene.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "NoExplicitFeedback",
+          "ruta": "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoImplicitFeedback",
+          "ruta": "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoOnlineAssist",
+          "ruta": "Software\\Policies\\Microsoft\\Assistance\\Client\\1.0"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableHTTPPrinting",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableWebPnPDownload",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes ponen valores distintos y Microsoft no dice cuál conviene.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "NetworkThrottlingIndex",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Microsoft dice que no se usa, o que con la categoría en High el número no cuenta.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Priority",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "GPU Priority",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SFIO Priority",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Solo alcanza a los juegos que se anotan en esa tarea, y ninguna fuente muestra una mejora medida.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Scheduling Category",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_saber",
+      "nota": "Cambia el tipo de suspensión sin documentación de Microsoft, y puede dejar al equipo sin poder suspenderse.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "PlatformAoAcOverride",
+          "ruta": "SYSTEM\\CurrentControlSet\\Control\\Power"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Necesita además la lista de módulos a registrar.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableModuleLogging",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes ponen tiempos distintos y Microsoft no recomienda ninguno.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "HungAppTimeout",
+          "ruta": "Control Panel\\Desktop"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "LowLevelHooksTimeout",
+          "ruta": "Control Panel\\Desktop"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "MenuShowDelay",
+          "ruta": "Control Panel\\Desktop"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "WaitToKillAppTimeOut",
+          "ruta": "Control Panel\\Desktop"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "MultiTaskingAltTabFilter",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "La plantilla de Microsoft la limita a Windows 7, o es de los mosaicos de Inicio, que Windows 11 no tiene.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableStartupSound",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoTileApplicationNotification",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications"
+        }
+      ]
+    },
+    {
+      "motivo": "equipo_administrado",
+      "nota": "Solo cambia algo para quien entra con una cuenta de empresa.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "MSAOptional",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Solo cuenta si además se activa una auditoría, y deja las contraseñas escritas en el registro de seguridad.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ProcessCreationIncludeCmdLine_Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableHHDEP",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\System"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoChangingLockScreen",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Necesita además la ruta de una imagen. Los textos de la pantalla de bloqueo se sacan con otra opción.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "LockScreenOverlaysDisabled",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga SmartScreen para las aplicaciones de la tienda, o deja pasar sus avisos.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "EnableWebContentEvaluation",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AppHost"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "PreventOverride",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AppHost"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Saca la entrada con huella o cara, que suele ser más segura que una contraseña.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Enabled",
+          "ruta": "Software\\Policies\\Microsoft\\Biometrics"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Enabled",
+          "ruta": "Software\\Policies\\Microsoft\\Biometrics\\Credential Provider"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga el firewall.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableFirewall",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableFirewall",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Evita que Windows cifre el disco.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "PreventDeviceEncryption",
+          "ruta": "SYSTEM\\CurrentControlSet\\Control\\BitLocker"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "PreventDeviceEncryption",
+          "ruta": "SYSTEM\\ControlSet001\\Control\\BitLocker"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Saltea el TPM y los demás requisitos de seguridad de Windows 11.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowUpgradesWithUnsupportedTPMOrCPU",
+          "ruta": "SYSTEM\\Setup\\MoSetup"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga Restaurar sistema, que permite recuperar el equipo después de un problema.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableConfig",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\SystemRestore"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableSR",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\SystemRestore"
+        }
+      ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Corta las actualizaciones del reproductor heredado.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableAutoUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsMediaPlayer"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Solo alcanza a equipos activados con KMS, que es de empresas.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "NoGenTicket",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\CurrentVersion\\Software Protection Platform"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoGenTicket",
+          "ruta": "Software\\Policies\\Microsoft\\Windows NT\\CurrentVersion\\Software Protection Platform"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AlwaysInstallElevated",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Installer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowBasic",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WinRM\\Client"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EnableDeviceHealthAttestationService",
+          "ruta": "Software\\Policies\\Microsoft\\DeviceHealthAttestationService"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "RestrictAnonymousSAM",
+          "ruta": "SYSTEM\\CurrentControlSet\\Control\\Lsa"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es la copia interna de las directivas de administración, no el ajuste.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowExperimentation",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\System"
+        }
+      ]
+    },
+    {
+      "motivo": "otro_programa",
+      "nota": "Es un ajuste de Visual Studio, no de Windows.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "OptIn",
+          "ruta": "SOFTWARE\\Microsoft\\VSCommon\\14.0\\SQM"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "OptIn",
+          "ruta": "SOFTWARE\\Microsoft\\VSCommon\\15.0\\SQM"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "OptIn",
+          "ruta": "SOFTWARE\\Microsoft\\VSCommon\\16.0\\SQM"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "OptIn",
+          "ruta": "SOFTWARE\\Wow6432Node\\Microsoft\\VSCommon\\14.0\\SQM"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "OptIn",
+          "ruta": "SOFTWARE\\Wow6432Node\\Microsoft\\VSCommon\\15.0\\SQM"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "OptIn",
+          "ruta": "SOFTWARE\\Wow6432Node\\Microsoft\\VSCommon\\16.0\\SQM"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de asistentes, centros de ayuda o protecciones de Windows XP y Server 2003 que Windows 11 no tiene.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DoReport",
+          "ruta": "Software\\Policies\\Microsoft\\PCHealth\\ErrorReporting"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Headlines",
+          "ruta": "Software\\Policies\\Microsoft\\PCHealth\\HelpSvc"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExitOnMSICW",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Internet Connection Wizard"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoRegistration",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Registration Wizard Control"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableOnline",
+          "ruta": "Software\\Policies\\Microsoft\\WMDRM"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "PreventRadioPresetsRetrieval",
+          "ruta": "Software\\Policies\\Microsoft\\WindowsMediaPlayer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableWindowsLocationProvider",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\LocationAndSensors"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes ponen tiempos distintos y Microsoft no recomienda ninguno.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "WaitToKillServiceTimeout",
+          "ruta": "SYSTEM\\CurrentControlSet\\Control"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Dos fuentes activan la limpieza automática y otras dos la apagan. La opción publicada usa la directiva de Microsoft.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "01",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "04",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "2048",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes difieren, y el valor junta varias banderas: escribirlo entero cambia la ayuda de teclado a quien la necesita.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "Flags",
+          "ruta": "Control Panel\\Accessibility\\Keyboard Response"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "Flags",
+          "ruta": "Control Panel\\Accessibility\\ToggleKeys"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableLocationScripting",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\LocationAndSensors"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SensorPermissionState",
+          "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AutoUpdateEnabled",
+          "ruta": "SYSTEM\\Maps"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Value",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location"
+        }
+      ]
+    },
+    {
+      "motivo": "no_escribible",
+      "nota": "En la máquina virtual, Windows rechazó la escritura como administrador: es una clave protegida. Microsoft no la documenta.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "RespectPowerModes",
+          "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -909,7 +1828,24 @@
     "Sincronización y cuenta",
     "Permisos de las aplicaciones",
     "Voz y escritura",
-    "Microsoft Defender y seguridad de Windows"
+    "Microsoft Defender y seguridad de Windows",
+    "Edge",
+    "Windows Update y controladores",
+    "Red",
+    "Impresoras y asistencia remota",
+    "Juegos y rendimiento",
+    "Energía",
+    "Escritorio y ventanas",
+    "Pantalla de bloqueo e inicio de sesión",
+    "Notificaciones",
+    "Colores y fondo",
+    "Sin clasificar",
+    "Ubicación y sensores",
+    "Reproductor multimedia y sonido",
+    "Espacio de almacenamiento",
+    "Accesibilidad",
+    "Configuración y panel de control",
+    "Mouse y teclado"
   ],
   "incluir": [
     {
@@ -2326,22 +3262,6 @@
     {
       "accion": "establecer_valor",
       "colmena": "HKLM",
-      "microsoft": [],
-      "nombre": "RespectPowerModes",
-      "requiere": "reiniciar",
-      "riesgo": "medio",
-      "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
-      "textos": {
-        "descripcion": "El servicio que cataloga tus archivos tiene en cuenta el modo de energía elegido. Vale para todas las cuentas del equipo.",
-        "riesgo": "Los archivos nuevos pueden tardar más en aparecer en las búsquedas.",
-        "titulo": "Ajustar la indización al modo de energía"
-      },
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
-    },
-    {
-      "accion": "establecer_valor",
-      "colmena": "HKLM",
       "microsoft": [
         {
           "documento": "admx",
@@ -3230,7 +4150,7 @@
       "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
       "textos": {
         "descripcion": "No consulta a Microsoft por archivos recientes o recomendados de tu cuenta. Vale para todas las cuentas del equipo.",
-        "titulo": "Explorador sin archivos de tu cuenta en la nube"
+        "titulo": "Explorador sin archivos de la cuenta en la nube"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
@@ -3833,7 +4753,7 @@
       "ruta": "Software\\Policies\\Microsoft\\Windows\\OneDrive",
       "textos": {
         "descripcion": "OneDrive no sincroniza ni aparece en el Explorador. No borra archivos ni desinstala el programa. Vale para todas las cuentas del equipo.",
-        "riesgo": "Los archivos que están solo en la nube no se pueden abrir desde este equipo, y las carpetas que OneDrive respaldaba dejan de copiarse. Bajalos antes.",
+        "riesgo": "Si tu Escritorio, Documentos o Imágenes están respaldados en OneDrive, siguen apuntando a su carpeta y dejan de sincronizarse. Lo que esté solo en la nube puede no abrirse. Antes de aplicar, bajá tus archivos y apagá ese respaldo en OneDrive.",
         "titulo": "No usar OneDrive en este equipo"
       },
       "tipo_dato": "REG_DWORD",
@@ -4745,7 +5665,7 @@
       "textos": {
         "descripcion": "Ninguna aplicación queda escuchando una palabra para abrirse. Vale para todas las cuentas del equipo.",
         "riesgo": "Los asistentes de voz solo responden si los abrís vos.",
-        "titulo": "Que las aplicaciones no se activen con tu voz"
+        "titulo": "Que las aplicaciones no se activen con la voz"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 2
@@ -4970,6 +5890,2231 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "HubsSidebarEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/HubsSidebarEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "HubsSidebarEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca la columna de accesos que aparece a la derecha. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin barra lateral"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "StartupBoostEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/StartupBoostEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "StartupBoostEnabled",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Edge no queda cargado de fondo para abrir más rápido. Vale para todas las cuentas del equipo.",
+        "riesgo": "Edge puede tardar un poco más en abrir.",
+        "titulo": "Que Edge no arranque con Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "HideFirstRunExperience",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/HideFirstRunExperience",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "HideFirstRunExperience",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "La primera vez abre directo, sin el recorrido inicial. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin pantalla de bienvenida"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "NewTabPageQuickLinksEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageQuickLinksEnabled",
+          "respalda": "cambio",
+          "version": "6fc203889e3f110720454f5af8e8974b58527a70"
+        }
+      ],
+      "nombre": "NewTabPageQuickLinksEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Oculta los iconos de sitios en la página de nueva pestaña. Vale para todas las cuentas del equipo.",
+        "titulo": "Nueva pestaña sin accesos rápidos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ImportOnEachLaunch",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportOnEachLaunch",
+          "respalda": "cambio",
+          "version": "2901f015c29fed564acdea3e006deff3f9e227a4"
+        }
+      ],
+      "nombre": "ImportOnEachLaunch",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No propone traer tus datos de Chrome cada vez que lo abrís. Vale para todas las cuentas del equipo.",
+        "titulo": "Que Edge no ofrezca importar datos de Chrome"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "NewTabPageBingChatEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageBingChatEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "NewTabPageBingChatEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca del buscador de la página de nueva pestaña los accesos al chat con IA. Vale para todas las cuentas del equipo.",
+        "titulo": "Nueva pestaña sin Copilot"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "EdgeHistoryAISearchEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/EdgeHistoryAISearchEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "EdgeHistoryAISearchEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "La búsqueda en el historial encuentra solo las palabras exactas. Vale para todas las cuentas del equipo.",
+        "titulo": "Buscar en el historial sin IA"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "GenAILocalFoundationalModelSettings",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/GenAILocalFoundationalModelSettings",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "GenAILocalFoundationalModelSettings",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No guarda un modelo de IA en el disco y borra el que ya tenga. Vale para todas las cuentas del equipo.",
+        "riesgo": "Al revertir, Edge puede volver a bajarlo entero.",
+        "titulo": "Que Edge no baje un modelo de IA"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "EdgeShoppingAssistantEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/EdgeShoppingAssistantEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "EdgeShoppingAssistantEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No muestra cupones, reembolsos ni comparaciones de precios. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin asistente de compras"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ShowMicrosoftRewards",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowMicrosoftRewards",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ShowMicrosoftRewards",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No muestra los puntos ni sus avisos. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin Microsoft Rewards"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ShowAcrobatSubscriptionButton",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowAcrobatSubscriptionButton",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ShowAcrobatSubscriptionButton",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca del lector de PDF el botón que ofrece la suscripción de Adobe. Vale para todas las cuentas del equipo.",
+        "titulo": "PDF sin publicidad de Acrobat"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ShowRecommendationsEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowRecommendationsEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ShowRecommendationsEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No aparecen globos ni carteles que proponen usar una función. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin recomendaciones de funciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "SpotlightExperiencesAndRecommendationsEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/SpotlightExperiencesAndRecommendationsEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "SpotlightExperiencesAndRecommendationsEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No muestra fondos, sugerencias ni avisos sobre otros servicios. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin consejos de servicios de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "DefaultBrowserSettingsCampaignEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/DefaultBrowserSettingsCampaignEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "DefaultBrowserSettingsCampaignEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca la campaña que propone Edge y Bing como predeterminados. Vale para todas las cuentas del equipo.",
+        "titulo": "Que Edge no pida ser el navegador ni usar Bing"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "MicrosoftEdgeInsiderPromotionEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/MicrosoftEdgeInsiderPromotionEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "MicrosoftEdgeInsiderPromotionEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "La página Acerca de no invita a probar versiones anticipadas. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin promoción de versiones de prueba"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "NewTabPageHideDefaultTopSites",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageHideDefaultTopSites",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "NewTabPageHideDefaultTopSites",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca los sitios que vienen de fábrica y deja los tuyos. Vale para todas las cuentas del equipo.",
+        "titulo": "Nueva pestaña sin sitios puestos por Edge"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "DiagnosticData",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/DiagnosticData",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "DiagnosticData",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Apaga los opcionales y también los obligatorios. Vale para todas las cuentas del equipo.",
+        "riesgo": "Microsoft no lo recomienda: usa los datos obligatorios para mantener Edge seguro y al día. Las actualizaciones siguen.",
+        "titulo": "Que Edge no mande datos de diagnóstico"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "PersonalizationReportingEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PersonalizationReportingEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "PersonalizationReportingEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Microsoft no junta tu historial ni tus favoritos de Edge para anuncios, búsquedas y noticias. Vale para todas las cuentas del equipo.",
+        "titulo": "Que Edge no personalice anuncios con la navegación"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ConfigureDoNotTrack",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ConfigureDoNotTrack",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ConfigureDoNotTrack",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Edge manda siempre ese pedido. Cada sitio decide si lo respeta. Vale para todas las cuentas del equipo.",
+        "titulo": "Pedir a los sitios que no te rastreen"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "UserFeedbackAllowed",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/UserFeedbackAllowed",
+          "respalda": "cambio",
+          "version": "bad5d510d6c89974a30e53029e162d63c894b1ea"
+        }
+      ],
+      "nombre": "UserFeedbackAllowed",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca las encuestas y la opción de mandar opiniones a Microsoft. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin envío de comentarios"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "AlternateErrorPagesEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/AlternateErrorPagesEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "AlternateErrorPagesEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Si un sitio no abre, Edge no consulta a Microsoft por páginas parecidas. Vale para todas las cuentas del equipo.",
+        "titulo": "Páginas de error sin sugerencias"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "BrowserSignin",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/BrowserSignin",
+          "respalda": "cambio",
+          "version": "2ed5877d3568c6aa41653e7516b38e38467236df"
+        }
+      ],
+      "nombre": "BrowserSignin",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Edge se usa sin cuenta y no sincroniza nada. Vale para todas las cuentas del equipo.",
+        "riesgo": "Perdés en este equipo lo que solo estaba en tu cuenta: favoritos, contraseñas e historial de otros dispositivos.",
+        "titulo": "No iniciar sesión en Edge"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutoUpdateCfg",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoAutoUpdate",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Windows busca e instala las actualizaciones solo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
+        "titulo": "Mantener las actualizaciones automáticas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutoUpdateCfg",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AUOptions",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Es la forma de instalar en la que rige esperar el reinicio. Vale para todas las cuentas del equipo.",
+        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
+        "titulo": "Bajar solas e instalar según un horario"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 4
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoAutoRebootWithLoggedOnUsers_Title",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoAutoRebootWithLoggedOnUsers",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Windows avisa y no reinicia solo si hay una sesión abierta. Vale para todas las cuentas del equipo.",
+        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
+        "titulo": "Esperar a que una persona reinicie"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DownloadMode",
+          "referencia": "DeliveryOptimization.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DODownloadMode",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+      "textos": {
+        "descripcion": "Windows las baja solo de internet, sin intercambiar partes con equipos de tu red ni de afuera. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si tenés varios equipos, cada uno va a bajar todo de nuevo.",
+        "titulo": "No compartir actualizaciones con otros equipos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "IsContinuousInnovationOptedIn",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "cambio",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "IsContinuousInnovationOptedIn",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\WindowsUpdate\\UX\\Settings",
+      "textos": {
+        "descripcion": "Apaga el interruptor para tener lo último apenas sale. Los arreglos de seguridad llegan igual. Vale para todas las cuentas del equipo.",
+        "titulo": "No recibir las novedades antes que los demás"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "HideInsiderPage",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility",
+      "textos": {
+        "descripcion": "Oculta la página para anotarse en las versiones de prueba. Si ya estás anotado, no te saca. Vale para todas las cuentas del equipo.",
+        "titulo": "Configuración sin la página del programa Insider"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DeviceMetadata_PreventDeviceMetadataFromNetwork",
+          "referencia": "DeviceSetup.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "PreventDeviceMetadataFromNetwork",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Device Metadata",
+      "textos": {
+        "descripcion": "Al conectar algo, Windows no descarga la aplicación del fabricante. El controlador se instala igual. Vale para todas las cuentas del equipo.",
+        "riesgo": "Algunos dispositivos se ven con un icono y un nombre genéricos.",
+        "titulo": "No bajar los programas que pide un dispositivo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableCoInstallers",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer",
+      "textos": {
+        "descripcion": "Windows no ejecuta los instaladores que algunos fabricantes suman al controlador. Vale para todas las cuentas del equipo.",
+        "riesgo": "Algún dispositivo puede quedar sin una función hasta que instales su programa a mano.",
+        "titulo": "Que los controladores no instalen programas extra"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "Turn_Off_Multicast",
+          "referencia": "DnsClient.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_DnsClient/Turn_Off_Multicast",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "EnableMulticast",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+      "textos": {
+        "descripcion": "Apaga una forma vieja de buscar equipos por su nombre, que otro equipo de la red puede responder con engaño. Vale para todas las cuentas del equipo.",
+        "riesgo": "Puede que no encuentres por su nombre un equipo o un disco de red viejo. Por su dirección IP sigue andando.",
+        "titulo": "No preguntar nombres a toda la red (LLMNR)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WCN_EnableRegistrar",
+          "referencia": "WindowsConnectNow.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableRegistrars",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\Registrars",
+      "textos": {
+        "descripcion": "Windows no busca ni configura dispositivos por ese medio. Vale para todas las cuentas del equipo.",
+        "riesgo": "Para conectar una impresora o un router vas a tener que escribir la contraseña del wifi.",
+        "titulo": "Apagar Conectar ahora de Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WCN_DisableWcnUi_2",
+          "referencia": "WindowsConnectNow.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableWcnUi",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WCN\\UI",
+      "textos": {
+        "descripcion": "No se pueden abrir los asistentes para configurar un router. Vale para todas las cuentas del equipo.",
+        "riesgo": "Para conectar una impresora o un router vas a tener que escribir la contraseña del wifi.",
+        "titulo": "Sacar sus asistentes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WiFiSense",
+          "referencia": "wlansvc.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AutoConnectAllowedOEM",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+      "textos": {
+        "descripcion": "Windows no entra por su cuenta a redes públicas que considera recomendables. Vale para todas las cuentas del equipo.",
+        "titulo": "No conectarse a redes wifi abiertas sugeridas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "fAllowToGetHelp",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+      "textos": {
+        "descripcion": "El equipo no acepta conexiones de Asistencia remota. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si alguien te ayuda a distancia con esa herramienta, va a dejar de funcionar.",
+        "titulo": "No permitir invitaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "fAllowFullControl",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+      "textos": {
+        "descripcion": "Quien se conecta por Asistencia remota no puede manejar el equipo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si alguien te ayuda a distancia con esa herramienta, va a dejar de funcionar.",
+        "titulo": "No permitir el control remoto"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableHTTPPrinting_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/DisableHTTPPrinting_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableHTTPPrinting",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers",
+      "textos": {
+        "descripcion": "Windows no usa impresoras a las que se llega por HTTP. Vale para todas las cuentas del equipo.",
+        "riesgo": "Alguna impresora de red puede dejar de imprimir.",
+        "titulo": "No imprimir por HTTP"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWebPnPDownload_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/DisableWebPnPDownload_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableWebPnPDownload",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows NT\\Printers",
+      "textos": {
+        "descripcion": "Windows no baja controladores de impresora por HTTP. Vale para todas las cuentas del equipo.",
+        "riesgo": "Alguna impresora de red puede dejar de imprimir.",
+        "titulo": "No bajar controladores por HTTP"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowProjectionToPC",
+          "referencia": "WirelessDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AllowProjectionToPC",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Connect",
+      "textos": {
+        "descripcion": "Otros dispositivos no encuentran este equipo para usarlo como pantalla, salvo que abras vos la aplicación. Vale para todas las cuentas del equipo.",
+        "titulo": "Que nadie proyecte su pantalla en este equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Network access: Do not allow anonymous enumeration of SAM accounts and shares",
+          "referencia": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/network-access-do-not-allow-anonymous-enumeration-of-sam-accounts-and-shares",
+          "respalda": "relacionado",
+          "version": "3781a3939e77300af0299d25b3e16928184faa07"
+        }
+      ],
+      "nombre": "RestrictAnonymous",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+      "textos": {
+        "descripcion": "Desde la red, sin identificarse, no se puede pedir la lista de usuarios y recursos compartidos. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un equipo o dispositivo muy viejo puede dejar de ver tus carpetas compartidas.",
+        "titulo": "Que un desconocido no liste cuentas ni carpetas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoActiveProbe",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Connectivity/DisallowNetworkConnectivityActiveTests",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "NoActiveProbe",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator",
+      "textos": {
+        "descripcion": "Windows no consulta un servidor de Microsoft para saber si hay internet. Vale para todas las cuentas del equipo.",
+        "riesgo": "El icono de red puede decir que no hay internet aunque haya, algunas aplicaciones le creen, y no se abre sola la página para entrar a un wifi público.",
+        "titulo": "Sin pruebas activas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NCSI_PassivePolling",
+          "referencia": "NCSI.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisablePassivePolling",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator",
+      "textos": {
+        "descripcion": "Windows no mira cada tanto si se perdió la conexión. Vale para todas las cuentas del equipo.",
+        "riesgo": "El icono de red puede decir que no hay internet aunque haya, algunas aplicaciones le creen, y no se abre sola la página para entrar a un wifi público.",
+        "titulo": "Sin revisiones periódicas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LegacyDefaultPrinterMode",
+          "referencia": "Printing.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "LegacyDefaultPrinterMode",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+      "textos": {
+        "descripcion": "Queda siempre la que elegiste, y no la última que usaste.",
+        "titulo": "Que Windows no cambie tu impresora predeterminada"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "HiberbootEnabled",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+      "textos": {
+        "descripcion": "Al apagar, Windows cierra todo en lugar de guardar una parte en el disco. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo tarda más en encender, sobre todo con disco mecánico.",
+        "titulo": "Apagar de verdad (sin inicio rápido)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PowerThrottlingTurnOff",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "PowerThrottlingOff",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+      "textos": {
+        "descripcion": "Windows deja de bajarles la potencia para ahorrar energía. Vale para todas las cuentas del equipo.",
+        "riesgo": "En una notebook la batería dura menos y calienta más.",
+        "titulo": "No frenar los programas en segundo plano"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ACConnectivityInStandby_2",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "ACSettingIndex",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+      "textos": {
+        "descripcion": "Windows no mantiene la red al suspender con corriente. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los correos, mensajes y descargas esperan a que lo despiertes.",
+        "titulo": "Sin red en suspensión, enchufado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DCConnectivityInStandby_2",
+          "referencia": "Power.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DCSettingIndex",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+      "textos": {
+        "descripcion": "Windows no mantiene la red al suspender con batería. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los correos, mensajes y descargas esperan a que lo despiertes.",
+        "titulo": "Sin red en suspensión, con batería"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WakeUpPolicy",
+          "referencia": "msched.admx",
+          "respalda": "cambio",
+          "version": "1.1"
+        }
+      ],
+      "nombre": "WakeUp",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance",
+      "textos": {
+        "descripcion": "Las tareas automáticas esperan a que el equipo esté encendido. Vale para todas las cuentas del equipo.",
+        "titulo": "Que el mantenimiento no despierte el equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "SystemResponsiveness",
+          "referencia": "https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service",
+          "respalda": "cambio",
+          "version": "3aee48ac3f48e187d17bdfd56951741737331749"
+        }
+      ],
+      "nombre": "SystemResponsiveness",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+      "textos": {
+        "descripcion": "Reserva el 10 % del procesador para las tareas de fondo, en lugar del 20 %. Solo cuenta en los programas que usan ese servicio de Windows. Vale para todas las cuentas del equipo.",
+        "riesgo": "Las tareas de fondo pueden ir más lentas mientras jugás. La mejora puede no notarse.",
+        "titulo": "Más procesador para audio, video y juegos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 10
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "HwSchMode",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+      "textos": {
+        "descripcion": "Activa la programación de GPU acelerada por hardware. Solo cuenta si la placa y su controlador la admiten. Vale para todas las cuentas del equipo.",
+        "riesgo": "Con algunas placas puede haber tirones o fallas. Si pasa, revertilo.",
+        "titulo": "Que la placa de video organice su trabajo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisplayParameters",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "textos": {
+        "descripcion": "La pantalla de error agrega sus códigos. Vale para todas las cuentas del equipo.",
+        "titulo": "Mostrar los datos del error"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableEmoticon",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "textos": {
+        "descripcion": "La pantalla de error no muestra el dibujo. Vale para todas las cuentas del equipo.",
+        "titulo": "Sacar la carita"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "CrashControl: CrashDumpEnabled 0x3",
+          "referencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "respalda": "cambio",
+          "version": "02cb930d7f12936969120865c90c21998265bf30"
+        }
+      ],
+      "nombre": "CrashDumpEnabled",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "textos": {
+        "descripcion": "Guarda un archivo chico con lo básico del error, y no una copia de la memoria. Vale para todas las cuentas del equipo.",
+        "riesgo": "Puede faltar información para encontrar la causa de una falla.",
+        "titulo": "Guardar poco cuando Windows se cae"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 3
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableWpbtExecution",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+      "textos": {
+        "descripcion": "Windows no ejecuta el programa que algunos fabricantes guardan en el equipo y que vuelve aunque reinstales. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si tu equipo tiene un rastreador antirrobo de fábrica, puede dejar de funcionar.",
+        "titulo": "Que la placa madre no instale programas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableScriptBlockLogging",
+          "referencia": "PowerShellExecutionPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableScriptBlockLogging",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+      "textos": {
+        "descripcion": "Queda un registro en el Visor de eventos, que ayuda a saber si algo corrió sin que lo notes. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si un comando lleva una contraseña escrita, también queda anotada.",
+        "titulo": "Anotar lo que ejecuta PowerShell"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "WindowArrangementActive",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "Llevar una ventana a un borde ya no le cambia el tamaño.",
+        "titulo": "Que las ventanas no se acomoden solas"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SnapAssist",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Al acomodar una ventana, Windows no propone otra para el resto de la pantalla.",
+        "titulo": "No sugerir qué ventana poner al lado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableSnapAssistFlyout",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "No aparece el cuadro de distribuciones sobre ese botón.",
+        "titulo": "Sin diseños al pasar por Maximizar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableSnapBar",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "No baja la barra de distribuciones al llevar una ventana al borde superior.",
+        "titulo": "Sin diseños al arrastrar hacia arriba"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "BrowserAltTabBlowout",
+          "referencia": "Multitasking.admx",
+          "respalda": "cambio",
+          "version": "0.9"
+        }
+      ],
+      "nombre": "MultiTaskingAltTabFilter",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "No mezcla las pestañas abiertas de las aplicaciones.",
+        "titulo": "Alt + Tab solo con ventanas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 4
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "MinAnimate",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop\\WindowMetrics",
+      "textos": {
+        "descripcion": "Las ventanas aparecen y desaparecen de golpe.",
+        "titulo": "Sin animación al minimizar"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "DragFullWindows",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "El contenido reaparece al soltarla.",
+        "titulo": "Mover ventanas mostrando solo el borde"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableAeroPeek",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\DWM",
+      "textos": {
+        "descripcion": "Apoyar el mouse en la punta de la barra de tareas no vuelve transparentes las ventanas.",
+        "titulo": "Sin vista previa del escritorio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AutoEndTasks",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "Al apagar, Windows cierra los programas que no responden.",
+        "riesgo": "Podés perder lo que no guardaste en un programa que tarda en cerrar.",
+        "titulo": "Cerrar sin preguntar lo que traba el apagado"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "1"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "JPEGImportQuality",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "Windows no comprime las fotos JPEG que pongas de fondo. Se nota al volver a elegir la imagen.",
+        "titulo": "Fondo de pantalla sin perder calidad"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 100
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "textos": {
+        "descripcion": "Oculta «Más información sobre esta imagen», que aparece con Contenido destacado de Windows.",
+        "titulo": "Escritorio sin el icono sobre la foto del día"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SV1",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\UnsupportedHardwareNotificationCache",
+      "textos": {
+        "descripcion": "Parte del ajuste que oculta el cartel.",
+        "titulo": "Sacar el cartel de equipo no compatible (1 de 2)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SV2",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\UnsupportedHardwareNotificationCache",
+      "textos": {
+        "descripcion": "Parte del ajuste que oculta el cartel.",
+        "titulo": "Sacar el cartel de equipo no compatible (2 de 2)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AmbientLightingEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Lighting",
+      "textos": {
+        "descripcion": "Apaga la Iluminación dinámica de teclados, mouse y otros accesorios.",
+        "titulo": "Que Windows no maneje las luces"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "CPL_Personalization_NoLockScreen",
+          "referencia": "ControlPanelDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoLockScreen",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization",
+      "textos": {
+        "descripcion": "Saltea la pantalla de bloqueo con la foto y la hora. La contraseña se sigue pidiendo. Vale para todas las cuentas del equipo.",
+        "titulo": "Ir directo a la contraseña"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "CPL_Personalization_NoLockScreenCamera",
+          "referencia": "ControlPanelDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoLockScreenCamera",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization",
+      "textos": {
+        "descripcion": "Nadie puede abrir la cámara sin entrar a tu cuenta. Vale para todas las cuentas del equipo.",
+        "titulo": "Sin cámara en la pantalla de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableLockScreenAppNotifications",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableLockScreenAppNotifications",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Tus mensajes y alertas no se ven hasta que entrás. Vale para todas las cuentas del equipo.",
+        "riesgo": "No vas a ver ahí las alarmas ni los recordatorios.",
+        "titulo": "Sin avisos en la pantalla de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableAcrylicBackgroundOnLogon",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableAcrylicBackgroundOnLogon",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Windows no desenfoca la imagen de inicio de sesión. Vale para todas las cuentas del equipo.",
+        "titulo": "Fondo nítido al escribir la contraseña"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableFirstLogonAnimation",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableFirstLogonAnimation",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "textos": {
+        "descripcion": "La primera vez que alguien entra no aparece la animación inicial. Vale para todas las cuentas del equipo.",
+        "titulo": "Cuentas nuevas sin la animación de bienvenida"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "VerboseStatus",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "verbosestatus",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "textos": {
+        "descripcion": "Muestra cada paso en lugar de un mensaje general. Sirve para saber dónde se demora. Vale para todas las cuentas del equipo.",
+        "titulo": "Ver qué está haciendo al arrancar y apagar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutomaticRestartSignOn",
+          "referencia": "WinLogon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableAutomaticRestartSignOn",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "textos": {
+        "descripcion": "Windows no abre tu sesión por su cuenta tras una actualización o un reinicio. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los programas que se reabrían solos esperan a que entres.",
+        "titulo": "No volver a entrar solo después de reiniciar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableNotificationCenter",
+          "referencia": "Taskbar.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_Taskbar/DisableNotificationCenter",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableNotificationCenter",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "Saca de la barra la lista de avisos. Los avisos nuevos aparecen igual.",
+        "riesgo": "Un aviso que no leas a tiempo se pierde.",
+        "titulo": "Sin el panel de notificaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoCloudNotification",
+          "referencia": "WPN.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Notifications/DisallowCloudNotification",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-notifications",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoCloudApplicationNotification",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+      "textos": {
+        "descripcion": "Las aplicaciones no pueden mandarte avisos a través del servicio de Microsoft. Vale para todas las cuentas del equipo.",
+        "riesgo": "Correo, mensajes y llamadas de aplicaciones de la tienda pueden no avisarte.",
+        "titulo": "Sin avisos que llegan por internet"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableAccountNotifications",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications",
+      "textos": {
+        "descripcion": "No muestra recordatorios de la cuenta de Microsoft.",
+        "riesgo": "Tampoco ves ahí los recordatorios para proteger tu cuenta.",
+        "titulo": "Configuración sin avisos sobre tu cuenta"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableCDP",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableCdp",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Apaga las funciones que siguen una tarea entre dispositivos de la misma cuenta. Vale para todas las cuentas del equipo.",
+        "riesgo": "También se apagan compartir en proximidad y otras funciones entre equipos.",
+        "titulo": "No seguir tareas entre equipos de la misma cuenta"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableMMX",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Connectivity/AllowPhonePCLinking",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "EnableMmx",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Enlace Móvil no puede conectar un celular a este equipo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si usás Enlace Móvil, deja de funcionar.",
+        "titulo": "No vincular un teléfono"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "RSoPLogging",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "RSoPLogging",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Windows no guarda el historial de qué directivas se aplicaron. En una casa no se usa. Vale para todas las cuentas del equipo.",
+        "riesgo": "La herramienta gpresult puede mostrar menos datos.",
+        "titulo": "No anotar las directivas aplicadas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AcceptedPrivacyPolicy",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Personalization\\Settings",
+      "textos": {
+        "descripcion": "Windows deja de dar por aceptado que puede aprender de lo que escribís.",
+        "titulo": "Quitar el permiso para personalizar la escritura"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "DisableAIFeaturesInNotepad",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/manage-notepad",
+          "respalda": "cambio",
+          "version": "fddf13d0dd42b5f70c0e68bbe0b3105d84344307"
+        }
+      ],
+      "nombre": "DisableAIFeatures",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\WindowsNotepad",
+      "textos": {
+        "descripcion": "Saca las funciones que reescriben o resumen texto. Vale para todas las cuentas del equipo.",
+        "titulo": "Bloc de notas sin inteligencia artificial"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableLocation_2",
+          "referencia": "Sensors.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/AllowLocation",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableLocation",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+      "textos": {
+        "descripcion": "Ningún programa ni función de Windows puede pedirla. Vale para todas las cuentas del equipo.",
+        "riesgo": "Mapas, clima, el horario automático y Encontrar mi dispositivo no van a saber dónde estás.",
+        "titulo": "Apagar la ubicación en todo el equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableSensors_2",
+          "referencia": "Sensors.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableSensors",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+      "textos": {
+        "descripcion": "Ningún programa puede usar los sensores de movimiento, luz u orientación. Vale para todas las cuentas del equipo.",
+        "riesgo": "La pantalla deja de girar sola y de ajustar su brillo.",
+        "titulo": "Apagar los sensores del equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "TurnOffAutoUpdate",
+          "referencia": "WinMaps.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AutoDownloadAndUpdateMapData",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Maps",
+      "textos": {
+        "descripcion": "Los mapas guardados no se actualizan solos. Vale para todas las cuentas del equipo.",
+        "titulo": "No actualizar los mapas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisallowUntriggeredNetworkOnSettingsPage",
+          "referencia": "WinMaps.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AllowUntriggeredNetworkTrafficOnSettingsPage",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Maps",
+      "textos": {
+        "descripcion": "La página de mapas de Configuración no usa la red por su cuenta. Vale para todas las cuentas del equipo.",
+        "titulo": "Página de mapas sin internet"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.1 General: HttpAcceptLanguageOptOut",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "HttpAcceptLanguageOptOut",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Control Panel\\International\\User Profile",
+      "textos": {
+        "descripcion": "Los sitios no pueden verla para elegir qué contenido darte.",
+        "riesgo": "Algún sitio puede abrir en otro idioma.",
+        "titulo": "No mostrar tu lista de idiomas a los sitios web"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PreventCDDVDMetadataRetrieval",
+          "referencia": "WindowsMediaPlayer.admx",
+          "respalda": "cambio",
+          "version": "1.1"
+        }
+      ],
+      "nombre": "PreventCDDVDMetadataRetrieval",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\WindowsMediaPlayer",
+      "textos": {
+        "descripcion": "El reproductor heredado no consulta internet al poner un CD o DVD.",
+        "riesgo": "Los discos y canciones aparecen sin tapa ni títulos si el archivo no los trae.",
+        "titulo": "No buscar datos de discos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PreventMusicFileMetadataRetrieval",
+          "referencia": "WindowsMediaPlayer.admx",
+          "respalda": "cambio",
+          "version": "1.1"
+        }
+      ],
+      "nombre": "PreventMusicFileMetadataRetrieval",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\WindowsMediaPlayer",
+      "textos": {
+        "descripcion": "El reproductor heredado no completa los datos de tus archivos de música.",
+        "riesgo": "Los discos y canciones aparecen sin tapa ni títulos si el archivo no los trae.",
+        "titulo": "No buscar datos de canciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "UsageTracking",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\MediaPlayer\\Preferences",
+      "textos": {
+        "descripcion": "El reproductor heredado no informa cómo lo usás.",
+        "riesgo": "Los discos y canciones aparecen sin tapa ni títulos si el archivo no los trae.",
+        "titulo": "No mandar datos de uso"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "UserDuckingPreference",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Multimedia\\Audio",
+      "textos": {
+        "descripcion": "La música y los demás sonidos siguen igual cuando hablás.",
+        "titulo": "No bajar el volumen durante una llamada"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 3
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "PrintScreenKeyForSnippingEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Keyboard",
+      "textos": {
+        "descripcion": "La tecla vuelve a copiar la pantalla entera al portapapeles.",
+        "titulo": "Que Impr Pant copie la pantalla sin abrir Recortes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "RealTimeIsUniversal",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+      "textos": {
+        "descripcion": "Windows lee el reloj del equipo en hora universal, como hace Linux. Solo sirve si usás los dos. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si usás solo Windows, la hora puede quedar corrida hasta que se sincronice.",
+        "titulo": "Hora compatible con Linux en el mismo equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "SS_AllowStorageSenseGlobal",
+          "referencia": "StorageSense.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AllowStorageSenseGlobal",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\StorageSense",
+      "textos": {
+        "descripcion": "Apaga el Sensor de almacenamiento, que limpia temporales y la papelera cuando falta espacio. Vale para todas las cuentas del equipo.",
+        "riesgo": "El disco se puede llenar: vas a tener que limpiarlo vos.",
+        "titulo": "Que Windows no borre archivos para hacer lugar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowAutomaticAppArchiving",
+          "referencia": "AppxPackageManager.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ApplicationManagement/AllowAutomaticAppArchiving",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationmanagement",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "AllowAutomaticAppArchiving",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Appx",
+      "textos": {
+        "descripcion": "Windows no las achica para ahorrar espacio, así que abren sin volver a bajarse. Vale para todas las cuentas del equipo.",
+        "riesgo": "Ocupan más lugar en el disco.",
+        "titulo": "No archivar las aplicaciones que usás poco"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LongPathsEnabled",
+          "referencia": "FileSys.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "LongPathsEnabled",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+      "textos": {
+        "descripcion": "Los programas preparados para eso pueden abrir archivos en carpetas muy profundas. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un programa viejo puede no poder abrir esos archivos.",
+        "titulo": "Permitir rutas de más de 260 caracteres"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisablePushToInstall",
+          "referencia": "PushToInstall.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisablePushToInstall",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\PushToInstall",
+      "textos": {
+        "descripcion": "Desde la tienda en la web o en otro equipo no se puede mandar una instalación a este. Vale para todas las cuentas del equipo.",
+        "titulo": "No instalar aplicaciones desde otro dispositivo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EventViewer_DisableLinks",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/EventViewer_DisableLinks",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "MicrosoftEventVwrDisableLinks",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\EventViewer",
+      "textos": {
+        "descripcion": "Los eventos no ofrecen abrir la página de Microsoft con más información. Vale para todas las cuentas del equipo.",
+        "titulo": "Visor de eventos sin enlaces a internet"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "FindMy_AllowFindMyDeviceConfig",
+          "referencia": "FindMy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Experience/AllowFindMyDevice",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "AllowFindMyDevice",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
+      "textos": {
+        "descripcion": "La ubicación del equipo no se guarda en tu cuenta de Microsoft. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si perdés el equipo o te lo roban, no vas a poder ubicarlo ni bloquearlo a distancia.",
+        "titulo": "Desactivar Encontrar mi dispositivo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     }
   ],
   "regla_seguridad": [

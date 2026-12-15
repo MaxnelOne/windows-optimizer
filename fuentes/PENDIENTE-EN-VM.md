@@ -58,7 +58,6 @@ documenta: si alguno no hace nada en Windows 11, se saca. Dudas propias:
 |---|---|---|---|---|
 | `reg-e569ec3de4cf7ef4` | Activar el Modo de juego | `AutoGameModeEnabled` | cerrar_sesion | sí |
 | `reg-dcab27f06403901f` | Quitar el aviso inicial de la barra de juegos | `ShowStartupPanel` | cerrar_sesion | no |
-| `reg-f568f62be93da675` | Ajustar la indización al modo de energía | `RespectPowerModes` | reiniciar | no |
 | `reg-11d5a6e00f3cf787` | No agregar las aplicaciones promocionadas del fabricante | `OemPreInstalledAppsEnabled` | cerrar_sesion | no |
 | `reg-9c50ccb3285dd65a` | No agregar las aplicaciones promocionadas de Microsoft | `PreInstalledAppsEnabled` | cerrar_sesion | no |
 | `reg-8ce2083801fd4c95` | Quitar los textos sobre la imagen de bloqueo | `RotatingLockScreenOverlayEnabled` | cerrar_sesion | no |
@@ -212,6 +211,123 @@ Igual que la tanda 1. **Candidatos a salir** si en la 26300 no hacen nada, porqu
 | `reg-f74956629eda4d99` | No mandar informes de errores | `Disabled` | reiniciar | sí |
 | `reg-ae687143c0090ae4` | Informes de errores sin datos adicionales | `DontSendAdditionalData` | cerrar_sesion | sí |
 | `reg-e94692350529ed48` | Sin Recall | `DisableAIDataAnalysis` | cerrar_sesion | sí |
+
+## Tandas 3 y 4 de T-011
+
+Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candidatos a salir si no hacen nada. Dudas propias:
+- Edge: ¿las 22 directivas rigen en Pro sin dominio? Mirarlas en `edge://policy`: una que se ignora aparece con error.
+- `NoAutoRebootWithLoggedOnUsers` con `AUOptions` en 4: ¿espera de verdad? ¿Configuración sigue dejando buscar a mano?
+- `PreventDeviceMetadataFromNetwork`: Microsoft va a sacar esa función. ¿Sigue haciendo algo?
+- `NoActiveProbe`: ¿qué muestra el icono de red? ¿Qué aplicaciones creen que no hay internet?
+- `EnableRegistrars` y `DisableWcnUi`: ¿todavía hay un asistente de WPS en Windows 11?
+- `DisableHTTPPrinting`: ¿alguna impresora doméstica deja de andar?
+- `AllowUntriggeredNetworkTrafficOnSettingsPage` y `AutoDownloadAndUpdateMapData`: ¿queda la página de mapas?
+- `EnableCdp`: ¿se pisa con Uso en proximidad y con el portapapeles compartido? Revertir los tres en distinto orden.
+- `DisableWpbtExecution`, `HwSchMode` y `SystemResponsiveness`: la VM puede no alcanzar; hace falta un equipo real.
+
+| Átomo | Qué hace | Valor | Pide hoy | Cambio exacto en Microsoft |
+|---|---|---|---|---|
+| `reg-a60ad3dffc2c0a3e` | Cerrar sin preguntar lo que traba el apagado | `AutoEndTasks` | cerrar_sesion | no |
+| `reg-f33accca3911aa2e` | Mover ventanas mostrando solo el borde | `DragFullWindows` | cerrar_sesion | no |
+| `reg-d12ac86287033172` | Fondo de pantalla sin perder calidad | `JPEGImportQuality` | cerrar_sesion | no |
+| `reg-deb96f1bedb3ff65` | Que las ventanas no se acomoden solas | `WindowArrangementActive` | cerrar_sesion | no |
+| `reg-8b8a9fa58443a1f2` | Sin animación al minimizar | `MinAnimate` | cerrar_sesion | no |
+| `reg-270ec26e0244887c` | Que Impr Pant copie la pantalla sin abrir Recortes | `PrintScreenKeyForSnippingEnabled` | cerrar_sesion | no |
+| `reg-163068032a6b75df` | Sacar el cartel de equipo no compatible (1 de 2) | `SV1` | cerrar_sesion | no |
+| `reg-0d71b5ebf8e7fb9e` | Sacar el cartel de equipo no compatible (2 de 2) | `SV2` | cerrar_sesion | no |
+| `reg-f35bbf4d7a7bd9ac` | Sacar la carita | `DisableEmoticon` | reiniciar | no |
+| `reg-30b60167a836dd4f` | Mostrar los datos del error | `DisplayParameters` | reiniciar | no |
+| `reg-ed6504dd3cbeb621` | Que la placa de video organice su trabajo | `HwSchMode` | reiniciar | no |
+| `reg-89a9f642c868bf73` | Que un desconocido no liste cuentas ni carpetas | `RestrictAnonymous` | reiniciar | no |
+| `reg-fd26b227c143059e` | No permitir el control remoto | `fAllowFullControl` | cerrar_sesion | no |
+| `reg-c620b4be7e6fcb3f` | No permitir invitaciones | `fAllowToGetHelp` | cerrar_sesion | no |
+| `reg-f32a7efa5baae36c` | Que la placa madre no instale programas | `DisableWpbtExecution` | reiniciar | no |
+| `reg-c1fc36b0f31d859c` | Apagar de verdad (sin inicio rápido) | `HiberbootEnabled` | nada | no |
+| `reg-45d2d1b322dc6023` | Hora compatible con Linux en el mismo equipo | `RealTimeIsUniversal` | reiniciar | no |
+| `reg-98c3fb485416f369` | Que Windows no maneje las luces | `AmbientLightingEnabled` | nada | no |
+| `reg-170d3a95c64831c2` | No mandar datos de uso | `UsageTracking` | cerrar_sesion | no |
+| `reg-61e74fb6f133cbe5` | No bajar el volumen durante una llamada | `UserDuckingPreference` | cerrar_sesion | no |
+| `reg-fd01e48487036fac` | Quitar el permiso para personalizar la escritura | `AcceptedPrivacyPolicy` | cerrar_sesion | no |
+| `reg-223c6aeb937976d9` | Configuración sin la página del programa Insider | `HideInsiderPage` | nada | no |
+| `reg-272167f03d219251` | Que los controladores no instalen programas extra | `DisableCoInstallers` | reiniciar | no |
+| `reg-406d4c6fe989d4d2` | Sin diseños al pasar por Maximizar | `EnableSnapAssistFlyout` | reiniciar_explorer | no |
+| `reg-0a631a8654939673` | Sin diseños al arrastrar hacia arriba | `EnableSnapBar` | reiniciar_explorer | no |
+| `reg-012f584b5cfc6833` | No sugerir qué ventana poner al lado | `SnapAssist` | reiniciar_explorer | no |
+| `reg-364266f0b307760d` | Escritorio sin el icono sobre la foto del día | `{2cc5ca98-6485-489a-920e-b3e88a6ccce3}` | reiniciar_explorer | no |
+| `reg-d1af1175edb0b5d4` | Configuración sin avisos sobre tu cuenta | `EnableAccountNotifications` | nada | no |
+| `reg-9cc6ed3f27fd668d` | Sin vista previa del escritorio | `EnableAeroPeek` | reiniciar_explorer | no |
+| `reg-13b07a88656a8224` | No mostrar tu lista de idiomas a los sitios web | `HttpAcceptLanguageOptOut` | cerrar_sesion | sí |
+| `reg-0d0f1c76095f5230` | Guardar poco cuando Windows se cae | `CrashDumpEnabled` | reiniciar | sí |
+| `reg-5f6e8b5cb101a615` | Permitir rutas de más de 260 caracteres | `LongPathsEnabled` | reiniciar | sí |
+| `reg-854b6c62227ca30e` | No frenar los programas en segundo plano | `PowerThrottlingOff` | reiniciar | sí |
+| `reg-323b168dda51c426` | No conectarse a redes wifi abiertas sugeridas | `AutoConnectAllowedOEM` | reiniciar | sí |
+| `reg-704b67228cf60aea` | Más procesador para audio, video y juegos | `SystemResponsiveness` | reiniciar | sí |
+| `reg-68f5525ac2254e67` | Que Windows no cambie tu impresora predeterminada | `LegacyDefaultPrinterMode` | cerrar_sesion | sí |
+| `reg-7df780f6f82eb90f` | No recibir las novedades antes que los demás | `IsContinuousInnovationOptedIn` | nada | sí |
+| `reg-c63ec1d079dca606` | No volver a entrar solo después de reiniciar | `DisableAutomaticRestartSignOn` | nada | sí |
+| `reg-9569e323b5f23296` | Cuentas nuevas sin la animación de bienvenida | `EnableFirstLogonAnimation` | nada | sí |
+| `reg-c2df8cd9ba913132` | Ver qué está haciendo al arrancar y apagar | `verbosestatus` | nada | sí |
+| `reg-c08a694b77a1d320` | Páginas de error sin sugerencias | `AlternateErrorPagesEnabled` | nada | sí |
+| `reg-bacd71256230b7ca` | No iniciar sesión en Edge | `BrowserSignin` | nada | sí |
+| `reg-24b63152d0a9bb20` | Pedir a los sitios que no te rastreen | `ConfigureDoNotTrack` | nada | sí |
+| `reg-5820a5a19430ab11` | Que Edge no pida ser el navegador ni usar Bing | `DefaultBrowserSettingsCampaignEnabled` | nada | sí |
+| `reg-33a297871ee557d8` | Que Edge no mande datos de diagnóstico | `DiagnosticData` | nada | sí |
+| `reg-305a16bce13d8f8f` | Buscar en el historial sin IA | `EdgeHistoryAISearchEnabled` | nada | sí |
+| `reg-0b79a2da678dc1bb` | Edge sin asistente de compras | `EdgeShoppingAssistantEnabled` | nada | sí |
+| `reg-2104225d2e3c8ebe` | Que Edge no baje un modelo de IA | `GenAILocalFoundationalModelSettings` | nada | sí |
+| `reg-947ff1263935973d` | Edge sin pantalla de bienvenida | `HideFirstRunExperience` | nada | sí |
+| `reg-46c475ffa1901003` | Edge sin barra lateral | `HubsSidebarEnabled` | nada | sí |
+| `reg-227104343ee67024` | Que Edge no ofrezca importar datos de Chrome | `ImportOnEachLaunch` | nada | sí |
+| `reg-8f9239c515563d5d` | Edge sin promoción de versiones de prueba | `MicrosoftEdgeInsiderPromotionEnabled` | nada | sí |
+| `reg-90072c5be9d7f3f9` | Nueva pestaña sin Copilot | `NewTabPageBingChatEnabled` | nada | sí |
+| `reg-ecd119d46d39fe23` | Nueva pestaña sin sitios puestos por Edge | `NewTabPageHideDefaultTopSites` | nada | sí |
+| `reg-273323ed2573af2a` | Nueva pestaña sin accesos rápidos | `NewTabPageQuickLinksEnabled` | nada | sí |
+| `reg-b50bc30a3c68fb3b` | Que Edge no personalice anuncios con la navegación | `PersonalizationReportingEnabled` | nada | sí |
+| `reg-0901fda4acb7a927` | PDF sin publicidad de Acrobat | `ShowAcrobatSubscriptionButton` | nada | sí |
+| `reg-0b594c57c1d8161f` | Edge sin Microsoft Rewards | `ShowMicrosoftRewards` | nada | sí |
+| `reg-ec8d5a093fc58272` | Edge sin recomendaciones de funciones | `ShowRecommendationsEnabled` | nada | sí |
+| `reg-f0194648259788a8` | Edge sin consejos de servicios de Microsoft | `SpotlightExperiencesAndRecommendationsEnabled` | nada | sí |
+| `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `StartupBoostEnabled` | nada | sí |
+| `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `UserFeedbackAllowed` | nada | sí |
+| `reg-70a6407bea176fe5` | Visor de eventos sin enlaces a internet | `MicrosoftEventVwrDisableLinks` | nada | sí |
+| `reg-706228b8b7951b72` | Desactivar Encontrar mi dispositivo | `AllowFindMyDevice` | nada | sí |
+| `reg-0474e8f244459d9a` | Sin red en suspensión, enchufado | `ACSettingIndex` | reiniciar | sí |
+| `reg-63c6189d452b3fad` | Sin red en suspensión, con batería | `DCSettingIndex` | reiniciar | sí |
+| `reg-45619c2b5f59eb14` | No instalar aplicaciones desde otro dispositivo | `DisablePushToInstall` | nada | sí |
+| `reg-589b0cfacb19dae7` | No preguntar nombres a toda la red (LLMNR) | `EnableMulticast` | reiniciar | sí |
+| `reg-523c0a3ad1e610e9` | No imprimir por HTTP | `DisableHTTPPrinting` | reiniciar | sí |
+| `reg-32eabbbf3dc8ae37` | No bajar controladores por HTTP | `DisableWebPnPDownload` | reiniciar | sí |
+| `reg-4a0abfa70bfde74e` | No buscar datos de discos | `PreventCDDVDMetadataRetrieval` | cerrar_sesion | sí |
+| `reg-69061f47004e5e69` | No buscar datos de canciones | `PreventMusicFileMetadataRetrieval` | cerrar_sesion | sí |
+| `reg-adbbb4c8ce7cddd6` | No archivar las aplicaciones que usás poco | `AllowAutomaticAppArchiving` | nada | sí |
+| `reg-6e0ee6b004443ada` | Que nadie proyecte su pantalla en este equipo | `AllowProjectionToPC` | cerrar_sesion | sí |
+| `reg-c937a87e20371267` | Sin avisos que llegan por internet | `NoCloudApplicationNotification` | reiniciar | sí |
+| `reg-8b45bb38bdf766e2` | No compartir actualizaciones con otros equipos | `DODownloadMode` | nada | sí |
+| `reg-98f1a3a426c0078d` | No bajar los programas que pide un dispositivo | `PreventDeviceMetadataFromNetwork` | nada | sí |
+| `reg-15396be2d7bd3776` | Sin el panel de notificaciones | `DisableNotificationCenter` | reiniciar_explorer | sí |
+| `reg-53bd81a8168a4b56` | Alt + Tab solo con ventanas | `MultiTaskingAltTabFilter` | reiniciar_explorer | sí |
+| `reg-e4781776ab7bb3a3` | Apagar la ubicación en todo el equipo | `DisableLocation` | reiniciar | sí |
+| `reg-71c07f58e47e83c0` | Apagar los sensores del equipo | `DisableSensors` | reiniciar | sí |
+| `reg-b99ac71dc24b039b` | Página de mapas sin internet | `AllowUntriggeredNetworkTrafficOnSettingsPage` | nada | sí |
+| `reg-879f2e46ddfca65b` | No actualizar los mapas | `AutoDownloadAndUpdateMapData` | nada | sí |
+| `reg-8dd70fe37086784f` | Sin revisiones periódicas | `DisablePassivePolling` | reiniciar | sí |
+| `reg-71ecb06b98de45bd` | Sin pruebas activas | `NoActiveProbe` | reiniciar | sí |
+| `reg-f75d668ed8272d91` | Ir directo a la contraseña | `NoLockScreen` | cerrar_sesion | sí |
+| `reg-33a0217480f81b13` | Sin cámara en la pantalla de bloqueo | `NoLockScreenCamera` | cerrar_sesion | sí |
+| `reg-dd58eba3ce10f029` | Anotar lo que ejecuta PowerShell | `EnableScriptBlockLogging` | nada | sí |
+| `reg-f13a9af9d93b5a7a` | Que Windows no borre archivos para hacer lugar | `AllowStorageSenseGlobal` | nada | sí |
+| `reg-e231fd8e29e0a8dc` | Fondo nítido al escribir la contraseña | `DisableAcrylicBackgroundOnLogon` | cerrar_sesion | sí |
+| `reg-d8b2ab34f205ee50` | Sin avisos en la pantalla de bloqueo | `DisableLockScreenAppNotifications` | nada | sí |
+| `reg-60aeceefe1504eb9` | No seguir tareas entre equipos de la misma cuenta | `EnableCdp` | reiniciar | sí |
+| `reg-05e3d6f8e19039f5` | No vincular un teléfono | `EnableMmx` | reiniciar | sí |
+| `reg-ee74a035540129e1` | No anotar las directivas aplicadas | `RSoPLogging` | reiniciar | sí |
+| `reg-2c95f2e29a0cbcb0` | Que el mantenimiento no despierte el equipo | `WakeUp` | reiniciar | sí |
+| `reg-2e635cf451e6b2dd` | Apagar Conectar ahora de Windows | `EnableRegistrars` | reiniciar | sí |
+| `reg-77ee773b0e747be4` | Sacar sus asistentes | `DisableWcnUi` | reiniciar | sí |
+| `reg-800dae90bf05b8ee` | Bajar solas e instalar según un horario | `AUOptions` | reiniciar | sí |
+| `reg-346142e211d78705` | Esperar a que una persona reinicie | `NoAutoRebootWithLoggedOnUsers` | reiniciar | sí |
+| `reg-989d1a942ed984ef` | Mantener las actualizaciones automáticas | `NoAutoUpdate` | reiniciar | sí |
+| `reg-6531ccf65cf0042e` | Bloc de notas sin inteligencia artificial | `DisableAIFeatures` | nada | sí |
 
 ## Pendiente de T-017: Desactivar Copilot
 

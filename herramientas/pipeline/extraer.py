@@ -37,6 +37,8 @@ PALABRAS_IGUALES = 8  # umbral de docs/licencias/reglas-para-el-catalogo.md
 MOTIVOS = {
     'una_fuente': 'Una sola fuente, sin el cambio exacto en Microsoft', 'contradictorio': 'Las fuentes se contradicen', 'otra_edicion': 'Otra edición de Windows',
     'ignorado': 'Windows 11 lo ignora', 'sin_efecto': 'Sin efecto propio', 'repetido': 'Repetido', 'no_expresable': 'No se puede expresar como una opción',
+    'equipo_administrado': 'Solo con cuenta de trabajo o equipo administrado', 'otro_programa': 'Es de otro programa, no de Windows',
+    'no_escribible': 'Windows no deja escribirla',
     'debilita_seguridad': 'Debilita la seguridad (P-31)', 'duda_seguridad': 'Duda sobre la seguridad (P-31)',
     'protegido': 'Toca una protección de Windows y no consta que la mejore (P-31)', 'sin_saber': 'No se sabe qué hace', 'otra_tanda': 'Se decide en otra tanda'}
 
