@@ -13,13 +13,16 @@ Auditoría original: 2026-12-14. Actualizado con las decisiones del usuario: 202
 | Copia | Ningún código ni texto se copia literal de una fuente; los comandos los redacta el proyecto | P-08, RF-13 |
 | Fuente preferida | Microsoft como respaldo del hecho; los proyectos, para descubrir | RF-14 |
 | tiny11builder | Solo hechos | P-05, P-06 |
-| HoneCtrl | Solo hechos, **salvo** que sus términos restrinjan el uso de la información: en ese caso, excluido | P-05 |
+| HoneCtrl | **Excluido por completo**: no es fuente ni pista, tampoco secundaria. Decisión final; quedan 14 fuentes | P-05 |
+| Alcance de cada licencia | Datos, textos y comandos del catálogo: CC0. Textos de interfaz (`ui.*`, `error.*`): GPL-3.0-or-later, porque son parte del programa | Orquestadora |
 | Permisos | No se pide permiso a nadie | P-06 |
 | País de publicación | Argentina (Ley 11.723) | P-07 |
 
 Como no se copia código, pierden efecto la condición de P-04 sobre mezclar código de Optimizer o Atlas (GPL-3.0-only) y las obligaciones de copyleft, atribución y aviso de cambios de las fuentes. El proyecto puede ser y mantenerse "or-later".
 
 ## 2. Fuentes
+
+14 activas y 1 excluida, que se conserva como registro de la auditoría.
 
 | Proyecto | Licencia (SPDX) | Commit auditado | Qué se toma |
 |---|---|---|---|
@@ -30,7 +33,7 @@ Como no se copia código, pierden efecto la condición de P-04 sobre mezclar có
 | Raphire/Win11Debloat | MIT | `4e9da4c913` | Hechos |
 | bleachbit/bleachbit | GPL-3.0-or-later | `ba3e134e72` | Hechos |
 | meetrevision/playbook | CC-BY-SA-4.0 | `c9cdbd1b7d` | Hechos |
-| auraside/HoneCtrl (hoy `auraside/Hone`) | términos propios, no libre | `440c4305cd` | **Nada hasta resolver (§3)** |
+| auraside/HoneCtrl (hoy `auraside/Hone`) | términos propios, no libre | `440c4305cd` | **Excluido (§3)** |
 | builtbybel/ThisIsWin11 | MIT | `24e8f2a0bf` | Hechos |
 | builtbybel/BloatyNosy | MIT | `489a9de326` | Hechos |
 | builtbybel/xd-AntiSpy | MIT (un plugin GPL-3.0) | `22496d690f` | Hechos |
@@ -41,9 +44,9 @@ Como no se copia código, pierden efecto la condición de P-04 sobre mezclar có
 
 ¹ El repo trae el texto de la licencia sin decir "or later"; se registra `-only` por prudencia ([GPL §14](https://www.gnu.org/licenses/gpl-3.0.html#section14)). Sin copia de código, la diferencia no tiene efecto práctico.
 
-## 3. Hone: veredicto
+## 3. HoneCtrl: excluido
 
-**`dudoso`.** No lo resuelve esta sesión. Mientras tanto no se extrae nada (regla R8).
+**Decisión del usuario (P-05, 2026-12-15), final:** no es fuente ni pista. La auditoría había dado `dudoso`; lo que sigue es el registro de por qué (regla R8).
 
 ### Licencia del repo (commit auditado)
 
@@ -56,7 +59,7 @@ Como no se copia código, pierden efecto la condición de P-04 sobre mezclar có
 | [4, L9](https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE#L9) | "for patent-related purposes" | el uso **del software** con fines de patentes |
 | [final](https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE#L19) | reclama "data compilations" | propiedad sobre la compilación, no sobre cada dato |
 
-Leída sola, esta licencia daría `solo_hechos`.
+Leída sola, esta licencia habría permitido tomar hechos.
 
 ### Términos de uso de hone.gg
 
@@ -67,17 +70,13 @@ Leída sola, esta licencia daría `solo_hechos`.
 
 Y "Use and Content Restrictions" agrega que no se hará ingeniería inversa del código fuente del "Site". Esto sí restringe el **análisis**, no solo la copia.
 
-### De qué depende
+### Por qué la auditoría dio dudoso
 
-1. **Si esos términos alcanzan a los archivos del repo de GitHub.** A favor: "any Hone software" es amplio. En contra: la cláusula del software habla de descargas "on the Site"; el repo trae su propia LICENSE, que no remite a hone.gg.
-2. **Si anotar un valor de un archivo de texto plano** es "ingeniería inversa" o un uso distinto del "personal ... home use".
-3. **Si una aceptación por navegación o descarga obliga** en Argentina. **[ABOGADO]**
+La licencia del repo no restringe el uso de la información y los términos del sitio sí restringen el análisis, pero no está claro que alcancen a los archivos de GitHub: "any Hone software" es amplio, la cláusula del software habla de descargas "on the Site" y la LICENSE del repo no remite a hone.gg. El usuario resolvió excluirlo.
 
-Si la respuesta a 1 es sí, corresponde `excluido` (criterio ya fijado en P-05). Si es no, `solo_hechos`.
+### Cuánto se pierde
 
-### Cuánto se pierde al excluirlo
-
-Casi nada. En los 13 commits de la historia del repo **no hay ningún script** (`.bat`, `.cmd`, `.ps1`): el código de HoneCtrl nunca estuvo ahí. En el commit auditado hay 19 `.cfg`, 5 `.exe`, 3 `.ini`, 2 `.reg` (preferencias de Sony VEGAS Pro), un `.usf`, un `.veg`, el README y la LICENSE. P-05 ya prohíbe usar los `.cfg`, `.ini`, `.usf`, `.veg` y binarios. **Recomendación (no decisión): excluirlo.**
+Casi nada. En los 13 commits de la historia del repo **no hay ningún script** (`.bat`, `.cmd`, `.ps1`). En el commit auditado hay 19 `.cfg`, 5 `.exe`, 3 `.ini`, 2 `.reg` (preferencias de Sony VEGAS Pro), un `.usf`, un `.veg`, el README y la LICENSE.
 
 ## 4. Lo que sigue siendo interpretación legal
 
@@ -93,8 +92,7 @@ Casi nada. En los 13 commits de la historia del repo **no hay ningún script** (
 
 ### Términos de uso que restringen el uso de información
 
-- **Hone:** ver §3.
-- **Microsoft Learn:** sus [términos](https://learn.microsoft.com/en-us/legal/termsofuse) limitan a uso personal y no comercial, "Unless otherwise specified", y nombran la "information" obtenida de los servicios. Las páginas publicadas desde repos CC BY 4.0 lo especifican distinto. Policy CSP, la ayuda de los cmdlets de Windows y la documentación Win32 se publican desde repos privados y no verificamos para ellas una licencia abierta. Apoyamos su uso en que los hechos no se protegen y en que solo se enlaza. **Es la misma clase de cláusula que motiva el criterio sobre Hone: conviene que el usuario la conozca antes de tratar a las dos fuentes distinto.** **[ABOGADO]**
+- **Microsoft Learn:** sus [términos](https://learn.microsoft.com/en-us/legal/termsofuse) limitan a uso personal y no comercial, "Unless otherwise specified", y nombran la "information" obtenida de los servicios. Las páginas publicadas desde repos CC BY 4.0 lo especifican distinto. Policy CSP, la ayuda de los cmdlets de Windows y la documentación Win32 se publican desde repos privados y no verificamos para ellas una licencia abierta. Apoyamos su uso en que los hechos no se protegen y en que solo se enlaza. Es la misma clase de cláusula que pesó en la exclusión de HoneCtrl, y Microsoft sigue siendo la fuente preferida (RF-14): la diferencia de trato queda anotada. **[ABOGADO]**
 
 ### Lo que no autoriza ninguna fuente sin licencia
 
@@ -104,7 +102,7 @@ tiny11builder no tiene licencia ([NOTICE.md](https://github.com/ntdevlabs/tiny11
 
 | Sobre | Obligación |
 |---|---|
-| Las 15 fuentes | Ninguna por derecho de autor, con las reservas de §3 y §4. Agradecerles es voluntario |
+| Las 14 fuentes activas | Ninguna por derecho de autor, con las reservas de §4. Agradecerles es voluntario |
 | El propio proyecto (GPL-3.0-or-later) | Publicar `LICENSE` y los avisos; si se distribuye un `.exe`, el fuente correspondiente ([§6](https://www.gnu.org/licenses/gpl-3.0.html#section6)). Obliga a quien redistribuya |
 | El catálogo (CC0-1.0) | Ninguna para quien lo use. Incluir el [texto CC0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) junto al catálogo |
 | Dependencias (.NET, NuGet, módulos) | Las de sus licencias; verificar que sean compatibles con GPL-3.0 |
@@ -123,16 +121,15 @@ Sobre `irm | iex`: el usuario recibe el programa sin archivos al lado. Lo pruden
 - **winutil:** una opción descarga una lista de bloqueo de un repo sin licencia; `react-bits` lleva Commons Clause; `config/icons` son logos ajenos.
 - **privacy.sexy:** sus descripciones citan documentación de terceros.
 
-Alcance de la revisión: archivos de licencia, búsqueda automática de cabeceras, menciones de atribución y binarios. **No** se compararon los códigos entre sí ni contra Internet. Los términos de sitios web solo se revisaron para hone.gg y Microsoft Learn, no para los otros 14 proyectos.
+Alcance de la revisión: archivos de licencia, búsqueda automática de cabeceras, menciones de atribución y binarios. **No** se compararon los códigos entre sí ni contra Internet. Los términos de sitios web solo se revisaron para hone.gg y Microsoft Learn, no para los demás proyectos.
 
 ## 7. Puntos que dependen de interpretación legal
 
-1. Si los términos de hone.gg alcanzan al repo de GitHub y si obligan.
-2. Si el límite de uso de Microsoft Learn alcanza a anotar hechos de sus páginas.
-3. Dónde termina el hecho y empieza el código protegido (comando de una línea).
-4. Protección de la selección, categorías y presets bajo la Ley 11.723.
-5. Derecho sobre bases de datos de la UE ante la extracción casi completa de una colección, publicando desde Argentina.
-6. Si redactar un comando a partir de una ficha de hechos, con agentes que pudieron leer el original, alcanza para que no sea obra derivada.
-7. `irm | iex`: si basta una URL a la licencia.
-8. .NET autocontenido y la excepción de "System Libraries" de la GPL ([§1](https://www.gnu.org/licenses/gpl-3.0.html)).
-9. Uso de nombres de productos y marcas en la interfaz.
+1. Si el límite de uso de Microsoft Learn alcanza a anotar hechos de sus páginas.
+2. Dónde termina el hecho y empieza el código protegido (comando de una línea).
+3. Protección de la selección, categorías y presets bajo la Ley 11.723.
+4. Derecho sobre bases de datos de la UE ante la extracción casi completa de una colección, publicando desde Argentina.
+5. Si redactar un comando a partir de una ficha de hechos, con agentes que pudieron leer el original, alcanza para que no sea obra derivada.
+6. `irm | iex`: si basta una URL a la licencia.
+7. .NET autocontenido y la excepción de "System Libraries" de la GPL ([§1](https://www.gnu.org/licenses/gpl-3.0.html)).
+8. Uso de nombres de productos y marcas en la interfaz.
