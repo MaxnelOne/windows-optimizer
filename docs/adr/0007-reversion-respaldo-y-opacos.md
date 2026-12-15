@@ -19,18 +19,71 @@ ya no impide el cambio.
   Desconocida: `sin_analizar`, `depende_del_entorno`.
 - `estrategia`: `restaurar_estado_previo`, `codigo` (solo `comando`) o `ninguna`.
 
-**Respaldo**: registro de escritura anticipada, `<raiz>\<uuid>\respaldo.json`.
-1. Al confirmar el plan (ADR 0011) se crea con `estado: en_curso`.
-2. Por cada átomo: capturar → agregar la entrada `pendiente` con `estado_previo` → escribir el archivo
-   (temporal + reemplazo) y **releerlo** → aplicar → releer el sistema → actualizar `resultado`.
-3. Al terminar, `completo`; si se canceló o hubo un corte, `incompleto`. Un `completo` no tiene
-   entradas pendientes.
+**Primero se respalda todo, después se cambia** (P-17). `<raiz>\<uuid>\respaldo.json` se escribe completo
+antes de tocar el sistema, y después solo se le agregan resultados.
+
+*Fase 1, preparar. No cambia nada del equipo:*
+1. Al confirmar el plan (ADR 0011) se captura el estado previo de **todos** sus átomos, en el orden del
+   plan. Cada uno queda `pendiente`, `ya_estaba_aplicado` u `omitido` (no se pudo capturar, o depende de
+   uno así). Un `omitido` no frena al resto.
+2. Se calcula el espacio y se comprueba que alcanza (abajo).
+3. Se crea la **reserva** y se escribe el respaldo con `estado: en_curso`. Los dos se vuelcan al disco
+   (`FlushFileBuffers`), y el respaldo se relee y se compara.
+4. Si falla el 2 o el 3, por la causa que sea (disco lleno, sin permiso, raíz no segura, lo releído no
+   coincide), **no se aplica nada**: se borra lo que se haya escrito, se avisa la causa con
+   `RESPALDO_NO_DISPONIBLE` y no se deja aplicar hasta resolverla.
+
+*Fase 2, cambiar.* Por cada entrada `pendiente`, en orden:
+1. Se relee el objetivo y se compara con lo capturado: mismo valor (tipo y bytes) y las mismas claves
+   existentes, **sin contar las que creó esta misma sesión**. Si algo cambió por fuera, no se escribe:
+   `omitido` con `MODIFICADO_ANTES`. No se vuelve a capturar, porque el respaldo ya está cerrado; para
+   aplicarlo, la persona confirma un plan nuevo. Si ahora no se puede leer, `CAPTURA_IMPOSIBLE`.
+2. Se escribe, se relee el sistema y se actualiza `resultado` (archivo temporal, volcado y reemplazo).
+3. Que Windows rechace un cambio no frena nada: queda `fallido` y el resto continúa.
+
+Entre la relectura y la escritura queda un instante sin cubrir: el registro no permite "escribir solo si
+no cambió". Se acepta.
+
+Al terminar se borra la reserva y el estado pasa a `completo`; si se canceló, se frenó o hubo un corte, a
+`incompleto`. Un `completo` no tiene entradas pendientes.
+
+**Espacio necesario.** `maximo` = bytes del respaldo listo para guardar + por cada entrada que va a
+recibir un resultado o un intento, 8192 + 6 × (suma de los largos, en caracteres, de las rutas que puede
+llevar en `claves_restantes`; 0 al aplicar). Hacen falta **3 × `maximo` + 16 MiB** libres en el volumen de
+la raíz: el archivo, su reemplazo temporal, la reserva y un margen. Por eso `mensaje` tiene un máximo de
+1000 caracteres. Vectores: `espacio.json`.
+
+**La reserva** es `<raiz>\<uuid>\reserva.bin`, de `maximo` bytes. Se llena con bytes que no se comprimen,
+porque un archivo disperso o comprimido no aparta espacio. Si otro programa llena el disco y no se puede
+anotar un resultado, se borra la reserva y con ese lugar se guarda por última vez.
+
+**Si igual falla algo después de empezar**, el estado previo de todo el plan ya está en el disco:
+
+| Qué pasa | Qué hace el motor | Qué queda | Qué ve la persona |
+|---|---|---|---|
+| el disco se llena | anota el último resultado usando la reserva y **se frena**; los que faltaban quedan `omitido` con `RESPALDO_NO_DISPONIBLE` | respaldo `incompleto`, al día | qué se aplicó, qué no y por qué. Puede revertir |
+| ni con la reserva se puede guardar | **se frena** | respaldo `en_curso`, con todos los estados previos | la causa; al volver a abrir, la fila siguiente |
+| corte de luz o cierre forzado | nada | respaldo `en_curso`, como se guardó la última vez | al abrir: la sesión anterior no terminó, qué cambios están y cuáles no, y la opción de revertir. No se escribe nada en el sistema (ADR 0011) |
+
+El reemplazo deja siempre un archivo entero, el viejo o el nuevo. El atraso es de un solo átomo: su
+entrada sigue `pendiente` con su estado previo, y se puede revertir. Queda afuera que se rompa el disco.
+
+**Revertir sigue la misma regla** (D-10). Antes de empezar se leen enteros y se validan los respaldos que
+se van a revertir, se comprueba el espacio de todos los que se van a actualizar, también los que tienen
+`claves_restantes`, y se crea la reserva. Si algo falla, **la reversión no empieza**. Si después no se
+puede anotar un intento, se usa la reserva y se frena; sin reserva, la entrada queda sin el intento, y
+revertirla otra vez da `revertido` sin escribir.
+
+**Átomos que comparten claves nuevas.** Los dos se capturan antes de que exista la clave, así que los dos
+tienen `clave_existia: false` y el mismo `ancestro_existente`. En orden inverso, el segundo saca su valor y
+deja la clave, que todavía tiene el del primero, en `claves_restantes`; el primero saca el suyo y la borra.
+Revertir solo uno no toca lo del otro. Vectores: `sesion.json`, `reversion-varias.json`.
 
 **Si no se pudo capturar, no se aplica** (R-RSP-CAPTURA):
 
 | `resultado` | Qué pasó | `estado_previo` | `error` | Se revierte |
 |---|---|---|---|---|
-| `pendiente` | capturado; la escritura no está confirmada | sí | no | sí |
+| `pendiente` | capturado; la escritura no empezó o no está confirmada | sí | no | sí |
 | `aplicado` | escrito y confirmado por relectura | sí | no | sí |
 | `ya_estaba_aplicado` | no se tocó nada | sí | no | no |
 | `fallido` | se intentó escribir y no quedó | sí | sí | sí, pudo quedar a medias |
@@ -38,25 +91,8 @@ ya no impide el cambio.
 
 **Autocontenido**: la entrada copia `tipo`, `accion`, `valor`, `tipo_dato`, `requiere`, `estrategia` y,
 en opacos, `codigo_reversion`; y guarda `objetivo_resuelto`. Para restaurar no hace falta el catálogo.
-`estrategia` puede ser `ninguna` aunque el átomo diga otra cosa, si en ese equipo no se puede revertir
-(P-16); hoy ninguna acción congelada lo usa.
-
-**Si el respaldo no se puede guardar, no se cambia nada** (P-17), tampoco al revertir (D-10). Vale para
-cualquier causa: disco lleno, sin permiso, la raíz no es segura, o lo releído no es lo que se escribió.
-
-| Cuándo falla | Qué se hace | Qué queda en el disco |
-|---|---|---|
-| al empezar a aplicar: no se puede crear y releer | no se aplica nada | nada, o un respaldo sin entradas |
-| al guardar la entrada de un átomo, antes de escribir | ese átomo no se aplica y el plan **se frena** | lo anterior, con su respaldo |
-| al anotar el resultado, después de escribir | el plan **se frena** | la entrada `pendiente`, que se puede revertir |
-| al empezar a revertir: cada respaldo que se va a tocar se vuelve a guardar igual y se relee | no se revierte nada | el respaldo sin cambios |
-| al anotar un intento de reversión | **se frena**; no se revierte la siguiente | la entrada sin el intento: revertirla otra vez da `revertido` sin escribir |
-
-- El motor avisa la causa con `RESPALDO_NO_DISPONIBLE`, y no deja aplicar ni revertir hasta que se pueda
-  guardar. Los átomos que no se llegaron a procesar no tienen entrada.
-- El aviso no se guarda en el respaldo, porque no se puede. El archivo queda `en_curso`, y al abrir otra
-  vez se cierra como una sesión interrumpida (ADR 0011): la entrada `pendiente` se resuelve mirando el
-  sistema.
+`estrategia` puede ser `ninguna` aunque el átomo diga otra cosa. Queda para el caso de que el ensayo
+muestre que Windows no deja recrear cierto enlace (P-16); hoy ninguna acción lo usa.
 
 **Registro, qué se captura** (R-RSP-REG-PREVIO):
 
@@ -86,9 +122,12 @@ salió y `claves_restantes`. Manda el último; después de un `revertido` no hay
 **No se captura, y por lo tanto no se aplica** (`omitido`, `CAPTURA_IMPOSIBLE`), solo lo que no se puede
 leer.
 
-**`eliminar_clave` es provisional** (D-09): P-15 pide una copia fiel de la clave, con sus permisos, y P-16,
-no seguir enlaces. Cómo se hace hay que probarlo escribiendo, en la máquina virtual (T-009a). Hasta
-entonces `arbol` es una forma de trabajo: no guarda permisos ni tipos raros y llega a 25 niveles; lo que no
+**`eliminar_clave` es provisional** (D-09): P-15 pide una copia fiel de la clave, con sus permisos.
+**Los enlaces se respaldan como enlaces y se recrean** (P-16): una clave que es un enlace se guarda en
+`arbol` como `enlace {destino, crudo, permisos}`, sin valores ni subclaves. Nunca se sigue: se abre con
+`REG_OPTION_OPEN_LINK`, se borra el enlace y no el destino, y al revertir se crea otra vez con esos bytes y
+permisos. Si el ensayo muestra que un tipo de enlace no se puede recrear, ese caso es irreversible (P-10). Cómo se hace hay que probarlo escribiendo, en la máquina virtual (T-009a). Hasta
+entonces `arbol` es una forma de trabajo: fuera de los enlaces, no guarda permisos ni tipos raros y llega a 25 niveles; lo que no
 entra da `CAPTURA_IMPOSIBLE`. Se espera reemplazarlo por una copia en un archivo, con ruta y hash. Ningún
 motor publicado la recibe (ADR 0008).
 
@@ -118,7 +157,7 @@ P-10). Hoy `previo_comando` está vacío y solo se revierten con `codigo` (R-REV
 valor consultado y cómo responde la consulta se cierran en su rebanada (H-18).
 
 Vectores: `ida-y-vuelta-registro.json`, `reversion-varias.json`, `reversion-entrada.json`,
-`raiz-respaldos.json` y, para P-17, también `plan.json`.
+`raiz-respaldos.json`, `sesion.json` y `espacio.json`.
 
 ## Alternativas
 - **H-03, propuesta de R** (`captura: completa | imposible` y `se_intento_escribir`): dos campos que
@@ -131,6 +170,10 @@ Vectores: `ida-y-vuelta-registro.json`, `reversion-varias.json`, `reversion-entr
   catálogo.
 - Guardar solo `tipo_dato` y `valor` (versión anterior): no repone idéntico un valor mal formado ni de
   tipo raro, y esos valores existen en equipos reales. Descartado (P-15).
+- Capturar cada átomo justo antes de escribirlo (versión anterior): el respaldo puede faltar a mitad del
+  plan, con cambios ya hechos. Reemplazado por P-17. Lo que se pierde, una captura inmediata, lo cubre
+  releer y comparar antes de escribir.
+- Comprobar el espacio sin reservarlo: otro programa puede ocuparlo después.
 - Seguir aplicando sin respaldo, o dejar revertir aunque no se pueda anotar: lo prohíben P-17 y D-10.
 - Cortar y deshacer lo ya aplicado cuando el respaldo falla: lo aplicado tiene su respaldo, y deshacerlo
   también exige escribir. Descartado.

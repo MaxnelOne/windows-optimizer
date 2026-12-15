@@ -30,11 +30,11 @@ salida, byte a byte.
  │  PLAN       │
  └─────┬───────┘
        ▼
- ┌─────────────┐   MOTOR: capturar, aplicar, releer. Semántica por tipo: ADR 0004.
+ ┌─────────────┐   MOTOR: capturar todo, aplicar, releer. Semántica por tipo: ADR 0004.
  │  MOTOR      │   Opacos: PS los ejecuta; C# llama a PowerShell.
  └─────┬───────┘
        ▼
- ┌─────────────┐   RESPALDO: registro de escritura anticipada, autocontenido, restaurable con
+ ┌─────────────┐   RESPALDO: completo antes de tocar nada, autocontenido, restaurable con
  │  RESPALDO   │   cualquiera de los dos motores. Formato: respaldo.schema.json, ADR 0007.
  └─────┬───────┘
        ▼
@@ -75,7 +75,9 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `NO_SOPORTADO_EN_MOTOR` | el motor no conoce algo del átomo o de la entrada (ADR 0008) |
 | `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar |
 | `PROTEGIDO` | la escritura no quedó (Tamper Protection, TrustedInstaller, clave protegida) |
-| `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Solo se avisa: no va en una entrada |
+| `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar o leer: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Al empezar solo se avisa; en una entrada, el plan se frenó antes de llegar a ella |
+| `MODIFICADO_ANTES` | el objetivo cambió por fuera entre la captura y la escritura: no se tocó (ADR 0007) |
+| `CANCELADO` | la persona canceló antes de llegar a ese átomo |
 | `SESION_INTERRUMPIDA` | hubo un corte antes de confirmar el cambio (ADR 0011) |
 | `TIEMPO_AGOTADO` | la operación no terminó en el tiempo límite |
 | `USUARIO_DESTINO_DESCONOCIDO` | no se sabe qué usuario abrió el programa (ADR 0005) |

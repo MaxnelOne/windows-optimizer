@@ -64,11 +64,10 @@ Los diferidos son seguros: el manifiesto no publica tipos provisionales (R-MAN-P
 | 2 · P-15 `previo_registro` | resuelto | `crudo {tipo, datos}` obligatorio si el valor existía, y lo único que se usa para revertir; `tipo_dato` y `valor`, ayuda exacta | ADR 0007, R-RSP-VALOR-CRUDO, R-RSP-PREVIO-EXISTIA, R-RSP-CRUDO |
 | 3 · P-15 codificación | resuelto | bytes de cada uno de los 7 tipos, uno a uno; se compara por tipo y bytes | ADR 0004, R-VALOR-COHERENCIA, `codificacion.json` |
 | 4 · D-09 `eliminar_clave` | resuelto | acción provisional; manifiesto, filtro y reversión miran tipo y acción; ejemplos y vectores en archivos `provisional-*` | ADR 0008, ADR 0006, R-MAN-PROVISIONAL, R-RSP-REG-PREVIO-CLAVE |
-| 5 · P-17, D-10 respaldo que no se puede guardar | resuelto | no se empieza, o se frena ahí; también al revertir; código `RESPALDO_NO_DISPONIBLE` | ADR 0007, ADR 0011, `plan.json`, `reversion-varias.json` |
+| 5 · P-17 primero se respalda todo | resuelto (precisado por el usuario) | dos fases; espacio calculado y reservado; releer y comparar antes de escribir (`MODIFICADO_ANTES`); qué queda y qué se ve después de un corte | ADR 0007, ADR 0011, `sesion.json`, `espacio.json` |
+| 5 · D-10 revertir, con la misma regla | resuelto (precisado por el usuario) | sin leer el respaldo entero o sin espacio, no empieza | ADR 0007, ADR 0011, `reversion-varias.json` |
+| P-16 enlaces | previsto, provisional | se guardan como enlace y se recrean, sin seguirlos; `estrategia: ninguna` sigue siendo posible si el ensayo falla | ADR 0007, R-COM-ARBOL-REGISTRO |
 | 6 · P-18, D-11 marcas de los comandos | resuelto | sin marca propia; `recomendacion` queda en recomendada y opcional, y una desconocida se trata como opcional; la parte de `comando` de R-REV-TIPO pasó a R-REV-COMANDO, provisional | ADR 0006, ADR 0007, ADR 0008 |
-
-P-16 queda con `eliminar_clave`. Ya se puede guardar `estrategia: ninguna` en la entrada aunque el átomo
-diga otra cosa.
 
 ### Segunda revisión: hallazgos
 
@@ -89,7 +88,11 @@ Nada de esto está probado: en la PC del usuario solo se lee (P-14).
 - Qué error da Windows en cada causa de P-17 (disco lleno, sin permiso) y que el reemplazo del archivo no
   pierde el respaldo anterior.
 - Claves enteras, para cerrar `eliminar_clave`: copia con permisos propios y heredados, clave abierta por
-  otro programa, subclaves volátiles, más de 25 niveles, y enlaces sin seguirlos (P-16).
+  otro programa, subclaves volátiles, más de 25 niveles; y un enlace: borrar, restaurar, y que
+  el enlace quede idéntico y el destino no cambie (P-16).
+- Que con el disco casi lleno no se aplica ni se revierte nada; que la reserva alcanza para la última
+  actualización; y que un corte de luz en cualquier momento deja un respaldo entero con todos los estados
+  previos (P-17, D-10).
 
 ### Simplificaciones
 

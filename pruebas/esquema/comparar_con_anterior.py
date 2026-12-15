@@ -27,7 +27,7 @@ from contrato.esquemas import Esquemas  # noqa: E402
 from correr import parchear  # noqa: E402
 
 ESPERADOS = {'ffe5fbc': [f'H-0{i}' for i in range(1, 10)],
-             '3faf4f5': ['D-09', 'D-10', 'D-11', 'N-01', 'N-02', 'N-04', 'N-05', 'N-06', 'P-15', 'P-17']}
+             '3faf4f5': ['D-09', 'D-10', 'D-11', 'N-01', 'N-02', 'N-04', 'N-05', 'N-06', 'P-15', 'P-16', 'P-17']}
 # Corre con las herramientas de cualquiera de las versiones. Las reglas semánticas, desde 3faf4f5; sin
 # las de textos ni las de fuentes, que dependen de otros documentos.
 VALIDAR = """

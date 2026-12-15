@@ -20,24 +20,29 @@ cortes de luz, ni qué hacer si al revertir alguien cambió lo mismo después. T
    Un átomo de varias características usa la primera. Los arrastrados van después de los elegidos,
    por id, salvo que alguien los necesite antes. Las cadenas se comparan por punto de código.
 
-**Ejecutar**, en ese orden, con el ciclo del ADR 0007:
+**Ejecutar**, en ese orden y con las dos fases del ADR 0007: primero se respalda el plan entero, después se
+cambia.
 - Un átomo `fallido` u `omitido` deja `omitido` con `DEPENDENCIA_FALLIDA` a los que dependen de él. **El
   resto continúa.** No hay vuelta atrás automática: al final se muestra el resultado y la persona decide.
 - `ya_estaba_aplicado` cumple la dependencia.
-- **La excepción es el respaldo** (P-17): si no se puede guardar, al empezar o a mitad del plan, se frena
-  todo. Qué queda en cada caso: ADR 0007.
+- **La excepción es el respaldo** (P-17): si no se puede guardar, no se empieza; si deja de poder guardarse a
+  mitad del plan, se frena todo. Qué queda en cada caso: ADR 0007.
+- Si algo cambió por fuera después de la captura, ese átomo no se toca: `omitido` con `MODIFICADO_ANTES`.
 - Los `requiere` de lo que se escribió (`aplicado` o `fallido`) se juntan y se pide una sola vez el más
   fuerte: reiniciar > cerrar_sesion > reiniciar_explorer > nada.
-- Cancelar termina el átomo en curso y cierra el respaldo como `incompleto`.
+- Cancelar termina el átomo en curso; los que faltaban quedan `omitido` con `CANCELADO` y el respaldo se
+  cierra `incompleto`.
 
 **Sesión interrumpida.** Si al abrir hay un respaldo `en_curso` y el mutex está libre, hubo un corte.
 Por cada entrada `pendiente` se detecta el estado actual: si el cambio está, `aplicado`; si no está o no
-se puede leer, `fallido` con `SESION_INTERRUMPIDA`. El respaldo queda `incompleto`. **No se escribe nada
-en el sistema**; se informa y se ofrece revertir. Las dos situaciones se pueden revertir.
+se puede leer, `fallido` con `SESION_INTERRUMPIDA`, aunque no se haya llegado a escribir: no se puede
+saber. El respaldo queda `incompleto` y se borra la reserva. **No se escribe nada en el sistema**; se
+informa y se ofrece revertir. Las dos situaciones se pueden revertir. Si el cierre no se puede guardar, se
+avisa y no se aplica ni se revierte hasta resolverlo.
 
 **Revertir** un respaldo entero o algunas entradas, en orden inverso de `secuencia`. Si son de varios
-respaldos, primero el más nuevo. Antes de empezar se comprueba que los respaldos se pueden guardar, y si un
-intento no se puede anotar, se frena (D-10, ADR 0007). Para cada una se compara, por tipo y bytes, el
+respaldos, primero el más nuevo. Antes de empezar se comprueba que los respaldos se leen enteros y que hay
+espacio; si no, la reversión no empieza (D-10, ADR 0007). Para cada una se compara, por tipo y bytes, el
 estado **actual** con el que dejó el átomo (`tipo_dato` y `valor` de la entrada, codificados) y con el
 previo (`crudo`):
 
@@ -59,7 +64,7 @@ no tapa el aviso, y no se avisa de lo que cambió el propio programa. Quedan afu
 `no_detectable` y `archivo / vaciar_carpeta`, que nunca se detectan como aplicados. Lo calcula el motor;
 no se guarda.
 
-Vectores: `plan.json`, `requiere.json`, `interrupcion.json`, `deshecho-por-fuera.json`, y para modificado
+Vectores: `plan.json`, `sesion.json`, `requiere.json`, `interrupcion.json`, `deshecho-por-fuera.json`, y para modificado
 después, `ida-y-vuelta-registro.json`.
 
 ## Alternativas
@@ -74,5 +79,5 @@ después, `ida-y-vuelta-registro.json`.
 
 ## Consecuencias
 - `secuencia` es el orden del plan y es igual en los dos motores.
-- RF-11 (punto de restauración) va entre confirmar y la primera escritura; su registro y qué hacer si
+- RF-11 (punto de restauración) va entre las dos fases, después de guardar el respaldo; su registro y qué hacer si
   falla se definen en T-011.

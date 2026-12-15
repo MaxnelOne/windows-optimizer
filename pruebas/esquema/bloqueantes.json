@@ -610,58 +610,138 @@
     },
     {
       "anterior": "3faf4f5",
-      "caso": "respaldo-que-no-se-puede-guardar-al-empezar",
+      "caso": "dos-atomos-que-comparten-claves-nuevas",
       "clase": "conducta",
       "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
       "hallazgo": "P-17",
       "no_decia": [
-        "Si el respaldo no se puede guardar, no se cambia nada"
+        "Átomos que comparten claves nuevas"
       ],
-      "vector": "plan.json"
+      "vector": "sesion.json"
     },
     {
       "anterior": "3faf4f5",
-      "caso": "entrada-que-no-se-puede-guardar-frena-antes-de-escribir",
+      "caso": "no-se-puede-guardar-el-respaldo-completo",
       "clase": "conducta",
-      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
       "hallazgo": "P-17",
       "no_decia": [
-        "La excepción es el respaldo"
+        "Primero se respalda todo, después se cambia"
       ],
-      "vector": "plan.json"
+      "vector": "sesion.json"
     },
     {
       "anterior": "3faf4f5",
-      "caso": "resultado-que-no-se-puede-guardar-queda-pendiente-y-frena",
+      "caso": "corte-antes-de-anotar-el-primero",
       "clase": "conducta",
-      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
       "hallazgo": "P-17",
       "no_decia": [
-        "La excepción es el respaldo"
+        "el estado previo de todo el plan ya está en el disco"
       ],
-      "vector": "plan.json"
+      "vector": "sesion.json"
     },
     {
       "anterior": "3faf4f5",
-      "caso": "respaldo-que-no-se-puede-guardar-al-empezar",
+      "caso": "disco-lleno-con-reserva-anota-y-frena",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "se borra la reserva y con ese lugar se guarda por última vez"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "valor-cambiado-entre-las-dos-fases",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "`omitido` con `MODIFICADO_ANTES`"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "otro-programa-creo-la-clave-entre-las-dos-fases",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "sin contar las que creó esta misma sesión"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "entra-el-archivo-pero-no-sus-actualizaciones",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "3 × `maximo` + 16 MiB"
+      ],
+      "vector": "espacio.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "mensaje-de-error-sin-limite",
+      "clase": "rechaza",
+      "espera": "R-RSP-ESTRUCTURA",
+      "esquema": "respaldo",
+      "hallazgo": "P-17",
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/error",
+          "value": {
+            "codigo": "PROTEGIDO",
+            "mensaje": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/3/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "sin-respaldo-legible-o-sin-espacio-no-empieza",
       "clase": "conducta",
       "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
       "hallazgo": "D-10",
       "no_decia": [
-        "Antes de empezar se comprueba que los respaldos se pueden guardar"
+        "la reversión no empieza"
       ],
       "vector": "reversion-varias.json"
     },
     {
       "anterior": "3faf4f5",
-      "caso": "intento-que-no-se-puede-guardar-frena",
+      "caso": "intento-que-no-se-puede-anotar-frena",
       "clase": "conducta",
-      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
       "hallazgo": "D-10",
       "no_decia": [
-        "si un intento no se puede anotar, se frena"
+        "Si después no se"
       ],
       "vector": "reversion-varias.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "enlace-de-registro-en-el-respaldo",
+      "clase": "acepta",
+      "donde": "/entradas/0/estado_previo/arbol/subclaves",
+      "esquema": "respaldo",
+      "hallazgo": "P-16"
     },
     {
       "anterior": "3faf4f5",
