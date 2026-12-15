@@ -29,7 +29,7 @@ $r = [ordered]@{ resultado = ''; casos = @() }
 function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') { $r.casos += [ordered]@{ caso = $Nombre; bien = $Bien }; "$(if ($Bien) { 'bien' } else { 'MAL ' }) $Nombre $Nota" }
 $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
 # Lo que tiene Windows, leído con reg.exe desde afuera
-function Get-Afuera { @($atomos | ForEach-Object { $x = & "$env:SystemRoot\System32\reg.exe" query "HKU\$sid\$($_.objetivo.ruta)" /v $_.objetivo.nombre 2>$null; if ($LASTEXITCODE) { '-' } else { (($x -join ' ').Trim() -split '\s+')[-1] } }) -join ', ' }
+function Get-Afuera { $ErrorActionPreference = 'Continue'; @($atomos | ForEach-Object { $x = & "$env:SystemRoot\System32\reg.exe" query "HKU\$sid\$($_.objetivo.ruta)" /v $_.objetivo.nombre 2>$null; if ($LASTEXITCODE) { '-' } else { (($x -join ' ').Trim() -split '\s+')[-1] } }) -join ', ' }
 
 # Un paquete mínimo, sin firma, con un ejecutable de Windows
 $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock'; New-Item $k -Force | Out-Null
