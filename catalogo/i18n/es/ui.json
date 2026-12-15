@@ -3,6 +3,10 @@
   "formato": "textos",
   "idioma": "es",
   "textos": {
+    "ui.bloqueo.carpeta": "No se puede guardar el respaldo, así que no se aplicó nada. {ruta} la creó o la puede modificar otra cuenta, y el programa no toca lo que no es suyo. Con una cuenta de administrador, revisá qué hay ahí y cambiale el nombre. Después volvé a abrir el programa.",
+    "ui.bloqueo.espacio": "Falta espacio en {unidad}: hay {libre} libres y hacen falta {necesario}, para aplicar los cambios y para poder revertirlos después. No se aplicó nada. Liberá espacio y probá de nuevo.",
+    "ui.bloqueo.mutex": "Otra cuenta u otro programa está usando {bloqueo}, que sirve para que no haya dos sesiones a la vez. No se cambió nada. Cerrá el programa en las demás cuentas; si sigue igual, reiniciá el equipo.",
+    "ui.bloqueo.otra_sesion": "El programa ya está abierto en este equipo. Cerrá la otra ventana para seguir.",
     "ui.filtro.arquitectura": "No está disponible en la arquitectura de tu equipo.",
     "ui.filtro.build": "No está disponible en tu versión de Windows.",
     "ui.filtro.dependencia": "Necesita otra opción que no está disponible.",
@@ -10,7 +14,8 @@
     "ui.filtro.irreversible": "No se puede deshacer. Está oculta hasta que decidas mostrar los cambios irreversibles.",
     "ui.filtro.motor": "Esta versión del programa no conoce esta opción.",
     "ui.filtro.no_aplicable": "Lo que cambia no existe en este equipo.",
-    "ui.filtro.usuario_destino": "No se puede aplicar al usuario que abrió el programa."
+    "ui.filtro.usuario_destino": "No se puede aplicar al usuario que abrió el programa.",
+    "ui.respaldo.ilegible": "No se puede leer el respaldo {ruta}: está dañado o lo hizo una versión más nueva. No se tocó. Los cambios de ese respaldo no se pueden revertir desde acá; el resto sigue funcionando."
   },
   "version_esquema": "1.0.0"
 }

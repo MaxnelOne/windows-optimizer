@@ -80,7 +80,10 @@ def _sesion(c, atomos, doc, esq):
 
 
 def _espacio(c, atomos, doc, esq):
-    n = ref.espacio_necesario(c['tamano'], c['claves_creadas'])
+    if c.get('operacion') == 'aplicar':
+        n = ref.espacio_para_aplicar(c['tamano'], c['claves_creadas'], c.get('otros', 0))
+    else:
+        n = ref.espacio_necesario(c['tamano'], c['claves_creadas'])
     return {'necesario': n, 'alcanza': c['libre'] >= n}, c['espera']
 
 

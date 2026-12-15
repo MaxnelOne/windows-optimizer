@@ -70,6 +70,81 @@
       "hallazgo": "T-004/8",
       "libre": 16917267,
       "tamano": 30000
+    },
+    {
+      "caso": "aplicar-alcanza-justo",
+      "claves_creadas": [
+        100,
+        0
+      ],
+      "espera": {
+        "alcanza": true,
+        "necesario": 33710920
+      },
+      "hallazgo": "D-15",
+      "libre": 33710920,
+      "operacion": "aplicar",
+      "tamano": 10000
+    },
+    {
+      "caso": "aplicar-falta-un-byte",
+      "claves_creadas": [
+        100,
+        0
+      ],
+      "espera": {
+        "alcanza": false,
+        "necesario": 33710920
+      },
+      "hallazgo": "D-15",
+      "libre": 33710919,
+      "operacion": "aplicar",
+      "tamano": 10000
+    },
+    {
+      "caso": "alcanza-para-aplicar-pero-no-para-revertir-despues",
+      "claves_creadas": [
+        100,
+        0
+      ],
+      "espera": {
+        "alcanza": false,
+        "necesario": 33710920
+      },
+      "hallazgo": "D-15",
+      "libre": 16856368,
+      "operacion": "aplicar",
+      "tamano": 10000
+    },
+    {
+      "caso": "revertir-despues-de-aplicar-con-lo-justo",
+      "claves_creadas": [
+        100,
+        0
+      ],
+      "espera": {
+        "alcanza": true,
+        "necesario": 16907320
+      },
+      "hallazgo": "D-15",
+      "libre": 16907320,
+      "tamano": 26384
+    },
+    {
+      "caso": "aplicar-cuenta-los-respaldos-con-claves-restantes",
+      "claves_creadas": [
+        100,
+        0
+      ],
+      "espera": {
+        "alcanza": false,
+        "necesario": 33725920
+      },
+      "hallazgo": "D-15",
+      "libre": 33710920,
+      "operacion": "aplicar",
+      "otros": 5000,
+      "tamano": 10000
     }
   ],
   "formato": "vectores-contrato",

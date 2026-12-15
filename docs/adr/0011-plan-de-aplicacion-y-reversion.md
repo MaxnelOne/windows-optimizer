@@ -35,7 +35,8 @@ cambia.
   motivo (`CANCELADO` o `RESPALDO_NO_DISPONIBLE`), también los que dependían de uno que falló. Los que ya habían
   quedado `omitido` en la fase 1 conservan el suyo.
 
-**Sesión interrumpida.** Si al abrir hay un respaldo `en_curso` y el mutex está libre, hubo un corte.
+**Sesión interrumpida.** Al abrir se busca **siempre** un respaldo `en_curso`, sin esperar un aviso del mutex (ADR
+0007). Si hay uno y el mutex está libre, hubo un corte.
 Por cada entrada `pendiente` se detecta el estado actual: si el cambio está, `aplicado`; si no está o no
 se puede leer, `fallido` con `SESION_INTERRUMPIDA`, aunque no se haya llegado a escribir: no se puede
 saber. El respaldo queda `incompleto` y se borra la reserva. **No se escribe nada en el sistema**; se

@@ -249,11 +249,19 @@ MARGEN, POR_ENTRADA = 16 * 2**20, 8192
 
 
 def espacio_necesario(tamano, claves_creadas):
-    """Bytes libres que hacen falta para empezar (ADR 0007). tamano: bytes del respaldo listo para
+    """Bytes libres que hacen falta para una operación; es lo que se pide al revertir (ADR 0007). tamano: bytes del respaldo listo para
     guardar. claves_creadas: por cada entrada que va a recibir un resultado o un intento, la suma de
     los largos, en caracteres, de las rutas de las claves que puede llevar en claves_restantes."""
     maximo = tamano + sum(POR_ENTRADA + 6 * c for c in claves_creadas)
     return 3 * maximo + MARGEN
+
+
+def espacio_para_aplicar(tamano, claves_creadas, otros=0):
+    """Bytes libres para aplicar y además poder revertir todo después (D-15). claves_creadas: por cada
+    entrada pendiente, la suma de los largos de las rutas que puede crear. otros: bytes de los demás
+    respaldos con claves_restantes, que una reversión también actualiza."""
+    escrito = tamano + POR_ENTRADA * len(claves_creadas)
+    return escrito + MARGEN + espacio_necesario(escrito + otros, claves_creadas)
 
 
 def limpiar(base, rutas, reg):

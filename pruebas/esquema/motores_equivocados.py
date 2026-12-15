@@ -118,6 +118,11 @@ ACLARACIONES = [
      "(faltantes(o, despues) if despues else set()) if despues and cumple(accion, e, despues) else set()\n"),
     ('punto 4: al cancelar, los que dependen de un omitido llevan otro motivo', _FALTABAN,
      "[omitir(e, 'DEPENDENCIA_FALLIDA' if corta(x, {y['id']: z for y, z in zip(atomos, disco)}) else codigo) if e['resultado'] == 'pendiente' else e for x, e in zip(atomos, disco)]"),
+    ('D-15: al aplicar no pide lo de revertir después', 'return escrito + MARGEN + espacio_necesario(escrito + otros, claves_creadas)', 'return espacio_necesario(tamano, [0] * len(claves_creadas))'),
+    ('D-15: no cuenta el respaldo ya escrito', 'return escrito + MARGEN + espacio_necesario(escrito + otros', 'return MARGEN + espacio_necesario(escrito + otros'),
+    ('D-15: deja un solo margen', 'return escrito + MARGEN + espacio', 'return escrito + espacio'),
+    ('D-15: no cuenta los otros respaldos', 'espacio_necesario(escrito + otros,', 'espacio_necesario(escrito,'),
+    ('D-15: no cuenta las claves que puede crear', 'espacio_necesario(escrito + otros, claves_creadas)', 'espacio_necesario(escrito + otros, [0] * len(claves_creadas))'),
     ('punto 2: omite lo que ya estaba aplicado si falla su dependencia', _ANOTAR,
      "        if disco[i]['resultado'] == 'ya_estaba_aplicado' and corta(a, {x['id']: y for x, y in zip(atomos[:i], disco)}):\n"
      "            nuevas[i] = omitir(disco[i], 'DEPENDENCIA_FALLIDA')\n" + _ANOTAR),
@@ -156,7 +161,7 @@ def main():
         fuente = f.read()
     esq = Esquemas()
     problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
-    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007', ACLARACIONES)):
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007 y T-009a', ACLARACIONES)):
         bien = 0
         for nombre, antes, despues in motores:
             if fuente.count(antes) != 1:

@@ -1,7 +1,7 @@
 # 0007. Reversión, formato de respaldo compartido y átomos opacos
 
 Estado: aceptado (A1), reescrito en T-004 (H-01, H-03, H-04, H-12, H-13, H-15, H-25, H-28, S-04, P-15 a P-18,
-D-09, D-10). Aclarado en T-007 (ADR 0014).
+D-09, D-10). Aclarado en T-007 (ADR 0014) y con los ensayos de T-009a (ADR 0015).
 
 ## Contexto
 Cada cambio se respalda y se puede revertir, y un respaldo hecho con un motor se restaura con el otro.
@@ -63,9 +63,22 @@ pendientes.
 
 **Espacio necesario.** `maximo` = bytes del respaldo listo para guardar + por cada entrada que va a
 recibir un resultado o un intento, 8192 + 6 × (suma de los largos, en caracteres, de las rutas que puede
-llevar en `claves_restantes`; 0 al aplicar). Hacen falta **3 × `maximo` + 16 MiB** libres en el volumen de
-la raíz: el archivo, su reemplazo temporal, la reserva y un margen. Por eso `mensaje` tiene un máximo de
-1000 caracteres. Vectores: `espacio.json`.
+llevar en `claves_restantes`; 0 al aplicar). Una operación necesita **3 × `maximo` + 16 MiB** libres en el volumen
+de la raíz: el archivo, su reemplazo temporal, la reserva y un margen.
+
+**Para aplicar se pide más: lo de aplicar y lo de revertir todo después** (D-15), con el respaldo ya escrito. Si no,
+con el espacio justo se aplicaría algo que no se puede sacar.
+
+- `escrito` = bytes del respaldo listo para guardar + 8192 por cada entrada `pendiente`: lo más que puede ocupar
+  al terminar.
+- `maximo` de revertir = `escrito` + bytes de los otros respaldos que hoy tienen `claves_restantes` + por cada
+  entrada `pendiente`, 8192 + 6 × (suma de los largos de las rutas que puede crear).
+- **Para aplicar: `escrito` + 16 MiB + 3 × `maximo` de revertir + 16 MiB.** Alcanza siempre para aplicar. El primer
+  margen es para lo que Windows ocupa de más al guardar; el segundo queda entero para la reversión.
+
+Para revertir se sigue pidiendo 3 × `maximo` + 16 MiB, sin descontar nada (D-10). Si después otro programa llena el
+disco, la reversión no empieza hasta liberar lugar. Para acotar la cuenta, `mensaje` tiene un máximo de 1000
+caracteres. Vectores: `espacio.json`.
 
 **La reserva** es `<raiz>\<uuid>\reserva.bin`, de `maximo` bytes. Se llena con bytes que no se comprimen,
 porque un archivo disperso o comprimido no aparta espacio. Si otro programa llena el disco y no se puede
@@ -105,8 +118,8 @@ cumple el esquema o es de otra MAYOR.
 |---|---|---|
 | entero, `en_curso` | hubo un corte al aplicar | se borra el temporal, se cierra la sesión (ADR 0011) y después se borra la reserva |
 | entero, otro estado | terminó; pudo cortarse una reversión | se borran el temporal y la reserva; se usa |
-| ilegible | se dañó o es de una versión más nueva | **se saltea con aviso**: no se borra ni se repara nada |
-| falta, y el temporal está entero | corte al final de la fase 1 | el temporal pasa a ser `respaldo.json` y se sigue como en la primera fila |
+| ilegible | se dañó o es de una versión más nueva | **se saltea con aviso** (`ui.respaldo.ilegible`): no se borra ni se repara nada |
+| falta, y el temporal está entero | corte al final de la fase 1, o un corte de luz que perdió el cambio de nombre | el temporal pasa a ser `respaldo.json` y se sigue como en la primera fila |
 | falta, y el temporal no está o está cortado | corte en la fase 1: no se tocó nada | se borra la carpeta, sin avisar; si tiene un archivo que no es del programa, se saltea con aviso |
 
 **Un respaldo ilegible no bloquea nada**, salvo que sea uno de los que se van a revertir. No cuenta para RF-10 ni
@@ -151,7 +164,8 @@ escriben juntos, y si y solo si tiene forma legible exacta (ADR 0004, R-RSP-CRUD
 1. Se repone el valor escribiendo `crudo` tal cual, **nunca** desde `tipo_dato` y `valor`; si no existía,
    se borra. Así hay un solo camino de escritura, igual en los dos motores.
 2. Si la clave no existía, se borran de abajo hacia arriba las claves entre `ruta` y
-   `ancestro_existente`, **solo las que estén vacías**.
+   `ancestro_existente`, **solo las que estén vacías** y sin seguir enlaces (cómo: ADR 0004). Un enlace abierto así
+   tiene un valor, así que no está vacío y no se borra.
 3. Las que no se pudieron borrar porque tienen algo quedan en `claves_restantes`. Después de cada
    reversión posterior, en cualquier respaldo, se vuelven a intentar, y se sacan de la lista al borrarlas.
 
@@ -165,10 +179,18 @@ leer.
 **Los enlaces se respaldan como enlaces y se recrean** (P-16): una clave que es un enlace se guarda en
 `arbol` como `enlace {destino, crudo, permisos}`, sin valores ni subclaves. Nunca se sigue: se abre con
 `REG_OPTION_OPEN_LINK`, se borra el enlace y no el destino, y al revertir se crea otra vez con esos bytes y
-permisos. Si el ensayo muestra que un tipo de enlace no se puede recrear, ese caso es irreversible (P-10). Cómo se hace hay que probarlo escribiendo, en la máquina virtual (T-009a). Hasta
-entonces `arbol` es una forma de trabajo: fuera de los enlaces, no guarda permisos ni tipos raros y llega a 25 niveles; lo que no
-entra da `CAPTURA_IMPOSIBLE`. Se espera reemplazarlo por una copia en un archivo, con ruta y hash. Ningún
-motor publicado la recibe (ADR 0008).
+permisos. En los ensayos Windows dejó recrear las 25 combinaciones de enlaces, así que ninguna queda
+irreversible (T-009a). Mientras tanto `arbol` es una forma de trabajo: fuera de los enlaces, no guarda permisos ni tipos raros y llega a 25 niveles; lo que no
+entra da `CAPTURA_IMPOSIBLE`. Se espera reemplazarlo por una copia en un archivo (`RegSaveKeyExW`). Ningún
+motor publicado la recibe (ADR 0008). Lo que la rebanada tiene que cumplir, medido en T-009a:
+- **La ruta y el hash SHA-256 de la copia son obligatorios. El hash se comprueba antes de borrar la clave y otra vez
+  antes de reponerla**; si no coincide, no se toca nada. `RegRestoreKeyW` con una copia cortada o dañada devuelve 0
+  y reemplaza la clave por lo que pudo leer.
+- El hash sirve solo para saber si la copia se dañó: dos copias de la misma clave no son iguales byte a byte.
+- Al reponer, primero se borra la clave y después se restaura: encima de una abierta por otro programa da error.
+- Al reponer permisos se conserva la marca de heredados (`AUTO_INHERIT_REQ`), y no se toca la auditoría si no había.
+- Queda por decidir qué hacer con lo volátil: las subclaves volátiles no entran en la copia y no vuelven, y un
+  enlace volátil no se distingue de uno permanente.
 
 **Una sola raíz, en la que solo escriben los administradores** (H-13):
 `%ProgramData%\OptimizerRebuild\respaldos\`.
@@ -180,12 +202,16 @@ motor publicado la recibe (ADR 0008).
   `OptimizerRebuild` y en `respaldos`: dueño SYSTEM o Administradores, no es un enlace, no hereda
   permisos y nadie más puede escribir. Si algo falla, el motor **no la usa ni la repara**: avisa y no
   aplica.
+- **No se borra ni se toma posesión de nada ajeno** (D-16), aunque una cuenta común pueda así impedir que el
+  programa aplique. El aviso (`ui.bloqueo.carpeta`) dice qué ruta lo impide y cómo resolverlo.
 - Solo se restaura desde esa raíz. No se siguen enlaces al leer, escribir, copiar ni vaciar.
 - `copia.ruta_relativa` empieza con `archivos/` y no admite segmentos `.` ni `..`.
 
 **Una sola sesión por equipo**: mutex `Global\OptimizerRebuild-Sesion`, el mismo en los dos motores.
-Acceso denegado al abrirlo = ocupado. Un mutex abandonado se toma, y se revisa si quedó un respaldo
-`en_curso` (ADR 0011).
+Acceso denegado al abrirlo = ocupado, con otro texto (`ui.bloqueo.mutex`), porque lo puede haber creado otro
+programa; si lo tiene otra ventana del programa, `ui.bloqueo.otra_sesion`. Un mutex abandonado se toma.
+**Al abrir se busca siempre un respaldo `en_curso`**, haya o no aviso de abandono: si el proceso murió y nadie más
+tenía abierto el mutex, Windows lo crea de nuevo sin decir nada.
 
 **JSON**: no hay nulos, un campo sin dato se omite. UTF-8 sin BOM.
 

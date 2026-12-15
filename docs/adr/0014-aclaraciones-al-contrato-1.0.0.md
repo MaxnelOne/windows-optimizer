@@ -42,4 +42,4 @@ documentos y los vectores de entonces siguen pasando.
 
 ## Consecuencias
 - Un respaldo dañado puede hacer que RF-10 avise de más o de menos. Es solo un aviso y no escribe nada.
-- Los puntos 5, 7, 8 y 9 se prueban además escribiendo, en la máquina virtual (T-009a).
+- Los puntos 7 y 8 se contrastaron escribiendo en la máquina virtual (ADR 0015). Faltan el 5 y el 9.

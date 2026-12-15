@@ -23,7 +23,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `ida-y-vuelta-registro.json` | ida_y_vuelta | átomo, registro; opcional `cambios_externos` entre aplicar y revertir (`borrar` borra la clave), y `confirma` | ver abajo |
 | `reversion-varias.json` | reversion_varias | átomos que se aplican en orden y posiciones que se revierten; opcionales `falla_respaldo` y `cancela` (posición de la entrada en curso) | los intentos que quedaron guardados |
 | `sesion.json` | sesion | átomos en el orden del plan; opcionales `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso, o `preparar` si fue antes del primer cambio) | ver abajo |
-| `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres | los bytes necesarios y si alcanza |
+| `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres. Con `operacion: aplicar`, lo que se pide para aplicar (D-15), con `otros` = bytes de los demás respaldos con `claves_restantes`; sin ese campo, la cuenta de una sola operación, que es la de revertir | los bytes necesarios y si alcanza |
 | `reversion-entrada.json` | reversion_entrada | una entrada de respaldo entera, `motor_acciones` y el registro | el intento; `null` si la entrada no se revierte |
 | `deshecho-por-fuera.json` | deshecho | átomo, su `deteccion` y las entradas de todos los respaldos, de la más vieja a la más nueva; `usuario_destino` de una entrada, si es otro | `true` si hay que avisar (RF-10) |
 | `filtro.json`, `compatibilidad.json` | filtro | `entorno`, `opciones`, `detecciones` | motivo por átomo; `null` si se muestra |
