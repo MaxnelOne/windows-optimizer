@@ -51,8 +51,6 @@ Estos proyectos ayudaron a descubrir ajustes de Windows. No se incluye código n
 - [ntdevlabs/tiny11builder](https://github.com/ntdevlabs/tiny11builder)
 - [Atlas-OS/Atlas](https://github.com/Atlas-OS/Atlas)
 
-{auraside/Hone no figura: en espera (regla R8). Agregarlo solo si se resuelve como `solo_hechos` y aporta algún átomo.}
-
 ---
 
 ## Cabecera para el script distribuido por `irm | iex`
