@@ -1,0 +1,1308 @@
+{
+  "esquema": "auditoria-licencias/1",
+  "fecha_auditoria": "2026-12-14",
+  "aviso": "No es asesoramiento legal. Los puntos en \"requiere_abogado\" necesitan revisión profesional.",
+  "valores_de_uso": {
+    "permitido": "Se puede usar registrando procedencia.",
+    "permitido_con_aviso": "Se puede copiar conservando el aviso de la fuente en NOTICE y en el artefacto.",
+    "solo_si_proyecto_GPL3_o_AGPL3": "Copiar solo si el artefacto que lo contiene se distribuye bajo GPL-3.0 o AGPL-3.0.",
+    "solo_si_proyecto_GPL3": "Copiar solo en un artefacto bajo GPL-3.0 (vía compatibilidad BY-SA 4.0 → GPLv3).",
+    "prohibido": "No copiar.",
+    "excluir_por_defecto": "No extraer salvo decisión expresa del usuario."
+  },
+  "proyectos": [
+    {
+      "id": "optimizer",
+      "repo": "hellzerg/optimizer",
+      "url": "https://github.com/hellzerg/optimizer",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+        "fecha": "2026-12-14T15:41:13Z"
+      },
+      "licencia": {
+        "spdx": "GPL-3.0-only",
+        "nota": "El repo trae el texto GPLv3 sin declaración \"or later\": se trata como -only (criterio conservador).",
+        "detectada_por_github": "GPL-3.0",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/hellzerg/optimizer/blob/061cb20b92e3fd688231886723d1e5ea80c2e7bb/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "deadmoon (hellzerg)",
+          "fuente": "https://github.com/hellzerg/optimizer/blob/061cb20b92e3fd688231886723d1e5ea80c2e7bb/Optimizer/Properties/AssemblyInfo.cs#L12"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "Optimizer/Newtonsoft.Json.dll",
+          "spdx": "MIT",
+          "url": null,
+          "nota": "Binario de terceros (Newtonsoft); el repo no declara su licencia. No copiar.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "Optimizer/Resources/Fonts/*",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Fuente Poppins de terceros, sin licencia declarada en el repo. No copiar.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "Optimizer/Resources/Scripts/hosts",
+          "spdx": "NOASSERTION",
+          "url": "https://github.com/hellzerg/optimizer/blob/061cb20b92e3fd688231886723d1e5ea80c2e7bb/Optimizer/Resources/Scripts/hosts",
+          "nota": "Encabezado \"Copyright (c) 1993-2009 Microsoft Corp.\".",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "Optimizer/Resources/Scripts/OneDrive_Uninstaller.bin",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Blob sin procedencia declarada.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Conservar avisos de copyright, avisos de licencia y ausencia de garantía; entregar copia de la licencia.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section4"
+          ]
+        },
+        "copyleft": {
+          "aplica": true,
+          "texto": "La obra basada en el programa se licencia completa bajo GPL-3.0 y, si se entrega en forma no fuente, con el Código Fuente Correspondiente.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section5",
+            "https://www.gnu.org/licenses/gpl-3.0.html#section6",
+            "https://www.gnu.org/licenses/gpl-3.0.html#section10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": true,
+          "texto": "Avisos visibles de que se modificó, con fecha relevante, y de la licencia aplicada.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section5"
+          ]
+        },
+        "patentes": {
+          "texto": "Licencia de patentes de cada contribuidor sobre su versión; prohíbe imponer restricciones de patentes aguas abajo.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section11"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "La GPL no tiene cláusula de red; permite combinar con AGPL-3.0 (sección 13).",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section13"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "solo_si_proyecto_GPL3_o_AGPL3"
+      },
+      "observaciones": [],
+      "requiere_abogado": [
+        "Versión aplicable (-only vs -or-later) ante la falta de declaración."
+      ]
+    },
+    {
+      "id": "winutil",
+      "repo": "ChrisTitusTech/winutil",
+      "url": "https://github.com/ChrisTitusTech/winutil",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "7a08b9683b053f75883619d59b4a65645e7b6284",
+        "fecha": "2026-12-13T20:06:43Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "CT Tech Group LLC (2022)",
+          "fuente": "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L3"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "docs/src/components/react-bits/**",
+          "spdx": "LicenseRef-MIT-Commons-Clause",
+          "url": "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/docs/src/components/react-bits/LICENSE.md",
+          "nota": "React Bits (David Haz); prohíbe redistribuir los componentes solos o en paquete.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "config/icons/**",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Logos de aplicaciones de terceros (marcas).",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "config/tweaks.json#WPFTweaksBlockAdobeNet",
+          "spdx": "NOASSERTION",
+          "url": "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/config/tweaks.json",
+          "nota": "Descarga en ejecución una lista de Ruddernation-Designs/Adobe-URL-Block-List, repo sin licencia detectada. Guardar la URL, no el contenido.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L12-L13",
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/ChrisTitusTech/winutil/blob/7a08b9683b053f75883619d59b4a65645e7b6284/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [],
+      "requiere_abogado": []
+    },
+    {
+      "id": "privacy-sexy",
+      "repo": "undergroundwires/privacy.sexy",
+      "url": "https://github.com/undergroundwires/privacy.sexy",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+        "fecha": "2025-04-18T10:19:24Z"
+      },
+      "licencia": {
+        "spdx": "AGPL-3.0-only",
+        "nota": "Sin declaración \"or later\": se trata como -only.",
+        "detectada_por_github": "AGPL-3.0",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/undergroundwires/privacy.sexy/blob/7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "undergroundwires y contribuidores (no hay línea de copyright propia)",
+          "fuente": "https://github.com/undergroundwires/privacy.sexy/blob/7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb/CONTRIBUTING.md#L80"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "src/presentation/assets/fonts/*",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Tipografías de terceros sin licencia declarada en el repo.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Conservar avisos de copyright, avisos de licencia y ausencia de garantía; entregar copia de la licencia.",
+          "citas": [
+            "https://www.gnu.org/licenses/agpl-3.0.html#section4"
+          ]
+        },
+        "copyleft": {
+          "aplica": true,
+          "texto": "La obra basada en el programa se licencia completa bajo AGPL-3.0 y, si se entrega en forma no fuente, con el Código Fuente Correspondiente.",
+          "citas": [
+            "https://www.gnu.org/licenses/agpl-3.0.html#section5",
+            "https://www.gnu.org/licenses/agpl-3.0.html#section6",
+            "https://www.gnu.org/licenses/agpl-3.0.html#section10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": true,
+          "texto": "Avisos visibles de que se modificó, con fecha relevante, y de la licencia aplicada.",
+          "citas": [
+            "https://www.gnu.org/licenses/agpl-3.0.html#section5"
+          ]
+        },
+        "patentes": {
+          "texto": "Licencia de patentes de cada contribuidor sobre su versión; prohíbe imponer restricciones de patentes aguas abajo.",
+          "citas": [
+            "https://www.gnu.org/licenses/agpl-3.0.html#section11"
+          ]
+        },
+        "red": {
+          "aplica": true,
+          "texto": "Si se modifica el programa y usuarios interactúan con él a distancia por red, hay que ofrecerles el fuente.",
+          "citas": [
+            "https://www.gnu.org/licenses/agpl-3.0.html#section13"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "solo_si_proyecto_GPL3_o_AGPL3"
+      },
+      "observaciones": [
+        "Las descripciones de src/application/collections/windows.yaml citan y enlazan documentación de terceros (Microsoft y otros): copiarlas arrastra también derechos ajenos."
+      ],
+      "requiere_abogado": [
+        "Extracción masiva de la colección como posible derecho de compilación o de base de datos.",
+        "Si los scripts que genera la app heredan AGPL."
+      ]
+    },
+    {
+      "id": "sophia",
+      "repo": "farag2/Sophia-Script-for-Windows",
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+        "fecha": "2026-12-13T21:47:40Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "farag2 (2023)",
+          "fuente": "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L3"
+        },
+        {
+          "nombre": "Team Sophia (2014–2026)",
+          "fuente": "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/src/Sophia_Script_for_Windows_11/Sophia.ps1"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "Scripts/Chocolatey/tools/**",
+          "spdx": "MIT",
+          "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/Scripts/Chocolatey/tools/LICENSE.txt",
+          "nota": "Mismo MIT, titular Team Sophia.",
+          "uso": "permitido_con_aviso"
+        },
+        {
+          "patron": "Cursors/**",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Paquete de cursores sin licencia declarada.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L12-L13",
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/farag2/Sophia-Script-for-Windows/blob/db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [
+        "LICENSE y cabeceras nombran titulares distintos: reproducir ambos."
+      ],
+      "requiere_abogado": []
+    },
+    {
+      "id": "win11debloat",
+      "repo": "Raphire/Win11Debloat",
+      "url": "https://github.com/Raphire/Win11Debloat",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+        "fecha": "2026-12-12T19:26:03Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "Raphire (2020)",
+          "fuente": "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L3"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "Assets/Start/start2.bin",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Blob binario de diseño de Inicio de Windows; contenido de origen no declarado.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L12-L13",
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/Raphire/Win11Debloat/blob/4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [],
+      "requiere_abogado": []
+    },
+    {
+      "id": "bleachbit",
+      "repo": "bleachbit/bleachbit",
+      "url": "https://github.com/bleachbit/bleachbit",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "ba3e134e72926e74c9809440283b131b595076ad",
+        "fecha": "2026-12-14T15:09:57Z"
+      },
+      "licencia": {
+        "spdx": "GPL-3.0-or-later",
+        "nota": null,
+        "detectada_por_github": "GPL-3.0",
+        "archivo": "COPYING",
+        "url_permanente": "https://github.com/bleachbit/bleachbit/blob/ba3e134e72926e74c9809440283b131b595076ad/COPYING"
+      },
+      "titulares": [
+        {
+          "nombre": "Andrew Ziem (2008–2026) y contribuidores",
+          "fuente": "https://github.com/bleachbit/bleachbit/blob/ba3e134e72926e74c9809440283b131b595076ad/bleachbit.py#L3-L8"
+        },
+        {
+          "nombre": "nodiscc (cleaners puntuales, p. ej. apt.xml)",
+          "fuente": "https://github.com/bleachbit/bleachbit/blob/ba3e134e72926e74c9809440283b131b595076ad/cleaners/apt.xml#L5"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "bleachbit/markovify/**",
+          "spdx": "MIT",
+          "url": "https://github.com/bleachbit/bleachbit/blob/ba3e134e72926e74c9809440283b131b595076ad/bleachbit/markovify/chain.py",
+          "nota": "Jeremy Singer-Vine.",
+          "uso": "permitido_con_aviso"
+        },
+        {
+          "patron": "themes/windows10/**",
+          "spdx": "GPL-3.0-or-later",
+          "url": "https://github.com/bleachbit/bleachbit/blob/ba3e134e72926e74c9809440283b131b595076ad/themes/windows10/License.txt",
+          "nota": "Tema de Christian Medel / B00merang.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "windows/NsisPluginsUnicode/*.dll",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Plugins NSIS de terceros.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Conservar avisos de copyright, avisos de licencia y ausencia de garantía; entregar copia de la licencia.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section4"
+          ]
+        },
+        "copyleft": {
+          "aplica": true,
+          "texto": "La obra basada en el programa se licencia completa bajo GPL-3.0 y, si se entrega en forma no fuente, con el Código Fuente Correspondiente.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section5",
+            "https://www.gnu.org/licenses/gpl-3.0.html#section6",
+            "https://www.gnu.org/licenses/gpl-3.0.html#section10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": true,
+          "texto": "Avisos visibles de que se modificó, con fecha relevante, y de la licencia aplicada.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section5"
+          ]
+        },
+        "patentes": {
+          "texto": "Licencia de patentes de cada contribuidor sobre su versión; prohíbe imponer restricciones de patentes aguas abajo.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section11"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "La GPL no tiene cláusula de red; permite combinar con AGPL-3.0 (sección 13).",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section13"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "solo_si_proyecto_GPL3_o_AGPL3"
+      },
+      "observaciones": [
+        "\"or later\" declarado en cabeceras SPDX y en debian/copyright.",
+        "bleachbit/winapp2.ini es otro repo, sin licencia detectada: no está en el alcance y no se debe importar."
+      ],
+      "requiere_abogado": []
+    },
+    {
+      "id": "revi-playbook",
+      "repo": "meetrevision/playbook",
+      "url": "https://github.com/meetrevision/playbook",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+        "fecha": "2026-11-23T11:09:46Z"
+      },
+      "licencia": {
+        "spdx": "CC-BY-SA-4.0",
+        "nota": null,
+        "detectada_por_github": "CC-BY-SA-4.0",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d92666d4bffe67326cf1c8631eedef3/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "Revision / meetrevision (el archivo de licencia no trae línea de copyright)",
+          "fuente": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d92666d4bffe67326cf1c8631eedef3/README.md#L71"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "src/Executables/Licenses/brave-browser-mpl.txt",
+          "spdx": "MPL-2.0",
+          "url": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d92666d4bffe67326cf1c8631eedef3/src/Executables/Licenses/brave-browser-mpl.txt",
+          "nota": "Texto de licencia de Brave.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "src/Executables/Licenses/fluent-gtk-theme-gnu-gpl-v3.0.txt",
+          "spdx": "GPL-3.0",
+          "url": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d92666d4bffe67326cf1c8631eedef3/src/Executables/Licenses/fluent-gtk-theme-gnu-gpl-v3.0.txt",
+          "nota": "Licencia de recursos derivados de Fluent GTK theme.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "src/Executables/hosts",
+          "spdx": "NOASSERTION",
+          "url": "https://github.com/meetrevision/playbook/blob/c9cdbd1b7d92666d4bffe67326cf1c8631eedef3/src/Executables/hosts",
+          "nota": "Encabezado de Microsoft.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Identificar al autor, aviso de copyright, aviso de licencia, aviso de garantías y URL del material; indicar si hubo cambios.",
+          "citas": [
+            "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s3a"
+          ]
+        },
+        "copyleft": {
+          "aplica": true,
+          "texto": "El material adaptado se comparte bajo BY-SA 4.0 o licencia compatible (GPLv3, en un solo sentido).",
+          "citas": [
+            "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s3b",
+            "https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": true,
+          "texto": "Indicar las modificaciones y conservar las indicaciones previas.",
+          "citas": [
+            "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s3a"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula específica de red; \"Share\" incluye poner a disposición del público.",
+          "citas": [
+            "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s1"
+          ]
+        },
+        "patentes": {
+          "texto": "No licencia patentes ni marcas.",
+          "citas": [
+            "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s2b"
+          ]
+        },
+        "base_de_datos": {
+          "texto": "Incluir una parte sustancial en una base con derecho sui generis la convierte en material adaptado.",
+          "citas": [
+            "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s4"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "solo_si_proyecto_GPL3"
+      },
+      "observaciones": [
+        "Hasta el commit 637a016ffc (2025-10-03) la licencia era CC BY-NC-SA 4.0: no extraer de commits anteriores.",
+        "CC desaconseja usar sus licencias en software (https://www.gnu.org/licenses/license-list.html#ccbysa).",
+        "Comentarios del código acreditan a terceros (he3als, AveYo, respuestas de SuperUser)."
+      ],
+      "requiere_abogado": [
+        "Alcance de CC BY-SA sobre scripts y YAML ejecutable.",
+        "Paso BY-SA 4.0 → GPLv3 → combinación con AGPL."
+      ]
+    },
+    {
+      "id": "honectrl",
+      "repo": "auraside/Hone",
+      "url": "https://github.com/auraside/Hone",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "440c4305cd490a0319f51614a77715a6ad8f0977",
+        "fecha": "2025-11-13T11:54:36Z"
+      },
+      "licencia": {
+        "spdx": "LicenseRef-Hone-Terms",
+        "nota": "Términos propios; no es una licencia de código abierto. El repo auraside/HoneCtrl redirige a auraside/Hone.",
+        "detectada_por_github": "NOASSERTION",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "Auraside inc. / Hone.gg",
+          "fuente": "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "Files/*.exe",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "EmptyStandbyList, dccmd, restart64, etc.: binarios de terceros sin licencia declarada.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "No hay permiso de redistribución de derivados; la atribución no lo suple.",
+          "citas": [
+            "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE#L3-L7"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "No es libre: prohíbe uso comercial, modificación y distribución de derivados.",
+          "citas": [
+            "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE#L3-L7"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "No aplica: modificar está prohibido.",
+          "citas": [
+            "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE#L5"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de red.",
+          "citas": [
+            "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE"
+          ]
+        },
+        "patentes": {
+          "texto": "Prohíbe el uso \"for patent-related purposes\"; no concede patentes.",
+          "citas": [
+            "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE#L9"
+          ]
+        },
+        "condiciones_contractuales": {
+          "texto": "Declara que descargar, copiar o usar implica aceptar los términos; reclama la compilación de datos.",
+          "citas": [
+            "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "excluir_por_defecto",
+        "codigo_y_texto": "prohibido"
+      },
+      "observaciones": [
+        "El repo ya no contiene el script HoneCtrl en el commit auditado: solo configs, binarios e instalador."
+      ],
+      "requiere_abogado": [
+        "Si la aceptación por uso es oponible y si impide extraer hechos."
+      ]
+    },
+    {
+      "id": "thisiswin11",
+      "repo": "builtbybel/ThisIsWin11",
+      "url": "https://github.com/builtbybel/ThisIsWin11",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "24e8f2a0bff240134afe3771646d67a78fb97b9f",
+        "fecha": "2023-05-12T10:35:56Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "Builtbybel (2021)",
+          "fuente": "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L3"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "collections/*.zip",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Paquetes de terceros sin licencia declarada (no inspeccionados).",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L12-L13",
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/builtbybel/ThisIsWin11/blob/24e8f2a0bff240134afe3771646d67a78fb97b9f/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [
+        "Repo archivado."
+      ],
+      "requiere_abogado": []
+    },
+    {
+      "id": "bloatynosy",
+      "repo": "builtbybel/Bloatynosy",
+      "url": "https://github.com/builtbybel/Bloatynosy",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "489a9de326be39aea641cfce3a7686ec24834014",
+        "fecha": "2026-11-06T21:18:05Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "A Belim app creation (Builtbybel) (2024)",
+          "fuente": "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L3"
+        }
+      ],
+      "excepciones": [],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L12-L13",
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/builtbybel/Bloatynosy/blob/489a9de326be39aea641cfce3a7686ec24834014/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [],
+      "requiere_abogado": []
+    },
+    {
+      "id": "xd-antispy",
+      "repo": "builtbybel/xd-AntiSpy",
+      "url": "https://github.com/builtbybel/xd-AntiSpy",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "22496d690ff336d443ac598bb3872ca250548cc7",
+        "fecha": "2024-09-13T16:54:40Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "A Belim app creation (Builtbybel) (2024)",
+          "fuente": "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L3"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "plugins/Super_God_Mode.ps1",
+          "spdx": "GPL-3.0",
+          "url": "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/plugins/Super_God_Mode.ps1",
+          "nota": "Autor ThioJoe; su repo de origen ThioJoe/Windows-Super-God-Mode es GPL-3.0. El MIT del repo contenedor no lo cubre.",
+          "uso": "solo_si_proyecto_GPL3_o_AGPL3"
+        },
+        {
+          "patron": "plugins/*.dll",
+          "spdx": "NOASSERTION",
+          "url": null,
+          "nota": "Binarios.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L12-L13",
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/builtbybel/xd-AntiSpy/blob/22496d690ff336d443ac598bb3872ca250548cc7/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [],
+      "requiere_abogado": []
+    },
+    {
+      "id": "windows10debloater",
+      "repo": "Sycnex/Windows10Debloater",
+      "url": "https://github.com/Sycnex/Windows10Debloater",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "a48b4d8dc501680e0edc31f840791c966d89d309",
+        "fecha": "2021-06-27T03:39:20Z"
+      },
+      "licencia": {
+        "spdx": "MIT",
+        "nota": null,
+        "detectada_por_github": "MIT",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "Richard Newton (2017)",
+          "fuente": "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L3"
+        }
+      ],
+      "excepciones": [],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Incluir el aviso de copyright y el texto de permiso MIT en todas las copias o porciones sustanciales.",
+          "citas": [
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L12-L13",
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L3"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft: permite sublicenciar y vender.",
+          "citas": [
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L5-L10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "La licencia no lo exige.",
+          "citas": [
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L5-L13"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula de uso en red.",
+          "citas": [
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L5-L13"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin concesión expresa de patentes; una licencia implícita es cuestión de interpretación.",
+          "citas": [
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L5-L10"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/Sycnex/Windows10Debloater/blob/a48b4d8dc501680e0edc31f840791c966d89d309/LICENSE#L15"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [
+        "Repo archivado.",
+        "Acredita aportes de /u/GavinEke, abulgatz y una respuesta de SuperUser."
+      ],
+      "requiere_abogado": [
+        "Fragmentos tomados de Reddit o SuperUser tienen su propio régimen."
+      ]
+    },
+    {
+      "id": "debloat-windows-10",
+      "repo": "W4RH4WK/Debloat-Windows-10",
+      "url": "https://github.com/W4RH4WK/Debloat-Windows-10",
+      "rama_auditada": "master",
+      "commit": {
+        "sha": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+        "fecha": "2025-09-23T16:52:18Z"
+      },
+      "licencia": {
+        "spdx": "Beerware",
+        "nota": null,
+        "detectada_por_github": "NOASSERTION",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "W4RH4WK (el archivo no trae línea de copyright)",
+          "fuente": "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE"
+        }
+      ],
+      "excepciones": [],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Conservar el aviso Beerware.",
+          "citas": [
+            "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE#L1-L5"
+          ]
+        },
+        "copyleft": {
+          "aplica": false,
+          "texto": "Sin copyleft.",
+          "citas": [
+            "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE#L3-L5"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": false,
+          "texto": "No exigido.",
+          "citas": [
+            "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "Sin cláusula.",
+          "citas": [
+            "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE"
+          ]
+        },
+        "patentes": {
+          "texto": "Sin mención.",
+          "citas": [
+            "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE"
+          ]
+        },
+        "garantia": {
+          "texto": "Sin garantía.",
+          "citas": [
+            "https://github.com/W4RH4WK/Debloat-Windows-10/blob/73c226b9818b9cdc9d0b165f9c4603bf78268fc5/LICENSE#L7-L9"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "permitido_con_aviso"
+      },
+      "observaciones": [
+        "Repo archivado. SPDX \"Beerware\" corresponde a la revisión 42; el archivo agrega un descargo de garantía."
+      ],
+      "requiere_abogado": [
+        "Licencia informal, sin titular nombrado."
+      ]
+    },
+    {
+      "id": "tiny11builder",
+      "repo": "ntdevlabs/tiny11builder",
+      "url": "https://github.com/ntdevlabs/tiny11builder",
+      "rama_auditada": "winui-preview (rama por defecto)",
+      "commit": {
+        "sha": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+        "fecha": "2026-10-30T14:44:22Z"
+      },
+      "licencia": {
+        "spdx": "NONE",
+        "nota": "No existe archivo de licencia ni en la rama por defecto ni en el historial de LICENSE/COPYING. NOTICE.md lo declara expresamente.",
+        "detectada_por_github": null,
+        "archivo": null,
+        "url_permanente": null,
+        "url_evidencia_ausencia": "https://github.com/ntdevlabs/tiny11builder/blob/38f7ab6b1f177098c026a19b73ec84bca9c4b874/NOTICE.md"
+      },
+      "titulares": [
+        {
+          "nombre": "ntdevlabs",
+          "fuente": "https://github.com/ntdevlabs/tiny11builder"
+        }
+      ],
+      "excepciones": [],
+      "obligaciones": {
+        "sin_licencia": {
+          "texto": "Sin archivo de licencia: rige \"todos los derechos reservados\"; GitHub solo permite ver y bifurcar.",
+          "citas": [
+            "https://github.com/ntdevlabs/tiny11builder/blob/38f7ab6b1f177098c026a19b73ec84bca9c4b874/NOTICE.md",
+            "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users",
+            "https://choosealicense.com/no-permission/"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "prohibido"
+      },
+      "observaciones": [
+        "El README de la rama legacy dice \"feel free to add or remove anything you want\" (https://github.com/ntdevlabs/tiny11builder/blob/2c14ee4369d66728b0b043c925c02d8e5a36cc76/README.md#L7): permiso informal y ambiguo, no usarlo como licencia.",
+        "Issue #561 pidió licencia y se cerró sin comentarios: https://github.com/ntdevlabs/tiny11builder/issues/561"
+      ],
+      "requiere_abogado": [
+        "Valor de la frase informal del README legacy como licencia."
+      ]
+    },
+    {
+      "id": "atlas",
+      "repo": "Atlas-OS/Atlas",
+      "url": "https://github.com/Atlas-OS/Atlas",
+      "rama_auditada": "main",
+      "commit": {
+        "sha": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+        "fecha": "2026-12-01T22:48:09Z"
+      },
+      "licencia": {
+        "spdx": "GPL-3.0-only",
+        "nota": "Sin declaración \"or later\" y con archivos GPL-3.0-only: se trata como -only.",
+        "detectada_por_github": "GPL-3.0",
+        "archivo": "LICENSE",
+        "url_permanente": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/LICENSE"
+      },
+      "titulares": [
+        {
+          "nombre": "Atlas-OS y contribuidores (sin línea de copyright)",
+          "fuente": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/README.md#L87"
+        }
+      ],
+      "excepciones": [
+        {
+          "patron": "package/Executables/AtlasModules/LICENSE",
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/LICENSE",
+          "nota": "Copia idéntica a LICENSE de la raíz (mismo MD5).",
+          "uso": "solo_si_proyecto_GPL3_o_AGPL3"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Scripts/Entry/Install-AtlasPackage.ps1",
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/Scripts/Entry/Install-AtlasPackage.ps1",
+          "nota": "Adaptado de online-sxs (he3als).",
+          "uso": "solo_si_proyecto_GPL3_o_AGPL3"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1",
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1",
+          "nota": "Adaptado de online-sxs (he3als).",
+          "uso": "solo_si_proyecto_GPL3_o_AGPL3"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Tools/multichoice.exe",
+          "spdx": "GPL-3.0",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/README.md",
+          "nota": "Atlas-OS/utilities.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Tools/SetTimerResolution.exe + AtlasDesktop/**/! MeasureSleep.exe + Sources/TimerResolution-source.zip",
+          "spdx": "GPL-3.0 AND MIT",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/README.md",
+          "nota": "valleyofdoom/TimerResolution (GPL-3.0) con args (MIT).",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Tools/ViVeTool-*.zip",
+          "spdx": "GPL-3.0",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/README.md",
+          "nota": "thebookisclosed/ViVe.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Tools/StoreFixer.exe",
+          "spdx": "CC0-1.0",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/README.md",
+          "nota": "TheyCreeper/StoreFixer.",
+          "uso": "prohibido"
+        },
+        {
+          "patron": "package/Executables/AtlasModules/Packages/*.cab",
+          "spdx": "GPL-3.0-only",
+          "url": "https://github.com/Atlas-OS/Atlas/blob/b0b090c5ebb2b8c123bada1ebabd5adc829b03d1/package/Executables/AtlasModules/README.md",
+          "nota": "Paquetes CBS construidos con Atlas-OS/sxsc.",
+          "uso": "prohibido"
+        }
+      ],
+      "obligaciones": {
+        "atribucion": {
+          "texto": "Conservar avisos de copyright, avisos de licencia y ausencia de garantía; entregar copia de la licencia.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section4"
+          ]
+        },
+        "copyleft": {
+          "aplica": true,
+          "texto": "La obra basada en el programa se licencia completa bajo GPL-3.0 y, si se entrega en forma no fuente, con el Código Fuente Correspondiente.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section5",
+            "https://www.gnu.org/licenses/gpl-3.0.html#section6",
+            "https://www.gnu.org/licenses/gpl-3.0.html#section10"
+          ]
+        },
+        "aviso_de_cambios": {
+          "aplica": true,
+          "texto": "Avisos visibles de que se modificó, con fecha relevante, y de la licencia aplicada.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section5"
+          ]
+        },
+        "patentes": {
+          "texto": "Licencia de patentes de cada contribuidor sobre su versión; prohíbe imponer restricciones de patentes aguas abajo.",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section11"
+          ]
+        },
+        "red": {
+          "aplica": false,
+          "texto": "La GPL no tiene cláusula de red; permite combinar con AGPL-3.0 (sección 13).",
+          "citas": [
+            "https://www.gnu.org/licenses/gpl-3.0.html#section13"
+          ]
+        }
+      },
+      "uso": {
+        "hechos": "permitido",
+        "codigo_y_texto": "solo_si_proyecto_GPL3_o_AGPL3"
+      },
+      "observaciones": [
+        "Alcance de extracción: solo package/Executables. La carpeta no tiene licencia distinta a la del repo, salvo los componentes de terceros listados.",
+        "Fondos, logos y marca Atlas: no copiar."
+      ],
+      "requiere_abogado": [
+        "Versión aplicable (-only vs -or-later)."
+      ]
+    }
+  ]
+}
