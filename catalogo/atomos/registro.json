@@ -293,6 +293,115 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-012f584b5cfc6833",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SnapAssist",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1114,
+            "hasta": 1117
+          },
+          "opcion": "SnapAssist",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 3052,
+            "hasta": 3052
+          },
+          "opcion": "SnapAssist -Disable",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Snap_Assist.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4,
+            "hasta": 4
+          },
+          "opcion": "Disable_Snap_Assist",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "sistema",
       "efectos": {
         "directiva": {
@@ -625,6 +734,103 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-05e3d6f8e19039f5",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableMmx",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "EnableMMX",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "Connectivity/AllowPhonePCLinking",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1180,
+            "hasta": 1180
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "nada",
         "riesgo": "bajo"
       },
@@ -826,6 +1032,98 @@
           "opcion": "search",
           "proyecto": "revi-playbook",
           "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0a631a8654939673",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableSnapBar",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1105,
+            "hasta": 1108
+          },
+          "opcion": "EnableSnapBar",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Snap_Layouts.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5,
+            "hasta": 5
+          },
+          "opcion": "Disable_Snap_Layouts",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
         }
       ],
       "relaciones": {
@@ -1730,6 +2028,149 @@
         "directiva": {
           "es_directiva": false
         },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0d71b5ebf8e7fb9e",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SV2",
+        "ruta": "Control Panel\\UnsupportedHardwareNotificationCache",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1800,
+            "hasta": 1800
+          },
+          "opcion": "DisableTPMCheck",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/system/bypass-requirements.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 16,
+            "hasta": 16
+          },
+          "opcion": "bypass-requirements",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/TIW11/Modules/OpenTweaks/Assessments/System/RemoveW11Watermark.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "24e8f2a0bff240134afe3771646d67a78fb97b9f",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 33,
+            "hasta": 33
+          },
+          "opcion": "RemoveW11Watermark",
+          "proyecto": "thisiswin11",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "tiny11maker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 291,
+            "hasta": 291
+          },
+          "opcion": "tiny11maker",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "tiny11maker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 419,
+            "hasta": 419
+          },
+          "opcion": "tiny11maker",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
         "requiere": "nada",
         "riesgo": "bajo"
       },
@@ -2134,6 +2575,103 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "medio"
+      },
+      "id": "reg-15396be2d7bd3776",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "DisableNotificationCenter",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableNotificationCenter",
+          "referencia": "Taskbar.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "ADMX_Taskbar/DisableNotificationCenter",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1122,
+            "hasta": 1128
+          },
+          "opcion": "WPFTweaksDisableNotifications",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "cerrar_sesion",
         "riesgo": "medio"
       },
@@ -2344,6 +2882,115 @@
           "opcion": "privacy",
           "proyecto": "revi-playbook",
           "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-163068032a6b75df",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "SV1",
+        "ruta": "Control Panel\\UnsupportedHardwareNotificationCache",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "src/Configuration/Tasks/registry/system/bypass-requirements.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 15,
+            "hasta": 15
+          },
+          "opcion": "bypass-requirements",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "tiny11maker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 290,
+            "hasta": 290
+          },
+          "opcion": "tiny11maker",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "tiny11maker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 418,
+            "hasta": 418
+          },
+          "opcion": "tiny11maker",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
         }
       ],
       "relaciones": {
@@ -5372,6 +6019,111 @@
             "mdm"
           ]
         },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-33a0217480f81b13",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoLockScreenCamera",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "CPL_Personalization_NoLockScreenCamera",
+          "referencia": "ControlPanelDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/privacy/disable-lockscreen-camera.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5,
+            "hasta": 5
+          },
+          "opcion": "disable-lockscreen-camera",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 14542,
+            "hasta": 14548
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "nada",
         "riesgo": "medio"
       },
@@ -5729,6 +6481,115 @@
           "opcion": "app-compat",
           "proyecto": "revi-playbook",
           "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-364266f0b307760d",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/disable-windows-spotlight.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 21,
+            "hasta": 21
+          },
+          "opcion": "disable-windows-spotlight",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/General/WindowsSpotlight.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 24,
+            "hasta": 24
+          },
+          "opcion": "WindowsSpotlight",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Hide_Desktop_Spotlight_Icon.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7,
+            "hasta": 7
+          },
+          "opcion": "Hide_Desktop_Spotlight_Icon",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
         }
       ],
       "relaciones": {
@@ -6339,6 +7200,132 @@
           },
           "opcion": "LockScreenAds",
           "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-406d4c6fe989d4d2",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableSnapAssistFlyout",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1123,
+            "hasta": 1126
+          },
+          "opcion": "EnableSnapAssistFlyout",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1736,
+            "hasta": 1736
+          },
+          "opcion": "DisableSnapAssist",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/TIW11/Modules/OpenTweaks/Assessments/Desktop/SnapAssistFlyout.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "24e8f2a0bff240134afe3771646d67a78fb97b9f",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 34,
+            "hasta": 34
+          },
+          "opcion": "SnapAssistFlyout",
+          "proyecto": "thisiswin11",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Snap_Layouts.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "Disable_Snap_Layouts",
+          "proyecto": "win11debloat",
           "spdx": "MIT"
         }
       ],
@@ -9031,6 +10018,94 @@
       "alcance": "usuario",
       "efectos": {
         "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-53bd81a8168a4b56",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "MultiTaskingAltTabFilter",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "BrowserAltTabBlowout",
+          "referencia": "Multitasking.admx",
+          "respalda": "cambio",
+          "version": "0.9"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1133,
+            "hasta": 1136
+          },
+          "opcion": "MultiTaskingAltTabFilter",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 4
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
           "es_directiva": false
         },
         "requiere": "cerrar_sesion",
@@ -10303,6 +11378,94 @@
           "opcion": "SetRegistryValue",
           "proyecto": "privacy-sexy",
           "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-60aeceefe1504eb9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableCdp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "EnableCDP",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1106,
+            "hasta": 1106
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
         }
       ],
       "relaciones": {
@@ -15295,6 +16458,132 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8b8a9fa58443a1f2",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "MinAnimate",
+        "ruta": "Control Panel\\Desktop\\WindowMetrics",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/visual-effects.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10,
+            "hasta": 10
+          },
+          "opcion": "visual-effects",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/Interface/Animation.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 15,
+            "hasta": 15
+          },
+          "opcion": "Animation",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 644,
+            "hasta": 647
+          },
+          "opcion": "VisualFXSetting",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 815,
+            "hasta": 821
+          },
+          "opcion": "WPFTweaksDisplay",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "sistema",
       "efectos": {
         "directiva": {
@@ -16580,6 +17869,94 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-9569e323b5f23296",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableFirstLogonAnimation",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "EnableFirstLogonAnimation",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/system/logon.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 8,
+            "hasta": 8
+          },
+          "opcion": "logon",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -16866,6 +18243,98 @@
           "opcion": "DisableAutomaticUpdates",
           "proyecto": "optimizer",
           "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-98c3fb485416f369",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "AmbientLightingEnabled",
+        "ruta": "Software\\Microsoft\\Lighting",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/disable-dynamic-lighting.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7,
+            "hasta": 7
+          },
+          "opcion": "disable-dynamic-lighting",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Plugins/Packs/Gaming.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 60,
+            "hasta": 63
+          },
+          "opcion": "AmbientLightingEnabled",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
         }
       ],
       "relaciones": {
@@ -17284,6 +18753,132 @@
           },
           "opcion": "Windows10Debloater",
           "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar_explorer",
+        "riesgo": "bajo"
+      },
+      "id": "reg-9cc6ed3f27fd668d",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableAeroPeek",
+        "ruta": "Software\\Microsoft\\Windows\\DWM",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/visual-effects.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 16,
+            "hasta": 16
+          },
+          "opcion": "visual-effects",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/Interface/Animation.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 21,
+            "hasta": 21
+          },
+          "opcion": "Animation",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 654,
+            "hasta": 657
+          },
+          "opcion": "VisualFXSetting",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 857,
+            "hasta": 863
+          },
+          "opcion": "WPFTweaksDisplay",
+          "proyecto": "winutil",
           "spdx": "MIT"
         }
       ],
@@ -18238,6 +19833,132 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-a60ad3dffc2c0a3e",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "AutoEndTasks",
+        "ruta": "Control Panel\\Desktop",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "force-end-shutdown-apps",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "utils/lower-ram-usage.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 149,
+            "hasta": 149
+          },
+          "opcion": "lower-ram-usage",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 46,
+            "hasta": 46
+          },
+          "opcion": "EnablePerformanceTweaks",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/explorer/control-panel.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 24,
+            "hasta": 24
+          },
+          "opcion": "control-panel",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "1"
     },
     {
       "accion": "establecer_valor",
@@ -20967,6 +22688,145 @@
             "mdm"
           ]
         },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c2df8cd9ba913132",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "verbosestatus",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "VerboseStatus",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/enable-verbose-messages.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "enable-verbose-messages",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 884,
+            "hasta": 887
+          },
+          "opcion": "VerboseStatus",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1586,
+            "hasta": 1593
+          },
+          "opcion": "WPFToggleVerboseLogon",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/System/VerboseMessages.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "VerboseMessages",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "reiniciar_explorer",
         "riesgo": "bajo"
       },
@@ -21273,6 +23133,111 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-c63ec1d079dca606",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableAutomaticRestartSignOn",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "AutomaticRestartSignOn",
+          "referencia": "WinLogon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "disable-automatic-restart-signon",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1075,
+            "hasta": 1075
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -21458,6 +23423,103 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-c937a87e20371267",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoCloudApplicationNotification",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "NoCloudNotification",
+          "referencia": "WPN.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "Notifications/DisallowCloudNotification",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-notifications",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/explorer/notifications.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 16,
+            "hasta": 16
+          },
+          "opcion": "notifications",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -22816,6 +24878,207 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-d12ac86287033172",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "JPEGImportQuality",
+        "ruta": "Control Panel\\Desktop",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/best-wallpaper-quality.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5,
+            "hasta": 5
+          },
+          "opcion": "best-wallpaper-quality",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/explorer/control-panel.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 8,
+            "hasta": 8
+          },
+          "opcion": "control-panel",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 2941,
+            "hasta": 2941
+          },
+          "opcion": "JPEGWallpapersQuality -Max",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 100
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-d1af1175edb0b5d4",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "EnableAccountNotifications",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/debloat/config-content-delivery.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 19,
+            "hasta": 19
+          },
+          "opcion": "config-content-delivery",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Windows_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 30,
+            "hasta": 30
+          },
+          "opcion": "Disable_Windows_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "sistema",
       "efectos": {
         "directiva": {
@@ -23093,6 +25356,94 @@
           "opcion": "telemetry",
           "proyecto": "revi-playbook",
           "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-d8b2ab34f205ee50",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableLockScreenAppNotifications",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableLockScreenAppNotifications",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 30327,
+            "hasta": 30333
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
         }
       ],
       "relaciones": {
@@ -23978,6 +26329,98 @@
         "directiva": {
           "es_directiva": false
         },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-deb96f1bedb3ff65",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "WindowArrangementActive",
+        "ruta": "Control Panel\\Desktop",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Regfiles/Disable_Window_Snapping.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4,
+            "hasta": 4
+          },
+          "opcion": "Disable_Window_Snapping",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1762,
+            "hasta": 1769
+          },
+          "opcion": "WPFToggleWindowSnapping",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
         "requiere": "reiniciar_explorer",
         "riesgo": "bajo"
       },
@@ -24210,6 +26653,94 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e231fd8e29e0a8dc",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableAcrylicBackgroundOnLogon",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableAcrylicBackgroundOnLogon",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1852,
+            "hasta": 1859
+          },
+          "opcion": "WPFToggleLoginBlur",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -25933,6 +28464,128 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-ee74a035540129e1",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "RSoPLogging",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "RSoPLogging",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/privacy/disable-rsop-logging.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 5,
+            "hasta": 5
+          },
+          "opcion": "disable-rsop-logging",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1181,
+            "hasta": 1181
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/Configuration/Tasks/registry/misc/disable-logging.yml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "disable-logging",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -26583,6 +29236,98 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f33accca3911aa2e",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "DragFullWindows",
+        "ruta": "Control Panel\\Desktop",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 659,
+            "hasta": 662
+          },
+          "opcion": "VisualFXSetting",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 801,
+            "hasta": 807
+          },
+          "opcion": "WPFTweaksDisplay",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
     },
     {
       "accion": "establecer_valor",
@@ -27505,6 +30250,145 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f75d668ed8272d91",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoLockScreen",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "CPL_Personalization_NoLockScreen",
+          "referencia": "ControlPanelDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1087,
+            "hasta": 1090
+          },
+          "opcion": "NoLockScreen",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Lock_Screen.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4,
+            "hasta": 4
+          },
+          "opcion": "Disable_Lock_Screen",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1870,
+            "hasta": 1876
+          },
+          "opcion": "WPFToggleDisableLockscreen",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/System/LockScreen.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 40,
+            "hasta": 40
+          },
+          "opcion": "LockScreen",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -28168,6 +31052,200 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-fd01e48487036fac",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "AcceptedPrivacyPolicy",
+        "ruta": "Software\\Microsoft\\Personalization\\Settings",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/privacy/telemetry/disable-input-telemetry.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 8,
+            "hasta": 8
+          },
+          "opcion": "disable-input-telemetry",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "scripts/fix-privacy-settings.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 55,
+            "hasta": 55
+          },
+          "opcion": "fix-privacy-settings",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1145,
+            "hasta": 1145
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6635,
+            "hasta": 6641
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "tiny11maker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 346,
+            "hasta": 346
+          },
+          "opcion": "tiny11maker",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "Regfiles/Disable_Telemetry.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 28,
+            "hasta": 28
+          },
+          "opcion": "Disable_Telemetry",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Windows10Debloater.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 322,
+            "hasta": 322
+          },
+          "opcion": "Windows10Debloater",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 527,
+            "hasta": 533
+          },
+          "opcion": "WPFTweaksTelemetry",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",

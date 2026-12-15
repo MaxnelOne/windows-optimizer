@@ -1389,6 +1389,108 @@
           "ruta": "Software\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging"
         }
       ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes ponen tiempos distintos y Microsoft no recomienda ninguno.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "HungAppTimeout",
+          "ruta": "Control Panel\\Desktop"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "LowLevelHooksTimeout",
+          "ruta": "Control Panel\\Desktop"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "MenuShowDelay",
+          "ruta": "Control Panel\\Desktop"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "WaitToKillAppTimeOut",
+          "ruta": "Control Panel\\Desktop"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "MultiTaskingAltTabFilter",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "La plantilla de Microsoft la limita a Windows 7, o es de los mosaicos de Inicio, que Windows 11 no tiene.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableStartupSound",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoTileApplicationNotification",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications"
+        }
+      ]
+    },
+    {
+      "motivo": "equipo_administrado",
+      "nota": "Solo cambia algo para quien entra con una cuenta de empresa.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "MSAOptional",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Solo cuenta si además se activa una auditoría, y deja las contraseñas escritas en el registro de seguridad.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ProcessCreationIncludeCmdLine_Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableHHDEP",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\System"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoChangingLockScreen",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Necesita además la ruta de una imagen. Los textos de la pantalla de bloqueo se sacan con otra opción.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "LockScreenOverlaysDisabled",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -1426,7 +1528,11 @@
     "Red",
     "Impresoras y asistencia remota",
     "Juegos y rendimiento",
-    "Energía"
+    "Energía",
+    "Escritorio y ventanas",
+    "Pantalla de bloqueo e inicio de sesión",
+    "Notificaciones",
+    "Colores y fondo"
   ],
   "incluir": [
     {
@@ -6737,6 +6843,560 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "WindowArrangementActive",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "Llevar una ventana a un borde ya no le cambia el tamaño.",
+        "titulo": "Que las ventanas no se acomoden solas"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SnapAssist",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Al acomodar una ventana, Windows no propone otra para el resto de la pantalla.",
+        "titulo": "No sugerir qué ventana poner al lado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableSnapAssistFlyout",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "No aparece el cuadro de distribuciones sobre ese botón.",
+        "titulo": "Sin diseños al pasar por Maximizar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableSnapBar",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "No baja la barra de distribuciones al llevar una ventana al borde superior.",
+        "titulo": "Sin diseños al arrastrar hacia arriba"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "BrowserAltTabBlowout",
+          "referencia": "Multitasking.admx",
+          "respalda": "cambio",
+          "version": "0.9"
+        }
+      ],
+      "nombre": "MultiTaskingAltTabFilter",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "No mezcla las pestañas abiertas de las aplicaciones.",
+        "titulo": "Alt + Tab solo con ventanas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 4
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "MinAnimate",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop\\WindowMetrics",
+      "textos": {
+        "descripcion": "Las ventanas aparecen y desaparecen de golpe.",
+        "titulo": "Sin animación al minimizar"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "DragFullWindows",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "El contenido reaparece al soltarla.",
+        "titulo": "Mover ventanas mostrando solo el borde"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableAeroPeek",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\DWM",
+      "textos": {
+        "descripcion": "Apoyar el mouse en la punta de la barra de tareas no vuelve transparentes las ventanas.",
+        "titulo": "Sin vista previa del escritorio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AutoEndTasks",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "Al apagar, Windows cierra los programas que no responden.",
+        "riesgo": "Podés perder lo que no guardaste en un programa que tarda en cerrar.",
+        "titulo": "Cerrar sin preguntar lo que traba el apagado"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "1"
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "JPEGImportQuality",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Desktop",
+      "textos": {
+        "descripcion": "Windows no comprime las fotos JPEG que pongas de fondo. Se nota al volver a elegir la imagen.",
+        "titulo": "Fondo de pantalla sin perder calidad"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 100
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "textos": {
+        "descripcion": "Oculta «Más información sobre esta imagen», que aparece con Contenido destacado de Windows.",
+        "titulo": "Escritorio sin el icono sobre la foto del día"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SV1",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\UnsupportedHardwareNotificationCache",
+      "textos": {
+        "descripcion": "Parte del ajuste que oculta el cartel.",
+        "titulo": "Sacar el cartel de equipo no compatible (1 de 2)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SV2",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\UnsupportedHardwareNotificationCache",
+      "textos": {
+        "descripcion": "Parte del ajuste que oculta el cartel.",
+        "titulo": "Sacar el cartel de equipo no compatible (2 de 2)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AmbientLightingEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Lighting",
+      "textos": {
+        "descripcion": "Apaga la Iluminación dinámica de teclados, mouse y otros accesorios.",
+        "titulo": "Que Windows no maneje las luces"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "CPL_Personalization_NoLockScreen",
+          "referencia": "ControlPanelDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoLockScreen",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization",
+      "textos": {
+        "descripcion": "Saltea la pantalla de bloqueo con la foto y la hora. La contraseña se sigue pidiendo. Vale para todas las cuentas del equipo.",
+        "titulo": "Ir directo a la contraseña"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "CPL_Personalization_NoLockScreenCamera",
+          "referencia": "ControlPanelDisplay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoLockScreenCamera",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Personalization",
+      "textos": {
+        "descripcion": "Nadie puede abrir la cámara sin entrar a tu cuenta. Vale para todas las cuentas del equipo.",
+        "titulo": "Sin cámara en la pantalla de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableLockScreenAppNotifications",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableLockScreenAppNotifications",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Tus mensajes y alertas no se ven hasta que entrás. Vale para todas las cuentas del equipo.",
+        "riesgo": "No vas a ver ahí las alarmas ni los recordatorios.",
+        "titulo": "Sin avisos en la pantalla de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableAcrylicBackgroundOnLogon",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableAcrylicBackgroundOnLogon",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Windows no desenfoca la imagen de inicio de sesión. Vale para todas las cuentas del equipo.",
+        "titulo": "Fondo nítido al escribir la contraseña"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableFirstLogonAnimation",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableFirstLogonAnimation",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "textos": {
+        "descripcion": "La primera vez que alguien entra no aparece la animación inicial. Vale para todas las cuentas del equipo.",
+        "titulo": "Cuentas nuevas sin la animación de bienvenida"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "VerboseStatus",
+          "referencia": "Logon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "verbosestatus",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "textos": {
+        "descripcion": "Muestra cada paso en lugar de un mensaje general. Sirve para saber dónde se demora. Vale para todas las cuentas del equipo.",
+        "titulo": "Ver qué está haciendo al arrancar y apagar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutomaticRestartSignOn",
+          "referencia": "WinLogon.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableAutomaticRestartSignOn",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "textos": {
+        "descripcion": "Windows no abre tu sesión por su cuenta tras una actualización o un reinicio. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los programas que se reabrían solos esperan a que entres.",
+        "titulo": "No volver a entrar solo después de reiniciar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableNotificationCenter",
+          "referencia": "Taskbar.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_Taskbar/DisableNotificationCenter",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableNotificationCenter",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "Saca de la barra la lista de avisos. Los avisos nuevos aparecen igual.",
+        "riesgo": "Un aviso que no leas a tiempo se pierde.",
+        "titulo": "Sin el panel de notificaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoCloudNotification",
+          "referencia": "WPN.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Notifications/DisallowCloudNotification",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-notifications",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoCloudApplicationNotification",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+      "textos": {
+        "descripcion": "Las aplicaciones no pueden mandarte avisos a través del servicio de Microsoft. Vale para todas las cuentas del equipo.",
+        "riesgo": "Correo, mensajes y llamadas de aplicaciones de la tienda pueden no avisarte.",
+        "titulo": "Sin avisos que llegan por internet"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnableAccountNotifications",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications",
+      "textos": {
+        "descripcion": "No muestra recordatorios de la cuenta de Microsoft.",
+        "riesgo": "Tampoco ves ahí los recordatorios para proteger tu cuenta.",
+        "titulo": "Configuración sin avisos sobre tu cuenta"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableCDP",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnableCdp",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Apaga las funciones que siguen una tarea entre dispositivos de la misma cuenta. Vale para todas las cuentas del equipo.",
+        "riesgo": "También se apagan compartir en proximidad y otras funciones entre equipos.",
+        "titulo": "Que tus otros equipos no encuentren este"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableMMX",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Connectivity/AllowPhonePCLinking",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "EnableMmx",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Enlace Móvil no puede conectar un celular a este equipo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si usás Enlace Móvil, deja de funcionar.",
+        "titulo": "No vincular un teléfono"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "RSoPLogging",
+          "referencia": "GroupPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "RSoPLogging",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Windows no guarda el historial de qué directivas se aplicaron. En una casa no se usa. Vale para todas las cuentas del equipo.",
+        "riesgo": "La herramienta gpresult puede mostrar menos datos.",
+        "titulo": "No anotar las directivas aplicadas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AcceptedPrivacyPolicy",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Personalization\\Settings",
+      "textos": {
+        "descripcion": "Windows deja de dar por aceptado que puede aprender de lo que escribís.",
+        "titulo": "Quitar el permiso para personalizar la escritura"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     }
   ],
   "regla_seguridad": [
