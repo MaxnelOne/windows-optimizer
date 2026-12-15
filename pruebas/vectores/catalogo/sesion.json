@@ -229,6 +229,66 @@
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
     },
+    "reg-0901fda4acb7a927": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0901fda4acb7a927",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowAcrobatSubscriptionButton",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-095c19f5c479fb2c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -348,6 +408,126 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-0b594c57c1d8161f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0b594c57c1d8161f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowMicrosoftRewards",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-0b79a2da678dc1bb": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0b79a2da678dc1bb",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EdgeShoppingAssistantEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-0c9fad9f33cb0fdf": {
       "accion": "establecer_valor",
@@ -1101,6 +1281,126 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-2104225d2e3c8ebe": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-2104225d2e3c8ebe",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "GenAILocalFoundationalModelSettings",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-227104343ee67024": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-227104343ee67024",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ImportOnEachLaunch",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-23cd5bc80a0c0065": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1116,6 +1416,126 @@
         "colmena": "HKCU",
         "nombre": "GameDVR_Enabled",
         "ruta": "System\\GameConfigStore",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-24b63152d0a9bb20": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-24b63152d0a9bb20",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ConfigureDoNotTrack",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-273323ed2573af2a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-273323ed2573af2a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NewTabPageQuickLinksEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
         "vista": "nativa"
       },
       "relaciones": {
@@ -1393,6 +1813,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-305a16bce13d8f8f": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-305a16bce13d8f8f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EdgeHistoryAISearchEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-3104369157402d62": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -1508,6 +1988,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-33a297871ee557d8": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-33a297871ee557d8",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DiagnosticData",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-3614294336d84c35": {
       "accion": "establecer_valor",
@@ -2229,6 +2769,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    "reg-46c475ffa1901003": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-46c475ffa1901003",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HubsSidebarEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-475f1874f8e875e4": {
       "accion": "establecer_valor",
@@ -3109,6 +3709,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
+    },
+    "reg-5820a5a19430ab11": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5820a5a19430ab11",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DefaultBrowserSettingsCampaignEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-5a7f510b7842527a": {
       "accion": "establecer_valor",
@@ -4860,6 +5520,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-8a8258133cc00ccc": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-8a8258133cc00ccc",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "StartupBoostEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-8ab34d60af0d8aba": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -5148,6 +5868,126 @@
       "tipo_dato": "REG_DWORD",
       "valor": 2
     },
+    "reg-8f9239c515563d5d": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8f9239c515563d5d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "MicrosoftEdgeInsiderPromotionEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-90072c5be9d7f3f9": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-90072c5be9d7f3f9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NewTabPageBingChatEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-937e653bc751f875": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -5289,6 +6129,66 @@
         "colmena": "HKLM",
         "nombre": "DisableEnterpriseAuthProxy",
         "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-947ff1263935973d": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-947ff1263935973d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HideFirstRunExperience",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
         "vista": "nativa"
       },
       "relaciones": {
@@ -6406,6 +7306,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-b50bc30a3c68fb3b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-b50bc30a3c68fb3b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PersonalizationReportingEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-b52d89ff38531649": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6638,6 +7598,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-bacd71256230b7ca": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-bacd71256230b7ca",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "BrowserSignin",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-bc7f093c39f64942": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6709,6 +7729,66 @@
         "colmena": "HKCU",
         "nombre": "SoftLandingEnabled",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-c08a694b77a1d320": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c08a694b77a1d320",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AlternateErrorPagesEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
         "vista": "nativa"
       },
       "relaciones": {
@@ -7214,6 +8294,66 @@
               "minimo": 22000
             }
           ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-cb4b0ccc6316644c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-cb4b0ccc6316644c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UserFeedbackAllowed",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
         },
         "ediciones": {
           "evidencia": {
@@ -8860,6 +10000,126 @@
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
     },
+    "reg-ec8d5a093fc58272": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ec8d5a093fc58272",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowRecommendationsEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-ecd119d46d39fe23": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ecd119d46d39fe23",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NewTabPageHideDefaultTopSites",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-eecbff5df42cdfc3": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -8975,6 +10235,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-f0194648259788a8": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f0194648259788a8",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SpotlightExperiencesAndRecommendationsEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-f29ce0c274adde1c": {
       "accion": "establecer_valor",
@@ -9744,8 +11064,11 @@
         "reg-00a288ec22c7786e",
         "reg-047eca31bd25371e",
         "reg-04d87916a3839d15",
+        "reg-0901fda4acb7a927",
         "reg-095c19f5c479fb2c",
         "reg-0b3ad5a862f68b8d",
+        "reg-0b594c57c1d8161f",
+        "reg-0b79a2da678dc1bb",
         "reg-0c9fad9f33cb0fdf",
         "reg-0d47678ed833c3e3",
         "reg-0ed3494383ff16cc",
@@ -9759,13 +11082,19 @@
         "reg-1d9068da230966b9",
         "reg-1dfe16aae3c86a30",
         "reg-2070d93bc4f731e0",
+        "reg-2104225d2e3c8ebe",
+        "reg-227104343ee67024",
         "reg-23cd5bc80a0c0065",
+        "reg-24b63152d0a9bb20",
+        "reg-273323ed2573af2a",
         "reg-28a7f7bbf4c3e20f",
         "reg-2a69c174a747bd9f",
         "reg-2c6a1d0adb473681",
         "reg-2d1db6f8357b0c4a",
+        "reg-305a16bce13d8f8f",
         "reg-3104369157402d62",
         "reg-31ee0c156b4a17bd",
+        "reg-33a297871ee557d8",
         "reg-3614294336d84c35",
         "reg-36b122979379f2b4",
         "reg-3aeaadff7652b61b",
@@ -9778,6 +11107,7 @@
         "reg-449a738275c3a6a9",
         "reg-461d671c04c48585",
         "reg-467889c7c048b641",
+        "reg-46c475ffa1901003",
         "reg-475f1874f8e875e4",
         "reg-47672954b2b6f174",
         "reg-49730132f473db26",
@@ -9793,6 +11123,7 @@
         "reg-529f85c03bff6292",
         "reg-52dd2d2b6edfb3cc",
         "reg-544486e6de5a0d85",
+        "reg-5820a5a19430ab11",
         "reg-5a7f510b7842527a",
         "reg-5aafa655c83e8d9a",
         "reg-5af8eee3a21639b0",
@@ -9823,14 +11154,18 @@
         "reg-85dc7e1b8cc9d506",
         "reg-88bf6bb65a71203b",
         "reg-88d0f4b0c42f4201",
+        "reg-8a8258133cc00ccc",
         "reg-8ab34d60af0d8aba",
         "reg-8bca7ac3bcefc54b",
         "reg-8c16698dd82c23ec",
         "reg-8ce2083801fd4c95",
         "reg-8d1b1aff3d57b2cd",
+        "reg-8f9239c515563d5d",
+        "reg-90072c5be9d7f3f9",
         "reg-937e653bc751f875",
         "reg-93de9b722cde5c2c",
         "reg-942bcd37488e7347",
+        "reg-947ff1263935973d",
         "reg-95f9a7d5504107df",
         "reg-973780b34610d3e5",
         "reg-9aea14dce1eff7ba",
@@ -9849,12 +11184,15 @@
         "reg-ae687143c0090ae4",
         "reg-b1777aade38b8879",
         "reg-b507fed3b670e7dc",
+        "reg-b50bc30a3c68fb3b",
         "reg-b52d89ff38531649",
         "reg-b558d7b70d446dec",
         "reg-b6a321f65816bdcf",
         "reg-b9d32afd44a2d3cb",
+        "reg-bacd71256230b7ca",
         "reg-bc7f093c39f64942",
         "reg-bfe89973b77fa1b7",
+        "reg-c08a694b77a1d320",
         "reg-c11ff9275fe8da69",
         "reg-c16131829ef0a630",
         "reg-c1e10343db3edf0a",
@@ -9862,6 +11200,7 @@
         "reg-c37bf0b45e93b2e4",
         "reg-c395a65a0f11beaf",
         "reg-ca0fa49c76e6595c",
+        "reg-cb4b0ccc6316644c",
         "reg-cc6a2e746b49a3e4",
         "reg-ce574e8d359af375",
         "reg-ce5e79c54b9604ea",
@@ -9889,8 +11228,11 @@
         "reg-e6879862b9b10ba2",
         "reg-e8bc44bba08580a3",
         "reg-eac9e4d1a58a1e8b",
+        "reg-ec8d5a093fc58272",
+        "reg-ecd119d46d39fe23",
         "reg-eecbff5df42cdfc3",
         "reg-efeaa5b8579c1ffc",
+        "reg-f0194648259788a8",
         "reg-f29ce0c274adde1c",
         "reg-f504bb91336c2ecd",
         "reg-f568f62be93da675",
@@ -9977,97 +11319,6 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -10133,6 +11384,19 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -10151,6 +11415,32 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -10237,11 +11527,180 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -10398,6 +11857,19 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -10601,6 +12073,19 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -10991,19 +12476,6 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -11069,11 +12541,76 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -11342,6 +12879,19 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -11360,6 +12910,32 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -11498,6 +13074,19 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -11867,6 +13456,45 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -12534,6 +14162,72 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -12605,6 +14299,96 @@
             "DisableWidgetsOnLockScreen": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Edge": {
+            "AlternateErrorPagesEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "BrowserSignin": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ConfigureDoNotTrack": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DefaultBrowserSettingsCampaignEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "DiagnosticData": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "EdgeHistoryAISearchEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "EdgeShoppingAssistantEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "GenAILocalFoundationalModelSettings": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "HideFirstRunExperience": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "HubsSidebarEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ImportOnEachLaunch": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "MicrosoftEdgeInsiderPromotionEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "NewTabPageBingChatEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "NewTabPageHideDefaultTopSites": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "NewTabPageQuickLinksEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "PersonalizationReportingEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ShowAcrobatSubscriptionButton": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ShowMicrosoftRewards": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ShowRecommendationsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "SpotlightExperiencesAndRecommendationsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "StartupBoostEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "UserFeedbackAllowed": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\SQMClient\\Windows": {
@@ -13405,6 +15189,96 @@
             "valor": 0
           }
         },
+        "HKLM\\Software\\Policies\\Microsoft\\Edge": {
+          "AlternateErrorPagesEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "BrowserSignin": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "ConfigureDoNotTrack": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DefaultBrowserSettingsCampaignEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "DiagnosticData": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "EdgeHistoryAISearchEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "EdgeShoppingAssistantEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "GenAILocalFoundationalModelSettings": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "HideFirstRunExperience": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "HubsSidebarEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "ImportOnEachLaunch": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "MicrosoftEdgeInsiderPromotionEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "NewTabPageBingChatEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "NewTabPageHideDefaultTopSites": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "NewTabPageQuickLinksEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "PersonalizationReportingEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "ShowAcrobatSubscriptionButton": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "ShowMicrosoftRewards": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "ShowRecommendationsEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "SpotlightExperiencesAndRecommendationsEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "StartupBoostEnabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "UserFeedbackAllowed": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
         "HKLM\\Software\\Policies\\Microsoft\\SQMClient\\Windows": {
           "CEIPEnable": {
             "tipo_dato": "REG_DWORD",
@@ -14138,8 +16012,11 @@
         "reg-00a288ec22c7786e",
         "reg-047eca31bd25371e",
         "reg-04d87916a3839d15",
+        "reg-0901fda4acb7a927",
         "reg-095c19f5c479fb2c",
         "reg-0b3ad5a862f68b8d",
+        "reg-0b594c57c1d8161f",
+        "reg-0b79a2da678dc1bb",
         "reg-0c9fad9f33cb0fdf",
         "reg-0d47678ed833c3e3",
         "reg-0ed3494383ff16cc",
@@ -14153,13 +16030,19 @@
         "reg-1d9068da230966b9",
         "reg-1dfe16aae3c86a30",
         "reg-2070d93bc4f731e0",
+        "reg-2104225d2e3c8ebe",
+        "reg-227104343ee67024",
         "reg-23cd5bc80a0c0065",
+        "reg-24b63152d0a9bb20",
+        "reg-273323ed2573af2a",
         "reg-28a7f7bbf4c3e20f",
         "reg-2a69c174a747bd9f",
         "reg-2c6a1d0adb473681",
         "reg-2d1db6f8357b0c4a",
+        "reg-305a16bce13d8f8f",
         "reg-3104369157402d62",
         "reg-31ee0c156b4a17bd",
+        "reg-33a297871ee557d8",
         "reg-3614294336d84c35",
         "reg-36b122979379f2b4",
         "reg-3aeaadff7652b61b",
@@ -14172,6 +16055,7 @@
         "reg-449a738275c3a6a9",
         "reg-461d671c04c48585",
         "reg-467889c7c048b641",
+        "reg-46c475ffa1901003",
         "reg-475f1874f8e875e4",
         "reg-47672954b2b6f174",
         "reg-49730132f473db26",
@@ -14187,6 +16071,7 @@
         "reg-529f85c03bff6292",
         "reg-52dd2d2b6edfb3cc",
         "reg-544486e6de5a0d85",
+        "reg-5820a5a19430ab11",
         "reg-5a7f510b7842527a",
         "reg-5aafa655c83e8d9a",
         "reg-5af8eee3a21639b0",
@@ -14217,14 +16102,18 @@
         "reg-85dc7e1b8cc9d506",
         "reg-88bf6bb65a71203b",
         "reg-88d0f4b0c42f4201",
+        "reg-8a8258133cc00ccc",
         "reg-8ab34d60af0d8aba",
         "reg-8bca7ac3bcefc54b",
         "reg-8c16698dd82c23ec",
         "reg-8ce2083801fd4c95",
         "reg-8d1b1aff3d57b2cd",
+        "reg-8f9239c515563d5d",
+        "reg-90072c5be9d7f3f9",
         "reg-937e653bc751f875",
         "reg-93de9b722cde5c2c",
         "reg-942bcd37488e7347",
+        "reg-947ff1263935973d",
         "reg-95f9a7d5504107df",
         "reg-973780b34610d3e5",
         "reg-9aea14dce1eff7ba",
@@ -14243,12 +16132,15 @@
         "reg-ae687143c0090ae4",
         "reg-b1777aade38b8879",
         "reg-b507fed3b670e7dc",
+        "reg-b50bc30a3c68fb3b",
         "reg-b52d89ff38531649",
         "reg-b558d7b70d446dec",
         "reg-b6a321f65816bdcf",
         "reg-b9d32afd44a2d3cb",
+        "reg-bacd71256230b7ca",
         "reg-bc7f093c39f64942",
         "reg-bfe89973b77fa1b7",
+        "reg-c08a694b77a1d320",
         "reg-c11ff9275fe8da69",
         "reg-c16131829ef0a630",
         "reg-c1e10343db3edf0a",
@@ -14256,6 +16148,7 @@
         "reg-c37bf0b45e93b2e4",
         "reg-c395a65a0f11beaf",
         "reg-ca0fa49c76e6595c",
+        "reg-cb4b0ccc6316644c",
         "reg-cc6a2e746b49a3e4",
         "reg-ce574e8d359af375",
         "reg-ce5e79c54b9604ea",
@@ -14283,8 +16176,11 @@
         "reg-e6879862b9b10ba2",
         "reg-e8bc44bba08580a3",
         "reg-eac9e4d1a58a1e8b",
+        "reg-ec8d5a093fc58272",
+        "reg-ecd119d46d39fe23",
         "reg-eecbff5df42cdfc3",
         "reg-efeaa5b8579c1ffc",
+        "reg-f0194648259788a8",
         "reg-f29ce0c274adde1c",
         "reg-f504bb91336c2ecd",
         "reg-f568f62be93da675",
@@ -15613,10 +17509,252 @@
               "valor_existia": false
             },
             "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
           }
         ],
         "estado": "completo",
         "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
           {
             "resultado": "revertido"
           },
@@ -16179,6 +18317,96 @@
             "DisableWidgetsOnLockScreen": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Edge": {
+            "AlternateErrorPagesEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "BrowserSignin": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ConfigureDoNotTrack": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DefaultBrowserSettingsCampaignEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "DiagnosticData": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "EdgeHistoryAISearchEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "EdgeShoppingAssistantEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "GenAILocalFoundationalModelSettings": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "HideFirstRunExperience": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "HubsSidebarEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ImportOnEachLaunch": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "MicrosoftEdgeInsiderPromotionEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "NewTabPageBingChatEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "NewTabPageHideDefaultTopSites": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "NewTabPageQuickLinksEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "PersonalizationReportingEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ShowAcrobatSubscriptionButton": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ShowMicrosoftRewards": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "ShowRecommendationsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "SpotlightExperiencesAndRecommendationsEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "StartupBoostEnabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "UserFeedbackAllowed": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\SQMClient\\Windows": {

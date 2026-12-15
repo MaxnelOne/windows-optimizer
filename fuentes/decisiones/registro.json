@@ -878,6 +878,136 @@
           "ruta": "Software\\Policies\\Microsoft\\TabletPC"
         }
       ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "HubsSidebarEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        }
+      ]
+    },
+    {
+      "motivo": "equipo_administrado",
+      "nota": "La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "CopilotPageContext",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EdgeEntraCopilotPageContext",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Microsoft365CopilotChatIconEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ComposeInlineEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "InstallDefault",
+          "ruta": "Software\\Policies\\Microsoft\\EdgeUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+          "ruta": "Software\\Policies\\Microsoft\\EdgeUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "CopilotCDPPageContext",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "EdgeCollectionsEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "GamerModeEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "MetricsReportingEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "WalletDonationEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "WebWidgetAllowed",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DefaultBrowserSettingEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DoNotUpdateToEdgeWithChromium",
+          "ruta": "SOFTWARE\\Microsoft\\EdgeUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Las plantillas de Microsoft la limitan a Windows 8 y 8.1.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableMFUTracking",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableRecentApps",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "TurnOffBackstack",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableHelpSticker",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\EdgeUI"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga SmartScreen, que avisa de sitios y descargas peligrosos.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "SmartScreenEnabled",
+          "ruta": "Software\\Policies\\Microsoft\\Edge"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -909,7 +1039,8 @@
     "Sincronización y cuenta",
     "Permisos de las aplicaciones",
     "Voz y escritura",
-    "Microsoft Defender y seguridad de Windows"
+    "Microsoft Defender y seguridad de Windows",
+    "Edge"
   ],
   "incluir": [
     {
@@ -4970,6 +5101,516 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "HubsSidebarEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/HubsSidebarEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "HubsSidebarEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca la columna de accesos que aparece a la derecha. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin barra lateral"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "StartupBoostEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/StartupBoostEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "StartupBoostEnabled",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Edge no queda cargado de fondo para abrir más rápido. Vale para todas las cuentas del equipo.",
+        "riesgo": "Edge puede tardar un poco más en abrir.",
+        "titulo": "Que Edge no arranque con Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "HideFirstRunExperience",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/HideFirstRunExperience",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "HideFirstRunExperience",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "La primera vez abre directo, sin el recorrido inicial. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin pantalla de bienvenida"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "NewTabPageQuickLinksEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageQuickLinksEnabled",
+          "respalda": "cambio",
+          "version": "6fc203889e3f110720454f5af8e8974b58527a70"
+        }
+      ],
+      "nombre": "NewTabPageQuickLinksEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Oculta los iconos de sitios en la página de nueva pestaña. Vale para todas las cuentas del equipo.",
+        "titulo": "Nueva pestaña sin accesos rápidos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ImportOnEachLaunch",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportOnEachLaunch",
+          "respalda": "cambio",
+          "version": "2901f015c29fed564acdea3e006deff3f9e227a4"
+        }
+      ],
+      "nombre": "ImportOnEachLaunch",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No propone traer tus datos de Chrome cada vez que lo abrís. Vale para todas las cuentas del equipo.",
+        "titulo": "Que Edge no ofrezca importar datos de Chrome"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "NewTabPageBingChatEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageBingChatEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "NewTabPageBingChatEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca del buscador de la página de nueva pestaña los accesos al chat con IA. Vale para todas las cuentas del equipo.",
+        "titulo": "Nueva pestaña sin Copilot"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "EdgeHistoryAISearchEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/EdgeHistoryAISearchEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "EdgeHistoryAISearchEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "La búsqueda en el historial encuentra solo las palabras exactas. Vale para todas las cuentas del equipo.",
+        "titulo": "Buscar en el historial sin IA"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "GenAILocalFoundationalModelSettings",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/GenAILocalFoundationalModelSettings",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "GenAILocalFoundationalModelSettings",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No guarda un modelo de IA en el disco y borra el que ya tenga. Vale para todas las cuentas del equipo.",
+        "riesgo": "Al revertir, Edge puede volver a bajarlo entero.",
+        "titulo": "Que Edge no baje un modelo de IA"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "EdgeShoppingAssistantEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/EdgeShoppingAssistantEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "EdgeShoppingAssistantEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No muestra cupones, reembolsos ni comparaciones de precios. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin asistente de compras"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ShowMicrosoftRewards",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowMicrosoftRewards",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ShowMicrosoftRewards",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No muestra los puntos ni sus avisos. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin Microsoft Rewards"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ShowAcrobatSubscriptionButton",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowAcrobatSubscriptionButton",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ShowAcrobatSubscriptionButton",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca del lector de PDF el botón que ofrece la suscripción de Adobe. Vale para todas las cuentas del equipo.",
+        "titulo": "PDF sin publicidad de Acrobat"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ShowRecommendationsEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowRecommendationsEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ShowRecommendationsEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No aparecen globos ni carteles que proponen usar una función. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin recomendaciones de funciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "SpotlightExperiencesAndRecommendationsEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/SpotlightExperiencesAndRecommendationsEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "SpotlightExperiencesAndRecommendationsEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "No muestra fondos, sugerencias ni avisos sobre otros servicios. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin consejos de servicios de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "DefaultBrowserSettingsCampaignEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/DefaultBrowserSettingsCampaignEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "DefaultBrowserSettingsCampaignEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca la campaña que propone Edge y Bing como predeterminados. Vale para todas las cuentas del equipo.",
+        "titulo": "Que no pida ser tu navegador ni usar Bing"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "MicrosoftEdgeInsiderPromotionEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/MicrosoftEdgeInsiderPromotionEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "MicrosoftEdgeInsiderPromotionEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "La página Acerca de no invita a probar versiones anticipadas. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin promoción de versiones de prueba"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "NewTabPageHideDefaultTopSites",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageHideDefaultTopSites",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "NewTabPageHideDefaultTopSites",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca los sitios que vienen de fábrica y deja los tuyos. Vale para todas las cuentas del equipo.",
+        "titulo": "Nueva pestaña sin sitios puestos por Edge"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "DiagnosticData",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/DiagnosticData",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "DiagnosticData",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Apaga los opcionales y también los obligatorios. Vale para todas las cuentas del equipo.",
+        "riesgo": "Microsoft no lo recomienda: usa los datos obligatorios para mantener Edge seguro y al día. Las actualizaciones siguen.",
+        "titulo": "Que Edge no mande datos de diagnóstico"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "PersonalizationReportingEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PersonalizationReportingEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "PersonalizationReportingEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Microsoft no junta tu historial ni tus favoritos de Edge para anuncios, búsquedas y noticias. Vale para todas las cuentas del equipo.",
+        "titulo": "Que no usen tu navegación para personalizar anuncios"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "ConfigureDoNotTrack",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ConfigureDoNotTrack",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "ConfigureDoNotTrack",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Edge manda siempre ese pedido. Cada sitio decide si lo respeta. Vale para todas las cuentas del equipo.",
+        "titulo": "Pedir a los sitios que no te rastreen"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "UserFeedbackAllowed",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/UserFeedbackAllowed",
+          "respalda": "cambio",
+          "version": "bad5d510d6c89974a30e53029e162d63c894b1ea"
+        }
+      ],
+      "nombre": "UserFeedbackAllowed",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Saca las encuestas y la opción de mandar opiniones a Microsoft. Vale para todas las cuentas del equipo.",
+        "titulo": "Edge sin envío de comentarios"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "AlternateErrorPagesEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/AlternateErrorPagesEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        }
+      ],
+      "nombre": "AlternateErrorPagesEnabled",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Si un sitio no abre, Edge no consulta a Microsoft por páginas parecidas. Vale para todas las cuentas del equipo.",
+        "titulo": "Páginas de error sin sugerencias"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "BrowserSignin",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/BrowserSignin",
+          "respalda": "cambio",
+          "version": "2ed5877d3568c6aa41653e7516b38e38467236df"
+        }
+      ],
+      "nombre": "BrowserSignin",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Edge",
+      "textos": {
+        "descripcion": "Edge se usa sin cuenta y no sincroniza nada. Vale para todas las cuentas del equipo.",
+        "riesgo": "Perdés en este equipo lo que solo estaba en tu cuenta: favoritos, contraseñas e historial de otros dispositivos.",
+        "titulo": "No iniciar sesión en Edge"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     }
   ],
   "regla_seguridad": [

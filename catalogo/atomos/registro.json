@@ -537,6 +537,111 @@
             "mdm"
           ]
         },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0901fda4acb7a927",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowAcrobatSubscriptionButton",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "ShowAcrobatSubscriptionButton",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowAcrobatSubscriptionButton",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10370,
+            "hasta": 10373
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 18,
+            "hasta": 18
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "cerrar_sesion",
         "riesgo": "bajo"
       },
@@ -787,6 +892,284 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0b594c57c1d8161f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowMicrosoftRewards",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "ShowMicrosoftRewards",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowMicrosoftRewards",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10599,
+            "hasta": 10602
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 14,
+            "hasta": 14
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 399,
+            "hasta": 405
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0b79a2da678dc1bb",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EdgeShoppingAssistantEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "EdgeShoppingAssistantEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/EdgeShoppingAssistantEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 382,
+            "hasta": 385
+          },
+          "opcion": "EdgeShoppingAssistantEnabled",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10495,
+            "hasta": 10498
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7,
+            "hasta": 7
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 385,
+            "hasta": 391
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/EdgeShoppingAssistant.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "EdgeShoppingAssistant",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",
@@ -2561,6 +2944,216 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-2104225d2e3c8ebe",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "GenAILocalFoundationalModelSettings",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "GenAILocalFoundationalModelSettings",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/GenAILocalFoundationalModelSettings",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 277,
+            "hasta": 278
+          },
+          "opcion": "CopilotPageContext",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_AI_Features.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 11,
+            "hasta": 11
+          },
+          "opcion": "Disable_Edge_AI_Features",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-227104343ee67024",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ImportOnEachLaunch",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "ImportOnEachLaunch",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportOnEachLaunch",
+          "respalda": "cambio",
+          "version": "2901f015c29fed564acdea3e006deff3f9e227a4"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 422,
+            "hasta": 425
+          },
+          "opcion": "ImportOnEachLaunch",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/ImportOnEachLaunch.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "ImportOnEachLaunch",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -2744,6 +3337,233 @@
             "hasta": 39
           },
           "opcion": "GameDVR",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-24b63152d0a9bb20",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ConfigureDoNotTrack",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "ConfigureDoNotTrack",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ConfigureDoNotTrack",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10813,
+            "hasta": 10816
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 364,
+            "hasta": 370
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-273323ed2573af2a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NewTabPageQuickLinksEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "NewTabPageQuickLinksEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageQuickLinksEnabled",
+          "respalda": "cambio",
+          "version": "6fc203889e3f110720454f5af8e8974b58527a70"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 442,
+            "hasta": 445
+          },
+          "opcion": "NewTabPageQuickLinksEnabled",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10910,
+            "hasta": 10913
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/TabPageQuickLinks.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "TabPageQuickLinks",
           "proyecto": "xd-antispy",
           "spdx": "MIT"
         }
@@ -3334,6 +4154,111 @@
             "mdm"
           ]
         },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-305a16bce13d8f8f",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EdgeHistoryAISearchEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "EdgeHistoryAISearchEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/EdgeHistoryAISearchEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 268,
+            "hasta": 269
+          },
+          "opcion": "CopilotPageContext",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_AI_Features.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9,
+            "hasta": 9
+          },
+          "opcion": "Disable_Edge_AI_Features",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "cerrar_sesion",
         "riesgo": "bajo"
       },
@@ -3511,6 +4436,128 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-33a297871ee557d8",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DiagnosticData",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "DiagnosticData",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/DiagnosticData",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9323,
+            "hasta": 9326
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Telemetry.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 64,
+            "hasta": 64
+          },
+          "opcion": "Disable_Telemetry",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 413,
+            "hasta": 419
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",
@@ -5013,6 +6060,145 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-46c475ffa1901003",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HubsSidebarEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "HubsSidebarEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/HubsSidebarEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1848,
+            "hasta": 1848
+          },
+          "opcion": "DisableEdgeDiscoverBar",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10000,
+            "hasta": 10003
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "tiny11maker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 358,
+            "hasta": 358
+          },
+          "opcion": "tiny11maker",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_AI_Features.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "Disable_Edge_AI_Features",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",
@@ -6771,6 +7957,128 @@
       "tipo": "registro",
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5820a5a19430ab11",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DefaultBrowserSettingsCampaignEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "DefaultBrowserSettingsCampaignEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/DefaultBrowserSettingsCampaignEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1851,
+            "hasta": 1851
+          },
+          "opcion": "DisableEdgeDiscoverBar",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 16,
+            "hasta": 16
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 434,
+            "hasta": 440
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",
@@ -11219,6 +12527,128 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-8a8258133cc00ccc",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "StartupBoostEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "StartupBoostEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/StartupBoostEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 432,
+            "hasta": 435
+          },
+          "opcion": "StartupBoostEnabled",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 11239,
+            "hasta": 11242
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/StartupBoost.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "StartupBoost",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -11927,6 +13357,233 @@
             "mdm"
           ]
         },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8f9239c515563d5d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "MicrosoftEdgeInsiderPromotionEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "MicrosoftEdgeInsiderPromotionEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/MicrosoftEdgeInsiderPromotionEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10341,
+            "hasta": 10344
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 392,
+            "hasta": 398
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-90072c5be9d7f3f9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NewTabPageBingChatEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "NewTabPageBingChatEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageBingChatEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 274,
+            "hasta": 275
+          },
+          "opcion": "CopilotPageContext",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10086,
+            "hasta": 10089
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_AI_Features.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 12,
+            "hasta": 12
+          },
+          "opcion": "Disable_Edge_AI_Features",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "reiniciar_explorer",
         "riesgo": "bajo"
       },
@@ -12218,6 +13875,145 @@
           "opcion": "telemetry",
           "proyecto": "revi-playbook",
           "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-947ff1263935973d",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "HideFirstRunExperience",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "HideFirstRunExperience",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/HideFirstRunExperience",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 392,
+            "hasta": 395
+          },
+          "opcion": "HideFirstRunExperience",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 350,
+            "hasta": 356
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/FirstRunExperience.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "FirstRunExperience",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
         }
       ],
       "relaciones": {
@@ -14665,6 +16461,145 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-b50bc30a3c68fb3b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PersonalizationReportingEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "PersonalizationReportingEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PersonalizationReportingEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1865,
+            "hasta": 1865
+          },
+          "opcion": "DisableEdgeTelemetry",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10315,
+            "hasta": 10318
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Telemetry.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 63,
+            "hasta": 63
+          },
+          "opcion": "Disable_Telemetry",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 329,
+            "hasta": 335
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -15111,6 +17046,111 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "reg-bacd71256230b7ca",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "BrowserSignin",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "BrowserSignin",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/BrowserSignin",
+          "respalda": "cambio",
+          "version": "2ed5877d3568c6aa41653e7516b38e38467236df"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 342,
+            "hasta": 345
+          },
+          "opcion": "BrowserSignin",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/BrowserSignin.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "BrowserSignin",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -15430,6 +17470,128 @@
           },
           "opcion": "Disable_Windows_Suggestions",
           "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c08a694b77a1d320",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AlternateErrorPagesEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "AlternateErrorPagesEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/AlternateErrorPagesEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 11023,
+            "hasta": 11026
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9,
+            "hasta": 9
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 371,
+            "hasta": 377
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
           "spdx": "MIT"
         }
       ],
@@ -16458,6 +18620,179 @@
               "minimo": 22000
             }
           ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-cb4b0ccc6316644c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UserFeedbackAllowed",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "UserFeedbackAllowed",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/UserFeedbackAllowed",
+          "respalda": "cambio",
+          "version": "bad5d510d6c89974a30e53029e162d63c894b1ea"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 452,
+            "hasta": 455
+          },
+          "opcion": "UserFeedbackAllowed",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1868,
+            "hasta": 1868
+          },
+          "opcion": "DisableEdgeTelemetry",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9423,
+            "hasta": 9426
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10,
+            "hasta": 10
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 357,
+            "hasta": 363
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "xd-AntiSpy/Settings/Edge/UserFeedback.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "22496d690ff336d443ac598bb3872ca250548cc7",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 32,
+            "hasta": 32
+          },
+          "opcion": "UserFeedback",
+          "proyecto": "xd-antispy",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
         },
         "ediciones": {
           "evidencia": {
@@ -20206,6 +22541,233 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ec8d5a093fc58272",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ShowRecommendationsEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "ShowRecommendationsEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ShowRecommendationsEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10207,
+            "hasta": 10210
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 11,
+            "hasta": 11
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 343,
+            "hasta": 349
+          },
+          "opcion": "WPFTweaksEdgeDebloat",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ecd119d46d39fe23",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NewTabPageHideDefaultTopSites",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "NewTabPageHideDefaultTopSites",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/NewTabPageHideDefaultTopSites",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 352,
+            "hasta": 355
+          },
+          "opcion": "NewTabPageHideDefaultTopSites",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -20528,6 +23090,128 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-f0194648259788a8",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SpotlightExperiencesAndRecommendationsEnabled",
+        "ruta": "Software\\Policies\\Microsoft\\Edge",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "SpotlightExperiencesAndRecommendationsEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/SpotlightExperiencesAndRecommendationsEnabled",
+          "respalda": "cambio",
+          "version": "37fde525e6f9eaa4bc6d3a200439d4c954538d39"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1881,
+            "hasta": 1881
+          },
+          "opcion": "DisableEdgeTelemetry",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 10172,
+            "hasta": 10175
+          },
+          "opcion": "SetEdgePolicyViaRegistry",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Edge_Ads_And_Suggestions.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 17,
+            "hasta": 17
+          },
+          "opcion": "Disable_Edge_Ads_And_Suggestions",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "establecer_valor",

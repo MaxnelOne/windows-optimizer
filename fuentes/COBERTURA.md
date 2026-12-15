@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 166 |
-| Sobre valores de registro distintos | 165 |
-| En HKCU / HKLM | 91 / 75 |
-| Respaldados por 2 o más proyectos | 143 |
+| Átomos | 188 |
+| Sobre valores de registro distintos | 187 |
+| En HKCU / HKLM | 91 / 97 |
+| Respaldados por 2 o más proyectos | 165 |
 | Respaldados por 1 proyecto y Microsoft | 23 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 90 (54 %) |
-| Microsoft documenta la función, no este cambio exacto | 13 (7 %) |
-| Sin documentación de Microsoft | 63 (37 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `dddccba4cb6a76999edd28631e136618a7563c4a0cf8d318063e5cab17a0b814` |
+| Microsoft documenta el cambio exacto (RF-14) | 112 (59 %) |
+| Microsoft documenta la función, no este cambio exacto | 13 (6 %) |
+| Sin documentación de Microsoft | 63 (33 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `9091ce8782f012f4f83fcd2f3762dd57603abaca223575ca68a9935315232894` |
 
 ## Por fuente (regla R14)
 
@@ -26,18 +26,18 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
 | atlas | 416 | 97 | 97 |
-| bloatynosy | 176 | 58 | 59 |
+| bloatynosy | 176 | 69 | 70 |
 | debloat-windows-10 | 162 | 12 | 12 |
-| optimizer | 312 | 77 | 77 |
-| privacy-sexy | 590 | 56 | 56 |
+| optimizer | 312 | 82 | 82 |
+| privacy-sexy | 590 | 71 | 71 |
 | revi-playbook | 552 | 97 | 97 |
 | sophia | 111 | 32 | 32 |
 | thisiswin11 | 61 | 32 | 32 |
-| tiny11builder | 55 | 16 | 16 |
-| win11debloat | 248 | 61 | 62 |
+| tiny11builder | 55 | 17 | 17 |
+| win11debloat | 248 | 77 | 78 |
 | windows10debloater | 35 | 8 | 8 |
-| winutil | 117 | 28 | 29 |
-| xd-antispy | 50 | 21 | 21 |
+| winutil | 117 | 39 | 40 |
+| xd-antispy | 50 | 28 | 28 |
 
 ## Átomos
 
@@ -149,6 +149,28 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-937e653bc751f875` | Desactivar los widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `AllowNewsAndInterests` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-a3720f5c1e8fb55c` | Desactivar el tablero de widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsBoard` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsOnLockScreen` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-c08a694b77a1d320` | Páginas de error sin sugerencias | `HKLM\Software\Policies\Microsoft\Edge` → `AlternateErrorPagesEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-bacd71256230b7ca` | No iniciar sesión en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `BrowserSignin` | REG_DWORD `0` | 2 | cambio | medio |
+| `reg-24b63152d0a9bb20` | Pedir a los sitios que no te rastreen | `HKLM\Software\Policies\Microsoft\Edge` → `ConfigureDoNotTrack` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-5820a5a19430ab11` | Que no pida ser tu navegador ni usar Bing | `HKLM\Software\Policies\Microsoft\Edge` → `DefaultBrowserSettingsCampaignEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-33a297871ee557d8` | Que Edge no mande datos de diagnóstico | `HKLM\Software\Policies\Microsoft\Edge` → `DiagnosticData` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-305a16bce13d8f8f` | Buscar en el historial sin IA | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeHistoryAISearchEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-0b79a2da678dc1bb` | Edge sin asistente de compras | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeShoppingAssistantEnabled` | REG_DWORD `0` | 5 | cambio | bajo |
+| `reg-2104225d2e3c8ebe` | Que Edge no baje un modelo de IA | `HKLM\Software\Policies\Microsoft\Edge` → `GenAILocalFoundationalModelSettings` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-947ff1263935973d` | Edge sin pantalla de bienvenida | `HKLM\Software\Policies\Microsoft\Edge` → `HideFirstRunExperience` | REG_DWORD `1` | 4 | cambio | bajo |
+| `reg-46c475ffa1901003` | Edge sin barra lateral | `HKLM\Software\Policies\Microsoft\Edge` → `HubsSidebarEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-227104343ee67024` | Que Edge no ofrezca importar datos de Chrome | `HKLM\Software\Policies\Microsoft\Edge` → `ImportOnEachLaunch` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-8f9239c515563d5d` | Edge sin promoción de versiones de prueba | `HKLM\Software\Policies\Microsoft\Edge` → `MicrosoftEdgeInsiderPromotionEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-90072c5be9d7f3f9` | Nueva pestaña sin Copilot | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageBingChatEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-ecd119d46d39fe23` | Nueva pestaña sin sitios puestos por Edge | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageHideDefaultTopSites` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-273323ed2573af2a` | Nueva pestaña sin accesos rápidos | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageQuickLinksEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-b50bc30a3c68fb3b` | Que no usen tu navegación para personalizar anuncios | `HKLM\Software\Policies\Microsoft\Edge` → `PersonalizationReportingEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-0901fda4acb7a927` | PDF sin publicidad de Acrobat | `HKLM\Software\Policies\Microsoft\Edge` → `ShowAcrobatSubscriptionButton` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-0b594c57c1d8161f` | Edge sin Microsoft Rewards | `HKLM\Software\Policies\Microsoft\Edge` → `ShowMicrosoftRewards` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-ec8d5a093fc58272` | Edge sin recomendaciones de funciones | `HKLM\Software\Policies\Microsoft\Edge` → `ShowRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-f0194648259788a8` | Edge sin consejos de servicios de Microsoft | `HKLM\Software\Policies\Microsoft\Edge` → `SpotlightExperiencesAndRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `HKLM\Software\Policies\Microsoft\Edge` → `StartupBoostEnabled` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `HKLM\Software\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | REG_DWORD `0` | 6 | cambio | bajo |
 | `reg-2a69c174a747bd9f` | No bajar modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-88bf6bb65a71203b` | Fuera del programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
@@ -212,19 +234,20 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 ## Excluidos (P-24)
 
-Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos, Menú Inicio, Barra de tareas, Sincronización y cuenta, Permisos de las aplicaciones, Voz y escritura, Microsoft Defender y seguridad de Windows. Cada valor de esos grupos está en el
+Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría, Explorador de archivos, Menú Inicio, Barra de tareas, Sincronización y cuenta, Permisos de las aplicaciones, Voz y escritura, Microsoft Defender y seguridad de Windows, Edge. Cada valor de esos grupos está en el
 catálogo o en esta sección.
 
 | Motivo | Valores |
 |---|--:|
-| Una sola fuente, sin el cambio exacto en Microsoft | 255 |
+| Una sola fuente, sin el cambio exacto en Microsoft | 319 |
 | Toca una protección de Windows y no consta que la mejore (P-31) | 148 |
-| Windows 11 lo ignora | 36 |
-| Repetido | 34 |
-| Las fuentes se contradicen | 18 |
+| Windows 11 lo ignora | 48 |
+| Repetido | 35 |
+| Las fuentes se contradicen | 19 |
 | Otra edición de Windows | 17 |
 | Sin efecto propio | 15 |
-| Debilita la seguridad (P-31) | 4 |
+| Solo con cuenta de trabajo o equipo administrado | 6 |
+| Debilita la seguridad (P-31) | 5 |
 | No se sabe qué hace | 4 |
 | Duda sobre la seguridad (P-31) | 2 |
 | Se decide en otra tanda | 2 |
@@ -239,6 +262,8 @@ catálogo o en esta sección.
 | `HKCU\Environment` → `OneDrive` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Clipboard` → `CloudClipboardAutomaticUpload` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Clipboard` → `EnableClipboardHistory` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\Software\Microsoft\Edge\SmartScreenEnabled` → `` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Edge\SmartScreenPuaEnabled` → `` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\GameBar` → `AllowAutoGameMode` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) | Sin efecto propio: Nombre anterior del Modo de juego: el que documenta Microsoft es AutoGameModeEnabled. |
 | `HKCU\SOFTWARE\Microsoft\GameBar` → `GamePanelStartupTipIndex` | `REG_DWORD 3` (1); `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Input\Settings` → `EnableHwkbAutocorrection` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -376,6 +401,11 @@ catálogo o en esta sección.
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowFrequentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `ShowRecentList` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\Shell\Copilot\BingChat` → `IsUserEligible` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Policies\Microsoft\Edge` → `HubsSidebarEnabled` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKCU\SOFTWARE\Policies\Microsoft\Edge` → `MetricsReportingEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Policies\Microsoft\Edge` → `PersonalizationReportingEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Policies\Microsoft\Edge` → `SpotlightExperiencesAndRecommendationsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\SOFTWARE\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\SOFTWARE\Policies\Microsoft\InputPersonalization` → `AllowInputPersonalization` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `ConfigureWindowsSpotlight` | `REG_DWORD 2` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
@@ -387,6 +417,9 @@ catálogo o en esta sección.
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightWindowsWelcomeExperience` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `IncludeEnterpriseSpotlight` | `REG_DWORD 0` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKCU\Software\Policies\Microsoft\Windows\EdgeUI` → `DisableMFUTracking` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 8 y 8.1. |
+| `HKCU\Software\Policies\Microsoft\Windows\EdgeUI` → `DisableRecentApps` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 8 y 8.1. |
+| `HKCU\Software\Policies\Microsoft\Windows\EdgeUI` → `TurnOffBackstack` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 8 y 8.1. |
 | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HidePeopleBar` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene. |
 | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `HideSCAMeetNow` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -405,6 +438,7 @@ catálogo o en esta sección.
 | `HKCU\System\GameConfigStore` → `Win32_AutoGameModeDefaultProfile` | `REG_BINARY 0100010000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\System\GameConfigStore` → `Win32_GameModeRelatedProcesses` | `REG_BINARY 0100000000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Clipboard` → `EnableClipboardHistory` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\EdgeUpdate` → `DoNotUpdateToEdgeWithChromium` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
 | `HKLM\SOFTWARE\Microsoft\Input\Settings` → `EnableHwkbAutocorrection` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Input\Settings` → `EnableHwkbTextPrediction` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Input\Settings` → `InsightsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -557,6 +591,78 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\AppHVSI` → `AllowAppHVSI_ProviderSet` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\AppHVSI` → `AuditApplicationGuard` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\AppV\CEIP` → `CEIPEnable` | `REG_DWORD 0` (2) | Otra edición de Windows: App-V es solo de Enterprise y Education. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AddressBarMicrosoftSearchInBingProviderEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AIGenThemesEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AllowGamesMenu` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AutofillAddressEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AutofillCreditCardEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `BingAdsSuppression` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `BlockThirdPartyCookies` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `BuiltInAIAPIsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `ComposeInlineEnabled` | `REG_DWORD 0` (3) | Solo con cuenta de trabajo o equipo administrado: La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio. |
+| `HKLM\Software\Policies\Microsoft\Edge` → `CopilotCDPPageContext` | `REG_DWORD 0` (3) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\Software\Policies\Microsoft\Edge` → `CopilotPageContext` | `REG_DWORD 0` (3) | Solo con cuenta de trabajo o equipo administrado: La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio. |
+| `HKLM\Software\Policies\Microsoft\Edge` → `DefaultBrowserSettingEnabled` | `REG_DWORD 0` (3) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `DiscoverPageContextEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `Edge3PSerpTelemetryEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `EdgeAssetDeliveryServiceEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `EdgeCollectionsEnabled` | `REG_DWORD 0` (4) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `EdgeDiscoverEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `EdgeEnhanceImagesEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `EdgeEntraCopilotPageContext` | `REG_DWORD 0` (2) | Solo con cuenta de trabajo o equipo administrado: La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `EdgeFollowEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `ExperimentationAndConfigurationServiceControl` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `ExtensionManifestV2Availability` | `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `FamilySafetySettingsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `GamerModeEnabled` | `REG_DWORD 0` (2) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `InAppSupportEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `MetricsReportingEnabled` | `REG_DWORD 0` (2) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\Software\Policies\Microsoft\Edge` → `Microsoft365CopilotChatIconEnabled` | `REG_DWORD 0` (2) | Solo con cuenta de trabajo o equipo administrado: La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `NewSmartScreenLibraryEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `NewTabPageAllowedBackgroundTypes` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `NewTabPageContentEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `PreventSmartScreenPromptOverride` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `PreventSmartScreenPromptOverrideForFiles` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `PromotionalTabsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `RelatedMatchesCloudServiceEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `ResolveNavigationErrorsUseWebService` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SearchbarAllowed` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SearchbarIsEnabledOnStartup` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SearchSuggestEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SendSiteInfoToImproveServices` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `ShareBrowsingHistoryWithCopilotSearchAllowed` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SignInCtaOnNtpEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SiteSafetyServicesEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SmartScreenDnsRequestsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `SmartScreenEnabled` | `REG_DWORD 0` (1) | Debilita la seguridad (P-31): Apaga SmartScreen, que avisa de sitios y descargas peligrosos. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SmartScreenForTrustedDownloadsEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `SmartScreenPuaEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `StandaloneHubsSidebarEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `TabServicesEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `TrackingPrevention` | `REG_DWORD 3` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Edge` → `WalletDonationEnabled` | `REG_DWORD 0` (2) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\Software\Policies\Microsoft\Edge` → `WebWidgetAllowed` | `REG_DWORD 0` (3) | Windows 11 lo ignora: Es de una función que Edge ya no tiene, o Microsoft dice que la directiva dejó de regir o solo rige en Windows 7. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `WebWidgetIsEnabledOnStartup` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist` → `1` | `REG_SZ ofefcgjbeghpigppfmkologfjadafddi` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `AutoUpdateCheckPeriodMinutes` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `CreateDesktopShortcutDefault` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `DoNotUpdateToEdgeWithChromium` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\EdgeUpdate` → `InstallDefault` | `REG_DWORD 0` (2) | Solo con cuenta de trabajo o equipo administrado: La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio. |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Install{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Install{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\EdgeUpdate` → `Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}` | `REG_DWORD 0` (2) | Solo con cuenta de trabajo o equipo administrado: La documentación de Edge dice que solo rige con una cuenta de trabajo o escuela, o en equipos unidos a un dominio. |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Install{65C35B14-6C1D-4122-AC46-7148CC9D6497}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Install{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `UpdateDefault` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `UpdatesSuppressedDurationMin` | `REG_DWORD 1440` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `UpdatesSuppressedStartHour` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `UpdatesSuppressedStartMin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{65C35B14-6C1D-4122-AC46-7148CC9D6497}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{F3C4FE00-EFD5-403B-9569-398A20F1BA4A}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\InputPersonalization` → `AllowInputPersonalization` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
@@ -698,6 +804,8 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `HVCIMATRequired` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `HypervisorEnforcedCodeIntegrity` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `RequirePlatformSecurityFeatures` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\EdgeUI` → `AllowEdgeSwipe` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\EdgeUI` → `DisableHelpSticker` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 8 y 8.1. |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPins` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Necesita además la lista de aplicaciones a anclar, que depende de cada persona. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPinsJSON` | `REG_EXPAND_SZ %SystemRoot%\AtlasModu…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
@@ -769,11 +877,11 @@ catálogo o en esta sección.
 | `HKLM\System\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger` → `Start` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\SQMLogger` → `Start` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 
-Quedan 611 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 155 están en dos o más fuentes.
+Quedan 504 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 116 están en dos o más fuentes.
 
 ## Comparación del dato entre fuentes
 
-De los valores publicados, en 34 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
+De los valores publicados, en 35 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
 | Valor | Datos |
 |---|---|
@@ -804,6 +912,7 @@ De los valores publicados, en 34 las fuentes ponen más de un dato. Entre parén
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `systemuseslighttheme` | `REG_DWORD 0` (5); `REG_DWORD 1` (1) |
 | `HKCU\system\gameconfigstore` → `gamedvr_enabled` | `REG_DWORD 0` (10); `REG_DWORD 1` (1) |
 | `HKLM\software\microsoft\windows\currentversion\policies\explorer` → `settingspagevisibility` | `REG_SZ hide:home` (2); `REG_SZ hide:aicomponents` (1) |
+| `HKLM\software\policies\microsoft\edge` → `newtabpagehidedefaulttopsites` | `REG_DWORD 0` (2); `REG_DWORD 1` (2) |
 | `HKLM\software\policies\microsoft\windows\datacollection` → `allowtelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
 | `HKLM\software\policies\microsoft\windows\explorer` → `hiderecommendedsection` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) |
 | `HKLM\software\policies\microsoft\windows\explorer` → `showorhidemostusedapps` | `REG_DWORD 2` (3); `REG_DWORD 1` (1) |
