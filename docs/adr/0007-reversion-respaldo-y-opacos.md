@@ -113,11 +113,13 @@ revertirla otra vez da `revertido` sin escribir.
   pueden revertir después. El `estado` del respaldo no cambia.
 - Un corte no cambia el `estado` del respaldo: se vuelve a revertir. La reserva que quede se borra al abrir.
 
-**Qué se hace al abrir** con cada carpeta de la raíz, una vez tomado el mutex. Un archivo está:
+**Qué se hace al abrir** con cada carpeta de la raíz, una vez tomado el mutex. **Qué archivos hay se decide
+listando la carpeta**: `File.Exists` y `Test-Path` también dicen que no cuando falta permiso. Si no se puede listar, se
+saltea con aviso y no se borra nada. Un archivo de la lista está:
 - **entero**: se leyó, es un JSON completo, cumple el esquema y es de la misma MAYOR;
-- **cortado**: se leyó hasta el final y no es un JSON completo;
-- **ilegible**: no se pudo leer (permisos, antivirus, error de disco), no cumple el esquema o es de otra MAYOR. Ante
-  la duda, es ilegible. Un `respaldo.json` cortado se trata como ilegible.
+- **cortado**: se leyó hasta el final y no es un JSON completo (también vacío o lleno de ceros);
+- **ilegible**: no se pudo leer (permisos, antivirus, error de disco), o es un JSON completo que no
+  cumple el esquema o es de otra MAYOR. Ante la duda, es ilegible. Un `respaldo.json` cortado se trata como ilegible.
 
 | `respaldo.json` | Qué significa | Qué se hace |
 |---|---|---|

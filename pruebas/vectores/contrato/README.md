@@ -31,7 +31,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `requiere.json` | requiere | `[resultado, requiere]` por entrada | lo único que se pide al terminar |
 | `interrupcion.json` | interrupcion | `[resultado guardado, detección actual]` por entrada | resultado al cerrar |
 | `apertura.json` | apertura | `manifiesto` y `contenido` de los archivos, o la versión de un respaldo | `usar` o `rechazar` |
-| `carpetas.json` | carpeta | qué hay en una carpeta de la raíz al abrir: `respaldo` (`entero` o `ilegible`) y `temporal` (`entero`, `cortado` o `ilegible`); sin el campo, el archivo no está. `estado` del respaldo o, si falta, del temporal; `reserva` y `otros` archivos | la `accion` y qué se `borra` antes de terminar: `cerrar` la sesión, `recuperar_y_cerrar` o `recuperar_y_usar` desde el temporal, `usar`, `saltear` con aviso o `borrar_carpeta` |
+| `carpetas.json` | carpeta | qué hay en una carpeta de la raíz al abrir: `respaldo` (`entero` o `ilegible`) y `temporal` (`entero`, `cortado` o `ilegible`); sin el campo, el archivo no está en la lista de la carpeta. En lugar de cómo está, puede traer `{texto}`: el motor tiene que clasificarlo. `listable: false`: no se pudo listar. `estado` del respaldo o, si falta, del temporal; `reserva` y `otros` archivos | la `accion` y qué se `borra` antes de terminar: `cerrar` la sesión, `recuperar_y_cerrar` o `recuperar_y_usar` desde el temporal, `usar`, `saltear` con aviso o `borrar_carpeta` |
 | `raiz-respaldos.json` | raiz | propiedades de la carpeta encontrada | `crear`, `usar` o `rechazar` |
 
 **Leerlos desde PowerShell.** El nombre `""` es el valor predeterminado de una clave, y `ConvertFrom-Json` no

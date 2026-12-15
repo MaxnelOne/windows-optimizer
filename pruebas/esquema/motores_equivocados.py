@@ -139,9 +139,12 @@ ACLARACIONES = [
     ('punto 7: borra un respaldo entero que no llegó a su nombre', "if c.get('temporal') == 'entero':", 'if False:'),
     ('punto 7: borra una carpeta con archivos ajenos', "if c.get('otros') or c.get('temporal') == 'ilegible'", "if c.get('temporal') == 'ilegible'"),
     ('M-05: borra una carpeta cuyo temporal no se pudo leer', " or c.get('temporal') == 'ilegible'", ''),
+    ('M-05: toma por cortado un JSON completo que no cumple el esquema', "return 'ilegible', None", "return 'cortado', None"),
+    ('M-05: borra una carpeta que no pudo listar', "if c.get('listable') is False:", 'if False:'),
+    ('M-05: toma por ausente un respaldo sin permiso de lectura', "    if 'respaldo' in c:\n", "    if c.get('respaldo', 'ilegible') != 'ilegible':\n"),
     ('M-06: cierra como interrumpido todo lo que recupera', "'recuperar_y_cerrar' if c['estado'] == 'en_curso' else 'recuperar_y_usar'", "'recuperar_y_cerrar'"),
     ('punto 8: solo limpia la reserva de lo que está en curso', "'borra': sobra}", "'borra': sobra if c['estado'] == 'en_curso' else []}"),
-    ('punto 9: limpia una carpeta con un respaldo ilegible', "return {'accion': 'saltear', 'borra': []}", "return {'accion': 'saltear', 'borra': sobra}"),
+    ('punto 9: limpia una carpeta con un respaldo ilegible', "    if 'respaldo' in c:\n        return {'accion': 'saltear', 'borra': []}", "    if 'respaldo' in c:\n        return {'accion': 'saltear', 'borra': sobra}"),
 ]
 
 

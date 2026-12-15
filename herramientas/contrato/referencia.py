@@ -6,6 +6,7 @@ núcleo y el tipo registro. Si un ADR y este archivo se contradicen, es un error
 corrige, no se elige.
 """
 import hashlib
+import json
 
 if __package__ in (None, ''):
     from contrato import canonico, crudo, idatomo, semantica
@@ -338,11 +339,30 @@ def revertir_varias(entradas, orden, reg, falla=None, cancela=None):
     return list(intentos.values())
 
 
-def abrir_carpeta(c):
+def leer_archivo(x, esquemas):
+    """(cómo está, estado) de un respaldo.json o su temporal, a partir de su texto."""
+    try:
+        doc = json.loads(x['texto'])
+    except ValueError:
+        return 'cortado', None
+    if esquemas.validar('respaldo', doc):  # incluye lo que no es un objeto y otra MAYOR
+        return 'ilegible', None
+    return 'entero', doc['estado']
+
+
+def abrir_carpeta(c, esquemas):
     """Qué hacer al abrir con una carpeta de la raíz (ADR 0007). c: respaldo = 'entero' o
     'ilegible'; temporal = 'entero', 'cortado' (se leyó y no es un JSON completo) o 'ilegible'; sin el
     campo, el archivo no está. estado: el del respaldo entero o, si falta, el del temporal entero.
-    reserva y otros (archivos que no son del programa), si los hay. Devuelve la acción y los archivos que se borran."""
+    En vez de cómo está, un archivo puede traer {texto}, que se clasifica acá. listable: false si no se pudo
+    listar la carpeta. reserva y otros (archivos que no son del programa), si los hay. Devuelve la acción y los archivos que se borran."""
+    if c.get('listable') is False:
+        return {'accion': 'saltear', 'borra': []}
+    c = dict(c)
+    for k in ('temporal', 'respaldo'):
+        if isinstance(c.get(k), dict):
+            c[k], estado = leer_archivo(c[k], esquemas)
+            c['estado'] = estado or c.get('estado')
     sobra = (['respaldo.json.tmp'] if 'temporal' in c else []) + (['reserva.bin'] if c.get('reserva') else [])
     if c.get('respaldo') == 'entero':
         return {'accion': 'cerrar' if c['estado'] == 'en_curso' else 'usar', 'borra': sobra}

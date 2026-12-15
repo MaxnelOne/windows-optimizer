@@ -143,7 +143,7 @@ def _raiz(c, atomos, doc, esq):
 
 
 def _carpeta(c, atomos, doc, esq):
-    return ref.abrir_carpeta(c['carpeta']), c['espera']
+    return ref.abrir_carpeta(c['carpeta'], esq), c['espera']
 
 
 TEMAS = {'carpeta': _carpeta, 'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,

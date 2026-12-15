@@ -203,6 +203,115 @@
         ]
       },
       "hallazgo": "T-010/M-06"
+    },
+    {
+      "carpeta": {
+        "listable": false
+      },
+      "caso": "no-se-pudo-listar-la-carpeta",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": {
+          "texto": "{\"formato\":\"respaldo\",\"version_esquema\":\"1.0.0\"}"
+        }
+      },
+      "caso": "temporal-json-completo-que-no-cumple-el-esquema",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": {
+          "texto": "{\"formato\":\"respaldo\",\"version_esquema\":\"2.0.0\"}"
+        }
+      },
+      "caso": "temporal-json-completo-de-otra-mayor",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "temporal": {
+          "texto": "null"
+        }
+      },
+      "caso": "temporal-json-completo-que-no-es-un-objeto",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": {
+          "texto": "{\"formato\":\"respaldo\",\"version_esq"
+        }
+      },
+      "caso": "temporal-con-el-json-cortado",
+      "espera": {
+        "accion": "borrar_carpeta",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": {
+          "texto": ""
+        }
+      },
+      "caso": "temporal-de-cero-bytes",
+      "espera": {
+        "accion": "borrar_carpeta",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": {
+          "texto": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+        }
+      },
+      "caso": "temporal-lleno-de-ceros",
+      "espera": {
+        "accion": "borrar_carpeta",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "estado": "en_curso",
+        "respaldo": {
+          "texto": "{\"formato\":\"resp"
+        },
+        "temporal": "entero"
+      },
+      "caso": "respaldo-con-el-json-cortado-y-temporal-entero",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
     }
   ],
   "formato": "vectores-contrato",
