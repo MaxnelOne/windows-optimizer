@@ -22,8 +22,9 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-005 | Lock de fuentes (`fuentes/fuentes.lock.json`) y clonado reproducible de los 14 repos | A | T-004 | pendiente | 14/14 con URL y SHA; el script clona exactamente esos commits; dos corridas, mismo resultado |
 | T-006 | Extracción de átomos de registro HKCU de 2–3 fuentes, con textos `es` | A | T-005 | pendiente | 10–30 átomos; 0 inválidos; cobertura por fuente informada; porcentaje con respaldo de Microsoft informado (RF-14); dos corridas con el mismo hash |
 | T-007 | Vectores compartidos para los átomos de T-006 | A | T-006 | pendiente | ≥1 vector por átomo y por regla de filtrado (edición, build, alcance) |
-| T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004 (puede empezar con ejemplos del esquema) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde |
-| T-009 | Laboratorio mínimo (Sandbox o VM Pro) y prueba de punta a punta | D | T-006, T-008 | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
+| T-009a | Laboratorio mínimo: VM descartable que arranca, corre un script, devuelve resultados y se destruye con un solo comando; control que impide correr pruebas de escritura fuera de la VM (P-14) | D | T-004 | pendiente | Dos corridas seguidas desde cero con el mismo resultado; la prueba de escritura se niega a correr en la PC del usuario |
+| T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004, T-009a (puede empezar con ejemplos del esquema y estado simulado) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde, con las pruebas que escriben corridas solo en la VM |
+| T-009 | Prueba de punta a punta en la VM del laboratorio | D | T-006, T-008, T-009a | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
 | T-010 | Revisión cruzada de la rebanada 1 | R | T-006…T-009 | pendiente | Informe en `docs/revisiones/T-010.md`; 0 hallazgos bloqueantes |
 
 ## Etapa 2 · Rebanada vertical 2 (se detalla al cerrar la etapa 1)
@@ -54,6 +55,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-10 | Los cambios irreversibles se ocultan por defecto, detrás de un interruptor y con advertencia antes de aplicar. | 2026-12-14 |
 | P-11 | Se podrá aplicar ajustes de usuario al perfil Default (usuarios futuros), como destino extra de sistema, en la etapa 3 o 4. | 2026-12-14 |
 | P-06 | No se pide permiso a nadie. Se toman **hechos** (qué clave, valor, servicio o tarea se cambia), no código. De tiny11builder (sin licencia) solo hechos; sus comandos nunca entran como átomos opacos. | 2026-12-14 |
+| P-14 | Toda prueba que no sea de solo lectura corre en máquinas virtuales, nunca en la PC del usuario. Regla 6 de PLAN. | 2026-12-15 |
 
 ## Decisiones de la orquestadora
 

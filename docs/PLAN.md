@@ -19,13 +19,14 @@ El proyecto se reparte entre sesiones especializadas, como un equipo. Se comunic
 
 Una sesión nunca escribe fuera de sus carpetas. Si necesita un cambio en una carpeta ajena, lo pide en su reporte.
 
-## Las 5 reglas
+## Las 6 reglas
 
 1. **Rebanadas verticales antes que fases horizontales.** No se cataloga todo antes de tener un motor. Cada rebanada lleva un tipo de cambio de punta a punta: catálogo → motor → respaldo → prueba en VM. Así un error de diseño del contrato aparece con 10 átomos, no con 9.000.
 2. **Los consumidores revisan el contrato antes de congelarlo.** Ninguna versión del esquema pasa a "congelada" sin que la revise alguien que lo va a usar desde PowerShell 5.1 y desde C# (`System.Text.Json`).
 3. **Nadie aprueba su propio trabajo.** Cada entrega la revisa otra sesión (R, en solo lectura) contra su criterio de terminado. La orquestadora verifica las métricas. El usuario aprueba la integración.
 4. **El estado vive en `docs/BACKLOG.md`,** no en las conversaciones. Cada tarea tiene id, dueño, dependencias, estado y criterio de terminado medible.
 5. **Tareas cortas.** Una tarea entra en una sesión de trabajo y se puede entregar sola. Si no entra, se parte.
+6. **Lo que escribe en el sistema se prueba solo en máquinas virtuales.** En la PC del usuario las sesiones solo pueden leer el estado y correr pruebas que no modifican Windows (validadores, vectores con estado simulado). Toda prueba que escriba en el registro, servicios, tareas, apps o archivos del sistema, o que pida elevación, corre en una VM descartable (Windows Sandbox o Hyper-V). Los scripts de esas pruebas comprueban que están en la VM del laboratorio y, si no, se niegan a correr.
 
 ## Git
 
