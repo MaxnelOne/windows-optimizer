@@ -39,8 +39,8 @@ edites.
 - JSON UTF-8 sin BOM, LF, solo enteros. Archivos del catálogo en forma canónica
   (`python -I herramientas/contrato/formatear.py <archivos>`).
 
-- Solo el núcleo y el tipo `registro` van al congelado 1.0.0 (hoy, candidato). Los otros 13 tipos son
-  **provisionales**: pueden cambiar hasta su rebanada y no se publican (ADR 0008).
+- Solo el núcleo y el tipo `registro`, sin `eliminar_clave`, están congelados en 1.0.0. Esa acción y los otros
+  13 tipos son **provisionales**: pueden cambiar hasta su rebanada y no se publican (ADR 0008).
 - Si cambiás un archivo de `catalogo/` que lista el manifiesto (también `ui.json`), regeneralo:
   `python -I herramientas/contrato/manifiesto.py` (ADR 0012).
 - Los motores se prueban con `pruebas/vectores/contrato/` (formato en su README).
@@ -50,14 +50,14 @@ edites.
   lo abrió antes de elevar, y los cambios de usuario se escriben siempre en `HKU\<SID>`, nunca en la HKCU
   del proceso (ADR 0005).
 - `alcance` dice a quién afecta un cambio; no decide permisos ni qué se muestra (D-07).
-- Los respaldos viven solo en `%ProgramData%\OptimizerRebuild\respaldos\`. Si no se pudo guardar el
-  estado previo, no se aplica (ADR 0007).
+- Los respaldos viven solo en `%ProgramData%\OptimizerRebuild\respaldos\`. Primero se respalda todo el plan y
+  después se cambia; si el respaldo falla, no se cambia nada (ADR 0007 y 0011).
 - Código GPL-3.0-or-later; datos del catálogo CC0-1.0. **No se copia código ni texto de ninguna fuente**,
   solo hechos. La documentación de Microsoft es la fuente preferida (ADR 0010).
 - HoneCtrl está **excluido**: no es fuente ni pista. Solo valen las fuentes `solo_hechos` de
   `docs/licencias/fuentes.json`.
-- Lo irreversible se oculta salvo que la persona active el interruptor; los `comando` van marcados como
-  avanzados (ADR 0006).
+- Lo irreversible se oculta salvo que la persona active el interruptor. Un `comando` que guarda el valor
+  inicial y puede reponerlo es una opción reversible común; si no puede, es irreversible (P-18, ADR 0006).
 
 ## Decisiones
 Toda decisión de diseño va en un ADR: `docs/adr/NNNN-titulo.md` con Contexto, Decisión,

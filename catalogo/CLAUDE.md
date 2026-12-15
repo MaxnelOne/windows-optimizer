@@ -34,10 +34,10 @@ Dueño: sesión A. Las demás sesiones leen esta carpeta y no la modifican.
    Microsoft y marcá `respalda: cambio` solo si el documento dice el objetivo y el valor exactos. Un
    proyecto tiene que estar `solo_hechos` en `docs/licencias/fuentes.json`. HoneCtrl está excluido,
    también como fuente secundaria.
-9. `comando` (opaco, "avanzado") es el último recurso: solo cuando el cambio no entra en ningún tipo
+9. `comando` (opaco) es el último recurso: solo cuando el cambio no entra en ningún tipo
    estructurado. Lleva al menos una fuente `codigo_propio`: el código lo escribimos nosotros.
 10. `tipo_dato` solo en `registro / establecer_valor`. Sin nulos: un campo sin dato se omite.
-11. Solo se publican lotes de tipos no provisionales (hoy, `registro`).
+11. Solo se publican lotes sin tipos ni acciones provisionales (hoy, `registro` sin `eliminar_clave`).
 
 ## Para cambiar un esquema
 1. ADR nuevo o actualizado.
