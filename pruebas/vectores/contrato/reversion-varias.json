@@ -319,6 +319,39 @@
         1
       ],
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "cancela": 1,
+      "caso": "cancelar-una-reversion-termina-la-entrada-en-curso",
+      "espera": [
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "resultado": "revertido"
+        }
+      ],
+      "hallazgo": "T-004/6",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     }
   ],
   "formato": "vectores-contrato",

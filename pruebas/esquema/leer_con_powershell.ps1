@@ -102,7 +102,7 @@ $mal = New-Object Collections.Generic.List[string]
 $esquema = Join-Path $raiz 'pruebas\esquema'
 
 # 1. documentos validos y datos reales: se leen y vuelven a salir identicos en forma canonica
-$archivos = @(Get-ChildItem (Join-Path $esquema 'validos') -Recurse -Filter *.json) + @(Get-ChildItem (Join-Path $raiz 'catalogo\datos'), (Join-Path $raiz 'catalogo\i18n') -Recurse -Filter *.json) + @(Get-Item (Join-Path $raiz 'catalogo\manifiesto.json'))
+$archivos = @(Get-ChildItem (Join-Path $esquema 'validos') -Recurse -Filter *.json) + @(Get-ChildItem (Join-Path $raiz 'catalogo\datos'), (Join-Path $raiz 'catalogo\i18n'), (Join-Path $raiz 'catalogo\atomos'), (Join-Path $raiz 'catalogo\agrupacion'), (Join-Path $raiz 'pruebas\vectores\catalogo') -Recurse -Filter *.json) + @(Get-Item (Join-Path $raiz 'catalogo\manifiesto.json'))
 $iguales = 0
 foreach ($f in $archivos) {
     if (((ConvertTo-Canonico (Read-Doc $f.FullName) 2) + "`n") -ceq [IO.File]::ReadAllText($f.FullName, $utf8)) { $iguales++ } else { $mal.Add("no vuelve identico: $($f.Name)") }
@@ -126,6 +126,12 @@ foreach ($x in $atomos) {
         if ($x.atomo.tipo -eq 'registro') { $regTotal++; if ($ok) { $regBien++ } }
     }
     $total++; if ($ok) { $bien++ } else { $mal.Add("id distinto: $($x.origen) $id") }
+}
+
+# ids de los atomos reales del catalogo
+$realTotal = 0; $realBien = 0
+foreach ($f in Get-ChildItem (Join-Path $raiz 'catalogo\atomos') -Filter *.json) {
+    foreach ($a in (Read-Doc $f.FullName).atomos) { $realTotal++; if ((Get-IdAtomo $a) -ceq $a.id) { $realBien++ } else { $mal.Add("id distinto: $($a.id)") } }
 }
 
 # 3. hash de cada archivo del manifiesto y hash total
@@ -188,11 +194,31 @@ foreach ($c in $codificacion) {
     if ($ok) { $codificados++ } else { $mal.Add("codificacion: $($c.caso) $(ConvertTo-Canonico $r)") }
 }
 
+# 5. todos los archivos de vectores se pueden leer. Algunos usan "" como nombre de propiedad (el valor
+# predeterminado de una clave), que ConvertFrom-Json no admite en un PSCustomObject: hay que leerlos como diccionario
+function Read-Diccionario([string]$ruta) {
+    $texto = [IO.File]::ReadAllText($ruta, $utf8)
+    if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('AsHashtable')) { return ConvertFrom-Json $texto -AsHashtable -DateKind String }
+    Add-Type -AssemblyName System.Web.Extensions
+    $lector = New-Object Web.Script.Serialization.JavaScriptSerializer
+    $lector.MaxJsonLength = [int]::MaxValue
+    $lector.RecursionLimit = 200
+    , $lector.DeserializeObject($texto)
+}
+$deVectores = @(Get-ChildItem (Join-Path $raiz 'pruebas\vectores') -Recurse -Filter *.json)
+$leidos = 0; $casos = 0
+foreach ($f in $deVectores) {
+    $n = @((Read-Diccionario $f.FullName)['casos']).Count
+    if ($n -gt 0) { $leidos++; $casos += $n } else { $mal.Add("vectores sin casos: $($f.Name)") }
+}
+
 "PowerShell $($PSVersionTable.PSVersion)"
 "documentos que vuelven identicos: $iguales/$($archivos.Count)"
 "ejemplos de registro leidos con id igual: $regBien/$regTotal"
 "ids iguales en total, con los casos dificiles: $bien/$total"
+"ids de los atomos reales: $realBien/$realTotal"
 "hashes del manifiesto: $hashes/$(@($man.archivos).Count)"
+"archivos de vectores leidos como diccionario: $leidos/$($deVectores.Count), $casos casos"
 "vectores de codificacion: $codificados/$(@($codificacion).Count)"
 $mal
 if ($mal.Count) { 'RESULTADO: FALLA'; exit 1 }

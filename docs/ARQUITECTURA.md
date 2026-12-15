@@ -84,7 +84,8 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `USUARIO_DESTINO_DISTINTO` | opaco de usuario, y el usuario destino no es la cuenta del proceso |
 
 Otras dos situaciones impiden empezar, no pertenecen a ninguna entrada y cada motor las informa con un
-texto `ui.*`: la raíz de respaldos no es segura (ADR 0007) y hay otra sesión abierta.
+texto `ui.*`: la raíz de respaldos no es segura (`ui.bloqueo.carpeta`, ADR 0007) y hay otra sesión abierta
+(`ui.bloqueo.otra_sesion`, o `ui.bloqueo.mutex` si da acceso denegado). Si falta espacio, `ui.bloqueo.espacio`.
 
 ### Trampas de JSON y de registro para los motores
 
@@ -98,7 +99,7 @@ texto `ui.*`: la raíz de respaldos no es segura (ADR 0007) y hay otra sesión a
 | Claves desconocidas | quedan en el objeto: revisarlas (ADR 0008) | se descartan solas: usar `[JsonExtensionData]` en los campos críticos |
 | Enums | cadenas | leer como cadena y comprobar; el conversor lanza una excepción |
 | Fechas | 7.x convierte las cadenas ISO en `DateTime`: usar `-DateKind String` (7.5 o posterior); 5.1 las deja como cadena | leer como cadena |
-| Valores de registro | leer y escribir en crudo (ADR 0004): `RegQueryValueExW` y `RegSetValueExW` con `Add-Type`, en C# 5. En modo de lenguaje restringido `Add-Type` falla: comprobarlo al abrir y avisar | las mismas funciones con `DllImport`; `RegistryKey.GetValue` da `null` en los tipos raros |
+| Valores de registro | leer y escribir en crudo (ADR 0004): `RegQueryValueExW` y `RegSetValueExW` con `Add-Type`, en C# 5. En modo de lenguaje restringido `Add-Type` falla: comprobarlo al abrir y avisar. Al escribir, memoria propia con dos bytes `ff` al final; al borrar claves, `NtDeleteKey` sin seguir enlaces | las mismas funciones con `DllImport` y los mismos cuidados; `RegistryKey.GetValue` da `null` en los tipos raros |
 | Bytes a texto | `New-Object Text.UnicodeEncoding($false, $false, $true)`: falla con UTF-16 inválido. `-eq` compara según el idioma e ignora U+0000: comparar los bytes, o con `[string]::Equals(a, b, 'Ordinal')` | igual; `Encoding.Unicode` lo reemplaza sin avisar |
 
 Después de escribir un respaldo se relee y se compara antes de tocar el sistema.
@@ -153,7 +154,7 @@ documentación de Microsoft es la fuente preferida (RF-14). Las reglas completas
 | `src/powershell/` | **B** | motor PowerShell |
 | `src/csharp/` | **C** | motor/GUI C# |
 | `pruebas/esquema/` | A | ejemplos válidos/inválidos y validador |
-| `pruebas/vectores/` | A | `contrato/`: comportamiento del contrato; desde T-007, los de átomos reales. Comunes a PS y C# |
+| `pruebas/vectores/` | A | `contrato/`: comportamiento del contrato; `catalogo/`: átomos reales, generados con `vectores_catalogo.py`. Comunes a PS y C# |
 | `pruebas/pester/` | B | pruebas propias del motor PS |
 | `pruebas/laboratorio/` | **D** | máquinas/sandbox por edición, resultados de verificación |
 | `docs/revisiones/` | **R** | informes de revisión (R solo lee el resto) |

@@ -64,8 +64,17 @@ real, el 2,2 % de los valores no se puede reponer idéntico con ellas (`docs/rev
 - La vista se abre explícitamente (`RegistryView`), sin depender de si el proceso es de 32 o 64 bits.
 
 Vectores: `codificacion.json`, `deteccion-registro.json` e `ida-y-vuelta-registro.json` en
-`pruebas/vectores/contrato/`. Que `RegSetValueExW` deje exactamente esos bytes se comprueba escribiendo, en
-la máquina virtual (T-009a).
+`pruebas/vectores/contrato/`.
+
+**Tres cuidados con las funciones de Windows**, medidos en la máquina virtual (T-009a, ADR 0015). Ninguna avisa:
+- **Escribir un valor**: `RegSetValueExW` mira los dos bytes que siguen en memoria a los datos. Si el tipo es 1 o
+  2, los datos no terminan en nulo y lo que sigue son ceros, guarda un nulo de más. Se le pasa memoria propia con
+  **dos bytes `ff` después de los datos**, que no se cuentan en el largo. Un `byte[]` de .NET no alcanza.
+- **Borrar una clave**: se abre con `REG_OPTION_OPEN_LINK` y se borra con `NtDeleteKey`, **nivel por nivel**, de
+  la más profunda a la menos profunda. `RegDeleteTreeW`, `RegDeleteKeyExW`, `DeleteSubKeyTree`, `Remove-Item` y
+  `reg delete` borran datos o la clave de **destino** de un enlace. Vale también para las claves vacías que se
+  limpian al revertir.
+- **Rutas de más de 32 niveles**: abrirlas o crearlas de una vez da error 87. Se baja de a tramos.
 
 ### Los otros 13 tipos (provisional)
 Cada fila se cierra en la rebanada de su tipo, con su columna "aplicar" y sus vectores. Las propuestas

@@ -81,7 +81,8 @@ Los diferidos son seguros: el manifiesto no publica tipos provisionales (R-MAN-P
 | N-06 colmena sin cargar | resuelto | siempre falla con `COLMENA_NO_CARGADA` | ADR 0005 |
 
 ### Pendiente de comprobar escribiendo (T-009a, en la máquina virtual)
-Nada de esto está probado: en la PC del usuario solo se lee (P-14).
+En la PC del usuario solo se lee (P-14). **Ya se probó, salvo el corte de luz real, PS 7 y C#: resultados en el ADR
+0015.** La lista queda como se escribió:
 - `RegSetValueExW` deja exactamente el tipo y los bytes pedidos, con los 7 tipos, un tipo desconocido y los
   valores mal formados de `codificacion.json`.
 - El respaldo en crudo que guarda un motor lo repone el otro: PS 5.1, PS 7 y C#.

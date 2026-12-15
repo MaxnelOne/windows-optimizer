@@ -3,7 +3,7 @@
 Casos con entrada y resultado esperado que fijan lo que los ADR 0004 a 0008, 0011 y 0012 dicen en
 prosa. Los comprueba la implementación de referencia (`herramientas/contrato/referencia.py`) cada vez
 que corre `python -I pruebas/esquema/correr.py`, y los motores PowerShell y C# tienen que dar lo mismo.
-Son inventados: no salen del catálogo real. Los de los átomos reales son de T-007.
+Son inventados: no salen del catálogo real. Los de los átomos reales están en `pruebas/vectores/catalogo/`.
 
 ## Formato común
 `{formato, version_esquema, tema, adr, atomos?, casos: [{caso, hallazgo, …, espera}]}`. `atomos` da un
@@ -21,9 +21,9 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `codificacion.json` | codificacion | `crudo`: número de tipo y bytes | su forma legible, que codificada da el mismo `crudo`; `null` si no tiene |
 | `deteccion-registro.json` | deteccion | átomo, registro, usuario destino | estado de detección |
 | `ida-y-vuelta-registro.json` | ida_y_vuelta | átomo, registro; opcional `cambios_externos` entre aplicar y revertir (`borrar` borra la clave), y `confirma` | ver abajo |
-| `reversion-varias.json` | reversion_varias | átomos que se aplican en orden y posiciones que se revierten; opcional `falla_respaldo` | los intentos que quedaron guardados |
-| `sesion.json` | sesion | átomos en el orden del plan; opcionales `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso) | ver abajo |
-| `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres | los bytes necesarios y si alcanza |
+| `reversion-varias.json` | reversion_varias | átomos que se aplican en orden y posiciones que se revierten; opcionales `falla_respaldo` y `cancela` (posición de la entrada en curso) | los intentos que quedaron guardados |
+| `sesion.json` | sesion | átomos en el orden del plan; opcionales `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso, o `preparar` si fue antes del primer cambio) | ver abajo |
+| `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres. Con `operacion: aplicar`, lo que se pide para aplicar (D-15), con `otros` = bytes de los demás respaldos con `claves_restantes`; sin ese campo, la cuenta de una sola operación, que es la de revertir | los bytes necesarios y si alcanza |
 | `reversion-entrada.json` | reversion_entrada | una entrada de respaldo entera, `motor_acciones` y el registro | el intento; `null` si la entrada no se revierte |
 | `deshecho-por-fuera.json` | deshecho | átomo, su `deteccion` y las entradas de todos los respaldos, de la más vieja a la más nueva; `usuario_destino` de una entrada, si es otro | `true` si hay que avisar (RF-10) |
 | `filtro.json`, `compatibilidad.json` | filtro | `entorno`, `opciones`, `detecciones` | motivo por átomo; `null` si se muestra |
@@ -31,7 +31,12 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `requiere.json` | requiere | `[resultado, requiere]` por entrada | lo único que se pide al terminar |
 | `interrupcion.json` | interrupcion | `[resultado guardado, detección actual]` por entrada | resultado al cerrar |
 | `apertura.json` | apertura | `manifiesto` y `contenido` de los archivos, o la versión de un respaldo | `usar` o `rechazar` |
+| `carpetas.json` | carpeta | qué hay en una carpeta de la raíz al abrir: `respaldo` (`entero` o `ilegible`) y `temporal` (`entero`, `cortado` o `ilegible`); sin el campo, el archivo no está en la lista de la carpeta. En lugar de cómo está, puede traer `{texto}`: el motor tiene que clasificarlo. `listable: false`: no se pudo listar. `estado` del respaldo o, si falta, del temporal; `reserva` y `otros` archivos | la `accion` y qué se `borra` antes de terminar: `cerrar` la sesión, `recuperar_y_cerrar` o `recuperar_y_usar` desde el temporal, `usar`, `saltear` con aviso o `borrar_carpeta` |
 | `raiz-respaldos.json` | raiz | propiedades de la carpeta encontrada | `crear`, `usar` o `rechazar` |
+
+**Leerlos desde PowerShell.** El nombre `""` es el valor predeterminado de una clave, y `ConvertFrom-Json` no
+admite una propiedad sin nombre. Hay que leerlos como diccionario: `-AsHashtable` en PowerShell 7 y
+`JavaScriptSerializer` en 5.1. `pruebas/esquema/leer_con_powershell.ps1` lo hace en los dos.
 
 ## Registro simulado
 `registro` es `{clave: {nombre: valor}}`. El valor es `{tipo, datos}`, tal cual lo guarda Windows, o

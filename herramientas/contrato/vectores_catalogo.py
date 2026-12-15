@@ -1,0 +1,245 @@
+"""Genera los vectores de los átomos reales del catálogo: pruebas/vectores/catalogo/ (T-007).
+
+    python -I herramientas/contrato/vectores_catalogo.py                 (los escribe)
+    python -I herramientas/contrato/vectores_catalogo.py --verificar     (no escribe; sale 1 si no están al día)
+
+Lo esperado sale de la tabla de casos de este archivo y NO de la implementación de referencia: si se
+calculara con ella, los vectores no probarían nada. correr.py los comprueba después contra la referencia.
+Cubre las acciones de valor (establecer_valor); con otra acción en el catálogo, falla: hay que ampliarlo.
+"""
+import os
+import sys
+
+if __package__ in (None, ''):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from contrato import canonico, crudo  # noqa: E402
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LOTE = os.path.join(RAIZ, 'catalogo', 'atomos', 'registro.json')
+AGRUPACION = os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json')
+DESTINO = os.path.join(RAIZ, 'pruebas', 'vectores', 'catalogo')
+
+SID = 'S-1-5-21-1111111111-2222222222-3333333333-1001'
+OTRO_SID = 'S-1-5-21-1111111111-2222222222-3333333333-500'  # la cuenta con la que se elevó
+FAMILIAS = ['Home', 'Pro', 'Education', 'Enterprise', 'LTSC', 'IoT', 'Server', 'S', 'SE']
+ENTORNO = {'arquitectura': 'x64', 'build': 26100, 'ubr': 1, 'familia': 'Pro', 'proceso': OTRO_SID, 'usuario_destino': SID,
+           'motor_acciones': {'registro': ['crear_clave', 'eliminar_valor', 'establecer_valor']}}
+
+
+def documento(tema, adr, atomos, casos, **mas):
+    return {'formato': 'vectores-contrato', 'version_esquema': '1.0.0', 'tema': tema, 'adr': adr, 'atomos': atomos,
+            'casos': [{'hallazgo': 'T-007', **c} for c in casos], **mas}
+
+
+def clave(a, sid=SID):
+    return f'HKU\\{sid}\\{a["objetivo"]["ruta"]}'
+
+
+def del_atomo(a):
+    return {'tipo_dato': a['tipo_dato'], 'valor': a['valor']}
+
+
+def otro_dato(a):
+    """Mismo tipo, otro valor."""
+    if a['tipo_dato'] == 'REG_DWORD':
+        return {'tipo_dato': 'REG_DWORD', 'valor': 0 if a['valor'] else 1}
+    if a['tipo_dato'] == 'REG_SZ':
+        return {'tipo_dato': 'REG_SZ', 'valor': a['valor'] + '1'}
+    raise SystemExit(f'{a["id"]}: falta decir cuál es "otro dato" de {a["tipo_dato"]}')
+
+
+def otro_tipo(a):
+    """El mismo número escrito con otro tipo: se lee igual, pero no es lo mismo (P-15)."""
+    if a['tipo_dato'] == 'REG_DWORD':
+        return {'tipo_dato': 'REG_SZ', 'valor': str(a['valor'])}
+    return {'tipo_dato': 'REG_DWORD', 'valor': int(a['valor'])}
+
+
+def previo_con(v):
+    return {'clave_existia': True, 'valor_existia': True, 'crudo': crudo.codificar(v['tipo_dato'], v['valor']), **v}
+
+
+def deteccion(atomos):
+    casos = []
+    for i, a in atomos.items():
+        k, n = clave(a), a['objetivo']['nombre']
+        for estado, registro, espera in [
+                ('aplicado', {k: {n: del_atomo(a)}}, 'aplicado'),
+                ('otro-dato', {k: {n: otro_dato(a)}}, 'no_aplicado'),
+                ('otro-tipo', {k: {n: otro_tipo(a)}}, 'no_aplicado'),
+                ('valor-ausente', {k: {}}, 'no_aplicado'),
+                ('clave-ausente', {f'HKU\\{SID}': {}}, 'no_aplicado'),
+                ('aplicado-solo-en-la-otra-cuenta', {f'HKU\\{SID}': {}, clave(a, OTRO_SID): {n: del_atomo(a)}}, 'no_aplicado')]:
+            casos.append({'caso': f'{i}-{estado}', 'atomo': i, 'usuario_destino': SID, 'registro': registro, 'espera': espera})
+    return documento('deteccion', '0004', atomos, casos)
+
+
+def ida_y_vuelta(atomos):
+    """Aplicar deja el valor; revertir deja el registro igual que al empezar (por eso falta registro_final)."""
+    casos = []
+    for i, a in atomos.items():
+        k, n = clave(a), a['objetivo']['nombre']
+        puesto = {k: {n: del_atomo(a)}}
+        for estado, registro, previo in [
+                ('otro-dato', {k: {n: otro_dato(a)}}, previo_con(otro_dato(a))),
+                ('otro-tipo', {k: {n: otro_tipo(a)}}, previo_con(otro_tipo(a))),
+                ('valor-ausente', {k: {}}, {'clave_existia': True, 'valor_existia': False}),
+                ('clave-ausente', {f'HKU\\{SID}': {}}, {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False})]:
+            casos.append({'caso': f'{i}-{estado}', 'atomo': i, 'usuario_destino': SID, 'registro': registro,
+                          'espera': {'resultado': 'aplicado', 'estado_previo': previo, 'registro_aplicado': puesto, 'reversion': {'resultado': 'revertido'}}})
+        casos.append({'caso': f'{i}-ya-aplicado', 'atomo': i, 'usuario_destino': SID, 'registro': puesto,
+                      'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': previo_con(del_atomo(a))}})
+    return documento('ida_y_vuelta', '0007', atomos, casos)
+
+
+def sesion(atomos):
+    """Todo el catálogo en un solo plan, sin el segundo átomo de cada par en conflicto."""
+    aplica = []
+    for i in atomos:
+        if not set(atomos[i]['relaciones']['conflictos']) & set(aplica):
+            aplica.append(i)
+    puesto, cambiado = {}, {}
+    for i in aplica:
+        a = atomos[i]
+        puesto.setdefault(clave(a), {})[a['objetivo']['nombre']] = del_atomo(a)
+        cambiado.setdefault(clave(a), {})[a['objetivo']['nombre']] = otro_dato(a)
+    nada = {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False}
+    casos = [{'caso': c, 'aplica': aplica, 'usuario_destino': SID, 'registro': registro,
+              'espera': {'estado': 'completo', 'entradas': [{'resultado': 'aplicado', 'estado_previo': previo(atomos[i])} for i in aplica],
+                         'intentos': [{'resultado': 'revertido'}] * len(aplica), 'registro_aplicado': puesto}}
+             for c, registro, previo in [('todo-el-catalogo-sobre-otros-valores', cambiado, lambda a: previo_con(otro_dato(a))),
+                                         ('todo-el-catalogo-sobre-un-perfil-vacio', {f'HKU\\{SID}': {}}, lambda a: nada)]]
+    return documento('sesion', '0007', atomos, casos)
+
+
+def lo_permite(rangos, build, ubr):
+    """Escrito aparte de la referencia, a partir del ADR 0006."""
+    if rangos is None:
+        return True
+    for r in rangos:
+        if 'familias' in r:
+            raise SystemExit('rangos con familias: falta generar sus casos')
+        if r['minimo'] < build <= r.get('maximo', build) or (build == r['minimo'] and ubr >= r.get('ubr_minimo', 0)):
+            return True
+    return False
+
+
+def filtro(atomos):
+    """Los dos lados de cada límite de build que usa el catálogo; todas las ediciones y arquitecturas; y alcance."""
+    for a in atomos.values():
+        if a['requisitos']['ediciones']['incluye'] != ['*'] or a['requisitos']['arquitecturas']['incluye'] != ['*'] or a['alcance'] != 'usuario':
+            raise SystemExit(f'{a["id"]}: pide edición, arquitectura o alcance de sistema: falta generar sus casos')
+    puntos = {(19045, 6000), (26100, 1)}
+    for a in atomos.values():
+        for r in a['requisitos']['build'].get('rangos', []):
+            u = r.get('ubr_minimo', 0)
+            puntos |= {(r['minimo'] - 1, 9999), (r['minimo'], u), (r['minimo'] + 1, 0)}
+            if u:
+                puntos.add((r['minimo'], u - 1))
+            if 'maximo' in r:
+                puntos |= {(r['maximo'], max(u, 9999)), (r['maximo'] + 1, 0)}
+
+    def caso(nombre, espera, **cambios):
+        e = {k: v for k, v in {**ENTORNO, **cambios}.items() if v is not None}
+        return {'caso': nombre, 'entorno': e, 'opciones': {}, 'detecciones': {}, 'espera': {i: espera(a) for i, a in atomos.items()}}
+
+    def por_build(build, ubr):
+        return lambda a: None if lo_permite(a['requisitos']['build'].get('rangos'), build, ubr) else 'BUILD'
+
+    casos = [caso(f'build-{b}-{u}', por_build(b, u), build=b, ubr=u) for b, u in sorted(puntos)]
+    casos += [caso(f'edicion-{canonico.minus_ascii(f)}', lambda a: None, familia=f) for f in FAMILIAS]
+    casos += [caso('edicion-desconocida', lambda a: None, familia=None),
+              caso('arquitectura-arm64', lambda a: None, arquitectura='arm64'),
+              caso('elevado-con-la-misma-cuenta', lambda a: None, proceso=SID),
+              caso('sin-usuario-destino', lambda a: 'USUARIO_DESTINO', usuario_destino=None),
+              caso('sin-usuario-destino-y-build-viejo', lambda a: por_build(19045, 6000)(a) or 'USUARIO_DESTINO', usuario_destino=None, build=19045, ubr=6000),
+              caso('motor-sin-establecer-valor', lambda a: 'MOTOR', motor_acciones={'registro': ['crear_clave', 'eliminar_valor']})]
+    return documento('filtro', '0006', atomos, casos)
+
+
+def plan(atomos):
+    """De las características elegidas al plan, con la agrupación real (ADR 0011)."""
+    doc = canonico.leer(AGRUPACION)[0]
+    if any(a['relaciones']['depende_de'] for a in atomos.values()) or any(c['aplicacion'] != 'todos_o_ninguno' for c in doc['caracteristicas']):
+        raise SystemExit('hay dependencias o los_compatibles: falta generar sus casos')
+    tema = {t['id']: (t['orden'], t['id']) for t in doc['temas']}
+    en_orden = sorted(doc['caracteristicas'], key=lambda c: (tema[c['tema']], c['id']))
+    todas = [c['id'] for c in en_orden]
+    choques = {tuple(sorted((c['id'], d['id']))) for c in en_orden for d in en_orden for x in c['atomos'] for y in d['atomos']
+               if y in atomos[x]['relaciones']['conflictos']}
+
+    def espera(elegidas, build, ubr):
+        """Las características visibles, por tema e id; adentro, en su orden. Cada átomo, la primera vez."""
+        orden = []
+        for c in en_orden:
+            if c['id'] in elegidas and all(lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr) for x in c['atomos']):
+                orden += [x for x in c['atomos'] if x not in orden]
+        pares = sorted({tuple(sorted((x, y))) for x in orden for y in atomos[x]['relaciones']['conflictos'] if y in orden})
+        return {'conflictos': [list(p) for p in pares]} if pares else {'orden': orden, 'arrastrados': []}
+
+    casos = []
+
+    def caso(nombre, seleccion, build=26100, ubr=1):
+        casos.append({'caso': nombre, 'seleccion': seleccion, 'entorno': {**ENTORNO, 'build': build, 'ubr': ubr}, 'espera': espera(seleccion, build, ubr)})
+
+    for c in todas:
+        caso('sola-' + c, [c])
+    caso('ninguna', [])
+    caso('todas', todas)
+    for x, y in sorted(choques):
+        caso(f'{x}-con-{y}', [x, y])
+        for sobra in (x, y):
+            resto = [c for c in todas if c != sobra]
+            caso(f'todas-menos-{sobra}', resto)
+            caso(f'todas-menos-{sobra}-elegidas-al-reves', resto[::-1])
+            caso(f'todas-menos-{sobra}-en-windows-10', resto, 19045, 6000)
+            caso(f'todas-menos-{sobra}-en-22621-2505', resto, 22621, 2505)
+    for t in tema:
+        for x in sorted({c for par in choques for c in par} | {''}):
+            del_tema = [c['id'] for c in en_orden if c['tema'] == t]
+            if x and x not in del_tema or not x and any(set(par) <= set(del_tema) for par in choques):
+                continue
+            caso(f'tema-{t}' + (f'-sin-{x}' if x else ''), [c for c in del_tema if c != x])
+    casos.append({'caso': 'sin-usuario-destino', 'seleccion': todas, 'entorno': {k: v for k, v in ENTORNO.items() if k != 'usuario_destino'},
+                  'espera': {'orden': [], 'arrastrados': []}})
+    return documento('plan', '0011', atomos, casos, agrupacion={k: doc[k] for k in ('temas', 'caracteristicas')})
+
+
+def generar():
+    """{nombre de archivo: texto}"""
+    atomos = {}
+    for a in canonico.leer(LOTE)[0]['atomos']:
+        if a['accion'] != 'establecer_valor':
+            raise SystemExit(f'{a["id"]}: no hay casos para {a["accion"]}')
+        atomos[a['id']] = {k: v for k, v in a.items() if k != 'procedencia'}
+    temas = {'deteccion': deteccion, 'ida-y-vuelta': ida_y_vuelta, 'sesion': sesion, 'filtro': filtro, 'plan': plan}
+    return {n + '.json': canonico.archivo(f(atomos)) for n, f in temas.items()}
+
+
+def desactualizados():
+    """Archivos que no son los que se generarían hoy, de más o de menos."""
+    esperado = generar()
+    hay = {n for n in os.listdir(DESTINO) if n.endswith('.json')} if os.path.isdir(DESTINO) else set()
+    mal = sorted(hay ^ set(esperado))
+    for n in sorted(hay & set(esperado)):
+        with open(os.path.join(DESTINO, n), 'rb') as f:
+            if f.read() != esperado[n].encode('utf-8'):
+                mal.append(n)
+    return mal
+
+
+def main(argv):
+    if '--verificar' in argv:
+        mal = desactualizados()
+        print('RESULTADO:', f'FALLA: {mal}' if mal else 'OK')
+        return 1 if mal else 0
+    os.makedirs(DESTINO, exist_ok=True)
+    for n, texto in generar().items():
+        with open(os.path.join(DESTINO, n), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(texto)
+        print('escrito: pruebas/vectores/catalogo/' + n)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
