@@ -5,8 +5,9 @@
 # cambió nada; 'entrada' con la posición, antes de cada una. Cancelar devuelve $true si la persona canceló.
 
 # Reemplaza la entrada por un omitido: no se intentó escribir, así que no hay nada que revertir
-function Set-Omitida($Entrada, [string]$Codigo) {
+function Set-Omitida($Entrada, [string]$Codigo, [string]$Mensaje) {
     $Entrada['resultado'] = 'omitido'; $Entrada['error'] = @{ codigo = $Codigo }; [void]$Entrada.Remove('estado_previo')
+    if ($Mensaje) { $Entrada.error['mensaje'] = $Mensaje }
 }
 function Test-DependenciaCortada($Atomo, $Hechas) {
     foreach ($d in $Atomo.relaciones.depende_de) { if ($Hechas[$d] -and 'fallido', 'omitido' -ccontains $Hechas[$d].resultado) { return $true } }
@@ -47,7 +48,8 @@ function New-Respaldo($Sistema, $Entradas) {
     @{ Carpeta = $Sistema.Raiz + '\' + $id; Doc = [OptimizerRebuild.Json]::Copiar($d); Bytes = 0 }
 }
 
-# Devuelve @{ causa; datos; respaldo; frenado }. causa: $null si se aplicó; si no, por qué no se tocó nada:
+# Devuelve @{ causa; datos; respaldo; frenado; sin_confirmar }. frenado: no se pudo guardar; sin_confirmar: un
+# cambio no llegó a Windows o no se pudo comprobar (ADR 0016). causa: $null si se aplicó; si no, por qué no se tocó nada:
 #   vacio, bloqueo (datos: @{ clave; datos }), o cancelado
 function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
     $atomos = @($Atomos)
@@ -82,26 +84,27 @@ function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}
 
     # Fase 2
     $creadas = New-Object 'Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
-    $hechas = @{}; $freno = $null; $cancelado = $false
+    $hechas = @{}; $freno = $null; $cancelado = $false; $dudoso = $null
     for ($i = 0; $i -lt $entradas.Count; $i++) {
         $e = $entradas[$i]; $hechas[$atomos[$i].id] = $e
         & $AlAvanzar 'entrada' @{ posicion = $i; entrada = $e; total = $entradas.Count }
         if ($e.resultado -ceq 'pendiente') {
             if (Test-DependenciaCortada $atomos[$i] $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA' }
             else {
-                $h = Invoke-Cambio $Sistema.Registro $e $creadas
+                $h = Invoke-Cambio $Sistema.Registro $e $creadas $Sistema.Afuera; $dudoso = $h.sin_confirmar
                 if ($h.resultado -ceq 'omitido') { Set-Omitida $e $h.error.codigo }
                 else { $e['resultado'] = $h.resultado; if ($h.error) { $e['error'] = $h.error } }
             }
             $e['momento_utc'] = Get-Momento $Sistema
             $g = Save-SiSePuede $Sistema $r
             if ($g.como -cne 'bien') { $freno = $g.detalle; break }
+            if ($dudoso) { break }
         }
         if (& $Cancelar) { $cancelado = $true; break }
     }
-    $codigo = 'CANCELADO'; if ($freno) { $codigo = 'RESPALDO_NO_DISPONIBLE' }
-    if ($freno -or $cancelado) {
-        foreach ($e in $entradas) { if ($e.resultado -ceq 'pendiente') { Set-Omitida $e $codigo; $e['momento_utc'] = Get-Momento $Sistema } }
+    $codigo = 'CANCELADO'; $mensaje = ''; if ($freno) { $codigo = 'RESPALDO_NO_DISPONIBLE' } elseif ($dudoso) { $codigo = 'ERROR_INTERNO'; $mensaje = $dudoso.detalle }
+    if ($freno -or $cancelado -or $dudoso) {
+        foreach ($e in $entradas) { if ($e.resultado -ceq 'pendiente') { Set-Omitida $e $codigo $mensaje; $e['momento_utc'] = Get-Momento $Sistema } }
         $r.Doc['estado'] = 'incompleto'
     }
     else { $r.Doc['estado'] = 'completo' }
@@ -114,7 +117,7 @@ function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}
         $g = Save-SiSePuede $Sistema $r
         if ($g.como -cne 'bien') { $Sesion.Bloqueo = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $g.detalle } } }
     }
-    @{ causa = $null; respaldo = $r; frenado = $freno; cancelado = $cancelado; guardado = $g.como -ceq 'bien' }
+    @{ causa = $null; respaldo = $r; frenado = $freno; cancelado = $cancelado; guardado = $g.como -ceq 'bien'; sin_confirmar = $dudoso }
 }
 
 # ---------- revertir ----------
@@ -124,15 +127,16 @@ function Test-Revertible($Entrada) {
     -not ($i -and $i.resultado -ceq 'revertido')
 }
 # Un intento sobre una entrada que pudo escribir otro motor. $null si la entrada no se revierte
-function Invoke-ReversionEntrada($Esquemas, $Registro, $Acciones, $Entrada, [bool]$Confirma) {
+function Invoke-ReversionEntrada($Esquemas, $Registro, $Acciones, $Entrada, [bool]$Confirma, $Afuera) {
     if (@($Acciones[$Entrada.tipo]) -cnotcontains $Entrada.accion -or $Esquemas.Validar('respaldo.schema.json#/$defs/entrada', $Entrada).Length) {
         return @{ resultado = 'omitido'; error = @{ codigo = 'NO_SOPORTADO_EN_MOTOR' } }
     }
     if (-not (Test-Revertible $Entrada)) { return $null }
-    Invoke-Reposicion $Registro $Entrada $Confirma
+    Invoke-Reposicion $Registro $Entrada $Confirma $Afuera
 }
-# Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron
-function Update-Restantes($Sistema, $Respaldos, $Menos) {
+# Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron. Si un
+# borrado no llegó a Windows la lista queda como estaba, y se anota en Salida.sin_confirmar
+function Update-Restantes($Sistema, $Respaldos, $Menos, $Salida) {
     foreach ($r in $Respaldos) {
         $cambio = $false
         foreach ($e in $r.Doc.entradas) {
@@ -142,6 +146,8 @@ function Update-Restantes($Sistema, $Respaldos, $Menos) {
             if (Test-SinColmena $Sistema.Registro $e.objetivo_resuelto) { continue }
             $quedan = @(Clear-ClavesVacias $Sistema.Registro (Get-RaizRegistro $e.objetivo_resuelto) $i.claves_restantes)
             if ($quedan.Count -eq $i.claves_restantes.Count) { continue }
+            $mal = Test-ClavesAfuera $Sistema.Afuera $e.objetivo_resuelto $i.claves_restantes $quedan
+            if ($mal) { $Salida.sin_confirmar = $mal; continue }
             $cambio = $true
             if ($quedan.Count) { $i['claves_restantes'] = [object[]]$quedan } else { [void]$i.Remove('claves_restantes') }
         }
@@ -160,21 +166,22 @@ function Get-OrdenReversion($Respaldos, $Seleccion) {
         }
     }
 }
-# Devuelve @{ causa; datos; intentos = @(@{ respaldo; entrada; intento }); frenado; cancelado }.
-# Confirma: revertir también lo que alguien cambió después.
+# Devuelve @{ causa; datos; intentos = @(@{ respaldo; entrada; intento }); frenado; cancelado; sin_confirmar; avisos }.
+# Confirma: revertir también lo que alguien cambió después. avisos: respaldos que dejaron de poder leerse.
 function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
     if ($Sesion.Bloqueo) { return @{ causa = 'bloqueo'; datos = $Sesion.Bloqueo } }
     $raiz = Get-EstadoRaiz $Sistema
     if ($raiz.estado -ceq 'rechazar') { return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.bloqueo.carpeta'; datos = @{ ruta = $raiz.ruta } } } }
 
     # Se vuelven a leer enteros. Solo frena que no se pueda leer uno de los que se van a revertir
-    $leidos = @()
+    $leidos = @(); $avisos = @()
     foreach ($r in $Sesion.Respaldos) {
         $f = $r.Carpeta + '\respaldo.json'; $x = Read-Archivo $Sistema $f
         $elegido = @($Seleccion | Where-Object { $_.id -ceq $r.Doc.id }).Count -gt 0
         if ($x.como -ceq 'entero' -and $x.doc.estado -cne 'en_curso') { $leidos += @{ Carpeta = $r.Carpeta; Doc = $x.doc; Bytes = $x.bytes } }
         elseif ($elegido) { return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.respaldo.ilegible'; datos = @{ ruta = $r.Carpeta } } } }
-        else { $leidos += $r }
+        # Uno ilegible no se borra ni se repara (ADR 0007): queda afuera, para no pisarlo con la copia en memoria
+        else { $avisos += @{ clave = 'ui.respaldo.ilegible'; datos = @{ ruta = $r.Carpeta } } }
     }
     $orden = @(Get-OrdenReversion $leidos $Seleccion)
     if (-not $orden.Count) { return @{ causa = 'vacio' } }
@@ -198,14 +205,16 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
         return @{ causa = 'bloqueo'; datos = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $d } } }
     }
     $Sesion.Respaldos = $leidos
-    $salida = @{ causa = $null; intentos = @(); frenado = $null; cancelado = $false }
+    $salida = @{ causa = $null; intentos = @(); frenado = $null; cancelado = $false; sin_confirmar = $null; avisos = $avisos }
     for ($n = 0; $n -lt $orden.Count; $n++) {
         $e = $orden[$n].entrada; $r = $orden[$n].respaldo
         & $AlAvanzar 'entrada' @{ posicion = $n; entrada = $e; total = $orden.Count }
-        $i = Invoke-ReversionEntrada $Sistema.Esquemas $Sistema.Registro $script:AccionesMotor $e $Confirma
+        $i = Invoke-ReversionEntrada $Sistema.Esquemas $Sistema.Registro $script:AccionesMotor $e $Confirma $Sistema.Afuera
+        if ($i.sin_confirmar) { $salida.sin_confirmar = $i.sin_confirmar; $i.Remove('sin_confirmar') }
         $i.momento_utc = Get-Momento $Sistema; $i.motor = $Sistema.Motor; $i.proceso = @{ sid = $Sistema.ProcesoSid }
         $e['reversiones'] = [object[]](@($e.reversiones | Where-Object { $_ }) + @([OptimizerRebuild.Json]::Copiar($i)))
-        $cambiados = @($r) + @(Update-Restantes $Sistema $leidos $e | Where-Object { -not [object]::ReferenceEquals($_, $r) })
+        $cambiados = @($r)
+        if (-not $salida.sin_confirmar) { $cambiados += @(Update-Restantes $Sistema $leidos $e $salida | Where-Object { -not [object]::ReferenceEquals($_, $r) }) }
         $falto = $null
         foreach ($c in $cambiados) {
             $g = Save-SiSePuede $Sistema $c
@@ -214,7 +223,7 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
             if ($g.como -cne 'bien') { $falto = $g.detalle }
         }
         $salida.intentos += @{ respaldo = $r; entrada = $e; intento = $i; guardado = -not $falto }
-        if ($salida.frenado) { break }
+        if ($salida.frenado -or $salida.sin_confirmar) { break }
         if (& $Cancelar) { $salida.cancelado = $true; break }
     }
     try { $Sistema.Disco.Borrar($reserva) } catch { $null = $_ }

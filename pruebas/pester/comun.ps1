@@ -31,7 +31,7 @@ function New-SistemaPrueba($Registro, [string]$UsuarioSid = $Sid) {
     # Un solo contador de pasos: el corte puede caer en el registro o en el disco
     $Registro.Pasos = $d.Pasos
     $script:Serie = 0
-    @{ Registro = $Registro; Disco = $d; Raiz = $RaizPrueba; Esquemas = $Esquemas; Simulado = $true
+    @{ Registro = $Registro; Afuera = (New-LecturaDe $Registro); Disco = $d; Raiz = $RaizPrueba; Esquemas = $Esquemas; Simulado = $true
         Ahora = { $script:Serie++; ([DateTime]'2026-12-15T12:00:00Z').ToUniversalTime().AddSeconds($script:Serie) }
         NuevoId = { $script:Serie++; '00000000-0000-4000-8000-{0:d12}' -f $script:Serie }
         Entorno = @{ edition_id = 'Professional'; familia = 'Pro'; build = 26100; ubr = 2605; arquitectura = 'x64'; instalacion = 'Client'; administracion = @{ dominio = $false; mdm = $false } }
@@ -175,7 +175,7 @@ function Test-VectorEspacio($c, $at, $doc) {
 }
 function Test-VectorReversionEntrada($c, $at, $doc) {
     $reg = New-RegistroSimulado $c.registro $c.fallas
-    $r = Invoke-ReversionEntrada $Esquemas $reg $c.motor_acciones $c.entrada ([bool]$c.confirma)
+    $r = Invoke-ReversionEntrada $Esquemas $reg $c.motor_acciones $c.entrada ([bool]$c.confirma) (New-LecturaDe $reg)
     if ($r -and $r.error) { $r.error = Get-SinDetalle $r.error }
     @($r, $reg.Volcado()), @($c.espera, (Get-Volcado $(if ($c.ContainsKey('registro_final')) { $c.registro_final } else { $c.registro })))
 }

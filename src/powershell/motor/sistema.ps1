@@ -1,6 +1,7 @@
 ﻿# SPDX-License-Identifier: GPL-3.0-or-later
 # El equipo, detrás de una capa reemplazable. $Sistema es una tabla con:
 #   Registro, Disco          IRegistro e IDisco: los de Windows o los de memoria
+#   Afuera                   la lectura de otro proceso con la que se confirma cada cambio (lectura.ps1)
 #   Raiz                     carpeta de los respaldos
 #   Ahora, NuevoId           reloj e identificadores
 #   Entorno                  edición, build, arquitectura y quién administra (ADR 0006)
@@ -9,6 +10,7 @@
 #   Motor, Catalogo          lo que se copia en cada respaldo
 #   Esquemas                 los del contrato
 #   Simulado                 $true si no se cambia nada del equipo
+#   Dudoso                   en simulación, lo que difiere entre las dos lecturas al abrir, o $null
 
 $script:Motor = @{ implementacion = 'powershell'; version = '0.1.0' }
 $script:CurrentVersion = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion'
@@ -50,7 +52,7 @@ function Get-UsuarioDestino([string]$Sid) {
 
 function New-Sistema($Catalogo, [string]$UsuarioDestinoSid) {
     $m = $Catalogo.Manifiesto
-    @{ Registro = New-Object OptimizerRebuild.RegistroWindows; Disco = New-Object OptimizerRebuild.DiscoWindows
+    @{ Registro = New-Object OptimizerRebuild.RegistroWindows; Afuera = New-LecturaWindows; Disco = New-Object OptimizerRebuild.DiscoWindows
         Raiz = [OptimizerRebuild.Equipo]::ProgramData() + '\OptimizerRebuild\respaldos'
         Ahora = { [DateTime]::UtcNow }; NuevoId = { [guid]::NewGuid().ToString() }
         Entorno = Get-Entorno $Catalogo.Familias; ProcesoSid = Get-SidProceso; UsuarioDestino = Get-UsuarioDestino $UsuarioDestinoSid
@@ -76,6 +78,7 @@ function ConvertTo-Simulado($Sistema, $Atomos) {
     $disco = New-Object OptimizerRebuild.DiscoSimulado
     $disco.SembrarCarpeta([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($Sistema.Raiz)), $null)
     $s = $Sistema.Clone(); $s.Registro = $mem; $s.Disco = $disco; $s.Simulado = $true
+    $s.Afuera = New-LecturaDe $mem; $s.Dudoso = Get-LecturaInicial $Sistema $Atomos
     $s
 }
 

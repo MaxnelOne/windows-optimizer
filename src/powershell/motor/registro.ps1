@@ -130,8 +130,9 @@ function New-ErrorDeWindows([string]$Funcion, [int]$Codigo) {
 }
 
 # Segunda fase, para una entrada pendiente: releer, comparar, escribir y confirmar (ADR 0007).
-# Devuelve @{ resultado; error? }. Creadas: claves que creó la sesión, en minúscula; se actualiza.
-function Invoke-Cambio($Registro, $Entrada, $Creadas) {
+# Devuelve @{ resultado; error?; sin_confirmar? }. Creadas: claves que creó la sesión, en minúscula; se actualiza.
+# sin_confirmar: lo escrito no llegó a Windows o no se pudo comprobar, así que no hay que seguir (ADR 0016)
+function Invoke-Cambio($Registro, $Entrada, $Creadas, $Afuera) {
     $o = $Entrada.objetivo_resuelto; $accion = $Entrada.accion
     if (Test-SinColmena $Registro $o) { return @{ resultado = 'omitido'; error = @{ codigo = 'COLMENA_NO_CARGADA' } } }
     $actual = Get-Captura $Registro $accion $o
@@ -152,8 +153,9 @@ function Invoke-Cambio($Registro, $Entrada, $Creadas) {
     foreach ($k in Get-FaltantesCompletas $o $actual) { if ($quedan -cnotcontains $k) { [void]$Creadas.Add($k) } }
     if ($e) { return @{ resultado = 'fallido'; error = (New-ErrorDeWindows $f $e) } }
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
-    if (Test-Cumple $accion $Entrada $despues) { return @{ resultado = 'aplicado' } }
-    @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } }
+    if (-not (Test-Cumple $accion $Entrada $despues)) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
+    $mal = Test-Afuera $Afuera $o $despues
+    if ($mal) { New-SinConfirmar $mal } else { @{ resultado = 'aplicado' } }
 }
 
 # Borra las claves vacías, de la más profunda a la menos profunda. Devuelve las que quedan
@@ -171,8 +173,8 @@ function Test-ComoAntes($Entrada, $Actual) {
     if ($Entrada.accion -ceq 'crear_clave') { return $Actual.clave_existia -eq $p.clave_existia }
     $Actual.valor_existia -eq $p.valor_existia -and (Test-MismoCrudo $Actual.crudo $p.crudo)
 }
-# Un intento de revertir: @{ resultado; error?; claves_restantes? }. Repone crudo, nunca la forma legible.
-function Invoke-Reposicion($Registro, $Entrada, [bool]$Confirma) {
+# Un intento de revertir: @{ resultado; error?; claves_restantes?; sin_confirmar? }. Repone crudo, nunca la forma legible.
+function Invoke-Reposicion($Registro, $Entrada, [bool]$Confirma, $Afuera) {
     $o = $Entrada.objetivo_resuelto; $previo = $Entrada.estado_previo; $accion = $Entrada.accion
     if (Test-SinColmena $Registro $o) { return @{ resultado = 'omitido'; error = @{ codigo = 'COLMENA_NO_CARGADA' } } }
     $actual = Get-Captura $Registro $accion $o
@@ -191,10 +193,14 @@ function Invoke-Reposicion($Registro, $Entrada, [bool]$Confirma) {
             $despues = Get-Captura $Registro $accion $o
             if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
             if (-not (Test-ComoAntes $Entrada $despues)) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
+            $actual = $despues
         }
     }
+    # También si ya estaba como antes: puede estarlo solo en lo que ve este proceso
+    $mal = Test-Afuera $Afuera $o $actual; if ($mal) { return New-SinConfirmar $mal }
     $r = @{ resultado = 'revertido' }
-    $quedan = @(Clear-ClavesVacias $Registro $base (Get-ClavesFaltantes $o $previo))
+    $faltantes = @(Get-ClavesFaltantes $o $previo); $quedan = @(Clear-ClavesVacias $Registro $base $faltantes)
+    $mal = Test-ClavesAfuera $Afuera $o $faltantes $quedan; if ($mal) { return New-SinConfirmar $mal }
     if ($quedan.Count) { $r.claves_restantes = $quedan }
     $r
 }

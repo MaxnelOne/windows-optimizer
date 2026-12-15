@@ -130,6 +130,8 @@ namespace OptimizerRebuild
         // Sin lugar para guardar el respaldo: 0 nunca, 1 hasta que se borre la reserva, 2 siempre
         public int SinLugar;
         public long ReservaMaxima;
+        // Cambia un byte de lo que se escribe, sin avisar, como un disco que falla
+        public bool Altera;
         // Los respaldo.json que llegaron a estar en el disco, en orden: las pruebas revisan todos
         public List<byte[]> Guardados = new List<byte[]>();
 
@@ -191,6 +193,7 @@ namespace OptimizerRebuild
             byte[] mitad = new byte[b.Length / 2]; Array.Copy(b, mitad, mitad.Length); archivos[M(ruta)] = mitad;
             Pasos.Paso("disco:a-medias-" + n);
             if ((SinLugar != 0 && n == "respaldo.json.tmp") || Ocupado() - mitad.Length + b.Length > Capacidad) throw new IOException("ENOSPC");
+            if (Altera && b.Length > 0) b[b.Length / 2] ^= 1;
             archivos[M(ruta)] = b;
             Pasos.Paso("disco:escrito-" + n);
         }

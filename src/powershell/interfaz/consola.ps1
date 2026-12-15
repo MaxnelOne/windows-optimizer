@@ -48,6 +48,16 @@ function Switch-Eleccion($App, $Eleccion, [string]$Id) {
 }
 
 # ---------- lista principal ----------
+# Uno que no se conoce vale como alto (ADR 0008)
+function Get-Riesgo($Atomo) { $r = $Atomo.efectos.riesgo; if ('bajo', 'medio' -ccontains $r) { $r } else { 'alto' } }
+# Lo que hay que tener a la vista al confirmar un cambio: si se puede deshacer, el riesgo y la advertencia
+function Get-AvisosCambio($App, $Atomo) {
+    $t = $App.Catalogo.Textos; $k = "atomo.$($Atomo.id)"
+    if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 }
+    if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 }
+    if (Test-Texto $t "$k.riesgo") { $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; New-Linea $App "ui.riesgo.$r" @{ texto = (Get-Texto $t "$k.riesgo") } $c 4 }
+    if (Test-Texto $t "$k.advertencia") { New-Linea $App 'ui.opcion.advertencia' @{ texto = (Get-Texto $t "$k.advertencia") } 'Yellow' 4 }
+}
 # La fila de una característica y su panel de detalle
 function New-FilaOpcion($App, $Caracteristica) {
     $t = $App.Catalogo.Textos; $id = "caracteristica.$($Caracteristica.id)"; $atomos = @(Get-AtomosVisibles $App $Caracteristica)
@@ -61,7 +71,7 @@ function New-FilaOpcion($App, $Caracteristica) {
     }
     foreach ($nivel in 'bajo', 'medio', 'alto') {
         foreach ($a in $atomos) {
-            $suyo = $a.efectos.riesgo; if ('bajo', 'medio' -cnotcontains $suyo) { $suyo = 'alto' } # uno que no se conoce, como alto (ADR 0008)
+            $suyo = Get-Riesgo $a
             if ($suyo -cne $nivel -or -not (Test-Texto $t "atomo.$($a.id).riesgo")) { continue }
             $c = 'Yellow'; if ($nivel -ceq 'alto') { $c = 'Red' }
             $alerta = "riesgo_$nivel"; $color = $c; $avisos = @(New-Linea $App "ui.riesgo.$nivel" @{ texto = (Get-Texto $t "atomo.$($a.id).riesgo") } $c) + $avisos
@@ -94,6 +104,7 @@ function New-VistaPrincipal($App) {
     }
     $equipo = @{ edicion = $e.edition_id; build = $e.build; ubr = $e.ubr; arquitectura = $e.arquitectura; usuario = $s.UsuarioDestino.nombre }
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
+    if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
     $v = @{ Cabecera = $cabecera; Filas = $filas; Detalle = $detalle
         Marcar = { param($App, $Eleccion, $Id) Switch-Eleccion $App $Eleccion $Id }
@@ -157,6 +168,7 @@ function Show-Plan($App) {
             'eliminar_valor' { $l += New-Linea $App 'ui.plan.borra' @{ antes = (Format-Valor $App $q $true) } '' 4 }
             'crear_clave' { $l += New-Linea $App 'ui.plan.crea' @{} '' 4 }
         }
+        $l += @(Get-AvisosCambio $App $a)
     }
     if (-not $cambian.Count) { [void](Show-Pagina $App 'ui.titulo.plan' $l); return }
     if (-not (Show-Pagina $App 'ui.titulo.plan' $l (New-Pie 'ui.pregunta.aplicar' @{ n = $cambian.Count }))) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
@@ -165,6 +177,7 @@ function Show-Plan($App) {
     $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo
     if ($r.causa -ceq 'bloqueo') { [void](Show-Pagina $App 'ui.titulo.resultado' @(Get-LineaAviso $App $r.datos 'Red')); return }
     if ($r.causa) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
+    if ($r.sin_confirmar -and -not $App.Sesion.Bloqueo) { $App.Sesion.Bloqueo = Get-BloqueoLectura $r.sin_confirmar }
     $App.Eleccion = @(); Update-Estado $App
     [void](Show-Pagina $App 'ui.titulo.resultado' @(Get-Resultado $App $r))
 }
@@ -178,9 +191,10 @@ function Get-Resultado($App, $R) {
     foreach ($e in $entradas) { if ($e.error) { New-Linea $App 'ui.resultado.problema' @{ titulo = (Format-Titulo $App $e.id_atomo); motivo = (Format-Error $App $e.error $e) } 'Yellow' 2 } }
     if ($R.cancelado) { New-Linea $App 'ui.resultado.cancelado' @{} 'Yellow' }
     if ($R.frenado) { New-Linea $App 'ui.resultado.frenado' @{ detalle = $R.frenado } 'Red' }
+    if ($R.sin_confirmar) { New-Linea $App 'ui.resultado.sin_confirmar' @{} 'Red'; Get-LineaAviso $App $App.Sesion.Bloqueo 'Red' }
     if (-not $R.guardado) { New-Linea $App 'ui.resultado.sin_guardar' @{} 'Red' }
     Get-LineaRequiere $App @($entradas | ForEach-Object { , @($_.resultado, $_.requiere) })
-    if (@($entradas | Where-Object { Test-Revertible $_ }).Count) { New-Linea $App 'ui.resultado.como_revertir' @{ tecla = (Get-Texto $App.Catalogo.Textos 'ui.tecla.revertir') } }
+    if (-not $App.Sesion.Bloqueo -and @($entradas | Where-Object { Test-Revertible $_ }).Count) { New-Linea $App 'ui.resultado.como_revertir' @{ tecla = (Get-Texto $App.Catalogo.Textos 'ui.tecla.revertir') } }
 }
 
 # ---------- revertir ----------
@@ -245,11 +259,17 @@ function Show-Reversion($App, $Elegidos) {
         $intentos = @(Invoke-ReversionVisible $App $marcadas $false)
         $pisar = @($intentos | Where-Object { $_.intento.error -and $_.intento.error.codigo -ceq 'MODIFICADO_DESPUES' })
         if ($pisar.Count -and -not $App.Sesion.Bloqueo -and -not $App.Salir) {
-            $l = @(New-Linea $App 'ui.revertir.modificados' @{ n = $pisar.Count } 'Yellow') + @($pisar | ForEach-Object { New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $_.entrada.id_atomo) } })
+            $l = @(New-Linea $App 'ui.revertir.modificados' @{ n = $pisar.Count } 'Yellow') + @($pisar | ForEach-Object { Get-LineasPisar $App $_.entrada })
             if (Show-Pagina $App 'ui.titulo.revertir' $l (New-Pie 'ui.pregunta.pisar')) { [void](Invoke-ReversionVisible $App $pisar $true) }
         }
         return
     }
+}
+# Un valor que cambió otro después: cuál se pierde y cuál vuelve
+function Get-LineasPisar($App, $Entrada) {
+    New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $Entrada.id_atomo) }
+    $p = $Entrada.estado_previo; $a = Get-Captura $App.Sistema.Registro $Entrada.accion $Entrada.objetivo_resuelto
+    if ($a -and $a.ContainsKey('valor_existia')) { New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Valor $App $a $a.valor_existia); despues = (Format-Valor $App $p $p.valor_existia) } '' 4 }
 }
 # Revierte, muestra el resultado y devuelve los intentos
 function Invoke-ReversionVisible($App, $Orden, [bool]$Confirma) {
@@ -259,6 +279,7 @@ function Invoke-ReversionVisible($App, $Orden, [bool]$Confirma) {
     $r = Invoke-Revertir $App.Sistema $App.Sesion $seleccion $Confirma $avanza $App.Pantalla.Cancelo
     if ($r.causa -ceq 'bloqueo') { [void](Show-Pagina $App 'ui.titulo.resultado' @(Get-LineaAviso $App $r.datos 'Red')); return }
     if ($r.causa) { [void](Show-Pagina $App 'ui.titulo.resultado' @(New-Linea $App 'ui.aviso.nada_para_revertir')); return }
+    if ($r.sin_confirmar -and -not $App.Sesion.Bloqueo) { $App.Sesion.Bloqueo = Get-BloqueoLectura $r.sin_confirmar }
     Update-Estado $App
     $l = @(); $bien = @($r.intentos | Where-Object { $_.intento.resultado -ceq 'revertido' })
     if ($bien.Count) { $l += New-Linea $App 'ui.resultado.revertido' @{ n = $bien.Count } 'Green' }
@@ -266,7 +287,9 @@ function Invoke-ReversionVisible($App, $Orden, [bool]$Confirma) {
     $faltan = @($Orden).Count - $r.intentos.Count
     if ($faltan -gt 0) { $l += New-Linea $App 'ui.resultado.sin_revertir' @{ n = $faltan } 'Yellow' }
     if ($r.frenado) { $l += New-Linea $App 'ui.resultado.reversion_frenada' @{ detalle = $r.frenado } 'Red' }
+    if ($r.sin_confirmar) { $l += New-Linea $App 'ui.resultado.sin_confirmar' @{} 'Red' }
     if ($App.Sesion.Bloqueo) { $l += Get-LineaAviso $App $App.Sesion.Bloqueo 'Red' }
+    foreach ($a in $r.avisos) { $l += Get-LineaAviso $App $a }
     if ($bien.Count) { $l += Get-LineaRequiere $App @($bien | ForEach-Object { , @('aplicado', $_.entrada.requiere) }) }
     [void](Show-Pagina $App 'ui.titulo.resultado' $l)
     $r.intentos
@@ -354,6 +377,8 @@ function Start-Optimizador($Catalogo, $Pantalla, $Arranque, [string]$UsuarioDest
         }
         $sesion = Open-Sesion $sistema
         if ($sistema.Entorno.instalacion -ceq 'Server Core') { $sesion.Bloqueo = @{ clave = 'ui.bloqueo.server_core'; datos = @{} } }
+        # Un proceso que ve una copia privada del registro no puede aplicar ni revertir (ADR 0016)
+        if (-not $Simular -and -not $sesion.Bloqueo) { $duda = Get-LecturaInicial $sistema $Catalogo.Atomos; if ($duda) { $sesion.Bloqueo = Get-BloqueoLectura $duda } }
         $App = New-App $Catalogo $sistema $sesion $Pantalla
         & $Pantalla.Abrir
         try { [void](Start-Consola $App) } finally { & $Pantalla.Cerrar }

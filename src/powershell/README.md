@@ -13,6 +13,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\powershell\Optimizador.p
 
 De verdad: doble clic en `Optimizador.cmd`. Pide administrador y aplica los cambios a la cuenta que lo abrió.
 
+Si se abre desde otra aplicación, Windows puede darle una copia privada del registro. El programa lo comprueba al abrir
+y después de cada cambio: si lo que ve no es lo que tiene Windows, no aplica ni revierte. Con `-Simular` solo avisa.
+
 ## Usarlo
 
 Todo se maneja con teclas sueltas. Abajo de cada pantalla están las que valen ahí.
@@ -41,6 +44,7 @@ avisa y sale con 1.
 | `interfaz/lista.ps1` | la lista: qué cambia con cada tecla (`Get-Paso`) y cómo se ve (`Get-Cuadro`), sin tocar la consola |
 | `interfaz/salida.ps1`, `interfaz/Dibujo.cs` | la consola de verdad: leer teclas y escribir renglones |
 | `motor/` | la lógica: catálogo, filtro, plan, registro, respaldo, aplicar y revertir |
+| `motor/lectura.ps1` | confirma cada cambio con una lectura de otro proceso, por WMI (ADR 0016). Arriba del archivo dice qué tipos no puede comparar |
 | `motor/sistema.ps1` | arma el equipo, real o simulado, que usa la lógica |
 | `nativo/Datos.cs` | JSON canónico y validador de esquemas |
 | `nativo/Sistema.cs` | lo único que escribe en el registro y en el disco |
@@ -62,3 +66,6 @@ Aplicar y revertir de verdad, dentro de la VM del laboratorio:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo,pruebas\pester
 ```
+
+Con `pruebas\pester\vm\aislado.ps1` en lugar de ese archivo, prueba el motor adentro de una aplicación empaquetada y el
+programa con un módulo falso en Documentos.

@@ -24,6 +24,8 @@
     "ui.bloqueo.catalogo": "No se puede usar la lista de opciones: falta un archivo, alguien lo cambió o es de otra versión. No se cambió nada. Volvé a bajar el programa completo. Detalle: {detalle}",
     "ui.bloqueo.espacio": "Falta espacio en {unidad}: hay {libre} libres y hacen falta {necesario}, para aplicar los cambios y para poder revertirlos después. No se aplicó nada. Liberá espacio y probá de nuevo.",
     "ui.bloqueo.espacio_revertir": "Falta espacio en {unidad}: hay {libre} libres y hacen falta {necesario} para revertir. No se revirtió nada. Liberá espacio y probá de nuevo.",
+    "ui.bloqueo.lectura_distinta": "Este programa ve valores distintos de los que tiene Windows, así que desde esta ventana no se puede aplicar ni revertir. Suele pasar al abrirlo desde otra aplicación. Cerrá esta ventana, abrí PowerShell desde el menú Inicio y ejecutá el programa ahí. Detalle: {detalle}",
+    "ui.bloqueo.lectura_imposible": "No se pudo comprobar qué valores tiene Windows, así que desde esta ventana no se puede aplicar ni revertir. Cerrá esta ventana, abrí PowerShell desde el menú Inicio y ejecutá el programa ahí. Si sigue igual, reiniciá el equipo. Detalle: {detalle}",
     "ui.bloqueo.lenguaje": "Este equipo no deja que PowerShell ejecute programas como este. No se cambió nada. Es una regla de seguridad del equipo: si lo administra una organización, consultá ahí.",
     "ui.bloqueo.mutex": "Otra cuenta u otro programa está usando {bloqueo}, que sirve para que no haya dos sesiones a la vez. No se cambió nada. Cerrá el programa en las demás cuentas; si sigue igual, reiniciá el equipo.",
     "ui.bloqueo.otra_sesion": "El programa ya está abierto en este equipo. Cerrá la otra ventana para seguir.",
@@ -182,6 +184,7 @@
       },
       "variable": "n"
     },
+    "ui.resultado.sin_confirmar": "Nos detuvimos: el último cambio no llegó a Windows, o no se pudo comprobar. No se cuenta como hecho y se puede volver a revertir.",
     "ui.resultado.sin_guardar": "No se pudo anotar el resultado final. El respaldo tiene todo lo necesario para revertir. Liberá espacio, cerrá el programa y volvé a abrirlo.",
     "ui.resultado.sin_revertir": {
       "formas": {
@@ -211,6 +214,7 @@
     "ui.riesgo.bajo": "Riesgo bajo: {texto}",
     "ui.riesgo.medio": "Riesgo medio: {texto}",
     "ui.simulacion.aviso": "Simulación: nada de esto cambia tu equipo.",
+    "ui.simulacion.dudosa": "Estos estados pueden no ser los de Windows. Abrí el programa desde el menú Inicio para verlos bien.",
     "ui.simulacion.respaldos": "Simulación: solo se ven los respaldos simulados desde que abriste el programa.",
     "ui.tecla.aplicar": "A",
     "ui.tecla.confirmar": "S",
