@@ -11,8 +11,8 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 |---|---|---|---|---|---|
 | T-001 | Contrato v1 borrador (fase A1): arquitectura, esquemas (átomo, agrupación, respaldo, textos, ediciones), ADRs, ejemplos, validador | A | — | en revisión (commits `1063628`, `a7b06c3`; validador OK verificado por la orquestadora: 35/35 válidos, 167/167 inválidos, 337/337 descripciones, 14/14 tipos) | Ejemplos válidos 100% pasan; inválidos 100% fallan por el motivo esperado; cada campo con descripción; ≥1 ejemplo por tipo de átomo; claves de texto y recursos `es` según RF-08 |
 | T-002 | Auditoría de licencias de las 15 fuentes | E | — | en revisión (entregado en `docs/licencias/`, 15/15 con SPDX y SHA; las decisiones del usuario se aplican en T-002b) | 15/15 con SPDX, SHA y URL permanente; cada obligación citada; reglas para el catálogo escritas |
-| T-003 | Revisión del contrato por consumidores (PS 5.1 y C# `System.Text.Json`) | R | T-001 | en curso | Informe en `docs/revisiones/T-003.md`; cada hallazgo con severidad y propuesta; se prueba cargar los ejemplos desde PS 5.1 y desde un programa C# mínimo |
-| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en curso | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
+| T-003 | Revisión del contrato por consumidores (PS 5.1 y C# `System.Text.Json`) | R | T-001 | en revisión (`f4d48df`, rama `claude/t-003-revision-contrato-3c98e6`, sin integrar; 28 hallazgos, 9 bloqueantes; la prueba en C# no se ejecutó por falta del SDK y pasa a T-012) | Informe en `docs/revisiones/T-003.md`; cada hallazgo con severidad y propuesta; se prueba cargar los ejemplos desde PS 5.1 y desde un programa C# mínimo |
+| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en revisión (`28030e8`, rama `claude/t-002b-licencias-eb1b75`, sin integrar; Hone: dudoso, ver P-12) | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
 | T-004 | Aplicar la revisión y congelar el contrato v1.0.0 | A | T-003, T-002b | pendiente | 0 hallazgos bloqueantes abiertos; reglas de licencias incorporadas; `procedencia` admite documentación de Microsoft (ADMX, Policy CSP, Learn, ayuda de cmdlets) como fuente del hecho, además de los proyectos (RF-14); los átomos de código guardan código redactado por el proyecto, nunca copiado literal; esquemas marcados como congelados |
 
 ## Etapa 1 · Rebanada vertical 1: registro HKCU
@@ -37,6 +37,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Pregunta | Afecta a |
 |---|---|---|
+| P-12 | HoneCtrl quedó "dudoso": la licencia del repo no restringe usar la información, pero los términos de hone.gg prohíben la ingeniería inversa y no está claro si alcanzan al repo. ¿Se excluye? E y la orquestadora recomiendan que sí. | T-004, T-005 |
 
 ## Decisiones del usuario
 
@@ -62,3 +63,6 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | D-02 | B y C pueden agregar claves `ui.*` y `error.*` en sus ramas de tarea; el validador las controla y R las revisa. Las claves `atomo.*` y `tema.*` siguen siendo de A. | Evita que A sea un cuello de botella para textos de interfaz. |
 | D-03 | Clasificación provisoria de ediciones: IoTEnterpriseS → LTSC; ProfessionalEducation → Education. Ambas con evidencia `inferido` hasta que el laboratorio (D) las verifique. | Desbloquea el contrato; la verificación queda medible. |
 | D-04 | El alcance de `energia` y de las tareas programadas se trata como sistema hasta que el laboratorio diga lo contrario. | Criterio conservador: pedir admin de más no rompe nada. |
+| D-05 | En T-004 se congelan solo el núcleo del contrato y el tipo `registro`. Los otros 13 tipos quedan provisionales y cada uno se congela al cerrar su rebanada. | Recomendación de R (S-01). Coherente con las rebanadas verticales: no se congela lo que nadie ejercitó. |
+| D-06 | Se quita `tipo_dato` de los tipos que no son `registro`. | Recomendación de R. Cambia los ids, así que se hace ahora, que no hay átomos reales. |
+| D-07 | `alcance` (qué permiso hace falta) y usuario destino (a quién se aplica) son datos distintos. Las ramas de directivas de HKCU (`Software\Policies` y `...\CurrentVersion\Policies`) son de alcance sistema. | H-02, comprobado por la orquestadora: el usuario sin elevar solo tiene lectura en esas claves. |
