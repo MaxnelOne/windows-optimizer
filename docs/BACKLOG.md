@@ -12,14 +12,14 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-001 | Contrato v1 borrador (fase A1): arquitectura, esquemas (átomo, agrupación, respaldo, textos, ediciones), ADRs, ejemplos, validador | A | — | en revisión (commits `1063628`, `a7b06c3`; validador OK verificado por la orquestadora: 35/35 válidos, 167/167 inválidos, 337/337 descripciones, 14/14 tipos) | Ejemplos válidos 100% pasan; inválidos 100% fallan por el motivo esperado; cada campo con descripción; ≥1 ejemplo por tipo de átomo; claves de texto y recursos `es` según RF-08 |
 | T-002 | Auditoría de licencias de las 15 fuentes | E | — | en revisión (entregado en `docs/licencias/`, 15/15 con SPDX y SHA; las decisiones del usuario se aplican en T-002b) | 15/15 con SPDX, SHA y URL permanente; cada obligación citada; reglas para el catálogo escritas |
 | T-003 | Revisión del contrato por consumidores (PS 5.1 y C# `System.Text.Json`) | R | T-001 | en revisión (`f4d48df`, rama `claude/t-003-revision-contrato-3c98e6`, sin integrar; 28 hallazgos, 9 bloqueantes; la prueba en C# no se ejecutó por falta del SDK y pasa a T-012) | Informe en `docs/revisiones/T-003.md`; cada hallazgo con severidad y propuesta; se prueba cargar los ejemplos desde PS 5.1 y desde un programa C# mínimo |
-| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en revisión (`28030e8`, rama `claude/t-002b-licencias-eb1b75`, sin integrar; Hone: dudoso, ver P-12) | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
+| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en revisión (`28030e8`, rama `claude/t-002b-licencias-eb1b75`, sin integrar; Hone: dudoso, excluido por el usuario en P-05; falta reflejarlo en `docs/licencias/`) | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
 | T-004 | Aplicar la revisión y congelar el contrato v1.0.0 | A | T-003, T-002b | pendiente | 0 hallazgos bloqueantes abiertos; reglas de licencias incorporadas; `procedencia` admite documentación de Microsoft (ADMX, Policy CSP, Learn, ayuda de cmdlets) como fuente del hecho, además de los proyectos (RF-14); los átomos de código guardan código redactado por el proyecto, nunca copiado literal; esquemas marcados como congelados |
 
 ## Etapa 1 · Rebanada vertical 1: registro HKCU
 
 | Id | Tarea | Dueño | Depende de | Estado | Criterio de terminado |
 |---|---|---|---|---|---|
-| T-005 | Lock de fuentes (`fuentes/fuentes.lock.json`) y clonado reproducible de los 15 repos | A | T-004 | pendiente | 15/15 con URL y SHA; el script clona exactamente esos commits; dos corridas, mismo resultado |
+| T-005 | Lock de fuentes (`fuentes/fuentes.lock.json`) y clonado reproducible de los 14 repos | A | T-004 | pendiente | 14/14 con URL y SHA; el script clona exactamente esos commits; dos corridas, mismo resultado |
 | T-006 | Extracción de átomos de registro HKCU de 2–3 fuentes, con textos `es` | A | T-005 | pendiente | 10–30 átomos; 0 inválidos; cobertura por fuente informada; porcentaje con respaldo de Microsoft informado (RF-14); dos corridas con el mismo hash |
 | T-007 | Vectores compartidos para los átomos de T-006 | A | T-006 | pendiente | ≥1 vector por átomo y por regla de filtrado (edición, build, alcance) |
 | T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004 (puede empezar con ejemplos del esquema) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde |
@@ -30,14 +30,13 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Tarea | Dueño | Depende de | Estado |
 |---|---|---|---|---|
-| T-011 | Registro HKLM + elevación con SID del usuario original (RF-05) | A, B, D | T-010 | pendiente |
+| T-011 | Registro HKLM, claves de directiva y elevación con otra cuenta (RF-05) | A, B, D | T-010 | pendiente |
 | T-012 | Spike C#: cargar el catálogo y pasar los vectores de T-007 | C | T-010 | pendiente |
 
 ## Preguntas abiertas para el usuario
 
 | Id | Pregunta | Afecta a |
 |---|---|---|
-| P-12 | HoneCtrl quedó "dudoso": la licencia del repo no restringe usar la información, pero los términos de hone.gg prohíben la ingeniería inversa y no está claro si alcanzan al repo. ¿Se excluye? E y la orquestadora recomiendan que sí. | T-004, T-005 |
 
 ## Decisiones del usuario
 
@@ -46,7 +45,8 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-02 | Windows Server se soporta (RNF-05). La familia `Server` ya está en la tabla de ediciones. | 2026-12-14 |
 | P-03 | El repo sale de OneDrive. | 2026-12-14 |
 | P-04 | Licencia **GPL-3.0-or-later**. Nunca habrá versión cerrada ni comercial. Si se copia código de Optimizer o Atlas (GPL-3.0-only), la obra combinada queda en GPL-3.0. | 2026-12-14 |
-| P-05 | HoneCtrl **entra solo como fuente de hechos** (qué clave, valor, servicio o tarea cambia), igual que tiny11builder. Nunca su código, sus archivos `.cfg`/`.ini`/`.usf`/`.veg`, binarios ni textos. **Condición:** si E encuentra en sus términos una cláusula que restrinja el *uso* de la información (no solo la copia o distribución), queda excluido del todo. Reemplaza la decisión anterior de excluirlo. | 2026-12-14 |
+| P-05 | **HoneCtrl excluido por completo**: no es fuente ni pista. Sus términos son demasiado restrictivos (veredicto "dudoso" en T-002b). Decisión final; reemplaza las anteriores. Quedan 14 fuentes. | 2026-12-15 |
+| P-13 | **Se pide administrador desde el principio.** Se elimina el modo sin administrador y el relanzamiento para ver opciones de sistema. Costo aceptado: quien no tenga una cuenta de administrador no puede usar el programa. | 2026-12-15 |
 | P-08 | El catálogo de hechos se publica como **CC0**: no se exige atribución de ningún tipo. Para que no haya excepciones, ningún código se copia literal de una fuente: los comandos los redacta el proyecto a partir de Microsoft o de los hechos (RF-13, RF-14). | 2026-12-14 |
 | P-01 | Textos en español rioplatense (voseo). | 2026-12-14 |
 | P-07 | Se publica desde Argentina (Ley 11.723). | 2026-12-14 |
@@ -65,4 +65,4 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | D-04 | El alcance de `energia` y de las tareas programadas se trata como sistema hasta que el laboratorio diga lo contrario. | Criterio conservador: pedir admin de más no rompe nada. |
 | D-05 | En T-004 se congelan solo el núcleo del contrato y el tipo `registro`. Los otros 13 tipos quedan provisionales y cada uno se congela al cerrar su rebanada. | Recomendación de R (S-01). Coherente con las rebanadas verticales: no se congela lo que nadie ejercitó. |
 | D-06 | Se quita `tipo_dato` de los tipos que no son `registro`. | Recomendación de R. Cambia los ids, así que se hace ahora, que no hay átomos reales. |
-| D-07 | `alcance` (qué permiso hace falta) y usuario destino (a quién se aplica) son datos distintos. Las ramas de directivas de HKCU (`Software\Policies` y `...\CurrentVersion\Policies`) son de alcance sistema. | H-02, comprobado por la orquestadora: el usuario sin elevar solo tiene lectura en esas claves. |
+| D-07 | `alcance` pasa a decir solo **a quién afecta** un cambio (al usuario o a todo el sistema). No decide permisos ni oculta opciones, porque el programa siempre corre elevado (P-13). Con eso H-02 deja de ser un problema de permisos: las ramas de directivas de HKCU son de alcance usuario y se escriben elevado sobre `HKU\<SID>`. | Simplifica el contrato. El dato se conserva porque define el destino del cambio y lo que se informa al usuario. |

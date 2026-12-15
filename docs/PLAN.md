@@ -40,7 +40,7 @@ Una sesión nunca escribe fuera de sus carpetas. Si necesita un cambio en una ca
 Contrato v1 en borrador (A1) y auditoría de licencias (E), en paralelo. Revisión del contrato por consumidores (R). Ajustes y congelado del contrato v1.0.0.
 
 ### Etapa 1 · Rebanada vertical 1: registro HKCU
-El caso más simple que recorre todo el sistema, sin elevación.
+El caso más simple que recorre todo el sistema. Incluye desde el inicio el pedido de administrador y la aplicación sobre `HKU\<SID>` del usuario que abrió el programa (RF-04, RF-05).
 - A: lock de fuentes y extracción **solo** de átomos de registro HKCU de 2–3 fuentes (~10–30 átomos), con textos en `es`.
 - A: casos de prueba compartidos (vectores) para esos átomos.
 - B: motor PS mínimo: entorno, filtro, leer estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima.
@@ -49,15 +49,15 @@ El caso más simple que recorre todo el sistema, sin elevación.
 
 **Salida medible:** 100% de vectores en verde en PS 5.1 y 7; ida y vuelta aplicar → revertir deja el registro idéntico (diff vacío); 0 literales en la interfaz.
 
-### Etapa 2 · Rebanada vertical 2: registro HKLM + elevación
-Ejercita el alcance sistema, el relanzamiento elevado y el problema de HKCU con otra cuenta (RF-05).
+### Etapa 2 · Rebanada vertical 2: registro HKLM y directivas
+Ejercita los cambios de todo el sistema, las claves de directiva y la elevación con otra cuenta (RF-05).
 En paralelo, **C hace un spike**: leer el catálogo y pasar los vectores de la rebanada 1 desde C#. Valida que el contrato sea neutral al lenguaje antes de que el motor PS crezca.
 
 ### Etapa 3 · Rebanadas por tipo
 Servicios, tareas programadas, appx, características y capacidades, archivos, hosts y firewall, y comandos opacos. Una rebanada por tipo, con el mismo patrón.
 
 ### Etapa 4 · Clasificación y escala
-Requisitos de edición y build con evidencia (ADMX → Policy CSP → código de los proyectos → manual), extracción completa de las 15 fuentes y agrupación en temas.
+Requisitos de edición y build con evidencia (ADMX → Policy CSP → código de los proyectos → manual), extracción completa de las 14 fuentes y agrupación en temas.
 
 ### Etapa 5 · Producto
 GUI en C#, release, firma, CI e idiomas adicionales.
