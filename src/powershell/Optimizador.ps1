@@ -2,7 +2,10 @@
 # Abre Optimizer-Rebuild. Guarda quién lo abrió y pide administrador.
 #   -Simular             muestra lo que haría, sin pedir administrador y sin cambiar nada
 #   -UsuarioDestinoSid   lo pasa este mismo lanzador a la ventana elevada
+[CmdletBinding(PositionalBinding = $false)]
 param([switch]$Simular, [string]$UsuarioDestinoSid)
+# Antes que cualquier comando: solo los módulos de PowerShell, nunca los de carpetas que puede escribir el usuario
+$env:PSModulePath = $PSHOME + '\Modules'
 $ErrorActionPreference = 'Stop'
 
 # Junto al programa en una versión publicada; en la raíz del repo mientras se desarrolla
