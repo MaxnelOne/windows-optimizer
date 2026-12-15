@@ -35,9 +35,9 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Tarea | Dueño | Depende de | Estado |
 |---|---|---|---|---|
-| T-011 | Agrupación según RF-17 a RF-19 y extracción de registro (HKCU, HKLM y directivas) de las 14 fuentes para Windows 11 Pro x64 | A | T-008c (regla) | en curso, por tandas de grupos completos (P-31, P-32) |
-| T-015 | Consola desplegable (RF-17), grupos por característica (RF-18) e interruptor "Opciones avanzadas" (RF-19) | B | T-008c | en curso |
-| T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | pendiente |
+| T-011 | Agrupación según RF-17 a RF-19 y extracción de registro (HKCU, HKLM y directivas) de las 14 fuentes para Windows 11 Pro x64 | A | T-008c (regla) | en curso: 2 de 4 tandas (`f902393`), 373 de 598 candidatos decididos (P-31, P-32) |
+| T-015 | Consola desplegable (RF-17), grupos por característica (RF-18) e interruptor "Opciones avanzadas" (RF-19) | B | T-008c | en revisión (`1f08611`) |
+| T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | en curso |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | pendiente |
 | T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | pendiente |
 | T-018 | Versión 1.0.0: correcciones del uso, revisión final y paquete | A, B, R | T-017 | pendiente |
