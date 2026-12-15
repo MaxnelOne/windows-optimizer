@@ -6,163 +6,178 @@ Cada regla tiene id estable. Las de esquema están en la anotación `x-regla` de
 las semánticas, en `herramientas/contrato/semantica.py`. Cada una tiene al menos un caso inválido
 en `pruebas/esquema/invalidos/`.
 
-| Regla | Dónde | Qué exige |
-|---|---|---|
-| R-AGR-CARACTERISTICA | esquema `agrupacion` | Una característica agrupa átomos que el usuario aplica juntos. |
-| R-AGR-ESTRUCTURA | esquema `agrupacion` | Documento de agrupación: temas y características. |
-| R-AGR-ID-UNICO | semántica | Ids de temas y de características únicos. |
-| R-AGR-REF-ATOMO | semántica | Los átomos de una característica existen en el catálogo. |
-| R-AGR-REF-TEMA | semántica | El tema de una característica y el padre de un tema existen. |
-| R-AGR-TEMA | esquema `agrupacion` | Un tema es una sección de la interfaz. |
-| R-ALC-APPX | esquema `atomo` | Desinstalar para el usuario destino es alcance usuario; todo lo demás es sistema. |
-| R-ALC-ARCHIVO | esquema `atomo` | Rutas bajo el perfil del usuario (USERPROFILE, LOCALAPPDATA, APPDATA, TEMP): alcance usuario; cualquier otra: sistema. |
-| R-ALC-MANUAL | esquema `atomo` | El alcance de un átomo opaco lo declara una persona: ALC-MANUAL si y solo si tipo comando. |
-| R-ALC-REG-HKCU | esquema `atomo` | Registro en HKCU: alcance usuario. |
-| R-ALC-REG-MAQUINA | esquema `atomo` | Registro en HKLM o HKU: alcance sistema. |
-| R-ALC-REGLA-VALOR | esquema `atomo` | Regla que derivó el alcance (tabla en ADR 0005). |
-| R-ALC-TIPO-SISTEMA | esquema `atomo` | Tipos que siempre tocan configuración de máquina. |
-| R-ALC-VALOR | esquema `atomo` | Solo dos alcances. |
-| R-APX-ACCION | esquema `atomo` | Acciones de appx. |
-| R-APX-AMBITO | esquema `atomo` | desaprovisionar actúa sobre la imagen; desinstalar sobre usuario o todos_usuarios. |
-| R-APX-OBJETIVO | esquema `atomo` | Objetivo de un átomo appx. |
-| R-ATO-ESTRUCTURA | esquema `atomo` | Campos obligatorios del átomo y prohibición de campos desconocidos. |
-| R-ATO-TIPO | esquema `comun` | Lista cerrada de tipos de átomo; agregar uno es un cambio MENOR del esquema (ADR 0004). |
-| R-BCD-ACCION | esquema `atomo` | Acciones de BCD. |
-| R-BCD-OBJETIVO | esquema `atomo` | Objetivo de BCD: entrada conocida y nombre de elemento de bcdedit en minúscula. |
-| R-BCD-VALOR | esquema `atomo` | establecer lleva el valor textual; eliminar_valor no. |
-| R-CAP-ACCION | esquema `atomo` | Acciones de capacidad. |
-| R-CAP-NOMBRE | esquema `atomo` | Nombre completo de capacidad: cinco partes separadas por ~ con versión al final. |
-| R-CMD-ACCION | esquema `atomo` | comando solo admite ejecutar. |
-| R-CMD-OBJETIVO | esquema `atomo` | Objetivo de comando: solo el intérprete. |
-| R-CMD-VALOR | esquema `atomo` | El código a ejecutar va en valor como cadena no vacía. |
-| R-COM-ARBOL-REGISTRO | esquema `comun` | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos. |
-| R-COM-CODIGO | esquema `comun` | Bloque de código opaco: intérprete más texto no vacío. |
-| R-COM-COMMIT | esquema `comun` | Commit de git completo: 40 dígitos hex en minúscula. |
-| R-COM-GUID | esquema `comun` | GUID normalizado: minúsculas, sin llaves. |
-| R-COM-ID-SIMBOLICO | esquema `comun` | Ids de temas, características y proyectos: minúsculas, dígitos, guiones y puntos. |
-| R-COM-INTERPRETE | esquema `comun` | Intérpretes admitidos para código opaco; solo lo ejecuta el motor PowerShell. |
-| R-COM-IP | esquema `atomo` | Dirección IPv4 en decimal con puntos o IPv6 en hex minúscula. |
-| R-COM-MOMENTO | esquema `comun` | Fecha y hora ISO 8601 en UTC con sufijo Z, sin fracción o con milisegundos. |
-| R-COM-SEMVER | esquema `comun` | Una versión de esquema es MAYOR.MENOR.PARCHE sin prefijos ni sufijos. |
-| R-COM-SHA256 | esquema `comun` | SHA-256 en hex minúscula. |
-| R-COM-SID | esquema `comun` | SID de Windows en forma textual S-1-... |
-| R-DEF-ACCION | esquema `atomo` | Acciones de defender. |
-| R-DEF-OBJETIVO | esquema `atomo` | establecer_preferencia apunta a una preferencia de Set-MpPreference y lleva valor; las exclusiones apuntan a clase+elemento y no llevan valor. |
-| R-DET-ESTRUCTURA | esquema `atomo` | consulta lleva código; los demás modos no. |
-| R-DET-PORTABILIDAD | esquema `atomo` | Un átomo estructurado se detecta por derivación; uno opaco, por consulta. |
-| R-DNS-ACCION | esquema `atomo` | Acciones de dns. |
-| R-DNS-OBJETIVO | esquema `atomo` | Objetivo de dns: qué adaptadores y qué familia IP. |
-| R-DNS-VALOR | esquema `atomo` | establecer_servidores lleva una lista no vacía de IPs; restablecer_automatico no lleva valor. |
-| R-ED-FAMILIA | esquema `comun` | Familias de edición; la tabla EditionID -> familia está en catalogo/datos/ediciones.json. |
-| R-EDT-ESTRUCTURA | esquema `ediciones` | Tabla EditionID -> familia. |
-| R-EDT-FILA | esquema `ediciones` | Una fila de la tabla. |
-| R-EDT-UNICO | semántica | Cada EditionID aparece una sola vez (sin distinguir mayúsculas). |
-| R-EFE-DIRECTIVA | esquema `atomo` | Una clave de directiva declara quién la puede pisar; una que no lo es no declara nada. |
-| R-EFE-ESTRUCTURA | esquema `atomo` | Efectos de aplicar el átomo. |
-| R-EFE-POLICIES | semántica | Un átomo de registro bajo SOFTWARE\Policies o SOFTWARE\Microsoft\Windows\CurrentVersion\Policies (sin distinguir mayúsculas) tiene es_directiva true. |
-| R-EFE-RIESGO | esquema `atomo` | Riesgo medio o alto exige motivo (clave de texto). |
-| R-EST-ESTRUCTURA | esquema `atomo` | Detección y situación por defecto. |
-| R-EVI-CODIGO-INFERIDO | esquema `comun` | Que un proyecto de debloat lo haga no prueba compatibilidad: codigo_proyecto da como máximo nivel inferido. |
-| R-EVI-DESCONOCIDO | esquema `comun` | nivel desconocido si y solo si fuente ninguna. |
-| R-EVI-ESTRUCTURA | esquema `comun` | Toda afirmación sobre requisitos o valores por defecto lleva fuente y nivel. |
-| R-FIL-ACCION | esquema `atomo` | Acciones de archivo. |
-| R-FIL-OBJETIVO | esquema `atomo` | Objetivo de un átomo de archivo: ruta absoluta con unidad o con variable de entorno en mayúsculas al principio; sin '..' ni barras normales. |
-| R-FIL-PATRON | esquema `atomo` | patron y recursivo solo tienen sentido al vaciar una carpeta. |
-| R-FIL-VALOR | esquema `atomo` | renombrar lleva el nombre nuevo (sin barras); las demás acciones no llevan valor. |
-| R-FORMATO | semántica | Los archivos del catálogo están en forma canónica (canonico.archivo): mismo contenido, mismos bytes. |
-| R-FWL-ACCION | esquema `atomo` | Acciones de firewall. |
-| R-FWL-OBJETIVO | esquema `atomo` | Objetivo de firewall: nombre (Name, no DisplayName) de la regla. |
-| R-FWL-REGLA | esquema `atomo` | Definición estructurada de una regla de firewall. |
-| R-FWL-VALOR | esquema `atomo` | crear_regla lleva la definición de la regla; las demás acciones no llevan valor. |
-| R-HST-ACCION | esquema `atomo` | Acciones de hosts. |
-| R-HST-OBJETIVO | esquema `atomo` | Objetivo de hosts: un nombre de dominio en minúscula. |
-| R-HST-VALOR | esquema `atomo` | agregar_entrada lleva la IP a la que se redirige; quitar_entrada no lleva valor. |
-| R-I18N-ESPACIO | esquema `textos` | Las claves empiezan con el prefijo de su espacio. |
-| R-I18N-ESTRUCTURA | esquema `textos` | Archivo de traducciones de un idioma. |
-| R-I18N-FALTA | semántica | Toda clave de texto referenciada existe en el idioma base (es). |
-| R-I18N-HUERFANA | semántica | Toda clave del espacio catalogo del idioma base la usa algún documento (0 claves huérfanas, RF-08). |
-| R-I18N-TEXTO | esquema `textos` | Texto: cadena no vacía, u objeto con la variable que decide el plural y sus formas CLDR (other obligatoria). |
-| R-ID-DERIVADO | semántica | El id de cada átomo es el que da idatomo.derivar_id (ADR 0003). |
-| R-ID-FORMATO | esquema `comun` | El id es '<prefijo de tipo>-' más 16 dígitos hexadecimales en minúscula (ADR 0003). |
-| R-ID-UNICO | semántica | No hay dos átomos con el mismo id. |
-| R-LOTE-ESTRUCTURA | esquema `lote` | Archivo del catálogo con átomos de un tipo. |
-| R-LOTE-TIPO | semántica | Todos los átomos de un lote son del tipo del lote. |
-| R-NOMBRE-OBJETIVO | esquema `atomo` | Objetivo identificado solo por nombre. |
-| R-OPT-ACCION | esquema `atomo` | Acciones de característica opcional. |
-| R-ORDEN | semántica | Los arreglos que son conjuntos están ordenados (relaciones, incluye, pisable_por, procedencia, filas de tablas, átomos de un lote, características). |
-| R-PORT-COMANDO | esquema `atomo` | comando es el único tipo opaco; todos los demás son estructurados. |
-| R-PORT-VALOR | esquema `atomo` | Solo dos modos de portabilidad. |
-| R-PRED | esquema `atomo` | Situación del átomo en un Windows recién instalado; desconocido exige evidencia desconocida y sin valor. |
-| R-PRED-AUSENTE | esquema `atomo` | Un objetivo ausente no tiene valor por defecto. |
-| R-PRED-DESCONOCIDO | esquema `atomo` | Un valor por defecto desconocido no afirma nada. |
-| R-PROC-FUENTE | esquema `atomo` | Una fuente de proyecto lleva commit, línea, extractor y spdx; una manual no lleva commit, extractor ni spdx. |
-| R-PROC-HONE | semántica | Un átomo cuya única procedencia es honectrl no entra al catálogo (reglas de licencias R8). |
-| R-PROC-LINEAS | semántica | En procedencia.linea, desde <= hasta. |
-| R-PROC-LISTA | esquema `atomo` | Al menos una fuente. |
-| R-PROC-PROYECTO | semántica | procedencia.proyecto es 'manual' o un id de catalogo/datos/proyectos.json. |
-| R-PROC-SIN-COPIA | esquema `atomo` | Nada copiado vive dentro de catalogo/ (reglas de licencias R7): en la versión 1 no hay clases *_copiado. |
-| R-PRY-ESTRUCTURA | esquema `proyectos` | Lista de proyectos fuente. |
-| R-PRY-FILA | esquema `proyectos` | Un proyecto fuente. |
-| R-PRY-LICENCIAS | semántica | Los ids de proyecto son exactamente los de docs/licencias/fuentes.json (sesión E). |
-| R-PRY-UNICO | semántica | Ids de proyecto únicos y distintos de 'manual'. |
-| R-PWR-ACCION | esquema `atomo` | Acciones de energía. |
-| R-PWR-OBJETIVO | esquema `atomo` | establecer_indice apunta a esquema+subgrupo+configuración+corriente y lleva un entero; activar_esquema apunta a un esquema y no lleva valor. |
-| R-REG-ACCION | esquema `atomo` | Acciones de registro. |
-| R-REG-NOMBRE | esquema `atomo` | Las acciones sobre valores llevan nombre; las acciones sobre claves no. |
-| R-REG-OBJETIVO | esquema `atomo` | Objetivo de un átomo de registro. |
-| R-REG-RUTA | esquema `atomo` | Ruta relativa a la colmena: segmentos no vacíos separados por una barra invertida, sin la colmena al principio. |
-| R-REL-CICLO | semántica | Las dependencias no forman ciclos. |
-| R-REL-DEP-CONFLICTO | semántica | Un átomo no depende de un átomo con el que está en conflicto. |
-| R-REL-ESTRUCTURA | esquema `atomo` | Listas de ids sin repetir. |
-| R-REL-EXISTE | semántica | Todo id de depende_de, conflictos y atomo_inverso existe en el catálogo. |
-| R-REL-INVERSO | semántica | El atomo_inverso tiene la misma clave de objetivo que el átomo. |
-| R-REL-MISMO-OBJETIVO | semántica | Dos átomos con la misma clave de objetivo y distinto id se declaran en conflicto. |
-| R-REL-PROPIO | semántica | Un átomo no se referencia a sí mismo en relaciones ni como inverso. |
-| R-REL-SIMETRIA | semántica | Si A está en conflicto con B, B está en conflicto con A. |
-| R-REQ-ARQ | esquema `atomo` | Lista de arquitecturas, o ['*'] para todas. |
-| R-REQ-ARQ-VALOR | esquema `comun` | Arquitectura del sistema operativo (no del proceso). |
-| R-REQ-BUILD | esquema `atomo` | Builds mínimo y máximo inclusivos, enteros de CurrentBuildNumber, o null sin límite. |
-| R-REQ-BUILD-RANGO | semántica | En requisitos.build, minimo <= maximo cuando ambos son números. |
-| R-REQ-EDICIONES | esquema `atomo` | Lista de familias, o ['*'] para todas; '*' no se mezcla con familias. |
-| R-REQ-ESTRUCTURA | esquema `atomo` | Ediciones, build y arquitecturas, cada uno con evidencia. |
-| R-REV-ESTRATEGIA | esquema `atomo` | El motivo coincide con la estrategia y cada estrategia lleva su dato: atomo_inverso exige atomo_inverso, codigo exige codigo, y ninguno aparece de más. |
-| R-REV-ESTRUCTURA | esquema `atomo` | Estructura de la reversión. |
-| R-REV-MOTIVO | esquema `atomo` | Cada reversibilidad tiene su conjunto de motivos y de estrategias. |
-| R-REV-PORTABILIDAD | esquema `atomo` | Un átomo opaco no puede restaurar estado previo (no se sabe qué tocó); uno estructurado no lleva código de reversión. |
-| R-RSP-ENTRADA | esquema `respaldo` | Una entrada del registro de escritura anticipada. |
-| R-RSP-ERROR | esquema `respaldo` | error si y solo si resultado fallido. |
-| R-RSP-ESTRUCTURA | esquema `respaldo` | Documento respaldo.json de una sesión de aplicación. |
-| R-RSP-HKU-SID | semántica | En un respaldo, objetivo_resuelto de registro con colmena HKU resuelta desde HKCU lleva sid igual al del usuario destino. |
-| R-RSP-ID | esquema `respaldo` | UUID en minúscula. |
-| R-RSP-OBJ-ARCHIVO | esquema `respaldo` | Archivo resuelto: ruta absoluta sin variables. |
-| R-RSP-OBJ-REGISTRO | esquema `respaldo` | Registro resuelto: HKCU nunca aparece; HKU lleva sid. |
-| R-RSP-PREVIO-APPX | esquema `respaldo` | Instalación y aprovisionamiento previos. |
-| R-RSP-PREVIO-ARCHIVO | esquema `respaldo` | Existencia y copia opcional. |
-| R-RSP-PREVIO-BCD | esquema `respaldo` | Valor previo del elemento BCD. |
-| R-RSP-PREVIO-CAP | esquema `respaldo` | Estado previo de la capacidad. |
-| R-RSP-PREVIO-COMANDO | esquema `respaldo` | Un comando opaco no captura estado. |
-| R-RSP-PREVIO-DEFENDER | esquema `respaldo` | Valor previo de la preferencia o existencia de la exclusión. |
-| R-RSP-PREVIO-DNS | esquema `respaldo` | Servidores previos por adaptador. |
-| R-RSP-PREVIO-ENERGIA | esquema `respaldo` | Índice previo o esquema activo previo. |
-| R-RSP-PREVIO-EXISTIA | esquema `respaldo` | Si no existía, no hay valor ni árbol. |
-| R-RSP-PREVIO-FIREWALL | esquema `respaldo` | Existencia, habilitación y definición previa. |
-| R-RSP-PREVIO-HOSTS | esquema `respaldo` | Líneas previas del dominio. |
-| R-RSP-PREVIO-OPT | esquema `respaldo` | Estado DISM previo. |
-| R-RSP-PREVIO-REGISTRO | esquema `respaldo` | Valor previo (acciones de valor) o subárbol previo (acciones de clave). |
-| R-RSP-PREVIO-SERVICIO | esquema `respaldo` | Inicio y ejecución previos; para eliminar, la clave del servicio. |
-| R-RSP-PREVIO-TAREA | esquema `respaldo` | Existencia, habilitación y XML para eliminar. |
-| R-RSP-SECUENCIA | semántica | Las entradas de un respaldo tienen secuencia 1, 2, 3... sin huecos. |
-| R-SVC-ACCION | esquema `atomo` | Acciones de servicio. |
-| R-SVC-OBJETIVO | esquema `atomo` | Objetivo de un átomo de servicio. |
-| R-SVC-VALOR | esquema `atomo` | establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor. |
-| R-TSK-ACCION | esquema `atomo` | Acciones de tarea programada. |
-| R-TSK-OBJETIVO | esquema `atomo` | Objetivo de un átomo de tarea programada. |
-| R-TXT-CLAVE | esquema `comun` | Los textos se guardan como claves de traducción, nunca como texto incrustado. |
-| R-TXT-DERIVADA | semántica | Las claves de texto se derivan del id: atomo.<id>.<campo>, atomo.<id>.riesgo, tema.<id>.<campo>, caracteristica.<id>.<campo> (RF-08). |
-| R-TXT-ESTRUCTURA | esquema `atomo` | Claves de traducción del átomo. |
-| R-VALOR-COHERENCIA | esquema `comun` | La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal, BINARY/NONE hex minúscula, MULTI_SZ y lista_cadenas arreglo de cadenas. |
-| R-VALOR-PAR | esquema `atomo` | valor y tipo_dato van juntos. |
-| R-VALOR-PROHIBIDO | esquema `atomo` | La acción no lleva valor. |
-| R-VALOR-REG | esquema `atomo` | Los átomos de registro usan tipos REG_*; los demás, tipos genéricos. |
-| R-VALOR-REQUERIDO | esquema `atomo` | La acción exige valor y tipo_dato. |
-| R-VALOR-TIPO-DATO | esquema `comun` | Tipos de registro REG_* y tipos genéricos para los demás átomos. |
+Una regla **provisional** solo alcanza a tipos de átomo que todavía no se congelan (ADR 0008);
+puede cambiar sin subir la versión MAYOR.
+
+| Regla | Dónde | Estado | Qué exige |
+|---|---|---|---|
+| R-AGR-CARACTERISTICA | esquema `agrupacion` | candidato | Una característica agrupa átomos que el usuario aplica juntos. |
+| R-AGR-ESTRUCTURA | esquema `agrupacion` | candidato | Documento de agrupación: temas y características. |
+| R-AGR-ID-UNICO | semántica | candidato | Ids de temas y de características únicos. |
+| R-AGR-REF-ATOMO | semántica | candidato | Los átomos de una característica existen en el catálogo. |
+| R-AGR-REF-TEMA | semántica | candidato | El tema de una característica y el padre de un tema existen. |
+| R-AGR-TEMA | esquema `agrupacion` | candidato | Un tema es una sección de la interfaz. |
+| R-ALC-APPX | esquema `atomo` | provisional | Desinstalar para el usuario destino es alcance usuario; todo lo demás es sistema. |
+| R-ALC-ARCHIVO | esquema `atomo` | provisional | Rutas bajo el perfil del usuario (USERPROFILE, LOCALAPPDATA, APPDATA, TEMP): alcance usuario; cualquier otra: sistema. |
+| R-ALC-REG-HKCU | esquema `atomo` | candidato | Registro en HKCU: afecta al usuario destino, también bajo las ramas de directivas (H-02). |
+| R-ALC-REG-MAQUINA | esquema `atomo` | candidato | Registro en HKLM o en una ruta explícita de HKU: afecta al sistema. |
+| R-ALC-TIPO-SISTEMA | esquema `atomo` | provisional | Tipos que siempre tocan configuración de máquina. |
+| R-ALC-VALOR | esquema `atomo` | candidato | Solo dos alcances. |
+| R-APX-ACCION | esquema `atomo` | provisional | Acciones de appx. |
+| R-APX-AMBITO | esquema `atomo` | provisional | desaprovisionar actúa sobre la imagen; desinstalar sobre usuario o todos_usuarios. |
+| R-APX-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo appx. |
+| R-ATO-ESTRUCTURA | esquema `atomo` | candidato | Campos obligatorios del átomo y prohibición de campos desconocidos. |
+| R-ATO-TIPO | esquema `comun` | candidato | Lista cerrada de tipos de átomo; agregar uno es un cambio MENOR del esquema (ADR 0004). |
+| R-BCD-ACCION | esquema `atomo` | provisional | Acciones de BCD. |
+| R-BCD-OBJETIVO | esquema `atomo` | provisional | Objetivo de BCD: entrada conocida y nombre de elemento de bcdedit en minúscula. |
+| R-BCD-VALOR | esquema `atomo` | provisional | establecer lleva el valor textual; eliminar_valor no. |
+| R-CAP-ACCION | esquema `atomo` | provisional | Acciones de capacidad. |
+| R-CAP-NOMBRE | esquema `atomo` | provisional | Nombre completo de capacidad: cinco partes separadas por ~ con versión al final. |
+| R-CMD-ACCION | esquema `atomo` | provisional | comando solo admite ejecutar. |
+| R-CMD-OBJETIVO | esquema `atomo` | provisional | Objetivo de comando: solo el intérprete. |
+| R-CMD-VALOR | esquema `atomo` | provisional | El código a ejecutar va en valor como cadena no vacía. |
+| R-COM-ARBOL-NIVELES | semántica | candidato | Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25). |
+| R-COM-ARBOL-REGISTRO | esquema `comun` | candidato | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). |
+| R-COM-CODIGO | esquema `comun` | provisional | Bloque de código opaco: intérprete más texto no vacío. |
+| R-COM-COMMIT | esquema `comun` | candidato | Commit de git completo: 40 dígitos hex en minúscula. |
+| R-COM-GUID | esquema `comun` | provisional | GUID normalizado: minúsculas, sin llaves. |
+| R-COM-ID-SIMBOLICO | esquema `comun` | candidato | Ids de temas, características y proyectos: minúsculas, dígitos, guiones y puntos. |
+| R-COM-INTERPRETE | esquema `comun` | provisional | Intérpretes admitidos para código opaco. Los dos motores lo ejecutan en un proceso hijo (P-09). |
+| R-COM-IP | esquema `atomo` | provisional | Dirección IPv4 en decimal con puntos o IPv6 en hex minúscula. |
+| R-COM-MOMENTO | esquema `comun` | candidato | Fecha y hora ISO 8601 en UTC con sufijo Z, sin fracción o con milisegundos. |
+| R-COM-SEMVER | esquema `comun` | candidato | Una versión de esquema es MAYOR.MENOR.PARCHE sin prefijos ni sufijos. |
+| R-COM-SHA256 | esquema `comun` | candidato | SHA-256 en hex minúscula. |
+| R-COM-SID | esquema `comun` | candidato | SID de Windows en forma textual S-1-... |
+| R-DEF-ACCION | esquema `atomo` | provisional | Acciones de defender. |
+| R-DEF-OBJETIVO | esquema `atomo` | provisional | establecer_preferencia apunta a una preferencia de Set-MpPreference y lleva valor; las exclusiones apuntan a clase+elemento y no llevan valor. |
+| R-DET-COMANDO | esquema `atomo` | provisional | deteccion está si y solo si tipo es comando; los demás tipos se detectan según la tabla del ADR 0004. |
+| R-DET-ESTRUCTURA | esquema `atomo` | provisional | consulta lleva código; no_detectable no. |
+| R-DNS-ACCION | esquema `atomo` | provisional | Acciones de dns. |
+| R-DNS-OBJETIVO | esquema `atomo` | provisional | Objetivo de dns: qué adaptadores y qué familia IP. |
+| R-DNS-VALOR | esquema `atomo` | provisional | establecer_servidores lleva una lista no vacía de IPs; restablecer_automatico no lleva valor. |
+| R-ED-FAMILIA | esquema `comun` | candidato | Familias de edición; la tabla EditionID -> familia está en catalogo/datos/ediciones.json. |
+| R-EDT-ESTRUCTURA | esquema `ediciones` | candidato | Tabla EditionID -> familia. |
+| R-EDT-FILA | esquema `ediciones` | candidato | Una fila de la tabla. |
+| R-EDT-UNICO | semántica | candidato | Cada EditionID aparece una sola vez (sin distinguir mayúsculas). |
+| R-EFE-DIRECTIVA | esquema `atomo` | candidato | Una clave de directiva declara quién la puede pisar; una que no lo es no declara nada. |
+| R-EFE-ESTRUCTURA | esquema `atomo` | candidato | Efectos de aplicar el átomo. |
+| R-EFE-POLICIES | semántica | candidato | Un átomo de registro bajo SOFTWARE\Policies o SOFTWARE\Microsoft\Windows\CurrentVersion\Policies (sin distinguir mayúsculas) tiene es_directiva true. |
+| R-EFE-REQUIERE | esquema `comun` | candidato | Lista cerrada de acciones posteriores. |
+| R-EFE-RIESGO | esquema `atomo` | candidato | Lista cerrada de niveles de riesgo. |
+| R-ERR-CODIGO | esquema `comun` | candidato | Lista cerrada de códigos de error comunes a los dos motores; cada uno tiene su texto error.<código en minúscula> (R-I18N-LISTAS). |
+| R-EVI-CODIGO-INFERIDO | esquema `comun` | candidato | Que un proyecto de debloat lo haga no prueba compatibilidad: codigo_proyecto da como máximo nivel inferido. |
+| R-EVI-DESCONOCIDO | esquema `comun` | candidato | nivel desconocido si y solo si fuente ninguna. |
+| R-EVI-ESTRUCTURA | esquema `comun` | candidato | Toda afirmación sobre requisitos lleva fuente y nivel. |
+| R-FIL-ACCION | esquema `atomo` | provisional | Acciones de archivo. |
+| R-FIL-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de archivo: ruta absoluta con unidad o con variable de entorno en mayúsculas al principio; sin '..' ni barras normales. |
+| R-FIL-PATRON | esquema `atomo` | provisional | patron y recursivo solo tienen sentido al vaciar una carpeta. |
+| R-FIL-VALOR | esquema `atomo` | provisional | renombrar lleva el nombre nuevo (sin barras); las demás acciones no llevan valor. |
+| R-FORMATO | semántica | candidato | Los archivos del catálogo están en forma canónica (canonico.archivo): mismo contenido, mismos bytes. |
+| R-FWL-ACCION | esquema `atomo` | provisional | Acciones de firewall. |
+| R-FWL-OBJETIVO | esquema `atomo` | provisional | Objetivo de firewall: nombre (Name, no DisplayName) de la regla. |
+| R-FWL-REGLA | esquema `atomo` | provisional | Definición estructurada de una regla de firewall. |
+| R-FWL-VALOR | esquema `atomo` | provisional | crear_regla lleva la definición de la regla; las demás acciones no llevan valor. |
+| R-HST-ACCION | esquema `atomo` | provisional | Acciones de hosts. |
+| R-HST-OBJETIVO | esquema `atomo` | provisional | Objetivo de hosts: un nombre de dominio en minúscula. |
+| R-HST-VALOR | esquema `atomo` | provisional | agregar_entrada lleva la IP a la que se redirige; quitar_entrada no lleva valor. |
+| R-I18N-ESPACIO | esquema `textos` | candidato | Las claves empiezan con el prefijo de su espacio. |
+| R-I18N-ESTRUCTURA | esquema `textos` | candidato | Archivo de traducciones de un idioma. |
+| R-I18N-FALTA | semántica | candidato | El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema. |
+| R-I18N-HUERFANA | semántica | candidato | Toda clave del espacio catalogo del idioma base corresponde a un documento y a un campo conocido (0 claves huérfanas, RF-08). Opcionales: atomo.<id>.advertencia y tema.<id>.descripcion. |
+| R-I18N-LISTAS | semántica | candidato | En es, el espacio error tiene exactamente un texto por código de comun#codigo_error, y el espacio ui, uno ui.filtro.<motivo> por motivo de comun#motivo_filtro. |
+| R-I18N-MARCADOR | semántica | candidato | En un texto, toda llave es parte de un marcador {nombre} o está duplicada. |
+| R-I18N-TEXTO | esquema `textos` | candidato | Texto: cadena no vacía, u objeto con la variable que decide el plural y sus formas CLDR (other obligatoria). |
+| R-ID-DERIVADO | semántica | candidato | El id de cada átomo es el que da idatomo.derivar_id (ADR 0003). |
+| R-ID-FORMATO | esquema `comun` | candidato | El id es '<prefijo de tipo>-' más 16 dígitos hexadecimales en minúscula (ADR 0003). |
+| R-ID-UNICO | semántica | candidato | No hay dos átomos con el mismo id. |
+| R-LOTE-ESTRUCTURA | esquema `lote` | candidato | Archivo del catálogo con átomos de un tipo. |
+| R-LOTE-TIPO | semántica | candidato | Todos los átomos de un lote son del tipo del lote. |
+| R-MAN-AL-DIA | semántica | candidato | El manifiesto lista exactamente los archivos del catálogo, con su hash y el hash total. |
+| R-MAN-ARCHIVO | esquema `manifiesto` | candidato | Ruta relativa a catalogo/, con barras normales y sin segmentos que empiecen con punto. |
+| R-MAN-ESTRUCTURA | esquema `manifiesto` | candidato | Índice del catálogo publicado. |
+| R-MAN-PROVISIONAL | semántica | candidato | El manifiesto no publica lotes de un tipo provisional (D-05). |
+| R-NOMBRE-OBJETIVO | esquema `atomo` | provisional | Objetivo identificado solo por nombre. |
+| R-OPT-ACCION | esquema `atomo` | provisional | Acciones de característica opcional. |
+| R-ORDEN | semántica | candidato | Los arreglos que son conjuntos están ordenados (relaciones, incluye, rangos y sus familias, pisable_por, procedencia, filas de tablas, átomos de un lote, características). |
+| R-PROC-CLASE | esquema `atomo` | candidato | codigo_propio solo puede venir de este repo: de un proyecto o de Microsoft se toman únicamente hechos. |
+| R-PROC-CODIGO-PROPIO | esquema `atomo` | provisional | Todo comando declara al menos una fuente codigo_propio: el código lo redactó el proyecto (RF-13). |
+| R-PROC-FUENTE | esquema `atomo` | candidato | Cada clase de fuente lleva sus campos y ninguno de las otras; nada copiado. |
+| R-PROC-LINEAS | semántica | candidato | En procedencia.linea, desde <= hasta. |
+| R-PROC-LISTA | esquema `atomo` | candidato | Al menos una fuente. |
+| R-PROC-MICROSOFT | esquema `atomo` | candidato | referencia es un archivo .admx si documento es admx; si no, una URL https de microsoft.com o github.com/MicrosoftDocs. |
+| R-PROC-PROYECTO | semántica | candidato | procedencia.proyecto está en catalogo/datos/proyectos.json, que solo admite fuentes con estado solo_hechos (HoneCtrl está excluido, también como fuente secundaria). |
+| R-PRY-ESTRUCTURA | esquema `proyectos` | candidato | Lista de proyectos fuente. |
+| R-PRY-FILA | esquema `proyectos` | candidato | Un proyecto fuente. |
+| R-PRY-LICENCIAS | semántica | candidato | Los ids de proyecto son exactamente los de docs/licencias/fuentes.json con permitido_tomar.estado solo_hechos; cualquier otro estado (dudoso, excluido...) es no permitido. |
+| R-PRY-UNICO | semántica | candidato | Ids de proyecto únicos. |
+| R-PWR-ACCION | esquema `atomo` | provisional | Acciones de energía. |
+| R-PWR-OBJETIVO | esquema `atomo` | provisional | establecer_indice apunta a esquema+subgrupo+configuración+corriente y lleva un entero; activar_esquema apunta a un esquema y no lleva valor. |
+| R-REG-ACCION | esquema `atomo` | candidato | Acciones de registro. |
+| R-REG-FORMA-UNICA | semántica | candidato | Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo donde Windows redirige: HKLM\SOFTWARE salvo las ramas de directivas, y HKCU\Software\Classes. |
+| R-REG-HKU | semántica | candidato | Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. |
+| R-REG-NOMBRE | esquema `atomo` | candidato | Las acciones sobre valores llevan nombre; las acciones sobre claves no. |
+| R-REG-OBJETIVO | esquema `atomo` | candidato | Objetivo de un átomo de registro. |
+| R-REG-RUTA | esquema `atomo` | candidato | Ruta relativa a la colmena: segmentos no vacíos separados por una barra invertida, sin la colmena al principio. |
+| R-REG-TIPO-ESPECIFICO | semántica | candidato | No se escribe como registro lo que tiene un tipo propio: inicio, creación o borrado de servicios, tareas programadas, reglas de firewall, esquemas de energía y BCD. |
+| R-REL-CICLO | semántica | candidato | Las dependencias no forman ciclos. |
+| R-REL-DEP-CONFLICTO | semántica | candidato | Un átomo no depende de un átomo con el que está en conflicto. |
+| R-REL-ESTRUCTURA | esquema `atomo` | candidato | Listas de ids sin repetir. |
+| R-REL-EXISTE | semántica | candidato | Todo id de depende_de y conflictos existe en el catálogo. |
+| R-REL-MISMO-OBJETIVO | semántica | candidato | Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. No alcanza a comando. |
+| R-REL-PROPIO | semántica | candidato | Un átomo no se referencia a sí mismo en relaciones. |
+| R-REL-SIMETRIA | semántica | candidato | Si A está en conflicto con B, B está en conflicto con A. |
+| R-REQ-ARQ | esquema `atomo` | candidato | Lista de arquitecturas, o ['*'] para todas. |
+| R-REQ-ARQ-VALOR | esquema `comun` | candidato | Arquitectura del sistema operativo (no del proceso). |
+| R-REQ-BUILD | esquema `atomo` | candidato | Lista no vacía de rangos de build unidos por o; ausente si vale cualquier build. |
+| R-REQ-BUILD-RANGO | semántica | candidato | En cada rango de requisitos.build, minimo <= maximo cuando hay maximo. |
+| R-REQ-EDICIONES | esquema `atomo` | candidato | Lista de familias, o ['*'] para todas; '*' no se mezcla con familias. |
+| R-REQ-ESTRUCTURA | esquema `atomo` | candidato | Ediciones, build y arquitecturas, cada uno con evidencia. |
+| R-REV-ESTRATEGIA | esquema `atomo` | candidato | El motivo coincide con la estrategia, y codigo está si y solo si la estrategia es codigo. |
+| R-REV-ESTRUCTURA | esquema `atomo` | candidato | Estructura de la reversión. |
+| R-REV-MOTIVO | esquema `atomo` | candidato | Cada reversibilidad tiene su conjunto de motivos y de estrategias. |
+| R-REV-TIPO | esquema `atomo` | candidato | Un comando no puede restaurar estado previo (no se sabe qué tocó); los demás tipos no llevan código de reversión. |
+| R-RSP-ANCESTRO | semántica | candidato | ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. |
+| R-RSP-CAPTURA | esquema `respaldo` | candidato | Si no se pudo capturar, no se aplica: omitido nunca lleva estado_previo; todo otro resultado lo lleva, junto con objetivo_resuelto. |
+| R-RSP-COMPLETO | semántica | candidato | Un respaldo completo no tiene entradas pendientes. |
+| R-RSP-ENTRADA | esquema `respaldo` | candidato | Una entrada del registro de escritura anticipada. |
+| R-RSP-ERROR | esquema `respaldo` | candidato | error si y solo si resultado es fallido u omitido. |
+| R-RSP-ESTRATEGIA | esquema `respaldo` | provisional | codigo_reversion si y solo si la estrategia es codigo. |
+| R-RSP-ESTRUCTURA | esquema `respaldo` | candidato | Documento respaldo.json de una sesión de aplicación. |
+| R-RSP-HKU-SID | semántica | candidato | Un objetivo_resuelto de registro con destino usuario lleva el sid de usuario_destino; sin usuario_destino no hay entradas con ese destino. |
+| R-RSP-ID | esquema `respaldo` | candidato | UUID en minúscula. |
+| R-RSP-OBJ-ARCHIVO | esquema `respaldo` | provisional | Archivo resuelto: ruta absoluta sin variables ni segmentos '..'. |
+| R-RSP-OBJ-DESTINO | esquema `respaldo` | candidato | maquina: colmena y sin sid; usuario: HKU y sid; perfil_default: ni colmena ni sid. |
+| R-RSP-OBJ-REGISTRO | esquema `respaldo` | candidato | Registro resuelto: HKCU nunca aparece. |
+| R-RSP-PREVIO-APPX | esquema `respaldo` | provisional | Instalación y aprovisionamiento previos. |
+| R-RSP-PREVIO-ARCHIVO | esquema `respaldo` | provisional | Existencia y copia opcional, siempre dentro de archivos/ (sin segmentos '.' ni '..'). |
+| R-RSP-PREVIO-BCD | esquema `respaldo` | provisional | Valor previo del elemento BCD. |
+| R-RSP-PREVIO-CAP | esquema `respaldo` | provisional | Estado previo de la capacidad. |
+| R-RSP-PREVIO-COMANDO | esquema `respaldo` | provisional | Un comando opaco no captura estado. |
+| R-RSP-PREVIO-DEFENDER | esquema `respaldo` | provisional | Valor previo de la preferencia o existencia de la exclusión. |
+| R-RSP-PREVIO-DNS | esquema `respaldo` | provisional | Servidores previos por adaptador. |
+| R-RSP-PREVIO-ENERGIA | esquema `respaldo` | provisional | Índice previo o esquema activo previo. |
+| R-RSP-PREVIO-EXISTIA | esquema `respaldo` | candidato | ancestro_existente si y solo si la clave no existía; valor y tipo_dato si y solo si el valor existía; un valor no existe sin su clave. |
+| R-RSP-PREVIO-FIREWALL | esquema `respaldo` | provisional | Existencia, habilitación y definición previa. |
+| R-RSP-PREVIO-HOSTS | esquema `respaldo` | provisional | Líneas previas del dominio. |
+| R-RSP-PREVIO-OPT | esquema `respaldo` | provisional | Estado DISM previo. |
+| R-RSP-PREVIO-REGISTRO | esquema `respaldo` | candidato | Estado previo de un valor o una clave de registro. |
+| R-RSP-PREVIO-SERVICIO | esquema `respaldo` | provisional | Inicio y ejecución previos; para eliminar, la clave del servicio. |
+| R-RSP-PREVIO-TAREA | esquema `respaldo` | provisional | Existencia, habilitación y XML para eliminar. |
+| R-RSP-REG-ACCION | esquema `respaldo` | candidato | Registro: acciones conocidas y estrategia que no es codigo. |
+| R-RSP-REG-NOMBRE | esquema `respaldo` | candidato | El objetivo resuelto lleva nombre en las acciones sobre valores y no lo lleva en las acciones sobre claves. |
+| R-RSP-REG-PREVIO | esquema `respaldo` | candidato | Cada acción captura lo suyo: las de valor, valor_existia; eliminar_clave, arbol si la clave existía; crear_clave, nada más. |
+| R-RSP-REG-VALOR | esquema `respaldo` | candidato | valor y tipo_dato del átomo se copian si y solo si es registro / establecer_valor (tipo_dato nunca aparece en otros tipos). |
+| R-RSP-REVERSION | esquema `respaldo` | candidato | Un intento de reversión; error si y solo si fallido u omitido. |
+| R-RSP-REVERSIONES | semántica | candidato | Solo tienen reversiones las entradas aplicado, fallido o pendiente con estrategia distinta de ninguna, y después de un intento revertido no hay otro. |
+| R-RSP-SECUENCIA | semántica | candidato | Las entradas de un respaldo tienen secuencia 1, 2, 3... sin huecos. |
+| R-SVC-ACCION | esquema `atomo` | provisional | Acciones de servicio. |
+| R-SVC-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de servicio. |
+| R-SVC-VALOR | esquema `atomo` | provisional | establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor. |
+| R-TSK-ACCION | esquema `atomo` | provisional | Acciones de tarea programada. |
+| R-TSK-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de tarea programada. |
+| R-TXT-CLAVE | esquema `comun` | candidato | Los textos se guardan como claves de traducción, nunca como texto incrustado. |
+| R-VALOR-COHERENCIA | esquema `comun` | candidato | La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas. |
+| R-VALOR-PROHIBIDO | esquema `atomo` | candidato | La acción no lleva valor. |
+| R-VALOR-REG | esquema `atomo` | candidato | tipo_dato aparece solo en registro / establecer_valor; en los demás casos la forma la fijan el tipo y la acción (D-06). |
+| R-VALOR-REQUERIDO | esquema `atomo` | candidato | establecer_valor de registro exige valor y tipo_dato. |
+| R-VALOR-TIPO-DATO | esquema `comun` | candidato | Solo tipos de registro REG_*: en los demás tipos de átomo la forma de valor la fijan el tipo y la acción (D-06). |

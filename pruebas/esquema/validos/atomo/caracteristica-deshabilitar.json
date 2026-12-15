@@ -1,37 +1,22 @@
 {
   "accion": "deshabilitar",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "reiniciar",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "opt-a25d37e57a11eaa7",
   "objetivo": {
     "nombre": "WorkFolders-Client"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "Optimizer/OptimizeHelper.cs",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -64,9 +49,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -86,10 +69,6 @@
     "estrategia": "restaurar_estado_previo",
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
-  },
-  "textos": {
-    "descripcion": "atomo.opt-a25d37e57a11eaa7.descripcion",
-    "titulo": "atomo.opt-a25d37e57a11eaa7.titulo"
   },
   "tipo": "caracteristica_opcional"
 }

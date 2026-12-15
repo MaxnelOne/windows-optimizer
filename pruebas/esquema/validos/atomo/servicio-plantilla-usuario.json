@@ -1,39 +1,23 @@
 {
   "accion": "establecer_inicio",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "reiniciar",
-    "riesgo": {
-      "motivo": "atomo.svc-6f553f2230933c6e.riesgo",
-      "nivel": "medio"
-    }
+    "riesgo": "medio"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "svc-6f553f2230933c6e",
+  "id": "svc-bb3f5e20345e3e0f",
   "objetivo": {
     "nombre": "CDPUserSvc",
     "por_usuario": true
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "src/Configuration/services.yml",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -66,9 +50,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -85,11 +67,6 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.svc-6f553f2230933c6e.descripcion",
-    "titulo": "atomo.svc-6f553f2230933c6e.titulo"
-  },
   "tipo": "servicio",
-  "tipo_dato": "cadena",
   "valor": "deshabilitado"
 }

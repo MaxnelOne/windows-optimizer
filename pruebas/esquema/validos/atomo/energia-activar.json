@@ -1,37 +1,22 @@
 {
   "accion": "activar_esquema",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "pwr-d93a52c042b0246b",
   "objetivo": {
     "esquema": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "package/Executables/AtlasModules/Scripts/power.ps1",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -64,9 +49,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -82,10 +65,6 @@
     "estrategia": "restaurar_estado_previo",
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
-  },
-  "textos": {
-    "descripcion": "atomo.pwr-d93a52c042b0246b.descripcion",
-    "titulo": "atomo.pwr-d93a52c042b0246b.titulo"
   },
   "tipo": "energia"
 }

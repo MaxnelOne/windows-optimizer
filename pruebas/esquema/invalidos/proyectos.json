@@ -52,8 +52,28 @@
       "parche": [
         {
           "op": "replace",
-          "path": "/proyectos/14/id",
+          "path": "/proyectos/13/id",
           "value": "zz-otro"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/datos/proyectos.json",
+      "caso": "hone-en-la-lista",
+      "espera": [
+        "R-PRY-LICENCIAS"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/proyectos/4",
+          "value": {
+            "id": "honectrl",
+            "repositorio": "https://github.com/auraside/HoneCtrl",
+            "ruta_util": [
+              "/"
+            ]
+          }
         }
       ]
     }

@@ -2,17 +2,36 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/ediciones.schema.json",
   "x-version": "1.0.0",
+  "x-estado": "candidato",
   "x-regla": "R-EDT-ESTRUCTURA",
   "$comment": "Tabla EditionID -> familia.",
   "title": "Ediciones",
   "description": "Tabla que traduce el EditionID del registro (HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\EditionID) a una familia de edición. Los dos motores la leen; un EditionID que no está en la tabla da familia desconocida y solo pasan los átomos con ediciones ['*'].",
   "type": "object",
   "additionalProperties": false,
-  "required": ["formato", "version_esquema", "ediciones"],
+  "required": [
+    "formato",
+    "version_esquema",
+    "ediciones"
+  ],
   "properties": {
-    "formato": {"type": "string", "const": "ediciones", "description": "Marca de tipo de documento."},
-    "version_esquema": {"$ref": "comun.schema.json#/$defs/version_semver", "description": "Versión del esquema con la que se escribió."},
-    "ediciones": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edicion"}, "description": "Filas de la tabla, ordenadas por edition_id (R-ORDEN)."}
+    "formato": {
+      "type": "string",
+      "const": "ediciones",
+      "description": "Marca de tipo de documento."
+    },
+    "version_esquema": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión del esquema con la que se escribió."
+    },
+    "ediciones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/edicion"
+      },
+      "description": "Filas de la tabla, ordenadas por edition_id (R-ORDEN)."
+    }
   },
   "$defs": {
     "edicion": {
@@ -21,13 +40,39 @@
       "description": "Un EditionID y su familia.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["edition_id", "familia", "canal", "variante_n", "evidencia"],
+      "required": [
+        "edition_id",
+        "familia",
+        "canal",
+        "variante_n",
+        "evidencia"
+      ],
       "properties": {
-        "edition_id": {"type": "string", "pattern": "^[A-Za-z0-9]+$", "description": "Valor exacto de EditionID (comparación sin distinguir mayúsculas)."},
-        "familia": {"$ref": "comun.schema.json#/$defs/familia_edicion", "description": "Familia a la que pertenece."},
-        "canal": {"type": "string", "enum": ["general", "ltsc"], "description": "Canal de servicio: general o LTSC/LTSB."},
-        "variante_n": {"type": "boolean", "description": "true para las variantes N/KN (sin componentes multimedia)."},
-        "evidencia": {"$ref": "comun.schema.json#/$defs/evidencia", "description": "De dónde sale la fila."}
+        "edition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]+$",
+          "description": "Valor exacto de EditionID (comparación sin distinguir mayúsculas)."
+        },
+        "familia": {
+          "$ref": "comun.schema.json#/$defs/familia_edicion",
+          "description": "Familia a la que pertenece."
+        },
+        "canal": {
+          "type": "string",
+          "enum": [
+            "general",
+            "ltsc"
+          ],
+          "description": "Canal de servicio: general o LTSC/LTSB."
+        },
+        "variante_n": {
+          "type": "boolean",
+          "description": "true para las variantes N/KN (sin componentes multimedia)."
+        },
+        "evidencia": {
+          "$ref": "comun.schema.json#/$defs/evidencia",
+          "description": "De dónde sale la fila."
+        }
       }
     }
   }

@@ -2,17 +2,39 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/lote.schema.json",
   "x-version": "1.0.0",
+  "x-estado": "candidato",
   "x-regla": "R-LOTE-ESTRUCTURA",
   "$comment": "Archivo del catálogo con átomos de un tipo.",
   "title": "Lote de átomos",
   "description": "Un archivo catalogo/atomos/<tipo>.json: todos los átomos de un tipo, ordenados por id. Los motores cargan todos los lotes; el catálogo completo es la unión.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["formato", "version_esquema", "tipo", "atomos"],
+  "required": [
+    "formato",
+    "version_esquema",
+    "tipo",
+    "atomos"
+  ],
   "properties": {
-    "formato": {"type": "string", "const": "lote-atomos", "description": "Marca de tipo de documento."},
-    "version_esquema": {"$ref": "comun.schema.json#/$defs/version_semver", "description": "Versión del esquema de átomo con la que se escribieron."},
-    "tipo": {"$ref": "comun.schema.json#/$defs/tipo_atomo", "description": "Tipo de todos los átomos del lote (R-LOTE-TIPO)."},
-    "atomos": {"type": "array", "items": {"$ref": "atomo.schema.json"}, "description": "Átomos, ordenados por id (R-ORDEN)."}
+    "formato": {
+      "type": "string",
+      "const": "lote-atomos",
+      "description": "Marca de tipo de documento."
+    },
+    "version_esquema": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión del esquema de átomo con la que se escribieron."
+    },
+    "tipo": {
+      "$ref": "comun.schema.json#/$defs/tipo_atomo",
+      "description": "Tipo de todos los átomos del lote (R-LOTE-TIPO)."
+    },
+    "atomos": {
+      "type": "array",
+      "items": {
+        "$ref": "atomo.schema.json"
+      },
+      "description": "Átomos, ordenados por id (R-ORDEN)."
+    }
   }
 }

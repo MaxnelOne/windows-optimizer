@@ -1,7 +1,6 @@
 {
   "accion": "establecer_valor",
   "alcance": "sistema",
-  "alcance_regla": "ALC-REG-MAQUINA",
   "efectos": {
     "directiva": {
       "es_directiva": true,
@@ -11,24 +10,7 @@
       ]
     },
     "requiere": "reiniciar",
-    "riesgo": {
-      "motivo": "atomo.reg-33a06be211ab3335.riesgo",
-      "nivel": "medio"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "no_aplicado",
-      "evidencia": {
-        "fuente": "admx_supportedOn",
-        "nivel": "verificado",
-        "referencia": "DataCollection.admx#AllowTelemetry"
-      },
-      "objetivo_ausente": true
-    }
+    "riesgo": "medio"
   },
   "id": "reg-33a06be211ab3335",
   "objetivo": {
@@ -37,11 +19,20 @@
     "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
     "vista": "nativa"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
+    {
+      "clase": "hecho",
+      "clase_fuente": "microsoft",
+      "documento": "admx",
+      "identificador": "AllowTelemetry",
+      "referencia": "DataCollection.admx",
+      "respalda": "cambio",
+      "version": "10.0.26100.1"
+    },
     {
       "archivo": "src/application/collections/windows.yaml",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -76,8 +67,11 @@
         "nivel": "verificado",
         "referencia": "DataCollection.admx#AllowTelemetry supportedOn=windows:SUPPORTED_Windows_10_0"
       },
-      "maximo": null,
-      "minimo": 10240
+      "rangos": [
+        {
+          "minimo": 10240
+        }
+      ]
     },
     "ediciones": {
       "evidencia": {
@@ -97,10 +91,6 @@
     "estrategia": "restaurar_estado_previo",
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
-  },
-  "textos": {
-    "descripcion": "atomo.reg-33a06be211ab3335.descripcion",
-    "titulo": "atomo.reg-33a06be211ab3335.titulo"
   },
   "tipo": "registro",
   "tipo_dato": "REG_DWORD",

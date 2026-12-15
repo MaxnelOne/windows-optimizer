@@ -6,14 +6,17 @@ Hace, en orden:
   1. valida cada esquema contra el metaesquema JSON Schema 2020-12;
   2. mide la cobertura de descripciones de los esquemas;
   3. valida los ejemplos válidos (pruebas/esquema/validos/<clase>/) y los datos reales del catálogo
-     (catalogo/datos, catalogo/i18n, catalogo/atomos, catalogo/agrupacion): esquema + reglas
-     semánticas + forma canónica; todos tienen que pasar;
+     (manifiesto, datos, i18n, atomos, agrupacion): esquema + reglas semánticas + forma canónica;
+     todos tienen que pasar;
   4. corre los casos inválidos (pruebas/esquema/invalidos/<clase>.json): cada caso parte de un
      ejemplo válido, le aplica un parche JSON (RFC 6902: add, remove, replace) y tiene que fallar
      exactamente con las reglas que declara en 'espera';
   5. comprueba que cada regla (x-regla de los esquemas + reglas semánticas) tiene al menos un caso
      inválido, que cada tipo de átomo tiene al menos un ejemplo válido, y que REGLAS.md y
-     vectores_id.json están al día.
+     vectores_id.json están al día;
+  6. comprueba los vectores de comportamiento (pruebas/vectores/contrato/) contra la implementación
+     de referencia (herramientas/contrato/referencia.py);
+  7. cuenta cuántas reglas y campos entran en el congelado y cuántos son provisionales (x-estado).
 
 Opciones:
   --escribir   regenera catalogo/esquema/REGLAS.md y pruebas/esquema/vectores_id.json
@@ -31,12 +34,14 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(RAIZ, 'herramientas'))
 
-from contrato import canonico, idatomo, semantica  # noqa: E402
+from contrato import canonico, idatomo, manifiesto, semantica, vectores  # noqa: E402
 from contrato.esquemas import Esquemas  # noqa: E402
 
 DIR = os.path.join(RAIZ, 'pruebas', 'esquema')
 REGLAS_MD = os.path.join(RAIZ, 'catalogo', 'esquema', 'REGLAS.md')
 VECTORES = os.path.join(DIR, 'vectores_id.json')
+DIFICILES = os.path.join(DIR, 'nucleos_dificiles.json')
+DIR_VECTORES = os.path.join(RAIZ, 'pruebas', 'vectores', 'contrato')
 SIN_FORMATO = {'respaldo'}  # los respaldos los escriben los motores; no se exige forma canónica
 
 
@@ -85,13 +90,17 @@ def parchear(doc, ops):
 class Contexto:
     def __init__(self, esq):
         self.esq = esq
-        self.proyectos = {p['id'] for p in canonico.leer(os.path.join(RAIZ, 'catalogo', 'datos', 'proyectos.json'))[0]['proyectos']}
+        lic = canonico.leer(os.path.join(RAIZ, 'docs', 'licencias', 'fuentes.json'))[0]['proyectos']
+        self.ids_licencias = [p['id'] for p in lic if p['permitido_tomar'].get('estado') == 'solo_hechos']
+        propios = canonico.leer(os.path.join(RAIZ, 'catalogo', 'datos', 'proyectos.json'))[0]['proyectos']
+        self.proyectos = {p['id'] for p in propios} & set(self.ids_licencias)
+        defs = esq.docs['comun']['$defs']
+        self.listas = {'error': {'error.' + canonico.minus_ascii(x) for x in defs['codigo_error']['enum']},
+                       'ui': {'ui.filtro.' + canonico.minus_ascii(x) for x in defs['motivo_filtro']['enum']}}
         self.textos_ejemplo = canonico.leer(os.path.join(DIR, 'validos', 'textos', 'es-catalogo.json'))[0]['textos']
         self.atomos_validos = []  # (ruta_rel, doc)
         for f in sorted(glob.glob(os.path.join(DIR, 'validos', 'atomo', '*.json'))):
             self.atomos_validos.append((rel(f), canonico.leer(f)[0]))
-        lic = os.path.join(RAIZ, 'docs', 'licencias', 'fuentes.json')
-        self.ids_licencias = [p['id'] for p in canonico.leer(lic)[0]['proyectos']] if os.path.exists(lic) else None
         # claves de texto que usan los ejemplos válidos (para R-I18N-HUERFANA)
         self.claves_ejemplo = claves_usadas([a for _, a in self.atomos_validos],
                                             [canonico.leer(f)[0] for f in sorted(glob.glob(os.path.join(DIR, 'validos', 'agrupacion', '*.json')))])
@@ -103,9 +112,9 @@ class Contexto:
 def claves_usadas(atomos, agrupaciones):
     claves = set()
     for a in atomos:
-        claves |= {k for _, k, _ in semantica.claves_texto_atomo(a)}
+        claves |= {k for lista in semantica.textos_atomo(a) for k in lista}
     for g in agrupaciones:
-        claves |= {k for _, k, _ in semantica.claves_texto_agrupacion(g)}
+        claves |= {k for lista in semantica.textos_agrupacion(g) for k in lista}
     return claves
 
 
@@ -131,7 +140,9 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
     elif clase == 'proyectos':
         sem += semantica.validar_proyectos(doc, ctx.ids_licencias)
     elif clase == 'textos':
-        sem += semantica.validar_textos(doc, referenciadas)
+        sem += semantica.validar_textos(doc, referenciadas, ctx.listas)
+    elif clase == 'manifiesto':
+        sem += semantica.validar_manifiesto(doc, manifiesto.construir(doc['version_catalogo'], ctx.esq.versiones()['manifiesto']), ctx.esq.tipos_provisionales())
     return sorted(set(sem))
 
 
@@ -146,7 +157,7 @@ def documentos_validos(ctx):
     lotes = sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json')))
     agrups = sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'agrupacion', '*.json')))
     claves_reales = claves_usadas([a for f in lotes for a in canonico.leer(f)[0]['atomos']], [canonico.leer(f)[0] for f in agrups])
-    reales = [('ediciones', 'catalogo/datos/ediciones.json'), ('proyectos', 'catalogo/datos/proyectos.json')]
+    reales = [('manifiesto', 'catalogo/manifiesto.json'), ('ediciones', 'catalogo/datos/ediciones.json'), ('proyectos', 'catalogo/datos/proyectos.json')]
     reales += [('textos', rel(f)) for f in sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'i18n', '*', '*.json')))]
     reales += [('lote', rel(f)) for f in lotes]
     reales += [('agrupacion', rel(f)) for f in agrups]
@@ -170,6 +181,8 @@ def correr_casos(ctx):
                 doc['id'] = idatomo.derivar_id(doc)
             texto = json.dumps(doc, ensure_ascii=False) if caso.get('texto_no_canonico') else canonico.archivo(doc)
             textos = ctx.textos_ejemplo
+            if caso.get('recalcular_id'):  # el id cambió: sus textos también, y eso no es lo que se prueba
+                textos = set(textos) | set(semantica.textos_atomo(doc)[0])
             cat = None
             if clase == 'atomo':
                 cat = [(n, a) for n, a in ctx.atomos_validos if n != base_rel] + [(base_rel, doc)]
@@ -181,23 +194,30 @@ def correr_casos(ctx):
     return res
 
 
+def estado_general(esq):
+    return 'congelado' if set(esq.estados().values()) == {'congelado'} else 'candidato'
+
+
 def generar_reglas_md(esq):
     lineas = ['# Reglas del contrato', '',
               'Generado por `python -I pruebas/esquema/correr.py --escribir`. No editar a mano.', '',
               'Cada regla tiene id estable. Las de esquema están en la anotación `x-regla` del subesquema;',
               'las semánticas, en `herramientas/contrato/semantica.py`. Cada una tiene al menos un caso inválido',
               'en `pruebas/esquema/invalidos/`.', '',
-              '| Regla | Dónde | Qué exige |', '|---|---|---|']
-    filas = [(r, f'esquema `{c}`', com) for r, (c, com) in esq.reglas.items()]
-    filas += [(r, 'semántica', d) for r, d in semantica.REGLAS.items()]
-    for r, donde, que in sorted(filas):
-        lineas.append(f'| {r} | {donde} | {que.replace("|", "/")} |')
+              'Una regla **provisional** solo alcanza a tipos de átomo que todavía no se congelan (ADR 0008);',
+              'puede cambiar sin subir la versión MAYOR.', '',
+              '| Regla | Dónde | Estado | Qué exige |', '|---|---|---|---|']
+    filas = [(r, f'esquema `{c}`', esq.estado_regla[r], com) for r, (c, com) in esq.reglas.items()]
+    filas += [(r, 'semántica', estado_general(esq), d) for r, d in semantica.REGLAS.items()]
+    for r, donde, estado, que in sorted(filas):
+        lineas.append(f'| {r} | {donde} | {estado} | {que.replace("|", "/")} |')
     return '\n'.join(lineas) + '\n'
 
 
 def generar_vectores(ctx):
     vec = []
-    for n, a in ctx.atomos_validos:
+    dificiles = canonico.leer(DIFICILES)[0]['nucleos']
+    for n, a in ctx.atomos_validos + [(rel(DIFICILES) + '#' + d['nombre'], d['atomo']) for d in dificiles]:
         nuc = idatomo.nucleo(a)
         comp = canonico.compacta(nuc)
         vec.append({'origen': n, 'nucleo_canonico': comp.decode('utf-8'), 'sha256': hashlib.sha256(comp).hexdigest(), 'id': idatomo.derivar_id(a)})
@@ -223,7 +243,7 @@ def main(argv):
     print(f'[1] esquemas contra metaesquema 2020-12: {len(esq.docs)} esquemas, {len(meta)} errores')
     fallas += [f'metaesquema: {m}' for m in meta]
 
-    total, faltan = esq.cobertura_descripciones()
+    total, faltan, campos_prov = esq.cobertura_descripciones()
     print(f'[2] campos con descripción: {total - len(faltan)}/{total}')
     fallas += [f'sin descripción: {x}' for x in faltan]
 
@@ -277,6 +297,22 @@ def main(argv):
         fallas.append('REGLAS.md desactualizado: correr con --escribir')
     if not al_dia_vec:
         fallas.append('vectores_id.json desactualizado: correr con --escribir')
+
+    filas, problemas = vectores.correr(DIR_VECTORES, esq)
+    bien = sum(1 for f in filas if f[3] == f[4])
+    print(f'[8] vectores de comportamiento: {bien}/{len(filas)} en {len({f[0] for f in filas})} archivos')
+    fallas += problemas
+    for archivo, caso, hallazgo, obtenido, esperado in filas:
+        if detalle:
+            print(f'    {"ok " if obtenido == esperado else "MAL"} {archivo}:{caso} {hallazgo}')
+        if obtenido != esperado:
+            fallas.append(f'vector {archivo}:{caso}: esperado {esperado}, obtenido {obtenido}')
+
+    prov = esq.tipos_provisionales()
+    reglas_prov = sum(1 for e in esq.estado_regla.values() if e == 'provisional')
+    print(f'[9] estado {estado_general(esq)}: {len(todas) - reglas_prov} reglas y {total - campos_prov} campos del núcleo y de '
+          f'{", ".join(t for t in tipos if t not in prov)}; provisionales {reglas_prov} reglas y {campos_prov} campos de {len(prov)} tipos')
+    fallas += [f'x-estado: {e}' for e in esq.errores_de_estado()]
 
     print()
     if fallas:

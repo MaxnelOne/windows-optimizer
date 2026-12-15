@@ -1,0 +1,90 @@
+{
+  "formato": "nucleos-dificiles",
+  "nucleos": [
+    {
+      "atomo": {
+        "accion": "establecer_valor",
+        "objetivo": {
+          "colmena": "HKCU",
+          "nombre": "Índice",
+          "ruta": "Software\\CONFIGURACIÓN\\AÑO",
+          "vista": "nativa"
+        },
+        "tipo": "registro",
+        "tipo_dato": "REG_SZ",
+        "valor": "Ñandú"
+      },
+      "nombre": "tilde-y-enie"
+    },
+    {
+      "atomo": {
+        "accion": "establecer_valor",
+        "objetivo": {
+          "colmena": "HKCU",
+          "nombre": "Emoji",
+          "ruta": "Software\\Ejemplo",
+          "vista": "nativa"
+        },
+        "tipo": "registro",
+        "tipo_dato": "REG_SZ",
+        "valor": "hola 😀"
+      },
+      "nombre": "emoji"
+    },
+    {
+      "atomo": {
+        "accion": "establecer_valor",
+        "objetivo": {
+          "colmena": "HKCU",
+          "nombre": "Control",
+          "ruta": "Software\\Ejemplo",
+          "vista": "nativa"
+        },
+        "tipo": "registro",
+        "tipo_dato": "REG_SZ",
+        "valor": "a\u001fb\u0007c\td\"e\\f"
+      },
+      "nombre": "caracteres-de-control"
+    },
+    {
+      "atomo": {
+        "accion": "ejecutar",
+        "objetivo": {
+          "interprete": "powershell"
+        },
+        "tipo": "comando",
+        "valor": "\r\n\r\nGet-Date  \r\nGet-Item C:\\\t\r\n\r\n"
+      },
+      "nombre": "comando-con-crlf"
+    },
+    {
+      "atomo": {
+        "accion": "crear_regla",
+        "objetivo": {
+          "nombre_regla": "OptimizerRebuild-Ejemplo"
+        },
+        "tipo": "firewall",
+        "valor": {
+          "accion": "bloquear",
+          "direccion": "salida",
+          "direcciones_remotas": [
+            "10.0.0.2",
+            "10.0.0.10"
+          ],
+          "perfiles": [
+            "publico",
+            "dominio"
+          ],
+          "protocolo": "tcp",
+          "puertos_remotos": [
+            "80",
+            "443",
+            "1000-2000"
+          ]
+        }
+      },
+      "nombre": "firewall-desordenado"
+    }
+  ],
+  "version_esquema": "1.0.0"
+}

@@ -1,27 +1,12 @@
 {
   "accion": "vaciar_carpeta",
   "alcance": "usuario",
-  "alcance_regla": "ALC-ARCHIVO-PERFIL",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "no_detectable"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "fil-96a614f31b369bd7",
   "objetivo": {
@@ -29,11 +14,11 @@
     "recursivo": true,
     "ruta": "%LOCALAPPDATA%\\Temp"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "cleaners/system.xml",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -66,9 +51,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,10 +67,6 @@
     "estrategia": "ninguna",
     "motivo": "datos_eliminados",
     "reversibilidad": "irreversible"
-  },
-  "textos": {
-    "descripcion": "atomo.fil-96a614f31b369bd7.descripcion",
-    "titulo": "atomo.fil-96a614f31b369bd7.titulo"
   },
   "tipo": "archivo"
 }

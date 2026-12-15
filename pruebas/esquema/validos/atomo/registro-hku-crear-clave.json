@@ -1,0 +1,72 @@
+{
+  "accion": "crear_clave",
+  "alcance": "sistema",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "reiniciar_explorer",
+    "riesgo": "bajo"
+  },
+  "id": "reg-fd2360693a214376",
+  "objetivo": {
+    "colmena": "HKU",
+    "ruta": ".DEFAULT\\Software\\OptimizerRebuild\\Ejemplo",
+    "vista": "nativa"
+  },
+  "procedencia": [
+    {
+      "archivo": "Optimizer/OptimizeHelper.cs",
+      "clase": "hecho",
+      "clase_fuente": "proyecto",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 800,
+        "hasta": 800
+      },
+      "opcion": "Remove3DObjects",
+      "proyecto": "optimizer",
+      "spdx": "GPL-3.0-only"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      }
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "tipo": "registro"
+}

@@ -1,0 +1,233 @@
+{
+  "casos": [
+    {
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "previo-con-la-clave-que-faltaba",
+      "clase": "acepta",
+      "donde": "/entradas/0/estado_previo",
+      "esquema": "respaldo",
+      "hallazgo": "H-01"
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "previo-que-no-dice-si-la-clave-existia",
+      "clase": "rechaza",
+      "espera": "R-RSP-PREVIO-REGISTRO",
+      "esquema": "respaldo",
+      "hallazgo": "H-01",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "existia": false
+          }
+        }
+      ]
+    },
+    {
+      "caso": "clave-inexistente-no-deja-restos",
+      "clase": "conducta",
+      "decia": [
+        "si existía, escribirlo; si no, borrar el valor"
+      ],
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-01",
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "el-respaldo-dice-donde-se-escribio",
+      "clase": "acepta",
+      "donde": "/entradas/0/objetivo_resuelto",
+      "esquema": "respaldo",
+      "hallazgo": "H-02"
+    },
+    {
+      "caso": "directiva-de-hkcu-se-escribe-en-el-sid-destino",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0005-alcance-y-usuario-destino.md",
+      "hallazgo": "H-02",
+      "no_decia": [
+        "HKCU, también bajo `Policies`"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "caso": "el-alcance-no-oculta",
+      "clase": "conducta",
+      "decia": [
+        "el proceso está elevado, o el alcance es `usuario`"
+      ],
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "H-02",
+      "vector": "filtro.json"
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "omitido-sin-captura-y-con-error",
+      "clase": "acepta",
+      "donde": "/entradas/1",
+      "esquema": "respaldo",
+      "hallazgo": "H-03"
+    },
+    {
+      "caso": "sin-captura-no-se-aplica",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "H-03",
+      "no_decia": [
+        "Si no se pudo capturar, no se aplica"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "caso": "escritura-que-no-queda",
+      "clase": "conducta",
+      "decia": [
+        "entradas con resultado `aplicado` o `pendiente`, en orden inverso"
+      ],
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "H-03",
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "entrada-autocontenida",
+      "clase": "acepta",
+      "donde": "/entradas/0",
+      "esquema": "respaldo",
+      "hallazgo": "H-04"
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "accion-inventada",
+      "clase": "rechaza",
+      "espera": "R-RSP-REG-ACCION",
+      "esquema": "respaldo",
+      "hallazgo": "H-04",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/accion",
+          "value": "vaciar_clave"
+        }
+      ]
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "hku-sin-sid",
+      "clase": "rechaza",
+      "espera": "R-RSP-OBJ-REGISTRO",
+      "esquema": "respaldo",
+      "hallazgo": "H-04",
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/objetivo_resuelto/sid"
+        }
+      ]
+    },
+    {
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "existia-sin-valor",
+      "clase": "rechaza",
+      "espera": "R-RSP-PREVIO-REGISTRO",
+      "esquema": "respaldo",
+      "hallazgo": "H-04",
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/tipo_dato"
+        }
+      ]
+    },
+    {
+      "caso": "eliminar-valor-ausente-es-aplicado",
+      "clase": "conducta",
+      "decia": [
+        "el objetivo no existe en este equipo (servicio, tarea, característica, regla o paquete ausente) y la acción no lo crea"
+      ],
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-05",
+      "no_decia": [
+        "Para las acciones que eliminan, ausente = `aplicado`, siempre"
+      ],
+      "vector": "deteccion-registro.json"
+    },
+    {
+      "caso": "expand-sz-sin-expandir",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-06",
+      "no_decia": [
+        "REG_EXPAND_SZ se lee con `DoNotExpandEnvironmentNames`"
+      ],
+      "vector": "deteccion-registro.json"
+    },
+    {
+      "caso": "dword-maximo-llega-negativo",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-06",
+      "no_decia": [
+        ".NET entrega REG_DWORD y REG_QWORD con signo"
+      ],
+      "vector": "lectura.json"
+    },
+    {
+      "base": "pruebas/esquema/validos/atomo/registro-hkcu-directiva.json",
+      "caso": "fuente-de-microsoft",
+      "clase": "acepta",
+      "donde": "/procedencia/0",
+      "esquema": "atomo",
+      "hallazgo": "H-07"
+    },
+    {
+      "caso": "motor-viejo-catalogo-nuevo",
+      "clase": "conducta",
+      "decia": [
+        "ignoran con aviso (`NO_SOPORTADO_EN_MOTOR`) tipos o acciones de una MENOR posterior que no conocen"
+      ],
+      "documento_adr": "docs/adr/0008-versionado-del-contrato.md",
+      "hallazgo": "H-08",
+      "vector": "compatibilidad.json"
+    },
+    {
+      "caso": "lo-que-no-cambia-el-efecto-se-ignora",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0008-versionado-del-contrato.md",
+      "hallazgo": "H-08",
+      "no_decia": [
+        "clave desconocida en cualquier otro lugar"
+      ],
+      "vector": "compatibilidad.json"
+    },
+    {
+      "caso": "comando-con-el-mismo-usuario",
+      "clase": "conducta",
+      "decia": [
+        "C# oculta los opacos"
+      ],
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "H-09",
+      "vector": "filtro.json"
+    },
+    {
+      "caso": "irreversible-oculto-por-defecto",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "H-09",
+      "no_decia": [
+        "`IRREVERSIBLE`"
+      ],
+      "vector": "filtro.json"
+    }
+  ],
+  "formato": "bloqueantes",
+  "version_esquema": "1.0.0"
+}

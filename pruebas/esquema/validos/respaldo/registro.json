@@ -1,0 +1,185 @@
+{
+  "catalogo": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version_catalogo": "0.1.0",
+    "version_esquema": "1.0.0"
+  },
+  "creado_utc": "2026-12-14T20:00:00Z",
+  "entorno": {
+    "administracion": {
+      "dominio": false,
+      "mdm": false
+    },
+    "arquitectura": "x64",
+    "build": 26100,
+    "edition_id": "Professional",
+    "familia": "Pro",
+    "instalacion": "Client",
+    "ubr": 2605
+  },
+  "entradas": [
+    {
+      "accion": "establecer_valor",
+      "estado_previo": {
+        "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+        "clave_existia": false,
+        "valor_existia": false
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-37ccbb541e34fbaf",
+      "momento_utc": "2026-12-15T12:00:01Z",
+      "objetivo_resuelto": {
+        "colmena": "HKU",
+        "destino": "usuario",
+        "nombre": "TurnOffWindowsCopilot",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "vista": "nativa"
+      },
+      "requiere": "cerrar_sesion",
+      "resultado": "aplicado",
+      "reversiones": [
+        {
+          "error": {
+            "codigo": "MODIFICADO_DESPUES"
+          },
+          "momento_utc": "2026-12-15T13:00:00Z",
+          "motor": {
+            "implementacion": "powershell",
+            "version": "0.1.0"
+          },
+          "proceso": {
+            "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+          },
+          "resultado": "omitido"
+        },
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "momento_utc": "2026-12-15T13:01:00Z",
+          "motor": {
+            "implementacion": "powershell",
+            "version": "0.1.0"
+          },
+          "proceso": {
+            "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+          },
+          "resultado": "revertido"
+        }
+      ],
+      "secuencia": 1,
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "eliminar_clave",
+      "error": {
+        "codigo": "CAPTURA_IMPOSIBLE",
+        "mensaje": "Acceso denegado al leer una subclave."
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-399b919d9091d0e4",
+      "momento_utc": "2026-12-15T12:00:02Z",
+      "objetivo_resuelto": {
+        "colmena": "HKLM",
+        "destino": "maquina",
+        "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
+        "vista": "nativa"
+      },
+      "requiere": "reiniciar_explorer",
+      "resultado": "omitido",
+      "secuencia": 2,
+      "tipo": "registro"
+    },
+    {
+      "accion": "crear_clave",
+      "estado_previo": {
+        "ancestro_existente": ".DEFAULT\\Software",
+        "clave_existia": false
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-fd2360693a214376",
+      "momento_utc": "2026-12-15T12:00:03Z",
+      "objetivo_resuelto": {
+        "colmena": "HKU",
+        "destino": "maquina",
+        "ruta": ".DEFAULT\\Software\\OptimizerRebuild\\Ejemplo",
+        "vista": "nativa"
+      },
+      "requiere": "reiniciar_explorer",
+      "resultado": "aplicado",
+      "secuencia": 3,
+      "tipo": "registro"
+    },
+    {
+      "accion": "establecer_valor",
+      "error": {
+        "codigo": "PROTEGIDO"
+      },
+      "estado_previo": {
+        "clave_existia": true,
+        "tipo_dato": "REG_EXPAND_SZ",
+        "valor": "%USERPROFILE%\\x",
+        "valor_existia": true
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-4d803f41ee70a8be",
+      "momento_utc": "2026-12-15T12:00:04Z",
+      "objetivo_resuelto": {
+        "colmena": "HKU",
+        "destino": "usuario",
+        "nombre": "Settings",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3",
+        "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "vista": "nativa"
+      },
+      "requiere": "reiniciar_explorer",
+      "resultado": "fallido",
+      "secuencia": 4,
+      "tipo": "registro",
+      "tipo_dato": "REG_BINARY",
+      "valor": "30000000feffffff"
+    },
+    {
+      "accion": "establecer_valor",
+      "estado_previo": {
+        "clave_existia": true,
+        "valor_existia": false
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-7b16d9901565d668",
+      "momento_utc": "2026-12-15T12:00:05Z",
+      "objetivo_resuelto": {
+        "colmena": "HKU",
+        "destino": "usuario",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "vista": "nativa"
+      },
+      "requiere": "nada",
+      "resultado": "pendiente",
+      "secuencia": 5,
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    }
+  ],
+  "estado": "en_curso",
+  "formato": "respaldo",
+  "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+  "motor": {
+    "implementacion": "powershell",
+    "version": "0.1.0"
+  },
+  "proceso": {
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+  },
+  "usuario_destino": {
+    "nombre": "EQUIPO\\usuario",
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+  },
+  "version_esquema": "1.0.0"
+}

@@ -11,10 +11,14 @@ Normalización:
       * comando: CRLF y CR -> LF, se quitan espacios al final de cada línea y líneas vacías al
         principio y al final;
       * firewall crear_regla: los arreglos perfiles, puertos_remotos y direcciones_remotas se ordenan.
-  - tipo, accion y tipo_dato van tal cual (son valores de lista cerrada).
+  - tipo, accion y tipo_dato (solo registro, D-06) van tal cual (son valores de lista cerrada).
 
-clave_objetivo = sha256(compacta({tipo, objetivo normalizado})): dos átomos con la misma clave y
-distinto id actúan sobre lo mismo de forma distinta, y deben declararse en conflicto.
+clave_propiedad = (tipo, objetivo normalizado, propiedad que se toca): dos átomos con la misma clave y
+distinto id dejan la misma propiedad de formas distintas, y deben declararse en conflicto. La
+propiedad distingue, por ejemplo, el inicio de un servicio de su ejecución (H-10). comando no tiene
+clave: su objetivo es solo el intérprete y no dice qué toca.
+
+Los motores no recalculan ids: esto es solo para las herramientas del catálogo.
 
 Uso:  python -I herramientas/contrato/idatomo.py <archivo.json>...   (imprime id calculado y declarado)
 """
@@ -82,9 +86,17 @@ def derivar_id(atomo):
     return PREFIJO[atomo['tipo']] + '-' + hashlib.sha256(canonico.compacta(nucleo(atomo))).hexdigest()[:16]
 
 
-def clave_objetivo(atomo):
-    n = {'tipo': atomo['tipo'], 'objetivo': _minusculas(atomo['objetivo'])}
-    return hashlib.sha256(canonico.compacta(n)).hexdigest()
+_PROPIEDAD = {
+    ('servicio', 'establecer_inicio'): 'inicio', ('servicio', 'detener'): 'ejecucion',
+    ('servicio', 'iniciar'): 'ejecucion', ('servicio', 'eliminar'): 'existencia',
+}
+
+
+def clave_propiedad(atomo):
+    if atomo['tipo'] == 'comando':
+        return None
+    return canonico.compacta({'tipo': atomo['tipo'], 'objetivo': _minusculas(atomo['objetivo']),
+                              'propiedad': _PROPIEDAD.get((atomo['tipo'], atomo['accion']), '')})
 
 
 if __name__ == '__main__':

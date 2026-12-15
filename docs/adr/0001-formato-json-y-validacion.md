@@ -1,6 +1,6 @@
 # 0001. Formato del contrato: JSON + JSON Schema 2020-12, validado con Python
 
-Estado: aceptado (fase A1).
+Estado: aceptado (A1), actualizado en T-004 (H-25).
 
 ## Contexto
 El mismo catálogo lo consumen un motor PowerShell 5.1 (sesión B) y una GUI en C# (sesión C). El
@@ -18,6 +18,8 @@ misma salida byte a byte con la misma entrada.
 - **Solo enteros**: ningún número del contrato tiene decimales (evita diferencias de formato de
   coma flotante entre Python, PowerShell y .NET). REG_QWORD va como cadena decimal porque no cabe
   en un entero seguro de JSON.
+- **Sin nulos**: un campo sin dato se omite. Como mucho 25 niveles de subclaves en un árbol de registro
+  (R-COM-ARBOL-NIVELES), para quedar lejos de los límites de profundidad de PowerShell 5.1 y .NET.
 - Las reglas condicionales se escriben con `if/then/else`, **nunca con `oneOf`/`anyOf` como
   discriminador**: así cada error apunta a una sola regla y los validadores de .NET dan los mismos
   errores.
@@ -41,5 +43,5 @@ misma salida byte a byte con la misma entrada.
 - Agregar una regla exige agregar su `x-regla` (o su entrada en `semantica.REGLAS`), al menos un
   caso inválido y regenerar REGLAS.md (`correr.py --escribir`); si no, el validador falla.
 - Los validadores estrictos que rechazan palabras clave desconocidas (p. ej. ajv strict) tienen que
-  configurarse para aceptar `x-regla` y `x-version`.
+  configurarse para aceptar `x-regla`, `x-version` y `x-estado`.
 - Python es dependencia de desarrollo del catálogo, no del producto.

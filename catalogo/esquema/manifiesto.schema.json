@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optimizer-rebuild.invalid/esquema/manifiesto.schema.json",
+  "x-version": "1.0.0",
+  "x-estado": "candidato",
+  "x-regla": "R-MAN-ESTRUCTURA",
+  "$comment": "Índice del catálogo publicado.",
+  "title": "Manifiesto",
+  "description": "catalogo/manifiesto.json: qué archivos forman el catálogo que leen los motores, con el hash de cada uno. Es el punto de entrada (con irm | iex no se puede listar una carpeta) y lo genera herramientas/contrato/manifiesto.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formato",
+    "version_esquema",
+    "version_catalogo",
+    "sha256",
+    "archivos"
+  ],
+  "properties": {
+    "formato": {
+      "type": "string",
+      "const": "manifiesto",
+      "description": "Marca de tipo de documento."
+    },
+    "version_esquema": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión del contrato con la que se escribió el catálogo. Un motor rechaza el catálogo si la MAYOR no es la suya."
+    },
+    "version_catalogo": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión de los datos del catálogo, independiente de la del contrato."
+    },
+    "sha256": {
+      "$ref": "comun.schema.json#/$defs/sha256",
+      "description": "Hash del catálogo: SHA-256 de la forma compacta canónica (ADR 0003) del arreglo archivos. Los motores lo copian a respaldo.catalogo.sha256."
+    },
+    "archivos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/archivo"
+      },
+      "description": "Archivos del catálogo, ordenados por ruta."
+    }
+  },
+  "$defs": {
+    "archivo": {
+      "x-regla": "R-MAN-ARCHIVO",
+      "$comment": "Ruta relativa a catalogo/, con barras normales y sin segmentos que empiecen con punto.",
+      "description": "Un archivo del catálogo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruta",
+        "clase",
+        "sha256"
+      ],
+      "properties": {
+        "ruta": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$",
+          "description": "Ruta relativa a catalogo/."
+        },
+        "clase": {
+          "type": "string",
+          "enum": [
+            "agrupacion",
+            "ediciones",
+            "lote",
+            "textos"
+          ],
+          "description": "Esquema que lo valida. Un motor ignora las clases que no conoce."
+        },
+        "sha256": {
+          "$ref": "comun.schema.json#/$defs/sha256",
+          "description": "SHA-256 de los bytes del archivo. El motor lo comprueba antes de leerlo."
+        }
+      }
+    }
+  }
+}

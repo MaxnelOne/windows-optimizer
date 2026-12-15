@@ -1,37 +1,22 @@
 {
   "accion": "crear_regla",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
+    "riesgo": "bajo"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "fwl-cff5591f2c39a25d",
+  "id": "fwl-db267c6fc53a0751",
   "objetivo": {
     "nombre_regla": "OptimizerRebuild-bloquear-compattel"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "src/application/collections/windows.yaml",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -41,7 +26,7 @@
         "desde": 3000,
         "hasta": 3000
       },
-      "opcion": "Block CompatTelRunner",
+      "opcion": "BlockCompatTelRunner",
       "proyecto": "privacy-sexy",
       "spdx": "AGPL-3.0-only"
     }
@@ -66,9 +51,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -81,17 +64,11 @@
     }
   },
   "reversion": {
-    "atomo_inverso": "fwl-b747e8dfd047df97",
-    "estrategia": "atomo_inverso",
-    "motivo": "inverso_definido",
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.fwl-cff5591f2c39a25d.descripcion",
-    "titulo": "atomo.fwl-cff5591f2c39a25d.titulo"
-  },
   "tipo": "firewall",
-  "tipo_dato": "objeto",
   "valor": {
     "accion": "bloquear",
     "direccion": "salida",

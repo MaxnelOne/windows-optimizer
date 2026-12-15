@@ -1,39 +1,23 @@
 {
   "accion": "desaprovisionar",
   "alcance": "sistema",
-  "alcance_regla": "ALC-APPX-MAQUINA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "motivo": "atomo.apx-1101c01e46e0aae3.riesgo",
-      "nivel": "medio"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "medio"
   },
   "id": "apx-1101c01e46e0aae3",
   "objetivo": {
     "ambito": "imagen",
     "nombre": "Microsoft.BingNews"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "tiny11maker.ps1",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -66,9 +50,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,10 +66,6 @@
     "estrategia": "ninguna",
     "motivo": "paquete_sin_fuente",
     "reversibilidad": "irreversible"
-  },
-  "textos": {
-    "descripcion": "atomo.apx-1101c01e46e0aae3.descripcion",
-    "titulo": "atomo.apx-1101c01e46e0aae3.titulo"
   },
   "tipo": "appx"
 }

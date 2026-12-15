@@ -1,38 +1,22 @@
 {
   "accion": "agregar_entrada",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "motivo": "atomo.hst-d1a11edb1a8af373.riesgo",
-      "nivel": "medio"
-    }
+    "riesgo": "medio"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "hst-d1a11edb1a8af373",
+  "id": "hst-4a18a5a9d9a34ff3",
   "objetivo": {
     "dominio": "vortex.data.microsoft.com"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "Windows10Debloater.ps1",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -65,9 +49,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,11 +66,6 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.hst-d1a11edb1a8af373.descripcion",
-    "titulo": "atomo.hst-d1a11edb1a8af373.titulo"
-  },
   "tipo": "hosts",
-  "tipo_dato": "cadena",
   "valor": "0.0.0.0"
 }
