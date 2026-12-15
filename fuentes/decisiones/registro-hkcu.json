@@ -1,0 +1,619 @@
+{
+  "colmena": "HKCU",
+  "excluir": [
+    {
+      "motivo": "Las fuentes difieren en el tipo: winutil escribe REG_DWORD y las otras dos, REG_SZ. Además el valor es un conjunto de banderas: escribir 506 entero pisa las demás preferencias de Teclas especiales y las apaga a quien las necesita. El contrato no expresa el cambio de una sola bandera.",
+      "nombre": "Flags",
+      "ruta": "Control Panel\\Accessibility\\StickyKeys"
+    },
+    {
+      "motivo": "No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event).",
+      "nombre": "MouseThreshold1",
+      "ruta": "Control Panel\\Mouse"
+    },
+    {
+      "motivo": "No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event).",
+      "nombre": "MouseThreshold2",
+      "ruta": "Control Panel\\Mouse"
+    },
+    {
+      "motivo": "winutil y win11debloat borran el valor y Microsoft documenta ponerlo en 0. Ninguna de las dos hace lo que dice Microsoft, así que no se elige entre las dos.",
+      "nombre": "PeriodInNanoSeconds",
+      "ruta": "Software\\Microsoft\\Siuf\\Rules"
+    }
+  ],
+  "formato": "decisiones-registro/1",
+  "fuentes": [
+    "bloatynosy",
+    "win11debloat",
+    "winutil"
+  ],
+  "incluir": [
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Remarks: mouse acceleration level",
+          "referencia": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-mouse_event",
+          "respalda": "relacionado",
+          "version": "0bbc807636f66bcedbaa95e8d0b17a0152e6ef70"
+        }
+      ],
+      "nombre": "MouseSpeed",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Mouse",
+      "textos": {
+        "descripcion": "El puntero recorre siempre la misma distancia para el mismo movimiento de la mano, sin importar qué tan rápido lo hagas. Puede llevarte un tiempo acostumbrarte.",
+        "titulo": "Desactivar la aceleración del mouse"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "codigo_proyecto",
+          "nivel": "inferido",
+          "referencia": "win11debloat:Config/Features.json:972"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "microsoft": [],
+      "nombre": "System.IsPinnedToNameSpaceTree",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+      "textos": {
+        "descripcion": "Saca la entrada Galería del panel izquierdo del Explorador de archivos. Tus fotos no se tocan.",
+        "titulo": "Ocultar Galería del panel del Explorador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "codigo_proyecto",
+          "nivel": "inferido",
+          "referencia": "win11debloat:Config/Features.json:963"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "microsoft": [],
+      "nombre": "System.IsPinnedToNameSpaceTree",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+      "textos": {
+        "descripcion": "Saca la entrada Inicio del panel izquierdo del Explorador de archivos. No borra ningún archivo ni cambia el menú Inicio.",
+        "titulo": "Ocultar Inicio del panel del Explorador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Gaming: UseNexusForGameBarEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "cambio",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "UseNexusForGameBarEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\GameBar",
+      "textos": {
+        "descripcion": "El botón central del control de Xbox deja de abrir la barra de juegos. Podés seguir abriéndola con Windows + G.",
+        "riesgo": "Si jugás solo con el control, perdés el acceso directo a la barra de juegos.",
+        "titulo": "No abrir la barra de juegos con el control"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.21 Inking & Typing: RestrictImplicitInkCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "RestrictImplicitInkCollection",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\InputPersonalization",
+      "textos": {
+        "descripcion": "Windows deja de recolectar lo que escribís con lápiz o con el dedo para adaptar el reconocimiento a tu letra.",
+        "riesgo": "El reconocimiento de escritura a mano ya no se adapta a tu letra y puede acertar menos.",
+        "titulo": "No aprender de lo que escribís a mano"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.21 Inking & Typing: RestrictImplicitTextCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "RestrictImplicitTextCollection",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\InputPersonalization",
+      "textos": {
+        "descripcion": "Windows deja de recolectar el texto que escribís para armar un diccionario personal y mejorar las sugerencias.",
+        "riesgo": "Las sugerencias de palabras y la corrección ya no se adaptan a tu vocabulario.",
+        "titulo": "No aprender de lo que escribís con el teclado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [],
+      "nombre": "HarvestContacts",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+      "textos": {
+        "descripcion": "Windows deja de tomar los nombres de tus contactos para personalizar el reconocimiento de escritura y de voz.",
+        "riesgo": "Los nombres de tus contactos pueden reconocerse peor al escribir a mano o dictar.",
+        "titulo": "No usar tus contactos para las sugerencias de escritura"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.16 Feedback & diagnostics: NumberOfSIUFInPeriod",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "NumberOfSIUFInPeriod",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Siuf\\Rules",
+      "textos": {
+        "descripcion": "Pone en cero la cantidad de veces que Windows te pide comentarios. No cambia los datos de diagnóstico que se envían.",
+        "titulo": "No recibir pedidos de opinión de Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.6 Speech: HasAccepted",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "HasAccepted",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+      "textos": {
+        "descripcion": "Tu voz deja de enviarse a los servicios de reconocimiento de voz de Microsoft.",
+        "riesgo": "Deja de funcionar el dictado por voz que depende de internet, y también las aplicaciones que usan ese servicio.",
+        "titulo": "Desactivar el reconocimiento de voz en línea"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.1 General: Enabled (la página lo documenta en HKLM)",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "relacionado",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+      "textos": {
+        "descripcion": "Impide que las aplicaciones usen tu identificador de publicidad para mostrarte anuncios según lo que hacés en ellas. Vas a seguir viendo anuncios, pero menos personalizados.",
+        "titulo": "Desactivar el identificador de publicidad"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "GlobalFolderOptionsVista: hidden",
+          "referencia": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gppref/a6ca3a17-1971-4b22-bf3b-e1a5d5c50fca",
+          "respalda": "relacionado",
+          "version": "817392bbb417d3771ef4fdfbbc11e4226d76470f"
+        }
+      ],
+      "nombre": "Hidden",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "El Explorador muestra los archivos y carpetas marcados como ocultos. Los archivos protegidos del sistema siguen sin verse.",
+        "titulo": "Mostrar los archivos ocultos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "GlobalFolderOptionsVista: hideFileExt",
+          "referencia": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gppref/a6ca3a17-1971-4b22-bf3b-e1a5d5c50fca",
+          "respalda": "relacionado",
+          "version": "817392bbb417d3771ef4fdfbbc11e4226d76470f"
+        }
+      ],
+      "nombre": "HideFileExt",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "advertencia": "Al cambiarle el nombre a un archivo, cuidá de no borrar la extensión: sin ella, Windows no sabe con qué abrirlo.",
+        "descripcion": "El Explorador muestra la extensión de todos los archivos, como .pdf o .exe. Ayuda a reconocer un programa que se hace pasar por documento.",
+        "titulo": "Mostrar las extensiones de los archivos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [],
+      "nombre": "LaunchTo",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Las ventanas nuevas del Explorador arrancan en Este equipo, con tus discos y carpetas, en lugar de la página de inicio.",
+        "titulo": "Abrir el Explorador en Este equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Taskbar: SystemSettings_DesktopTaskbar_TaskView",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "relacionado",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "ShowTaskViewButton",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "La barra deja de mostrar ese botón. Podés seguir abriendo la vista de tareas con Windows + Tab.",
+        "titulo": "Ocultar el botón Vista de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "documentacion_microsoft",
+          "nivel": "inferido",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Start: Start_IrisRecommendations",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "cambio",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "Start_IrisRecommendations",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "El menú Inicio deja de recomendarte consejos, accesos directos y aplicaciones nuevas. Los archivos recientes tienen su propia opción y no cambian.",
+        "titulo": "Quitar las sugerencias del menú Inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.1 General: Start_TrackProgs",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "Start_TrackProgs",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Windows deja de anotar qué aplicaciones abrís para ordenar el menú Inicio y los resultados de búsqueda.",
+        "riesgo": "El menú Inicio deja de mostrar las aplicaciones más usadas y la búsqueda ya no prioriza las que abrís seguido.",
+        "titulo": "No registrar qué aplicaciones abrís"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "documentacion_microsoft",
+          "nivel": "inferido",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Taskbar: SystemSettings_DesktopTaskbar_Al",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "relacionado",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "TaskbarAl",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Mueve el botón Inicio y los iconos de la barra de tareas del centro a la izquierda.",
+        "titulo": "Alinear a la izquierda los iconos de la barra de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "documentacion_microsoft",
+          "nivel": "verificado",
+          "referencia": "https://support.microsoft.com/en-us/servicing/os/windows-11/2023/10/october-31-2023-kb5031455-os-builds-22621-2506-and-22631-2506-preview"
+        },
+        "rangos": [
+          {
+            "maximo": 22621,
+            "minimo": 22621,
+            "ubr_minimo": 2506
+          },
+          {
+            "minimo": 22631,
+            "ubr_minimo": 2506
+          }
+        ]
+      },
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Taskbar: End Task",
+          "referencia": "https://learn.microsoft.com/en-us/windows/advanced-settings/",
+          "respalda": "relacionado",
+          "version": "4ff44c4153f1d2780adff499a65f4302ceb2d064"
+        }
+      ],
+      "nombre": "TaskbarEndTask",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+      "textos": {
+        "advertencia": "Finalizar tarea cierra la aplicación en el momento: lo que no guardaste se pierde.",
+        "descripcion": "Suma la opción Finalizar tarea al menú que aparece al hacer clic derecho sobre el icono de una aplicación abierta.",
+        "titulo": "Agregar Finalizar tarea a la barra de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "policy_csp",
+          "identificador": "Experience/AllowTailoredExperiencesWithDiagnosticData",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "TailoredExperiencesWithDiagnosticDataEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+      "textos": {
+        "descripcion": "Windows deja de usar los datos de diagnóstico de tu equipo para elegir qué sugerencias, consejos y ofertas mostrarte. Pueden seguir apareciendo, pero más genéricos.",
+        "titulo": "Desactivar las experiencias personalizadas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [],
+      "nombre": "ToastEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+      "textos": {
+        "descripcion": "Windows deja de mostrar los avisos emergentes que mandan las aplicaciones y otros remitentes.",
+        "riesgo": "Te podés perder avisos importantes, como recordatorios del calendario, mensajes o alertas de seguridad.",
+        "titulo": "Desactivar los avisos de las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/ConfigureSearchOnTaskbarMode",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "SearchboxTaskbarMode",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "textos": {
+        "descripcion": "La barra deja de mostrar el cuadro o el icono para buscar. Podés seguir buscando si abrís Inicio y empezás a escribir.",
+        "titulo": "Ocultar la búsqueda de la barra de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/ConfigureSearchOnTaskbarMode",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "SearchboxTaskbarMode",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "textos": {
+        "descripcion": "La barra de tareas muestra un icono en lugar del cuadro para buscar, así ocupa menos lugar.",
+        "titulo": "Mostrar la búsqueda solo como icono"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - colors: AppsUseLightTheme",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "relacionado",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "AppsUseLightTheme",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "textos": {
+        "descripcion": "Las aplicaciones que respetan el tema de Windows pasan a colores oscuros.",
+        "titulo": "Usar el modo oscuro en las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - colors: EnableTransparency",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "cambio",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "EnableTransparency",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "textos": {
+        "descripcion": "Las ventanas, el menú Inicio y la barra de tareas usan fondos sólidos en lugar de translúcidos.",
+        "titulo": "Desactivar las transparencias"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - colors: SystemUsesLightTheme",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "relacionado",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "SystemUsesLightTheme",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "textos": {
+        "descripcion": "La barra de tareas, el menú Inicio y otras partes de Windows pasan a colores oscuros. El de las aplicaciones es un ajuste aparte.",
+        "titulo": "Usar el modo oscuro en Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    }
+  ],
+  "tipo": "registro"
+}
