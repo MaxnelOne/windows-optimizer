@@ -1,6 +1,6 @@
 # 0003. Identidad: id determinista derivado del núcleo normalizado
 
-Estado: aceptado (fase A1).
+Estado: aceptado (A1), actualizado en T-004 (H-10, H-23, H-26, S-05).
 
 ## Contexto
 Los ids tienen que ser estables entre corridas del pipeline (A2), iguales cuando dos proyectos hacen
@@ -24,19 +24,31 @@ extracción ni de textos.
 - Prefijos: registro `reg`, servicio `svc`, tarea_programada `tsk`, appx `apx`,
   caracteristica_opcional `opt`, capacidad `cap`, archivo `fil`, hosts `hst`, firewall `fwl`, dns
   `dns`, defender `def`, energia `pwr`, arranque_bcd `bcd`, comando `cmd`.
-- **Clave de objetivo** = SHA-256 del canónico de `{tipo, objetivo normalizado}`. Dos átomos con la
-  misma clave y distinto id actúan distinto sobre lo mismo: tienen que declararse en conflicto
-  (R-REL-MISMO-OBJETIVO).
-- No entran en el id: textos, requisitos, efectos, reversión, procedencia, estado. Reclasificar (A3)
-  no cambia ids.
+- **Clave de propiedad** = `{tipo, objetivo normalizado, propiedad}`, donde la propiedad es lo que la
+  acción toca (en un servicio: inicio, ejecución o existencia). Dos átomos con la misma clave y distinto
+  id se contradicen: tienen que declararse en conflicto (R-REL-MISMO-OBJETIVO). `establecer_inicio` y
+  `detener` sobre el mismo servicio no chocan. Un `eliminar_clave` choca con todo el que cree o escriba
+  en esa clave o debajo. `comando` queda fuera: no se sabe qué toca.
+- **Un cambio, una sola forma de escribirlo**, porque dos formas darían dos ids (H-23):
+  - sin `Wow6432Node` en la ruta (se usa `vista: 32`) ni `ControlSet00N` (se usa `CurrentControlSet`);
+  - `vista: 32` solo donde Windows redirige: `HKLM\SOFTWARE`, salvo las dos ramas de directivas, y
+    `HKCU\Software\Classes` (R-REG-FORMA-UNICA);
+  - en HKU solo `.DEFAULT`, `S-1-5-19` y `S-1-5-20`; `S-1-5-18` es la misma clave que `.DEFAULT` y una
+    persona se escribe con HKCU (R-REG-HKU);
+  - si hay un tipo propio no se admite la forma por registro: servicios, tareas, reglas de firewall,
+    esquemas de energía y BCD (R-REG-TIPO-ESPECIFICO).
+- No entran en el id: textos, alcance, requisitos, efectos, reversión, detección ni procedencia.
+  Reclasificar (A3) no cambia ids.
 - Implementación de referencia: `herramientas/contrato/idatomo.py`. Vectores de prueba para otras
-  implementaciones: `pruebas/esquema/vectores_id.json` (núcleo canónico, SHA-256 e id de cada
-  ejemplo).
+  implementaciones: `pruebas/esquema/vectores_id.json` (núcleo canónico, SHA-256 e id de cada ejemplo,
+  más los casos difíciles de `nucleos_dificiles.json`: tildes y Ñ, emoji, caracteres de control, comando
+  con CRLF y firewall desordenado).
+- **Los motores no recalculan ids**: los leen. Solo los derivan las herramientas del catálogo.
 
 ## Alternativas
 - UUID aleatorio: no es reproducible. Descartado.
 - Id legible elegido a mano (`telemetria.allowtelemetry`): choca entre proyectos y no escala a miles
-  de átomos. Descartado (los nombres legibles viven en `textos`).
+  de átomos. Descartado (los nombres legibles viven en los textos).
 - Hash completo de 64 hex: innecesario; 64 bits dan probabilidad de colisión ~10⁻⁹ con 10⁵ átomos, y
   R-ID-UNICO detecta cualquier colisión.
 - `str.lower()`/`ToLowerInvariant()`: difieren en casos Unicode raros entre lenguajes. Descartado.

@@ -1,53 +1,60 @@
-# 0005. Alcance usuario/sistema, regla que lo deriva y usuario destino (HKU\<SID>)
+# 0005. Alcance, usuario destino y elevación
 
-Estado: aceptado (fase A1).
+Estado: aceptado (A1), reescrito en T-004 por P-13, D-07 y H-02.
 
 ## Contexto
-El programa corre sin administrador y muestra solo lo que se puede aplicar así; una opción relanza
-elevado para mostrar el resto. Cuando un usuario estándar eleva con las credenciales de otra cuenta
-(UAC "por encima del hombro"), la HKCU del proceso elevado es la del administrador, no la del
-usuario que pidió el cambio.
+El programa pide administrador al abrir y no tiene otro modo (P-13). Si un usuario estándar eleva con
+las credenciales de otra cuenta, la HKCU del proceso es la de quien administra, no la de quien pidió el
+cambio (RF-05). La versión anterior usaba `alcance` para decidir permisos, y eso fallaba: las ramas de
+directivas de HKCU no las puede escribir un usuario estándar (H-02).
 
 ## Decisión
-**alcance** ∈ {usuario, sistema}, derivado por una regla cuyo id queda en `alcance_regla`. El
-esquema comprueba que el par alcance/regla es coherente con el objetivo:
+**Dos preguntas, dos campos.**
+- `alcance` ∈ {usuario, sistema}: **a quién afecta** (D-07). Sirve para agrupar y explicar. No decide
+  permisos ni el lugar donde se escribe, y el filtro no oculta nada por alcance.
+- `objetivo.colmena` (en el átomo) y `objetivo_resuelto.destino` (en el respaldo): **dónde se escribe**.
 
-| Regla | Cuándo | Alcance |
-|---|---|---|
-| ALC-REG-HKCU | registro en HKCU | usuario |
-| ALC-REG-MAQUINA | registro en HKLM o HKU | sistema |
-| ALC-APPX-USUARIO | appx desinstalar con ámbito usuario | usuario |
-| ALC-APPX-MAQUINA | appx todos_usuarios o imagen | sistema |
-| ALC-ARCHIVO-PERFIL | archivo con ruta que empieza en %USERPROFILE%, %LOCALAPPDATA%, %APPDATA% o %TEMP% | usuario |
-| ALC-ARCHIVO-MAQUINA | cualquier otra ruta | sistema |
-| ALC-TIPO-SISTEMA | servicio, tarea_programada, caracteristica_opcional, capacidad, hosts, firewall, dns, defender, energia, arranque_bcd | sistema |
-| ALC-MANUAL | comando (opaco): lo declara una persona | cualquiera |
+| `objetivo.colmena` | Alcance | Se escribe en | `destino` |
+|---|---|---|---|
+| HKCU, también bajo `Policies` | usuario | `HKU\<SID del usuario destino>` | `usuario` |
+| HKLM | sistema | HKLM, en la vista del átomo | `maquina` |
+| HKU (`.DEFAULT`, `S-1-5-19`, `S-1-5-20`) | sistema | esa ruta | `maquina` |
+| — (reservado para P-11) | — | `NTUSER.DAT` del perfil Default | `perfil_default` |
 
-**Usuario destino**: el usuario cuyo perfil reciben los átomos de alcance usuario.
-- Proceso sin elevar: el usuario del proceso.
-- Relanzamiento elevado: la instancia sin elevar pasa su SID como argumento
-  (`-UsuarioDestinoSid S-1-5-21-…` en PS, `--usuario-destino S-1-5-21-…` en C#). La instancia
-  elevada nunca usa su propia HKCU para átomos de usuario.
-- `HKCU\<ruta>` se resuelve como `HKU\<SID>\<ruta>`. Si la colmena del usuario no está cargada
-  (sesión cerrada), el motor puede cargar su NTUSER.DAT o fallar con `COLMENA_NO_CARGADA`; nunca
-  escribe en otra colmena.
-- Las variables de perfil se resuelven contra el usuario destino: `%USERPROFILE%` =
-  `ProfileImagePath` de `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\<SID>`;
-  `%LOCALAPPDATA%`, `%APPDATA%` y `%TEMP%` desde `HKU\<SID>\…\User Shell Folders` y
-  `HKU\<SID>\Environment`, expandidos con ese `%USERPROFILE%`.
-- appx de usuario aplicado desde un proceso elevado usa el SID destino (`-User`).
-- El respaldo guarda el SID destino y la colmena real (`HKU` + `sid`), así se restaura igual con
-  cualquier motor.
+El esquema comprueba que el alcance coincide con el objetivo (reglas R-ALC-*). En los tipos
+provisionales: appx desinstalar con ámbito usuario y archivo bajo `%USERPROFILE%`, `%LOCALAPPDATA%`,
+`%APPDATA%` o `%TEMP%` son `usuario`; `comando` lo declara quien lo escribe; el resto es `sistema`.
 
-Filtro por elevación: sin elevar se muestran solo átomos `usuario`; elevado, todos.
+**Usuario destino**: quien abrió el programa.
+1. El lanzador guarda el SID de la cuenta que lo abrió **antes** de elevar y lo pasa a la instancia
+   elevada (`-UsuarioDestinoSid S-1-5-21-…` en PS, `--usuario-destino S-1-5-21-…` en C#).
+2. Si el argumento falta (se abrió ya elevado), es el usuario de la sesión de Windows en la que corre
+   el proceso (`WTSQuerySessionInformation`, usuario y dominio).
+3. Si tampoco se puede saber, queda **desconocido**: los átomos de usuario se ocultan con
+   `USUARIO_DESTINO` y el respaldo omite `usuario_destino`. Nunca se usa la HKCU del proceso elevado.
+
+El SID tiene que ser de una cuenta con entrada en
+`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList`. Si no, también es desconocido.
+
+**Resolución.**
+- `HKCU\<ruta>` → `HKU\<SID>\<ruta>`, siempre, incluso si la cuenta del proceso es la misma. Si la
+  colmena no está cargada, el motor carga su NTUSER.DAT o falla con `COLMENA_NO_CARGADA`; nunca escribe
+  en otra. `HKU\<SID>\Software\Classes` es un enlace a `HKU\<SID>_Classes`, que vive en otro archivo
+  (UsrClass.dat): quien cargue la colmena a mano tiene que cargar los dos.
+- `%USERPROFILE%` = `ProfileImagePath` de ese SID; `%LOCALAPPDATA%`, `%APPDATA%` y `%TEMP%` salen de
+  `User Shell Folders` y `Environment` de su colmena.
+
+**Perfil Default (P-11), reservado.** `destino: perfil_default` no lleva `colmena` ni `sid`, y la ruta
+es relativa a la raíz de NTUSER.DAT. No es `HKU\.DEFAULT`, que es la cuenta LocalSystem. El átomo no
+cambia: será una opción de la sesión. Ningún motor lo escribe en la versión 1.0.0.
 
 ## Alternativas
-- Deducir el alcance en cada motor: dos implementaciones de la misma regla. Descartado; el catálogo
-  trae el resultado y el esquema lo verifica.
-- Usar la HKCU del proceso elevado: aplica los cambios a la cuenta equivocada. Descartado.
+- **Propuesta de R para H-02**: clasificar HKCU\…\Policies como `sistema`. Descartado: con el programa
+  siempre elevado el problema de permisos desaparece, y el cambio afecta a una sola persona.
+- Guardar el lugar donde se escribe también en el átomo: sale siempre de `objetivo.colmena`.
+- `alcance_regla` en el átomo: lo fija el objetivo y el esquema ya lo comprueba (S-02).
 
 ## Consecuencias
-- `energia` y `tarea_programada` quedan como sistema aunque algunas tareas o índices de energía se
-  puedan tocar sin elevar; lo confirma o corrige el laboratorio (sesión D). Ver preguntas abiertas.
-- Un átomo opaco de usuario no se puede redirigir a otro SID: el motor PS lo ejecuta solo si el
-  usuario destino es el usuario del proceso; si no, lo omite con `USUARIO_DESTINO_DISTINTO`.
+- Los motores no necesitan dos caminos de permisos ni explicar qué falta por no ser administrador.
+- Un `comando` de alcance usuario no se puede dirigir a otra cuenta: si el usuario destino no es la
+  cuenta del proceso, el filtro lo oculta con `USUARIO_DESTINO`.
