@@ -20,14 +20,13 @@ function New-CuentaLab([Parameter(Mandatory)][string]$Nombre, [switch]$Administr
 }
 
 # Arranca un programa con esa cuenta y su colmena cargada. Un administrador corre ya elevado (token
-# completo) sin pasar por UAC; con -SinElevar, como lo haria antes de aceptar el UAC.
-function Start-ComoCuenta([Parameter(Mandatory)]$Cuenta, [Parameter(Mandatory)][string]$Programa, [string]$Argumentos = '', [switch]$SinElevar) {
+# completo): la VM trae UAC apagado, asi que no hay administradores sin elevar.
+function Start-ComoCuenta([Parameter(Mandatory)]$Cuenta, [Parameter(Mandatory)][string]$Programa, [string]$Argumentos = '') {
     Assert-Laboratorio
     $tarea = 'OptLab-' + [guid]::NewGuid().ToString('N')
     $a = New-ScheduledTaskAction -Execute $Programa -Argument $Argumentos
     $c = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -Priority 5
-    $nivel = 'Highest'; if ($SinElevar) { $nivel = 'Limited' }
-    [void](Register-ScheduledTask -TaskName $tarea -Action $a -Settings $c -RunLevel $nivel -User $Cuenta.Credencial.UserName -Password $Cuenta.Credencial.GetNetworkCredential().Password)
+    [void](Register-ScheduledTask -TaskName $tarea -Action $a -Settings $c -RunLevel Highest -User $Cuenta.Credencial.UserName -Password $Cuenta.Credencial.GetNetworkCredential().Password)
     Start-ScheduledTask -TaskName $tarea
     $tarea
 }

@@ -13,13 +13,12 @@ $comun = New-CuentaLab -Nombre 'OptLabComun'
 $ps = @{ '5.1' = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; '5.1 32 bits' = "$env:SystemRoot\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" }
 $r = [ordered]@{}; $n = 0
 foreach ($m in '5.1', '5.1 32 bits') {
-    foreach ($q in 'esta cuenta', 'administrador elevado', 'administrador sin elevar', 'cuenta comun') {
+    foreach ($q in 'esta cuenta', 'administrador elevado', 'cuenta comun') {
         $n++; $marca = "$dir\marca-$n.txt"
         $arg = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File $ps1 $marca"
         switch ($q) {
             'esta cuenta' { $null = & $ps[$m] $arg.Split(' ') }
             'administrador elevado' { [void](Wait-ComoCuenta (Start-ComoCuenta $admin $ps[$m] $arg) 120) }
-            'administrador sin elevar' { [void](Wait-ComoCuenta (Start-ComoCuenta $admin $ps[$m] $arg -SinElevar) 120) }
             'cuenta comun' { [void](Wait-ComoCuenta (Start-ComoCuenta $comun $ps[$m] $arg) 120) }
         }
         $r["$m, $q"] = [IO.File]::Exists($marca)

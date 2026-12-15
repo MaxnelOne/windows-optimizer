@@ -98,7 +98,8 @@ Para el motor: `-Incluir pruebas\pester,src\powershell,catalogo -Argumentos "-Ru
 - La VM es Windows 11 **Enterprise, compilación 26100**; la PC es Pro 26300. No sirve para probar diferencias
   entre ediciones o compilaciones.
 - Defender está desactivado en la VM, de fábrica.
-- No hay escritorio: no se puede probar el cartel de UAC ni la interfaz gráfica.
+- UAC viene apagado (`EnableLUA` = 0) y no hay escritorio: no se puede probar el pedido de administrador, un
+  administrador sin elevar ni la interfaz gráfica.
 - No se puede reiniciar ni simular un corte de luz: la VM se destruye.
 - Lo que vuelve son datos. El lanzador los lee con tope de tamaño y nunca los ejecuta; no lo hagas tampoco.
 
