@@ -1,0 +1,160 @@
+"""Pruebas del extractor de registro (T-006), sin red y sin los clones.
+
+    python -I herramientas/pipeline/probar_extraer.py
+"""
+import copy
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from contrato import canonico  # noqa: E402
+from pipeline import extraer as X, lectores as L  # noqa: E402
+
+RUTA = 'Software\\Prueba'
+
+
+def escribir(clon, archivo, datos):
+    ruta = os.path.join(clon, *archivo.split('/'))
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, 'wb') as f:
+        f.write(datos)
+
+
+def crudo(proyecto, dato='1', tipo='DWord', archivo='a.json', clave='HKCU:\\' + RUTA, nombre='Valor', accion='establecer_valor'):
+    return {'proyecto': proyecto, 'archivo': archivo, 'linea': {'desde': 3, 'hasta': 4}, 'opcion': 'Opcion', 'clave': clave,
+            'nombre': nombre, 'tipo': tipo, 'dato': dato, 'accion': accion}
+
+
+def decision(valor=1, **cambios):
+    return {'ruta': RUTA, 'nombre': 'Valor', 'accion': 'establecer_valor', 'tipo_dato': 'REG_DWORD', 'valor': valor,
+            'requiere': 'nada', 'riesgo': 'bajo', 'microsoft': [], 'textos': {'titulo': 'T', 'descripcion': 'D'}, **cambios}
+
+
+def decisiones(*incluir, excluir=()):
+    return {'colmena': 'HKCU', 'fuentes': ['a', 'b'], 'incluir': list(incluir), 'excluir': list(excluir)}
+
+
+LOCK = {i: {'sha': i * 40} for i in 'ab'}
+AUDITORIA = {i: {'id': i, 'licencia': {'spdx': 'MIT'}, 'excepciones': []} for i in 'ab'}
+
+
+def pares(*crudos):
+    return [(c, X.normalizar(c)) for c in crudos]
+
+
+class Normalizar(unittest.TestCase):
+    def test_tres_formatos_dan_el_mismo_nucleo(self):
+        casos = [crudo('a', '10'), crudo('a', '0x0A'), crudo('a', '0000000a', 'dword', 'x.reg', 'HKEY_CURRENT_USER\\' + RUTA),
+                 crudo('a', '10', 'DWORD', 'x.ini', 'HKEY_CURRENT_USER\\' + RUTA)]
+        for c in casos:
+            n = X.normalizar(c)
+            self.assertEqual((n['tipo_dato'], n['valor'], n['objetivo']), ('REG_DWORD', 10, X.normalizar(casos[0])['objetivo']))
+
+    def test_datos_de_reg(self):
+        casos = [('sz', '"C:\\\\a \\"b\\""', ('REG_SZ', 'C:\\a "b"')), ('hex', '0a,ff', ('REG_BINARY', '0aff')),
+                 ('hex(b)', '01,00,00,00,00,00,00,00', ('REG_QWORD', '1')),
+                 ('hex(2)', '25,00,61,00,25,00,00,00', ('REG_EXPAND_SZ', '%a%'))]
+        for tipo, texto, esperado in casos:
+            with self.subTest(tipo):
+                self.assertEqual(X.dato(crudo('a', texto, tipo, 'x.reg')), esperado)
+
+    def test_colmenas(self):
+        self.assertEqual(X.normalizar(crudo('a', clave='HKEY_CLASSES_ROOT\\.txt'))['objetivo']['ruta'], 'SOFTWARE\\Classes\\.txt')
+        for malo in (crudo('a', clave='$ruta\\x'), crudo('a', tipo='Raro'), crudo('a', '4294967296')):
+            with self.assertRaises(X.ErrorExtraccion):
+                X.normalizar(malo)
+
+
+class Armar(unittest.TestCase):
+    def test_une_fuentes_y_ordena(self):
+        datos = pares(crudo('b'), crudo('a'), crudo('a', '2'), crudo('b', '2'))
+        d = decisiones(decision(1), decision(2))
+        atomos, textos = X.armar(datos, d, LOCK, AUDITORIA)
+        self.assertEqual(canonico.archivo(atomos), canonico.archivo(X.armar(datos[::-1], decisiones(*d['incluir'][::-1]), LOCK, AUDITORIA)[0]))
+        self.assertEqual([a['id'] for a in atomos], sorted(a['id'] for a in atomos))
+        self.assertEqual([f['proyecto'] for f in atomos[0]['procedencia']], ['a', 'b'])
+        self.assertEqual(atomos[0]['relaciones']['conflictos'], [atomos[1]['id']])
+        self.assertEqual(atomos[1]['relaciones']['conflictos'], [atomos[0]['id']])
+        self.assertEqual(len(textos), 4)
+
+    def test_rechaza(self):
+        prohibido = copy.deepcopy(AUDITORIA)
+        prohibido['a']['excepciones'] = [{'patron': 'a.*', 'uso': 'prohibido'}]
+        casos = {'una sola fuente': (pares(crudo('a')), decisiones(decision()), AUDITORIA),
+                 'las fuentes ponen otro dato': (pares(crudo('a', '2'), crudo('b', '2')), decisiones(decision()), AUDITORIA),
+                 'decisión repetida': (pares(crudo('a'), crudo('b')), decisiones(decision(), decision()), AUDITORIA),
+                 'archivo prohibido': (pares(crudo('a'), crudo('b')), decisiones(decision()), prohibido)}
+        for nombre, (datos, d, auditoria) in casos.items():
+            with self.subTest(nombre), self.assertRaises(X.ErrorExtraccion):
+                X.armar(datos, d, LOCK, auditoria)
+
+    def test_directiva(self):
+        ruta = 'Software\\Policies\\Prueba'
+        datos = pares(*(crudo(i, clave='HKCU:\\' + ruta) for i in 'ab'))
+        a = X.armar(datos, decisiones(decision(ruta=ruta)), LOCK, AUDITORIA)[0][0]
+        self.assertTrue(a['efectos']['directiva']['es_directiva'])
+
+    def test_decisiones_completas(self):
+        datos = pares(crudo('a'), crudo('b'))
+        X.comprobar_decisiones(datos, decisiones(decision()))
+        X.comprobar_decisiones(datos, decisiones(excluir=[decision()]))
+        with self.assertRaises(X.ErrorExtraccion):
+            X.comprobar_decisiones(datos, decisiones())
+        with self.assertRaises(X.ErrorExtraccion):
+            X.comprobar_decisiones(datos, decisiones(decision(), excluir=[decision(nombre='Otro')]))
+
+    def test_comparar_datos(self):
+        self.assertEqual(X.comparar_datos(pares(crudo('a'), crudo('b')))[:2], (1, 1))
+        self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b')))[2]), 0)
+        self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b', '2')))[2]), 1)
+        self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b', '1', 'String')))[2]), 1)
+
+
+class ConClones(unittest.TestCase):
+    """Clones de mentira: carpetas con los archivos que lee cada lector."""
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.d = t.name
+
+    def test_lectores(self):
+        escribir(os.path.join(self.d, 'bloatynosy'), 'Plugins/Packs/Vacio.ini', b'')
+        for i, archivo, datos in [
+                ('winutil', 'config/tweaks.json', json.dumps({'X': {'registry': [
+                    {'Path': 'HKCU:\\' + RUTA, 'Name': 'Valor', 'Type': 'DWord', 'Value': '1', 'OriginalValue': '0'}]}}, indent=2).encode()),
+                ('win11debloat', 'Regfiles/X.reg',
+                 f'Windows Registry Editor Version 5.00\r\n\r\n[HKEY_CURRENT_USER\\{RUTA}]\r\n"Valor"=dword:00000001\r\n'.encode('utf-16')),
+                ('bloatynosy', 'Data/WinRules.ini',
+                 f'[X]\r\nPath=HKEY_CURRENT_USER\\{RUTA}\r\nValueName=Valor\r\nType=DWORD\r\nRecommendedValue=1\r\n'.encode())]:
+            with self.subTest(i):
+                clon = os.path.join(self.d, i)
+                escribir(clon, archivo, datos)
+                n = [X.normalizar(c) for c in L.LECTORES[i](clon)]
+                self.assertEqual([(x['objetivo']['ruta'], x['objetivo']['nombre'], x['valor']) for x in n], [(RUTA, 'Valor', 1)])
+
+    def test_textos_copiados(self):
+        escribir(self.d, 'a/x.json', 'uno dos tres cuatro cinco seis siete ocho nueve'.encode())
+        escribir(self.d, 'b/x.reg', 'diez once doce trece catorce quince dieciséis diecisiete'.encode('utf-16'))
+        textos = {'copia': 'Uno, dos tres; cuatro cinco seis siete OCHO.', 'copia16': 'diez once doce trece catorce quince dieciséis diecisiete',
+                  'corta': 'uno dos tres cuatro cinco seis siete', 'propia': 'nada que ver con lo que dice esa otra gente'}
+        self.assertEqual(X.textos_copiados(textos, self.d, ['a', 'b']), ['copia', 'copia16'])
+
+    def test_referencia_de_build(self):
+        escribir(self.d, 'a/f.json', b'{\n"MinVersion": 22000\n}')
+        d = decision(build={'evidencia': {'fuente': 'codigo_proyecto', 'referencia': 'a:f.json:2'}, 'rangos': [{'minimo': 22000}]})
+        X.comprobar_referencias(decisiones(d), self.d)
+        d['build']['rangos'][0]['minimo'] = 22621
+        with self.assertRaises(X.ErrorExtraccion):
+            X.comprobar_referencias(decisiones(d), self.d)
+
+
+if __name__ == '__main__':
+    r = unittest.main(exit=False, verbosity=1).result
+    malas = len(r.failures) + len(r.errors)
+    print(f'{r.testsRun - malas}/{r.testsRun} pruebas pasan')
+    print('RESULTADO: ' + ('FALLA' if malas else 'OK'))
+    sys.exit(1 if malas else 0)
