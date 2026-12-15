@@ -418,6 +418,186 @@
           "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"
         }
       ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowTelemetry",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "AllowTelemetry",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowTelemetry",
+          "ruta": "SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "Disabled",
+          "ruta": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "Disabled",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DoNotShowFeedbackNotifications",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Microsoft avisa que sin ese motor no rigen las mitigaciones que usan UAC y la protección de recursos de Windows.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableEngine",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat"
+        }
+      ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Corta la configuración que Windows baja de Microsoft, y la documentación no dice si incluye ajustes de seguridad.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableOneSettingsDownloads",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        }
+      ]
+    },
+    {
+      "motivo": "duda_seguridad",
+      "nota": "Deja de anotar las fallas en el registro de eventos, que sirve para investigar un problema o un ataque.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "LoggingDisabled",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Una fuente pone 0 y otra 1.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "SbEnable",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat"
+        }
+      ]
+    },
+    {
+      "motivo": "otra_edicion",
+      "nota": "App-V es solo de Enterprise y Education.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "CEIPEnable",
+          "ruta": "SOFTWARE\\Policies\\Microsoft\\AppV\\CEIP"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowCommercialDataPipeline",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowDesktopAnalyticsProcessing",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowUpdateComplianceProcessing",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowWUfBCloudProcessing",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "LimitEnhancedDiagnosticDataWindowsAnalytics",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AutoApproveOSDumps",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "CEIP",
+          "ruta": "Software\\Policies\\Microsoft\\Messenger\\Client"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "MicrosoftEdgeDataOptIn",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowDeviceNameInTelemetry",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DontShowUI",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableTelemetryOptInSettingsUx",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "ShowedToastAtLevel",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DefaultOverrideBehavior",
+          "ruta": "Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -441,7 +621,8 @@
     "Widgets",
     "Sugerencias y publicidad",
     "Búsqueda",
-    "Barra de juegos y grabación"
+    "Barra de juegos y grabación",
+    "Diagnóstico y telemetría"
   ],
   "incluir": [
     {
@@ -2046,6 +2227,545 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowTelemetry",
+          "referencia": "DataCollection.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/AllowTelemetry",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "AllowTelemetry",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+      "textos": {
+        "descripcion": "En Windows Pro no se pueden apagar del todo: quedan los que Microsoft considera necesarios. Impide activar los opcionales. Vale para todas las cuentas del equipo.",
+        "titulo": "Mandar solo los datos de diagnóstico obligatorios"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LimitDiagnosticLogCollection",
+          "referencia": "DataCollection.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/LimitDiagnosticLogCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "LimitDiagnosticLogCollection",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+      "textos": {
+        "descripcion": "Windows no reúne registros extra cuando hace falta investigar un problema. Vale para todas las cuentas del equipo.",
+        "titulo": "No juntar registros de diagnóstico adicionales"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LimitDumpCollection",
+          "referencia": "DataCollection.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/LimitDumpCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "LimitDumpCollection",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+      "textos": {
+        "descripcion": "Los volcados que pueden salir del equipo se limitan a los más chicos. Vale para todas las cuentas del equipo.",
+        "titulo": "Limitar los volcados de memoria"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ConfigureTelemetryOptInChangeNotification",
+          "referencia": "DataCollection.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/ConfigureTelemetryOptInChangeNotification",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableTelemetryOptInChangeNotification",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+      "textos": {
+        "descripcion": "Al iniciar sesión no aparece el aviso de que cambió el nivel de datos. Vale para todas las cuentas del equipo.",
+        "titulo": "Sin avisos sobre cambios en el diagnóstico"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableEnterpriseAuthProxy",
+          "referencia": "DataCollection.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "System/DisableEnterpriseAuthProxy",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableEnterpriseAuthProxy",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+      "textos": {
+        "descripcion": "Solo importa en redes que salen a internet por un proxy: Windows no manda datos a través de él con tu usuario. Vale para todas las cuentas del equipo.",
+        "titulo": "Que el diagnóstico no use un proxy con contraseña"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WerDisable_2",
+          "referencia": "ErrorReporting.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ErrorReporting/WerDisable_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-errorreporting",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "Disabled",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+      "textos": {
+        "descripcion": "Cuando un programa falla, Windows no le avisa a Microsoft. Vale para todas las cuentas del equipo.",
+        "riesgo": "Windows no puede buscar soluciones para un programa que falla, y tenés menos datos para entender por qué falló.",
+        "titulo": "No mandar informes de errores"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "WerNoSecondLevelData_2",
+          "referencia": "ErrorReporting.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ErrorReporting/WerNoSecondLevelData_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-errorreporting",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DontSendAdditionalData",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+      "textos": {
+        "descripcion": "Los informes siguen, pero si Microsoft pide más información Windows la niega. Vale para todas las cuentas del equipo.",
+        "titulo": "Informes de errores sin datos adicionales"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AppCompatTurnOffProgramInventory",
+          "referencia": "AppCompat.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_AppCompat/AppCompatTurnOffProgramInventory",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableInventory",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+      "textos": {
+        "descripcion": "Windows no manda a Microsoft la lista de programas, dispositivos y controladores. Vale para todas las cuentas del equipo.",
+        "riesgo": "Windows puede avisarte menos sobre problemas de compatibilidad antes de una actualización grande.",
+        "titulo": "Desactivar el inventario de programas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AppCompatTurnOffApplicationImpactTelemetry",
+          "referencia": "AppCompat.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_AppCompat/AppCompatTurnOffApplicationImpactTelemetry",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "AITEnable",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+      "textos": {
+        "descripcion": "Windows no registra qué componentes del sistema usa cada programa. Vale para todas las cuentas del equipo.",
+        "riesgo": "Windows puede avisarte menos sobre problemas de compatibilidad antes de una actualización grande.",
+        "titulo": "Desactivar la telemetría de aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "CEIPEnable",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/CEIPEnable",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "CEIPEnable",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\SQMClient\\Windows",
+      "textos": {
+        "descripcion": "Windows no participa en la recolección de estadísticas de uso del programa clásico de Microsoft. Vale para todas las cuentas del equipo.",
+        "titulo": "Fuera del programa de mejora de la experiencia"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AppCompatTurnOffUserActionRecord",
+          "referencia": "AppCompat.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_AppCompat/AppCompatTurnOffUserActionRecord",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableUAR",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+      "textos": {
+        "descripcion": "Apaga la herramienta vieja que graba tus clics y pantallas para un informe. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si un soporte técnico te la pide, no va a abrir.",
+        "titulo": "Desactivar la Grabación de acciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AppCompatTurnOffProgramCompatibilityAssistant_2",
+          "referencia": "AppCompat.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_AppCompat/AppCompatTurnOffProgramCompatibilityAssistant_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisablePCA",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+      "textos": {
+        "descripcion": "Windows no vigila los programas para ofrecerte ajustes de compatibilidad. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un programa viejo puede fallar sin que Windows te proponga cómo arreglarlo.",
+        "titulo": "Sin el asistente de compatibilidad"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ScheduledDiagnosticsExecutionPolicy",
+          "referencia": "sdiagschd.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "EnabledExecution",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics",
+      "textos": {
+        "descripcion": "Windows deja de buscar y corregir problemas comunes por su cuenta cada tanto. Vale para todas las cuentas del equipo.",
+        "riesgo": "Algunos problemas que Windows arreglaba solo van a quedar hasta que los notes.",
+        "titulo": "Sin la revisión automática de problemas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "EnableActivityFeed",
+          "referencia": "OSPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Privacy/EnableActivityFeed",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "EnableActivityFeed",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Windows no reúne tu actividad ni la lleva a tus otros equipos. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar el registro de actividades"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PublishUserActivities",
+          "referencia": "OSPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Privacy/PublishUserActivities",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "PublishUserActivities",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Las aplicaciones no pueden guardar en Windows lo que hacés en ellas. Vale para todas las cuentas del equipo.",
+        "titulo": "No anotar las actividades"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "UploadUserActivities",
+          "referencia": "OSPolicy.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Privacy/UploadUserActivities",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "UploadUserActivities",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+      "textos": {
+        "descripcion": "Las actividades ya anotadas no salen del equipo. Vale para todas las cuentas del equipo.",
+        "titulo": "No subir las actividades a la nube"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowLinguisticDataCollection",
+          "referencia": "TextInput.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "TextInput/AllowLinguisticDataCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-textinput",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "AllowLinguisticDataCollection",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\TextInput",
+      "textos": {
+        "descripcion": "Microsoft no recibe texto ni trazos tuyos para mejorar el reconocimiento de escritura. Vale para todas las cuentas del equipo.",
+        "titulo": "No mandar muestras de lo que escribís"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowMessageSync",
+          "referencia": "messaging.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Messaging/AllowMessageSync",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-messaging",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "AllowMessageSync",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Messaging",
+      "textos": {
+        "descripcion": "Windows no copia los SMS a los servicios de Microsoft. Solo importa en equipos con línea móvil. Vale para todas las cuentas del equipo.",
+        "titulo": "No guardar mensajes de texto en la nube"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     }
   ],
   "tipo": "registro"

@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 66 |
-| Sobre valores de registro distintos | 65 |
-| En HKCU / HKLM | 48 / 18 |
-| Respaldados por 2 o más proyectos | 61 |
-| Respaldados por 1 proyecto y Microsoft | 5 |
+| Átomos | 84 |
+| Sobre valores de registro distintos | 83 |
+| En HKCU / HKLM | 48 / 36 |
+| Respaldados por 2 o más proyectos | 75 |
+| Respaldados por 1 proyecto y Microsoft | 9 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 27 (40 %) |
-| Microsoft documenta la función, no este cambio exacto | 12 (18 %) |
-| Sin documentación de Microsoft | 27 (40 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `2f7175906c9a7152cd2dcce8028c7a98045e5768a492bc07cc8c9708c4630cd2` |
+| Microsoft documenta el cambio exacto (RF-14) | 45 (53 %) |
+| Microsoft documenta la función, no este cambio exacto | 12 (14 %) |
+| Sin documentación de Microsoft | 27 (32 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `648c98509873f73ff5de28823906e5b9fca9d0e9dee6b66559ba552264122a10` |
 
 ## Por fuente (regla R14)
 
@@ -25,19 +25,19 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 52 | 52 |
-| bloatynosy | 176 | 47 | 48 |
+| atlas | 416 | 64 | 64 |
+| bloatynosy | 176 | 50 | 51 |
 | debloat-windows-10 | 162 | 11 | 11 |
-| optimizer | 312 | 39 | 39 |
-| privacy-sexy | 590 | 16 | 16 |
-| revi-playbook | 552 | 32 | 32 |
+| optimizer | 312 | 50 | 50 |
+| privacy-sexy | 590 | 23 | 23 |
+| revi-playbook | 552 | 49 | 49 |
 | sophia | 111 | 25 | 25 |
 | thisiswin11 | 61 | 19 | 19 |
 | tiny11builder | 55 | 15 | 15 |
-| win11debloat | 248 | 51 | 52 |
+| win11debloat | 248 | 54 | 55 |
 | windows10debloater | 35 | 8 | 8 |
-| winutil | 117 | 23 | 24 |
-| xd-antispy | 50 | 17 | 17 |
+| winutil | 117 | 25 | 26 |
+| xd-antispy | 50 | 18 | 18 |
 
 ## Átomos
 
@@ -97,11 +97,29 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-8139a038ce59d497` | Desactivar el relleno generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeFill` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-9aea14dce1eff7ba` | Desactivar el Creador de imágenes de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableImageCreator` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-dbcc0fea57730d3e` | Desactivar Quitar fondo en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableRemoveBackground` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-1abd4f98db40e5a5` | No mandar muestras de lo que escribís | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\TextInput` → `AllowLinguisticDataCollection` | REG_DWORD `0` | 2 | cambio | bajo |
 | `reg-937e653bc751f875` | Desactivar los widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `AllowNewsAndInterests` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-a3720f5c1e8fb55c` | Desactivar el tablero de widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsBoard` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsOnLockScreen` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-88bf6bb65a71203b` | Fuera del programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-4e9bc879df247085` | Desactivar la telemetría de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `AITEnable` | REG_DWORD `0` | 5 | cambio | medio |
+| `reg-88d0f4b0c42f4201` | Desactivar el inventario de programas | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableInventory` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-3614294336d84c35` | Sin el asistente de compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-646322d25cd58191` | Desactivar la Grabación de acciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableUAR` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-11fc4b3aa3c96369` | Mandar solo los datos de diagnóstico obligatorios | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-942bcd37488e7347` | Que el diagnóstico no use un proxy con contraseña | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableEnterpriseAuthProxy` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-1dfe16aae3c86a30` | Sin avisos sobre cambios en el diagnóstico | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableTelemetryOptInChangeNotification` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-d7c2a9ea8313378a` | No juntar registros de diagnóstico adicionales | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDiagnosticLogCollection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDumpCollection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `HKLM\Software\Policies\Microsoft\Windows\GameDVR` → `AllowGameDVR` | REG_DWORD `0` | 6 | cambio | medio |
+| `reg-160e4d3c227de64e` | No guardar mensajes de texto en la nube | `HKLM\Software\Policies\Microsoft\Windows\Messaging` → `AllowMessageSync` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-8bca7ac3bcefc54b` | Sin la revisión automática de problemas | `HKLM\Software\Policies\Microsoft\Windows\ScheduledDiagnostics` → `EnabledExecution` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-ceb8fa2e35e44d50` | Desactivar el registro de actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableActivityFeed` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-776b6154624c9da1` | No anotar las actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `PublishUserActivities` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-2d1db6f8357b0c4a` | No subir las actividades a la nube | `HKLM\Software\Policies\Microsoft\Windows\System` → `UploadUserActivities` | REG_DWORD `0` | 5 | cambio | bajo |
+| `reg-f74956629eda4d99` | No mandar informes de errores | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | REG_DWORD `1` | 5 | cambio | medio |
+| `reg-ae687143c0090ae4` | Informes de errores sin datos adicionales | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontSendAdditionalData` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-5fa0b7dc5a5cbc29` | No buscar en la nube | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowCloudSearch` | REG_DWORD `0` | 3 | cambio | medio |
 | `reg-095c19f5c479fb2c` | No usar la ubicación en la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowSearchToUseLocation` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-5aafa655c83e8d9a` | Quitar los destacados de la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `EnableDynamicContentInWSB` | REG_DWORD `0` | 2 | cambio | bajo |
@@ -112,19 +130,20 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 ## Excluidos (P-24)
 
-Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación. Cada valor de esos grupos está en el
+Grupos ya decididos por completo: Copilot, Recall e IA, Widgets, Sugerencias y publicidad, Búsqueda, Barra de juegos y grabación, Diagnóstico y telemetría. Cada valor de esos grupos está en el
 catálogo o en esta sección.
 
 | Motivo | Valores |
 |---|--:|
-| Una sola fuente, sin el cambio exacto en Microsoft | 45 |
-| Otra edición de Windows | 16 |
-| Windows 11 lo ignora | 15 |
-| Repetido | 12 |
-| Las fuentes se contradicen | 7 |
-| Sin efecto propio | 7 |
+| Una sola fuente, sin el cambio exacto en Microsoft | 63 |
+| Windows 11 lo ignora | 23 |
+| Repetido | 18 |
+| Otra edición de Windows | 17 |
+| Sin efecto propio | 12 |
+| Las fuentes se contradicen | 10 |
 | No se sabe qué hace | 3 |
-| Debilita la seguridad (P-31) | 1 |
+| Debilita la seguridad (P-31) | 2 |
+| Duda sobre la seguridad (P-31) | 2 |
 | Se decide en otra tanda | 1 |
 
 | Valor | Datos que ponen las fuentes | Motivo |
@@ -154,6 +173,7 @@ catálogo o en esta sección.
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContentEnabled` | `REG_DWORD 0` (4) | No se sabe qué hace: Ni las fuentes ni Microsoft permiten saber qué apaga exactamente. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SystemPaneSuggestionsEnabled` | `REG_DWORD 0` (6); `REG_DWORD 1` (1) | Windows 11 lo ignora: Pertenece al menú Inicio o a la búsqueda de Windows 10. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Context\CloudExperienceHostIntent\Wireless` → `ScoobeCheckCompleted` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack` → `ShowedToastAtLevel` | `REG_DWORD 1` (2) | Sin efecto propio: No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor. |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `CopilotPWAPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `RecallPin` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowCopilotButton` | `REG_DWORD 0` (4) | Windows 11 lo ignora: Mostraba el botón del panel Copilot, reemplazado por una aplicación común que se desancla como cualquier otra. |
@@ -187,6 +207,8 @@ catálogo o en esta sección.
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnSettings` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightWindowsWelcomeExperience` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `IncludeEnterpriseSpotlight` | `REG_DWORD 0` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
+| `HKCU\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKCU\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | `REG_DWORD 1` (3) | Repetido: Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente. |
 | `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | `REG_DWORD 1` (2); `eliminar_valor` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (5) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |
@@ -199,16 +221,36 @@ catálogo o en esta sección.
 | `HKCU\System\GameConfigStore` → `Win32_AutoGameModeDefaultProfile` | `REG_BINARY 0100010000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKCU\System\GameConfigStore` → `Win32_GameModeRelatedProcesses` | `REG_BINARY 0100000000000000000000000…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR` → `value` | `REG_DWORD 0` (3); `REG_DWORD 1` (1) | Sin efecto propio: Es una copia interna de las directivas: la vía que documenta Microsoft es AllowGameDVR en Policies. |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowTelemetry` → `value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\SQMClient` → `UploadDisableFlag` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\SQMClient\Windows` → `CEIPEnable` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows NT\CurrentVersion\UnattendSettings\SQMClient` → `CEIPEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Id` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\generativeAI` → `Value` | `REG_SZ Deny` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CPSS\DevicePolicy\AllowTelemetry` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CPSS\DevicePolicy\TailoredExperiencesWithDiagnosticDataEnabled` → `DefaultValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CPSS\Store\AllowTelemetry` → `Value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\EventTranscriptKey` → `EnableEventTranscript` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (3) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `DoNotShowFeedbackNotifications` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `MaxTelemetryAllowed` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting` → `Disabled` | `REG_DWORD 1` (4) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting` → `DontSendAdditionalData` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting` → `LoggingDisabled` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent` → `DefaultConsent` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen |
+| `HKLM\Software\Microsoft\Windows\Windows Error Reporting\Consent` → `DefaultOverrideBehavior` | `REG_DWORD 1` (2) | Sin efecto propio: No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor. |
 | `HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter` → `ActivationType` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\WinStore.Tasks.WindowsSearchTask` → `ActivationType` | `REG_DWORD 4294967295` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\WinStore.Tasks.WindowsSearchTask` → `Server` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Policies\Microsoft\AppV\CEIP` → `CEIPEnable` | `REG_DWORD 0` (2) | Otra edición de Windows: App-V es solo de Enterprise y Education. |
+| `HKLM\Software\Policies\Microsoft\Messenger\Client` → `CEIP` | `REG_DWORD 2` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
 | `HKLM\Software\Policies\Microsoft\PCHealth\HelpSvc` → `MicrosoftKBSearch` | `REG_DWORD 0` (1) | Windows 11 lo ignora: Es de componentes de Windows XP que ya no existen. |
 | `HKLM\Software\Policies\Microsoft\SearchCompanion` → `DisableContentFileUpdates` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Es de componentes de Windows XP que ya no existen. |
 | `HKLM\Software\Policies\Microsoft\Windows\AdvertisingInfo` → `DisabledByGroupPolicy` | `REG_DWORD 1` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableEngine` | `REG_DWORD 1` (4) | Debilita la seguridad (P-31): Microsoft avisa que sin ese motor no rigen las mitigaciones que usan UAC y la protección de recursos de Windows. |
+| `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePropPage` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `SbEnable` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Las fuentes se contradicen: Una fuente pone 0 y otra 1. |
 | `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableCloudOptimizedContent` | `REG_DWORD 1` (4) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableConsumerAccountStateContent` | `REG_DWORD 1` (2) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKLM\Software\Policies\Microsoft\Windows\CloudContent` → `DisableCopilotPinScreen` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
@@ -221,8 +263,24 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnActionCenter` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightOnSettings` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` → `DisableWindowsSpotlightWindowsWelcomeExperience` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowBuildPreview` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowCommercialDataPipeline` | `REG_DWORD 0` (2) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowDesktopAnalyticsProcessing` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowDeviceNameInTelemetry` | `REG_DWORD 0` (2) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowUpdateComplianceProcessing` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowWUfBCloudProcessing` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableOneSettingsDownloads` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Corta la configuración que Windows baja de Microsoft, y la documentación no dice si incluye ajustes de seguridad. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableTelemetryOptInSettingsUx` | `REG_DWORD 1` (1) | Sin efecto propio: No cambia qué se manda: bloquea la pantalla de Configuración, marca un aviso como visto o depende de otro valor. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DoNotShowFeedbackNotifications` | `REG_DWORD 1` (6) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitEnhancedDiagnosticDataWindowsAnalytics` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `MaxTelemetryAllowed` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `MicrosoftEdgeDataOptIn` | `REG_DWORD 0` (2) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | `REG_DWORD 1` (5) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchHistory` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `AutoApproveOSDumps` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows 10 1809, en Windows 8.1 o en programas retirados. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontShowUI` | `REG_DWORD 1` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `LoggingDisabled` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Deja de anotar las fallas en el registro de eventos, que sirve para investigar un problema o un ataque. |
+| `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent` → `0` | `REG_SZ ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowIndexingEncryptedStoresOrItems` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AlwaysUseAutoLangDetection` | `REG_DWORD 0` (1) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
 | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `ConnectedSearchPrivacy` | `REG_DWORD 3` (2) | Windows 11 lo ignora: La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior. |
@@ -236,12 +294,17 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI` → `TurnOffSavingSnapshots` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot` → `DisableAIDataAnalysis` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (4) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |
+| `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection` → `AllowTelemetry` | `REG_DWORD 0` (2) | Repetido: Hace lo mismo que la directiva de AllowTelemetry que ya está. Las fuentes que ponen 0 piden un nivel que Microsoft admite solo en Enterprise, Education y Server. |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `DisableEngine` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\AppCompat` → `SbEnable` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Diagnostics\Performance` → `DisableDiagnosticTracing` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 
-Quedan 1140 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 300 están en dos o más fuentes.
+Quedan 1078 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan; 271 están en dos o más fuentes.
 
 ## Comparación del dato entre fuentes
 
-De los valores publicados, en 22 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
+De los valores publicados, en 24 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
 | Valor | Datos |
 |---|---|
@@ -266,4 +329,6 @@ De los valores publicados, en 22 las fuentes ponen más de un dato. Entre parén
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `appsuselighttheme` | `REG_DWORD 0` (6); `REG_DWORD 1` (1) |
 | `HKCU\software\microsoft\windows\currentversion\themes\personalize` → `systemuseslighttheme` | `REG_DWORD 0` (5); `REG_DWORD 1` (1) |
 | `HKCU\system\gameconfigstore` → `gamedvr_enabled` | `REG_DWORD 0` (10); `REG_DWORD 1` (1) |
+| `HKLM\software\policies\microsoft\windows\datacollection` → `allowtelemetry` | `REG_DWORD 0` (7); `REG_DWORD 1` (2) |
+| `HKLM\software\policies\microsoft\windows\system` → `enableactivityfeed` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\windows search` → `allowcloudsearch` | `REG_DWORD 0` (3); `REG_DWORD 2` (1) |

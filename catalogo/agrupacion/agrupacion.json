@@ -213,6 +213,27 @@
     {
       "aplicacion": "los_compatibles",
       "atomos": [
+        "reg-ae687143c0090ae4",
+        "reg-d7c2a9ea8313378a",
+        "reg-8c16698dd82c23ec",
+        "reg-11fc4b3aa3c96369",
+        "reg-160e4d3c227de64e",
+        "reg-ceb8fa2e35e44d50",
+        "reg-776b6154624c9da1",
+        "reg-2d1db6f8357b0c4a",
+        "reg-f74956629eda4d99",
+        "reg-88d0f4b0c42f4201",
+        "reg-4e9bc879df247085",
+        "reg-1abd4f98db40e5a5",
+        "reg-88bf6bb65a71203b"
+      ],
+      "id": "conjunto.diagnostico-minimo",
+      "recomendacion": "opcional",
+      "tema": "privacidad"
+    },
+    {
+      "aplicacion": "los_compatibles",
+      "atomos": [
         "reg-47672954b2b6f174",
         "reg-43c430b78de88531",
         "reg-9aea14dce1eff7ba",
@@ -250,6 +271,136 @@
       "id": "conjunto.sin-sugerencias",
       "recomendacion": "opcional",
       "tema": "privacidad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-ae687143c0090ae4"
+      ],
+      "id": "diagnostico.informes-sin-extras",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-d7c2a9ea8313378a",
+        "reg-8c16698dd82c23ec"
+      ],
+      "id": "diagnostico.menos-registros",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-11fc4b3aa3c96369"
+      ],
+      "id": "diagnostico.minimo",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-3614294336d84c35"
+      ],
+      "id": "diagnostico.sin-asistente-de-compatibilidad",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-1dfe16aae3c86a30"
+      ],
+      "id": "diagnostico.sin-aviso-de-cambios",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-160e4d3c227de64e"
+      ],
+      "id": "diagnostico.sin-copia-de-mensajes",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-646322d25cd58191"
+      ],
+      "id": "diagnostico.sin-grabador-de-pasos",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-ceb8fa2e35e44d50",
+        "reg-776b6154624c9da1",
+        "reg-2d1db6f8357b0c4a"
+      ],
+      "id": "diagnostico.sin-historial-de-actividad",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-f74956629eda4d99"
+      ],
+      "id": "diagnostico.sin-informes-de-errores",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-88d0f4b0c42f4201",
+        "reg-4e9bc879df247085"
+      ],
+      "id": "diagnostico.sin-inventario",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-1abd4f98db40e5a5"
+      ],
+      "id": "diagnostico.sin-muestras-de-escritura",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-88bf6bb65a71203b"
+      ],
+      "id": "diagnostico.sin-programa-de-mejora",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-942bcd37488e7347"
+      ],
+      "id": "diagnostico.sin-proxy",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-8bca7ac3bcefc54b"
+      ],
+      "id": "diagnostico.sin-revision-programada",
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
     },
     {
       "aplicacion": "todos_o_ninguno",
@@ -577,6 +728,11 @@
     {
       "id": "sugerencias",
       "orden": 110,
+      "padre": "privacidad"
+    },
+    {
+      "id": "diagnostico",
+      "orden": 120,
       "padre": "privacidad"
     },
     {

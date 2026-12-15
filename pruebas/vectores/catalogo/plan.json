@@ -215,6 +215,27 @@
       {
         "aplicacion": "los_compatibles",
         "atomos": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b"
+        ],
+        "id": "conjunto.diagnostico-minimo",
+        "recomendacion": "opcional",
+        "tema": "privacidad"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -252,6 +273,136 @@
         "id": "conjunto.sin-sugerencias",
         "recomendacion": "opcional",
         "tema": "privacidad"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-ae687143c0090ae4"
+        ],
+        "id": "diagnostico.informes-sin-extras",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec"
+        ],
+        "id": "diagnostico.menos-registros",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-11fc4b3aa3c96369"
+        ],
+        "id": "diagnostico.minimo",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-3614294336d84c35"
+        ],
+        "id": "diagnostico.sin-asistente-de-compatibilidad",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-1dfe16aae3c86a30"
+        ],
+        "id": "diagnostico.sin-aviso-de-cambios",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-160e4d3c227de64e"
+        ],
+        "id": "diagnostico.sin-copia-de-mensajes",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-646322d25cd58191"
+        ],
+        "id": "diagnostico.sin-grabador-de-pasos",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a"
+        ],
+        "id": "diagnostico.sin-historial-de-actividad",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-f74956629eda4d99"
+        ],
+        "id": "diagnostico.sin-informes-de-errores",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085"
+        ],
+        "id": "diagnostico.sin-inventario",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-1abd4f98db40e5a5"
+        ],
+        "id": "diagnostico.sin-muestras-de-escritura",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-88bf6bb65a71203b"
+        ],
+        "id": "diagnostico.sin-programa-de-mejora",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-942bcd37488e7347"
+        ],
+        "id": "diagnostico.sin-proxy",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-8bca7ac3bcefc54b"
+        ],
+        "id": "diagnostico.sin-revision-programada",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
       },
       {
         "aplicacion": "todos_o_ninguno",
@@ -581,6 +732,11 @@
         "padre": "privacidad"
       },
       {
+        "id": "diagnostico",
+        "orden": 120,
+        "padre": "privacidad"
+      },
+      {
         "id": "inteligencia-artificial",
         "orden": 150
       },
@@ -858,6 +1014,186 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-11fc4b3aa3c96369": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-11fc4b3aa3c96369",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowTelemetry",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-160e4d3c227de64e": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-160e4d3c227de64e",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowMessageSync",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Messaging",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-1abd4f98db40e5a5": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-1abd4f98db40e5a5",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowLinguisticDataCollection",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\TextInput",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-1b66e1483f00f997": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -970,6 +1306,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-1dfe16aae3c86a30": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-1dfe16aae3c86a30",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableTelemetryOptInChangeNotification",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-23cd5bc80a0c0065": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1081,6 +1477,126 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-2d1db6f8357b0c4a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-2d1db6f8357b0c4a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UploadUserActivities",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-3614294336d84c35": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-3614294336d84c35",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisablePCA",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-3f5d8187529dee1f": {
       "accion": "establecer_valor",
@@ -1450,6 +1966,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-4e9bc879df247085": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-4e9bc879df247085",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AITEnable",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     "reg-4ea60cdaabb79f34": {
       "accion": "establecer_valor",
@@ -1927,6 +2503,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-646322d25cd58191": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "reg-646322d25cd58191",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableUAR",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-690b345894a58fc8": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -2168,6 +2804,66 @@
         "colmena": "HKCU",
         "nombre": "HarvestContacts",
         "ruta": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-776b6154624c9da1": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-776b6154624c9da1",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "PublishUserActivities",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
         "vista": "nativa"
       },
       "relaciones": {
@@ -2555,6 +3251,126 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-88bf6bb65a71203b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-88bf6bb65a71203b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "CEIPEnable",
+        "ruta": "Software\\Policies\\Microsoft\\SQMClient\\Windows",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-88d0f4b0c42f4201": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-88d0f4b0c42f4201",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableInventory",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-8ab34d60af0d8aba": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -2570,6 +3386,126 @@
         "colmena": "HKCU",
         "nombre": "LaunchTo",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-8bca7ac3bcefc54b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-8bca7ac3bcefc54b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnabledExecution",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-8c16698dd82c23ec": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8c16698dd82c23ec",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "LimitDumpCollection",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
         "vista": "nativa"
       },
       "relaciones": {
@@ -2732,6 +3668,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-942bcd37488e7347": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-942bcd37488e7347",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableEnterpriseAuthProxy",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-95f9a7d5504107df": {
       "accion": "establecer_valor",
@@ -3285,6 +4281,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-ae687143c0090ae4": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ae687143c0090ae4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DontSendAdditionalData",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-b507fed3b670e7dc": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -3755,6 +4811,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-ceb8fa2e35e44d50": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ceb8fa2e35e44d50",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "EnableActivityFeed",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-cee817213f454dbe": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -3810,6 +4926,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-d7c2a9ea8313378a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-d7c2a9ea8313378a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "LimitDiagnosticLogCollection",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-da157436aecf5673": {
       "accion": "establecer_valor",
@@ -4441,6 +5617,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-f74956629eda4d99": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-f74956629eda4d99",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Disabled",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-f8ca846fba9f4910": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -4499,6 +5735,46 @@
     }
   },
   "casos": [
+    {
+      "caso": "sola-conjunto.diagnostico-minimo",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "conjunto.diagnostico-minimo"
+      ]
+    },
     {
       "caso": "sola-conjunto.sin-sugerencias",
       "entorno": {
@@ -5057,6 +6333,402 @@
       "hallazgo": "T-007",
       "seleccion": [
         "sugerencias.terminar-configurar"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.informes-sin-extras",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-ae687143c0090ae4"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.informes-sin-extras"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.menos-registros",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.menos-registros"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.minimo",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-11fc4b3aa3c96369"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.minimo"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-asistente-de-compatibilidad",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-3614294336d84c35"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-asistente-de-compatibilidad"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-aviso-de-cambios",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-1dfe16aae3c86a30"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-aviso-de-cambios"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-copia-de-mensajes",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-160e4d3c227de64e"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-copia-de-mensajes"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-grabador-de-pasos",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-646322d25cd58191"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-grabador-de-pasos"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-historial-de-actividad",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-historial-de-actividad"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-informes-de-errores",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-f74956629eda4d99"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-informes-de-errores"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-inventario",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-inventario"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-muestras-de-escritura",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-1abd4f98db40e5a5"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-muestras-de-escritura"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-programa-de-mejora",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-88bf6bb65a71203b"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-programa-de-mejora"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-proxy",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-942bcd37488e7347"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-proxy"
+      ]
+    },
+    {
+      "caso": "sola-diagnostico.sin-revision-programada",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-8bca7ac3bcefc54b"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-revision-programada"
       ]
     },
     {
@@ -6236,6 +7908,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -6255,6 +7928,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -6348,6 +8035,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -6375,6 +8075,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -6416,6 +8121,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -6435,6 +8141,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -6496,6 +8216,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -6523,6 +8256,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -6603,6 +8341,20 @@
         "ia.sin-recall",
         "ia.sin-click-to-do",
         "conjunto.paint-sin-ia",
+        "diagnostico.sin-revision-programada",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.minimo",
+        "diagnostico.menos-registros",
+        "diagnostico.informes-sin-extras",
         "sugerencias.terminar-configurar",
         "sugerencias.sitios-en-inicio",
         "sugerencias.sin-instalar-aplicaciones",
@@ -6621,7 +8373,8 @@
         "privacidad.opinion",
         "privacidad.escritura",
         "privacidad.aplicaciones-abiertas",
-        "conjunto.sin-sugerencias"
+        "conjunto.sin-sugerencias",
+        "conjunto.diagnostico-minimo"
       ]
     },
     {
@@ -6644,6 +8397,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-83a30c679523f67f",
@@ -6669,6 +8435,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-dbcc0fea57730d3e",
           "reg-1d9068da230966b9",
@@ -6699,6 +8470,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -6718,6 +8490,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -6779,6 +8565,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -6806,6 +8605,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -6846,6 +8650,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -6865,6 +8670,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -6926,6 +8745,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -6953,6 +8785,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -6994,6 +8831,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -7013,6 +8851,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -7074,6 +8926,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -7101,6 +8966,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -7181,6 +9051,20 @@
         "ia.sin-recall",
         "ia.sin-click-to-do",
         "conjunto.paint-sin-ia",
+        "diagnostico.sin-revision-programada",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.minimo",
+        "diagnostico.menos-registros",
+        "diagnostico.informes-sin-extras",
         "sugerencias.terminar-configurar",
         "sugerencias.sitios-en-inicio",
         "sugerencias.sin-instalar-aplicaciones",
@@ -7199,7 +9083,8 @@
         "privacidad.opinion",
         "privacidad.escritura",
         "privacidad.aplicaciones-abiertas",
-        "conjunto.sin-sugerencias"
+        "conjunto.sin-sugerencias",
+        "conjunto.diagnostico-minimo"
       ]
     },
     {
@@ -7222,6 +9107,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
           "reg-83a30c679523f67f",
@@ -7247,6 +9145,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-dbcc0fea57730d3e",
           "reg-1d9068da230966b9",
@@ -7277,6 +9180,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -7296,6 +9200,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -7357,6 +9275,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -7384,6 +9315,11 @@
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
           "reg-f8ca846fba9f4910",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -7424,6 +9360,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -7443,6 +9380,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
@@ -7504,6 +9455,19 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-4ea60cdaabb79f34",
           "reg-7b16d9901565d668",
           "reg-0d47678ed833c3e3",
@@ -7535,6 +9499,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -7600,6 +9565,64 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar"
+      ]
+    },
+    {
+      "caso": "tema-diagnostico",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-160e4d3c227de64e",
+          "reg-646322d25cd58191",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada"
       ]
     },
     {
@@ -8000,7 +10023,25 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "reg-ae687143c0090ae4",
+          "reg-d7c2a9ea8313378a",
+          "reg-8c16698dd82c23ec",
+          "reg-11fc4b3aa3c96369",
+          "reg-160e4d3c227de64e",
+          "reg-ceb8fa2e35e44d50",
+          "reg-776b6154624c9da1",
+          "reg-2d1db6f8357b0c4a",
+          "reg-f74956629eda4d99",
+          "reg-88d0f4b0c42f4201",
+          "reg-4e9bc879df247085",
+          "reg-1abd4f98db40e5a5",
+          "reg-88bf6bb65a71203b",
           "reg-461d671c04c48585",
+          "reg-3614294336d84c35",
+          "reg-1dfe16aae3c86a30",
+          "reg-646322d25cd58191",
+          "reg-942bcd37488e7347",
+          "reg-8bca7ac3bcefc54b",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -8021,6 +10062,7 @@
       },
       "hallazgo": "T-007",
       "seleccion": [
+        "conjunto.diagnostico-minimo",
         "conjunto.sin-sugerencias",
         "privacidad.aplicaciones-abiertas",
         "privacidad.escritura",
@@ -8040,6 +10082,20 @@
         "sugerencias.sin-instalar-aplicaciones",
         "sugerencias.sitios-en-inicio",
         "sugerencias.terminar-configurar",
+        "diagnostico.informes-sin-extras",
+        "diagnostico.menos-registros",
+        "diagnostico.minimo",
+        "diagnostico.sin-asistente-de-compatibilidad",
+        "diagnostico.sin-aviso-de-cambios",
+        "diagnostico.sin-copia-de-mensajes",
+        "diagnostico.sin-grabador-de-pasos",
+        "diagnostico.sin-historial-de-actividad",
+        "diagnostico.sin-informes-de-errores",
+        "diagnostico.sin-inventario",
+        "diagnostico.sin-muestras-de-escritura",
+        "diagnostico.sin-programa-de-mejora",
+        "diagnostico.sin-proxy",
+        "diagnostico.sin-revision-programada",
         "conjunto.paint-sin-ia",
         "ia.sin-click-to-do",
         "ia.sin-recall",
