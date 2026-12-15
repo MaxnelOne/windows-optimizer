@@ -189,7 +189,36 @@
     },
     {
       "x-regla": "R-REV-TIPO",
-      "$comment": "Un comando no puede restaurar estado previo (no se sabe qué tocó); los demás tipos no llevan código de reversión.",
+      "$comment": "Los tipos que no son comando no llevan código de reversión.",
+      "if": {
+        "required": [
+          "tipo"
+        ],
+        "properties": {
+          "tipo": {
+            "const": "comando"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reversion": {
+            "properties": {
+              "estrategia": {
+                "enum": [
+                  "restaurar_estado_previo",
+                  "ninguna"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "x-regla": "R-REV-COMANDO",
+      "x-estado": "provisional",
+      "$comment": "Un comando se revierte con código o no se revierte. Se revisa en la rebanada de comandos: si sabe consultar y reponer el valor inicial es una opción reversible común (P-18).",
       "if": {
         "required": [
           "tipo"
@@ -207,20 +236,6 @@
               "estrategia": {
                 "enum": [
                   "codigo",
-                  "ninguna"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "reversion": {
-            "properties": {
-              "estrategia": {
-                "enum": [
-                  "restaurar_estado_previo",
                   "ninguna"
                 ]
               }
@@ -538,7 +553,7 @@
             "nativa",
             "32"
           ],
-          "description": "Vista del registro: nativa (la del sistema operativo, aunque el motor corra como proceso de 32 bits) o 32 (WOW6432Node). 32 solo donde Windows redirige (R-REG-FORMA-UNICA)."
+          "description": "Vista del registro: nativa (la del sistema operativo, aunque el motor corra como proceso de 32 bits) o 32. El catálogo admite 32 solo en la lista cerrada de R-REG-FORMA-UNICA, hoy vacía (D-12)."
         }
       }
     },
@@ -551,11 +566,19 @@
           "$comment": "Acciones de registro.",
           "properties": {
             "accion": {
-              "enum": [
-                "establecer_valor",
-                "eliminar_valor",
-                "crear_clave",
-                "eliminar_clave"
+              "anyOf": [
+                {
+                  "enum": [
+                    "establecer_valor",
+                    "eliminar_valor",
+                    "crear_clave"
+                  ]
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Provisional hasta probar en la máquina virtual el respaldo de una clave entera (D-09).",
+                  "const": "eliminar_clave"
+                }
               ]
             }
           }

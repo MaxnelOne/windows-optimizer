@@ -22,6 +22,10 @@
       "accion": "establecer_valor",
       "estado_previo": {
         "clave_existia": true,
+        "crudo": {
+          "datos": "01000000",
+          "tipo": 4
+        },
         "tipo_dato": "REG_DWORD",
         "valor": 1,
         "valor_existia": true
@@ -45,27 +49,18 @@
       "valor": 0
     },
     {
-      "accion": "eliminar_clave",
+      "accion": "crear_clave",
       "estado_previo": {
-        "arbol": {
-          "subclaves": {},
-          "valores": [
-            {
-              "nombre": "",
-              "tipo_dato": "REG_SZ",
-              "valor": "3D Objects"
-            }
-          ]
-        },
-        "clave_existia": true
+        "ancestro_existente": ".DEFAULT\\Software",
+        "clave_existia": false
       },
       "estrategia": "restaurar_estado_previo",
-      "id_atomo": "reg-399b919d9091d0e4",
+      "id_atomo": "reg-fd2360693a214376",
       "momento_utc": "2026-12-14T20:00:02Z",
       "objetivo_resuelto": {
-        "colmena": "HKLM",
+        "colmena": "HKU",
         "destino": "maquina",
-        "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
+        "ruta": ".DEFAULT\\Software\\OptimizerRebuild\\Ejemplo",
         "vista": "nativa"
       },
       "requiere": "reiniciar_explorer",

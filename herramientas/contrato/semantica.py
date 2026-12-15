@@ -7,9 +7,9 @@ Solo se corren sobre documentos que ya pasaron el esquema.
 import re
 
 if __package__ in (None, ''):
-    from contrato import canonico, idatomo
+    from contrato import canonico, crudo, idatomo
 else:
-    from . import canonico, idatomo
+    from . import canonico, crudo, idatomo
 
 REGLAS = {
     'R-ID-DERIVADO': 'El id de cada átomo es el que da idatomo.derivar_id (ADR 0003).',
@@ -33,17 +33,19 @@ REGLAS = {
     'R-AGR-REF-ATOMO': 'Los átomos de una característica existen en el catálogo.',
     'R-RSP-SECUENCIA': 'Las entradas de un respaldo tienen secuencia 1, 2, 3... sin huecos.',
     'R-RSP-HKU-SID': 'Un objetivo_resuelto de registro con destino usuario lleva el sid de usuario_destino; sin usuario_destino no hay entradas con ese destino.',
-    'R-REG-FORMA-UNICA': 'Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo donde Windows redirige: HKLM\\SOFTWARE salvo las ramas de directivas, y HKCU\\Software\\Classes.',
-    'R-REG-HKU': 'Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU.',
+    'R-REG-FORMA-UNICA': 'Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo en la lista cerrada de ramas que Windows redirige, con evidencia de Microsoft (D-12). Hoy la lista está vacía.',
+    'R-REG-HKU': 'Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. En un respaldo vale para los objetivos con destino maquina.',
     'R-REG-TIPO-ESPECIFICO': 'No se escribe como registro lo que tiene un tipo propio: inicio, creación o borrado de servicios, tareas programadas, reglas de firewall, esquemas de energía y BCD.',
     'R-COM-ARBOL-NIVELES': 'Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25).',
     'R-RSP-COMPLETO': 'Un respaldo completo no tiene entradas pendientes.',
-    'R-RSP-ANCESTRO': 'ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella.',
+    'R-RSP-ANCESTRO': 'ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. Cada una de claves_restantes es la ruta o una parte inicial suya, más larga que ancestro_existente; si la clave existía, no hay claves_restantes.',
+    'R-RSP-CRUDO': 'En estado_previo, tipo_dato y valor son la forma legible exacta de crudo: están si y solo si codificarlos (ADR 0004) da los mismos tipo y bytes.',
+    'R-RSP-YA-ESTABA': 'En una entrada ya_estaba_aplicado, estado_previo es el estado que deja la acción.',
     'R-RSP-REVERSIONES': 'Solo tienen reversiones las entradas aplicado, fallido o pendiente con estrategia distinta de ninguna, y después de un intento revertido no hay otro.',
     'R-I18N-MARCADOR': 'En un texto, toda llave es parte de un marcador {nombre} o está duplicada.',
     'R-I18N-LISTAS': 'En es, el espacio error tiene exactamente un texto por código de comun#codigo_error, y el espacio ui, uno ui.filtro.<motivo> por motivo de comun#motivo_filtro.',
     'R-MAN-AL-DIA': 'El manifiesto lista exactamente los archivos del catálogo, con su hash y el hash total.',
-    'R-MAN-PROVISIONAL': 'El manifiesto no publica lotes de un tipo provisional (D-05).',
+    'R-MAN-PROVISIONAL': 'El manifiesto no publica lotes de un tipo provisional ni lotes con un átomo de una acción provisional (D-05, D-09).',
     'R-EDT-UNICO': 'Cada EditionID aparece una sola vez (sin distinguir mayúsculas).',
     'R-PRY-UNICO': 'Ids de proyecto únicos.',
     'R-PRY-LICENCIAS': 'Los ids de proyecto son exactamente los de docs/licencias/fuentes.json con permitido_tomar.estado solo_hechos; cualquier otro estado (dudoso, excluido...) es no permitido.',
@@ -54,6 +56,8 @@ _POLICIES = re.compile(r'^((\.default|s-1-5-19|s-1-5-20)\\)?(software\\policies\
 _HKU = re.compile(r'^(\.default|s-1-5-19|s-1-5-20)(\\|$)')
 _MARCADOR = re.compile(r'\{\{|\}\}|\{[a-z_][a-z0-9_]*\}')
 MAX_NIVELES = 25
+PROVISIONALES = {'R-COM-ARBOL-NIVELES'}  # reglas de esta lista que solo alcanzan a partes provisionales (ADR 0008)
+RAMAS_VISTA_32 = ()  # (colmena, ruta en minúscula con barra final). Cada una exige evidencia de Microsoft (D-12, ADR 0003)
 # Prefijos de HKLM (en minúscula, con barra final) que son de otro tipo de átomo.
 _DE_OTRO_TIPO = [
     ('tarea_programada', re.compile(r'^software\\microsoft\\windows nt\\currentversion\\schedule\\taskcache\\')),
@@ -70,13 +74,11 @@ def _reglas_registro(a):
     r = canonico.minus_ascii(o['ruta']) + '\\'
     salida = []
     if '\\wow6432node\\' in '\\' + r:
-        salida.append(('R-REG-FORMA-UNICA', 'Wow6432Node en la ruta: usar vista 32'))
+        salida.append(('R-REG-FORMA-UNICA', 'Wow6432Node en la ruta'))
     if o['colmena'] == 'HKLM' and re.match(r'^system\\controlset[0-9]{3}\\', r):
         salida.append(('R-REG-FORMA-UNICA', 'ControlSet00N: usar CurrentControlSet'))
-    redirige = (o['colmena'] == 'HKLM' and r.startswith('software\\') and not _POLICIES.match(r)) or \
-               (o['colmena'] == 'HKCU' and r.startswith('software\\classes\\'))
-    if o['vista'] == '32' and not redirige:
-        salida.append(('R-REG-FORMA-UNICA', 'Windows no redirige esta clave: usar vista nativa'))
+    if o['vista'] == '32' and not any(o['colmena'] == c and r.startswith(rama) for c, rama in RAMAS_VISTA_32):
+        salida.append(('R-REG-FORMA-UNICA', 'la rama no está en la lista de las que admiten vista 32'))
     if o['colmena'] == 'HKU' and not _HKU.match(r):
         salida.append(('R-REG-HKU', 'ruta de HKU no admitida'))
     if o['colmena'] == 'HKLM':
@@ -277,6 +279,16 @@ def validar_agrupacion(doc, ids_atomos, textos_base):
     return sorted(set(salida))
 
 
+def cumple(accion, deseado, actual):
+    """True si el estado capturado (estado_previo) es el que deja la acción de registro. Los valores se
+    comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""
+    if accion == 'establecer_valor':
+        return actual['valor_existia'] and actual['crudo'] == crudo.codificar(deseado['tipo_dato'], deseado['valor'])
+    if accion == 'eliminar_valor':
+        return not actual['valor_existia']
+    return actual['clave_existia'] == (accion == 'crear_clave')
+
+
 def validar_respaldo(doc):
     salida = []
     sid = doc.get('usuario_destino', {}).get('sid')
@@ -301,6 +313,18 @@ def validar_respaldo(doc):
             ancestro, ruta = (canonico.minus_ascii(x) for x in (previo['ancestro_existente'], o['ruta']))
             if ancestro and not ruta.startswith(ancestro + '\\'):
                 err('R-RSP-ANCESTRO', '/estado_previo/ancestro_existente', 'no es una parte inicial de la ruta')
+            for j, intento in enumerate(e.get('reversiones', [])):
+                for k in (canonico.minus_ascii(x) for x in intento.get('claves_restantes', [])):
+                    if not (ruta + '\\').startswith(k + '\\') or ancestro and not k.startswith(ancestro + '\\'):
+                        err('R-RSP-ANCESTRO', f'/reversiones/{j}/claves_restantes', f'{k} no es una clave creada por la entrada')
+        elif any('claves_restantes' in r for r in e.get('reversiones', [])):
+            err('R-RSP-ANCESTRO', '/reversiones', 'la clave existía: no se creó ninguna')
+        if o.get('destino') == 'maquina' and o['colmena'] == 'HKU' and not _HKU.match(canonico.minus_ascii(o['ruta'])):
+            err('R-REG-HKU', '/objetivo_resuelto/ruta', 'ruta de HKU no admitida')
+        if 'crudo' in previo and crudo.legible(previo['crudo']) != {k: previo[k] for k in ('tipo_dato', 'valor') if k in previo}:
+            err('R-RSP-CRUDO', '/estado_previo', 'tipo_dato y valor no son la forma legible de crudo')
+        if e['resultado'] == 'ya_estaba_aplicado' and not cumple(e['accion'], e, previo):
+            err('R-RSP-YA-ESTABA', '/estado_previo', 'no es el estado que deja la acción')
         if 'arbol' in previo and niveles(previo['arbol']) > MAX_NIVELES:
             err('R-COM-ARBOL-NIVELES', '/estado_previo/arbol', f'más de {MAX_NIVELES} niveles')
     return sorted(set(salida))
@@ -349,12 +373,18 @@ def validar_textos(doc, referenciadas, listas):
     return sorted(set(salida))
 
 
-def validar_manifiesto(doc, esperado, provisionales):
-    """esperado: lo que da manifiesto.construir sobre el disco."""
+def validar_manifiesto(doc, esperado, es_provisional, lotes):
+    """esperado: lo que da manifiesto.construir sobre el disco. es_provisional(tipo, accion).
+    lotes: {ruta: lote} de los lotes del catálogo."""
     salida = []
     if doc != esperado:
         salida.append(('R-MAN-AL-DIA', '/', 'no coincide con el catálogo: correr herramientas/contrato/manifiesto.py'))
     for i, f in enumerate(doc['archivos']):
-        if f['clase'] == 'lote' and f['ruta'] in {f'atomos/{t}.json' for t in provisionales}:
-            salida.append(('R-MAN-PROVISIONAL', f'/archivos/{i}', 'tipo provisional'))
+        if f['clase'] != 'lote':
+            continue
+        acciones = {(a['tipo'], a['accion']) for a in lotes.get(f['ruta'], {'atomos': []})['atomos']}
+        acciones.add((f['ruta'].rsplit('/', 1)[-1].removesuffix('.json'), None))
+        for tipo, accion in sorted(acciones, key=str):
+            if es_provisional(tipo, accion):
+                salida.append(('R-MAN-PROVISIONAL', f'/archivos/{i}', f'provisional: {tipo}' + (f' / {accion}' if accion else '')))
     return salida

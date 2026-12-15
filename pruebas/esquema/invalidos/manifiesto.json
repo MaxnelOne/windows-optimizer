@@ -72,6 +72,28 @@
           }
         }
       ]
+    },
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "lote-con-una-accion-provisional",
+      "espera": [
+        "R-MAN-PROVISIONAL",
+        "R-MAN-AL-DIA"
+      ],
+      "lotes": {
+        "atomos/registro.json": "validos/lote/provisional-registro-eliminar-clave.json"
+      },
+      "parche": [
+        {
+          "op": "add",
+          "path": "/archivos/0",
+          "value": {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
     }
   ],
   "clase": "manifiesto",

@@ -246,7 +246,7 @@
             "codigo",
             "ninguna"
           ],
-          "description": "Copia de reversion.estrategia: cómo se revierte sin el catálogo. ninguna: no se revierte."
+          "description": "Cómo se revierte esta entrada, sin el catálogo: la del átomo, o ninguna si en este equipo no se puede revertir aunque el átomo diga otra cosa (P-16). ninguna: no se revierte."
         },
         "error": {
           "$ref": "#/$defs/error",
@@ -370,11 +370,19 @@
           "then": {
             "properties": {
               "accion": {
-                "enum": [
-                  "establecer_valor",
-                  "eliminar_valor",
-                  "crear_clave",
-                  "eliminar_clave"
+                "anyOf": [
+                  {
+                    "enum": [
+                      "establecer_valor",
+                      "eliminar_valor",
+                      "crear_clave"
+                    ]
+                  },
+                  {
+                    "x-estado": "provisional",
+                    "$comment": "Provisional hasta probar en la máquina virtual el respaldo de una clave entera (D-09).",
+                    "const": "eliminar_clave"
+                  }
                 ]
               },
               "estrategia": {
@@ -492,7 +500,7 @@
         },
         {
           "x-regla": "R-RSP-REG-PREVIO",
-          "$comment": "Cada acción captura lo suyo: las de valor, valor_existia; eliminar_clave, arbol si la clave existía; crear_clave, nada más.",
+          "$comment": "Cada acción captura lo suyo: las de valor, valor_existia; las de clave, no. arbol no va en las de valor ni en crear_clave.",
           "if": {
             "required": [
               "tipo"
@@ -576,48 +584,63 @@
                     }
                   }
                 }
-              },
-              {
-                "if": {
-                  "required": [
-                    "accion"
-                  ],
-                  "properties": {
-                    "accion": {
-                      "const": "eliminar_clave"
-                    }
-                  }
-                },
-                "then": {
-                  "properties": {
-                    "estado_previo": {
-                      "if": {
-                        "required": [
-                          "clave_existia"
-                        ],
-                        "properties": {
-                          "clave_existia": {
-                            "const": true
-                          }
-                        }
-                      },
-                      "then": {
-                        "required": [
-                          "arbol"
-                        ]
-                      },
-                      "else": {
-                        "not": {
-                          "required": [
-                            "arbol"
-                          ]
-                        }
+              }
+            ]
+          }
+        },
+        {
+          "x-regla": "R-RSP-REG-PREVIO-CLAVE",
+          "x-estado": "provisional",
+          "$comment": "eliminar_clave captura arbol si y solo si la clave existía.",
+          "if": {
+            "required": [
+              "tipo"
+            ],
+            "properties": {
+              "tipo": {
+                "const": "registro"
+              }
+            }
+          },
+          "then": {
+            "if": {
+              "required": [
+                "accion"
+              ],
+              "properties": {
+                "accion": {
+                  "const": "eliminar_clave"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "estado_previo": {
+                  "if": {
+                    "required": [
+                      "clave_existia"
+                    ],
+                    "properties": {
+                      "clave_existia": {
+                        "const": true
                       }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "arbol"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "arbol"
+                      ]
                     }
                   }
                 }
               }
-            ]
+            }
           }
         },
         {
@@ -1094,14 +1117,19 @@
           "type": "boolean",
           "description": "Solo en acciones sobre valores: si el valor existía."
         },
+        "crudo": {
+          "$ref": "#/$defs/valor_crudo",
+          "description": "Solo si el valor existía: tal cual estaba. Es lo único que se usa para revertir (P-15)."
+        },
         "tipo_dato": {
           "$ref": "comun.schema.json#/$defs/tipo_dato",
-          "description": "Tipo del valor previo."
+          "description": "Ayuda para leer crudo: su tipo. Va junto con valor."
         },
         "valor": {
-          "description": "Valor previo, leído sin expandir y sin signo (ADR 0004), con la misma codificación que en los átomos."
+          "description": "Ayuda para leer crudo, con la codificación de los átomos. tipo_dato y valor están si y solo si codificarlos da exactamente crudo (R-RSP-CRUDO). No se usan para revertir."
         },
         "arbol": {
+          "x-estado": "provisional",
           "$ref": "comun.schema.json#/$defs/arbol_registro",
           "description": "Solo en eliminar_clave: el subárbol completo que se borró."
         }
@@ -1112,7 +1140,7 @@
         },
         {
           "x-regla": "R-RSP-PREVIO-EXISTIA",
-          "$comment": "ancestro_existente si y solo si la clave no existía; valor y tipo_dato si y solo si el valor existía; un valor no existe sin su clave.",
+          "$comment": "ancestro_existente si y solo si la clave no existía; crudo si y solo si el valor existía; tipo_dato y valor, juntos y solo con crudo; un valor no existe sin su clave.",
           "allOf": [
             {
               "if": {
@@ -1156,13 +1184,25 @@
               },
               "then": {
                 "required": [
-                  "valor",
-                  "tipo_dato"
-                ]
+                  "crudo"
+                ],
+                "dependentRequired": {
+                  "tipo_dato": [
+                    "valor"
+                  ],
+                  "valor": [
+                    "tipo_dato"
+                  ]
+                }
               },
               "else": {
                 "not": {
                   "anyOf": [
+                    {
+                      "required": [
+                        "crudo"
+                      ]
+                    },
                     {
                       "required": [
                         "valor"
@@ -1180,6 +1220,30 @@
           ]
         }
       ]
+    },
+    "valor_crudo": {
+      "x-regla": "R-RSP-VALOR-CRUDO",
+      "$comment": "Número de tipo de Windows y bytes en hexadecimal en minúscula.",
+      "description": "Un valor de registro tal cual lo guarda Windows, sin interpretarlo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo",
+        "datos"
+      ],
+      "properties": {
+        "tipo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Número de tipo, también si no está en la lista del contrato."
+        },
+        "datos": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2})*$",
+          "description": "Bytes en hexadecimal en minúscula; cadena vacía si tiene 0 bytes."
+        }
+      }
     },
     "previo_archivo": {
       "x-estado": "provisional",

@@ -136,7 +136,7 @@
     {
       "id": "reg-399b919d9091d0e4",
       "nucleo_canonico": "{\"accion\":\"eliminar_clave\",\"objetivo\":{\"colmena\":\"hklm\",\"ruta\":\"software\\\\microsoft\\\\windows\\\\currentversion\\\\explorer\\\\mycomputer\\\\namespace\\\\{0db7e03f-fc29-4dc6-9020-ff41b59e513a}\",\"vista\":\"nativa\"},\"tipo\":\"registro\"}",
-      "origen": "pruebas/esquema/validos/atomo/registro-eliminar-clave.json",
+      "origen": "pruebas/esquema/validos/atomo/provisional-registro-eliminar-clave.json",
       "sha256": "399b919d9091d0e48575042d7c70c666bc5b1128f88097e957c20c32f33e49a1"
     },
     {
@@ -164,6 +164,12 @@
       "sha256": "7b16d9901565d668c2c72e510f476cb5806a1da2ab69ae4292cedc7675551103"
     },
     {
+      "id": "reg-c54930128d5761f8",
+      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hklm\",\"nombre\":\"shell\",\"ruta\":\"software\\\\microsoft\\\\windows nt\\\\currentversion\\\\winlogon\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"explorer.exe\"}",
+      "origen": "pruebas/esquema/validos/atomo/registro-hklm-cadena.json",
+      "sha256": "c54930128d5761f8a22a302b01790fe5b8ab06b884b18d7bac52424d3167fec8"
+    },
+    {
       "id": "reg-33a06be211ab3335",
       "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hklm\",\"nombre\":\"allowtelemetry\",\"ruta\":\"software\\\\policies\\\\microsoft\\\\windows\\\\datacollection\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_DWORD\",\"valor\":0}",
       "origen": "pruebas/esquema/validos/atomo/registro-hklm-directiva.json",
@@ -174,12 +180,6 @@
       "nucleo_canonico": "{\"accion\":\"crear_clave\",\"objetivo\":{\"colmena\":\"hku\",\"ruta\":\".default\\\\software\\\\optimizerrebuild\\\\ejemplo\",\"vista\":\"nativa\"},\"tipo\":\"registro\"}",
       "origen": "pruebas/esquema/validos/atomo/registro-hku-crear-clave.json",
       "sha256": "fd2360693a2143765835db12b9cff813e413f19dde5bd19a4550c7b025117636"
-    },
-    {
-      "id": "reg-99f8072617b5fae9",
-      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hklm\",\"nombre\":\"shell\",\"ruta\":\"software\\\\microsoft\\\\windows nt\\\\currentversion\\\\winlogon\",\"vista\":\"32\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"explorer.exe\"}",
-      "origen": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
-      "sha256": "99f8072617b5fae9392fc2bccd79fd237b9d81b8b985ffbb5cbc6f6ec7bb2918"
     },
     {
       "id": "svc-b9ba1cb67d9fceb9",

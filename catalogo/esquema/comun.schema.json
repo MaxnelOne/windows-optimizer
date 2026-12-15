@@ -111,7 +111,7 @@
     },
     "coherencia_valor": {
       "x-regla": "R-VALOR-COHERENCIA",
-      "$comment": "La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas.",
+      "$comment": "La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas no vacías; ninguna cadena lleva U+0000. Así cada valor tiene una sola codificación en bytes (ADR 0004).",
       "description": "Se aplica a un objeto que tiene los campos hermanos valor y tipo_dato; exige que la forma de valor coincida con tipo_dato.",
       "allOf": [
         {
@@ -131,7 +131,8 @@
           "then": {
             "properties": {
               "valor": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
               }
             }
           }
@@ -216,7 +217,9 @@
               "valor": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^\\u0000]*$"
                 }
               }
             }
@@ -389,6 +392,7 @@
       ]
     },
     "arbol_registro": {
+      "x-estado": "provisional",
       "x-regla": "R-COM-ARBOL-REGISTRO",
       "$comment": "Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES).",
       "description": "Contenido completo de una clave de registro: sus valores y sus subclaves (recursivo).",
@@ -464,6 +468,7 @@
         "NO_SOPORTADO_EN_MOTOR",
         "OBJETIVO_INEXISTENTE",
         "PROTEGIDO",
+        "RESPALDO_NO_DISPONIBLE",
         "SESION_INTERRUMPIDA",
         "TIEMPO_AGOTADO",
         "USUARIO_DESTINO_DESCONOCIDO",

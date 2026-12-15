@@ -155,7 +155,7 @@
       ]
     },
     {
-      "base": "validos/respaldo/ejemplo.json",
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
       "caso": "arbol-sin-subclaves",
       "espera": [
         "R-COM-ARBOL-REGISTRO"
@@ -163,7 +163,7 @@
       "parche": [
         {
           "op": "remove",
-          "path": "/entradas/1/estado_previo/arbol/subclaves"
+          "path": "/entradas/0/estado_previo/arbol/subclaves"
         }
       ]
     },
@@ -612,8 +612,10 @@
           "value": {
             "ancestro_existente": "Software",
             "clave_existia": false,
-            "tipo_dato": "REG_SZ",
-            "valor": "x",
+            "crudo": {
+              "datos": "00",
+              "tipo": 3
+            },
             "valor_existia": true
           }
         }
@@ -630,6 +632,10 @@
           "op": "replace",
           "path": "/entradas/0/estado_previo/ancestro_existente",
           "value": "Software\\Otra"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/reversiones"
         }
       ]
     },
@@ -644,6 +650,239 @@
           "op": "replace",
           "path": "/entradas/0/estado_previo/ancestro_existente",
           "value": "Software\\Policies\\Micro"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/reversiones"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "existia-sin-crudo",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/crudo"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "crudo-de-un-valor-que-no-existia",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "",
+              "tipo": 1
+            },
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "crudo-en-mayusculas",
+      "espera": [
+        "R-RSP-VALOR-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "FF",
+              "tipo": 9
+            },
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "tipo-de-crudo-fuera-de-32-bits",
+      "espera": [
+        "R-RSP-VALOR-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "ff",
+              "tipo": 4294967296
+            },
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "legible-que-no-es-el-crudo",
+      "espera": [
+        "R-RSP-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/valor",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "legible-de-un-sz-sin-nulo-final",
+      "espera": [
+        "R-RSP-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "3100",
+              "tipo": 1
+            },
+            "tipo_dato": "REG_SZ",
+            "valor": "1",
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "crudo-legible-sin-su-forma-legible",
+      "espera": [
+        "R-RSP-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "clave-restante-ajena",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/reversiones/1/claves_restantes",
+          "value": [
+            "Software\\Otra\\Cosa"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "clave-restante-por-encima-del-ancestro",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/reversiones/1/claves_restantes",
+          "value": [
+            "Software\\Policies"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "claves-restantes-sin-haber-creado-claves",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "destino-maquina-con-el-sid-de-una-persona",
+      "espera": [
+        "R-REG-HKU"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/objetivo_resuelto/ruta",
+          "value": "S-1-5-21-1-2-3-1001\\Software\\x"
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/1/estado_previo/ancestro_existente",
+          "value": "S-1-5-21-1-2-3-1001"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "ya-estaba-con-un-previo-distinto",
+      "espera": [
+        "R-RSP-YA-ESTABA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/resultado",
+          "value": "ya_estaba_aplicado"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "valor-con-arbol",
+      "espera": [
+        "R-RSP-REG-PREVIO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/estado_previo/arbol",
+          "value": {
+            "subclaves": {},
+            "valores": []
+          }
         }
       ]
     },
@@ -672,7 +911,8 @@
           "path": "/entradas/1/estado_previo",
           "value": {
             "ancestro_existente": "",
-            "clave_existia": false
+            "clave_existia": false,
+            "valor_existia": false
           }
         }
       ]
@@ -792,15 +1032,15 @@
       ]
     },
     {
-      "base": "validos/respaldo/ejemplo.json",
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
       "caso": "eliminar-clave-sin-arbol",
       "espera": [
-        "R-RSP-REG-PREVIO"
+        "R-RSP-REG-PREVIO-CLAVE"
       ],
       "parche": [
         {
           "op": "remove",
-          "path": "/entradas/1/estado_previo/arbol"
+          "path": "/entradas/0/estado_previo/arbol"
         }
       ]
     },
@@ -942,7 +1182,7 @@
       ]
     },
     {
-      "base": "validos/respaldo/ejemplo.json",
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
       "caso": "arbol-de-26-niveles",
       "espera": [
         "R-COM-ARBOL-NIVELES"
@@ -950,7 +1190,7 @@
       "parche": [
         {
           "op": "replace",
-          "path": "/entradas/1/estado_previo/arbol",
+          "path": "/entradas/0/estado_previo/arbol",
           "value": {
             "subclaves": {
               "n": {

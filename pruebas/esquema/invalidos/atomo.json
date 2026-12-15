@@ -87,7 +87,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "valor-sin-tipo-dato",
       "espera": [
         "R-VALOR-REQUERIDO"
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "establecer-sin-valor",
       "espera": [
         "R-VALOR-REQUERIDO"
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-con-tipo-generico",
       "espera": [
         "R-VALOR-TIPO-DATO"
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "tipo-dato-desconocido",
       "espera": [
         "R-VALOR-TIPO-DATO"
@@ -542,7 +542,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-eliminar-clave.json",
+      "base": "validos/atomo/provisional-registro-eliminar-clave.json",
       "caso": "registro-accion-invalida",
       "espera": [
         "R-REG-ACCION"
@@ -556,7 +556,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-colmena-hkcr",
       "espera": [
         "R-REG-OBJETIVO"
@@ -570,7 +570,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-ruta-con-colmena",
       "espera": [
         "R-REG-RUTA"
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-ruta-barra-doble",
       "espera": [
         "R-REG-RUTA"
@@ -598,7 +598,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-eliminar-clave.json",
+      "base": "validos/atomo/provisional-registro-eliminar-clave.json",
       "caso": "clave-con-nombre",
       "espera": [
         "R-REG-NOMBRE"
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "hklm-con-alcance-usuario",
       "espera": [
         "R-ALC-REG-MAQUINA"
@@ -1538,7 +1538,7 @@
       "base": "validos/atomo/comando-opaco-sistema.json",
       "caso": "comando-que-promete-restaurar",
       "espera": [
-        "R-REV-TIPO"
+        "R-REV-COMANDO"
       ],
       "parche": [
         {
@@ -1649,7 +1649,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "qword-mayor-que-el-maximo",
       "espera": [
         "R-VALOR-COHERENCIA"
@@ -1683,7 +1683,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "wow6432node-en-la-ruta",
       "espera": [
         "R-REG-FORMA-UNICA"
@@ -1703,7 +1703,7 @@
       "recalcular_id": true
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "controlset001-en-la-ruta",
       "espera": [
         "R-REG-FORMA-UNICA"
@@ -1753,6 +1753,105 @@
       "recalcular_id": true
     },
     {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "vista-32-en-clave-compartida",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\x.exe"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "vista-32-en-clave-redirigida-que-no-esta-en-la-lista",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-binario.json",
+      "caso": "vista-32-en-clases-del-usuario",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "Software\\Classes\\Local Settings"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "multi-sz-con-cadena-vacia",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_MULTI_SZ"
+        },
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": [
+            "a",
+            "",
+            "b"
+          ]
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "sz-con-nulo-adentro",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "a\u0000b"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
       "base": "validos/atomo/registro-hku-crear-clave.json",
       "caso": "hku-con-el-sid-de-una-persona",
       "espera": [
@@ -1783,7 +1882,7 @@
       "recalcular_id": true
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "inicio-de-servicio-como-registro",
       "espera": [
         "R-REG-TIPO-ESPECIFICO"
@@ -1813,7 +1912,7 @@
       "recalcular_id": true
     },
     {
-      "base": "validos/atomo/registro-eliminar-clave.json",
+      "base": "validos/atomo/provisional-registro-eliminar-clave.json",
       "caso": "eliminar-clave-sin-conflicto-debajo",
       "espera": [
         "R-REL-MISMO-OBJETIVO"

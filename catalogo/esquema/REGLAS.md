@@ -6,7 +6,7 @@ Cada regla tiene id estable. Las de esquema están en la anotación `x-regla` de
 las semánticas, en `herramientas/contrato/semantica.py`. Cada una tiene al menos un caso inválido
 en `pruebas/esquema/invalidos/`.
 
-Una regla **provisional** solo alcanza a tipos de átomo que todavía no se congelan (ADR 0008);
+Una regla **provisional** solo alcanza a tipos o acciones que todavía no se congelan (ADR 0008);
 puede cambiar sin subir la versión MAYOR.
 
 | Regla | Dónde | Estado | Qué exige |
@@ -36,8 +36,8 @@ puede cambiar sin subir la versión MAYOR.
 | R-CMD-ACCION | esquema `atomo` | provisional | comando solo admite ejecutar. |
 | R-CMD-OBJETIVO | esquema `atomo` | provisional | Objetivo de comando: solo el intérprete. |
 | R-CMD-VALOR | esquema `atomo` | provisional | El código a ejecutar va en valor como cadena no vacía. |
-| R-COM-ARBOL-NIVELES | semántica | candidato | Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25). |
-| R-COM-ARBOL-REGISTRO | esquema `comun` | candidato | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). |
+| R-COM-ARBOL-NIVELES | semántica | provisional | Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25). |
+| R-COM-ARBOL-REGISTRO | esquema `comun` | provisional | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). |
 | R-COM-CODIGO | esquema `comun` | provisional | Bloque de código opaco: intérprete más texto no vacío. |
 | R-COM-COMMIT | esquema `comun` | candidato | Commit de git completo: 40 dígitos hex en minúscula. |
 | R-COM-GUID | esquema `comun` | provisional | GUID normalizado: minúsculas, sin llaves. |
@@ -95,7 +95,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-MAN-AL-DIA | semántica | candidato | El manifiesto lista exactamente los archivos del catálogo, con su hash y el hash total. |
 | R-MAN-ARCHIVO | esquema `manifiesto` | candidato | Ruta relativa a catalogo/, con barras normales y sin segmentos que empiecen con punto. |
 | R-MAN-ESTRUCTURA | esquema `manifiesto` | candidato | Índice del catálogo publicado. |
-| R-MAN-PROVISIONAL | semántica | candidato | El manifiesto no publica lotes de un tipo provisional (D-05). |
+| R-MAN-PROVISIONAL | semántica | candidato | El manifiesto no publica lotes de un tipo provisional ni lotes con un átomo de una acción provisional (D-05, D-09). |
 | R-NOMBRE-OBJETIVO | esquema `atomo` | provisional | Objetivo identificado solo por nombre. |
 | R-OPT-ACCION | esquema `atomo` | provisional | Acciones de característica opcional. |
 | R-ORDEN | semántica | candidato | Los arreglos que son conjuntos están ordenados (relaciones, incluye, rangos y sus familias, pisable_por, procedencia, filas de tablas, átomos de un lote, características). |
@@ -113,8 +113,8 @@ puede cambiar sin subir la versión MAYOR.
 | R-PWR-ACCION | esquema `atomo` | provisional | Acciones de energía. |
 | R-PWR-OBJETIVO | esquema `atomo` | provisional | establecer_indice apunta a esquema+subgrupo+configuración+corriente y lleva un entero; activar_esquema apunta a un esquema y no lleva valor. |
 | R-REG-ACCION | esquema `atomo` | candidato | Acciones de registro. |
-| R-REG-FORMA-UNICA | semántica | candidato | Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo donde Windows redirige: HKLM\SOFTWARE salvo las ramas de directivas, y HKCU\Software\Classes. |
-| R-REG-HKU | semántica | candidato | Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. |
+| R-REG-FORMA-UNICA | semántica | candidato | Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo en la lista cerrada de ramas que Windows redirige, con evidencia de Microsoft (D-12). Hoy la lista está vacía. |
+| R-REG-HKU | semántica | candidato | Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. En un respaldo vale para los objetivos con destino maquina. |
 | R-REG-NOMBRE | esquema `atomo` | candidato | Las acciones sobre valores llevan nombre; las acciones sobre claves no. |
 | R-REG-OBJETIVO | esquema `atomo` | candidato | Objetivo de un átomo de registro. |
 | R-REG-RUTA | esquema `atomo` | candidato | Ruta relativa a la colmena: segmentos no vacíos separados por una barra invertida, sin la colmena al principio. |
@@ -132,13 +132,15 @@ puede cambiar sin subir la versión MAYOR.
 | R-REQ-BUILD-RANGO | semántica | candidato | En cada rango de requisitos.build, minimo <= maximo cuando hay maximo. |
 | R-REQ-EDICIONES | esquema `atomo` | candidato | Lista de familias, o ['*'] para todas; '*' no se mezcla con familias. |
 | R-REQ-ESTRUCTURA | esquema `atomo` | candidato | Ediciones, build y arquitecturas, cada uno con evidencia. |
+| R-REV-COMANDO | esquema `atomo` | provisional | Un comando se revierte con código o no se revierte. Se revisa en la rebanada de comandos: si sabe consultar y reponer el valor inicial es una opción reversible común (P-18). |
 | R-REV-ESTRATEGIA | esquema `atomo` | candidato | El motivo coincide con la estrategia, y codigo está si y solo si la estrategia es codigo. |
 | R-REV-ESTRUCTURA | esquema `atomo` | candidato | Estructura de la reversión. |
 | R-REV-MOTIVO | esquema `atomo` | candidato | Cada reversibilidad tiene su conjunto de motivos y de estrategias. |
-| R-REV-TIPO | esquema `atomo` | candidato | Un comando no puede restaurar estado previo (no se sabe qué tocó); los demás tipos no llevan código de reversión. |
-| R-RSP-ANCESTRO | semántica | candidato | ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. |
+| R-REV-TIPO | esquema `atomo` | candidato | Los tipos que no son comando no llevan código de reversión. |
+| R-RSP-ANCESTRO | semántica | candidato | ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. Cada una de claves_restantes es la ruta o una parte inicial suya, más larga que ancestro_existente; si la clave existía, no hay claves_restantes. |
 | R-RSP-CAPTURA | esquema `respaldo` | candidato | Si no se pudo capturar, no se aplica: omitido nunca lleva estado_previo; todo otro resultado lo lleva, junto con objetivo_resuelto. |
 | R-RSP-COMPLETO | semántica | candidato | Un respaldo completo no tiene entradas pendientes. |
+| R-RSP-CRUDO | semántica | candidato | En estado_previo, tipo_dato y valor son la forma legible exacta de crudo: están si y solo si codificarlos (ADR 0004) da los mismos tipo y bytes. |
 | R-RSP-ENTRADA | esquema `respaldo` | candidato | Una entrada del registro de escritura anticipada. |
 | R-RSP-ERROR | esquema `respaldo` | candidato | error si y solo si resultado es fallido u omitido. |
 | R-RSP-ESTRATEGIA | esquema `respaldo` | provisional | codigo_reversion si y solo si la estrategia es codigo. |
@@ -156,7 +158,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-PREVIO-DEFENDER | esquema `respaldo` | provisional | Valor previo de la preferencia o existencia de la exclusión. |
 | R-RSP-PREVIO-DNS | esquema `respaldo` | provisional | Servidores previos por adaptador. |
 | R-RSP-PREVIO-ENERGIA | esquema `respaldo` | provisional | Índice previo o esquema activo previo. |
-| R-RSP-PREVIO-EXISTIA | esquema `respaldo` | candidato | ancestro_existente si y solo si la clave no existía; valor y tipo_dato si y solo si el valor existía; un valor no existe sin su clave. |
+| R-RSP-PREVIO-EXISTIA | esquema `respaldo` | candidato | ancestro_existente si y solo si la clave no existía; crudo si y solo si el valor existía; tipo_dato y valor, juntos y solo con crudo; un valor no existe sin su clave. |
 | R-RSP-PREVIO-FIREWALL | esquema `respaldo` | provisional | Existencia, habilitación y definición previa. |
 | R-RSP-PREVIO-HOSTS | esquema `respaldo` | provisional | Líneas previas del dominio. |
 | R-RSP-PREVIO-OPT | esquema `respaldo` | provisional | Estado DISM previo. |
@@ -165,18 +167,21 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-PREVIO-TAREA | esquema `respaldo` | provisional | Existencia, habilitación y XML para eliminar. |
 | R-RSP-REG-ACCION | esquema `respaldo` | candidato | Registro: acciones conocidas y estrategia que no es codigo. |
 | R-RSP-REG-NOMBRE | esquema `respaldo` | candidato | El objetivo resuelto lleva nombre en las acciones sobre valores y no lo lleva en las acciones sobre claves. |
-| R-RSP-REG-PREVIO | esquema `respaldo` | candidato | Cada acción captura lo suyo: las de valor, valor_existia; eliminar_clave, arbol si la clave existía; crear_clave, nada más. |
+| R-RSP-REG-PREVIO | esquema `respaldo` | candidato | Cada acción captura lo suyo: las de valor, valor_existia; las de clave, no. arbol no va en las de valor ni en crear_clave. |
+| R-RSP-REG-PREVIO-CLAVE | esquema `respaldo` | provisional | eliminar_clave captura arbol si y solo si la clave existía. |
 | R-RSP-REG-VALOR | esquema `respaldo` | candidato | valor y tipo_dato del átomo se copian si y solo si es registro / establecer_valor (tipo_dato nunca aparece en otros tipos). |
 | R-RSP-REVERSION | esquema `respaldo` | candidato | Un intento de reversión; error si y solo si fallido u omitido. |
 | R-RSP-REVERSIONES | semántica | candidato | Solo tienen reversiones las entradas aplicado, fallido o pendiente con estrategia distinta de ninguna, y después de un intento revertido no hay otro. |
 | R-RSP-SECUENCIA | semántica | candidato | Las entradas de un respaldo tienen secuencia 1, 2, 3... sin huecos. |
+| R-RSP-VALOR-CRUDO | esquema `respaldo` | candidato | Número de tipo de Windows y bytes en hexadecimal en minúscula. |
+| R-RSP-YA-ESTABA | semántica | candidato | En una entrada ya_estaba_aplicado, estado_previo es el estado que deja la acción. |
 | R-SVC-ACCION | esquema `atomo` | provisional | Acciones de servicio. |
 | R-SVC-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de servicio. |
 | R-SVC-VALOR | esquema `atomo` | provisional | establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor. |
 | R-TSK-ACCION | esquema `atomo` | provisional | Acciones de tarea programada. |
 | R-TSK-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de tarea programada. |
 | R-TXT-CLAVE | esquema `comun` | candidato | Los textos se guardan como claves de traducción, nunca como texto incrustado. |
-| R-VALOR-COHERENCIA | esquema `comun` | candidato | La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas. |
+| R-VALOR-COHERENCIA | esquema `comun` | candidato | La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas no vacías; ninguna cadena lleva U+0000. Así cada valor tiene una sola codificación en bytes (ADR 0004). |
 | R-VALOR-PROHIBIDO | esquema `atomo` | candidato | La acción no lleva valor. |
 | R-VALOR-REG | esquema `atomo` | candidato | tipo_dato aparece solo en registro / establecer_valor; en los demás casos la forma la fijan el tipo y la acción (D-06). |
 | R-VALOR-REQUERIDO | esquema `atomo` | candidato | establecer_valor de registro exige valor y tipo_dato. |

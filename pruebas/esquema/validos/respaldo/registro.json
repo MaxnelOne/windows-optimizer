@@ -74,24 +74,27 @@
       "valor": 1
     },
     {
-      "accion": "eliminar_clave",
+      "accion": "establecer_valor",
       "error": {
         "codigo": "CAPTURA_IMPOSIBLE",
-        "mensaje": "Acceso denegado al leer una subclave."
+        "mensaje": "Acceso denegado al leer el valor."
       },
       "estrategia": "restaurar_estado_previo",
-      "id_atomo": "reg-399b919d9091d0e4",
+      "id_atomo": "reg-33a06be211ab3335",
       "momento_utc": "2026-12-15T12:00:02Z",
       "objetivo_resuelto": {
         "colmena": "HKLM",
         "destino": "maquina",
-        "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
+        "nombre": "AllowTelemetry",
+        "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
         "vista": "nativa"
       },
-      "requiere": "reiniciar_explorer",
+      "requiere": "reiniciar",
       "resultado": "omitido",
       "secuencia": 2,
-      "tipo": "registro"
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "crear_clave",
@@ -120,6 +123,10 @@
       },
       "estado_previo": {
         "clave_existia": true,
+        "crudo": {
+          "datos": "25005500530045005200500052004f00460049004c00450025005c0078000000",
+          "tipo": 2
+        },
         "tipo_dato": "REG_EXPAND_SZ",
         "valor": "%USERPROFILE%\\x",
         "valor_existia": true
@@ -146,7 +153,11 @@
       "accion": "establecer_valor",
       "estado_previo": {
         "clave_existia": true,
-        "valor_existia": false
+        "crudo": {
+          "datos": "3100",
+          "tipo": 1
+        },
+        "valor_existia": true
       },
       "estrategia": "restaurar_estado_previo",
       "id_atomo": "reg-7b16d9901565d668",

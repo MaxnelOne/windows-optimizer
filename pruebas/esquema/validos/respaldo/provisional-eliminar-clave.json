@@ -1,0 +1,66 @@
+{
+  "catalogo": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version_catalogo": "0.1.0",
+    "version_esquema": "1.0.0"
+  },
+  "creado_utc": "2026-12-14T20:00:00Z",
+  "entorno": {
+    "administracion": {
+      "dominio": false,
+      "mdm": false
+    },
+    "arquitectura": "x64",
+    "build": 26100,
+    "edition_id": "Professional",
+    "familia": "Pro",
+    "instalacion": "Client",
+    "ubr": 2605
+  },
+  "entradas": [
+    {
+      "accion": "eliminar_clave",
+      "estado_previo": {
+        "arbol": {
+          "subclaves": {},
+          "valores": [
+            {
+              "nombre": "",
+              "tipo_dato": "REG_SZ",
+              "valor": "3D Objects"
+            }
+          ]
+        },
+        "clave_existia": true
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-399b919d9091d0e4",
+      "momento_utc": "2026-12-14T20:00:02Z",
+      "objetivo_resuelto": {
+        "colmena": "HKLM",
+        "destino": "maquina",
+        "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
+        "vista": "nativa"
+      },
+      "requiere": "reiniciar_explorer",
+      "resultado": "aplicado",
+      "secuencia": 1,
+      "tipo": "registro"
+    }
+  ],
+  "estado": "completo",
+  "formato": "respaldo",
+  "id": "5d3c1b20-8a9e-4f1c-b2d4-6e7f8a9b0c1d",
+  "motor": {
+    "implementacion": "powershell",
+    "version": "0.1.0"
+  },
+  "proceso": {
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+  },
+  "usuario_destino": {
+    "nombre": "EQUIPO\\usuario",
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+  },
+  "version_esquema": "1.0.0"
+}

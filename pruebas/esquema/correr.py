@@ -118,8 +118,9 @@ def claves_usadas(atomos, agrupaciones):
     return claves
 
 
-def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atomos=None, referenciadas=None):
-    """Errores de un documento. catalogo_atomos: lista (nombre, atomo) con la que se evalúa un átomo."""
+def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atomos=None, referenciadas=None, lotes=None):
+    """Errores de un documento. catalogo_atomos: lista (nombre, atomo) con la que se evalúa un átomo.
+    lotes: {ruta: lote} que reemplaza a los del catálogo al evaluar un manifiesto."""
     errs = ctx.esq.validar(clase, doc)
     if errs:
         return errs
@@ -142,7 +143,9 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
     elif clase == 'textos':
         sem += semantica.validar_textos(doc, referenciadas, ctx.listas)
     elif clase == 'manifiesto':
-        sem += semantica.validar_manifiesto(doc, manifiesto.construir(doc['version_catalogo'], ctx.esq.versiones()['manifiesto']), ctx.esq.tipos_provisionales())
+        if lotes is None:
+            lotes = {'atomos/' + os.path.basename(f): canonico.leer(f)[0] for f in glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json'))}
+        sem += semantica.validar_manifiesto(doc, manifiesto.construir(doc['version_catalogo'], ctx.esq.versiones()['manifiesto']), ctx.esq.es_provisional, lotes)
     return sorted(set(sem))
 
 
@@ -183,11 +186,12 @@ def correr_casos(ctx):
             textos = ctx.textos_ejemplo
             if caso.get('recalcular_id'):  # el id cambió: sus textos también, y eso no es lo que se prueba
                 textos = set(textos) | set(semantica.textos_atomo(doc)[0])
+            lotes = {k: canonico.leer(os.path.join(DIR, v))[0] for k, v in caso['lotes'].items()} if 'lotes' in caso else None
             cat = None
             if clase == 'atomo':
                 cat = [(n, a) for n, a in ctx.atomos_validos if n != base_rel] + [(base_rel, doc)]
                 cat.sort(key=lambda x: x[0])
-            obtenido = errores_documento(ctx, clase, doc, base_rel, texto, textos, cat, ctx.claves_ejemplo)
+            obtenido = errores_documento(ctx, clase, doc, base_rel, texto, textos, cat, ctx.claves_ejemplo, lotes)
             reglas = sorted({e[0] for e in obtenido})
             espera = sorted(set(caso['espera']))
             res.append((clase, caso['caso'], espera, reglas, obtenido, reglas == espera))
@@ -204,11 +208,11 @@ def generar_reglas_md(esq):
               'Cada regla tiene id estable. Las de esquema están en la anotación `x-regla` del subesquema;',
               'las semánticas, en `herramientas/contrato/semantica.py`. Cada una tiene al menos un caso inválido',
               'en `pruebas/esquema/invalidos/`.', '',
-              'Una regla **provisional** solo alcanza a tipos de átomo que todavía no se congelan (ADR 0008);',
+              'Una regla **provisional** solo alcanza a tipos o acciones que todavía no se congelan (ADR 0008);',
               'puede cambiar sin subir la versión MAYOR.', '',
               '| Regla | Dónde | Estado | Qué exige |', '|---|---|---|---|']
     filas = [(r, f'esquema `{c}`', esq.estado_regla[r], com) for r, (c, com) in esq.reglas.items()]
-    filas += [(r, 'semántica', estado_general(esq), d) for r, d in semantica.REGLAS.items()]
+    filas += [(r, 'semántica', 'provisional' if r in semantica.PROVISIONALES else estado_general(esq), d) for r, d in semantica.REGLAS.items()]
     for r, donde, estado, que in sorted(filas):
         lineas.append(f'| {r} | {donde} | {estado} | {que.replace("|", "/")} |')
     return '\n'.join(lineas) + '\n'
@@ -300,7 +304,7 @@ def main(argv):
 
     filas, problemas = vectores.correr(DIR_VECTORES, esq)
     bien = sum(1 for f in filas if f[3] == f[4])
-    print(f'[8] vectores de comportamiento: {bien}/{len(filas)} en {len({f[0] for f in filas})} archivos')
+    print(f'[8] vectores de comportamiento: {bien}/{len(filas)} en {len({f[0] for f in filas})} archivos; de ellos, {sum(f[0].startswith("provisional-") for f in filas)} provisionales')
     fallas += problemas
     for archivo, caso, hallazgo, obtenido, esperado in filas:
         if detalle:
@@ -309,9 +313,10 @@ def main(argv):
             fallas.append(f'vector {archivo}:{caso}: esperado {esperado}, obtenido {obtenido}')
 
     prov = esq.tipos_provisionales()
-    reglas_prov = sum(1 for e in esq.estado_regla.values() if e == 'provisional')
+    reglas_prov = sum(1 for e in esq.estado_regla.values() if e == 'provisional') + len(semantica.PROVISIONALES)
+    acciones = sorted(f'{t} / {a}' for t, a in esq.acciones_provisionales())
     print(f'[9] estado {estado_general(esq)}: {len(todas) - reglas_prov} reglas y {total - campos_prov} campos del núcleo y de '
-          f'{", ".join(t for t in tipos if t not in prov)}; provisionales {reglas_prov} reglas y {campos_prov} campos de {len(prov)} tipos')
+          f'{", ".join(t for t in tipos if t not in prov)}; provisionales {reglas_prov} reglas y {campos_prov} campos de {len(prov)} tipos y de {", ".join(acciones)}')
     fallas += [f'x-estado: {e}' for e in esq.errores_de_estado()]
 
     print()

@@ -72,6 +72,11 @@ class Esquemas:
             salida.append((regla, ruta, e.message[:300]))
         return sorted(set(salida))
 
+    def entrada_conocida(self, entrada):
+        """True si una entrada de respaldo no trae nada que este contrato no conozca."""
+        v = Draft202012Validator({'$ref': self.docs['respaldo']['$id'] + '#/$defs/entrada'}, registry=self.registro)
+        return v.is_valid(entrada)
+
     def cobertura_descripciones(self):
         """(total, sin_descripcion[], provisionales) de campos: cada entrada de 'properties' fuera de
         ramas condicionales, cada entrada de $defs y la raíz de cada esquema."""
@@ -112,6 +117,19 @@ class Esquemas:
         """Tipos de átomo que todavía no se congelan: x-estado de reglas_<tipo> (D-05)."""
         defs = self.docs['atomo']['$defs']
         return {t for t in self.enum_tipos() if defs[f'reglas_{t}'].get('x-estado') == 'provisional'}
+
+    def acciones_provisionales(self):
+        """{(tipo, accion)} marcadas provisional dentro de un tipo que se congela (D-09)."""
+        salida = set()
+        for t in set(self.enum_tipos()) - self.tipos_provisionales():
+            for regla in self.docs['atomo']['$defs'][f'reglas_{t}']['allOf']:
+                for rama in regla.get('properties', {}).get('accion', {}).get('anyOf', []):
+                    if rama.get('x-estado') == 'provisional':
+                        salida.add((t, rama['const']))
+        return salida
+
+    def es_provisional(self, tipo, accion):
+        return tipo in self.tipos_provisionales() or (tipo, accion) in self.acciones_provisionales()
 
     def estados(self):
         return {c: d.get('x-estado') for c, d in self.docs.items()}

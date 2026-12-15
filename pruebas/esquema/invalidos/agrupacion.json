@@ -85,6 +85,20 @@
     },
     {
       "base": "validos/agrupacion/ejemplo.json",
+      "caso": "recomendacion-retirada",
+      "espera": [
+        "R-AGR-CARACTERISTICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/caracteristicas/0/recomendacion",
+          "value": "avanzada"
+        }
+      ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
       "caso": "caracteristica-con-textos",
       "espera": [
         "R-AGR-CARACTERISTICA"
