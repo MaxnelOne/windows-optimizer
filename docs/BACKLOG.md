@@ -9,17 +9,18 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Tarea | Dueño | Depende de | Estado | Criterio de terminado |
 |---|---|---|---|---|---|
-| T-001 | Contrato v1 borrador (fase A1): arquitectura, esquemas (átomo, agrupación, respaldo, textos, ediciones), ADRs, ejemplos, validador | A | — | en curso | Ejemplos válidos 100% pasan; inválidos 100% fallan por el motivo esperado; cada campo con descripción; ≥1 ejemplo por tipo de átomo; claves de texto y recursos `es` según RF-08 |
-| T-002 | Auditoría de licencias de las 15 fuentes | E | — | en curso | 15/15 con SPDX, SHA y URL permanente; cada obligación citada; reglas para el catálogo escritas |
-| T-003 | Revisión del contrato por consumidores (PS 5.1 y C# `System.Text.Json`) | R | T-001 | pendiente | Informe en `docs/revisiones/T-003.md`; cada hallazgo con severidad y propuesta; se prueba cargar los ejemplos desde PS 5.1 y desde un programa C# mínimo |
-| T-004 | Aplicar la revisión y congelar el contrato v1.0.0 | A | T-003, T-002 | pendiente | 0 hallazgos bloqueantes abiertos; reglas de licencias incorporadas; esquemas marcados como congelados |
+| T-001 | Contrato v1 borrador (fase A1): arquitectura, esquemas (átomo, agrupación, respaldo, textos, ediciones), ADRs, ejemplos, validador | A | — | en revisión (commits `1063628`, `a7b06c3`; validador OK verificado por la orquestadora: 35/35 válidos, 167/167 inválidos, 337/337 descripciones, 14/14 tipos) | Ejemplos válidos 100% pasan; inválidos 100% fallan por el motivo esperado; cada campo con descripción; ≥1 ejemplo por tipo de átomo; claves de texto y recursos `es` según RF-08 |
+| T-002 | Auditoría de licencias de las 15 fuentes | E | — | en revisión (entregado en `docs/licencias/`, 15/15 con SPDX y SHA; las decisiones del usuario se aplican en T-002b) | 15/15 con SPDX, SHA y URL permanente; cada obligación citada; reglas para el catálogo escritas |
+| T-003 | Revisión del contrato por consumidores (PS 5.1 y C# `System.Text.Json`) | R | T-001 | en curso | Informe en `docs/revisiones/T-003.md`; cada hallazgo con severidad y propuesta; se prueba cargar los ejemplos desde PS 5.1 y desde un programa C# mínimo |
+| T-002b | Actualizar `docs/licencias/` con las decisiones P-04, P-05, P-06 y P-08 (GPL-3.0-or-later para el código, CC0 para el catálogo de hechos, HoneCtrl y tiny11builder solo hechos) y verificar si los términos de Hone restringen el uso de la información | E | T-002 | en curso | Reglas actualizadas; veredicto sobre Hone con cita de la cláusula; licencia efectiva definida para cada clase de átomo |
+| T-004 | Aplicar la revisión y congelar el contrato v1.0.0 | A | T-003, T-002b | pendiente | 0 hallazgos bloqueantes abiertos; reglas de licencias incorporadas; `procedencia` admite documentación de Microsoft (ADMX, Policy CSP, Learn, ayuda de cmdlets) como fuente del hecho, además de los proyectos (RF-14); los átomos de código guardan código redactado por el proyecto, nunca copiado literal; esquemas marcados como congelados |
 
 ## Etapa 1 · Rebanada vertical 1: registro HKCU
 
 | Id | Tarea | Dueño | Depende de | Estado | Criterio de terminado |
 |---|---|---|---|---|---|
 | T-005 | Lock de fuentes (`fuentes/fuentes.lock.json`) y clonado reproducible de los 15 repos | A | T-004 | pendiente | 15/15 con URL y SHA; el script clona exactamente esos commits; dos corridas, mismo resultado |
-| T-006 | Extracción de átomos de registro HKCU de 2–3 fuentes, con textos `es` | A | T-005 | pendiente | 10–30 átomos; 0 inválidos; cobertura por fuente informada; dos corridas con el mismo hash |
+| T-006 | Extracción de átomos de registro HKCU de 2–3 fuentes, con textos `es` | A | T-005 | pendiente | 10–30 átomos; 0 inválidos; cobertura por fuente informada; porcentaje con respaldo de Microsoft informado (RF-14); dos corridas con el mismo hash |
 | T-007 | Vectores compartidos para los átomos de T-006 | A | T-006 | pendiente | ≥1 vector por átomo y por regla de filtrado (edición, build, alcance) |
 | T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004 (puede empezar con ejemplos del esquema) | pendiente | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde |
 | T-009 | Laboratorio mínimo (Sandbox o VM Pro) y prueba de punta a punta | D | T-006, T-008 | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
@@ -36,6 +37,28 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Pregunta | Afecta a |
 |---|---|---|
-| P-01 | ¿Español neutro o rioplatense para los textos `es`? | RF-08, T-006 |
-| P-02 | ¿Se soporta Windows Server? | RNF-05, T-001 |
-| P-03 | ¿El repo queda en OneDrive? OneDrive sincronizando `.git` puede corromperlo. | Git, todas |
+
+## Decisiones del usuario
+
+| Id | Decisión | Fecha |
+|---|---|---|
+| P-02 | Windows Server se soporta (RNF-05). La familia `Server` ya está en la tabla de ediciones. | 2026-12-14 |
+| P-03 | El repo sale de OneDrive. | 2026-12-14 |
+| P-04 | Licencia **GPL-3.0-or-later**. Nunca habrá versión cerrada ni comercial. Si se copia código de Optimizer o Atlas (GPL-3.0-only), la obra combinada queda en GPL-3.0. | 2026-12-14 |
+| P-05 | HoneCtrl **entra solo como fuente de hechos** (qué clave, valor, servicio o tarea cambia), igual que tiny11builder. Nunca su código, sus archivos `.cfg`/`.ini`/`.usf`/`.veg`, binarios ni textos. **Condición:** si E encuentra en sus términos una cláusula que restrinja el *uso* de la información (no solo la copia o distribución), queda excluido del todo. Reemplaza la decisión anterior de excluirlo. | 2026-12-14 |
+| P-08 | El catálogo de hechos se publica como **CC0**: no se exige atribución de ningún tipo. Para que no haya excepciones, ningún código se copia literal de una fuente: los comandos los redacta el proyecto a partir de Microsoft o de los hechos (RF-13, RF-14). | 2026-12-14 |
+| P-01 | Textos en español rioplatense (voseo). | 2026-12-14 |
+| P-07 | Se publica desde Argentina (Ley 11.723). | 2026-12-14 |
+| P-09 | Los cambios que hoy serían scripts se convierten en tipos de datos que entienden los dos motores siempre que se pueda (por ejemplo, "desinstalar apps por patrón"). Lo que no se pueda convertir lo ejecuta la GUI C# llamando a PowerShell, marcado como "avanzado". Métrica: porcentaje de átomos de código sobre el total, que tiene que bajar en cada etapa. | 2026-12-15 |
+| P-10 | Los cambios irreversibles se ocultan por defecto, detrás de un interruptor y con advertencia antes de aplicar. | 2026-12-14 |
+| P-11 | Se podrá aplicar ajustes de usuario al perfil Default (usuarios futuros), como destino extra de sistema, en la etapa 3 o 4. | 2026-12-14 |
+| P-06 | No se pide permiso a nadie. Se toman **hechos** (qué clave, valor, servicio o tarea se cambia), no código. De tiny11builder (sin licencia) solo hechos; sus comandos nunca entran como átomos opacos. | 2026-12-14 |
+
+## Decisiones de la orquestadora
+
+| Id | Decisión | Motivo |
+|---|---|---|
+| D-01 | La fecha de extracción (`extraido_el`) va en el manifiesto de cada corrida, no en cada átomo. | RNF-01: los átomos tienen que ser idénticos byte a byte entre corridas. |
+| D-02 | B y C pueden agregar claves `ui.*` y `error.*` en sus ramas de tarea; el validador las controla y R las revisa. Las claves `atomo.*` y `tema.*` siguen siendo de A. | Evita que A sea un cuello de botella para textos de interfaz. |
+| D-03 | Clasificación provisoria de ediciones: IoTEnterpriseS → LTSC; ProfessionalEducation → Education. Ambas con evidencia `inferido` hasta que el laboratorio (D) las verifique. | Desbloquea el contrato; la verificación queda medible. |
+| D-04 | El alcance de `energia` y de las tareas programadas se trata como sistema hasta que el laboratorio diga lo contrario. | Criterio conservador: pedir admin de más no rompe nada. |
