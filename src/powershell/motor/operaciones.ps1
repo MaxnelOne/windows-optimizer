@@ -1,0 +1,224 @@
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
+# Aplicar un plan y revertir respaldos (ADR 0007 y 0011).
+#
+# AlAvanzar recibe (evento, datos): 'preparado' cuando el respaldo ya está en el disco y todavía no se
+# cambió nada; 'entrada' con la posición, antes de cada una. Cancelar devuelve $true si la persona canceló.
+
+# Reemplaza la entrada por un omitido: no se intentó escribir, así que no hay nada que revertir
+function Set-Omitida($Entrada, [string]$Codigo) {
+    $Entrada['resultado'] = 'omitido'; $Entrada['error'] = @{ codigo = $Codigo }; [void]$Entrada.Remove('estado_previo')
+}
+function Test-DependenciaCortada($Atomo, $Hechas) {
+    foreach ($d in $Atomo.relaciones.depende_de) { if ($Hechas[$d] -and 'fallido', 'omitido' -ccontains $Hechas[$d].resultado) { return $true } }
+    $false
+}
+# Fase 1: las entradas de todo el plan con su estado previo. No cambia nada
+function New-Entradas($Sistema, $Atomos) {
+    $hechas = @{}; $n = 0; $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
+    foreach ($a in $Atomos) {
+        $n++
+        $requiere = $a.efectos.requiere
+        if ('nada', 'reiniciar_explorer', 'cerrar_sesion', 'reiniciar' -cnotcontains $requiere) { $requiere = 'reiniciar' }
+        $e = @{ secuencia = $n; id_atomo = $a.id; tipo = $a.tipo; accion = $a.accion; requiere = $requiere
+            estrategia = $a.reversion.estrategia; momento_utc = (Get-Momento $Sistema); resultado = 'pendiente' }
+        foreach ($k in 'valor', 'tipo_dato') { if ($a.ContainsKey($k)) { $e[$k] = $a[$k] } }
+        $hechas[$a.id] = $e
+        if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion) { Set-Omitida $e 'NO_SOPORTADO_EN_MOTOR'; $e; continue }
+        if ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid) { Set-Omitida $e 'USUARIO_DESTINO_DESCONOCIDO'; $e; continue }
+        $e.objetivo_resuelto = Resolve-Objetivo $a $sid
+        # La dependencia gana a cualquier otro motivo
+        if (Test-DependenciaCortada $a $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA'; $e; continue }
+        if (Test-SinColmena $Sistema.Registro $e.objetivo_resuelto) { Set-Omitida $e 'COLMENA_NO_CARGADA'; $e; continue }
+        $p = Get-Captura $Sistema.Registro $a.accion $e.objetivo_resuelto
+        if ($null -eq $p) { Set-Omitida $e 'CAPTURA_IMPOSIBLE'; $e; continue }
+        $e.estado_previo = $p
+        if (Test-Cumple $a.accion $a $p) { $e.resultado = 'ya_estaba_aplicado' }
+        $e
+    }
+}
+function New-Respaldo($Sistema, $Entradas) {
+    $id = [string](& $Sistema.NuevoId); $en = $Sistema.Entorno
+    $d = @{ formato = 'respaldo'; version_esquema = '1.0.0'; id = $id; creado_utc = (Get-Momento $Sistema); estado = 'en_curso'
+        motor = $Sistema.Motor; proceso = @{ sid = $Sistema.ProcesoSid }; catalogo = $Sistema.Catalogo; entradas = @($Entradas)
+        entorno = @{ edition_id = $en.edition_id; build = $en.build; ubr = $en.ubr; arquitectura = $en.arquitectura; instalacion = $en.instalacion; administracion = $en.administracion } }
+    if ($en.familia) { $d.entorno.familia = $en.familia }
+    if ($Sistema.UsuarioDestino) { $d.usuario_destino = $Sistema.UsuarioDestino }
+    # Copiado: de acá en más tiene la misma forma que uno leído del disco
+    @{ Carpeta = $Sistema.Raiz + '\' + $id; Doc = [OptimizerRebuild.Json]::Copiar($d); Bytes = 0 }
+}
+
+# Devuelve @{ causa; datos; respaldo; frenado }. causa: $null si se aplicó; si no, por qué no se tocó nada:
+#   vacio, bloqueo (datos: @{ clave; datos }), o cancelado
+function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
+    $atomos = @($Atomos)
+    if (-not $atomos.Count) { return @{ causa = 'vacio' } }
+    if ($Sesion.Bloqueo) { return @{ causa = 'bloqueo'; datos = $Sesion.Bloqueo } }
+    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos)
+    $entradas = $r.Doc.entradas
+    $noDisponible = { param($detalle) @{ causa = 'bloqueo'; datos = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $detalle } } } }
+    if ($Sistema.Esquemas.Validar('respaldo.schema.json', $r.Doc).Length) { return & $noDisponible 'R-RSP-ESTRUCTURA' }
+
+    # Espacio, reserva y respaldo: si algo falla no se aplica nada y se borra lo escrito
+    $raiz = Initialize-Raiz $Sistema
+    if ($raiz.estado -cne 'usar') { return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.bloqueo.carpeta'; datos = @{ ruta = $raiz.ruta } } } }
+    $pendientes = @($entradas | Where-Object { $_.resultado -ceq 'pendiente' })
+    $tamano = $script:Utf8.GetByteCount([OptimizerRebuild.Json]::Archivo($r.Doc))
+    $otros = 0; foreach ($x in $Sesion.Respaldos) { if (Test-ConRestantes $x) { $otros += $x.Bytes } }
+    $largos = [long[]]@($pendientes | ForEach-Object { Get-LargoClaves $_ })
+    $necesario = Get-EspacioAplicar $tamano $largos $otros
+    try {
+        $libre = $Sistema.Disco.Libre($Sistema.Raiz)
+        if ($libre -lt $necesario) {
+            return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.bloqueo.espacio'; datos = @{ unidad = [IO.Path]::GetPathRoot($Sistema.Raiz); libre = $libre; necesario = $necesario } } }
+        }
+        $Sistema.Disco.CrearCarpeta($r.Carpeta)
+        $Sistema.Disco.Reservar($r.Carpeta + '\reserva.bin', (Get-Maximo $tamano ([long[]]@($largos | ForEach-Object { 0 }))))
+        Save-Respaldo $Sistema $r
+    }
+    catch { $d = Get-Detalle $_; Remove-CarpetaRespaldo $Sistema $r.Carpeta; return & $noDisponible $d }
+    & $AlAvanzar 'preparado' @{ total = $entradas.Count }
+    if (& $Cancelar) { Remove-CarpetaRespaldo $Sistema $r.Carpeta; return @{ causa = 'cancelado' } }
+    $Sesion.Respaldos = @($r) + @($Sesion.Respaldos)
+
+    # Fase 2
+    $creadas = New-Object 'Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+    $hechas = @{}; $freno = $null; $cancelado = $false
+    for ($i = 0; $i -lt $entradas.Count; $i++) {
+        $e = $entradas[$i]; $hechas[$atomos[$i].id] = $e
+        & $AlAvanzar 'entrada' @{ posicion = $i; entrada = $e; total = $entradas.Count }
+        if ($e.resultado -ceq 'pendiente') {
+            if (Test-DependenciaCortada $atomos[$i] $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA' }
+            else {
+                $h = Invoke-Cambio $Sistema.Registro $e $creadas
+                if ($h.resultado -ceq 'omitido') { Set-Omitida $e $h.error.codigo }
+                else { $e['resultado'] = $h.resultado; if ($h.error) { $e['error'] = $h.error } }
+            }
+            $e['momento_utc'] = Get-Momento $Sistema
+            $g = Save-SiSePuede $Sistema $r
+            if ($g.como -cne 'bien') { $freno = $g.detalle; break }
+        }
+        if (& $Cancelar) { $cancelado = $true; break }
+    }
+    $codigo = 'CANCELADO'; if ($freno) { $codigo = 'RESPALDO_NO_DISPONIBLE' }
+    if ($freno -or $cancelado) {
+        foreach ($e in $entradas) { if ($e.resultado -ceq 'pendiente') { Set-Omitida $e $codigo; $e['momento_utc'] = Get-Momento $Sistema } }
+        $r.Doc['estado'] = 'incompleto'
+    }
+    else { $r.Doc['estado'] = 'completo' }
+    $reserva = $r.Carpeta + '\reserva.bin'
+    if (-not $freno) { $g = Save-SiSePuede $Sistema $r; if ($g.como -cne 'bien') { $freno = $g.detalle; $r.Doc['estado'] = 'incompleto' } }
+    # Con la reserva borrada hay lugar para guardar una última vez. Si igual no se puede, queda en_curso en
+    # el disco, con todos los estados previos, y se cierra al volver a abrir
+    try { $Sistema.Disco.Borrar($reserva) } catch { $null = $_ }
+    if ($freno) {
+        $g = Save-SiSePuede $Sistema $r
+        if ($g.como -cne 'bien') { $Sesion.Bloqueo = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $g.detalle } } }
+    }
+    @{ causa = $null; respaldo = $r; frenado = $freno; cancelado = $cancelado; guardado = $g.como -ceq 'bien' }
+}
+
+# ---------- revertir ----------
+function Test-Revertible($Entrada) {
+    if ('pendiente', 'aplicado', 'fallido' -cnotcontains $Entrada.resultado -or $Entrada.estrategia -ceq 'ninguna') { return $false }
+    $i = Get-UltimoIntento $Entrada
+    -not ($i -and $i.resultado -ceq 'revertido')
+}
+# Un intento sobre una entrada que pudo escribir otro motor. $null si la entrada no se revierte
+function Invoke-ReversionEntrada($Esquemas, $Registro, $Acciones, $Entrada, [bool]$Confirma) {
+    if (@($Acciones[$Entrada.tipo]) -cnotcontains $Entrada.accion -or $Esquemas.Validar('respaldo.schema.json#/$defs/entrada', $Entrada).Length) {
+        return @{ resultado = 'omitido'; error = @{ codigo = 'NO_SOPORTADO_EN_MOTOR' } }
+    }
+    if (-not (Test-Revertible $Entrada)) { return $null }
+    Invoke-Reposicion $Registro $Entrada $Confirma
+}
+# Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron
+function Update-Restantes($Sistema, $Respaldos, $Menos) {
+    foreach ($r in $Respaldos) {
+        $cambio = $false
+        foreach ($e in $r.Doc.entradas) {
+            $i = Get-UltimoIntento $e
+            if (-not $i -or -not $i.claves_restantes -or [object]::ReferenceEquals($e, $Menos)) { continue }
+            # Sin la colmena cargada no se sabe si siguen estando: la lista no se toca
+            if (Test-SinColmena $Sistema.Registro $e.objetivo_resuelto) { continue }
+            $quedan = @(Clear-ClavesVacias $Sistema.Registro (Get-RaizRegistro $e.objetivo_resuelto) $i.claves_restantes)
+            if ($quedan.Count -eq $i.claves_restantes.Count) { continue }
+            $cambio = $true
+            if ($quedan.Count) { $i['claves_restantes'] = [object[]]$quedan } else { [void]$i.Remove('claves_restantes') }
+        }
+        if ($cambio) { $r }
+    }
+}
+# Lo que se va a revertir, en orden: el respaldo más nuevo primero y, adentro, la secuencia al revés.
+# Seleccion: @{ id; secuencias }; sin secuencias, el respaldo entero
+function Get-OrdenReversion($Respaldos, $Seleccion) {
+    foreach ($r in Sort-Respaldos $Respaldos) {
+        $s = @($Seleccion | Where-Object { $_.id -ceq $r.Doc.id }); if (-not $s.Count) { continue }
+        for ($i = $r.Doc.entradas.Count - 1; $i -ge 0; $i--) {
+            $e = $r.Doc.entradas[$i]
+            if ($s[0].secuencias -and @($s[0].secuencias) -notcontains $e.secuencia) { continue }
+            if (Test-Revertible $e) { @{ respaldo = $r; entrada = $e } }
+        }
+    }
+}
+# Devuelve @{ causa; datos; intentos = @(@{ respaldo; entrada; intento }); frenado; cancelado }.
+# Confirma: revertir también lo que alguien cambió después.
+function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
+    if ($Sesion.Bloqueo) { return @{ causa = 'bloqueo'; datos = $Sesion.Bloqueo } }
+    $raiz = Get-EstadoRaiz $Sistema
+    if ($raiz.estado -ceq 'rechazar') { return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.bloqueo.carpeta'; datos = @{ ruta = $raiz.ruta } } } }
+
+    # Se vuelven a leer enteros. Solo frena que no se pueda leer uno de los que se van a revertir
+    $leidos = @()
+    foreach ($r in $Sesion.Respaldos) {
+        $f = $r.Carpeta + '\respaldo.json'; $x = Read-Archivo $Sistema $f
+        $elegido = @($Seleccion | Where-Object { $_.id -ceq $r.Doc.id }).Count -gt 0
+        if ($x.como -ceq 'entero' -and $x.doc.estado -cne 'en_curso') { $leidos += @{ Carpeta = $r.Carpeta; Doc = $x.doc; Bytes = $x.bytes } }
+        elseif ($elegido) { return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.respaldo.ilegible'; datos = @{ ruta = $r.Carpeta } } } }
+        else { $leidos += $r }
+    }
+    $orden = @(Get-OrdenReversion $leidos $Seleccion)
+    if (-not $orden.Count) { return @{ causa = 'vacio' } }
+
+    # Espacio de todos los que se van a actualizar, y una sola reserva en la carpeta del primero
+    $maximo = 0
+    foreach ($r in $leidos) {
+        $suyas = @($orden | Where-Object { [object]::ReferenceEquals($_.respaldo, $r) })
+        if ($suyas.Count -or (Test-ConRestantes $r)) { $maximo += Get-Maximo $r.Bytes ([long[]]@($suyas | ForEach-Object { Get-LargoClaves $_.entrada })) }
+    }
+    $necesario = Get-EspacioRevertir $maximo; $reserva = $orden[0].respaldo.Carpeta + '\reserva.bin'
+    try {
+        $libre = $Sistema.Disco.Libre($Sistema.Raiz)
+        if ($libre -lt $necesario) {
+            return @{ causa = 'bloqueo'; datos = @{ clave = 'ui.bloqueo.espacio_revertir'; datos = @{ unidad = [IO.Path]::GetPathRoot($Sistema.Raiz); libre = $libre; necesario = $necesario } } }
+        }
+        $Sistema.Disco.Reservar($reserva, $maximo)
+    }
+    catch {
+        $d = Get-Detalle $_; try { $Sistema.Disco.Borrar($reserva) } catch { $null = $_ }
+        return @{ causa = 'bloqueo'; datos = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $d } } }
+    }
+    $Sesion.Respaldos = $leidos
+    $salida = @{ causa = $null; intentos = @(); frenado = $null; cancelado = $false }
+    for ($n = 0; $n -lt $orden.Count; $n++) {
+        $e = $orden[$n].entrada; $r = $orden[$n].respaldo
+        & $AlAvanzar 'entrada' @{ posicion = $n; entrada = $e; total = $orden.Count }
+        $i = Invoke-ReversionEntrada $Sistema.Esquemas $Sistema.Registro $script:AccionesMotor $e $Confirma
+        $i.momento_utc = Get-Momento $Sistema; $i.motor = $Sistema.Motor; $i.proceso = @{ sid = $Sistema.ProcesoSid }
+        $e['reversiones'] = [object[]](@($e.reversiones | Where-Object { $_ }) + @([OptimizerRebuild.Json]::Copiar($i)))
+        $cambiados = @($r) + @(Update-Restantes $Sistema $leidos $e | Where-Object { -not [object]::ReferenceEquals($_, $r) })
+        $falto = $null
+        foreach ($c in $cambiados) {
+            $g = Save-SiSePuede $Sistema $c
+            if ($g.como -ceq 'bien') { continue }
+            if (-not $salida.frenado) { $salida.frenado = $g.detalle; try { $Sistema.Disco.Borrar($reserva) } catch { $null = $_ }; $g = Save-SiSePuede $Sistema $c }
+            if ($g.como -cne 'bien') { $falto = $g.detalle }
+        }
+        $salida.intentos += @{ respaldo = $r; entrada = $e; intento = $i; guardado = -not $falto }
+        if ($salida.frenado) { break }
+        if (& $Cancelar) { $salida.cancelado = $true; break }
+    }
+    try { $Sistema.Disco.Borrar($reserva) } catch { $null = $_ }
+    # Lo que no se pudo anotar no cuenta: se vuelve a lo que dice el disco, y se puede repetir
+    if ($salida.frenado) { $otra = Open-Sesion $Sistema; foreach ($k in 'Respaldos', 'Avisos', 'Bloqueo') { $Sesion[$k] = $otra[$k] } }
+    $salida
+}

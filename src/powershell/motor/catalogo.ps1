@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
 # Catálogo: abrirlo, comprobarlo, filtrar lo compatible y armar el plan (ADR 0006, 0008, 0011 y 0012).
 
 # Lo que este motor sabe aplicar. Lo demás se informa con MOTOR o NO_SOPORTADO_EN_MOTOR.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
 # Tipo registro: codificar, capturar, detectar, cambiar y reponer (ADR 0004, 0005 y 0007).
 # $Registro es un OptimizerRebuild.IRegistro: el de Windows o uno en memoria.
 
@@ -30,8 +30,9 @@ function ConvertFrom-Crudo($Crudo) {
             if ($tipo -cne 'REG_MULTI_SZ') { $v = $t.TrimEnd("`0") }
             elseif ($t.Length -le 1) { $v = @() }
             else { $v = @($t.Substring(0, [Math]::Max(0, $t.Length - 2)).Split([char]0)) }
+            # Una lista con un texto vacío y un texto con un nulo adentro darían otra cosa al leerlos
+            foreach ($x in @($v)) { if (($v -is [array] -and -not $x.Length) -or $x.IndexOf([char]0) -ge 0) { return @{} } }
             # Vale solo si vuelve a dar los mismos bytes: así no hace falta una regla por cada malformado
-            if ($v -is [array] -and $v.Count -and $v -ccontains '') { return @{} }
             if ((ConvertTo-Crudo $tipo $v).datos -cne $Crudo.datos) { return @{} }
             break
         }
