@@ -85,6 +85,12 @@ $armados = @(
     @('temporal cortado, sin cambios', 'temporal-a-medias', '', 'se borra la carpeta', ''),
     @('temporal de 0 bytes, sin cambios', 'temporal-a-medias', 'vacio', 'se borra la carpeta', ''),
     @('temporal lleno de ceros, sin cambios', 'temporal-a-medias', 'ceros', 'se borra la carpeta', ''),
+    @('temporal con el texto null', 'anotado-2', 'sin-nombre texto:null', 'se saltea', ''),
+    @('temporal con una lista vacia', 'anotado-2', 'sin-nombre texto:[]', 'se saltea', ''),
+    @('temporal con un objeto vacio', 'anotado-2', 'sin-nombre texto:{}', 'se saltea', ''),
+    @('respaldo.json con el texto null', 'anotado-2', 'texto:null', 'se saltea', ''),
+    @('carpeta que no se puede listar, con respaldo', 'anotado-2', 'sin-lista', 'se saltea', ''),
+    @('carpeta que no se puede listar, con el temporal cortado', 'temporal-a-medias', 'sin-lista', 'se saltea', ''),
     @('temporal cortado y un archivo ajeno', 'temporal-a-medias', 'ajeno', 'se saltea', '')
 )
 foreach ($x in $armados) {
@@ -99,10 +105,17 @@ foreach ($x in $armados) {
     if ($que -contains 'vacio') { [IO.File]::WriteAllBytes($tmp, (New-Object byte[] 0)) }
     if ($que -contains 'ceros') { [IO.File]::WriteAllBytes($tmp, (New-Object byte[] 4096)) }
     $hay = $(if ($que -contains 'sin-nombre') { $tmp } else { $final })
+    foreach ($q in $que) { if ($q -like 'texto:*') { [IO.File]::WriteAllText($hay, $q.Substring(6)) } }
     $antes = Get-Archivos $dir; $reg = [Lab]::Foto($base, $true)
     if ($que -contains 'bloqueado') { $f = New-Object IO.FileStream($hay, 'Open', 'Read', 'None') }
     if ($que -contains 'sin-permiso') { & icacls.exe $hay /deny '*S-1-1-0:(RD)' | Out-Null }
+    if ($que -contains 'sin-lista') {
+        # Sin el privilegio de copia de seguridad, que comun.psm1 activa y podria dejar listar igual
+        & icacls.exe $dir /deny '*S-1-1-0:(RD)' | Out-Null; [void][Lab]::Privilegio('SeBackupPrivilege', $false)
+        try { [void][IO.Directory]::GetFileSystemEntries($dir); $av += ' PERO SE PUDO LISTAR' } catch { }
+    }
     $r = Invoke-Recuperar $dir
+    if ($que -contains 'sin-lista') { [void][Lab]::Privilegio('SeBackupPrivilege', $true); & icacls.exe $dir /remove:d '*S-1-1-0' | Out-Null }
     if ($f) { $f.Dispose() }; if ($que -contains 'sin-permiso') { & icacls.exe $hay /remove:d '*S-1-1-0' | Out-Null }
     $toco = $(if ($reg -ceq [Lab]::Foto($base, $true)) { 'abrir no toca el registro' } else { 'ABRIR TOCO EL REGISTRO' })
     $espera = "en el paso; $($x[3]); $($x[4]); abrir no toca el registro"; $dio = "$av; $($r.hizo); $($r.estado); $toco"
@@ -117,7 +130,7 @@ foreach ($x in $armados) {
     }
     Add-Caso "al abrir: $($x[0])" $espera $dio
     # Lo que se salteo por bloqueo o permiso no se perdio: cuando se puede leer, se recupera
-    if ($x[3] -eq 'se saltea' -and @($que | Where-Object { $_ -in 'bloqueado', 'sin-permiso' })) {
+    if ($x[1] -eq 'anotado-2' -and @($que | Where-Object { $_ -in 'bloqueado', 'sin-permiso', 'sin-lista' })) {
         $r = Invoke-Recuperar $dir
         Add-Caso "al abrir otra vez, ya legible: $($x[0])" 'en_curso; revertido; identica' "$($r.estado); $(Invoke-Revertir $dir); $(Compare-Foto $inicio ([Lab]::Foto($base, $true)))"
     }
@@ -154,4 +167,4 @@ Add-Dato 'mutex creado antes por una cuenta comun: el administrador elevado' $co
 
 Add-Dato 'corte de luz real' 'NO PROBADO: en Sandbox no se puede, porque la VM se destruye'
 [void][Lab]::BorrarArbol($base)
-Save-Ensayo '7-corte' 64
+Save-Ensayo '7-corte' 71

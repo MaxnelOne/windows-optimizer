@@ -115,12 +115,14 @@ function Invoke-Aplicar([string]$dir, $plan) {
     @{ resultado = 'completo'; necesario = $nec; maximo = $max }
 }
 # Como esta un archivo: falta, entero, cortado o ilegible. Cortado = se leyo y el JSON no esta completo.
-# Ilegible = no se pudo leer, o se leyo pero es de otra version: no se sabe que tiene.
+# Ilegible = no se pudo leer, o es un JSON completo que no cumple el formato o es de otra version.
 function Get-Archivo([string]$f) {
     # File.Exists dice que no tambien cuando no tiene permiso: se mira la lista de la carpeta
     if (@([IO.Directory]::GetFileSystemEntries([IO.Path]::GetDirectoryName($f))) -notcontains $f) { return @{ como = 'falta' } }
     try { $b = [IO.File]::ReadAllBytes($f) } catch { return @{ como = 'ilegible' } }
-    try { $r = $utf8.GetString($b) | ConvertFrom-Json } catch { return @{ como = 'cortado' } }
+    # ConvertFrom-Json de 5.1 da $null con un archivo vacio (cortado) y tambien con el texto null (JSON completo)
+    $t = $utf8.GetString($b); if ($t.Trim() -ceq 'null') { return @{ como = 'ilegible' } }
+    try { $r = $t | ConvertFrom-Json } catch { return @{ como = 'cortado' } }
     if ($null -eq $r) { return @{ como = 'cortado' } }
     if ($r.version -ne 1 -or $r.estado -notin 'en_curso', 'completo', 'incompleto' -or -not $r.entradas) { return @{ como = 'ilegible' } }
     @{ como = 'entero'; r = $r }
@@ -130,7 +132,8 @@ function Get-Archivo([string]$f) {
 function Invoke-Recuperar([string]$dir) {
     Assert-Laboratorio
     if (-not [IO.Directory]::Exists($dir)) { return @{ quedo = 'nada'; hizo = 'nada'; estado = '' } }
-    $hay = @([IO.Directory]::GetFileSystemEntries($dir) | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object)
+    try { $hay = @([IO.Directory]::GetFileSystemEntries($dir) | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object) }
+    catch { return @{ quedo = 'no se puede listar'; hizo = 'se saltea'; estado = '' } }
     $quedo = $hay -join ' + '; if (-not $quedo) { $quedo = 'carpeta vacia' }
     $final = "$dir\respaldo.json"; $tmp = "$final.tmp"; $hizo = 'se usa'
     $a = Get-Archivo $final

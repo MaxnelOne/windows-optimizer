@@ -13,7 +13,7 @@ Contrato 1.0.0, commit `c8e4461`. VM: Windows Sandbox, Windows 11 Enterprise 261
 | 4 | Enlaces de registro | funciona en las 25 combinaciones | 27/27 |
 | 5 | Carpeta de respaldos | funciona; un usuario común puede bloquear el programa (H5) | 22/22 |
 | 6 | Disco casi lleno | funciona; con la cuenta de D-15, lo aplicado con lo justo se puede revertir enseguida (H4) | 23/23 |
-| 7 | Proceso cortado en cada paso, y qué se hace al abrir | funciona | 64/64 |
+| 7 | Proceso cortado en cada paso, y qué se hace al abrir | funciona | 71/71 |
 | 7b | Corte de luz real | **no se puede probar** en Sandbox: la VM se destruye | — |
 | 8 | Privilegio de copia de seguridad (X-01) | funciona; no se puede probar con Defender activo | 3/3 |
 
@@ -30,7 +30,8 @@ ensayo, y en `*.medidas.json` lo que puede variar de una corrida a otra.
 
 | Qué | Resultado |
 |---|---|
-| Dos corridas completas seguidas, cada una en una VM nueva | `resultado.json` idéntico byte a byte (`30dbe2c4…`), 175/175 casos; 573 y 569 s |
+| Última corrida completa, con los 7 casos agregados por N-01 | 182/182 casos, 592 s (`010e3775…`). El ensayo 7, el único que cambió, dio igual en dos corridas |
+| Antes de N-01, dos corridas completas seguidas, cada una en una VM nueva | `resultado.json` idéntico byte a byte (`30dbe2c4…`), 175/175 casos; 573 y 569 s |
 | El control en la PC | se niega en 48/48 procesos: 16 casos en PowerShell 5.1, 5.1 de 32 bits y 7 |
 | El control en la VM | deja pasar 6/6: 3 cuentas en 5.1 y 5.1 de 32 bits. PowerShell 7 en la VM: sin probar, falta el paquete |
 | Códigos de salida del lanzador | 14/14, más "ocupado" y `-Limpiar` después de matar el lanzador |
@@ -202,14 +203,19 @@ provocar, así que se armó a mano cómo quedaría la carpeta, después de un co
 | falta | bloqueado, sin permiso de lectura o de una versión más nueva (M-05) | se saltea y no se borra nada | 3 |
 | falta | cortado, de 0 bytes o lleno de ceros | se borra la carpeta | 3 |
 | falta | cortado, y hay un archivo ajeno | se saltea y no se borra nada | 1 |
-| dañado o bloqueado | entero o ninguno | se saltea y no se borra ni se repara nada | 2 |
+| falta | JSON completo que no es un respaldo: `null`, `[]` o `{}` (N-01) | se saltea y no se borra nada | 3 |
+| dañado, bloqueado o con el texto `null` | entero o ninguno | se saltea y no se borra ni se repara nada | 3 |
+| la carpeta no se puede listar | cortado o ninguno | se saltea y no se borra nada | 2 |
 
-En los 3 casos de bloqueo o permiso, cuando el archivo se puede leer otra vez, se recupera y revierte idéntico. Abrir no
-tocó el registro en ninguno de los 14.
+En los 4 casos de bloqueo o permiso que tenían un respaldo entero, cuando se puede leer otra vez, se recupera y revierte idéntico. Abrir no
+tocó el registro en ninguno de los 20.
 
-**Precisión para A (M-05):** para saber si el temporal falta no alcanza con `File.Exists`, que puede decir que no por falta de
-permiso; el ensayo mira la lista de la carpeta. "Cortado" es que se leyó y el JSON no está completo. Si el JSON está completo
-pero no cumple el esquema, el ensayo lo trata como ilegible y no lo borra.
+**Cuidados para B:**
+- `File.Exists` puede decir que no por falta de permiso: hay que mirar la lista de la carpeta (ADR 0007).
+- En PowerShell 5.1 `ConvertFrom-Json` da `$null` con un archivo vacío, que está cortado, y con el texto `null`, que es un JSON
+  completo e ilegible. Hay que mirar el texto antes.
+- El ensayo apaga `SeBackupPrivilege` en los 2 casos de la carpeta que no se puede listar, para probar como un programa común.
+  Con el privilegio activado no se midió.
 
 Matar el proceso no prueba un corte de luz: lo que ya recibió Windows se termina de escribir. El volcado y el reemplazo
 están, pero su efecto ante un corte real queda **no probado**. Haría falta Hyper-V.
