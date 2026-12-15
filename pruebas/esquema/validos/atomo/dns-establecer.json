@@ -1,39 +1,23 @@
 {
   "accion": "establecer_servidores",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "motivo": "atomo.dns-9988621228da4216.riesgo",
-      "nivel": "medio"
-    }
+    "riesgo": "medio"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "dns-9988621228da4216",
+  "id": "dns-5ed709e3d67af759",
   "objetivo": {
     "adaptadores": "activos",
     "familia_ip": "ipv4"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "config/dns.json",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -66,9 +50,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -85,12 +67,7 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.dns-9988621228da4216.descripcion",
-    "titulo": "atomo.dns-9988621228da4216.titulo"
-  },
   "tipo": "dns",
-  "tipo_dato": "lista_cadenas",
   "valor": [
     "1.1.1.1",
     "1.0.0.1"

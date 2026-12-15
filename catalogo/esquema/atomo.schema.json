@@ -2,10 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/atomo.schema.json",
   "x-version": "1.0.0",
+  "x-estado": "candidato",
   "x-regla": "R-ATO-ESTRUCTURA",
   "$comment": "Campos obligatorios del átomo y prohibición de campos desconocidos.",
   "title": "Átomo",
-  "description": "Un cambio indivisible del sistema, con todo lo necesario para decidir si se muestra, detectarlo, aplicarlo, respaldarlo y revertirlo. Contrato compartido entre el motor PowerShell y el motor C#.",
+  "description": "Un cambio indivisible del sistema, con lo necesario para decidir si se muestra, detectarlo, aplicarlo, respaldarlo y revertirlo. Contrato compartido entre los dos motores. Lo que se deduce no se guarda: claves de texto (ADR 0009), regla de alcance (ADR 0005) y si es opaco (tipo comando). Las partes con x-estado provisional todavía no se congelan (ADR 0008).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,16 +14,12 @@
     "tipo",
     "accion",
     "objetivo",
-    "portabilidad",
     "alcance",
-    "alcance_regla",
-    "estado",
     "reversion",
     "requisitos",
     "efectos",
     "relaciones",
-    "procedencia",
-    "textos"
+    "procedencia"
   ],
   "properties": {
     "id": {
@@ -43,21 +40,11 @@
       "description": "Sobre qué actúa el cambio. Su forma depende del tipo (definiciones objetivo_<tipo>)."
     },
     "valor": {
-      "description": "Dato que se escribe o establece. Presente solo en las acciones que fijan un valor; su forma la dicta tipo_dato (R-VALOR-COHERENCIA)."
+      "description": "Dato que se escribe o establece. Presente solo en las acciones que fijan un valor; su forma la fijan tipo_dato (registro) o el tipo y la acción (los demás)."
     },
     "tipo_dato": {
       "$ref": "comun.schema.json#/$defs/tipo_dato",
-      "description": "Tipo de valor. Presente si y solo si valor está presente."
-    },
-    "portabilidad": {
-      "x-regla": "R-PORT-VALOR",
-      "$comment": "Solo dos modos de portabilidad.",
-      "type": "string",
-      "enum": [
-        "estructurado",
-        "opaco"
-      ],
-      "description": "estructurado: lo implementan los motores PowerShell y C# a partir de los datos; opaco: contiene código que solo ejecuta el motor PowerShell."
+      "description": "Tipo del valor de registro. Presente si y solo si tipo es registro y accion es establecer_valor (R-VALOR-REG)."
     },
     "alcance": {
       "x-regla": "R-ALC-VALOR",
@@ -67,27 +54,54 @@
         "usuario",
         "sistema"
       ],
-      "description": "usuario: se aplica sin privilegios sobre el perfil del usuario destino (HKCU se resuelve como HKU\\<SID> del usuario destino); sistema: requiere un proceso elevado."
+      "description": "A quién afecta el cambio: al usuario destino o a todo el sistema. No decide permisos (el programa siempre corre como administrador) ni dónde se escribe, que lo dice objetivo.colmena (ADR 0005)."
     },
-    "alcance_regla": {
-      "x-regla": "R-ALC-REGLA-VALOR",
-      "$comment": "Regla que derivó el alcance (tabla en ADR 0005).",
-      "type": "string",
-      "enum": [
-        "ALC-REG-HKCU",
-        "ALC-REG-MAQUINA",
-        "ALC-APPX-USUARIO",
-        "ALC-APPX-MAQUINA",
-        "ALC-ARCHIVO-PERFIL",
-        "ALC-ARCHIVO-MAQUINA",
-        "ALC-TIPO-SISTEMA",
-        "ALC-MANUAL"
+    "deteccion": {
+      "x-estado": "provisional",
+      "x-regla": "R-DET-ESTRUCTURA",
+      "$comment": "consulta lleva código; no_detectable no.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modo"
       ],
-      "description": "Id de la regla que deriva el alcance. El esquema comprueba que el alcance coincide con la regla; ALC-MANUAL solo para átomos opacos."
-    },
-    "estado": {
-      "$ref": "#/$defs/estado",
-      "description": "Cómo se detecta si el cambio está aplicado y cuál es la situación por defecto de Windows."
+      "description": "Solo en comando: cómo se sabe si ya está aplicado. En los demás tipos la detección sale de la tabla del ADR 0004 y este campo no existe.",
+      "properties": {
+        "modo": {
+          "type": "string",
+          "enum": [
+            "consulta",
+            "no_detectable"
+          ],
+          "description": "consulta: ejecuta el código de consulta; no_detectable: no se puede saber, el átomo siempre figura como no aplicado."
+        },
+        "consulta": {
+          "$ref": "comun.schema.json#/$defs/codigo",
+          "description": "Solo con modo consulta: código que responde si el cambio está aplicado. La forma de responder se cierra en la rebanada de comandos (H-18)."
+        }
+      },
+      "if": {
+        "required": [
+          "modo"
+        ],
+        "properties": {
+          "modo": {
+            "const": "consulta"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "consulta"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "consulta"
+          ]
+        }
+      }
     },
     "reversion": {
       "$ref": "#/$defs/reversion",
@@ -113,11 +127,7 @@
       "items": {
         "$ref": "#/$defs/fuente"
       },
-      "description": "Fuentes de las que se extrajo el átomo. Varias si varios proyectos hacen el mismo cambio. Ordenadas por proyecto, archivo y línea."
-    },
-    "textos": {
-      "$ref": "#/$defs/textos",
-      "description": "Claves de traducción de los textos del átomo."
+      "description": "Fuentes del átomo: los proyectos donde se descubrió, la documentación de Microsoft que lo respalda (RF-14) y el material propio. Orden en R-ORDEN."
     }
   },
   "allOf": [
@@ -125,62 +135,61 @@
       "$ref": "comun.schema.json#/$defs/coherencia_valor"
     },
     {
-      "x-regla": "R-VALOR-PAR",
-      "$comment": "valor y tipo_dato van juntos.",
-      "dependentRequired": {
-        "valor": [
-          "tipo_dato"
+      "x-regla": "R-VALOR-REG",
+      "$comment": "tipo_dato aparece solo en registro / establecer_valor; en los demás casos la forma la fijan el tipo y la acción (D-06).",
+      "if": {
+        "required": [
+          "tipo",
+          "accion"
         ],
-        "tipo_dato": [
-          "valor"
-        ]
+        "properties": {
+          "tipo": {
+            "const": "registro"
+          },
+          "accion": {
+            "const": "establecer_valor"
+          }
+        }
+      },
+      "then": {},
+      "else": {
+        "not": {
+          "required": [
+            "tipo_dato"
+          ]
+        }
       }
     },
     {
-      "x-regla": "R-VALOR-REG",
-      "$comment": "Los átomos de registro usan tipos REG_*; los demás, tipos genéricos.",
+      "x-regla": "R-DET-COMANDO",
+      "x-estado": "provisional",
+      "$comment": "deteccion está si y solo si tipo es comando; los demás tipos se detectan según la tabla del ADR 0004.",
       "if": {
         "required": [
           "tipo"
         ],
         "properties": {
           "tipo": {
-            "const": "registro"
+            "const": "comando"
           }
         }
       },
       "then": {
-        "properties": {
-          "tipo_dato": {
-            "enum": [
-              "REG_SZ",
-              "REG_EXPAND_SZ",
-              "REG_MULTI_SZ",
-              "REG_DWORD",
-              "REG_QWORD",
-              "REG_BINARY",
-              "REG_NONE"
-            ]
-          }
-        }
+        "required": [
+          "deteccion"
+        ]
       },
       "else": {
-        "properties": {
-          "tipo_dato": {
-            "enum": [
-              "entero",
-              "cadena",
-              "booleano",
-              "lista_cadenas",
-              "objeto"
-            ]
-          }
+        "not": {
+          "required": [
+            "deteccion"
+          ]
         }
       }
     },
     {
-      "x-regla": "R-PORT-COMANDO",
-      "$comment": "comando es el único tipo opaco; todos los demás son estructurados.",
+      "x-regla": "R-REV-TIPO",
+      "$comment": "Un comando no puede restaurar estado previo (no se sabe qué tocó); los demás tipos no llevan código de reversión.",
       "if": {
         "required": [
           "tipo"
@@ -193,105 +202,25 @@
       },
       "then": {
         "properties": {
-          "portabilidad": {
-            "const": "opaco"
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "portabilidad": {
-            "const": "estructurado"
-          }
-        }
-      }
-    },
-    {
-      "x-regla": "R-DET-PORTABILIDAD",
-      "$comment": "Un átomo estructurado se detecta por derivación; uno opaco, por consulta.",
-      "if": {
-        "required": [
-          "portabilidad"
-        ],
-        "properties": {
-          "portabilidad": {
-            "const": "estructurado"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "estado": {
+          "reversion": {
             "properties": {
-              "deteccion": {
-                "properties": {
-                  "modo": {
-                    "enum": [
-                      "derivada",
-                      "no_detectable"
-                    ]
-                  }
-                }
+              "estrategia": {
+                "enum": [
+                  "codigo",
+                  "ninguna"
+                ]
               }
             }
           }
         }
       },
       "else": {
-        "properties": {
-          "estado": {
-            "properties": {
-              "deteccion": {
-                "properties": {
-                  "modo": {
-                    "enum": [
-                      "consulta",
-                      "no_detectable"
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "x-regla": "R-REV-PORTABILIDAD",
-      "$comment": "Un átomo opaco no puede restaurar estado previo (no se sabe qué tocó); uno estructurado no lleva código de reversión.",
-      "if": {
-        "required": [
-          "portabilidad"
-        ],
-        "properties": {
-          "portabilidad": {
-            "const": "estructurado"
-          }
-        }
-      },
-      "then": {
         "properties": {
           "reversion": {
             "properties": {
               "estrategia": {
                 "enum": [
                   "restaurar_estado_previo",
-                  "atomo_inverso",
-                  "ninguna"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "reversion": {
-            "properties": {
-              "estrategia": {
-                "enum": [
-                  "codigo",
-                  "atomo_inverso",
                   "ninguna"
                 ]
               }
@@ -301,6 +230,7 @@
       }
     },
     {
+      "x-estado": "provisional",
       "x-regla": "R-ALC-TIPO-SISTEMA",
       "$comment": "Tipos que siempre tocan configuración de máquina.",
       "if": {
@@ -328,39 +258,6 @@
         "properties": {
           "alcance": {
             "const": "sistema"
-          },
-          "alcance_regla": {
-            "const": "ALC-TIPO-SISTEMA"
-          }
-        }
-      }
-    },
-    {
-      "x-regla": "R-ALC-MANUAL",
-      "$comment": "El alcance de un átomo opaco lo declara una persona: ALC-MANUAL si y solo si tipo comando.",
-      "if": {
-        "required": [
-          "tipo"
-        ],
-        "properties": {
-          "tipo": {
-            "const": "comando"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "alcance_regla": {
-            "const": "ALC-MANUAL"
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "alcance_regla": {
-            "not": {
-              "const": "ALC-MANUAL"
-            }
           }
         }
       }
@@ -580,25 +477,16 @@
     "sin_valor": {
       "x-regla": "R-VALOR-PROHIBIDO",
       "$comment": "La acción no lleva valor.",
-      "description": "Prohíbe valor y tipo_dato.",
+      "description": "Prohíbe valor.",
       "not": {
-        "anyOf": [
-          {
-            "required": [
-              "valor"
-            ]
-          },
-          {
-            "required": [
-              "tipo_dato"
-            ]
-          }
+        "required": [
+          "valor"
         ]
       }
     },
     "con_valor": {
       "x-regla": "R-VALOR-REQUERIDO",
-      "$comment": "La acción exige valor y tipo_dato.",
+      "$comment": "establecer_valor de registro exige valor y tipo_dato.",
       "description": "Exige valor y tipo_dato.",
       "required": [
         "valor",
@@ -608,7 +496,7 @@
     "ruta_registro": {
       "x-regla": "R-REG-RUTA",
       "$comment": "Ruta relativa a la colmena: segmentos no vacíos separados por una barra invertida, sin la colmena al principio.",
-      "description": "Ruta de clave relativa a la colmena, p. ej. SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection.",
+      "description": "Ruta de clave relativa a la colmena, p. ej. SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection. Con forma única: R-REG-FORMA-UNICA.",
       "type": "string",
       "pattern": "^[^\\\\]+(\\\\[^\\\\]+)*$",
       "not": {
@@ -634,7 +522,7 @@
             "HKCU",
             "HKU"
           ],
-          "description": "HKLM: máquina. HKCU: perfil del usuario destino; el motor la resuelve como HKU\\<SID del usuario destino>, nunca como la HKCU del proceso. HKU: rutas explícitas bajo HKEY_USERS (.DEFAULT, S-1-5-18...). HKCR no se admite: se normaliza a HKLM\\SOFTWARE\\Classes o HKCU\\Software\\Classes."
+          "description": "Dónde se escribe. HKLM: máquina. HKCU: el registro del usuario destino; el motor la resuelve siempre como HKU\\<SID del usuario destino>, nunca como la HKCU del proceso. HKU: solo .DEFAULT, S-1-5-19 y S-1-5-20 (R-REG-HKU). HKCR no se admite: se escribe como HKLM\\SOFTWARE\\Classes o HKCU\\Software\\Classes."
         },
         "ruta": {
           "$ref": "#/$defs/ruta_registro",
@@ -650,7 +538,7 @@
             "nativa",
             "32"
           ],
-          "description": "Vista del registro: nativa (la del sistema operativo, aunque el motor corra como proceso de 32 bits) o 32 (WOW6432Node)."
+          "description": "Vista del registro: nativa (la del sistema operativo, aunque el motor corra como proceso de 32 bits) o 32 (WOW6432Node). 32 solo donde Windows redirige (R-REG-FORMA-UNICA)."
         }
       }
     },
@@ -736,7 +624,7 @@
         },
         {
           "x-regla": "R-ALC-REG-HKCU",
-          "$comment": "Registro en HKCU: alcance usuario.",
+          "$comment": "Registro en HKCU: afecta al usuario destino, también bajo las ramas de directivas (H-02).",
           "if": {
             "required": [
               "objetivo"
@@ -758,16 +646,13 @@
             "properties": {
               "alcance": {
                 "const": "usuario"
-              },
-              "alcance_regla": {
-                "const": "ALC-REG-HKCU"
               }
             }
           }
         },
         {
           "x-regla": "R-ALC-REG-MAQUINA",
-          "$comment": "Registro en HKLM o HKU: alcance sistema.",
+          "$comment": "Registro en HKLM o en una ruta explícita de HKU: afecta al sistema.",
           "if": {
             "required": [
               "objetivo"
@@ -792,9 +677,6 @@
             "properties": {
               "alcance": {
                 "const": "sistema"
-              },
-              "alcance_regla": {
-                "const": "ALC-REG-MAQUINA"
               }
             }
           }
@@ -802,6 +684,7 @@
       ]
     },
     "objetivo_servicio": {
+      "x-estado": "provisional",
       "x-regla": "R-SVC-OBJETIVO",
       "$comment": "Objetivo de un átomo de servicio.",
       "description": "Servicio de Windows.",
@@ -824,6 +707,7 @@
       }
     },
     "reglas_servicio": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo servicio.",
       "allOf": [
@@ -863,14 +747,11 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "cadena"
-              },
               "valor": {
+                "type": "string",
                 "enum": [
                   "arranque",
                   "sistema",
@@ -889,6 +770,7 @@
       ]
     },
     "objetivo_tarea_programada": {
+      "x-estado": "provisional",
       "x-regla": "R-TSK-OBJETIVO",
       "$comment": "Objetivo de un átomo de tarea programada.",
       "description": "Tarea del Programador de tareas.",
@@ -912,6 +794,7 @@
       }
     },
     "reglas_tarea_programada": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo tarea_programada.",
       "allOf": [
@@ -941,6 +824,7 @@
       ]
     },
     "objetivo_appx": {
+      "x-estado": "provisional",
       "x-regla": "R-APX-OBJETIVO",
       "$comment": "Objetivo de un átomo appx.",
       "description": "Paquete appx/msix.",
@@ -968,6 +852,7 @@
       }
     },
     "reglas_appx": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo appx.",
       "allOf": [
@@ -1056,9 +941,6 @@
             "properties": {
               "alcance": {
                 "const": "usuario"
-              },
-              "alcance_regla": {
-                "const": "ALC-APPX-USUARIO"
               }
             }
           },
@@ -1066,9 +948,6 @@
             "properties": {
               "alcance": {
                 "const": "sistema"
-              },
-              "alcance_regla": {
-                "const": "ALC-APPX-MAQUINA"
               }
             }
           }
@@ -1076,6 +955,7 @@
       ]
     },
     "objetivo_nombre": {
+      "x-estado": "provisional",
       "x-regla": "R-NOMBRE-OBJETIVO",
       "$comment": "Objetivo identificado solo por nombre.",
       "description": "Objetivo identificado por un nombre.",
@@ -1093,6 +973,7 @@
       }
     },
     "reglas_caracteristica_opcional": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo caracteristica_opcional.",
       "allOf": [
@@ -1122,6 +1003,7 @@
       ]
     },
     "reglas_capacidad": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo capacidad.",
       "allOf": [
@@ -1163,6 +1045,7 @@
       ]
     },
     "objetivo_archivo": {
+      "x-estado": "provisional",
       "x-regla": "R-FIL-OBJETIVO",
       "$comment": "Objetivo de un átomo de archivo: ruta absoluta con unidad o con variable de entorno en mayúsculas al principio; sin '..' ni barras normales.",
       "description": "Archivo o carpeta.",
@@ -1192,6 +1075,7 @@
       }
     },
     "reglas_archivo": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo archivo.",
       "allOf": [
@@ -1230,14 +1114,11 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "cadena"
-              },
               "valor": {
+                "type": "string",
                 "pattern": "^[^\\\\/:*?\"<>|]+$"
               }
             }
@@ -1313,9 +1194,6 @@
             "properties": {
               "alcance": {
                 "const": "usuario"
-              },
-              "alcance_regla": {
-                "const": "ALC-ARCHIVO-PERFIL"
               }
             }
           },
@@ -1323,9 +1201,6 @@
             "properties": {
               "alcance": {
                 "const": "sistema"
-              },
-              "alcance_regla": {
-                "const": "ALC-ARCHIVO-MAQUINA"
               }
             }
           }
@@ -1333,6 +1208,7 @@
       ]
     },
     "ip": {
+      "x-estado": "provisional",
       "x-regla": "R-COM-IP",
       "$comment": "Dirección IPv4 en decimal con puntos o IPv6 en hex minúscula.",
       "description": "Dirección IP.",
@@ -1340,6 +1216,7 @@
       "pattern": "^((25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])$|^[0-9a-f]*:[0-9a-f:]*$"
     },
     "reglas_hosts": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo hosts.",
       "allOf": [
@@ -1377,13 +1254,9 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "cadena"
-              },
               "valor": {
                 "$ref": "#/$defs/ip"
               }
@@ -1396,6 +1269,7 @@
       ]
     },
     "regla_firewall": {
+      "x-estado": "provisional",
       "x-regla": "R-FWL-REGLA",
       "$comment": "Definición estructurada de una regla de firewall.",
       "description": "Regla de Firewall de Windows a crear.",
@@ -1472,6 +1346,7 @@
       }
     },
     "reglas_firewall": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo firewall.",
       "allOf": [
@@ -1511,13 +1386,9 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "objeto"
-              },
               "valor": {
                 "$ref": "#/$defs/regla_firewall"
               }
@@ -1530,6 +1401,7 @@
       ]
     },
     "reglas_dns": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo dns.",
       "allOf": [
@@ -1567,14 +1439,11 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "lista_cadenas"
-              },
               "valor": {
+                "type": "array",
                 "minItems": 1,
                 "items": {
                   "$ref": "#/$defs/ip"
@@ -1589,6 +1458,7 @@
       ]
     },
     "reglas_defender": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo defender.",
       "allOf": [
@@ -1620,35 +1490,25 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "enum": [
-                  "entero",
-                  "booleano",
-                  "cadena"
-                ]
-              },
               "objetivo": {
                 "$ref": "#/$defs/objetivo_defender_preferencia"
+              },
+              "valor": {
+                "type": [
+                  "integer",
+                  "boolean",
+                  "string"
+                ]
               }
             }
           },
           "else": {
             "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "valor"
-                  ]
-                },
-                {
-                  "required": [
-                    "tipo_dato"
-                  ]
-                }
+              "required": [
+                "valor"
               ]
             },
             "properties": {
@@ -1661,6 +1521,7 @@
       ]
     },
     "reglas_energia": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo energia.",
       "allOf": [
@@ -1691,14 +1552,11 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "entero"
-              },
               "valor": {
+                "type": "integer",
                 "minimum": 0,
                 "maximum": 4294967295
               },
@@ -1709,17 +1567,8 @@
           },
           "else": {
             "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "valor"
-                  ]
-                },
-                {
-                  "required": [
-                    "tipo_dato"
-                  ]
-                }
+              "required": [
+                "valor"
               ]
             },
             "properties": {
@@ -1732,6 +1581,7 @@
       ]
     },
     "reglas_arranque_bcd": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo arranque_bcd.",
       "allOf": [
@@ -1769,14 +1619,11 @@
           },
           "then": {
             "required": [
-              "valor",
-              "tipo_dato"
+              "valor"
             ],
             "properties": {
-              "tipo_dato": {
-                "const": "cadena"
-              },
               "valor": {
+                "type": "string",
                 "minLength": 1
               }
             }
@@ -1788,6 +1635,7 @@
       ]
     },
     "reglas_comando": {
+      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo comando.",
       "allOf": [
@@ -1811,189 +1659,34 @@
           "x-regla": "R-CMD-VALOR",
           "$comment": "El código a ejecutar va en valor como cadena no vacía.",
           "required": [
-            "valor",
-            "tipo_dato"
+            "valor"
           ],
           "properties": {
-            "tipo_dato": {
-              "const": "cadena"
-            },
             "valor": {
+              "type": "string",
               "minLength": 1
+            }
+          }
+        },
+        {
+          "x-regla": "R-PROC-CODIGO-PROPIO",
+          "$comment": "Todo comando declara al menos una fuente codigo_propio: el código lo redactó el proyecto (RF-13).",
+          "properties": {
+            "procedencia": {
+              "contains": {
+                "properties": {
+                  "clase": {
+                    "const": "codigo_propio"
+                  }
+                },
+                "required": [
+                  "clase"
+                ]
+              }
             }
           }
         }
       ]
-    },
-    "estado": {
-      "x-regla": "R-EST-ESTRUCTURA",
-      "$comment": "Detección y situación por defecto.",
-      "description": "Detección del estado actual y estado por defecto de Windows.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "deteccion",
-        "predeterminado"
-      ],
-      "properties": {
-        "deteccion": {
-          "x-regla": "R-DET-ESTRUCTURA",
-          "$comment": "consulta lleva código; los demás modos no.",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "modo"
-          ],
-          "description": "Cómo sabe el motor si el átomo ya está aplicado.",
-          "properties": {
-            "modo": {
-              "type": "string",
-              "enum": [
-                "derivada",
-                "consulta",
-                "no_detectable"
-              ],
-              "description": "derivada: el motor lee el objetivo y lo compara con valor según la tabla por tipo del ADR 0004; consulta: ejecuta el código de consulta (solo opacos); no_detectable: no se puede saber, el átomo siempre figura como no aplicado."
-            },
-            "consulta": {
-              "$ref": "comun.schema.json#/$defs/codigo",
-              "description": "Solo con modo consulta: código PowerShell que escribe $true si está aplicado y $false si no."
-            }
-          },
-          "if": {
-            "required": [
-              "modo"
-            ],
-            "properties": {
-              "modo": {
-                "const": "consulta"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "consulta"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "consulta"
-              ]
-            }
-          }
-        },
-        "predeterminado": {
-          "x-regla": "R-PRED",
-          "$comment": "Situación del átomo en un Windows recién instalado; desconocido exige evidencia desconocida y sin valor.",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "estado",
-            "evidencia"
-          ],
-          "description": "Cómo está el objetivo en un Windows recién instalado.",
-          "properties": {
-            "estado": {
-              "type": "string",
-              "enum": [
-                "aplicado",
-                "no_aplicado",
-                "desconocido"
-              ],
-              "description": "Si en una instalación limpia el átomo ya figura como aplicado."
-            },
-            "objetivo_ausente": {
-              "type": "boolean",
-              "description": "true si en una instalación limpia el objetivo no existe (valor de registro ausente, tarea inexistente...)."
-            },
-            "valor": {
-              "description": "Valor por defecto del objetivo, con la misma codificación que valor del átomo."
-            },
-            "tipo_dato": {
-              "$ref": "comun.schema.json#/$defs/tipo_dato",
-              "description": "Tipo del valor por defecto."
-            },
-            "evidencia": {
-              "$ref": "comun.schema.json#/$defs/evidencia",
-              "description": "De dónde sale el valor por defecto."
-            }
-          },
-          "dependentRequired": {
-            "valor": [
-              "tipo_dato"
-            ],
-            "tipo_dato": [
-              "valor"
-            ]
-          },
-          "allOf": [
-            {
-              "$ref": "comun.schema.json#/$defs/coherencia_valor"
-            },
-            {
-              "x-regla": "R-PRED-DESCONOCIDO",
-              "$comment": "Un valor por defecto desconocido no afirma nada.",
-              "if": {
-                "required": [
-                  "estado"
-                ],
-                "properties": {
-                  "estado": {
-                    "const": "desconocido"
-                  }
-                }
-              },
-              "then": {
-                "not": {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "valor"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "objetivo_ausente"
-                      ]
-                    }
-                  ]
-                },
-                "properties": {
-                  "evidencia": {
-                    "properties": {
-                      "nivel": {
-                        "const": "desconocido"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "x-regla": "R-PRED-AUSENTE",
-              "$comment": "Un objetivo ausente no tiene valor por defecto.",
-              "if": {
-                "required": [
-                  "objetivo_ausente"
-                ],
-                "properties": {
-                  "objetivo_ausente": {
-                    "const": true
-                  }
-                }
-              },
-              "then": {
-                "not": {
-                  "required": [
-                    "valor"
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
     },
     "reversion": {
       "x-regla": "R-REV-ESTRUCTURA",
@@ -2020,7 +1713,6 @@
           "type": "string",
           "enum": [
             "estado_previo_capturable",
-            "inverso_definido",
             "codigo_reversion_provisto",
             "datos_eliminados",
             "paquete_sin_fuente",
@@ -2036,17 +1728,13 @@
           "type": "string",
           "enum": [
             "restaurar_estado_previo",
-            "atomo_inverso",
             "codigo",
             "ninguna"
           ],
-          "description": "restaurar_estado_previo: el motor vuelve a poner lo que guardó en el respaldo; atomo_inverso: se aplica otro átomo; codigo: se ejecuta codigo (solo opacos); ninguna: no hay forma."
-        },
-        "atomo_inverso": {
-          "$ref": "comun.schema.json#/$defs/id_atomo",
-          "description": "Con estrategia atomo_inverso: id del átomo que deshace este. Debe tener el mismo objetivo (R-REL-INVERSO)."
+          "description": "restaurar_estado_previo: el motor vuelve a poner lo que guardó en el respaldo; codigo: ejecuta codigo (solo comando); ninguna: no hay forma."
         },
         "codigo": {
+          "x-estado": "provisional",
           "$ref": "comun.schema.json#/$defs/codigo",
           "description": "Con estrategia codigo: código que deshace el cambio."
         }
@@ -2072,7 +1760,6 @@
                   "motivo": {
                     "enum": [
                       "estado_previo_capturable",
-                      "inverso_definido",
                       "codigo_reversion_provisto"
                     ]
                   },
@@ -2138,32 +1825,8 @@
         },
         {
           "x-regla": "R-REV-ESTRATEGIA",
-          "$comment": "El motivo coincide con la estrategia y cada estrategia lleva su dato: atomo_inverso exige atomo_inverso, codigo exige codigo, y ninguno aparece de más.",
+          "$comment": "El motivo coincide con la estrategia, y codigo está si y solo si la estrategia es codigo.",
           "allOf": [
-            {
-              "if": {
-                "required": [
-                  "estrategia"
-                ],
-                "properties": {
-                  "estrategia": {
-                    "const": "atomo_inverso"
-                  }
-                }
-              },
-              "then": {
-                "required": [
-                  "atomo_inverso"
-                ]
-              },
-              "else": {
-                "not": {
-                  "required": [
-                    "atomo_inverso"
-                  ]
-                }
-              }
-            },
             {
               "if": {
                 "required": [
@@ -2203,25 +1866,6 @@
                 "properties": {
                   "estrategia": {
                     "const": "restaurar_estado_previo"
-                  }
-                }
-              }
-            },
-            {
-              "if": {
-                "required": [
-                  "motivo"
-                ],
-                "properties": {
-                  "motivo": {
-                    "const": "inverso_definido"
-                  }
-                }
-              },
-              "then": {
-                "properties": {
-                  "estrategia": {
-                    "const": "atomo_inverso"
                   }
                 }
               }
@@ -2315,35 +1959,57 @@
         },
         "build": {
           "x-regla": "R-REQ-BUILD",
-          "$comment": "Builds mínimo y máximo inclusivos, enteros de CurrentBuildNumber, o null sin límite.",
-          "description": "Rango de builds (CurrentBuildNumber) en el que aplica, inclusivo.",
+          "$comment": "Lista no vacía de rangos de build unidos por o; ausente si vale cualquier build.",
+          "description": "Builds en los que aplica. Pasa si el equipo entra en al menos un rango (ADR 0006).",
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "minimo",
-            "maximo",
             "evidencia"
           ],
           "properties": {
-            "minimo": {
-              "type": [
-                "integer",
-                "null"
-              ],
-              "minimum": 7600,
-              "description": "Build mínimo inclusivo, o null sin mínimo."
-            },
-            "maximo": {
-              "type": [
-                "integer",
-                "null"
-              ],
-              "minimum": 7600,
-              "description": "Build máximo inclusivo, o null sin máximo. Debe ser >= minimo (R-REQ-BUILD-RANGO)."
+            "rangos": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Rangos unidos por o, ordenados por minimo. Ausente: cualquier build. No hay valores nulos.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "minimo"
+                ],
+                "description": "Un rango de builds.",
+                "properties": {
+                  "minimo": {
+                    "type": "integer",
+                    "minimum": 7600,
+                    "description": "CurrentBuildNumber mínimo, inclusivo."
+                  },
+                  "ubr_minimo": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "UBR mínimo; se exige solo cuando el build es exactamente minimo."
+                  },
+                  "maximo": {
+                    "type": "integer",
+                    "minimum": 7600,
+                    "description": "CurrentBuildNumber máximo, inclusivo; ausente sin máximo. Debe ser >= minimo (R-REQ-BUILD-RANGO)."
+                  },
+                  "familias": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "comun.schema.json#/$defs/familia_edicion"
+                    },
+                    "description": "Si está, el rango solo vale para esas familias (p. ej. Server, cuyos builds no siguen a los de cliente). Ordenadas."
+                  }
+                }
+              }
             },
             "evidencia": {
               "$ref": "comun.schema.json#/$defs/evidencia",
-              "description": "Fuente del rango de builds."
+              "description": "Fuente de los rangos."
             }
           }
         },
@@ -2414,13 +2080,7 @@
       ],
       "properties": {
         "requiere": {
-          "type": "string",
-          "enum": [
-            "nada",
-            "reiniciar_explorer",
-            "cerrar_sesion",
-            "reiniciar"
-          ],
+          "$ref": "comun.schema.json#/$defs/requiere",
           "description": "Qué hace falta para que el cambio tome efecto."
         },
         "directiva": {
@@ -2476,46 +2136,14 @@
         },
         "riesgo": {
           "x-regla": "R-EFE-RIESGO",
-          "$comment": "Riesgo medio o alto exige motivo (clave de texto).",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "nivel"
+          "$comment": "Lista cerrada de niveles de riesgo.",
+          "type": "string",
+          "enum": [
+            "bajo",
+            "medio",
+            "alto"
           ],
-          "description": "Nivel de riesgo con los criterios del ADR 0006.",
-          "properties": {
-            "nivel": {
-              "type": "string",
-              "enum": [
-                "bajo",
-                "medio",
-                "alto"
-              ],
-              "description": "bajo: cosmético o de privacidad sin pérdida de función; medio: quita una función que alguien puede usar; alto: puede romper actualizaciones, seguridad, arranque o la Tienda."
-            },
-            "motivo": {
-              "$ref": "comun.schema.json#/$defs/clave_texto",
-              "description": "Clave de texto que explica el riesgo: atomo.<id>.riesgo."
-            }
-          },
-          "if": {
-            "required": [
-              "nivel"
-            ],
-            "properties": {
-              "nivel": {
-                "enum": [
-                  "medio",
-                  "alto"
-                ]
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "motivo"
-            ]
-          }
+          "description": "bajo: cosmético o de privacidad sin pérdida de función; medio: quita una función que alguien puede usar; alto: puede romper actualizaciones, seguridad, arranque o la Tienda. medio y alto exigen el texto atomo.<id>.riesgo (R-I18N-FALTA). Un nivel desconocido se trata como alto."
         }
       }
     },
@@ -2536,7 +2164,7 @@
           "items": {
             "$ref": "comun.schema.json#/$defs/id_atomo"
           },
-          "description": "Átomos que tienen que estar aplicados antes que este. Ordenados; sin ciclos (R-REL-CICLO)."
+          "description": "Átomos que tienen que estar aplicados antes que este; el plan los arrastra (ADR 0011). Ordenados; sin ciclos (R-REL-CICLO)."
         },
         "conflictos": {
           "type": "array",
@@ -2544,26 +2172,33 @@
           "items": {
             "$ref": "comun.schema.json#/$defs/id_atomo"
           },
-          "description": "Átomos que no pueden estar aplicados a la vez que este. Simétrico (R-REL-SIMETRIA) e incluye todo átomo con el mismo objetivo y distinto núcleo (R-REL-MISMO-OBJETIVO). Ordenados."
+          "description": "Átomos que no pueden estar aplicados a la vez que este. Simétrico (R-REL-SIMETRIA) e incluye todo átomo que toque la misma propiedad del mismo objetivo con otro efecto (R-REL-MISMO-OBJETIVO). Ordenados."
         }
       }
     },
     "fuente": {
       "x-regla": "R-PROC-FUENTE",
-      "$comment": "Una fuente de proyecto lleva commit, línea, extractor y spdx; una manual no lleva commit, extractor ni spdx.",
-      "description": "Lugar exacto del que sale el átomo.",
+      "$comment": "Cada clase de fuente lleva sus campos y ninguno de las otras; nada copiado.",
+      "description": "Una fuente del átomo.",
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "proyecto",
-        "archivo",
-        "opcion",
+        "clase_fuente",
         "clase"
       ],
       "properties": {
+        "clase_fuente": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "microsoft",
+            "proyecto"
+          ],
+          "description": "proyecto: dónde se descubrió el cambio. microsoft: documentación oficial que respalda el hecho (RF-14). manual: material de este repo."
+        },
         "proyecto": {
           "$ref": "comun.schema.json#/$defs/id_simbolico",
-          "description": "Id del proyecto según catalogo/datos/proyectos.json (los mismos ids que docs/licencias/fuentes.json, campo fuente_id de las reglas de licencias), o 'manual' para átomos escritos a mano en este repo."
+          "description": "Id del proyecto según catalogo/datos/proyectos.json (los de docs/licencias/fuentes.json con estado solo_hechos)."
         },
         "commit": {
           "$ref": "comun.schema.json#/$defs/sha1_git",
@@ -2572,7 +2207,7 @@
         "archivo": {
           "type": "string",
           "pattern": "^[^\\\\:]+$",
-          "description": "Ruta del archivo dentro del repo del proyecto (o de este repo si es manual), con barras normales."
+          "description": "Ruta del archivo dentro del repo del proyecto, o de este repo si clase_fuente es manual, con barras normales."
         },
         "linea": {
           "type": "object",
@@ -2599,7 +2234,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 300,
-          "description": "Identificador de la opción en el proyecto original (nombre de función, clave de JSON, id de script...)."
+          "description": "Identificador técnico de la opción en la fuente (función, clave de JSON, id de script). Nunca su título ni su descripción visible (reglas de licencias R4)."
         },
         "extractor": {
           "type": "object",
@@ -2625,101 +2260,283 @@
           "pattern": "^[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*$|^LicenseRef-[A-Za-z0-9.-]+$",
           "description": "Licencia efectiva (SPDX) de esa ruta en ese commit, según docs/licencias/fuentes.json con sus excepciones."
         },
+        "documento": {
+          "type": "string",
+          "enum": [
+            "admx",
+            "ayuda_cmdlet",
+            "learn",
+            "policy_csp"
+          ],
+          "description": "Clase de documento de Microsoft."
+        },
+        "referencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Nombre del archivo .admx, o URL https de microsoft.com o de un repo de github.com/MicrosoftDocs."
+        },
+        "identificador": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Directiva, nodo CSP, cmdlet, método o sección que documenta el hecho."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{40}|[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]+(\\.[0-9]+)+)$",
+          "description": "Versión consultada: commit que publica la página, fecha AAAA-MM-DD de la página, o versión de la plantilla ADMX o del build de Windows."
+        },
+        "respalda": {
+          "type": "string",
+          "enum": [
+            "cambio",
+            "relacionado"
+          ],
+          "description": "cambio: el documento dice exactamente el objetivo y el valor del átomo. relacionado: documenta la directiva o la función, pero no la clave o el valor (reglas de licencias R13). La métrica de RF-14 cuenta cambio."
+        },
         "clase": {
           "type": "string",
           "enum": [
-            "hecho",
             "codigo_propio",
-            "codigo_copiado",
-            "texto_copiado"
+            "hecho"
           ],
-          "description": "Qué se tomó de la fuente (reglas de licencias R4): hecho (datos: clave, valor, servicio...), codigo_propio (código escrito acá), codigo_copiado, texto_copiado. En la versión 1 del contrato solo se admiten hecho y codigo_propio (R-PROC-SIN-COPIA)."
-        },
-        "pendiente_licencia": {
-          "type": "boolean",
-          "description": "true si la opción depende de lógica de una fuente GPL/AGPL/CC-BY-SA que todavía no se puede copiar (reglas de licencias R6)."
+          "description": "Qué aporta la fuente: hecho (datos: clave, valor, servicio) o codigo_propio (código escrito en este repo; solo con clase_fuente manual). Nada copiado (RF-13)."
         }
-      },
-      "if": {
-        "required": [
-          "proyecto"
-        ],
-        "properties": {
-          "proyecto": {
-            "const": "manual"
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "commit"
-              ]
-            },
-            {
-              "required": [
-                "extractor"
-              ]
-            },
-            {
-              "required": [
-                "spdx"
-              ]
-            }
-          ]
-        }
-      },
-      "else": {
-        "required": [
-          "commit",
-          "linea",
-          "extractor",
-          "spdx"
-        ]
       },
       "allOf": [
         {
-          "x-regla": "R-PROC-SIN-COPIA",
-          "$comment": "Nada copiado vive dentro de catalogo/ (reglas de licencias R7): en la versión 1 no hay clases *_copiado.",
-          "properties": {
-            "clase": {
-              "enum": [
-                "hecho",
-                "codigo_propio"
+          "if": {
+            "required": [
+              "clase_fuente"
+            ],
+            "properties": {
+              "clase_fuente": {
+                "const": "proyecto"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "proyecto",
+              "commit",
+              "archivo",
+              "linea",
+              "opcion",
+              "extractor",
+              "spdx"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "documento"
+                  ]
+                },
+                {
+                  "required": [
+                    "referencia"
+                  ]
+                },
+                {
+                  "required": [
+                    "identificador"
+                  ]
+                },
+                {
+                  "required": [
+                    "version"
+                  ]
+                },
+                {
+                  "required": [
+                    "respalda"
+                  ]
+                }
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "clase_fuente"
+            ],
+            "properties": {
+              "clase_fuente": {
+                "const": "microsoft"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "documento",
+              "referencia",
+              "identificador",
+              "version",
+              "respalda"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "proyecto"
+                  ]
+                },
+                {
+                  "required": [
+                    "commit"
+                  ]
+                },
+                {
+                  "required": [
+                    "linea"
+                  ]
+                },
+                {
+                  "required": [
+                    "extractor"
+                  ]
+                },
+                {
+                  "required": [
+                    "spdx"
+                  ]
+                },
+                {
+                  "required": [
+                    "archivo"
+                  ]
+                },
+                {
+                  "required": [
+                    "opcion"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "clase_fuente"
+            ],
+            "properties": {
+              "clase_fuente": {
+                "const": "manual"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "archivo",
+              "opcion"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "proyecto"
+                  ]
+                },
+                {
+                  "required": [
+                    "commit"
+                  ]
+                },
+                {
+                  "required": [
+                    "extractor"
+                  ]
+                },
+                {
+                  "required": [
+                    "spdx"
+                  ]
+                },
+                {
+                  "required": [
+                    "documento"
+                  ]
+                },
+                {
+                  "required": [
+                    "referencia"
+                  ]
+                },
+                {
+                  "required": [
+                    "identificador"
+                  ]
+                },
+                {
+                  "required": [
+                    "version"
+                  ]
+                },
+                {
+                  "required": [
+                    "respalda"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "x-regla": "R-PROC-MICROSOFT",
+          "$comment": "referencia es un archivo .admx si documento es admx; si no, una URL https de microsoft.com o github.com/MicrosoftDocs.",
+          "if": {
+            "required": [
+              "documento"
+            ],
+            "properties": {
+              "documento": {
+                "const": "admx"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "referencia": {
+                "pattern": "^[A-Za-z0-9_.-]+\\.admx$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "referencia": {
+                "pattern": "^https://(([a-z0-9-]+\\.)*microsoft\\.com|github\\.com/MicrosoftDocs)/"
+              }
+            }
+          }
+        },
+        {
+          "x-regla": "R-PROC-CLASE",
+          "$comment": "codigo_propio solo puede venir de este repo: de un proyecto o de Microsoft se toman únicamente hechos.",
+          "if": {
+            "required": [
+              "clase"
+            ],
+            "properties": {
+              "clase": {
+                "const": "codigo_propio"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clase_fuente": {
+                "const": "manual"
+              }
             }
           }
         }
       ]
     },
-    "textos": {
-      "x-regla": "R-TXT-ESTRUCTURA",
-      "$comment": "Claves de traducción del átomo.",
-      "description": "Claves de traducción del átomo, derivadas del id: atomo.<id>.titulo, atomo.<id>.descripcion, atomo.<id>.advertencia (R-TXT-DERIVADA). El texto vive en catalogo/i18n/<idioma>/catalogo.json.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "titulo",
-        "descripcion"
-      ],
-      "properties": {
-        "titulo": {
-          "$ref": "comun.schema.json#/$defs/clave_texto",
-          "description": "Clave del título corto: atomo.<id>.titulo."
-        },
-        "descripcion": {
-          "$ref": "comun.schema.json#/$defs/clave_texto",
-          "description": "Clave de la descripción: atomo.<id>.descripcion."
-        },
-        "advertencia": {
-          "$ref": "comun.schema.json#/$defs/clave_texto",
-          "description": "Clave opcional de una advertencia que la interfaz muestra antes de aplicar: atomo.<id>.advertencia."
-        }
-      }
-    },
     "objetivo_hosts": {
+      "x-estado": "provisional",
       "x-regla": "R-HST-OBJETIVO",
       "$comment": "Objetivo de hosts: un nombre de dominio en minúscula.",
       "description": "Entrada del archivo hosts.",
@@ -2737,6 +2554,7 @@
       }
     },
     "objetivo_firewall": {
+      "x-estado": "provisional",
       "x-regla": "R-FWL-OBJETIVO",
       "$comment": "Objetivo de firewall: nombre (Name, no DisplayName) de la regla.",
       "description": "Regla de firewall por nombre.",
@@ -2755,6 +2573,7 @@
       }
     },
     "objetivo_dns": {
+      "x-estado": "provisional",
       "x-regla": "R-DNS-OBJETIVO",
       "$comment": "Objetivo de dns: qué adaptadores y qué familia IP.",
       "description": "Adaptadores de red cuyo DNS se configura.",
@@ -2784,6 +2603,7 @@
       }
     },
     "objetivo_arranque_bcd": {
+      "x-estado": "provisional",
       "x-regla": "R-BCD-OBJETIVO",
       "$comment": "Objetivo de BCD: entrada conocida y nombre de elemento de bcdedit en minúscula.",
       "description": "Elemento de una entrada del almacén BCD.",
@@ -2812,6 +2632,7 @@
       }
     },
     "objetivo_comando": {
+      "x-estado": "provisional",
       "x-regla": "R-CMD-OBJETIVO",
       "$comment": "Objetivo de comando: solo el intérprete.",
       "description": "Intérprete del comando opaco.",
@@ -2823,11 +2644,12 @@
       "properties": {
         "interprete": {
           "$ref": "comun.schema.json#/$defs/interprete",
-          "description": "Intérprete con el que el motor PowerShell ejecuta valor."
+          "description": "Intérprete con el que el motor ejecuta valor en un proceso hijo."
         }
       }
     },
     "objetivo_defender_preferencia": {
+      "x-estado": "provisional",
       "x-regla": "R-DEF-OBJETIVO",
       "$comment": "Preferencia de Set-MpPreference.",
       "description": "Preferencia de Set-MpPreference.",
@@ -2845,6 +2667,7 @@
       }
     },
     "objetivo_defender_exclusion": {
+      "x-estado": "provisional",
       "x-regla": "R-DEF-OBJETIVO",
       "$comment": "Exclusión de Defender por clase y elemento.",
       "description": "Exclusión de Defender por clase y elemento.",
@@ -2872,6 +2695,7 @@
       }
     },
     "objetivo_energia_indice": {
+      "x-estado": "provisional",
       "x-regla": "R-PWR-OBJETIVO",
       "$comment": "Índice de una configuración de energía en un esquema y tipo de corriente.",
       "description": "Índice de una configuración de energía en un esquema y tipo de corriente.",
@@ -2914,6 +2738,7 @@
       }
     },
     "objetivo_energia_esquema": {
+      "x-estado": "provisional",
       "x-regla": "R-PWR-OBJETIVO",
       "$comment": "Esquema de energía a activar.",
       "description": "Esquema de energía a activar.",

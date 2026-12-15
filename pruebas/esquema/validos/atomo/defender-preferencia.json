@@ -1,38 +1,22 @@
 {
   "accion": "establecer_preferencia",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "motivo": "atomo.def-fb842065cb20d575.riesgo",
-      "nivel": "alto"
-    }
+    "riesgo": "alto"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "def-fb842065cb20d575",
+  "id": "def-5ae30aae7da243a0",
   "objetivo": {
     "preferencia": "MAPSReporting"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "plugins/defender.json",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -65,9 +49,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,11 +66,6 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.def-fb842065cb20d575.descripcion",
-    "titulo": "atomo.def-fb842065cb20d575.titulo"
-  },
   "tipo": "defender",
-  "tipo_dato": "entero",
   "valor": 0
 }

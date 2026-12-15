@@ -1,37 +1,22 @@
 {
   "accion": "quitar",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "cap-1ed5ed6e1234d5e1",
   "objetivo": {
     "nombre": "App.StepsRecorder~~~~0.0.1.0"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -66,8 +51,11 @@
         "nivel": "inferido",
         "referencia": "sophia:src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:5000"
       },
-      "maximo": null,
-      "minimo": 17763
+      "rangos": [
+        {
+          "minimo": 17763
+        }
+      ]
     },
     "ediciones": {
       "evidencia": {
@@ -83,10 +71,6 @@
     "estrategia": "restaurar_estado_previo",
     "motivo": "depende_del_entorno",
     "reversibilidad": "desconocida"
-  },
-  "textos": {
-    "descripcion": "atomo.cap-1ed5ed6e1234d5e1.descripcion",
-    "titulo": "atomo.cap-1ed5ed6e1234d5e1.titulo"
   },
   "tipo": "capacidad"
 }

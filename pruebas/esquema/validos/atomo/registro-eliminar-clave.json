@@ -1,27 +1,12 @@
 {
   "accion": "eliminar_clave",
   "alcance": "sistema",
-  "alcance_regla": "ALC-REG-MAQUINA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "reiniciar_explorer",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "reg-399b919d9091d0e4",
   "objetivo": {
@@ -29,11 +14,11 @@
     "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
     "vista": "nativa"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "Optimizer/OptimizeHelper.cs",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -66,9 +51,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,10 +67,6 @@
     "estrategia": "restaurar_estado_previo",
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
-  },
-  "textos": {
-    "descripcion": "atomo.reg-399b919d9091d0e4.descripcion",
-    "titulo": "atomo.reg-399b919d9091d0e4.titulo"
   },
   "tipo": "registro"
 }

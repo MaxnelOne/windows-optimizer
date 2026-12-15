@@ -1,38 +1,23 @@
 {
   "accion": "desinstalar",
   "alcance": "usuario",
-  "alcance_regla": "ALC-APPX-USUARIO",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "apx-b3ba00f9595ae829",
   "objetivo": {
     "ambito": "usuario",
     "nombre": "Microsoft.BingNews"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "Appslist.txt",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -65,9 +50,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -83,10 +66,6 @@
     "estrategia": "ninguna",
     "motivo": "depende_del_entorno",
     "reversibilidad": "desconocida"
-  },
-  "textos": {
-    "descripcion": "atomo.apx-b3ba00f9595ae829.descripcion",
-    "titulo": "atomo.apx-b3ba00f9595ae829.titulo"
   },
   "tipo": "appx"
 }

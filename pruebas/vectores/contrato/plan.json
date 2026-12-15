@@ -1,0 +1,795 @@
+{
+  "adr": "0011",
+  "agrupacion": {
+    "caracteristicas": [
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "nieta"
+        ],
+        "id": "a.dependiente",
+        "recomendacion": "opcional",
+        "tema": "segundo"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "suelto"
+        ],
+        "id": "b.suelto",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "x0"
+        ],
+        "id": "c.x0",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "x1"
+        ],
+        "id": "d.x1",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "enterprise",
+          "x0"
+        ],
+        "id": "e.todos",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "enterprise",
+          "x1"
+        ],
+        "id": "f.compatibles",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "x1",
+          "suelto"
+        ],
+        "id": "g.lista",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "suelto",
+          "x1"
+        ],
+        "id": "h.lista-al-reves",
+        "recomendacion": "opcional",
+        "tema": "primero"
+      }
+    ],
+    "temas": [
+      {
+        "id": "segundo",
+        "orden": 20
+      },
+      {
+        "id": "primero",
+        "orden": 10
+      }
+    ]
+  },
+  "atomos": {
+    "base": {
+      "accion": "crear_clave",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c7474aa28e7e9940",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "SOFTWARE\\Plan\\Base",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro"
+    },
+    "enterprise": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-403e5faa3a22367b",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "ent",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "Enterprise"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "hija": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-329c5b62e9b6913a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "hija",
+        "ruta": "SOFTWARE\\Plan\\Base",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "reg-c7474aa28e7e9940"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "nieta": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-6c490f6896676eb9",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "nieta",
+        "ruta": "SOFTWARE\\Plan\\Base",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "reg-329c5b62e9b6913a"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "suelto": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-a0674dd4ad30bf7a",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "suelto",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "x0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5707b85b2449a2fe",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "x",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-95169379be6563fd"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "x1": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-95169379be6563fd",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "x",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-5707b85b2449a2fe"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    }
+  },
+  "casos": [
+    {
+      "caso": "arrastra-dependencias-en-orden",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [
+          "base",
+          "hija"
+        ],
+        "orden": [
+          "base",
+          "hija",
+          "nieta"
+        ]
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "a.dependiente"
+      ]
+    },
+    {
+      "caso": "desempata-por-tema-y-caracteristica",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [
+          "base",
+          "hija"
+        ],
+        "orden": [
+          "suelto",
+          "x0",
+          "base",
+          "hija",
+          "nieta"
+        ]
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "a.dependiente",
+        "b.suelto",
+        "c.x0"
+      ]
+    },
+    {
+      "caso": "desempata-por-posicion-en-la-caracteristica",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "x1",
+          "suelto"
+        ]
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "g.lista"
+      ]
+    },
+    {
+      "caso": "la-posicion-manda-sobre-el-id",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "suelto",
+          "x1"
+        ]
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "h.lista-al-reves"
+      ]
+    },
+    {
+      "caso": "conflicto-impide-confirmar",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "conflictos": [
+          [
+            "x0",
+            "x1"
+          ]
+        ]
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "c.x0",
+        "d.x1"
+      ]
+    },
+    {
+      "caso": "todos-o-ninguno-no-entra",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": []
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "e.todos"
+      ]
+    },
+    {
+      "caso": "los-compatibles-entra-en-parte",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "x1"
+        ]
+      },
+      "hallazgo": "H-11",
+      "seleccion": [
+        "f.compatibles"
+      ]
+    },
+    {
+      "caso": "un-fallo-corta-solo-a-sus-dependientes",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [
+          "base",
+          "hija"
+        ],
+        "orden": [
+          "suelto",
+          "base",
+          "hija",
+          "nieta"
+        ],
+        "resultados": {
+          "base": "fallido",
+          "hija": "omitido",
+          "nieta": "omitido",
+          "suelto": "aplicado"
+        }
+      },
+      "hallazgo": "H-11",
+      "resultados": {
+        "base": "fallido"
+      },
+      "seleccion": [
+        "a.dependiente",
+        "b.suelto"
+      ]
+    },
+    {
+      "caso": "dependencia-ya-aplicada-alcanza",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_tipos": [
+          "registro",
+          "servicio",
+          "archivo",
+          "capacidad",
+          "comando"
+        ],
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [
+          "base",
+          "hija"
+        ],
+        "orden": [
+          "base",
+          "hija",
+          "nieta"
+        ],
+        "resultados": {
+          "base": "ya_estaba_aplicado",
+          "hija": "aplicado",
+          "nieta": "aplicado"
+        }
+      },
+      "hallazgo": "H-11",
+      "resultados": {
+        "base": "ya_estaba_aplicado"
+      },
+      "seleccion": [
+        "a.dependiente"
+      ]
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "plan",
+  "version_esquema": "1.0.0"
+}

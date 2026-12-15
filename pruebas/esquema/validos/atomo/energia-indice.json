@@ -1,40 +1,25 @@
 {
   "accion": "establecer_indice",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
+    "riesgo": "bajo"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "pwr-3faea1a2546eba58",
+  "id": "pwr-b4fd3ab30bcc900f",
   "objetivo": {
     "configuracion": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
     "corriente": "ca",
     "esquema": "activo",
     "subgrupo": "2a737441-1930-4402-8d77-b2bebba308a3"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "package/Executables/AtlasModules/Scripts/power.ps1",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -69,9 +54,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -88,11 +71,6 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.pwr-3faea1a2546eba58.descripcion",
-    "titulo": "atomo.pwr-3faea1a2546eba58.titulo"
-  },
   "tipo": "energia",
-  "tipo_dato": "entero",
   "valor": 0
 }

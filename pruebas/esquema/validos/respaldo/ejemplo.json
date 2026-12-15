@@ -1,36 +1,48 @@
 {
   "catalogo": {
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version_catalogo": "0.1.0",
     "version_esquema": "1.0.0"
   },
   "creado_utc": "2026-12-14T20:00:00Z",
   "entorno": {
+    "administracion": {
+      "dominio": false,
+      "mdm": false
+    },
     "arquitectura": "x64",
     "build": 26100,
     "edition_id": "Professional",
     "familia": "Pro",
+    "instalacion": "Client",
     "ubr": 2605
   },
   "entradas": [
     {
       "accion": "establecer_valor",
       "estado_previo": {
-        "existia": true,
+        "clave_existia": true,
         "tipo_dato": "REG_DWORD",
-        "valor": 1
+        "valor": 1,
+        "valor_existia": true
       },
+      "estrategia": "restaurar_estado_previo",
       "id_atomo": "reg-7b16d9901565d668",
       "momento_utc": "2026-12-14T20:00:01Z",
       "objetivo_resuelto": {
         "colmena": "HKU",
+        "destino": "usuario",
         "nombre": "Enabled",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
         "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
         "vista": "nativa"
       },
+      "requiere": "nada",
       "resultado": "aplicado",
       "secuencia": 1,
-      "tipo": "registro"
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
     },
     {
       "accion": "eliminar_clave",
@@ -45,15 +57,18 @@
             }
           ]
         },
-        "existia": true
+        "clave_existia": true
       },
+      "estrategia": "restaurar_estado_previo",
       "id_atomo": "reg-399b919d9091d0e4",
       "momento_utc": "2026-12-14T20:00:02Z",
       "objetivo_resuelto": {
         "colmena": "HKLM",
+        "destino": "maquina",
         "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A}",
         "vista": "nativa"
       },
+      "requiere": "reiniciar_explorer",
       "resultado": "aplicado",
       "secuencia": 2,
       "tipo": "registro"
@@ -65,20 +80,46 @@
         "existia": true,
         "inicio": "automatico"
       },
-      "id_atomo": "svc-72ff70cfc0a85a15",
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "svc-b9ba1cb67d9fceb9",
       "momento_utc": "2026-12-14T20:00:03Z",
       "objetivo_resuelto": {
         "nombre": "DiagTrack",
         "por_usuario": false
       },
+      "requiere": "nada",
       "resultado": "aplicado",
-      "reversion": {
-        "implementacion": "csharp",
-        "momento_utc": "2026-12-15T10:00:00Z",
-        "resultado": "revertido"
-      },
+      "reversiones": [
+        {
+          "error": {
+            "codigo": "ACCESO_DENEGADO",
+            "mensaje": "Servicio protegido."
+          },
+          "momento_utc": "2026-12-15T09:59:00Z",
+          "motor": {
+            "implementacion": "csharp",
+            "version": "0.1.0"
+          },
+          "proceso": {
+            "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+          },
+          "resultado": "fallido"
+        },
+        {
+          "momento_utc": "2026-12-15T10:00:00Z",
+          "motor": {
+            "implementacion": "csharp",
+            "version": "0.1.0"
+          },
+          "proceso": {
+            "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+          },
+          "resultado": "revertido"
+        }
+      ],
       "secuencia": 3,
-      "tipo": "servicio"
+      "tipo": "servicio",
+      "valor": "deshabilitado"
     },
     {
       "accion": "renombrar",
@@ -90,30 +131,36 @@
         "existia": true,
         "nombre_anterior": "CompatTelRunner.exe"
       },
-      "id_atomo": "fil-0095d642c420b030",
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "fil-d8b1064f07c8158d",
       "momento_utc": "2026-12-14T20:00:04Z",
       "objetivo_resuelto": {
         "ruta": "C:\\Windows\\System32\\CompatTelRunner.exe"
       },
+      "requiere": "nada",
       "resultado": "fallido",
       "secuencia": 4,
-      "tipo": "archivo"
+      "tipo": "archivo",
+      "valor": "CompatTelRunner.exe.bak"
     },
     {
       "accion": "ejecutar",
       "codigo_reversion": {
-        "codigo": "Set-ItemProperty -Path 'HKCU:\\Control Panel\\Desktop' -Name MenuShowDelay -Value '400'",
+        "codigo": "Set-WinCultureFromLanguageListOptOut -OptOut $false",
         "interprete": "powershell"
       },
       "estado_previo": {},
-      "id_atomo": "cmd-f3452364db9a4db1",
+      "estrategia": "codigo",
+      "id_atomo": "cmd-655ff1f14454d45c",
       "momento_utc": "2026-12-14T20:00:05Z",
       "objetivo_resuelto": {
         "interprete": "powershell"
       },
+      "requiere": "nada",
       "resultado": "aplicado",
       "secuencia": 5,
-      "tipo": "comando"
+      "tipo": "comando",
+      "valor": "Set-WinCultureFromLanguageListOptOut -OptOut $true"
     },
     {
       "accion": "establecer_indice",
@@ -121,7 +168,8 @@
         "esquema": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
         "valor": 1
       },
-      "id_atomo": "pwr-3faea1a2546eba58",
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "pwr-b4fd3ab30bcc900f",
       "momento_utc": "2026-12-14T20:00:06Z",
       "objetivo_resuelto": {
         "configuracion": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
@@ -129,9 +177,11 @@
         "esquema": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
         "subgrupo": "2a737441-1930-4402-8d77-b2bebba308a3"
       },
-      "resultado": "pendiente",
+      "requiere": "nada",
+      "resultado": "aplicado",
       "secuencia": 6,
-      "tipo": "energia"
+      "tipo": "energia",
+      "valor": 0
     }
   ],
   "estado": "completo",
@@ -142,7 +192,6 @@
     "version": "0.1.0"
   },
   "proceso": {
-    "elevado": true,
     "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
   },
   "usuario_destino": {

@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/textos.schema.json",
   "x-version": "1.0.0",
+  "x-estado": "candidato",
   "x-regla": "R-I18N-ESTRUCTURA",
   "$comment": "Archivo de traducciones de un idioma.",
   "title": "Textos",
@@ -125,7 +126,7 @@
     "texto": {
       "x-regla": "R-I18N-TEXTO",
       "$comment": "Texto: cadena no vacía, u objeto con la variable que decide el plural y sus formas CLDR (other obligatoria).",
-      "description": "Una cadena, o formas plurales {variable, formas{zero,one,two,few,many,other}}. Los marcadores son {nombre}; nunca se arma una frase concatenando textos.",
+      "description": "Una cadena, o formas plurales {variable, formas{zero,one,two,few,many,other}}. Los marcadores son {nombre}; una llave literal se escribe duplicada: {{ o }} (R-I18N-MARCADOR). Nunca se arma una frase concatenando textos.",
       "type": [
         "string",
         "object"

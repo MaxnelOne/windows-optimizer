@@ -37,7 +37,7 @@
       "parche": [
         {
           "op": "replace",
-          "path": "/textos/atomo.cmd-f3452364db9a4db1.titulo/formas",
+          "path": "/textos/atomo.cmd-655ff1f14454d45c.titulo/formas",
           "value": {
             "one": "x"
           }
@@ -55,6 +55,75 @@
           "op": "add",
           "path": "/textos/atomo.tsk-0000000000000000.titulo",
           "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "validos/textos/es-catalogo.json",
+      "caso": "clave-con-mayusculas",
+      "espera": [
+        "R-TXT-CLAVE",
+        "R-I18N-ESPACIO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/textos/Titulo Suelto",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "validos/textos/es-catalogo.json",
+      "caso": "marcador-sin-cerrar",
+      "espera": [
+        "R-I18N-MARCADOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/textos/atomo.tsk-31ab8f1c2998409c.titulo",
+          "value": "Quita {n tareas"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/i18n/es/error.json",
+      "caso": "codigo-de-error-sin-texto",
+      "espera": [
+        "R-I18N-LISTAS"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/textos/error.protegido"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/i18n/es/error.json",
+      "caso": "texto-de-error-retirado",
+      "espera": [
+        "R-I18N-LISTAS"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/textos/error.requiere_elevacion",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/i18n/es/ui.json",
+      "caso": "motivo-de-filtro-sin-texto",
+      "espera": [
+        "R-I18N-LISTAS"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/textos/ui.filtro.irreversible"
         }
       ]
     }
