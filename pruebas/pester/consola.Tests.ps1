@@ -97,9 +97,9 @@ Describe 'Consola' {
         $x.efectos.directiva = @{ es_directiva = $true; pisable_por = @('mdm') }
         $c.PorId['reg-85dc7e1b8cc9d506'].accion = 'eliminar_clave'
         $s = New-SistemaPrueba (New-RegistroCatalogo); $s.Entorno.administracion.mdm = $true
-        $r = Invoke-Consola (@('Enter', 'ui.tecla.ocultas', 'Enter', 'ui.tecla.irreversibles') + @(Get-Marcar 'apariencia.oscuro-aplicaciones') + 'ui.tecla.irreversibles') $s $c
+        $r = Invoke-Consola (@('Enter', 'ui.tecla.ocultas', 'Enter', 'ui.tecla.avanzadas') + @(Get-Marcar 'apariencia.oscuro-aplicaciones') + 'ui.tecla.avanzadas') $s $c
         "$($r.app.Motivos[$x.id]) $($r.app.Eleccion.Count)" | Should BeExactly 'IRREVERSIBLE 0' # al ocultarla se desmarca
-        foreach ($k in 'ui.pie.mostrar_irreversibles', 'ui.pie.ocultar_irreversibles', 'ui.filtro.motor', 'ui.alerta.irreversible', 'ui.opcion.irreversible', 'ui.opcion.pisable', 'ui.riesgo.alto') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        foreach ($k in 'ui.pie.avanzadas_si', 'ui.pie.avanzadas_no', 'ui.filtro.motor', 'ui.alerta.irreversible', 'ui.opcion.irreversible', 'ui.opcion.pisable', 'ui.riesgo.alto') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         Get-Suelto $r.texto | Should BeExactly ''
     }
     It 'cada código de error, aviso y bloqueo se muestra completo' {
@@ -141,7 +141,7 @@ Describe 'Lista' {
     $detalle = @{}; foreach ($f in $filas) { if ($f.id) { $detalle[$f.id] = @(@{ t = "Detalle de $($f.id)"; s = 0 }) } }
     $vista = @{ Cabecera = @(@{ t = 'Arriba de todo' }); Filas = $filas; Detalle = $detalle; Pie = @(New-Pie 'ui.pie.mover'); Acciones = @{ 'ui.tecla.aplicar' = 'aplicar' } }
     function Invoke-Pasos($Teclas, $Estado = (New-Estado), [int]$Alto = 6, $De = $vista) {
-        foreach ($t in $Teclas) { $k = @{ nombre = $t; letra = '' }; if ($t.Length -eq 1) { $k = @{ nombre = 'Letra'; letra = $t } }; $Estado = Get-Paso $app $Estado $k $De $De.Filas $Alto }
+        foreach ($t in $Teclas) { $k = @{ nombre = $t; letra = '' }; if ($t.Length -eq 1) { $k = @{ nombre = 'Letra'; letra = $t } }; $Estado = Get-Paso $app $Estado $k $De (Get-Lista $De $Estado 80) $Alto }
         $Estado
     }
     It 'arriba y abajo pasan de fila en fila, saltan los encabezados y se frenan en los bordes' {
@@ -166,7 +166,7 @@ Describe 'Lista' {
         foreach ($alto in 1, 2, 3, 6, 13, 14, 30) {
             $e = New-Estado
             foreach ($t in @('Abajo') * 12 + @('Arriba') * 12 + 'Fin', 'RePag', 'AvPag', 'Inicio') {
-                $e = Invoke-Pasos $t $e $alto; $f = Get-FilaDe $filas $e.Cursor
+                $e = Invoke-Pasos $t $e $alto; $f = (Get-Lista $vista $e 80).Indice[$e.Cursor]
                 if ($f -lt $e.Tope -or $f -ge $e.Tope + $alto -or $e.Tope -lt 0 -or ($filas.Count -ge $alto -and $e.Tope + $alto -gt $filas.Count)) { throw "alto $alto, tecla $($t): fila $f, tope $($e.Tope)" }
             }
             if ($alto -gt 1) { $e.Tope | Should Be 0 } # al volver arriba se ve el primer encabezado
@@ -189,13 +189,14 @@ Describe 'Lista' {
         (Get-Cuadro $app $v (New-Estado) 80 24).Lineas.Count | Should Be 24
     }
     It 'cada cuadro ocupa justo la ventana, en cualquier tamaño' {
-        $r = New-SistemaPrueba (New-RegistroCatalogo); $a = New-App $catalogo $r (Open-Sesion $r) @{}; $v = New-VistaPrincipal $a; $n = 0
-        foreach ($ancho in 10, 59, 60, 61, 79, 119) { foreach ($alto in 3, 19, 20, 25, 30, 60) { foreach ($cursor in $orden[0], $orden[-1]) {
-                    $e = New-Estado $orden; $e.Cursor = $cursor; $e.Avisos = @(@{ clave = 'ui.aviso.tecla'; datos = @{} }); $c = Get-Cuadro $a $v $e $ancho $alto; $n++
+        $r = New-SistemaPrueba (New-RegistroCatalogo); $a = New-App $catalogo $r (Open-Sesion $r) @{}; $v = New-VistaPrincipal $a; $n = 0; $abiertos = @($v.Filas | Where-Object { $_.partes } | ForEach-Object { $_.id })
+        $l = Get-Lista $v @{ Abiertos = $abiertos } 80; $puntas = @($l.Elegibles[0], $l.Elegibles[-1] | ForEach-Object { $l.Filas[$_].id }) + $abiertos[0]
+        foreach ($ancho in 10, 59, 60, 61, 79, 119) { foreach ($alto in 3, 19, 20, 25, 30, 60) { foreach ($cursor in $puntas) {
+                    $e = New-Estado $orden; $e.Abiertos = $abiertos; $e.Cursor = $cursor; $e.Avisos = @(@{ clave = 'ui.aviso.tecla'; datos = @{} }); $c = Get-Cuadro $a $v $e $ancho $alto; $n++
                     $largos = @($c.Lineas | Where-Object { ([string]$_.t).Length -gt $ancho }).Count; $con = @($c.Lineas | Where-Object { $_.i }).Count; $chica = $ancho -lt 60 -or $alto -lt 20
                     "$ancho x $($alto): $($c.Lineas.Count) $largos $con $($c.Chica)" | Should BeExactly "$ancho x $($alto): $alto 0 $(if ($chica) { 0 } else { 1 }) $chica"
                 } } }
-        $n | Should Be 72
+        $n | Should Be 108
     }
     It 'un título largo se corta con … en la fila y sale completo en el detalle' {
         $largo = 'palabra ' * 20 + 'fin'; $v = $vista.Clone(); $v.Filas = @(@{ id = 'x'; titulo = $largo; estado = 'estado'; alerta = 'ojo' }); $v.Detalle = @{ x = @(@{ t = $largo; s = 0 }) }
@@ -223,6 +224,64 @@ Describe 'Lista' {
     It 'un dato con caracteres de control no llega a la consola' {
         $v = "a$([char]27)[2Jb`r`nc$([char]0x9B)d"
         (New-Linea $app 'ui.formato.elemento' @{ titulo = $v }).t -match '[\x00-\x1f\x7f-\x9f]' | Should Be $false
+    }
+}
+
+Describe 'Grupos' {
+    $c = New-CatalogoGrupos; $s = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s.Registro.Sembrar("HKU\$Sid\Software")
+    $app = New-App $c $s (Open-Sesion $s) @{}; $v = New-VistaPrincipal $app
+    function Invoke-Pasos($Teclas, $Estado = (New-Estado), $A = $app, $De = $v) { foreach ($t in $Teclas) { $Estado = Get-Paso $A $Estado @{ nombre = $t; letra = '' } $De (Get-Lista $De $Estado 80) 10 }; $Estado }
+    function Get-Filas($Estado, $A = $app, $De = $v) { @((Get-Cuadro $A $De $Estado 110 40).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '\[(x|-| )\]' }) }
+    It 'empiezan plegados; derecha despliega, izquierda vuelve al grupo y pliega' {
+        @(Get-Filas (New-Estado)).Count | Should Be 4
+        $e = Invoke-Pasos 'Fin', 'Derecha'; "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 7'
+        $e = Invoke-Pasos 'Derecha', 'Abajo', 'Abajo' $e; $e.Cursor | Should BeExactly 'grupo:g2/g2.02'
+        $e = Invoke-Pasos 'Derecha', 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count)" | Should BeExactly 'grupo:g2 1'
+        $e = Invoke-Pasos 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count)" | Should BeExactly 'grupo:g2 0'
+        $e = Invoke-Pasos 'Inicio', 'Derecha', 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count) $($e.Avisos.Count)" | Should BeExactly 'opcion:suelta 0 0'
+    }
+    It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
+        $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
+        $g | Should Match '▼ \[-\] Grupo 2 +riesgo medio +1/3 marcadas, 0 aplicadas'
+        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[x\] Grupo 2 .*2/3 marcadas'
+        @(Get-Filas (New-Estado))[3] | Should Match '► \[ \] Grupo 2 .*0/3 marcadas'
+    }
+    It 'el grupo entero no elige entre las que se excluyen, y lo avisa con sus nombres' {
+        $e = Invoke-Pasos 'Fin', 'Espacio'
+        "$($e.Eleccion -join ' ') $($e.Avisos[0].clave) $($e.Avisos[0].datos.opciones)" | Should BeExactly 'g2.03 ui.aviso.elegir Opción g2.01 | Opción g2.02'
+        (Invoke-Pasos 'Espacio' $e).Eleccion.Count | Should Be 0
+    }
+    It 'una opción de un conjunto se ve marcada en los dos lugares y entra una sola vez en el plan' {
+        $e = Invoke-Pasos 'Abajo', 'Espacio', 'Derecha'; $f = @(Get-Filas $e)
+        $f[1] | Should Match '\[x\] Conjunto'; $f[2] | Should Match '\[x\] Opción g1.03'; $f[4] | Should Match '\[-\] Grupo 1'; $f[5] | Should Match '\[-\] Grupo 2'
+        @((Get-PlanDe $app $e.Eleccion).orden).Count | Should Be 2
+    }
+    It 'dice cuántas partes están ocultas, en el tema y en el grupo' {
+        $t = (Get-Cuadro $app $v (Invoke-Pasos 'Fin') 110 40).Lineas.t -join "`n"
+        $t.Contains('Tema (ocultas: 2)') | Should Be $true; $t.Contains('Hay 1 parte oculta porque no se puede deshacer. Con V la ves.') | Should Be $true
+    }
+    It 'con las opciones avanzadas aparece lo irreversible, y al apagarlas se desmarca y se dice' {
+        $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
+        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'grupo:g1' $c) + 'ui.tecla.avanzadas') $s1 $c
+        $r.app.Eleccion -join ' ' | Should BeExactly 'g1.03'
+        foreach ($k in 'ui.aviso.avanzadas_si', 'ui.aviso.avanzadas_no', 'ui.aviso.avanzadas_desmarcadas') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        (Get-Suelto $r.texto) -replace '[|\s]', '' | Should BeExactly ''
+    }
+    It 'lo irreversible aplicado se ve en el resultado y en los respaldos con las opciones avanzadas apagadas' {
+        $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
+        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'g1.04' $c) + $aplicar + 'ui.tecla.avanzadas' + @(Get-Marcar 'suelta' $c) + $aplicar) $s1 $c
+        Test-Muestra $r.texto 'ui.resultado.irreversible' | Should Be $true
+        # Un programa nuevo arranca con el interruptor apagado
+        $r = Invoke-Consola @('ui.tecla.revertir', 'Esc') $s1 $c
+        "$([bool]$r.app.Opciones.mostrar_irreversibles) $(Test-Muestra $r.texto 'ui.respaldo.solo_irreversible')" | Should BeExactly 'False True'
+        Get-Suelto $r.texto | Should BeExactly ''
+    }
+    It 'la confirmación va agrupada, se desplaza entera y no pierde ningún riesgo' {
+        $g = New-CatalogoGrupos 12 5; $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
+        $p = New-PantallaPrueba (@(1..12 | ForEach-Object { Get-Marcar "grupo:g$_" $g }) + 'a' + @('AvPag') * 40 + 'Esc' + 'Esc') $g.Textos 100 30
+        [void](Start-Consola (New-App $g $s1 (Open-Sesion $s1) $p)); $t = @($p.Cuadros | ForEach-Object { $_ }) -join "`n"
+        foreach ($n in 1..12) { "$n $($t.Contains("Grupo $n (2)")) $($t.Contains("riesgo de g$n"))" | Should BeExactly "$n True True" }
+        "$($t.Contains('12 cambios tienen algún riesgo')) $($s1.Registro.Escrituras)" | Should BeExactly 'True 0'
     }
 }
 

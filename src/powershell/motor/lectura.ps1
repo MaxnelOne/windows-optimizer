@@ -33,7 +33,7 @@ function ConvertTo-Visible($Crudo) {
 
 # La de Windows. Se conecta la primera vez que hace falta, y otra vez si se cortó
 function New-LecturaWindows {
-    $h = @{ clases = @{}; colmenas = $script:ColmenaWmi; metodos = $script:MetodoWmi }
+    $h = @{ clases = @{}; pedidos = @{}; espera = (New-Object System.Management.InvokeMethodOptions $null, ([TimeSpan]::FromSeconds(10))); colmenas = $script:ColmenaWmi; metodos = $script:MetodoWmi }
     $llamar = {
         param($objetivo, $metodo, $ruta, $nombre)
         $bits = 64; if ($objetivo.vista -ceq '32') { $bits = 32 }
@@ -45,12 +45,13 @@ function New-LecturaWindows {
                     $s = New-Object System.Management.ManagementScope '\\.\root\default', $o; $s.Connect()
                     $h.clases[$bits] = New-Object System.Management.ManagementClass $s, (New-Object System.Management.ManagementPath 'StdRegProv'), $null
                 }
-                $p = $h.clases[$bits].GetMethodParameters($metodo)
+                # Pedir los parámetros cuesta tanto como la llamada: se piden una vez y se vuelven a llenar enteros
+                $p = $h.pedidos["$metodo $bits"]; if (-not $p) { $p = $h.clases[$bits].GetMethodParameters($metodo); $h.pedidos["$metodo $bits"] = $p }
                 $p['hDefKey'] = [uint32]$h.colmenas[$objetivo.colmena]; $p['sSubKeyName'] = $ruta
                 if ($null -ne $nombre) { $p['sValueName'] = $nombre }
-                return $h.clases[$bits].InvokeMethod($metodo, $p, (New-Object System.Management.InvokeMethodOptions $null, ([TimeSpan]::FromSeconds(10))))
+                return $h.clases[$bits].InvokeMethod($metodo, $p, $h.espera)
             }
-            catch { $h.clases.Remove($bits); if ($intento) { throw } }
+            catch { $h.clases.Remove($bits); $h.pedidos.Clear(); if ($intento) { throw } }
         }
     }.GetNewClosure()
     @{ Valores = {

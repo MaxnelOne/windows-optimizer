@@ -19,7 +19,7 @@ function New-Pantalla {
     # Ctrl+C vale como Esc: si cortara el programa, podría quedar un cambio sin anotar
     $traducir = {
         param($t)
-        $n = @{ UpArrow = 'Arriba'; DownArrow = 'Abajo'; PageUp = 'RePag'; PageDown = 'AvPag'; Home = 'Inicio'; End = 'Fin'; Spacebar = 'Espacio'; Enter = 'Enter'; Escape = 'Esc' }["$($t.Key)"]
+        $n = @{ UpArrow = 'Arriba'; DownArrow = 'Abajo'; RightArrow = 'Derecha'; LeftArrow = 'Izquierda'; PageUp = 'RePag'; PageDown = 'AvPag'; Home = 'Inicio'; End = 'Fin'; Spacebar = 'Espacio'; Enter = 'Enter'; Escape = 'Esc' }["$($t.Key)"]
         $ctrl = [bool]($t.Modifiers -band [ConsoleModifiers]::Control)
         if ($t.Key -eq 'C' -and $ctrl) { $n = 'Esc' }
         if ($n) { return @{ nombre = $n; letra = '' } }

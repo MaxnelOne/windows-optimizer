@@ -132,7 +132,7 @@ Describe 'Revisión T-010, parte 2' {
         $t = $p.Cuadros[0] -join "`n"
         foreach ($a in $con) { foreach ($k in 'riesgo', 'advertencia') { $c = "atomo.$($a.id).$k"; if ($catalogo.Textos.ContainsKey($c)) { "$c $($t.Contains($catalogo.Textos[$c]))" | Should BeExactly "$c True" } } }
         # En la ventana más chica, con todo marcado, se llega al final y la pregunta sigue a la vista
-        $p = New-PantallaPrueba @('Fin', 'Esc') $catalogo.Textos 60 20; $app.Pantalla = $p; $app.Eleccion = @(); foreach ($x in $orden) { $app.Eleccion = (Switch-Eleccion $app $app.Eleccion $x).Eleccion }; Show-Plan $app
+        $p = New-PantallaPrueba @('Fin', 'Esc') $catalogo.Textos 60 20; $app.Pantalla = $p; $app.Eleccion = @(); foreach ($x in $orden) { $app.Eleccion = (Switch-Eleccion $app $app.Eleccion 'opcion' $x).Eleccion }; Show-Plan $app
         $pregunta = (Get-Texto $catalogo.Textos 'ui.pie.cancelar')
         foreach ($c in $p.Cuadros) { "$($c.Count) $(($c -join "`n").Contains($pregunta))" | Should BeExactly '20 True' }
         $p.Cuadros[0] -join "`n" -ceq ($p.Cuadros[1] -join "`n") | Should Be $false

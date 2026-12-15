@@ -3,16 +3,20 @@
 # tecla y Get-Cuadro cómo se ve, las dos sin tocar la consola; Show-Vista las une con la pantalla.
 #
 # Vista   Cabecera    líneas fijas de arriba
-#         Filas       una lista: @{ titulo } es un encabezado; con id, también alerta, estado y color
-#         Detalle     id -> líneas del panel de la fila del cursor
+#         Filas       una lista: @{ titulo } es un encabezado; con id, también alerta, estado y color. Con partes (más
+#                     filas, cada una con padre) se despliega. opcion: el id que se marca, si no es el de la fila
+#         Arbol       si hay grupos, el de arbol.ps1. Una fila con nodo se marca según sus partes
+#         Detalle     id -> líneas del panel de la fila del cursor. Las que faltan las da DetalleDe {param($App, $Fila)}
 #         Lineas      en lugar de Filas, una página de texto que se desplaza
 #         Acciones    clave ui.tecla.* -> acción. Enter: la acción de esa tecla, si tiene
 #         Pie         @{ clave; datos }, una por tecla
-#         Marcar      {param($App, $Eleccion, $Id)} -> @{ Eleccion; Avisos }. Sin él se marca sin más
+#         Marcar      {param($App, $Eleccion, $Fila)} -> @{ Eleccion; Avisos }. Sin él se marca sin más
 #         Todos       si se puede marcar todo junto
-# Estado  Cursor (id de la fila), Tope (primera línea a la vista), Eleccion (ids marcados), Avisos, Accion
+#         Lista       lo último que devolvió Get-Lista
+# Estado  Cursor (id de la fila), Tope (primera línea a la vista), Eleccion (ids marcados), Abiertos (ids de las filas
+#         desplegadas), Avisos, Accion
 # Línea   @{ t = texto; c = color; s = sangría }
-# Tecla   @{ nombre; letra }: Arriba, Abajo, RePag, AvPag, Inicio, Fin, Espacio, Enter, Esc, Letra u Otra
+# Tecla   @{ nombre; letra }: Arriba, Abajo, Derecha, Izquierda, RePag, AvPag, Inicio, Fin, Espacio, Enter, Esc, Letra u Otra
 
 $script:AnchoMinimo = 60
 $script:AltoMinimo = 20
@@ -21,7 +25,7 @@ $script:AltoMinimo = 20
 function New-Linea($App, [string]$Clave, $Datos = @{}, [string]$Color, [int]$Sangria = 0) {
     @{ t = ((Get-Texto $App.Catalogo.Textos $Clave $Datos) -replace '[\x00-\x1f\x7f-\x9f]', ' '); c = $Color; s = $Sangria }
 }
-function New-Estado($Eleccion = @()) { @{ Cursor = $null; Tope = 0; Eleccion = @($Eleccion); Avisos = @(); Accion = '' } }
+function New-Estado($Eleccion = @()) { @{ Cursor = $null; Tope = 0; Eleccion = @($Eleccion); Abiertos = @(); Avisos = @(); Accion = '' } }
 
 # Corta en renglones por palabras. Una palabra más larga que el renglón (una ruta) se parte
 function Split-Linea([string]$Texto, [int]$Ancho) {
@@ -41,57 +45,89 @@ function Get-Recortado([string]$Texto, [int]$Ancho, [string]$Recorte) {
 }
 
 # ---------- qué cambia con una tecla ----------
-# Posiciones de las filas en las que se puede parar el cursor
-function Get-Elegibles($Filas) { for ($i = 0; $i -lt $Filas.Count; $i++) { if ($Filas[$i].id) { $i } } }
-function Get-FilaDe($Filas, $Id) { for ($i = 0; $i -lt $Filas.Count; $i++) { if ($Filas[$i].id -and $Filas[$i].id -ceq $Id) { return $i } }; -1 }
+# Lo que se ve de una vista: @{ Filas; Elegibles; Indice; titulo, alerta y estado: el más largo }. Queda guardado en la
+# vista, porque con cientos de filas rehacerlo en cada tecla se nota
+function Get-Lista($Vista, $Estado, [int]$Ancho) {
+    $de = $Vista.Filas; $clave = ''; if ($Vista.Lineas) { $de = $Vista.Lineas; $clave = "$Ancho" } elseif ($Vista.Arbol) { $clave = [string]::Join("`n", [string[]]@($Estado.Abiertos)) }
+    $l = $Vista.Lista; if ($l -and $l.Clave -ceq $clave -and [object]::ReferenceEquals($l.De, $de)) { return $l }
+    $filas = New-Object Collections.ArrayList; $hay = New-Object Collections.ArrayList; $indice = @{}
+    $l = @{ De = $de; Clave = $clave; Filas = $filas; Elegibles = $hay; Indice = $indice; titulo = 0; alerta = 0; estado = 0 }
+    if ($Vista.Lineas) { foreach ($x in Split-Lineas $de $Ancho) { [void]$filas.Add($x) }; $Vista.Lista = $l; return $l }
+    foreach ($f in $de) {
+        $todas = @($f); if ($f.partes -and $Estado.Abiertos -ccontains $f.id) { $todas += $f.partes }
+        foreach ($x in $todas) { if ($x.id) { $indice[$x.id] = $filas.Count; [void]$hay.Add($filas.Count) }; [void]$filas.Add($x) }
+    }
+    foreach ($x in $filas) {
+        if (-not $x.id) { continue }
+        $n = $x.titulo.Length; if ($x.padre) { $n += 2 }; if ($n -gt $l.titulo) { $l.titulo = $n }
+        if ($x.alerta -and $x.alerta.Length -gt $l.alerta) { $l.alerta = $x.alerta.Length }
+        if ($x.estado -and $x.estado.Length -gt $l.estado) { $l.estado = $x.estado.Length }
+    }
+    $Vista.Lista = $l; $l
+}
 
 # El cursor en una fila que existe y a la vista, con su encabezado si entra
-function Get-Encuadre($Estado, $Filas, [int]$Alto) {
-    $e = $Estado.Clone(); $f = Get-FilaDe $Filas $e.Cursor
-    $primero = @(Get-Elegibles $Filas | Select-Object -First 1)
-    if ($f -lt 0 -and $primero.Count) { $f = $primero[0]; $e.Cursor = $Filas[$f].id }
+function Get-Encuadre($Estado, $Lista, [int]$Alto) {
+    $e = $Estado.Clone(); $filas = $Lista.Filas; $f = -1; if ($e.Cursor -and $Lista.Indice.ContainsKey($e.Cursor)) { $f = $Lista.Indice[$e.Cursor] }
+    # Si la parte ya no está, en su grupo
+    if ($f -lt 0 -and $e.Cursor) { $g = $e.Cursor.Split('/')[0]; if ($Lista.Indice.ContainsKey($g)) { $f = $Lista.Indice[$g]; $e.Cursor = $g } }
+    if ($f -lt 0 -and $Lista.Elegibles.Count) { $f = $Lista.Elegibles[0]; $e.Cursor = $filas[$f].id }
     if ($f -ge 0) {
-        $arriba = $f; while ($arriba -gt 0 -and -not $Filas[$arriba - 1].id -and $f - $arriba + 1 -lt $Alto) { $arriba-- }
+        $arriba = $f; while ($arriba -gt 0 -and -not $filas[$arriba - 1].id -and $f - $arriba + 1 -lt $Alto) { $arriba-- }
         if ($e.Tope -gt $arriba) { $e.Tope = $arriba }
         if ($e.Tope -lt $f - $Alto + 1) { $e.Tope = $f - $Alto + 1 }
     }
-    $e.Tope = [Math]::Max(0, [Math]::Min($e.Tope, $Filas.Count - $Alto))
+    $e.Tope = [Math]::Max(0, [Math]::Min($e.Tope, $filas.Count - $Alto))
     $e
 }
 
-# Estado + tecla -> estado nuevo. No toca nada más. Filas: las de la lista, o los renglones de la página
-function Get-Paso($App, $Estado, $Tecla, $Vista, $Filas, [int]$Alto) {
-    $e = Get-Encuadre $Estado $Filas $Alto; $e.Avisos = @(); $e.Accion = ''
-    $hay = @(Get-Elegibles $Filas); $n = $Tecla.nombre; $salto = [Math]::Max(1, $Alto - 1)
+# Estado + tecla -> estado nuevo. No toca nada más. Lista: la de Get-Lista
+function Get-Paso($App, $Estado, $Tecla, $Vista, $Lista, [int]$Alto) {
+    $e = Get-Encuadre $Estado $Lista $Alto; $e.Avisos = @(); $e.Accion = ''
+    $hay = $Lista.Elegibles; $n = $Tecla.nombre; $salto = [Math]::Max(1, $Alto - 1); $fila = $null; $f = -1
+    if ($hay.Count) { $f = $Lista.Indice[$e.Cursor]; $fila = $Lista.Filas[$f] }
     if ('Arriba', 'Abajo', 'RePag', 'AvPag', 'Inicio', 'Fin' -ccontains $n) {
-        if (-not $hay.Count) {
-            $e.Tope += @{ Arriba = -1; Abajo = 1; RePag = - $salto; AvPag = $salto; Inicio = - $Filas.Count; Fin = $Filas.Count }[$n]
-            return Get-Encuadre $e $Filas $Alto
+        if (-not $fila) {
+            $e.Tope += @{ Arriba = -1; Abajo = 1; RePag = - $salto; AvPag = $salto; Inicio = - $Lista.Filas.Count; Fin = $Lista.Filas.Count }[$n]
+            return Get-Encuadre $e $Lista $Alto
         }
-        $f = Get-FilaDe $Filas $e.Cursor; $antes = @($hay | Where-Object { $_ -lt $f }); $despues = @($hay | Where-Object { $_ -gt $f }); $a = $f
+        $i = $hay.IndexOf($f); $u = $hay.Count - 1
         switch -CaseSensitive ($n) {
-            'Arriba' { if ($antes.Count) { $a = $antes[-1] } }
-            'Abajo' { if ($despues.Count) { $a = $despues[0] } }
-            'Inicio' { $a = $hay[0] }
-            'Fin' { $a = $hay[-1] }
+            'Arriba' { $i-- }
+            'Abajo' { $i++ }
+            'Inicio' { $i = 0 }
+            'Fin' { $i = $u }
             # Una pantalla, o la fila de al lado si no hay ninguna tan cerca
-            'RePag' { if ($antes.Count) { $cerca = @($antes | Where-Object { $_ -ge $f - $salto }); $a = $antes[-1]; if ($cerca.Count) { $a = $cerca[0] } } }
-            'AvPag' { if ($despues.Count) { $cerca = @($despues | Where-Object { $_ -le $f + $salto }); $a = $despues[0]; if ($cerca.Count) { $a = $cerca[-1] } } }
+            'RePag' { $i--; while ($i -gt 0 -and $hay[$i - 1] -ge $f - $salto) { $i-- } }
+            'AvPag' { $i++; while ($i -lt $u -and $hay[$i + 1] -le $f + $salto) { $i++ } }
         }
-        $e.Cursor = $Filas[$a].id
-        return Get-Encuadre $e $Filas $Alto
+        $e.Cursor = $Lista.Filas[$hay[[Math]::Max(0, [Math]::Min($u, $i))]].id
+        return Get-Encuadre $e $Lista $Alto
+    }
+    if ('Derecha', 'Izquierda' -ccontains $n -and $Vista.Arbol -and $fila) {
+        $abierta = $e.Abiertos -ccontains $fila.id
+        if ($n -ceq 'Izquierda') {
+            if ($fila.padre) { $e.Cursor = $fila.padre; return Get-Encuadre $e $Lista $Alto }
+            if ($abierta) { $e.Abiertos = @($e.Abiertos | Where-Object { $_ -cne $fila.id }) }
+        }
+        elseif ($fila.partes -and -not $abierta) {
+            # Sube lo necesario para que se vean las partes
+            $e.Abiertos = @($e.Abiertos) + @($fila.id); $ultima = $f + [Math]::Min($fila.partes.Count, $Alto - 1)
+            $e.Tope = [Math]::Max($e.Tope, $ultima - $Alto + 1)
+        }
+        return $e
     }
     if ($n -ceq 'Esc') { $e.Accion = 'volver'; return $e }
     if ($n -ceq 'Enter' -and $Vista.Enter) { $e.Accion = $Vista.Enter; return $e }
-    if ($n -ceq 'Espacio' -and $hay.Count) {
-        if ($Vista.Marcar) { $m = & $Vista.Marcar $App $e.Eleccion $e.Cursor; $e.Eleccion = @($m.Eleccion); $e.Avisos = @($m.Avisos) }
+    if ($n -ceq 'Espacio' -and $fila) {
+        if ($Vista.Marcar) { $m = & $Vista.Marcar $App $e.Eleccion $fila; $e.Eleccion = @($m.Eleccion); $e.Avisos = @($m.Avisos) }
         elseif ($e.Eleccion -ccontains $e.Cursor) { $e.Eleccion = @($e.Eleccion | Where-Object { $_ -cne $e.Cursor }) }
         else { $e.Eleccion = @($e.Eleccion) + @($e.Cursor) }
         return $e
     }
     if ($n -ceq 'Letra') {
         if ($Vista.Todos -and (Test-Tecla $App $Tecla.letra 'ui.tecla.todos')) {
-            $ids = @($hay | ForEach-Object { $Filas[$_].id }); if ($e.Eleccion.Count -eq $ids.Count) { $ids = @() }
+            $ids = @($hay | ForEach-Object { $Lista.Filas[$_].id }); if ($e.Eleccion.Count -eq $ids.Count) { $ids = @() }
             $e.Eleccion = $ids; return $e
         }
         if ($Vista.Acciones) { foreach ($k in $Vista.Acciones.Keys) { if (Test-Tecla $App $Tecla.letra $k) { $e.Accion = $Vista.Acciones[$k]; return $e } } }
@@ -101,16 +137,31 @@ function Get-Paso($App, $Estado, $Tecla, $Vista, $Filas, [int]$Alto) {
 }
 
 # ---------- cómo se ve ----------
-function Get-Renglon($Fila, $Estado, $Anchos, $Marcas, [string]$Recorte) {
+# Marcadas: las de Estado.Eleccion, como conjunto
+function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, [string]$Recorte) {
     if (-not $Fila.id) { return @{ t = (Get-Recortado $Fila.titulo $Anchos.todo $Recorte); c = 'Cyan' } }
-    $aca = $Fila.id -ceq $Estado.Cursor; $si = $Estado.Eleccion -ccontains $Fila.id
-    $marca = $Marcas.no; $c = $Fila.color; if ($si) { $marca = $Marcas.si; $c = 'Green' }
+    $id = $Fila.id; if ($Fila.opcion) { $id = $Fila.opcion }
+    $aca = $Fila.id -ceq $Estado.Cursor; $marca = $Marcas.no; $c = $Fila.color; $dice = $Fila.estado; $signo = ''
+    if ($Fila.nodo) {
+        $como = Get-EstadoNodo $Vista.Arbol $Fila.nodo $Marcadas; $n = 0; foreach ($x in $Fila.nodo.partes) { if ($Marcadas.Contains($x)) { $n++ } }
+        if ($como -cne 'nada') { $c = 'Green'; $marca = $Marcas.parte; if ($como -ceq 'completo') { $marca = $Marcas.si } }
+        $dice = Get-Cuenta $App $Fila.nodo $n
+    }
+    elseif ($Marcadas.Contains($id)) { $marca = $Marcas.si; $c = 'Green' }
+    if ($Vista.Arbol) { $signo = '  '; if ($Fila.partes) { $signo = $Marcas.plegado; if ($Estado.Abiertos -ccontains $Fila.id) { $signo = $Marcas.desplegado }; $signo += ' ' } elseif ($Fila.padre) { $signo = '    ' } }
     $cursor = $Marcas.cursor; if (-not $aca) { $cursor = ' ' * $cursor.Length }
-    $t = $cursor + ' ' + $marca + ' ' + (Get-Recortado $Fila.titulo $Anchos.titulo $Recorte).PadRight($Anchos.titulo)
-    if ($Anchos.alerta) { $t += '  ' + ([string]$Fila.alerta).PadRight($Anchos.alerta) }
-    @{ t = $t + '  ' + $Fila.estado; c = $c; i = $aca }
+    $largo = $Anchos.titulo; if ($Fila.padre) { $largo -= 2 }
+    $t = $cursor + ' ' + $signo + $marca + ' ' + (Get-Recortado $Fila.titulo $largo $Recorte).PadRight($largo)
+    if ($Anchos.alerta) { $t += '  ' + (Get-Recortado ([string]$Fila.alerta) $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
+    @{ t = ($t + '  ' + (Get-Recortado ([string]$dice) $Anchos.estado $Recorte)).TrimEnd(); c = $c; i = $aca }
 }
-function Get-Mayor($Textos) { $n = 0; foreach ($t in $Textos) { if ($t -and $t.Length -gt $n) { $n = $t.Length } }; $n }
+# Cuántas partes de un grupo están marcadas y cuántas aplicadas
+function Get-Cuenta($App, $Nodo, [int]$Marcadas) { Get-Texto $App.Catalogo.Textos 'ui.grupo.cuenta' @{ marcadas = $Marcadas; n = $Nodo.partes.Count; aplicadas = $Nodo.aplicadas } }
+function Get-DetalleDe($App, $Vista, $Lista, $Id) {
+    if (-not $Id) { return }
+    if (-not $Vista.Detalle.ContainsKey($Id) -and $Vista.DetalleDe) { $Vista.Detalle[$Id] = @(& $Vista.DetalleDe $App $Lista.Filas[$Lista.Indice[$Id]]) }
+    $Vista.Detalle[$Id]
+}
 
 # Las teclas que valen, en los renglones que hagan falta. Antes: una clave más, al principio
 function Get-Pie($App, $Vista, $Estado, [int]$Ancho, [string]$Antes) {
@@ -123,8 +174,7 @@ function Get-Pie($App, $Vista, $Estado, [int]$Ancho, [string]$Antes) {
     }
     @{ t = $actual; c = 'Cyan' }
 }
-
-# Todos los renglones de la pantalla: @{ Lineas (@{ t; c; i = cursor }); Filas; Alto; Estado; Chica }
+# Todos los renglones de la pantalla: @{ Lineas (@{ t; c; i = cursor }); Lista; Alto; Estado; Chica }
 function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
     $t = $App.Catalogo.Textos; $recorte = Get-Texto $t 'ui.marca.recorte'; $raya = Get-Texto $t 'ui.marca.raya'
     if ($Ancho -lt $script:AnchoMinimo -or $Alto -lt $script:AltoMinimo) {
@@ -140,21 +190,22 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
 
     $queda = $Alto - $cabeza.Count - 1 - $avisos.Count - $pie.Count; $panel = 0
     if ($Vista.Detalle) { $queda--; $panel = [Math]::Min(12, [int][Math]::Floor($queda * 0.45)); $queda -= $panel }
+    $lista = Get-Lista $Vista $Estado $Ancho; $filas = $lista.Filas
     if ($Vista.Lineas) {
-        $filas = @(Split-Lineas $Vista.Lineas $Ancho)
         if ($filas.Count -gt $queda) { $pie = @(Get-Pie $App $Vista $Estado $Ancho 'ui.pie.desplazar'); $queda = $Alto - $cabeza.Count - 1 - $avisos.Count - $pie.Count }
     }
-    else { $filas = @($Vista.Filas) }
-    $e = Get-Encuadre $Estado $filas $queda
+    $e = Get-Encuadre $Estado $lista $queda
 
-    $cuerpo = @($filas | Select-Object -Skip $e.Tope -First $queda)
+    $cuerpo = @(for ($i = $e.Tope; $i -lt $filas.Count -and $i -lt $e.Tope + $queda; $i++) { $filas[$i] })
     if (-not $Vista.Lineas) {
-        $opciones = @(foreach ($f in $filas) { if ($f.id) { $f } })
-        $marcas = @{ cursor = (Get-Texto $t 'ui.marca.cursor'); si = (Get-Texto $t 'ui.marca.si'); no = (Get-Texto $t 'ui.marca.no') }; $fijo = $marcas.cursor.Length + $marcas.si.Length + 4
-        $w = @{ todo = $Ancho; alerta = (Get-Mayor @(foreach ($f in $opciones) { $f.alerta })); estado = (Get-Mayor @(foreach ($f in $opciones) { $f.estado })) }
-        $libre = $Ancho - $fijo - $w.estado; if ($w.alerta) { $libre -= $w.alerta + 2 }
-        $w.titulo = [Math]::Min($libre, (Get-Mayor @(foreach ($f in $opciones) { $f.titulo })))
-        $cuerpo = @(foreach ($f in $cuerpo) { Get-Renglon $f $e $w $marcas $recorte })
+        $marcas = @{}; foreach ($k in 'cursor', 'si', 'no') { $marcas[$k] = Get-Texto $t "ui.marca.$k" }
+        $fijo = $marcas.cursor.Length + $marcas.si.Length + 4
+        if ($Vista.Arbol) { $fijo += 2; foreach ($k in 'parte', 'plegado', 'desplegado') { $marcas[$k] = Get-Texto $t "ui.marca.$k" } }
+        $w = @{ todo = $Ancho; alerta = $lista.alerta; estado = $lista.estado }; $libre = $Ancho - $fijo - $w.estado; if ($w.alerta) { $libre -= $w.alerta + 2 }
+        # En una ventana angosta se achica todo, no solo el título
+        foreach ($k in 'alerta', 'estado') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - 9)); $w[$k] -= $quita; $libre += $quita }
+        $w.titulo = [Math]::Min($libre, $lista.titulo); $marcadas = New-Conjunto $e.Eleccion
+        $cuerpo = @(foreach ($f in $cuerpo) { Get-Renglon $App $Vista $f $e $marcadas $w $marcas $recorte })
     }
     while ($cuerpo.Count -lt $queda) { $cuerpo += @{ t = '' } }
 
@@ -163,12 +214,12 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
     $largo = [Math]::Max(0, $Ancho - $tramo.Length)
     $l = $cabeza + @(@{ t = ($raya * $largo) + $tramo; c = 'DarkGray' }) + $cuerpo
     if ($Vista.Detalle) {
-        $d = @(); if ($e.Cursor) { $d = @(Split-Lineas $Vista.Detalle[$e.Cursor] $Ancho) }
+        $d = @(Split-Lineas (Get-DetalleDe $App $Vista $lista $e.Cursor) $Ancho)
         if ($d.Count -gt $panel) { $d = @($d | Select-Object -First ($panel - 1)) + @(Split-Lineas @(New-Linea $App 'ui.aviso.hay_mas' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') } 'Yellow') $Ancho | Select-Object -First 1) }
         while ($d.Count -lt $panel) { $d += @{ t = '' } }
         $l += @(@{ t = $raya * $Ancho; c = 'DarkGray' }) + $d
     }
-    @{ Lineas = $l + $avisos + $pie; Filas = $filas; Alto = $queda; Estado = $e; Chica = $false }
+    @{ Lineas = $l + $avisos + $pie; Lista = $lista; Ancho = $Ancho; Alto = $queda; Estado = $e; Chica = $false }
 }
 
 # ---------- las dos juntas ----------
@@ -179,7 +230,7 @@ function Show-Vista($App, $Vista, $Estado) {
     $c = $null; $reloj = [Diagnostics.Stopwatch]::StartNew()
     while ($true) {
         # Con una tecla mantenida se atienden todas y se dibuja cada tanto, así el cursor no se atrasa
-        if ($c -and -not $c.Chica -and $reloj.ElapsedMilliseconds -lt 80 -and (& $App.Pantalla.HayTecla)) { $c.Estado = $Estado }
+        if ($c -and -not $c.Chica -and $reloj.ElapsedMilliseconds -lt 80 -and (& $App.Pantalla.HayTecla)) { $c.Estado = $Estado; $c.Lista = Get-Lista $Vista $Estado $c.Ancho }
         else {
             $w = & $App.Pantalla.Tamano
             $c = Get-Cuadro $App $Vista $Estado $w.Ancho $w.Alto
@@ -194,9 +245,9 @@ function Show-Vista($App, $Vista, $Estado) {
             if ($k.nombre -ceq 'Esc') { $Estado = $Estado.Clone(); $Estado.Accion = 'volver'; return $Estado }
             continue
         }
-        $Estado = Get-Paso $App $c.Estado $k $Vista $c.Filas $c.Alto
+        $Estado = Get-Paso $App $c.Estado $k $Vista $c.Lista $c.Alto
         if ($Estado.Accion -ceq 'detalle') {
-            if ($Vista.Detalle -and $Estado.Cursor) { [void](Show-Pagina $App 'ui.titulo.detalle' $Vista.Detalle[$Estado.Cursor]); if ($App.Salir) { $Estado.Accion = 'volver'; return $Estado } }
+            if ($Vista.Detalle -and $Estado.Cursor) { [void](Show-Pagina $App 'ui.titulo.detalle' (Get-DetalleDe $App $Vista $c.Lista $Estado.Cursor)); if ($App.Salir) { $Estado.Accion = 'volver'; return $Estado } }
             $Estado.Accion = ''; continue
         }
         if ($Estado.Accion) { return $Estado }

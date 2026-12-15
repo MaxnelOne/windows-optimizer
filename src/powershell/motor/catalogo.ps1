@@ -72,6 +72,7 @@ function Get-Texto($Textos, [string]$Clave, $Datos = @{}) {
         if ([string]$Datos[$t.variable] -ceq '1' -and $t.formas.ContainsKey('one')) { $forma = 'one' } # regla de es
         $t = $t.formas[$forma]
     }
+    if ($t.IndexOf('{') -lt 0 -and $t.IndexOf('}') -lt 0) { return $t } # casi todos
     [regex]::Replace($t, '\{\{|\}\}|\{([a-z_][a-z0-9_]*)\}', {
             param($m)
             if ($m.Value -ceq '{{') { return '{' }

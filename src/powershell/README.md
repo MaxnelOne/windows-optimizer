@@ -22,14 +22,16 @@ Todo se maneja con teclas sueltas. Abajo de cada pantalla están las que valen a
 
 | Tecla | Qué hace |
 |---|---|
-| Flechas, RePág, AvPág, Inicio, Fin | mueven el cursor |
-| Espacio | marca o desmarca |
+| Arriba, Abajo, RePág, AvPág, Inicio, Fin | mueven el cursor |
+| Derecha, Izquierda | despliega y pliega un grupo; Izquierda sobre una parte vuelve a su grupo |
+| Espacio | marca o desmarca una opción, o un grupo entero (`[-]` es en parte) |
+| V | activa o desactiva las opciones avanzadas, que son las que no se pueden deshacer, si hay. Siempre arrancan desactivadas |
 | A | muestra lo que se va a hacer con lo marcado. Todavía no cambia nada |
 | S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman |
 | D | muestra entero el detalle de la opción |
 | R | elige respaldos y cambios para revertir. Enter pasa a la pantalla siguiente |
 | T | marca todo o nada, al revertir |
-| O, I | muestran las opciones que no se pueden usar acá y las que no se deshacen, si hay |
+| O | muestra las opciones que no se pueden usar acá, si hay |
 | Esc | vuelve. En la lista principal, sale. Mientras trabaja, cancela |
 
 Necesita una ventana de al menos 61 columnas y 20 renglones. Con la entrada o la salida redirigida, o en ISE, lo
@@ -44,6 +46,7 @@ avisa y sale con 1.
 | `interfaz/lista.ps1` | la lista: qué cambia con cada tecla (`Get-Paso`) y cómo se ve (`Get-Cuadro`), sin tocar la consola |
 | `interfaz/salida.ps1`, `interfaz/Dibujo.cs` | la consola de verdad: leer teclas y escribir renglones |
 | `motor/` | la lógica: catálogo, filtro, plan, registro, respaldo, aplicar y revertir |
+| `motor/arbol.ps1` | los grupos y conjuntos que muestra la lista, y qué se marca con cada uno (ADR 0017) |
 | `motor/lectura.ps1` | confirma cada cambio con una lectura de otro proceso, por WMI (ADR 0016). Arriba del archivo dice qué tipos no puede comparar |
 | `motor/sistema.ps1` | arma el equipo, real o simulado, que usa la lógica |
 | `nativo/Datos.cs` | JSON canónico y validador de esquemas |

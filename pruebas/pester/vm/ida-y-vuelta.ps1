@@ -60,7 +60,7 @@ function Get-Aplicados {
     $n
 }
 $principal = 'espera Esc: salir'
-$aplicar = @($principal, 'tecla Espacio') + @(1..22 | ForEach-Object { 'tecla Abajo'; 'tecla Espacio' }) + @('espera (22 marcadas)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', $principal, 'tecla Esc')
+$aplicar = @($principal, 'tecla Espacio') + @(1..8 | ForEach-Object { 'tecla Abajo'; 'tecla Espacio' }) + @('espera elegí una', 'tecla Derecha', 'tecla Abajo 2', 'tecla Espacio', 'tecla Izquierda 2') + @(1..5 | ForEach-Object { 'tecla Abajo'; 'tecla Espacio' }) + @('espera (22 marcadas)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', $principal, 'tecla Esc')
 # El respaldo más nuevo y todos sus cambios ya vienen marcados
 $deshacer = 'letra r', 'espera Elegí qué respaldos', 'tecla Enter', 'espera Elegí qué cambios', 'tecla Enter', 'espera Lo que se va a revertir', 'letra s', 'espera Resultado', 'foto revertido', 'tecla Enter', $principal, 'tecla Esc'
 $revertir = @($principal) + $deshacer

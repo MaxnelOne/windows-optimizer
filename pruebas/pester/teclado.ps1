@@ -60,7 +60,7 @@ public static class Teclado {
 }
 '@
 $utf8 = New-Object Text.UTF8Encoding $false
-$vk = @{ Arriba = 0x26; Abajo = 0x28; RePag = 0x21; AvPag = 0x22; Inicio = 0x24; Fin = 0x23; Espacio = 0x20; Enter = 0x0D; Esc = 0x1B; CtrlC = 0x43 }
+$vk = @{ Arriba = 0x26; Abajo = 0x28; Derecha = 0x27; Izquierda = 0x25; RePag = 0x21; AvPag = 0x22; Inicio = 0x24; Fin = 0x23; Espacio = 0x20; Enter = 0x0D; Esc = 0x1B; CtrlC = 0x43 }
 $car = @{ Espacio = ' '; Enter = "`r"; Esc = [string][char]27; CtrlC = [string][char]3 }
 $i = New-Object Diagnostics.ProcessStartInfo
 $i.FileName = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $i.UseShellExecute = $true; $i.WindowStyle = 'Hidden'

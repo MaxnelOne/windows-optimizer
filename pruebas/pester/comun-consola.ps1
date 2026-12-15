@@ -13,7 +13,7 @@ function Get-Marcado($Textos) {
 }
 # Teclas, en orden: un nombre (Abajo, Espacio...), una letra o una clave ui.tecla.*. Un bloque hace algo por
 # fuera y no cuenta como tecla. La pantalla es enorme para que no se corte ningún texto, salvo que se pida otra
-$Nombres = 'Arriba', 'Abajo', 'RePag', 'AvPag', 'Inicio', 'Fin', 'Espacio', 'Enter', 'Esc', 'Otra', 'Tamano'
+$Nombres = 'Arriba', 'Abajo', 'Derecha', 'Izquierda', 'RePag', 'AvPag', 'Inicio', 'Fin', 'Espacio', 'Enter', 'Esc', 'Otra', 'Tamano'
 function New-PantallaPrueba($Teclas, $Textos, [int]$Ancho = 3000, [int]$Alto = 200) {
     $p = @{ Salida = New-Object Collections.ArrayList; Cuadros = New-Object Collections.ArrayList; Cola = New-Object Collections.Queue (, [object[]]@($Teclas)); Medida = @{ Ancho = $Ancho; Alto = $Alto }; Abierta = 0; Pausas = 0 }
     $nombres = $Nombres
@@ -34,10 +34,49 @@ function New-PantallaPrueba($Teclas, $Textos, [int]$Ancho = 3000, [int]$Alto = 2
     $p.Cancelo = { $false }
     $p
 }
-# Las características, en el orden de la lista
-$orden = @($catalogo.Temas | Sort-Object { [long]$_.orden }, { $_.id } | ForEach-Object { $t = $_.id; $catalogo.Caracteristicas | Where-Object { $_.tema -ceq $t } } | ForEach-Object { $_.id })
-# Las teclas que van a cada una y la marcan
-function Get-Marcar($Ids) { foreach ($x in $Ids) { $i = [array]::IndexOf($orden, $x); if ($i -lt 0) { throw $x }; 'Inicio'; for ($n = 0; $n -lt $i; $n++) { 'Abajo' }; 'Espacio' } }
+# Las filas de la lista principal con todo visible, y las opciones en el orden en que aparecen
+function Get-FilasCatalogo($C) {
+    $m = @{}; foreach ($a in $C.Atomos) { $m[$a.id] = $null }
+    foreach ($t in (New-Arbol $C.Temas $C.Caracteristicas $C.PorId $m @{}).Temas) { $t.nodos }
+}
+function Get-Opciones($C) { foreach ($n in Get-FilasCatalogo $C) { if ($n.clase -cne 'conjunto') { foreach ($x in $n.partes) { $x } } } }
+# Las teclas que marcan cada nodo, desde la lista plegada, y la dejan plegada: una opción o "clase:id"
+function Get-Marcar($Ids, $C = $catalogo) {
+    $filas = @(Get-FilasCatalogo $C)
+    foreach ($x in $Ids) {
+        $i = 0; while ($i -lt $filas.Count -and "$($filas[$i].clase):$($filas[$i].id)" -cne $x -and ($filas[$i].clase -ceq 'conjunto' -or $filas[$i].partes -cnotcontains $x)) { $i++ }
+        if ($i -eq $filas.Count) { throw $x }
+        'Inicio'; for ($n = 0; $n -lt $i; $n++) { 'Abajo' }
+        if ($filas[$i].clase -ceq 'opcion' -or $x.Contains(':')) { 'Espacio'; continue }
+        'Derecha'; for ($n = 0; $n -le [array]::IndexOf($filas[$i].partes, $x); $n++) { 'Abajo' }; 'Espacio'; 'Izquierda'; 'Izquierda'
+    }
+}
+# Un catálogo de prueba: una opción suelta, un conjunto (la tercera opción de los dos primeros grupos) y los grupos que se
+# pidan. En cada grupo, la primera y la segunda se excluyen, la tercera tiene riesgo medio y la última es irreversible
+function New-CatalogoGrupos([int]$Grupos = 2, [int]$PorGrupo = 4) {
+    $c = $catalogo.Clone(); $c.PorId = @{}; $c.Textos = New-Object 'Collections.Generic.Dictionary[string,object]' $catalogo.Textos
+    $base = [OptimizerRebuild.Json]::Compacto($catalogo.PorId['reg-5b2f19fafab8081a']); $atomos = New-Object Collections.ArrayList; $car = New-Object Collections.ArrayList
+    $temas = @(@{ id = 'tema'; orden = [long]1 }); $c.Textos['tema.tema.titulo'] = 'Tema'
+    $nueva = {
+        param($id, $tema)
+        $a = [OptimizerRebuild.Json]::Leer($base); $a.id = 'reg-' + $atomos.Count.ToString('x16'); $a.objetivo.ruta = "Software\Prueba\$tema"; $a.objetivo.nombre = $id
+        [void]$atomos.Add($a); $c.PorId[$a.id] = $a; [void]$car.Add(@{ id = $id; tema = $tema; aplicacion = 'todos_o_ninguno'; atomos = @($a.id) })
+        $c.Textos["atomo.$($a.id).titulo"] = "Cambio $id"; $c.Textos["caracteristica.$id.titulo"] = "Opción $id"; $c.Textos["caracteristica.$id.descripcion"] = "Descripción de $id."
+        $a
+    }
+    [void](& $nueva 'suelta' 'tema')
+    for ($g = 1; $g -le $Grupos; $g++) {
+        $temas += @{ id = "g$g"; orden = [long](10 + $g); padre = 'tema' }; $c.Textos["tema.g$g.titulo"] = "Grupo $g"; $c.Textos["tema.g$g.descripcion"] = "Descripción del grupo $g."
+        $de = @(for ($n = 1; $n -le $PorGrupo; $n++) { & $nueva "g$g.$($n.ToString('d2'))" "g$g" })
+        $de[0].relaciones.conflictos = @($de[1].id); $de[1].relaciones.conflictos = @($de[0].id)
+        $de[2].efectos.riesgo = 'medio'; $c.Textos["atomo.$($de[2].id).riesgo"] = "riesgo de g$g"
+        $x = $de[-1]; $x.reversion.reversibilidad = 'irreversible'; $x.reversion.motivo = 'efecto_fuera_del_equipo'; $x.reversion.estrategia = 'ninguna'
+    }
+    [void]$car.Add(@{ id = 'junto'; tema = 'tema'; aplicacion = 'todos_o_ninguno'; atomos = @($c.PorId.Keys | Where-Object { $i = [Convert]::ToInt32($_.Substring(4), 16); $i -eq 3 -or $i -eq 3 + $PorGrupo }) })
+    $c.Textos['caracteristica.junto.titulo'] = 'Conjunto'; $c.Textos['caracteristica.junto.descripcion'] = 'Descripción del conjunto.'
+    $c.Temas = $temas; $c.Atomos = $atomos.ToArray(); $c.Caracteristicas = $car.ToArray(); $c
+}
+$orden = @(Get-Opciones $catalogo)
 # Solo lo que tienen los átomos del catálogo: sus claves, con un valor distinto del que escribe
 function New-RegistroCatalogo {
     $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $n = 0
@@ -66,7 +105,7 @@ function Test-Muestra([string]$Texto, [string]$Clave) {
     $false
 }
 $colores = 'apariencia.oscuro-aplicaciones', 'apariencia.oscuro-windows', 'apariencia.sin-transparencias'
-$todas = @(Get-Marcar $orden[0]) + @($orden | Select-Object -Skip 1 | ForEach-Object { 'Abajo'; 'Espacio' })
+$todas = @(Get-Marcar $orden)
 $aplicar = 'ui.tecla.aplicar', 'ui.tecla.confirmar', 'Enter'
 # El respaldo más nuevo y todos sus cambios ya vienen marcados
 $revertir = 'ui.tecla.revertir', 'Enter', 'Enter', 'ui.tecla.confirmar', 'Enter'

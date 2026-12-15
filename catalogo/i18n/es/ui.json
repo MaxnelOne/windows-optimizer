@@ -12,7 +12,17 @@
     "ui.alerta.riesgo_bajo": "riesgo bajo",
     "ui.alerta.riesgo_medio": "riesgo medio",
     "ui.avance": "{n} de {total}: {titulo}",
+    "ui.aviso.avanzadas_desmarcadas": {
+      "formas": {
+        "one": "Se desmarcó {n} que quedó oculta.",
+        "other": "Se desmarcaron {n} que quedaron ocultas."
+      },
+      "variable": "n"
+    },
+    "ui.aviso.avanzadas_no": "Opciones avanzadas desactivadas.",
+    "ui.aviso.avanzadas_si": "Opciones avanzadas activadas: ahora también ves los cambios que no se pueden deshacer.",
     "ui.aviso.choque": "Desmarcamos «{anterior}» porque no se puede usar junto con «{nueva}».",
+    "ui.aviso.elegir": "Estas no se pueden usar juntas, elegí una: {opciones}",
     "ui.aviso.hay_mas": "Hay más. Apretá {tecla} para ver todo.",
     "ui.aviso.nada_cambiado": "No se cambió nada.",
     "ui.aviso.nada_elegido": "Todavía no marcaste ninguna opción. Movete con las flechas y marcá con Espacio.",
@@ -47,7 +57,7 @@
     "ui.filtro.build": "No está disponible en tu versión de Windows.",
     "ui.filtro.dependencia": "Necesita otra opción que no está disponible.",
     "ui.filtro.edicion": "No está disponible en tu edición de Windows.",
-    "ui.filtro.irreversible": "No se puede deshacer. Está oculta hasta que decidas mostrar los cambios irreversibles.",
+    "ui.filtro.irreversible": "No se puede deshacer. Está oculta hasta que actives las opciones avanzadas.",
     "ui.filtro.motor": "Esta versión del programa no conoce esta opción.",
     "ui.filtro.no_aplicable": "Lo que cambia no existe en este equipo.",
     "ui.filtro.usuario_destino": "No se puede aplicar al usuario que abrió el programa.",
@@ -57,7 +67,25 @@
     "ui.formato.sin_titulo": "Cambio {id}",
     "ui.formato.sin_usuario": "sin usuario",
     "ui.formato.tema": "{titulo}: {descripcion}",
+    "ui.formato.tema_ocultas": "{tema} (ocultas: {n})",
     "ui.formato.tramo": "{desde} a {hasta} de {total}",
+    "ui.grupo.alerta": "Lo más serio de sus partes: {alerta}.",
+    "ui.grupo.conjunto": "Junta opciones de varios grupos. Si marcás una acá, también queda marcada en su grupo, y se aplica una sola vez.",
+    "ui.grupo.cuenta": {
+      "formas": {
+        "one": "{marcadas}/{n} marcadas, {aplicadas} aplicada",
+        "other": "{marcadas}/{n} marcadas, {aplicadas} aplicadas"
+      },
+      "variable": "aplicadas"
+    },
+    "ui.grupo.excluyentes": "Algunas partes no se pueden usar juntas. Si marcás el grupo entero, esas las elegís vos.",
+    "ui.grupo.ocultas": {
+      "formas": {
+        "one": "Hay {n} parte oculta porque no se puede deshacer. Con {tecla} la ves.",
+        "other": "Hay {n} partes ocultas porque no se pueden deshacer. Con {tecla} las ves."
+      },
+      "variable": "n"
+    },
     "ui.inicio.administrado": "Este equipo lo administra una organización. Sus reglas pueden deshacer algunos cambios.",
     "ui.inicio.deshechos": {
       "formas": {
@@ -69,9 +97,13 @@
     "ui.inicio.equipo": "Windows {edicion}, compilación {build}.{ubr}, {arquitectura}. Los cambios de usuario van a {usuario}.",
     "ui.inicio.equipo_sin_usuario": "Windows {edicion}, compilación {build}.{ubr}, {arquitectura}",
     "ui.inicio.interrumpida": "El programa se cerró mientras aplicaba los cambios del {fecha}. El respaldo está completo. Con {tecla}, en la lista principal, podés revertir los que se llegaron a hacer.",
+    "ui.inicio.leyendo": "Revisando cómo está el equipo. Puede tardar unos segundos.",
     "ui.inicio.sin_usuario": "No se pudo saber quién abrió el programa. Las opciones que cambian algo en una sola cuenta no se muestran.",
     "ui.marca.cursor": ">",
+    "ui.marca.desplegado": "▼",
     "ui.marca.no": "[ ]",
+    "ui.marca.parte": "[-]",
+    "ui.marca.plegado": "►",
     "ui.marca.raya": "─",
     "ui.marca.recorte": "…",
     "ui.marca.si": "[x]",
@@ -89,13 +121,14 @@
       },
       "variable": "n"
     },
+    "ui.pie.avanzadas_no": "{tecla}: activar opciones avanzadas",
+    "ui.pie.avanzadas_si": "{tecla}: desactivar opciones avanzadas",
     "ui.pie.cancelar": "Esc: cancelar",
     "ui.pie.desplazar": "Flechas: ver más",
+    "ui.pie.desplegar": "Derecha e izquierda: desplegar y plegar",
     "ui.pie.detalle": "{tecla}: detalle",
     "ui.pie.marcar": "Espacio: marcar",
-    "ui.pie.mostrar_irreversibles": "{tecla}: mostrar lo que no se deshace",
-    "ui.pie.mover": "Flechas: mover",
-    "ui.pie.ocultar_irreversibles": "{tecla}: ocultar lo que no se deshace",
+    "ui.pie.mover": "Arriba y abajo: mover",
     "ui.pie.ocultas": "{tecla}: no disponibles ({cantidad})",
     "ui.pie.revertir": "{tecla}: revertir",
     "ui.pie.revertir_marcados": {
@@ -112,8 +145,16 @@
     "ui.plan.arrastrado": "Se agregó porque la necesita «{titulo}».",
     "ui.plan.borra": "Ahora: {antes}. Se borra.",
     "ui.plan.cambio": "Ahora: {antes}. Queda: {despues}.",
+    "ui.plan.con_riesgo": {
+      "formas": {
+        "one": "{n} cambio tiene algún riesgo o quizá no se puede deshacer. Está explicado abajo.",
+        "other": "{n} cambios tienen algún riesgo o quizá no se pueden deshacer. Están explicados abajo."
+      },
+      "variable": "n"
+    },
     "ui.plan.conflicto": "«{uno}» y «{otro}» no se pueden aplicar juntos. Desmarcá uno de los dos.",
     "ui.plan.crea": "Se crea la clave.",
+    "ui.plan.grupo": "{titulo} ({n})",
     "ui.plan.linea": "{n}. {titulo}",
     "ui.plan.nada": "No hay nada para cambiar.",
     "ui.plan.no_se_aplica": "No se va a aplicar. {motivo}",
@@ -151,6 +192,7 @@
     "ui.respaldo.del": "Del respaldo del {fecha}",
     "ui.respaldo.ilegible": "No se puede leer el respaldo {ruta}. Puede que otro programa lo esté usando, que falte permiso, que esté dañado o que lo haya hecho una versión más nueva. No se tocó. Cerrá otros programas y volvé a abrir este. Mientras no se pueda leer, los cambios de ese respaldo no se pueden revertir; el resto sigue funcionando.",
     "ui.respaldo.linea": "{fecha}, {usuario}",
+    "ui.respaldo.solo_irreversible": "{fecha}, no se puede deshacer: {cambios}",
     "ui.resultado.aplicado": {
       "formas": {
         "one": "{n} cambio aplicado.",
@@ -168,6 +210,7 @@
       "variable": "n"
     },
     "ui.resultado.frenado": "Nos detuvimos porque no se pudo guardar el respaldo. Lo que ya se había aplicado se puede revertir. Detalle: {detalle}",
+    "ui.resultado.irreversible": "No se puede deshacer: {titulo}",
     "ui.resultado.omitido": {
       "formas": {
         "one": "{n} cambio no se aplicó.",
@@ -217,9 +260,9 @@
     "ui.simulacion.dudosa": "Estos estados pueden no ser los de Windows. Abrí el programa desde el menú Inicio para verlos bien.",
     "ui.simulacion.respaldos": "Simulación: solo se ven los respaldos simulados desde que abriste el programa.",
     "ui.tecla.aplicar": "A",
+    "ui.tecla.avanzadas": "V",
     "ui.tecla.confirmar": "S",
     "ui.tecla.detalle": "D",
-    "ui.tecla.irreversibles": "I",
     "ui.tecla.ocultas": "O",
     "ui.tecla.revertir": "R",
     "ui.tecla.todos": "T",
