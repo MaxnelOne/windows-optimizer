@@ -27,18 +27,28 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-008 | Motor PS mínimo: entorno, filtro, estado, aplicar, respaldo, revertir, textos por clave, interfaz mínima | B | T-004, T-006b, T-009a (puede empezar con ejemplos del esquema y estado simulado) | en revisión (rama `claude/competent-fermat-540e70`, `e43c439`) | 100% de vectores de T-007 en verde en PS 5.1 y 7; 0 literales en la interfaz; Pester en verde, con las pruebas que escriben corridas solo en la VM; resueltos los puntos 1 y 6 a 9 de "Para tareas posteriores" de `docs/revisiones/T-004.md` (el texto del contrato lo escribe A) |
 | T-008b | Consola con flechas, espacio y `A` (RF-15, P-25) en lugar del menú con números | B | T-008 | en revisión (rama `claude/competent-fermat-540e70`, `e43c439`) | Pruebas de teclado en verde en PS 5.1 y 7; 0 preguntas que pidan un número; las pruebas de T-008 siguen en verde |
 | T-008c | Corregir M2-01 a M2-08 de T-010, parte 2: no dar por hecho un cambio que Windows no recibió, módulos ajenos al elevar y seis menores | B (motor), A (regla: ADR 0016 y vectores) | T-010 parte 2 | en curso | Cada hallazgo con una prueba que falla sin la corrección; el caso de la app empaquetada bloquea en la VM; todo en verde en PS 5.1 y 7 |
-| T-009 | Prueba de punta a punta en la VM del laboratorio | D | T-006, T-008, T-009a | pendiente | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
-| T-009b | Ensayo con UAC encendido: si la copia privada del registro llega a la ventana elevada, y aceptar o rechazar el permiso real | D | T-010 parte 2 | en curso | Respuesta medida a cada pregunta, en dos corridas iguales, o motivo por el que la VM no lo permite |
+| T-009 | Prueba de punta a punta en la VM del laboratorio | D | T-006, T-008, T-009a | pendiente (se hace una vez, al cerrar la 0.1, P-28) | Aplicar → revertir deja el registro idéntico (diff vacío); script de prueba repetible |
+| T-009b | Ensayo con UAC encendido: si la copia privada del registro llega a la ventana elevada, y aceptar o rechazar el permiso real | D | T-010 parte 2 | pospuesta para después de la 1.0.0 (P-28): la comprobación de T-008c protege igual | Respuesta medida a cada pregunta, en dos corridas iguales, o motivo por el que la VM no lo permite |
 | T-010 | Revisión cruzada de la rebanada 1 | R | T-006…T-009 | en curso (partes 1 y 2 hechas: el motor es integrable, pero no apto para uso real hasta cerrar T-008c) | Informe en `docs/revisiones/T-010.md`; 0 hallazgos bloqueantes |
 
-## Etapa 2 · Rebanada vertical 2 (se detalla al cerrar la etapa 1)
+## Camino a la 1.0.0 (P-27)
 
 | Id | Tarea | Dueño | Depende de | Estado |
 |---|---|---|---|---|
-| T-011 | Registro HKLM, claves de directiva y elevación con otra cuenta (RF-05) | A, B, D | T-010 | pendiente |
-| T-012 | Spike C#: cargar el catálogo y pasar los vectores de T-007 | C | Versión PowerShell en uso (P-19) | pospuesta |
-| T-013 | CI: validador del contrato obligatorio antes de publicar el catálogo (punto 10 de la revisión T-004) | F | T-005 | pendiente |
-| T-014 | Versión 0.1 utilizable: registro de las 14 fuentes agrupado en temas, interfaz de consola completa, lanzador y paquete portable (etapa 2b) | A, B, D, F | T-011 | pendiente. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) |
+| T-011 | Agrupación según RF-17 a RF-19 y extracción de registro (HKCU, HKLM y directivas) de las 14 fuentes para Windows 11 Pro x64 | A | T-008c (regla) | pendiente |
+| T-015 | Consola desplegable (RF-17), grupos por característica (RF-18) e interruptor "Opciones avanzadas" (RF-19) | B | T-008c | pendiente |
+| T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | pendiente |
+| T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | pendiente |
+| T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | pendiente |
+| T-018 | Versión 1.0.0: correcciones del uso, revisión final y paquete | A, B, R | T-017 | pendiente |
+
+## Después de la 1.0.0
+
+| Id | Tarea | Dueño | Estado |
+|---|---|---|---|
+| T-012 | Spike C#: cargar el catálogo y pasar los vectores de T-007; interfaz con interruptores (RF-16) | C | pospuesta |
+| T-013 | CI: validador del contrato obligatorio antes de publicar el catálogo (punto 10 de la revisión T-004) | F | pospuesta |
+| T-019 | Otras ediciones y versiones de Windows, arm64, Server, equipos administrados por una empresa y elevación con otra cuenta (RF-05) | A, B, D | pospuesta |
 
 ## Preguntas abiertas para el usuario
 
@@ -77,6 +87,10 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-24 | Las opciones contradictorias, sin efecto o dañinas se descartan **con su motivo anotado** y quedan en una lista para revisarlas más adelante. Ninguna se descarta sin registro. | 2026-12-15 |
 | P-25 | La consola de PowerShell se maneja con flechas, espacio para marcar o desmarcar y `A` para aplicar (RF-15). Se descarta el menú con números de T-008. | 2026-12-15 |
 | P-26 | La interfaz de C# usa interruptores que se activan también con el mouse (RF-16). El manejo con flechas, espacio y `A` es solo de la consola. | 2026-12-15 |
+| P-27 | **La 1.0.0 es solo PowerShell para Windows 11 Pro x64**, la edición del usuario, en español. Todo lo demás queda para después. | 2026-12-15 |
+| P-28 | Se prioriza gastar poco uso: trabajan A y B, una revisión por versión y pruebas completas solo al cerrar cada una. | 2026-12-15 |
+| P-29 | Las opciones se ordenan en grupos desplegables: los conjuntos de las fuentes se dividen en partes y todo lo de una misma característica o aplicación va junto (RF-17, RF-18). | 2026-12-15 |
+| P-30 | Lo irreversible se muestra solo con "Opciones avanzadas" activado (RF-19). Es el nombre del interruptor de P-10; no vuelve la categoría que eliminó P-18. | 2026-12-15 |
 | P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
 | P-16 | **Los enlaces de registro se respaldan como enlaces y se recrean al revertir** (destino, bytes originales y permisos), así que la opción es reversible. Nunca se sigue el enlace: no se lee ni se borra nada del destino como si fuera propio. Solo si el ensayo en la VM muestra que Windows no deja recrear cierto tipo de enlace, ese caso se trata como irreversible (P-10). Reemplaza la versión anterior, que los daba por irreversibles. | 2026-12-15 |
 | P-17 | **Primero se respalda todo, después se cambia.** Antes de tocar nada: se lee el estado previo de todos los cambios elegidos, se calcula el espacio necesario y se comprueba que alcance con margen para todo el proceso, se escribe el respaldo completo y se relee. Si algo de eso falla, se avisa la causa y no se cambia nada hasta resolverla. | 2026-12-15 |
