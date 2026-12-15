@@ -126,8 +126,9 @@ def armar(normalizados, decisiones, lock, auditoria):
         atomo.update({k: d[k] for k in ('tipo_dato', 'valor') if k in d})
         atomo['id'] = idatomo.derivar_id(atomo)
         registros = por_id.get(atomo['id'], [])
-        if len({r['proyecto'] for r in registros}) < MINIMO_FUENTES:
-            raise ErrorExtraccion(f'{d["ruta"]}\\{d["nombre"]} = {d.get("valor")}: menos de {MINIMO_FUENTES} fuentes hacen este cambio')
+        # Alcanza con que Microsoft documente el cambio exacto: es la fuente preferida (RF-14, I-03 de T-010).
+        if len({r['proyecto'] for r in registros}) < MINIMO_FUENTES and not any(m['respalda'] == 'cambio' for m in d['microsoft']):
+            raise ErrorExtraccion(f'{d["ruta"]}\\{d["nombre"]} = {d.get("valor")}: menos de {MINIMO_FUENTES} fuentes hacen este cambio y Microsoft no lo documenta')
         directiva = re.match(r'(?i)software\\(policies|microsoft\\windows\\currentversion\\policies)\\', d['ruta'])
         atomo.update({
             'alcance': 'usuario',
@@ -182,7 +183,11 @@ def palabras(texto):
 
 
 def textos_copiados(textos, destino, ids):
-    """Claves de textos que comparten PALABRAS_IGUALES o más palabras seguidas con algún archivo de las fuentes."""
+    """Claves de textos que comparten PALABRAS_IGUALES o más palabras seguidas con algún archivo de las fuentes.
+
+    Límite (M-02 de T-010): solo ve la copia literal en el mismo idioma. No ve una traducción ni una paráfrasis, y
+    casi todas las fuentes están en inglés. Que un texto sea propio lo asegura escribirlo desde el efecto, sin la
+    fuente a la vista, y la revisión de R."""
     n = PALABRAS_IGUALES
     propios = collections.defaultdict(set)
     for k, t in textos.items():
@@ -226,11 +231,13 @@ def informe(atomos, textos, normalizados, decisiones, hash_lote):
     n = len(atomos)
     s = ['# Cobertura de la extracción de registro HKCU (T-006)', '',
          'Generado por `python -I herramientas/pipeline/extraer.py`: no se edita a mano. Lo que se publica, lo que se excluye y',
-         'los textos se deciden en [`decisiones/registro-hkcu.json`](decisiones/registro-hkcu.json).', '',
+         'los textos se deciden en [`decisiones/registro-hkcu.json`](decisiones/registro-hkcu.json). El control de textos',
+         'copiados solo ve frases iguales en el mismo idioma: no detecta traducciones.', '',
          '## Métricas', '', '| Métrica | Resultado |', '|---|--:|', f'| Átomos | {n} |',
          f'| Sobre valores de registro distintos | {len(set(claves_atomo.values()))} |']
     for k in range(len(ids), 1, -1):
         s.append(f'| Respaldados por {k} proyectos | {sum(len(p) == k for p in proyectos.values())} |')
+    s.append(f'| Respaldados solo por Microsoft | {sum(not p for p in proyectos.values())} |')
     for g, t in (('cambio', 'Microsoft documenta el cambio exacto (RF-14)'), ('relacionado', 'Microsoft documenta la función, no este cambio exacto'),
                  ('sin respaldo', 'Sin documentación de Microsoft')):
         c = sum(v == g for v in grado.values())
@@ -285,13 +292,13 @@ def extraer(destino):
     comprobar_decisiones(propios, decisiones)
     comprobar_referencias(decisiones, destino)
     atomos, textos = armar(propios, decisiones, lock, auditoria)
-    copiados = textos_copiados(textos, destino, decisiones['fuentes'])
-    if copiados:
-        raise ErrorExtraccion(f'textos con {PALABRAS_IGUALES} o más palabras seguidas iguales a una fuente: {copiados}')
     version = canonico.leer(os.path.join(RAIZ, 'catalogo', 'esquema', 'lote.schema.json'))[0]['x-version']
     lote = canonico.archivo({'formato': 'lote-atomos', 'tipo': 'registro', 'version_esquema': version, 'atomos': atomos})
     doc_textos = canonico.leer(TEXTOS)[0]
     doc_textos['textos'] = {**{k: v for k, v in doc_textos['textos'].items() if not k.startswith('atomo.reg-')}, **textos}
+    copiados = textos_copiados(doc_textos['textos'], destino, decisiones['fuentes'])  # también temas y características
+    if copiados:
+        raise ErrorExtraccion(f'textos con {PALABRAS_IGUALES} o más palabras seguidas iguales a una fuente: {copiados}')
     hash_lote = hashlib.sha256(lote.encode('utf-8')).hexdigest()
     salidas = {LOTE: lote, TEXTOS: canonico.archivo(doc_textos), INFORME: informe(atomos, textos, propios, decisiones, hash_lote)}
     return salidas, crudos, [n for _, n in todos]

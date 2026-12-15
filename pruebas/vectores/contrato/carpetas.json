@@ -21,7 +21,7 @@
         "estado": "en_curso",
         "reserva": true,
         "respaldo": "entero",
-        "temporal": "ilegible"
+        "temporal": "cortado"
       },
       "caso": "corte-al-aplicar-mientras-se-actualizaba",
       "espera": {
@@ -73,7 +73,7 @@
     {
       "carpeta": {
         "reserva": true,
-        "temporal": "ilegible"
+        "temporal": "cortado"
       },
       "caso": "corte-en-la-fase-1-respaldo-a-medio-escribir",
       "espera": {
@@ -84,6 +84,7 @@
     },
     {
       "carpeta": {
+        "estado": "en_curso",
         "reserva": true,
         "temporal": "entero"
       },
@@ -175,6 +176,33 @@
         "borra": []
       },
       "hallazgo": "T-004/9"
+    },
+    {
+      "carpeta": {
+        "reserva": true,
+        "temporal": "ilegible"
+      },
+      "caso": "sin-respaldo-y-con-un-temporal-que-no-se-puede-leer",
+      "espera": {
+        "accion": "saltear",
+        "borra": []
+      },
+      "hallazgo": "T-010/M-05"
+    },
+    {
+      "carpeta": {
+        "estado": "completo",
+        "reserva": true,
+        "temporal": "entero"
+      },
+      "caso": "se-perdio-el-ultimo-cambio-de-nombre",
+      "espera": {
+        "accion": "recuperar_y_usar",
+        "borra": [
+          "reserva.bin"
+        ]
+      },
+      "hallazgo": "T-010/M-06"
     }
   ],
   "formato": "vectores-contrato",

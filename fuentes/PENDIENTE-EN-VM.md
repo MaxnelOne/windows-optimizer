@@ -1,6 +1,6 @@
 # Pendiente de probar en Windows real (T-009)
 
-Nada de esto está probado: en la PC del usuario solo se lee (P-14). Los 25 átomos de T-006 se validaron contra el contrato y
+Nada de esto está probado: en la PC del usuario solo se lee (P-14). Los 26 átomos de T-006 se validaron contra el contrato y
 con registros simulados. Falta ver **qué hace Windows**. Todo se prueba en la máquina virtual.
 
 ## Para cada átomo
@@ -25,7 +25,8 @@ Con lo que salga se corrigen `requiere`, textos y requisitos en `decisiones/regi
 | `reg-e4b2cf7ae5537601` | No aprender de lo que escribís a mano | cerrar_sesion | El interruptor de personalización de entrada manuscrita y escritura queda apagado | ¿Queda apagado con este solo, o hace falta también `798dbbdf` y `76016d80`? |
 | `reg-798dbbdf251e8bb1` | No aprender de lo que escribís con el teclado | cerrar_sesion | El mismo interruptor | Lo mismo, con `e4b2cf7a` y `76016d80` |
 | `reg-76016d80952dcb7f` | No usar tus contactos para las sugerencias de escritura | cerrar_sesion | El mismo interruptor | Sin respaldo de Microsoft: ¿tiene algún efecto visible por sí solo? |
-| `reg-5af8eee3a21639b0` | No recibir pedidos de opinión de Windows | cerrar_sesion | La frecuencia de comentarios queda en "Nunca" | ¿Queda en "Nunca" sin tocar `PeriodInNanoSeconds`? Si no, hay que rever la exclusión de ese valor |
+| `reg-5af8eee3a21639b0` | Poner en cero la cantidad de pedidos de opinión | cerrar_sesion | La frecuencia de comentarios queda en "Nunca" | Va junto con `PeriodInNanoSeconds`: probar los dos. ¿Windows acepta el período como DWORD, que es lo que documenta Microsoft? |
+| `reg-2c6a1d0adb473681` | Poner en cero el tiempo entre pedidos de opinión | cerrar_sesion | La frecuencia de comentarios queda en "Nunca" | Va junto con `5af8eee3`. winutil trata este valor como QWORD |
 | `reg-f8ca846fba9f4910` | Desactivar el reconocimiento de voz en línea | cerrar_sesion | El reconocimiento de voz en línea queda apagado; el dictado que lo usa no funciona | ¿Deja de andar también el dictado de Windows + H? El texto de riesgo lo da a entender |
 | `reg-7b16d9901565d668` | Desactivar el identificador de publicidad | cerrar_sesion | El interruptor del identificador de publicidad queda apagado | Microsoft lo documenta en HKLM: confirmar que en el usuario mueve el interruptor |
 | `reg-b507fed3b670e7dc` | Mostrar los archivos ocultos | reiniciar_explorer | Se ven los archivos ocultos y no los protegidos del sistema | ¿Hace falta reiniciar el Explorador, o cambia solo? |
@@ -46,7 +47,7 @@ Con lo que salga se corrigen `requiere`, textos y requisitos en `decisiones/regi
 
 ## En conjunto
 
-- Los 24 átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`cerrar_sesion`) y una sola reversión.
+- Los 25 átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`cerrar_sesion`) y una sola reversión.
 - Desde un valor de búsqueda distinto de 0 y de 1, aplicar `c808cf36` y, en otra sesión, `751ca6fd`: al revertir solo la primera se pide confirmación.
-- Compatibilidad: 20 átomos no tienen build mínimo con evidencia y ninguno tiene edición ni arquitectura. Donde un valor no tenga
+- Compatibilidad: 21 átomos no tienen build mínimo con evidencia y ninguno tiene edición ni arquitectura. Donde un valor no tenga
   efecto, anotar edición y build: es el dato que falta para ocultarlo.

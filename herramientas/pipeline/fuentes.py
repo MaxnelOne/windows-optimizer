@@ -211,10 +211,20 @@ def bajar(fuente, omitidos, clon):
     git(clon, 'checkout', '--quiet', '--detach', fuente['sha'], red=True)
 
 
+def es_clon_de(ruta, fuente):
+    """True si es una carpeta con su propio .git y la url de la fuente: lo único que --reemplazar puede borrar."""
+    if es_enlace(ruta) or not os.path.isdir(os.path.join(ruta, '.git')):
+        return False
+    try:
+        return git(ruta, 'config', '--local', '--get', 'remote.origin.url').decode().strip() == fuente['url']
+    except ErrorGit:
+        return False
+
+
 def descargar(fuente, omitidos, destino, reemplazar=False):
     """Deja la fuente en destino/<id>. Devuelve (estado, detalles); estado: 'sin cambios', 'descargada',
-    'reemplazada', 'distinta' o 'error'. Lo que había no se toca salvo con reemplazar=True, y recién cuando
-    lo nuevo está bajado y comprobado."""
+    'reemplazada', 'distinta' o 'error'. Lo que había no se toca salvo con reemplazar=True, solo si es un clon
+    de esa misma fuente, y recién cuando lo nuevo está bajado y comprobado."""
     final = os.path.join(destino, fuente['id'])
     existe = os.path.lexists(final)
     dif = []
@@ -222,30 +232,30 @@ def descargar(fuente, omitidos, destino, reemplazar=False):
         dif = revisar(final, fuente)
         if not dif:
             return 'sin cambios', []
-        if not reemplazar or es_enlace(final):
+        if not reemplazar:
             return 'distinta', dif
+        if not es_clon_de(final, fuente):
+            return 'distinta', dif + ['no es un clon de esta fuente: no se reemplaza; si no hace falta, borrarlo a mano']
     os.makedirs(destino, exist_ok=True)
     trabajo = tempfile.mkdtemp(prefix='.descarga-', dir=destino)
+    nuevo, viejo = os.path.join(trabajo, 'nuevo'), os.path.join(trabajo, 'viejo')
     try:
-        nuevo = os.path.join(trabajo, 'nuevo')
         os.mkdir(nuevo)
         bajar(fuente, omitidos, nuevo)
         fallas = revisar(nuevo, fuente)
         if fallas:
             return 'error', ['lo descargado no coincide con el lock y se descartó'] + fallas
-        viejo = os.path.join(trabajo, 'viejo')
         if existe:
             os.rename(final, viejo)
-        try:
-            os.rename(nuevo, final)
-        except OSError:
-            if existe:
-                os.rename(viejo, final)
-            raise
+        os.rename(nuevo, final)
         return ('reemplazada' if existe else 'descargada'), dif
     except (ErrorGit, OSError) as e:
         return 'error', [str(e)]
     finally:
+        # También con Ctrl+C: si lo nuevo no llegó a su lugar, vuelve lo viejo. Si eso falla, la excepción sale y
+        # la carpeta de trabajo queda: nunca se borra la única copia.
+        if os.path.lexists(viejo) and not os.path.lexists(final):
+            os.rename(viejo, final)
         borrar(trabajo)
 
 

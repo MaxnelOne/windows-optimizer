@@ -109,6 +109,9 @@ class Contexto:
     def ids_validos(self):
         return {a['id'] for _, a in self.atomos_validos}
 
+    def ids_reales(self):
+        return {a['id'] for f in glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json')) for a in canonico.leer(f)[0]['atomos']}
+
 
 def claves_usadas(atomos, agrupaciones):
     claves = set()
@@ -134,7 +137,7 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
     elif clase == 'lote':
         sem += semantica.validar_lote(doc, textos_base, ctx.proyectos)
     elif clase == 'agrupacion':
-        sem += semantica.validar_agrupacion(doc, ctx.ids_validos(), textos_base)
+        sem += semantica.validar_agrupacion(doc, ctx.ids_reales() if nombre.startswith('catalogo/') else ctx.ids_validos(), textos_base)
     elif clase == 'respaldo':
         sem += semantica.validar_respaldo(doc)
     elif clase == 'ediciones':
@@ -265,6 +268,11 @@ def main(argv):
         if detalle:
             print(f'    {"ok " if not errs else "MAL"} {clase:10} {r}')
     print(f'[3] documentos válidos que pasan: {ok_val}/{len(validos)}')
+
+    agrupados = {x for clase, r, doc, *_ in validos if clase == 'agrupacion' and r.startswith('catalogo/') for c in doc['caracteristicas'] for x in c['atomos']}
+    sueltos = sorted(ctx.ids_reales() - agrupados)
+    print(f'[3b] átomos del catálogo alcanzables desde un tema: {len(ctx.ids_reales()) - len(sueltos)}/{len(ctx.ids_reales())}')
+    fallas += [f'átomo sin característica: {i}' for i in sueltos]
 
     casos = correr_casos(ctx)
     ok_inv = sum(1 for c in casos if c[5])

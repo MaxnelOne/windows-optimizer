@@ -256,6 +256,32 @@ class Descarga(unittest.TestCase):
         self.assertEqual(self.correr(mala, reemplazar=['mentira']), 1)
         self.assertEqual(foto(self.destino), antes)
 
+    def test_reemplazar_no_borra_lo_que_no_es_un_clon_de_la_fuente(self):
+        os.mkdir(self.clon)
+        with open(os.path.join(self.clon, 'mio.txt'), 'wb') as f:
+            f.write(b'no borrar')
+        antes = foto(self.destino)
+        self.assertEqual(self.correr(reemplazar=['mentira']), 1)
+        self.assertEqual(foto(self.destino), antes)
+        git(self.clon, 'init', '-q')  # un repo, pero de otra cosa
+        git(self.clon, 'config', 'remote.origin.url', 'https://github.com/otra/cosa')
+        self.assertEqual(self.correr(reemplazar=['mentira']), 1)
+        self.assertTrue(os.path.exists(os.path.join(self.clon, 'mio.txt')))
+
+    def test_reemplazar_interrumpido_devuelve_lo_viejo(self):
+        self.correr()
+        with open(os.path.join(self.clon, 'a.reg'), 'ab') as f:
+            f.write(b'x')
+        antes, renombrar = foto(self.destino), os.rename
+
+        def ctrl_c(de, a):
+            if os.path.basename(de) == 'nuevo':
+                raise KeyboardInterrupt
+            return renombrar(de, a)
+        with mock.patch('os.rename', ctrl_c), self.assertRaises(KeyboardInterrupt):
+            self.correr(reemplazar=['mentira'])
+        self.assertEqual(foto(self.destino), antes)
+
     def test_falla_no_deja_restos(self):
         for mala in ({**self.fuente, 'sha': 'f' * 40}, {**self.fuente, 'huella': 'sha256:' + '0' * 64}):
             self.assertEqual(self.correr(mala), 1)

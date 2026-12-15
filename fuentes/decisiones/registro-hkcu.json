@@ -15,11 +15,6 @@
       "motivo": "No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event).",
       "nombre": "MouseThreshold2",
       "ruta": "Control Panel\\Mouse"
-    },
-    {
-      "motivo": "winutil y win11debloat borran el valor y Microsoft documenta ponerlo en 0. Ninguna de las dos hace lo que dice Microsoft, así que no se elige entre las dos.",
-      "nombre": "PeriodInNanoSeconds",
-      "ruta": "Software\\Microsoft\\Siuf\\Rules"
     }
   ],
   "formato": "decisiones-registro/1",
@@ -45,7 +40,7 @@
       "riesgo": "bajo",
       "ruta": "Control Panel\\Mouse",
       "textos": {
-        "descripcion": "El puntero recorre siempre la misma distancia para el mismo movimiento de la mano, sin importar qué tan rápido lo hagas. Puede llevarte un tiempo acostumbrarte.",
+        "descripcion": "Mover el mouse rápido deja de llevar el puntero más lejos que moverlo despacio. Al principio el puntero puede parecer más lento.",
         "titulo": "Desactivar la aceleración del mouse"
       },
       "tipo_dato": "REG_SZ",
@@ -71,7 +66,7 @@
       "riesgo": "bajo",
       "ruta": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
       "textos": {
-        "descripcion": "Saca la entrada Galería del panel izquierdo del Explorador de archivos. Tus fotos no se tocan.",
+        "descripcion": "La lista de la izquierda del Explorador queda sin Galería, la vista que junta tus imágenes por fecha. La carpeta Imágenes sigue en su lugar.",
         "titulo": "Ocultar Galería del panel del Explorador"
       },
       "tipo_dato": "REG_DWORD",
@@ -180,8 +175,8 @@
       "riesgo": "medio",
       "ruta": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
       "textos": {
-        "descripcion": "Windows deja de tomar los nombres de tus contactos para personalizar el reconocimiento de escritura y de voz.",
-        "riesgo": "Los nombres de tus contactos pueden reconocerse peor al escribir a mano o dictar.",
+        "descripcion": "Apaga el ajuste que deja a Windows tomar datos de tus contactos al personalizar la escritura. Microsoft no documenta este ajuste.",
+        "riesgo": "Las sugerencias al escribir pueden dejar de conocer los nombres de tus contactos.",
         "titulo": "No usar tus contactos para las sugerencias de escritura"
       },
       "tipo_dato": "REG_DWORD",
@@ -203,8 +198,30 @@
       "riesgo": "bajo",
       "ruta": "Software\\Microsoft\\Siuf\\Rules",
       "textos": {
-        "descripcion": "Pone en cero la cantidad de veces que Windows te pide comentarios. No cambia los datos de diagnóstico que se envían.",
-        "titulo": "No recibir pedidos de opinión de Windows"
+        "descripcion": "Es una de las dos partes de la opción «Nunca» para los comentarios de Windows. La otra es el tiempo entre pedidos, y Microsoft indica poner las dos en cero. No cambia qué datos de diagnóstico se envían.",
+        "titulo": "Poner en cero la cantidad de pedidos de opinión"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.16 Feedback & diagnostics: PeriodInNanoSeconds",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "PeriodInNanoSeconds",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Siuf\\Rules",
+      "textos": {
+        "descripcion": "Es la otra parte de la opción «Nunca» para los comentarios de Windows, junto con la cantidad de pedidos. Sola no alcanza. No cambia qué datos de diagnóstico se envían.",
+        "titulo": "Poner en cero el tiempo entre pedidos de opinión"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0

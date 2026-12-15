@@ -16,6 +16,7 @@ from contrato import canonico, crudo  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOTE = os.path.join(RAIZ, 'catalogo', 'atomos', 'registro.json')
+AGRUPACION = os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json')
 DESTINO = os.path.join(RAIZ, 'pruebas', 'vectores', 'catalogo')
 
 SID = 'S-1-5-21-1111111111-2222222222-3333333333-1001'
@@ -157,23 +158,51 @@ def filtro(atomos):
 
 
 def plan(atomos):
-    """Cada átomo en una característica suya: los pares en conflicto no se confirman juntos, y sí por separado."""
-    pares = sorted({tuple(sorted((i, j))) for i, a in atomos.items() for j in a['relaciones']['conflictos']})
-    usados = {i: atomos[i] for par in pares for i in par}
-    libre = next(i for i in atomos if i not in usados)
-    usados = {i: atomos[i] for i in atomos if i in usados or i == libre}
+    """De las características elegidas al plan, con la agrupación real (ADR 0011)."""
+    doc = canonico.leer(AGRUPACION)[0]
+    if any(a['relaciones']['depende_de'] for a in atomos.values()) or any(c['aplicacion'] != 'todos_o_ninguno' for c in doc['caracteristicas']):
+        raise SystemExit('hay dependencias o los_compatibles: falta generar sus casos')
+    tema = {t['id']: (t['orden'], t['id']) for t in doc['temas']}
+    en_orden = sorted(doc['caracteristicas'], key=lambda c: (tema[c['tema']], c['id']))
+    todas = [c['id'] for c in en_orden]
+    choques = {tuple(sorted((c['id'], d['id']))) for c in en_orden for d in en_orden for x in c['atomos'] for y in d['atomos']
+               if y in atomos[x]['relaciones']['conflictos']}
 
-    def c(i):
-        return 'prueba.' + i
+    def espera(elegidas, build, ubr):
+        """Las características visibles, por tema e id; adentro, en su orden. Cada átomo, la primera vez."""
+        orden = []
+        for c in en_orden:
+            if c['id'] in elegidas and all(lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr) for x in c['atomos']):
+                orden += [x for x in c['atomos'] if x not in orden]
+        pares = sorted({tuple(sorted((x, y))) for x in orden for y in atomos[x]['relaciones']['conflictos'] if y in orden})
+        return {'conflictos': [list(p) for p in pares]} if pares else {'orden': orden, 'arrastrados': []}
 
-    agrupacion = {'temas': [{'id': 'prueba', 'orden': 1}],
-                  'caracteristicas': [{'id': c(i), 'tema': 'prueba', 'aplicacion': 'los_compatibles', 'recomendacion': 'opcional', 'atomos': [i]} for i in usados]}
     casos = []
-    for x, y in pares:
-        casos.append({'caso': f'{x}-con-{y}', 'seleccion': [c(x), c(y)], 'espera': {'conflictos': [[x, y]]}})
-        for i in (x, y):
-            casos.append({'caso': f'{i}-sin-su-conflicto', 'seleccion': [c(i), c(libre)], 'espera': {'orden': sorted([i, libre]), 'arrastrados': []}})
-    return documento('plan', '0011', usados, [{**x, 'entorno': ENTORNO} for x in casos], agrupacion=agrupacion)
+
+    def caso(nombre, seleccion, build=26100, ubr=1):
+        casos.append({'caso': nombre, 'seleccion': seleccion, 'entorno': {**ENTORNO, 'build': build, 'ubr': ubr}, 'espera': espera(seleccion, build, ubr)})
+
+    for c in todas:
+        caso('sola-' + c, [c])
+    caso('ninguna', [])
+    caso('todas', todas)
+    for x, y in sorted(choques):
+        caso(f'{x}-con-{y}', [x, y])
+        for sobra in (x, y):
+            resto = [c for c in todas if c != sobra]
+            caso(f'todas-menos-{sobra}', resto)
+            caso(f'todas-menos-{sobra}-elegidas-al-reves', resto[::-1])
+            caso(f'todas-menos-{sobra}-en-windows-10', resto, 19045, 6000)
+            caso(f'todas-menos-{sobra}-en-22621-2505', resto, 22621, 2505)
+    for t in tema:
+        for x in sorted({c for par in choques for c in par} | {''}):
+            del_tema = [c['id'] for c in en_orden if c['tema'] == t]
+            if x and x not in del_tema or not x and any(set(par) <= set(del_tema) for par in choques):
+                continue
+            caso(f'tema-{t}' + (f'-sin-{x}' if x else ''), [c for c in del_tema if c != x])
+    casos.append({'caso': 'sin-usuario-destino', 'seleccion': todas, 'entorno': {k: v for k, v in ENTORNO.items() if k != 'usuario_destino'},
+                  'espera': {'orden': [], 'arrastrados': []}})
+    return documento('plan', '0011', atomos, casos, agrupacion={k: doc[k] for k in ('temas', 'caracteristicas')})
 
 
 def generar():

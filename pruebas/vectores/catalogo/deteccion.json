@@ -113,6 +113,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-2c6a1d0adb473681": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-2c6a1d0adb473681",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "PeriodInNanoSeconds",
+        "ruta": "Software\\Microsoft\\Siuf\\Rules",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-4ea60cdaabb79f34": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1598,6 +1654,87 @@
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize": {
           "EnableTransparency": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2c6a1d0adb473681",
+      "caso": "reg-2c6a1d0adb473681-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "PeriodInNanoSeconds": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2c6a1d0adb473681",
+      "caso": "reg-2c6a1d0adb473681-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "PeriodInNanoSeconds": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2c6a1d0adb473681",
+      "caso": "reg-2c6a1d0adb473681-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "PeriodInNanoSeconds": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2c6a1d0adb473681",
+      "caso": "reg-2c6a1d0adb473681-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2c6a1d0adb473681",
+      "caso": "reg-2c6a1d0adb473681-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-2c6a1d0adb473681",
+      "caso": "reg-2c6a1d0adb473681-aplicado-solo-en-la-otra-cuenta",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-500\\Software\\Microsoft\\Siuf\\Rules": {
+          "PeriodInNanoSeconds": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
           }

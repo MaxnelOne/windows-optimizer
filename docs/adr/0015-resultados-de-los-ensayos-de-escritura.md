@@ -22,7 +22,8 @@ muestra cuidados que, sin escribirlos, llevan a un motor a fallar sin avisar.
 | H6 más de 32 niveles, permisos heredados, volátiles, hashes de dos copias | precisiones | ADR 0004, ADR 0007 |
 
 **Puntos 7, 8 y 9 de T-004 (ADR 0014), contra los ensayos 5 a 7:**
-- 7, confirmado: en los 6 cortes anteriores al primer reemplazo no había cambios. D propone borrar toda carpeta sin
+- 7, confirmado en parte: en los 6 cortes anteriores al primer reemplazo no había cambios. Recuperar el temporal no se
+  probó (va en T-009). D propone borrar toda carpeta sin
   `respaldo.json`. Se mantiene la excepción: si el temporal está entero, se recupera. Los ensayos matan el proceso,
   no cortan la luz, y un corte real podría perder el cambio de nombre con cambios ya hechos. Recuperarlo de más solo
   agrega un aviso; borrarlo de más pierde el estado previo.

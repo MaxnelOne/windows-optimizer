@@ -91,6 +91,13 @@ class Armar(unittest.TestCase):
             with self.subTest(nombre), self.assertRaises(X.ErrorExtraccion):
                 X.armar(datos, d, LOCK, auditoria)
 
+    def test_alcanza_con_el_cambio_exacto_de_microsoft(self):
+        m = {'documento': 'learn', 'referencia': 'https://learn.microsoft.com/x', 'identificador': 'x', 'version': '2026-01-01'}
+        atomos, _ = X.armar([], decisiones(decision(microsoft=[{**m, 'respalda': 'cambio'}])), LOCK, AUDITORIA)
+        self.assertEqual([f['clase_fuente'] for f in atomos[0]['procedencia']], ['microsoft'])
+        with self.assertRaises(X.ErrorExtraccion):
+            X.armar([], decisiones(decision(microsoft=[{**m, 'respalda': 'relacionado'}])), LOCK, AUDITORIA)
+
     def test_directiva(self):
         ruta = 'Software\\Policies\\Prueba'
         datos = pares(*(crudo(i, clave='HKCU:\\' + ruta) for i in 'ab'))
@@ -111,6 +118,30 @@ class Armar(unittest.TestCase):
         self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b')))[2]), 0)
         self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b', '2')))[2]), 1)
         self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b', '1', 'String')))[2]), 1)
+
+
+class Decisiones(unittest.TestCase):
+    """Lo que corrigió la revisión T-010 en los textos no vuelve."""
+
+    def setUp(self):
+        self.incluir = canonico.leer(X.DECISIONES)[0]['incluir']
+
+    def textos(self, nombre, ruta=''):
+        return [' '.join(d['textos'].values()).lower() for d in self.incluir if d['nombre'] == nombre and ruta in d['ruta']]
+
+    def test_opinion_completa(self):  # I-03
+        dos = {d['nombre']: d['valor'] for d in self.incluir if d['ruta'].endswith('Siuf\\Rules')}
+        self.assertEqual(dos, {'NumberOfSIUFInPeriod': 0, 'PeriodInNanoSeconds': 0})
+        for n in dos:
+            self.assertNotIn('no recibir', self.textos(n)[0])
+
+    def test_galeria_y_mouse_reescritos(self):  # M-02
+        self.assertNotIn('fotos no se tocan', self.textos('System.IsPinnedToNameSpaceTree', 'e88865ea')[0])
+        self.assertNotIn('misma distancia', self.textos('MouseSpeed')[0])
+
+    def test_contactos_no_habla_de_voz(self):  # M-03
+        for palabra in ('voz', 'dictar', 'dictado'):
+            self.assertNotIn(palabra, self.textos('HarvestContacts')[0])
 
 
 class ConClones(unittest.TestCase):

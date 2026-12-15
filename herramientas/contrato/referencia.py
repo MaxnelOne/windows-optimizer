@@ -339,17 +339,18 @@ def revertir_varias(entradas, orden, reg, falla=None, cancela=None):
 
 
 def abrir_carpeta(c):
-    """Qué hacer al abrir con una carpeta de la raíz (ADR 0007). c: {respaldo, temporal} = 'entero' o
-    'ilegible', sin el campo si el archivo no está; estado, si el respaldo está entero; reserva y otros
-    (archivos que no son del programa), si los hay. Devuelve la acción y los archivos que se borran."""
+    """Qué hacer al abrir con una carpeta de la raíz (ADR 0007). c: respaldo = 'entero' o
+    'ilegible'; temporal = 'entero', 'cortado' (se leyó y no es un JSON completo) o 'ilegible'; sin el
+    campo, el archivo no está. estado: el del respaldo entero o, si falta, el del temporal entero.
+    reserva y otros (archivos que no son del programa), si los hay. Devuelve la acción y los archivos que se borran."""
     sobra = (['respaldo.json.tmp'] if 'temporal' in c else []) + (['reserva.bin'] if c.get('reserva') else [])
     if c.get('respaldo') == 'entero':
         return {'accion': 'cerrar' if c['estado'] == 'en_curso' else 'usar', 'borra': sobra}
     if 'respaldo' in c:
         return {'accion': 'saltear', 'borra': []}
     if c.get('temporal') == 'entero':
-        return {'accion': 'recuperar_y_cerrar', 'borra': [x for x in sobra if x == 'reserva.bin']}
-    return {'accion': 'saltear' if c.get('otros') else 'borrar_carpeta', 'borra': []}
+        return {'accion': 'recuperar_y_cerrar' if c['estado'] == 'en_curso' else 'recuperar_y_usar', 'borra': [x for x in sobra if x == 'reserva.bin']}
+    return {'accion': 'saltear' if c.get('otros') or c.get('temporal') == 'ilegible' else 'borrar_carpeta', 'borra': []}
 
 
 # ---------- compatibilidad (ADR 0008) ----------

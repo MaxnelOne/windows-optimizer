@@ -137,7 +137,9 @@ ACLARACIONES = [
     ('punto 6: no deja respaldo si todo estaba aplicado', ' or not atomos:', " or not any(e['resultado'] == 'pendiente' for e in disco):"),
     ('punto 6: cancelar una reversión no la frena', 'if frena or cancela == i:', 'if frena:'),
     ('punto 7: borra un respaldo entero que no llegó a su nombre', "if c.get('temporal') == 'entero':", 'if False:'),
-    ('punto 7: borra una carpeta con archivos ajenos', "'saltear' if c.get('otros') else 'borrar_carpeta'", "'borrar_carpeta'"),
+    ('punto 7: borra una carpeta con archivos ajenos', "if c.get('otros') or c.get('temporal') == 'ilegible'", "if c.get('temporal') == 'ilegible'"),
+    ('M-05: borra una carpeta cuyo temporal no se pudo leer', " or c.get('temporal') == 'ilegible'", ''),
+    ('M-06: cierra como interrumpido todo lo que recupera', "'recuperar_y_cerrar' if c['estado'] == 'en_curso' else 'recuperar_y_usar'", "'recuperar_y_cerrar'"),
     ('punto 8: solo limpia la reserva de lo que está en curso', "'borra': sobra}", "'borra': sobra if c['estado'] == 'en_curso' else []}"),
     ('punto 9: limpia una carpeta con un respaldo ilegible', "return {'accion': 'saltear', 'borra': []}", "return {'accion': 'saltear', 'borra': sobra}"),
 ]
@@ -161,7 +163,7 @@ def main():
         fuente = f.read()
     esq = Esquemas()
     problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
-    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007 y T-009a', ACLARACIONES)):
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES)):
         bien = 0
         for nombre, antes, despues in motores:
             if fuente.count(antes) != 1:

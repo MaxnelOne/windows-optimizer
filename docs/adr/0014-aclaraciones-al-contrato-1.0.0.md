@@ -16,7 +16,7 @@ El texto está en el ADR 0007 y el 0011; acá queda qué se eligió y qué vecto
 | 4 | la dependencia gana a cualquier otro motivo; se corta ya en la fase 1; cuentan como propias las claves que creó un `fallido`; al cancelar o frenar, todo lo pendiente lleva ese motivo | `sesion.json` |
 | 5 | cambio por fuera más corte en el mismo átomo: límite aceptado, con sus dos casos a la vista | `sesion.json` |
 | 6 | plan vacío: sin respaldo; todo aplicado de antes: con respaldo; cancelar en la fase 1: no queda nada; cancelar una reversión: termina la entrada en curso | `sesion.json`, `reversion-varias.json` |
-| 7 | `respaldo.json` aparece recién cuando está comprobado, así que sin él no se tocó nada: la carpeta se borra | `carpetas.json` |
+| 7 | `respaldo.json` aparece recién cuando está comprobado. Sin él, la carpeta se borra solo si el temporal no está o se leyó y está cortado; entero se recupera según su `estado`, e ilegible se saltea (T-010, M-05 y M-06) | `carpetas.json` |
 | 8 | una reserva por reversión, del tamaño de todos sus respaldos; la que sobra se borra al abrir, sea cual sea el estado | `carpetas.json`, `espacio.json` |
 | 9 | un respaldo ilegible se saltea con aviso y no bloquea, salvo que sea el que se quiere revertir | `carpetas.json` |
 

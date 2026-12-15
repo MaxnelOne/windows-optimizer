@@ -102,7 +102,7 @@ $mal = New-Object Collections.Generic.List[string]
 $esquema = Join-Path $raiz 'pruebas\esquema'
 
 # 1. documentos validos y datos reales: se leen y vuelven a salir identicos en forma canonica
-$archivos = @(Get-ChildItem (Join-Path $esquema 'validos') -Recurse -Filter *.json) + @(Get-ChildItem (Join-Path $raiz 'catalogo\datos'), (Join-Path $raiz 'catalogo\i18n'), (Join-Path $raiz 'catalogo\atomos'), (Join-Path $raiz 'pruebas\vectores\catalogo') -Recurse -Filter *.json) + @(Get-Item (Join-Path $raiz 'catalogo\manifiesto.json'))
+$archivos = @(Get-ChildItem (Join-Path $esquema 'validos') -Recurse -Filter *.json) + @(Get-ChildItem (Join-Path $raiz 'catalogo\datos'), (Join-Path $raiz 'catalogo\i18n'), (Join-Path $raiz 'catalogo\atomos'), (Join-Path $raiz 'catalogo\agrupacion'), (Join-Path $raiz 'pruebas\vectores\catalogo') -Recurse -Filter *.json) + @(Get-Item (Join-Path $raiz 'catalogo\manifiesto.json'))
 $iguales = 0
 foreach ($f in $archivos) {
     if (((ConvertTo-Canonico (Read-Doc $f.FullName) 2) + "`n") -ceq [IO.File]::ReadAllText($f.FullName, $utf8)) { $iguales++ } else { $mal.Add("no vuelve identico: $($f.Name)") }

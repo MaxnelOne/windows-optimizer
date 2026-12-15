@@ -113,6 +113,62 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-2c6a1d0adb473681": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-2c6a1d0adb473681",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "PeriodInNanoSeconds",
+        "ruta": "Software\\Microsoft\\Siuf\\Rules",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-4ea60cdaabb79f34": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -1447,6 +1503,7 @@
       "aplica": [
         "reg-0d47678ed833c3e3",
         "reg-1d9068da230966b9",
+        "reg-2c6a1d0adb473681",
         "reg-4ea60cdaabb79f34",
         "reg-529f85c03bff6292",
         "reg-5af8eee3a21639b0",
@@ -1473,6 +1530,19 @@
       "caso": "todo-el-catalogo-sobre-otros-valores",
       "espera": {
         "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
           {
             "estado_previo": {
               "clave_existia": true,
@@ -1859,6 +1929,9 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -1904,6 +1977,10 @@
           },
           "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
             "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "PeriodInNanoSeconds": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
             }
@@ -2036,6 +2113,10 @@
           "NumberOfSIUFInPeriod": {
             "tipo_dato": "REG_DWORD",
             "valor": 1
+          },
+          "PeriodInNanoSeconds": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
           }
         },
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy": {
@@ -2125,6 +2206,7 @@
       "aplica": [
         "reg-0d47678ed833c3e3",
         "reg-1d9068da230966b9",
+        "reg-2c6a1d0adb473681",
         "reg-4ea60cdaabb79f34",
         "reg-529f85c03bff6292",
         "reg-5af8eee3a21639b0",
@@ -2151,6 +2233,14 @@
       "caso": "todo-el-catalogo-sobre-un-perfil-vacio",
       "espera": {
         "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
           {
             "estado_previo": {
               "ancestro_existente": "",
@@ -2417,6 +2507,9 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -2462,6 +2555,10 @@
           },
           "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
             "NumberOfSIUFInPeriod": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            "PeriodInNanoSeconds": {
               "tipo_dato": "REG_DWORD",
               "valor": 0
             }

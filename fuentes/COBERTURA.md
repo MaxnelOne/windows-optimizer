@@ -1,20 +1,22 @@
 # Cobertura de la extracción de registro HKCU (T-006)
 
 Generado por `python -I herramientas/pipeline/extraer.py`: no se edita a mano. Lo que se publica, lo que se excluye y
-los textos se deciden en [`decisiones/registro-hkcu.json`](decisiones/registro-hkcu.json).
+los textos se deciden en [`decisiones/registro-hkcu.json`](decisiones/registro-hkcu.json). El control de textos
+copiados solo ve frases iguales en el mismo idioma: no detecta traducciones.
 
 ## Métricas
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 25 |
-| Sobre valores de registro distintos | 24 |
+| Átomos | 26 |
+| Sobre valores de registro distintos | 25 |
 | Respaldados por 3 proyectos | 22 |
 | Respaldados por 2 proyectos | 3 |
-| Microsoft documenta el cambio exacto (RF-14) | 8 (32 %) |
-| Microsoft documenta la función, no este cambio exacto | 12 (48 %) |
-| Sin documentación de Microsoft | 5 (20 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `7e10b579478591da4da97e9ef6565d58199d4262ca3914001269b4216516ba63` |
+| Respaldados solo por Microsoft | 1 |
+| Microsoft documenta el cambio exacto (RF-14) | 9 (34 %) |
+| Microsoft documenta la función, no este cambio exacto | 12 (46 %) |
+| Sin documentación de Microsoft | 5 (19 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `d0544b157cb19511390fd75fa53a80982b527d1b5f9633f31f7cf53b7ae5080c` |
 
 ## Por fuente (regla R14)
 
@@ -38,7 +40,8 @@ proyecto ni el cambio exacto en Microsoft.
 | `reg-e4b2cf7ae5537601` | No aprender de lo que escribís a mano | `Software\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | REG_DWORD `1` | 3 | cambio | medio |
 | `reg-798dbbdf251e8bb1` | No aprender de lo que escribís con el teclado | `Software\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | REG_DWORD `1` | 3 | cambio | medio |
 | `reg-76016d80952dcb7f` | No usar tus contactos para las sugerencias de escritura | `Software\Microsoft\InputPersonalization\TrainedDataStore` → `HarvestContacts` | REG_DWORD `0` | 3 | sin respaldo | medio |
-| `reg-5af8eee3a21639b0` | No recibir pedidos de opinión de Windows | `Software\Microsoft\Siuf\Rules` → `NumberOfSIUFInPeriod` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-5af8eee3a21639b0` | Poner en cero la cantidad de pedidos de opinión | `Software\Microsoft\Siuf\Rules` → `NumberOfSIUFInPeriod` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-2c6a1d0adb473681` | Poner en cero el tiempo entre pedidos de opinión | `Software\Microsoft\Siuf\Rules` → `PeriodInNanoSeconds` | REG_DWORD `0` | 0 | cambio | bajo |
 | `reg-f8ca846fba9f4910` | Desactivar el reconocimiento de voz en línea | `Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` → `HasAccepted` | REG_DWORD `0` | 3 | cambio | medio |
 | `reg-7b16d9901565d668` | Desactivar el identificador de publicidad | `Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | REG_DWORD `0` | 3 | relacionado | bajo |
 | `reg-b507fed3b670e7dc` | Mostrar los archivos ocultos | `Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Hidden` | REG_DWORD `1` | 3 | relacionado | bajo |
@@ -64,7 +67,6 @@ proyecto ni el cambio exacto en Microsoft.
 | `Control Panel\Accessibility\StickyKeys` → `Flags` | Las fuentes difieren en el tipo: winutil escribe REG_DWORD y las otras dos, REG_SZ. Además el valor es un conjunto de banderas: escribir 506 entero pisa las demás preferencias de Teclas especiales y las apaga a quien las necesita. El contrato no expresa el cambio de una sola bandera. |
 | `Control Panel\Mouse` → `MouseThreshold1` | No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
 | `Control Panel\Mouse` → `MouseThreshold2` | No tiene efecto propio: con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event). |
-| `Software\Microsoft\Siuf\Rules` → `PeriodInNanoSeconds` | winutil y win11debloat borran el valor y Microsoft documenta ponerlo en 0. Ninguna de las dos hace lo que dice Microsoft, así que no se elige entre las dos. |
 
 Quedan 109 valores sin decidir, para las próximas rebanadas: 36 están en dos
 fuentes y 73 en una sola. Se exige decisión solo sobre los que están en las 3.

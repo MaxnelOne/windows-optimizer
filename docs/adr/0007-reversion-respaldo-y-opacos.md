@@ -31,7 +31,9 @@ antes de tocar el sistema, y después solo se le agregan resultados.
 3. Se crea la **reserva** y se escribe el respaldo con `estado: en_curso`. Los dos se vuelcan al disco
    (`FlushFileBuffers`), y el respaldo se relee y se compara. Se escribe como `respaldo.json.tmp` y recibe su
    nombre final recién después de compararlo, así que **si existe `respaldo.json`, la fase 1 terminó**. Las
-   actualizaciones usan ese mismo nombre temporal.
+   actualizaciones usan ese mismo nombre temporal. El cambio de nombre, la primera vez y siempre, se hace con
+   `MoveFileExW` y `MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH`, que no vuelve hasta que está en el disco.
+   `File.Replace`, `File.Move` y `Move-Item` no lo aseguran: un corte podría perder el nombre con cambios ya hechos.
 4. Si falla el 2 o el 3, por la causa que sea (disco lleno, sin permiso, raíz no segura, lo releído no
    coincide), **no se aplica nada**: se borra lo que se haya escrito, se avisa la causa con
    `RESPALDO_NO_DISPONIBLE` y no se deja aplicar hasta resolverla.
@@ -111,16 +113,20 @@ revertirla otra vez da `revertido` sin escribir.
   pueden revertir después. El `estado` del respaldo no cambia.
 - Un corte no cambia el `estado` del respaldo: se vuelve a revertir. La reserva que quede se borra al abrir.
 
-**Qué se hace al abrir** con cada carpeta de la raíz, una vez tomado el mutex. "Ilegible" = no se puede leer, no
-cumple el esquema o es de otra MAYOR.
+**Qué se hace al abrir** con cada carpeta de la raíz, una vez tomado el mutex. Un archivo está:
+- **entero**: se leyó, es un JSON completo, cumple el esquema y es de la misma MAYOR;
+- **cortado**: se leyó hasta el final y no es un JSON completo;
+- **ilegible**: no se pudo leer (permisos, antivirus, error de disco), no cumple el esquema o es de otra MAYOR. Ante
+  la duda, es ilegible. Un `respaldo.json` cortado se trata como ilegible.
 
 | `respaldo.json` | Qué significa | Qué se hace |
 |---|---|---|
 | entero, `en_curso` | hubo un corte al aplicar | se borra el temporal, se cierra la sesión (ADR 0011) y después se borra la reserva |
 | entero, otro estado | terminó; pudo cortarse una reversión | se borran el temporal y la reserva; se usa |
 | ilegible | se dañó o es de una versión más nueva | **se saltea con aviso** (`ui.respaldo.ilegible`): no se borra ni se repara nada |
-| falta, y el temporal está entero | corte al final de la fase 1, o un corte de luz que perdió el cambio de nombre | el temporal pasa a ser `respaldo.json` y se sigue como en la primera fila |
+| falta, y el temporal está entero | corte al final de la fase 1, o un corte de luz que perdió el cambio de nombre | el temporal pasa a ser `respaldo.json` y se sigue **según su `estado`**: `en_curso`, primera fila; otro, segunda |
 | falta, y el temporal no está o está cortado | corte en la fase 1: no se tocó nada | se borra la carpeta, sin avisar; si tiene un archivo que no es del programa, se saltea con aviso |
+| falta, y el temporal está ilegible | no se sabe qué tiene | **se saltea con aviso**: no se borra nada |
 
 **Un respaldo ilegible no bloquea nada**, salvo que sea uno de los que se van a revertir. No cuenta para RF-10 ni
 se reintentan sus `claves_restantes`, y el aviso dice cuál es. Se puede porque aplicar captura todo de nuevo y
