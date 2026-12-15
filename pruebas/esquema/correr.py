@@ -273,6 +273,9 @@ def main(argv):
     sueltos = sorted(ctx.ids_reales() - agrupados)
     print(f'[3b] átomos del catálogo alcanzables desde un tema: {len(ctx.ids_reales()) - len(sueltos)}/{len(ctx.ids_reales())}')
     fallas += [f'átomo sin característica: {i}' for i in sueltos]
+    arbol = [x for clase, r, doc, *_ in validos if clase == 'agrupacion' and r.startswith('catalogo/') for x in semantica.arbol_del_catalogo(doc)]
+    print(f'[3c] problemas en el árbol de grupos del catálogo (ADR 0017): {len(arbol)}')
+    fallas += arbol
 
     casos = correr_casos(ctx)
     ok_inv = sum(1 for c in casos if c[5])

@@ -137,7 +137,8 @@ revertir compara con el estado actual antes de escribir. Vectores: `carpetas.jso
 **Átomos que comparten claves nuevas.** Los dos se capturan antes de que exista la clave, así que los dos
 tienen `clave_existia: false` y el mismo `ancestro_existente`. En orden inverso, el segundo saca su valor y
 deja la clave, que todavía tiene el del primero, en `claves_restantes`; el primero saca el suyo y la borra.
-Revertir solo uno no toca lo del otro. Vectores: `sesion.json`, `reversion-varias.json`.
+Revertir solo uno no toca lo del otro. Si la colmena del usuario no está cargada, las `claves_restantes` no se tocan: no
+se sabe si siguen, y se reintentan cuando esté cargada. Vectores: `sesion.json`, `reversion-varias.json`.
 
 **Si no se pudo capturar, no se aplica** (R-RSP-CAPTURA):
 

@@ -279,6 +279,32 @@ def validar_agrupacion(doc, ids_atomos, textos_base):
     return sorted(set(salida))
 
 
+def arbol_del_catalogo(doc):
+    """Reglas del ADR 0017 para la agrupación que se publica. No son del esquema 1.0.0: un motor no las exige."""
+    salida, temas = [], doc['temas']
+    padre = {t['id']: t.get('padre') for t in temas}
+    salida += [f'{i}: un grupo no contiene grupos' for i, p in padre.items() if p and padre.get(p)]
+    raices = [t['id'] for t in temas if not padre[t['id']]]
+    esperado = [x for r in raices for x in [r] + [t['id'] for t in temas if padre[t['id']] == r]]
+    if esperado != [t['id'] for t in temas]:
+        salida.append('temas: cada grupo tiene que ir después de su tema y antes del tema siguiente')
+    conj = {c['id']: set(c['atomos']) for c in doc['caracteristicas']}
+    duenio, opciones = {}, {i: 0 for i in padre}
+    for c in doc['caracteristicas']:
+        partes = [j for j in conj if conj[j] < conj[c['id']]]
+        if partes:
+            if set().union(*(conj[j] for j in partes)) != conj[c['id']] or c['aplicacion'] != 'los_compatibles' or padre[c['tema']]:
+                salida.append(f'{c["id"]}: un conjunto es los_compatibles, va en un tema y solo junta opciones enteras')
+            continue
+        opciones[c['tema']] += 1
+        for x in c['atomos']:
+            if x in duenio:
+                salida.append(f'{x}: está en dos opciones, {duenio[x]} y {c["id"]}')
+            duenio[x] = c['id']
+    salida += [f'{i}: un grupo tiene dos opciones o más' for i, p in padre.items() if p and opciones[i] < 2]
+    return salida
+
+
 def cumple(accion, deseado, actual):
     """True si el estado capturado (estado_previo) es el que deja la acción de registro. Los valores se
     comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""

@@ -1,6 +1,6 @@
 # 0016. Confirmar el registro con una lectura de otro proceso
 
-Estado: propuesto (T-008c), **incompleto**: faltan la implementación de referencia y los vectores.
+Estado: propuesto (T-008c). Regla decidida por la orquestadora a partir de M2-01.
 
 ## Contexto
 Un proceso abierto desde una aplicación empaquetada (MSIX) puede ver una copia privada del registro del usuario.
@@ -13,6 +13,7 @@ sigue cambiado (M2-01 en `docs/revisiones/T-010-parte-2.md`).
 
 **Al abrir**, sin simulación, se comparan los objetivos de registro del catálogo, ya resueltos, con la lectura
 independiente. Si alguno difiere o no se puede comparar, no se aplica ni se revierte nada. En simulación, solo se avisa.
+Texto: `ui.bloqueo.registro_privado`.
 
 **Después de cada escritura o borrado**, al aplicar y al revertir, además de releer se confirma con la lectura
 independiente. Hace falta porque con la copia privada vacía las dos lecturas coinciden hasta la primera escritura.
@@ -23,7 +24,10 @@ independiente. Hace falta porque con la copia privada vacía las dos lecturas co
 | la independiente no coincide | `fallido` con `PROTEGIDO` | `fallido` con `PROTEGIDO` |
 | la independiente no se pudo hacer | `fallido` con `ACCESO_DENEGADO` | `fallido` con `ACCESO_DENEGADO` |
 
-En los dos últimos casos **se frena todo**. `fallido` conserva `estado_previo`, así que la entrada sigue siendo
+Si la relectura propia ya falla, vale lo de siempre (ADR 0004) y no se frena. Al revertir se confirma siempre, también si no
+hizo falta escribir.
+
+En los dos últimos casos de la tabla **se frena todo**. `fallido` conserva `estado_previo`, así que la entrada sigue siendo
 revertible; un intento `fallido` tampoco impide otro. `error.mensaje` dice que falló la lectura independiente.
 - Al aplicar, las entradas `pendiente` que siguen quedan `omitido` con `ERROR_INTERNO` y ese mismo detalle, y el respaldo
   queda `incompleto`. Al revertir, las que siguen quedan sin intento.
@@ -42,4 +46,9 @@ revertible; un intento `fallido` tampoco impide otro. `error.mensaje` dice que f
 
 ## Consecuencias
 - Compatible con 1.0.0: no cambia ningún esquema.
+- Vectores: `vista-registro.json`, `sesion.json` y `reversion-varias.json` (los de M2-01). No cubren cómo se convierte
+  cada tipo a lo que da WMI: eso lo prueba el motor.
 - Sin una lectura independiente que funcione, el programa no aplica ni revierte.
+- De `PENDIENTES-CONTRATO.md` de B se resolvió el 3 (ADR 0007). Quedan para después, sin frenar la 1.0.0: 1, esquemas en
+  el manifiesto; 2, respaldo de una MENOR más nueva; 4, decir que "entero" incluye las reglas R-RSP-*; 5, subcarpetas
+  con otro nombre, enlaces e `id` distinto. Lo que hace hoy el motor en cada uno es lo prudente.
