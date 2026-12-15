@@ -2,19 +2,6 @@
   "casos": [
     {
       "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "falta-textos",
-      "espera": [
-        "R-ATO-ESTRUCTURA"
-      ],
-      "parche": [
-        {
-          "op": "remove",
-          "path": "/textos"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "campo-desconocido",
       "espera": [
         "R-ATO-ESTRUCTURA"
@@ -72,37 +59,6 @@
     },
     {
       "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "portabilidad-invalida",
-      "espera": [
-        "R-PORT-VALOR",
-        "R-PORT-COMANDO",
-        "R-DET-PORTABILIDAD",
-        "R-REV-PORTABILIDAD"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/portabilidad",
-          "value": "mixto"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/comando-opaco-sistema.json",
-      "caso": "comando-estructurado",
-      "espera": [
-        "R-PORT-COMANDO"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/portabilidad",
-          "value": "estructurado"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "alcance-invalido",
       "espera": [
         "R-ALC-VALOR",
@@ -113,21 +69,6 @@
           "op": "replace",
           "path": "/alcance",
           "value": "global"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "alcance-regla-invalida",
-      "espera": [
-        "R-ALC-REGLA-VALOR",
-        "R-ALC-TIPO-SISTEMA"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/alcance_regla",
-          "value": "ALC-X"
         }
       ]
     },
@@ -146,24 +87,9 @@
       ]
     },
     {
-      "base": "validos/atomo/comando-opaco-sistema.json",
-      "caso": "comando-sin-alc-manual",
-      "espera": [
-        "R-ALC-MANUAL"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/alcance_regla",
-          "value": "ALC-TIPO-SISTEMA"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "valor-sin-tipo-dato",
       "espera": [
-        "R-VALOR-PAR",
         "R-VALOR-REQUERIDO"
       ],
       "parche": [
@@ -184,16 +110,11 @@
           "op": "add",
           "path": "/valor",
           "value": "x"
-        },
-        {
-          "op": "add",
-          "path": "/tipo_dato",
-          "value": "cadena"
         }
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "establecer-sin-valor",
       "espera": [
         "R-VALOR-REQUERIDO"
@@ -210,10 +131,10 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-con-tipo-generico",
       "espera": [
-        "R-VALOR-REG"
+        "R-VALOR-TIPO-DATO"
       ],
       "parche": [
         {
@@ -224,11 +145,10 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "tipo-dato-desconocido",
       "espera": [
-        "R-VALOR-TIPO-DATO",
-        "R-VALOR-REG"
+        "R-VALOR-TIPO-DATO"
       ],
       "parche": [
         {
@@ -270,24 +190,20 @@
       "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "estructurado-con-consulta",
       "espera": [
-        "R-DET-PORTABILIDAD"
+        "R-DET-COMANDO"
       ],
       "parche": [
         {
-          "op": "replace",
-          "path": "/estado/deteccion",
+          "op": "add",
+          "path": "/deteccion",
           "value": {
-            "consulta": {
-              "codigo": "$true",
-              "interprete": "powershell"
-            },
-            "modo": "consulta"
+            "modo": "no_detectable"
           }
         }
       ]
     },
     {
-      "base": "validos/atomo/tarea-deshabilitar.json",
+      "base": "validos/atomo/comando-opaco-sistema.json",
       "caso": "consulta-sobrante",
       "espera": [
         "R-DET-ESTRUCTURA"
@@ -295,7 +211,7 @@
       "parche": [
         {
           "op": "add",
-          "path": "/estado/deteccion/consulta",
+          "path": "/deteccion/consulta",
           "value": {
             "codigo": "$true",
             "interprete": "powershell"
@@ -307,7 +223,7 @@
       "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "estructurado-con-codigo-reversion",
       "espera": [
-        "R-REV-PORTABILIDAD"
+        "R-REV-TIPO"
       ],
       "parche": [
         {
@@ -350,75 +266,6 @@
           "op": "replace",
           "path": "/reversion/motivo",
           "value": "datos_eliminados"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "inverso-sin-estrategia",
-      "espera": [
-        "R-REV-ESTRATEGIA"
-      ],
-      "parche": [
-        {
-          "op": "add",
-          "path": "/reversion/atomo_inverso",
-          "value": "tsk-0000000000000000"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "falta-predeterminado",
-      "espera": [
-        "R-EST-ESTRUCTURA"
-      ],
-      "parche": [
-        {
-          "op": "remove",
-          "path": "/estado/predeterminado"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "predeterminado-estado-invalido",
-      "espera": [
-        "R-PRED"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/estado/predeterminado/estado",
-          "value": "tal_vez"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "predeterminado-desconocido-afirma",
-      "espera": [
-        "R-PRED-DESCONOCIDO"
-      ],
-      "parche": [
-        {
-          "op": "add",
-          "path": "/estado/predeterminado/objetivo_ausente",
-          "value": true
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/registro-hkcu-establecer.json",
-      "caso": "ausente-con-valor",
-      "espera": [
-        "R-PRED-AUSENTE"
-      ],
-      "parche": [
-        {
-          "op": "add",
-          "path": "/estado/predeterminado/objetivo_ausente",
-          "value": true
         }
       ]
     },
@@ -522,9 +369,13 @@
       ],
       "parche": [
         {
-          "op": "replace",
-          "path": "/requisitos/build/minimo",
-          "value": 5
+          "op": "add",
+          "path": "/requisitos/build/rangos",
+          "value": [
+            {
+              "minimo": 5
+            }
+          ]
         }
       ]
     },
@@ -548,7 +399,7 @@
       "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "requiere-invalido",
       "espera": [
-        "R-EFE-ESTRUCTURA"
+        "R-EFE-REQUIERE"
       ],
       "parche": [
         {
@@ -576,22 +427,6 @@
     },
     {
       "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "riesgo-alto-sin-motivo",
-      "espera": [
-        "R-EFE-RIESGO"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/efectos/riesgo",
-          "value": {
-            "nivel": "alto"
-          }
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "conflicto-repetido",
       "espera": [
         "R-REL-ESTRUCTURA"
@@ -601,8 +436,8 @@
           "op": "replace",
           "path": "/relaciones/conflictos",
           "value": [
-            "svc-72ff70cfc0a85a15",
-            "svc-72ff70cfc0a85a15"
+            "svc-b9ba1cb67d9fceb9",
+            "svc-b9ba1cb67d9fceb9"
           ]
         }
       ]
@@ -645,33 +480,6 @@
           "op": "replace",
           "path": "/procedencia/0/commit",
           "value": "abc"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "falta-descripcion",
-      "espera": [
-        "R-TXT-ESTRUCTURA"
-      ],
-      "parche": [
-        {
-          "op": "remove",
-          "path": "/textos/descripcion"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "texto-incrustado",
-      "espera": [
-        "R-TXT-CLAVE"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/textos/titulo",
-          "value": "Texto Incrustado"
         }
       ]
     },
@@ -734,7 +542,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-eliminar-clave.json",
+      "base": "validos/atomo/provisional-registro-eliminar-clave.json",
       "caso": "registro-accion-invalida",
       "espera": [
         "R-REG-ACCION"
@@ -748,7 +556,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-colmena-hkcr",
       "espera": [
         "R-REG-OBJETIVO"
@@ -762,7 +570,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-ruta-con-colmena",
       "espera": [
         "R-REG-RUTA"
@@ -776,7 +584,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "registro-ruta-barra-doble",
       "espera": [
         "R-REG-RUTA"
@@ -790,7 +598,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-eliminar-clave.json",
+      "base": "validos/atomo/provisional-registro-eliminar-clave.json",
       "caso": "clave-con-nombre",
       "espera": [
         "R-REG-NOMBRE"
@@ -818,7 +626,7 @@
       ]
     },
     {
-      "base": "validos/atomo/registro-vista32-cadena.json",
+      "base": "validos/atomo/registro-hklm-cadena.json",
       "caso": "hklm-con-alcance-usuario",
       "espera": [
         "R-ALC-REG-MAQUINA"
@@ -1136,10 +944,6 @@
         {
           "op": "remove",
           "path": "/valor"
-        },
-        {
-          "op": "remove",
-          "path": "/tipo_dato"
         }
       ]
     },
@@ -1209,10 +1013,6 @@
         {
           "op": "remove",
           "path": "/valor"
-        },
-        {
-          "op": "remove",
-          "path": "/tipo_dato"
         }
       ]
     },
@@ -1435,13 +1235,13 @@
       "espera": [
         "R-ID-DERIVADO",
         "R-ID-UNICO",
-        "R-TXT-DERIVADA"
+        "R-I18N-FALTA"
       ],
       "parche": [
         {
           "op": "replace",
           "path": "/id",
-          "value": "svc-72ff70cfc0a85a15"
+          "value": "svc-b9ba1cb67d9fceb9"
         }
       ]
     },
@@ -1483,7 +1283,7 @@
         {
           "op": "add",
           "path": "/relaciones/conflictos/-",
-          "value": "svc-72ff70cfc0a85a15"
+          "value": "svc-b9ba1cb67d9fceb9"
         }
       ]
     },
@@ -1497,7 +1297,7 @@
         {
           "op": "add",
           "path": "/relaciones/depende_de/-",
-          "value": "pwr-3faea1a2546eba58"
+          "value": "pwr-b4fd3ab30bcc900f"
         }
       ]
     },
@@ -1530,20 +1330,6 @@
       ]
     },
     {
-      "base": "validos/atomo/firewall-crear.json",
-      "caso": "inverso-de-otro-objetivo",
-      "espera": [
-        "R-REL-INVERSO"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/reversion/atomo_inverso",
-          "value": "tsk-31ab8f1c2998409c"
-        }
-      ]
-    },
-    {
       "base": "validos/atomo/registro-hklm-directiva.json",
       "caso": "policies-sin-directiva",
       "espera": [
@@ -1561,68 +1347,9 @@
     },
     {
       "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "clave-de-texto-inexistente",
-      "espera": [
-        "R-I18N-FALTA"
-      ],
-      "parche": [
-        {
-          "op": "add",
-          "path": "/textos/advertencia",
-          "value": "atomo.tsk-31ab8f1c2998409c.advertencia"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "clave-no-derivada",
-      "espera": [
-        "R-TXT-DERIVADA"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/textos/titulo",
-          "value": "atomo.svc-72ff70cfc0a85a15.titulo"
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
-      "caso": "solo-hone",
-      "espera": [
-        "R-PROC-HONE"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/procedencia",
-          "value": [
-            {
-              "archivo": "HoneCtrl.bat",
-              "clase": "hecho",
-              "commit": "0123456789abcdef0123456789abcdef01234567",
-              "extractor": {
-                "nombre": "ejemplo",
-                "version": "1.0.0"
-              },
-              "linea": {
-                "desde": 1,
-                "hasta": 1
-              },
-              "opcion": "x",
-              "proyecto": "honectrl",
-              "spdx": "LicenseRef-Hone-Terms"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "base": "validos/atomo/tarea-deshabilitar.json",
       "caso": "clase-copiada",
       "espera": [
-        "R-PROC-SIN-COPIA"
+        "R-PROC-FUENTE"
       ],
       "parche": [
         {
@@ -1684,16 +1411,14 @@
       ],
       "parche": [
         {
-          "op": "replace",
-          "path": "/requisitos/build",
-          "value": {
-            "evidencia": {
-              "fuente": "ninguna",
-              "nivel": "desconocido"
-            },
-            "maximo": 19045,
-            "minimo": 22000
-          }
+          "op": "add",
+          "path": "/requisitos/build/rangos",
+          "value": [
+            {
+              "maximo": 19045,
+              "minimo": 22000
+            }
+          ]
         }
       ]
     },
@@ -1722,6 +1447,648 @@
       ],
       "parche": [],
       "texto_no_canonico": true
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "textos-en-el-atomo",
+      "espera": [
+        "R-ATO-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/textos",
+          "value": {
+            "titulo": "atomo.tsk-31ab8f1c2998409c.titulo"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "riesgo-desconocido",
+      "espera": [
+        "R-EFE-RIESGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/riesgo",
+          "value": "extremo"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "riesgo-con-la-forma-anterior",
+      "espera": [
+        "R-EFE-RIESGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/riesgo",
+          "value": {
+            "nivel": "bajo"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "efectos-sin-directiva",
+      "espera": [
+        "R-EFE-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/efectos/directiva"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "tipo-dato-fuera-de-registro",
+      "espera": [
+        "R-VALOR-REG"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/tipo_dato",
+          "value": "REG_SZ"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-sin-deteccion",
+      "espera": [
+        "R-DET-COMANDO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/deteccion"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-sistema.json",
+      "caso": "comando-que-promete-restaurar",
+      "espera": [
+        "R-REV-COMANDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion",
+          "value": {
+            "estrategia": "restaurar_estado_previo",
+            "motivo": "estado_previo_capturable",
+            "reversibilidad": "reversible"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-usuario.json",
+      "caso": "codigo-sin-estrategia-codigo",
+      "espera": [
+        "R-REV-ESTRATEGIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/reversion/codigo"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-directiva.json",
+      "caso": "hkcu-directiva-con-alcance-sistema",
+      "espera": [
+        "R-ALC-REG-HKCU"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "sistema"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "build-con-la-forma-anterior",
+      "espera": [
+        "R-REQ-BUILD"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/requisitos/build/minimo",
+          "value": 19045
+        },
+        {
+          "op": "add",
+          "path": "/requisitos/build/maximo",
+          "value": null
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "rangos-vacios",
+      "espera": [
+        "R-REQ-BUILD"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/requisitos/build/rangos",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-directiva.json",
+      "caso": "ubr-negativo",
+      "espera": [
+        "R-REQ-BUILD"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/requisitos/build/rangos/0/ubr_minimo",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "rangos-desordenados",
+      "espera": [
+        "R-ORDEN"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/requisitos/build/rangos",
+          "value": [
+            {
+              "minimo": 22631
+            },
+            {
+              "maximo": 19045,
+              "minimo": 19045
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "qword-mayor-que-el-maximo",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_QWORD"
+        },
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "18446744073709551616"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-establecer.json",
+      "caso": "dword-con-signo",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "wow6432node-en-la-ruta",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Run"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "nativa"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "controlset001-en-la-ruta",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SYSTEM\\ControlSet001\\Control\\Power"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "nativa"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-binario.json",
+      "caso": "vista-32-donde-no-hay-redireccion",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-directiva.json",
+      "caso": "vista-32-en-directivas",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "vista-32-en-clave-compartida",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\x.exe"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "vista-32-en-clave-redirigida-que-no-esta-en-la-lista",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-binario.json",
+      "caso": "vista-32-en-clases-del-usuario",
+      "espera": [
+        "R-REG-FORMA-UNICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "Software\\Classes\\Local Settings"
+        },
+        {
+          "op": "replace",
+          "path": "/objetivo/vista",
+          "value": "32"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "multi-sz-con-cadena-vacia",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_MULTI_SZ"
+        },
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": [
+            "a",
+            "",
+            "b"
+          ]
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "sz-con-nulo-adentro",
+      "espera": [
+        "R-VALOR-COHERENCIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "a\u0000b"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hku-crear-clave.json",
+      "caso": "hku-con-el-sid-de-una-persona",
+      "espera": [
+        "R-REG-HKU"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "S-1-5-21-1-2-3-1001\\Software\\x"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hku-crear-clave.json",
+      "caso": "hku-con-el-alias-de-default",
+      "espera": [
+        "R-REG-HKU"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo/ruta",
+          "value": "S-1-5-18\\Software\\x"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/registro-hklm-cadena.json",
+      "caso": "inicio-de-servicio-como-registro",
+      "espera": [
+        "R-REG-TIPO-ESPECIFICO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "nombre": "Start",
+            "ruta": "SYSTEM\\CurrentControlSet\\Services\\DiagTrack",
+            "vista": "nativa"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_DWORD"
+        },
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": 4
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/provisional-registro-eliminar-clave.json",
+      "caso": "eliminar-clave-sin-conflicto-debajo",
+      "espera": [
+        "R-REL-MISMO-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "ruta": "SOFTWARE\\Policies\\Microsoft",
+            "vista": "nativa"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/efectos/directiva",
+          "value": {
+            "es_directiva": true,
+            "pisable_por": [
+              "gpo_dominio",
+              "mdm"
+            ]
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/efectos/riesgo",
+          "value": "bajo"
+        }
+      ],
+      "recalcular_id": true
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "riesgo-alto-sin-texto",
+      "espera": [
+        "R-I18N-FALTA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/riesgo",
+          "value": "alto"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "hone-como-unica-fuente",
+      "espera": [
+        "R-PROC-PROYECTO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia",
+          "value": [
+            {
+              "archivo": "x.bat",
+              "clase": "hecho",
+              "clase_fuente": "proyecto",
+              "commit": "0123456789abcdef0123456789abcdef01234567",
+              "extractor": {
+                "nombre": "ejemplo",
+                "version": "1.0.0"
+              },
+              "linea": {
+                "desde": 1,
+                "hasta": 1
+              },
+              "opcion": "x",
+              "proyecto": "honectrl",
+              "spdx": "LicenseRef-X"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "hone-como-fuente-secundaria",
+      "espera": [
+        "R-PROC-PROYECTO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/procedencia/1",
+          "value": {
+            "archivo": "x.bat",
+            "clase": "hecho",
+            "clase_fuente": "proyecto",
+            "commit": "0123456789abcdef0123456789abcdef01234567",
+            "extractor": {
+              "nombre": "ejemplo",
+              "version": "1.0.0"
+            },
+            "linea": {
+              "desde": 1,
+              "hasta": 1
+            },
+            "opcion": "x",
+            "proyecto": "honectrl",
+            "spdx": "LicenseRef-X"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-directiva.json",
+      "caso": "microsoft-sin-identificador",
+      "espera": [
+        "R-PROC-FUENTE"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/procedencia/0/identificador"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-directiva.json",
+      "caso": "microsoft-con-commit-de-proyecto",
+      "espera": [
+        "R-PROC-FUENTE"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/procedencia/0/commit",
+          "value": "0123456789abcdef0123456789abcdef01234567"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/registro-hkcu-directiva.json",
+      "caso": "microsoft-con-url-ajena",
+      "espera": [
+        "R-PROC-MICROSOFT"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/referencia",
+          "value": "https://ejemplo.invalid/policy"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/tarea-deshabilitar.json",
+      "caso": "codigo-propio-tomado-de-un-proyecto",
+      "espera": [
+        "R-PROC-CLASE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/procedencia/0/clase",
+          "value": "codigo_propio"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-opaco-usuario.json",
+      "caso": "comando-sin-codigo-propio",
+      "espera": [
+        "R-PROC-CODIGO-PROPIO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/procedencia/0"
+        }
+      ]
     }
   ],
   "clase": "atomo",

@@ -1,44 +1,28 @@
 {
   "accion": "eliminar_regla",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
-  },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
+    "riesgo": "bajo"
   },
   "id": "fwl-b747e8dfd047df97",
   "objetivo": {
     "nombre_regla": "OptimizerRebuild-bloquear-compattel"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "catalogo/manual/inversos.json",
       "clase": "hecho",
-      "opcion": "inverso de firewall-crear",
-      "proyecto": "manual"
+      "clase_fuente": "manual",
+      "opcion": "inverso de firewall-crear"
     }
   ],
   "relaciones": {
     "conflictos": [
-      "fwl-cff5591f2c39a25d"
+      "fwl-db267c6fc53a0751"
     ],
     "depende_de": []
   },
@@ -56,9 +40,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -74,10 +56,6 @@
     "estrategia": "restaurar_estado_previo",
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
-  },
-  "textos": {
-    "descripcion": "atomo.fwl-b747e8dfd047df97.descripcion",
-    "titulo": "atomo.fwl-b747e8dfd047df97.titulo"
   },
   "tipo": "firewall"
 }

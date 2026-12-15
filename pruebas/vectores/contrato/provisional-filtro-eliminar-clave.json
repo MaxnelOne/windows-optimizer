@@ -1,0 +1,122 @@
+{
+  "adr": "0006",
+  "atomos": {
+    "borrar-clave": {
+      "accion": "eliminar_clave",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-1fedaf1ff343240f",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Ejemplo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro"
+    }
+  },
+  "casos": [
+    {
+      "caso": "eliminar-clave-en-un-motor-que-no-la-implementa",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "borrar-clave": "MOTOR"
+      },
+      "hallazgo": "D-09",
+      "opciones": {}
+    },
+    {
+      "caso": "eliminar-clave-en-un-motor-que-la-implementa",
+      "detecciones": {},
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "eliminar_clave"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "borrar-clave": null
+      },
+      "hallazgo": "D-09",
+      "opciones": {}
+    }
+  ],
+  "estado": "provisional",
+  "formato": "vectores-contrato",
+  "tema": "filtro",
+  "version_esquema": "1.0.0"
+}

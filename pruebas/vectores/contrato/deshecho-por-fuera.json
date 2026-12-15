@@ -1,0 +1,390 @@
+{
+  "adr": "0011",
+  "atomos": {
+    "copilot": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-37ccbb541e34fbaf",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TurnOffWindowsCopilot",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "publicidad-0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-7b16d9901565d668",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "publicidad-5": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-bf6a2966def0554c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 5
+    }
+  },
+  "casos": [
+    {
+      "atomo": "publicidad-0",
+      "caso": "lo-deshizo-windows",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "sigue-aplicado",
+      "deteccion": "aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        }
+      ],
+      "espera": false,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "no-se-puede-leer",
+      "deteccion": "desconocido",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        }
+      ],
+      "espera": false,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "nunca-se-aplico",
+      "deteccion": "no_aplicado",
+      "entradas": [],
+      "espera": false,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "volver-a-aplicar-no-lo-tapa",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "publicidad-0",
+          "resultado": "ya_estaba_aplicado"
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "un-omitido-no-cuenta",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "publicidad-5",
+          "resultado": "omitido"
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "lo-cambio-otro-atomo-del-programa",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "publicidad-5",
+          "resultado": "aplicado"
+        }
+      ],
+      "espera": false,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-5",
+      "caso": "el-ultimo-de-los-dos-si-avisa",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "publicidad-5",
+          "resultado": "aplicado"
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "un-fallido-posterior-cuenta",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "publicidad-5",
+          "resultado": "fallido"
+        }
+      ],
+      "espera": false,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "ya-revertido",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado",
+          "reversiones": [
+            "revertido"
+          ]
+        }
+      ],
+      "espera": false,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "reversion-omitida",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado",
+          "reversiones": [
+            "omitido"
+          ]
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "otro-objetivo-no-cuenta",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "copilot",
+          "resultado": "aplicado"
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "publicidad-0",
+      "caso": "el-mismo-valor-de-otro-usuario-no-cuenta",
+      "deteccion": "no_aplicado",
+      "entradas": [
+        {
+          "atomo": "publicidad-0",
+          "resultado": "aplicado"
+        },
+        {
+          "atomo": "publicidad-5",
+          "resultado": "aplicado",
+          "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        }
+      ],
+      "espera": true,
+      "hallazgo": "N-02",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "deshecho",
+  "version_esquema": "1.0.0"
+}

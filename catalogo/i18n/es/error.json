@@ -4,14 +4,21 @@
   "idioma": "es",
   "textos": {
     "error.acceso_denegado": "No hay permisos suficientes para modificar {objetivo}.",
+    "error.cancelado": "No se aplicó porque cancelaste antes de llegar a este cambio.",
+    "error.captura_imposible": "No se pudo guardar el estado anterior de {objetivo}, así que no se cambió nada.",
     "error.colmena_no_cargada": "No se pudo abrir la configuración del usuario {usuario}.",
+    "error.dependencia_fallida": "No se aplicó porque falló otro cambio del que depende.",
     "error.error_interno": "Error inesperado: {detalle}",
     "error.fuente_no_disponible": "Para restaurar {objetivo} hace falta una fuente que no está disponible.",
+    "error.modificado_antes": "{objetivo} cambió mientras se preparaban los cambios. No se tocó.",
+    "error.modificado_despues": "{objetivo} cambió después de que lo aplicaste. No se revirtió.",
     "error.no_soportado_en_motor": "Esta versión del programa no sabe aplicar este cambio.",
     "error.objetivo_inexistente": "{objetivo} ya no existe en este equipo.",
     "error.protegido": "Windows no conservó el cambio en {objetivo}: está protegido (por ejemplo, por la protección contra alteraciones).",
-    "error.requiere_elevacion": "Este cambio necesita permisos de administrador.",
+    "error.respaldo_no_disponible": "No se puede guardar o leer el respaldo: {detalle}. Hasta resolverlo no se aplica ni se revierte ningún cambio.",
+    "error.sesion_interrumpida": "El programa se cerró antes de confirmar este cambio.",
     "error.tiempo_agotado": "La operación sobre {objetivo} no terminó a tiempo.",
+    "error.usuario_destino_desconocido": "No se pudo determinar qué usuario abrió el programa, así que no se aplicaron cambios de usuario.",
     "error.usuario_destino_distinto": "Este cambio solo se puede aplicar a la cuenta que ejecuta el programa."
   },
   "version_esquema": "1.0.0"

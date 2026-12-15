@@ -1,0 +1,898 @@
+{
+  "casos": [
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "previo-con-la-clave-que-faltaba",
+      "clase": "acepta",
+      "donde": "/entradas/0/estado_previo",
+      "esquema": "respaldo",
+      "hallazgo": "H-01"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "previo-que-no-dice-si-la-clave-existia",
+      "clase": "rechaza",
+      "espera": "R-RSP-PREVIO-REGISTRO",
+      "esquema": "respaldo",
+      "hallazgo": "H-01",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "clave-inexistente-no-deja-restos",
+      "clase": "conducta",
+      "decia": [
+        "si existía, escribirlo; si no, borrar el valor"
+      ],
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-01",
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "el-respaldo-dice-donde-se-escribio",
+      "clase": "acepta",
+      "donde": "/entradas/0/objetivo_resuelto",
+      "esquema": "respaldo",
+      "hallazgo": "H-02"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "directiva-de-hkcu-se-escribe-en-el-sid-destino",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0005-alcance-y-usuario-destino.md",
+      "hallazgo": "H-02",
+      "no_decia": [
+        "HKCU, también bajo `Policies`"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "el-alcance-no-oculta",
+      "clase": "conducta",
+      "decia": [
+        "el proceso está elevado, o el alcance es `usuario`"
+      ],
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "H-02",
+      "vector": "filtro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "omitido-sin-captura-y-con-error",
+      "clase": "acepta",
+      "donde": "/entradas/1",
+      "esquema": "respaldo",
+      "hallazgo": "H-03"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "sin-captura-no-se-aplica",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "H-03",
+      "no_decia": [
+        "Si no se pudo capturar, no se aplica"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "escritura-que-no-queda",
+      "clase": "conducta",
+      "decia": [
+        "entradas con resultado `aplicado` o `pendiente`, en orden inverso"
+      ],
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "H-03",
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "entrada-autocontenida",
+      "clase": "acepta",
+      "donde": "/entradas/0",
+      "esquema": "respaldo",
+      "hallazgo": "H-04"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "accion-inventada",
+      "clase": "rechaza",
+      "espera": "R-RSP-REG-ACCION",
+      "esquema": "respaldo",
+      "hallazgo": "H-04",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/accion",
+          "value": "vaciar_clave"
+        }
+      ]
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "hku-sin-sid",
+      "clase": "rechaza",
+      "espera": "R-RSP-OBJ-REGISTRO",
+      "esquema": "respaldo",
+      "hallazgo": "H-04",
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/objetivo_resuelto/sid"
+        }
+      ]
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/respaldo/ejemplo.json",
+      "caso": "existia-sin-valor",
+      "clase": "rechaza",
+      "espera": "R-RSP-PREVIO-REGISTRO",
+      "esquema": "respaldo",
+      "hallazgo": "H-04",
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/tipo_dato"
+        }
+      ]
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "eliminar-valor-ausente-es-aplicado",
+      "clase": "conducta",
+      "decia": [
+        "el objetivo no existe en este equipo (servicio, tarea, característica, regla o paquete ausente) y la acción no lo crea"
+      ],
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-05",
+      "no_decia": [
+        "Para las acciones que eliminan, ausente = `aplicado`, siempre"
+      ],
+      "vector": "deteccion-registro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "expand-sz-sin-expandir",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-06",
+      "no_decia": [
+        "ni expanden REG_EXPAND_SZ"
+      ],
+      "vector": "deteccion-registro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "dword-maximo-sin-signo",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "H-06",
+      "no_decia": [
+        "ni le ponen signo a un DWORD"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "base": "pruebas/esquema/validos/atomo/registro-hkcu-directiva.json",
+      "caso": "fuente-de-microsoft",
+      "clase": "acepta",
+      "donde": "/procedencia/0",
+      "esquema": "atomo",
+      "hallazgo": "H-07"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "motor-viejo-catalogo-nuevo",
+      "clase": "conducta",
+      "decia": [
+        "ignoran con aviso (`NO_SOPORTADO_EN_MOTOR`) tipos o acciones de una MENOR posterior que no conocen"
+      ],
+      "documento_adr": "docs/adr/0008-versionado-del-contrato.md",
+      "hallazgo": "H-08",
+      "vector": "compatibilidad.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "lo-que-no-cambia-el-efecto-se-ignora",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0008-versionado-del-contrato.md",
+      "hallazgo": "H-08",
+      "no_decia": [
+        "clave desconocida en cualquier otro lugar"
+      ],
+      "vector": "compatibilidad.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "comando-con-el-mismo-usuario",
+      "clase": "conducta",
+      "decia": [
+        "C# oculta los opacos"
+      ],
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "H-09",
+      "vector": "filtro.json"
+    },
+    {
+      "anterior": "ffe5fbc",
+      "caso": "irreversible-oculto-por-defecto",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "H-09",
+      "no_decia": [
+        "`IRREVERSIBLE`"
+      ],
+      "vector": "filtro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
+      "caso": "vista-32-en-clave-compartida",
+      "clase": "rechaza",
+      "espera": "R-REG-FORMA-UNICA",
+      "esquema": "atomo",
+      "hallazgo": "N-01",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "nombre": "Shell",
+            "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\x.exe",
+            "vista": "32"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "reg-d75aa9faa4fdcadb"
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
+      "caso": "vista-32-en-clases-de-la-maquina",
+      "clase": "rechaza",
+      "espera": "R-REG-FORMA-UNICA",
+      "esquema": "atomo",
+      "hallazgo": "N-01",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "nombre": "Shell",
+            "ruta": "SOFTWARE\\Classes\\.txt",
+            "vista": "32"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "reg-97449affe9266281"
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
+      "caso": "vista-32-en-autoplayhandlers",
+      "clase": "rechaza",
+      "espera": "R-REG-FORMA-UNICA",
+      "esquema": "atomo",
+      "hallazgo": "N-01",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "nombre": "Shell",
+            "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
+            "vista": "32"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "reg-a486da3af53beb87"
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "previo-en-crudo",
+      "clase": "acepta",
+      "donde": "/entradas/3/estado_previo",
+      "esquema": "respaldo",
+      "hallazgo": "P-15"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "previo-sin-crudo",
+      "clase": "rechaza",
+      "espera": "R-RSP-PREVIO-EXISTIA",
+      "esquema": "respaldo",
+      "hallazgo": "P-15",
+      "parche": []
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
+      "caso": "multi-sz-con-cadena-vacia",
+      "clase": "rechaza",
+      "espera": "R-VALOR-COHERENCIA",
+      "esquema": "atomo",
+      "hallazgo": "P-15",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "nombre": "Shell",
+            "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+            "vista": "nativa"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_MULTI_SZ"
+        },
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": [
+            "a",
+            "",
+            "b"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "reg-a3c2a657ab66afb0"
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
+      "caso": "sz-con-nulo-adentro",
+      "clase": "rechaza",
+      "espera": "R-VALOR-COHERENCIA",
+      "esquema": "atomo",
+      "hallazgo": "P-15",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/objetivo",
+          "value": {
+            "colmena": "HKLM",
+            "nombre": "Shell",
+            "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+            "vista": "nativa"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/tipo_dato",
+          "value": "REG_SZ"
+        },
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "a\u0000b"
+        },
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "reg-e8afb51cf41b2a7b"
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "previo-sz-sin-nulo-final",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "Se repone el valor escribiendo `crudo` tal cual"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "previo-sz-de-0-bytes",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "Se repone el valor escribiendo `crudo` tal cual"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "previo-multi-sz-sin-doble-cierre",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "Se repone el valor escribiendo `crudo` tal cual"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "previo-multi-sz-con-cadena-vacia-adentro",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "Se repone el valor escribiendo `crudo` tal cual"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "previo-sz-con-cantidad-impar-de-bytes",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "Se repone el valor escribiendo `crudo` tal cual"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "previo-tipo-desconocido",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "Se repone el valor escribiendo `crudo` tal cual"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "sz-sin-nulo-final",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "mismo número de tipo y mismos bytes"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "sz-de-0-bytes",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "mismo número de tipo y mismos bytes"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "multi-sz-sin-doble-cierre",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "mismo número de tipo y mismos bytes"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "multi-sz-con-cadena-vacia-adentro",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "mismo número de tipo y mismos bytes"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "sz-con-cantidad-impar-de-bytes",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "mismo número de tipo y mismos bytes"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "tipo-desconocido",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "P-15",
+      "no_decia": [
+        "mismo número de tipo y mismos bytes"
+      ],
+      "vector": "codificacion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "catalogo/manifiesto.json",
+      "caso": "manifiesto-con-una-accion-provisional",
+      "clase": "rechaza",
+      "espera": "R-MAN-PROVISIONAL",
+      "esquema": "manifiesto",
+      "hallazgo": "D-09",
+      "lotes": {
+        "atomos/registro.json": "pruebas/esquema/validos/lote/provisional-registro-eliminar-clave.json"
+      },
+      "parche": [
+        {
+          "op": "add",
+          "path": "/archivos/0",
+          "value": {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "motor-que-no-implementa-la-accion",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0006-requisitos-evidencia-y-efectos.md",
+      "hallazgo": "D-09",
+      "no_decia": [
+        "no implementa su tipo **o su acción**"
+      ],
+      "vector": "filtro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "eliminar-clave-en-un-motor-que-no-la-implementa",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0008-versionado-del-contrato.md",
+      "hallazgo": "D-09",
+      "no_decia": [
+        "`tipo` o `accion` que el motor no implementa"
+      ],
+      "vector": "provisional-reversion-entrada-eliminar-clave.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/agrupacion/ejemplo.json",
+      "caso": "recomendacion-retirada",
+      "clase": "rechaza",
+      "espera": "R-AGR-CARACTERISTICA",
+      "esquema": "agrupacion",
+      "hallazgo": "D-11",
+      "parche": []
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "dos-atomos-que-comparten-claves-nuevas",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "Átomos que comparten claves nuevas"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "no-se-puede-guardar-el-respaldo-completo",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "Primero se respalda todo, después se cambia"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "corte-antes-de-anotar-el-primero",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "el estado previo de todo el plan ya está en el disco"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "disco-lleno-con-reserva-anota-y-frena",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "se borra la reserva y con ese lugar se guarda por última vez"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "valor-cambiado-entre-las-dos-fases",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "`omitido` con `MODIFICADO_ANTES`"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "otro-programa-creo-la-clave-entre-las-dos-fases",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "sin contar las que creó esta misma sesión"
+      ],
+      "vector": "sesion.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "entra-el-archivo-pero-no-sus-actualizaciones",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "P-17",
+      "no_decia": [
+        "3 × `maximo` + 16 MiB"
+      ],
+      "vector": "espacio.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "mensaje-de-error-sin-limite",
+      "clase": "rechaza",
+      "espera": "R-RSP-ESTRUCTURA",
+      "esquema": "respaldo",
+      "hallazgo": "P-17",
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/error",
+          "value": {
+            "codigo": "PROTEGIDO",
+            "mensaje": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/3/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "sin-respaldo-legible-o-sin-espacio-no-empieza",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "hallazgo": "D-10",
+      "no_decia": [
+        "la reversión no empieza"
+      ],
+      "vector": "reversion-varias.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "intento-que-no-se-puede-anotar-frena",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0007-reversion-respaldo-y-opacos.md",
+      "hallazgo": "D-10",
+      "no_decia": [
+        "Si después no se"
+      ],
+      "vector": "reversion-varias.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "enlace-de-registro-en-el-respaldo",
+      "clase": "acepta",
+      "donde": "/entradas/0/estado_previo/arbol/subclaves",
+      "esquema": "respaldo",
+      "hallazgo": "P-16"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "volver-a-aplicar-no-lo-tapa",
+      "clase": "conducta",
+      "decia": [
+        "si su **última** entrada es `aplicado`"
+      ],
+      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "hallazgo": "N-02",
+      "vector": "deshecho-por-fuera.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "lo-cambio-otro-atomo-del-programa",
+      "clase": "conducta",
+      "decia": [
+        "si su **última** entrada es `aplicado`"
+      ],
+      "documento_adr": "docs/adr/0011-plan-de-aplicacion-y-reversion.md",
+      "hallazgo": "N-02",
+      "vector": "deshecho-por-fuera.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "clave-restante-ajena",
+      "clase": "rechaza",
+      "espera": "R-RSP-ANCESTRO",
+      "esquema": "respaldo",
+      "hallazgo": "N-04",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/reversiones/1/claves_restantes",
+          "value": [
+            "Software\\Otra\\Cosa"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/3/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "clave-restante-por-encima-del-ancestro",
+      "clase": "rechaza",
+      "espera": "R-RSP-ANCESTRO",
+      "esquema": "respaldo",
+      "hallazgo": "N-04",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/reversiones/1/claves_restantes",
+          "value": [
+            "Software"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/3/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "destino-maquina-con-el-sid-de-una-persona",
+      "clase": "rechaza",
+      "espera": "R-REG-HKU",
+      "esquema": "respaldo",
+      "hallazgo": "N-04",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/2/objetivo_resuelto/ruta",
+          "value": "S-1-5-21-1-2-3-1001\\Software\\x"
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/2/estado_previo/ancestro_existente",
+          "value": "S-1-5-21-1-2-3-1001"
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/3/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "base": "pruebas/esquema/validos/respaldo/registro.json",
+      "caso": "ya-estaba-con-un-previo-distinto",
+      "clase": "rechaza",
+      "espera": "R-RSP-YA-ESTABA",
+      "esquema": "respaldo",
+      "hallazgo": "N-04",
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/4/resultado",
+          "value": "ya_estaba_aplicado"
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/3/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "relectura-imposible",
+      "clase": "conducta",
+      "documento_adr": "docs/adr/0004-semantica-por-tipo.md",
+      "hallazgo": "N-05",
+      "no_decia": [
+        "Si la relectura falla, es `fallido` con `ACCESO_DENEGADO`"
+      ],
+      "vector": "ida-y-vuelta-registro.json"
+    },
+    {
+      "anterior": "3faf4f5",
+      "caso": "colmena-no-cargada",
+      "clase": "conducta",
+      "decia": [
+        "el motor carga su NTUSER.DAT o falla con"
+      ],
+      "documento_adr": "docs/adr/0005-alcance-y-usuario-destino.md",
+      "hallazgo": "N-06",
+      "vector": "reversion-entrada.json"
+    }
+  ],
+  "formato": "bloqueantes",
+  "version_esquema": "1.0.0"
+}

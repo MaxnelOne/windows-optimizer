@@ -1,0 +1,327 @@
+{
+  "adr": "0007",
+  "atomos": {
+    "copilot": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-37ccbb541e34fbaf",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TurnOffWindowsCopilot",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "copilot-otro-valor": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0ef2c06e594edb61",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Otro",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    }
+  },
+  "casos": [
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "orden-inverso",
+      "espera": [
+        {
+          "resultado": "revertido"
+        },
+        {
+          "resultado": "revertido"
+        }
+      ],
+      "hallazgo": "H-01",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "primero-la-que-creo-la-clave",
+      "espera": [
+        {
+          "resultado": "revertido"
+        },
+        {
+          "resultado": "revertido"
+        }
+      ],
+      "hallazgo": "H-01",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "revierte": [
+        0,
+        1
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "solo-la-que-creo-la-clave",
+      "espera": [
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "resultado": "revertido"
+        }
+      ],
+      "hallazgo": "H-01",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "sin-respaldo-legible-o-sin-espacio-no-empieza",
+      "espera": [],
+      "falla_respaldo": "inicio",
+      "hallazgo": "D-10",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "intento-que-no-se-puede-anotar-frena",
+      "espera": [],
+      "falla_respaldo": {
+        "en": 1,
+        "reserva": false
+      },
+      "hallazgo": "D-10",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "intento-anotado-con-la-reserva-tambien-frena",
+      "espera": [
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "resultado": "revertido"
+        }
+      ],
+      "falla_respaldo": {
+        "en": 1,
+        "reserva": true
+      },
+      "hallazgo": "D-10",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "solo-la-segunda-no-borra-la-clave-de-la-primera",
+      "espera": [
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "resultado": "revertido"
+        }
+      ],
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "reversion_varias",
+  "version_esquema": "1.0.0"
+}

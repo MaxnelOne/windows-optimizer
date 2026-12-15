@@ -2,19 +2,6 @@
   "casos": [
     {
       "base": "validos/respaldo/ejemplo.json",
-      "caso": "sin-usuario-destino",
-      "espera": [
-        "R-RSP-ESTRUCTURA"
-      ],
-      "parche": [
-        {
-          "op": "remove",
-          "path": "/usuario_destino"
-        }
-      ]
-    },
-    {
-      "base": "validos/respaldo/ejemplo.json",
       "caso": "id-no-uuid",
       "espera": [
         "R-RSP-ID"
@@ -114,7 +101,8 @@
       "base": "validos/respaldo/ejemplo.json",
       "caso": "colmena-hkcu-sin-resolver",
       "espera": [
-        "R-RSP-OBJ-REGISTRO"
+        "R-RSP-OBJ-REGISTRO",
+        "R-RSP-OBJ-DESTINO"
       ],
       "parche": [
         {
@@ -161,13 +149,13 @@
       "parche": [
         {
           "op": "replace",
-          "path": "/entradas/0/estado_previo/existia",
+          "path": "/entradas/0/estado_previo/valor_existia",
           "value": false
         }
       ]
     },
     {
-      "base": "validos/respaldo/ejemplo.json",
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
       "caso": "arbol-sin-subclaves",
       "espera": [
         "R-COM-ARBOL-REGISTRO"
@@ -175,7 +163,7 @@
       "parche": [
         {
           "op": "remove",
-          "path": "/entradas/1/estado_previo/arbol/subclaves"
+          "path": "/entradas/0/estado_previo/arbol/subclaves"
         }
       ]
     },
@@ -253,9 +241,11 @@
             "estado_previo": {
               "existia": "si"
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "tarea_programada"
@@ -278,9 +268,11 @@
             "estado_previo": {
               "instalado": true
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "appx"
@@ -303,9 +295,11 @@
             "estado_previo": {
               "estado": "activa"
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "caracteristica_opcional"
@@ -328,9 +322,11 @@
             "estado_previo": {
               "estado": "activa"
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "capacidad"
@@ -353,9 +349,11 @@
             "estado_previo": {
               "lineas": "x"
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "hosts"
@@ -376,9 +374,11 @@
           "value": {
             "accion": "crear_regla",
             "estado_previo": {},
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "firewall"
@@ -407,9 +407,11 @@
                 }
               ]
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "dns"
@@ -438,9 +440,11 @@
                 }
               ]
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "dns"
@@ -463,9 +467,11 @@
             "estado_previo": {
               "otro": 1
             },
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "defender"
@@ -486,9 +492,11 @@
           "value": {
             "accion": "establecer",
             "estado_previo": {},
+            "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
             "objetivo_resuelto": {},
+            "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
             "tipo": "arranque_bcd"
@@ -521,6 +529,846 @@
           "op": "replace",
           "path": "/entradas/0/objetivo_resuelto/sid",
           "value": "S-1-5-21-1-2-3-1002"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "sin-proceso",
+      "espera": [
+        "R-RSP-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/proceso"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "usuario-destino-nulo",
+      "espera": [
+        "R-RSP-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/usuario_destino",
+          "value": null
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "entorno-elevado",
+      "espera": [
+        "R-RSP-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entorno/elevado",
+          "value": false
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "existia-sin-valor",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/valor"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "clave-creada-sin-ancestro",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/ancestro_existente"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "valor-sin-clave",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "ancestro_existente": "Software",
+            "clave_existia": false,
+            "crudo": {
+              "datos": "00",
+              "tipo": 3
+            },
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "ancestro-ajeno",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/ancestro_existente",
+          "value": "Software\\Otra"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/reversiones"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "ancestro-a-medio-segmento",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/ancestro_existente",
+          "value": "Software\\Policies\\Micro"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/reversiones"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "existia-sin-crudo",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/crudo"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "crudo-de-un-valor-que-no-existia",
+      "espera": [
+        "R-RSP-PREVIO-EXISTIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "",
+              "tipo": 1
+            },
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "crudo-en-mayusculas",
+      "espera": [
+        "R-RSP-VALOR-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "FF",
+              "tipo": 9
+            },
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "tipo-de-crudo-fuera-de-32-bits",
+      "espera": [
+        "R-RSP-VALOR-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "ff",
+              "tipo": 4294967296
+            },
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "legible-que-no-es-el-crudo",
+      "espera": [
+        "R-RSP-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/valor",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "legible-de-un-sz-sin-nulo-final",
+      "espera": [
+        "R-RSP-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "crudo": {
+              "datos": "3100",
+              "tipo": 1
+            },
+            "tipo_dato": "REG_SZ",
+            "valor": "1",
+            "valor_existia": true
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "crudo-legible-sin-su-forma-legible",
+      "espera": [
+        "R-RSP-CRUDO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "clave-restante-ajena",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/reversiones/1/claves_restantes",
+          "value": [
+            "Software\\Otra\\Cosa"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "clave-restante-por-encima-del-ancestro",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/reversiones/1/claves_restantes",
+          "value": [
+            "Software\\Policies"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "claves-restantes-sin-haber-creado-claves",
+      "espera": [
+        "R-RSP-ANCESTRO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo",
+          "value": {
+            "clave_existia": true,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "destino-maquina-con-el-sid-de-una-persona",
+      "espera": [
+        "R-REG-HKU"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/objetivo_resuelto/ruta",
+          "value": "S-1-5-21-1-2-3-1001\\Software\\x"
+        },
+        {
+          "op": "replace",
+          "path": "/entradas/1/estado_previo/ancestro_existente",
+          "value": "S-1-5-21-1-2-3-1001"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "ya-estaba-con-un-previo-distinto",
+      "espera": [
+        "R-RSP-YA-ESTABA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/resultado",
+          "value": "ya_estaba_aplicado"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "valor-con-arbol",
+      "espera": [
+        "R-RSP-REG-PREVIO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/estado_previo/arbol",
+          "value": {
+            "subclaves": {},
+            "valores": []
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "aplicado-sin-captura",
+      "espera": [
+        "R-RSP-CAPTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "omitido-con-captura",
+      "espera": [
+        "R-RSP-CAPTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/estado_previo",
+          "value": {
+            "ancestro_existente": "",
+            "clave_existia": false,
+            "valor_existia": false
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "omitido-sin-error",
+      "espera": [
+        "R-RSP-ERROR"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/1/error"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "aplicado-con-error",
+      "espera": [
+        "R-RSP-ERROR"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/error",
+          "value": {
+            "codigo": "ERROR_INTERNO"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "codigo-de-error-retirado",
+      "espera": [
+        "R-ERR-CODIGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/error/codigo",
+          "value": "REQUIERE_ELEVACION"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "sin-estrategia",
+      "espera": [
+        "R-RSP-ENTRADA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estrategia"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "codigo-sin-codigo-reversion",
+      "espera": [
+        "R-RSP-ESTRATEGIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/4/codigo_reversion"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "accion-de-registro-inventada",
+      "espera": [
+        "R-RSP-REG-ACCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/1/accion",
+          "value": "vaciar_clave"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "registro-sin-valor-aplicado",
+      "espera": [
+        "R-RSP-REG-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/valor"
+        },
+        {
+          "op": "remove",
+          "path": "/entradas/0/tipo_dato"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "clave-resuelta-con-nombre",
+      "espera": [
+        "R-RSP-REG-NOMBRE"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/objetivo_resuelto/nombre",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "eliminar-clave-sin-arbol",
+      "espera": [
+        "R-RSP-REG-PREVIO-CLAVE"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/arbol"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "hku-de-usuario-sin-sid",
+      "espera": [
+        "R-RSP-OBJ-DESTINO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/objetivo_resuelto/sid"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "perfil-default-con-sid",
+      "espera": [
+        "R-RSP-OBJ-DESTINO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/objetivo_resuelto/destino",
+          "value": "perfil_default"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "reversion-fallida-sin-error",
+      "espera": [
+        "R-RSP-REVERSION"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/2/reversiones/0/error"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "reversion-sin-proceso",
+      "espera": [
+        "R-RSP-REVERSION"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/2/reversiones/0/proceso"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "reversion-de-lo-no-aplicado",
+      "espera": [
+        "R-RSP-REVERSIONES"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/reversiones",
+          "value": [
+            {
+              "momento_utc": "2026-12-15T13:00:00Z",
+              "motor": {
+                "implementacion": "csharp",
+                "version": "0.1.0"
+              },
+              "proceso": {
+                "sid": "S-1-5-18"
+              },
+              "resultado": "revertido"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "completo-con-pendientes",
+      "espera": [
+        "R-RSP-COMPLETO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/estado",
+          "value": "completo"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "copia-con-punto-punto",
+      "espera": [
+        "R-RSP-PREVIO-ARCHIVO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/3/estado_previo/copia",
+          "value": {
+            "ruta_relativa": "archivos/../../x",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "archivo-resuelto-con-punto-punto",
+      "espera": [
+        "R-RSP-OBJ-ARCHIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/3/objetivo_resuelto/ruta",
+          "value": "C:\\Windows\\..\\x"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "cambio-de-usuario-sin-usuario-destino",
+      "espera": [
+        "R-RSP-HKU-SID"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/usuario_destino"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "enlace-sin-permisos",
+      "espera": [
+        "R-COM-ARBOL-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/arbol/subclaves/Enlace/enlace/permisos"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "enlace-con-lo-que-hay-en-el-destino",
+      "espera": [
+        "R-COM-ARBOL-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/estado_previo/arbol/subclaves/Enlace/valores",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "mensaje-de-error-sin-limite",
+      "espera": [
+        "R-RSP-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/error",
+          "value": {
+            "codigo": "PROTEGIDO",
+            "mensaje": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "arbol-de-26-niveles",
+      "espera": [
+        "R-COM-ARBOL-NIVELES"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/arbol",
+          "value": {
+            "subclaves": {
+              "n": {
+                "subclaves": {
+                  "n": {
+                    "subclaves": {
+                      "n": {
+                        "subclaves": {
+                          "n": {
+                            "subclaves": {
+                              "n": {
+                                "subclaves": {
+                                  "n": {
+                                    "subclaves": {
+                                      "n": {
+                                        "subclaves": {
+                                          "n": {
+                                            "subclaves": {
+                                              "n": {
+                                                "subclaves": {
+                                                  "n": {
+                                                    "subclaves": {
+                                                      "n": {
+                                                        "subclaves": {
+                                                          "n": {
+                                                            "subclaves": {
+                                                              "n": {
+                                                                "subclaves": {
+                                                                  "n": {
+                                                                    "subclaves": {
+                                                                      "n": {
+                                                                        "subclaves": {
+                                                                          "n": {
+                                                                            "subclaves": {
+                                                                              "n": {
+                                                                                "subclaves": {
+                                                                                  "n": {
+                                                                                    "subclaves": {
+                                                                                      "n": {
+                                                                                        "subclaves": {
+                                                                                          "n": {
+                                                                                            "subclaves": {
+                                                                                              "n": {
+                                                                                                "subclaves": {
+                                                                                                  "n": {
+                                                                                                    "subclaves": {
+                                                                                                      "n": {
+                                                                                                        "subclaves": {
+                                                                                                          "n": {
+                                                                                                            "subclaves": {
+                                                                                                              "n": {
+                                                                                                                "subclaves": {
+                                                                                                                  "n": {
+                                                                                                                    "subclaves": {},
+                                                                                                                    "valores": []
+                                                                                                                  }
+                                                                                                                },
+                                                                                                                "valores": []
+                                                                                                              }
+                                                                                                            },
+                                                                                                            "valores": []
+                                                                                                          }
+                                                                                                        },
+                                                                                                        "valores": []
+                                                                                                      }
+                                                                                                    },
+                                                                                                    "valores": []
+                                                                                                  }
+                                                                                                },
+                                                                                                "valores": []
+                                                                                              }
+                                                                                            },
+                                                                                            "valores": []
+                                                                                          }
+                                                                                        },
+                                                                                        "valores": []
+                                                                                      }
+                                                                                    },
+                                                                                    "valores": []
+                                                                                  }
+                                                                                },
+                                                                                "valores": []
+                                                                              }
+                                                                            },
+                                                                            "valores": []
+                                                                          }
+                                                                        },
+                                                                        "valores": []
+                                                                      }
+                                                                    },
+                                                                    "valores": []
+                                                                  }
+                                                                },
+                                                                "valores": []
+                                                              }
+                                                            },
+                                                            "valores": []
+                                                          }
+                                                        },
+                                                        "valores": []
+                                                      }
+                                                    },
+                                                    "valores": []
+                                                  }
+                                                },
+                                                "valores": []
+                                              }
+                                            },
+                                            "valores": []
+                                          }
+                                        },
+                                        "valores": []
+                                      }
+                                    },
+                                    "valores": []
+                                  }
+                                },
+                                "valores": []
+                              }
+                            },
+                            "valores": []
+                          }
+                        },
+                        "valores": []
+                      }
+                    },
+                    "valores": []
+                  }
+                },
+                "valores": []
+              }
+            },
+            "valores": []
+          }
         }
       ]
     }

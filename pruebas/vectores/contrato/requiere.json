@@ -1,0 +1,89 @@
+{
+  "adr": "0011",
+  "casos": [
+    {
+      "caso": "el-mas-fuerte",
+      "entradas": [
+        [
+          "aplicado",
+          "reiniciar_explorer"
+        ],
+        [
+          "aplicado",
+          "cerrar_sesion"
+        ],
+        [
+          "aplicado",
+          "nada"
+        ]
+      ],
+      "espera": "cerrar_sesion",
+      "hallazgo": "N-03"
+    },
+    {
+      "caso": "reiniciar-gana",
+      "entradas": [
+        [
+          "aplicado",
+          "reiniciar"
+        ],
+        [
+          "aplicado",
+          "cerrar_sesion"
+        ]
+      ],
+      "espera": "reiniciar",
+      "hallazgo": "N-03"
+    },
+    {
+      "caso": "desconocido-es-reiniciar",
+      "entradas": [
+        [
+          "aplicado",
+          "reiniciar_red"
+        ]
+      ],
+      "espera": "reiniciar",
+      "hallazgo": "N-03"
+    },
+    {
+      "caso": "solo-cuenta-lo-que-se-escribio",
+      "entradas": [
+        [
+          "ya_estaba_aplicado",
+          "reiniciar"
+        ],
+        [
+          "omitido",
+          "reiniciar"
+        ],
+        [
+          "aplicado",
+          "nada"
+        ]
+      ],
+      "espera": "nada",
+      "hallazgo": "N-03"
+    },
+    {
+      "caso": "un-fallido-pudo-quedar-a-medias",
+      "entradas": [
+        [
+          "fallido",
+          "cerrar_sesion"
+        ]
+      ],
+      "espera": "cerrar_sesion",
+      "hallazgo": "N-03"
+    },
+    {
+      "caso": "sin-cambios",
+      "entradas": [],
+      "espera": "nada",
+      "hallazgo": "N-03"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "requiere",
+  "version_esquema": "1.0.0"
+}

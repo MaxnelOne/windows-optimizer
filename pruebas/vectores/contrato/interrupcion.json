@@ -1,0 +1,57 @@
+{
+  "adr": "0011",
+  "casos": [
+    {
+      "caso": "pendiente-que-quedo-escrito",
+      "entradas": [
+        [
+          "aplicado",
+          "aplicado"
+        ],
+        [
+          "pendiente",
+          "aplicado"
+        ]
+      ],
+      "espera": [
+        "aplicado",
+        "aplicado"
+      ],
+      "hallazgo": "H-11"
+    },
+    {
+      "caso": "pendiente-sin-escribir",
+      "entradas": [
+        [
+          "aplicado",
+          "aplicado"
+        ],
+        [
+          "pendiente",
+          "no_aplicado"
+        ]
+      ],
+      "espera": [
+        "aplicado",
+        "fallido"
+      ],
+      "hallazgo": "H-11"
+    },
+    {
+      "caso": "pendiente-ilegible",
+      "entradas": [
+        [
+          "pendiente",
+          "desconocido"
+        ]
+      ],
+      "espera": [
+        "fallido"
+      ],
+      "hallazgo": "H-11"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "interrupcion",
+  "version_esquema": "1.0.0"
+}

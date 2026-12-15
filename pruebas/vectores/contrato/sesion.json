@@ -1,0 +1,1023 @@
+{
+  "adr": "0007",
+  "atomos": {
+    "copilot": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-37ccbb541e34fbaf",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "TurnOffWindowsCopilot",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "copilot-otro-valor": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-0ef2c06e594edb61",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Otro",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "crear-copilot": {
+      "accion": "crear_clave",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ae5b968d790acc42",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro"
+    },
+    "otro-dependiente": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-52336eacdaa3c2e2",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Dependiente",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "reg-37ccbb541e34fbaf"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "publicidad-0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-7b16d9901565d668",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    }
+  },
+  "casos": [
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "dos-atomos-que-comparten-claves-nuevas",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "Otro": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "crear-copilot"
+      ],
+      "caso": "crear-una-clave-que-ya-creo-otro-atomo-del-plan",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "no-se-puede-guardar-el-respaldo-completo",
+      "espera": {
+        "entradas": [],
+        "estado": null,
+        "intentos": []
+      },
+      "falla_respaldo": "preparar",
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "corte-antes-de-anotar-el-primero",
+      "espera": {
+        "al_reabrir": [
+          "aplicado",
+          "fallido"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "pendiente"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "pendiente"
+          }
+        ],
+        "estado": "en_curso",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": false
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "corte-antes-de-anotar-el-ultimo",
+      "espera": {
+        "al_reabrir": [
+          "aplicado",
+          "aplicado"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "pendiente"
+          }
+        ],
+        "estado": "en_curso",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "Otro": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 1,
+        "reserva": false
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "disco-lleno-con-reserva-anota-y-frena",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "RESPALDO_NO_DISPONIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": true
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "cancela": 0,
+      "caso": "cancelar-a-mitad-del-plan",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "CANCELADO"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "incompleto",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "copilot"
+      ],
+      "cambios_entre_fases": [
+        {
+          "nombre": "Enabled",
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "valor": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 5
+          }
+        }
+      ],
+      "caso": "valor-cambiado-entre-las-dos-fases",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "MODIFICADO_ANTES"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          null
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 5
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 5
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0"
+      ],
+      "cambios_entre_fases": [
+        {
+          "nombre": "Ajeno",
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "valor": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 7
+          }
+        }
+      ],
+      "caso": "otro-valor-de-la-misma-clave-no-importa",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Ajeno": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 7
+            },
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Ajeno": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 7
+            },
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "otro-dependiente",
+        "publicidad-0"
+      ],
+      "cambios_entre_fases": [
+        {
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+        }
+      ],
+      "caso": "otro-programa-creo-la-clave-entre-las-dos-fases",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "MODIFICADO_ANTES"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          null,
+          null
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {}
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {}
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0"
+      ],
+      "cambios_entre_fases": [
+        {
+          "borrar": true,
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"
+        }
+      ],
+      "caso": "otro-programa-borro-la-clave-entre-las-dos-fases",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "MODIFICADO_ANTES"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {}
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {}
+        }
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "copilot"
+      ],
+      "caso": "uno-que-no-se-puede-capturar-no-frena-al-resto",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          null
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "ilegible"
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad-0",
+        "copilot"
+      ],
+      "caso": "uno-que-windows-rechaza-no-frena-al-resto",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "PROTEGIDO"
+            },
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "fallido"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+            "TurnOffWindowsCopilot": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        }
+      },
+      "fallas": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": "no_conserva"
+      },
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "sesion",
+  "version_esquema": "1.0.0"
+}

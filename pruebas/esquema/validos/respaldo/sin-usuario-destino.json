@@ -1,0 +1,105 @@
+{
+  "catalogo": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version_catalogo": "0.1.0",
+    "version_esquema": "1.0.0"
+  },
+  "creado_utc": "2026-12-14T20:00:00Z",
+  "entorno": {
+    "administracion": {
+      "dominio": false,
+      "mdm": false
+    },
+    "arquitectura": "x64",
+    "build": 26100,
+    "edition_id": "Professional",
+    "familia": "Pro",
+    "instalacion": "Client",
+    "ubr": 2605
+  },
+  "entradas": [
+    {
+      "accion": "establecer_valor",
+      "estado_previo": {
+        "clave_existia": true,
+        "crudo": {
+          "datos": "00000000",
+          "tipo": 4
+        },
+        "tipo_dato": "REG_DWORD",
+        "valor": 0,
+        "valor_existia": true
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-33a06be211ab3335",
+      "momento_utc": "2026-12-15T12:00:01Z",
+      "objetivo_resuelto": {
+        "colmena": "HKLM",
+        "destino": "maquina",
+        "nombre": "AllowTelemetry",
+        "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "vista": "nativa"
+      },
+      "requiere": "reiniciar",
+      "resultado": "ya_estaba_aplicado",
+      "secuencia": 1,
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "error": {
+        "codigo": "USUARIO_DESTINO_DESCONOCIDO"
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-7b16d9901565d668",
+      "momento_utc": "2026-12-15T12:00:02Z",
+      "requiere": "nada",
+      "resultado": "omitido",
+      "secuencia": 2,
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "estado_previo": {
+        "clave_existia": true,
+        "crudo": {
+          "datos": "01000000",
+          "tipo": 4
+        },
+        "tipo_dato": "REG_DWORD",
+        "valor": 1,
+        "valor_existia": true
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "reg-7b16d9901565d668",
+      "momento_utc": "2026-12-15T12:00:03Z",
+      "objetivo_resuelto": {
+        "destino": "perfil_default",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "requiere": "nada",
+      "resultado": "aplicado",
+      "secuencia": 3,
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    }
+  ],
+  "estado": "incompleto",
+  "formato": "respaldo",
+  "id": "4a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+  "motor": {
+    "implementacion": "powershell",
+    "version": "0.1.0"
+  },
+  "proceso": {
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+  },
+  "version_esquema": "1.0.0"
+}

@@ -1,55 +1,23 @@
 {
   "accion": "establecer",
   "alcance": "sistema",
-  "alcance_regla": "ALC-TIPO-SISTEMA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "reiniciar",
-    "riesgo": {
-      "motivo": "atomo.bcd-386e745c9aeaed74.riesgo",
-      "nivel": "medio"
-    }
+    "riesgo": "medio"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "bcd-386e745c9aeaed74",
+  "id": "bcd-abeb2a66bdb84533",
   "objetivo": {
     "elemento": "disabledynamictick",
     "entrada": "{current}"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
-    {
-      "archivo": "HoneCtrl.bat",
-      "clase": "hecho",
-      "commit": "0123456789abcdef0123456789abcdef01234567",
-      "extractor": {
-        "nombre": "ejemplo",
-        "version": "1.0.0"
-      },
-      "linea": {
-        "desde": 200,
-        "hasta": 200
-      },
-      "opcion": "disabledynamictick",
-      "proyecto": "honectrl",
-      "spdx": "LicenseRef-Hone-Terms"
-    },
     {
       "archivo": "src/Configuration/tweaks/performance/bcd.yml",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -76,17 +44,14 @@
         "referencia": "pruebas/esquema: ejemplo de requisito de arquitectura"
       },
       "incluye": [
-        "x64",
-        "x86"
+        "x64"
       ]
     },
     "build": {
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -103,11 +68,6 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.bcd-386e745c9aeaed74.descripcion",
-    "titulo": "atomo.bcd-386e745c9aeaed74.titulo"
-  },
   "tipo": "arranque_bcd",
-  "tipo_dato": "cadena",
   "valor": "yes"
 }

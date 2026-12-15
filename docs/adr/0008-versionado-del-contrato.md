@@ -1,28 +1,69 @@
-# 0008. Versionado semántico de los esquemas
+# 0008. Versionado, partes provisionales y compatibilidad
 
-Estado: aceptado (fase A1).
+Estado: aceptado (A1), actualizado en T-004 (S-01, D-05, D-09, D-11, H-08).
 
 ## Contexto
-Los motores PS y C# y las herramientas avanzan por separado. Hace falta saber cuándo un catálogo
-nuevo rompe un motor viejo y cuándo un respaldo viejo sigue siendo restaurable.
+Los motores y las herramientas avanzan por separado. Hace falta saber cuándo un catálogo nuevo rompe un
+motor viejo y cuándo un respaldo viejo sigue siendo restaurable. Congelar los 14 tipos antes de usarlos
+obligaría a subir la versión MAYOR en cada rebanada.
 
 ## Decisión
-- Cada esquema declara su versión en `x-version` (semver, empieza en 1.0.0). Cada documento de
-  datos declara `version_esquema` (lote, agrupación, respaldo, ediciones, textos, proyectos).
-- **MAYOR**: un documento válido antes puede dejar de serlo, o cambia el significado de algo
-  (normalización del id, semántica de una fila del ADR 0004, codificación de valores).
-- **MENOR**: solo agrega (campo opcional, tipo, acción, valor de enum, familia). Documentos viejos
-  siguen valiendo.
-- **PARCHE**: descripciones, comentarios, ejemplos; ninguna validación cambia.
-- Motores: aceptan catálogos con la misma MAYOR; ignoran con aviso (`NO_SOPORTADO_EN_MOTOR`) tipos
-  o acciones de una MENOR posterior que no conocen. Restauran respaldos de la misma MAYOR.
-- Todos los esquemas suben juntos de versión por ahora (una sola versión del contrato), para no
-  tener que razonar combinaciones.
+**Versión.** Cada esquema declara `x-version` (semver) y cada documento, `version_esquema`. Todos los
+esquemas suben juntos.
+- **MAYOR**: un documento válido antes puede dejar de serlo, o cambia el significado de algo (id,
+  semántica de un tipo, codificación, orden de los motivos del filtro).
+- **MENOR**: solo agrega (campo opcional, tipo, acción, valor de enum, familia).
+- **PARCHE**: descripciones, comentarios y ejemplos.
+
+**Estado** (`x-estado`). En la raíz de cada esquema: `candidato` o `congelado`. Dentro, solo
+`provisional`, que se hereda hacia abajo.
+- Se congela el **núcleo** y el tipo **`registro`** con `establecer_valor`, `eliminar_valor` y
+  `crear_clave`. Los otros 13 tipos (D-05) y la acción `eliminar_clave` (D-09) son provisionales.
+- Una acción provisional se marca en su valor del enum, en lo que solo ella usa y en los archivos de
+  ejemplos y vectores, que empiezan con `provisional-`.
+- Una parte provisional puede cambiar **sin** subir MAYOR, hasta que se cierra su rebanada. Cerrarla es
+  quitar su `x-estado: provisional`, en una versión MENOR.
+- El manifiesto no publica lotes de un tipo provisional ni con un átomo de una acción provisional
+  (R-MAN-PROVISIONAL, ADR 0012). Por eso ningún
+  motor publicado recibe algo que todavía puede cambiar.
+- `correr.py` informa cuántas reglas y campos hay de cada estado.
+- Pasar de `candidato` a `congelado` lo confirma la orquestadora después de la revisión de R. Hasta
+  entonces, lo que R pida se corrige dentro de 1.0.0.
+
+**Un motor frente a un catálogo o respaldo más nuevo:**
+
+| Qué encuentra | Qué hace |
+|---|---|
+| MAYOR distinta de la suya | rechaza el catálogo o el respaldo entero, con aviso |
+| clave o valor desconocido en un **campo crítico** | oculta **ese átomo** con `MOTOR`; el resto del lote sigue |
+| clave desconocida en cualquier otro lugar | la ignora |
+| `efectos.requiere` desconocido | lo trata como `reiniciar` |
+| `efectos.riesgo` desconocido | lo trata como `alto` |
+| `caracteristica.aplicacion` desconocida | oculta la característica |
+| `caracteristica.recomendacion` desconocida | la trata como `opcional`: se muestra, sin recomendarla |
+| `tipo` o `accion` que el motor no implementa | al mostrar, `MOTOR` (ADR 0006); al revertir, `omitido` con `NO_SOPORTADO_EN_MOTOR` |
+| algo desconocido en una entrada del respaldo | no revierte **esa entrada** (`omitido`, `NO_SOPORTADO_EN_MOTOR`); sigue con las demás |
+
+Campos críticos: `tipo`, `accion`, `objetivo`, `valor`, `tipo_dato`, `alcance`, `deteccion`,
+`reversion`, `requisitos` y `relaciones`, a cualquier profundidad, salvo `evidencia` y `motivo`, que no
+cambian lo que se hace. A cambio, **el contrato promete** que todo lo que cambie el efecto de un átomo
+se agregará dentro de un campo crítico, nunca como un campo nuevo en la raíz.
+
+En C#, leer los enums como texto y comprobarlos después: con `JsonStringEnumConverter` un valor nuevo
+lanza una excepción y se pierde el lote.
+
+Vectores: `compatibilidad.json`, `reversion-entrada.json` y `apertura.json`.
 
 ## Alternativas
-- Versión en el `$id`: obliga a cambiar todos los `$ref` en cada versión. Descartado.
-- Sin versión: no hay forma de que un motor rechace un catálogo incompatible. Descartado.
+- Tratar una `recomendacion` desconocida como la más cauta: era `avanzada`, que se quitó (D-11). Ocultar la
+  característica escondería cambios que el motor sabe aplicar; `opcional` no recomienda nada y los
+  cambios peligrosos ya se avisan con `riesgo` e `IRREVERSIBLE`.
+- Congelar los 14 tipos: 61 reglas que nadie usó todavía. Descartado (S-01).
+- Esquemas separados por estado: duplica `$ref` y parte los tipos en dos archivos. Descartado.
+- Ignorar lo desconocido siempre: el motor viejo aplicaría otra cosa sin avisar (H-08). Descartado.
+- Rechazar todo el catálogo ante algo desconocido: cada versión MENOR rompería a todos. Descartado.
 
 ## Consecuencias
-- Todo cambio de esquema viene con su ADR (o actualiza uno) y con la subida de versión
-  correspondiente en `x-version` de todos los esquemas y en los ejemplos.
+- Todo cambio de esquema viene con su ADR (nuevo o actualizado) y su subida de versión.
+- La regla de campos críticos no se puede agregar después: los motores publicados ya la tienen que
+  cumplir. Por eso entra en 1.0.0.

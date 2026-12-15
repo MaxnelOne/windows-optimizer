@@ -1,0 +1,194 @@
+{
+  "adr": "0007",
+  "atomos": {
+    "borrar-clave": {
+      "accion": "eliminar_clave",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-1fedaf1ff343240f",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Ejemplo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro"
+    }
+  },
+  "casos": [
+    {
+      "atomo": "borrar-clave",
+      "caso": "eliminar-clave-con-hijas",
+      "espera": {
+        "estado_previo": {
+          "arbol": {
+            "subclaves": {
+              "Hija": {
+                "subclaves": {},
+                "valores": [
+                  {
+                    "nombre": "",
+                    "tipo_dato": "REG_BINARY",
+                    "valor": "00ff"
+                  }
+                ]
+              }
+            },
+            "valores": [
+              {
+                "nombre": "a",
+                "tipo_dato": "REG_SZ",
+                "valor": "x"
+              }
+            ]
+          },
+          "clave_existia": true
+        },
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {}
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "H-01",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo": {
+          "a": {
+            "tipo_dato": "REG_SZ",
+            "valor": "x"
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo\\Hija": {
+          "": {
+            "tipo_dato": "REG_BINARY",
+            "valor": "00ff"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "borrar-clave",
+      "caso": "arbol-de-mas-de-25-niveles-no-se-aplica",
+      "espera": {
+        "error": {
+          "codigo": "CAPTURA_IMPOSIBLE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "H-25",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "borrar-clave",
+      "caso": "arbol-de-25-niveles-justos",
+      "espera": {
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {}
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "N-03",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "borrar-clave",
+      "cambios_externos": [
+        {
+          "nombre": "b",
+          "ruta": "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo",
+          "valor": {
+            "tipo_dato": "REG_SZ",
+            "valor": "y"
+          }
+        }
+      ],
+      "caso": "clave-recreada-despues-no-se-pisa",
+      "espera": {
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {}
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo": {
+            "b": {
+              "tipo_dato": "REG_SZ",
+              "valor": "y"
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "MODIFICADO_DESPUES"
+          },
+          "resultado": "omitido"
+        }
+      },
+      "hallazgo": "N-03",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Ejemplo": {
+          "a": {
+            "tipo_dato": "REG_SZ",
+            "valor": "x"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "estado": "provisional",
+  "formato": "vectores-contrato",
+  "tema": "ida_y_vuelta",
+  "version_esquema": "1.0.0"
+}

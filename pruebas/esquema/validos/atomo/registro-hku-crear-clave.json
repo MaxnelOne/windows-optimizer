@@ -1,50 +1,34 @@
 {
-  "accion": "establecer_valor",
+  "accion": "crear_clave",
   "alcance": "sistema",
-  "alcance_regla": "ALC-REG-MAQUINA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
-    "requiere": "nada",
-    "riesgo": {
-      "nivel": "bajo"
-    }
+    "requiere": "reiniciar_explorer",
+    "riesgo": "bajo"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "reg-99f8072617b5fae9",
+  "id": "reg-fd2360693a214376",
   "objetivo": {
-    "colmena": "HKLM",
-    "nombre": "Shell",
-    "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
-    "vista": "32"
+    "colmena": "HKU",
+    "ruta": ".DEFAULT\\Software\\OptimizerRebuild\\Ejemplo",
+    "vista": "nativa"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "Optimizer/OptimizeHelper.cs",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
         "version": "1.0.0"
       },
       "linea": {
-        "desde": 900,
-        "hasta": 900
+        "desde": 800,
+        "hasta": 800
       },
-      "opcion": "ejemplo vista 32",
+      "opcion": "Remove3DObjects",
       "proyecto": "optimizer",
       "spdx": "GPL-3.0-only"
     }
@@ -67,9 +51,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -86,11 +68,5 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.reg-99f8072617b5fae9.descripcion",
-    "titulo": "atomo.reg-99f8072617b5fae9.titulo"
-  },
-  "tipo": "registro",
-  "tipo_dato": "REG_SZ",
-  "valor": "explorer.exe"
+  "tipo": "registro"
 }

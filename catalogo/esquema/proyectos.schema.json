@@ -2,10 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/proyectos.schema.json",
   "x-version": "1.0.0",
+  "x-estado": "candidato",
   "x-regla": "R-PRY-ESTRUCTURA",
   "$comment": "Lista de proyectos fuente.",
   "title": "Proyectos fuente",
-  "description": "Proyectos de los que se extraen átomos. Los commits fijados viven en fuentes/fuentes.lock.json (fase A2); acá solo la identidad.",
+  "description": "Los proyectos de los que se extraen átomos. Los commits fijados viven en fuentes/fuentes.lock.json (T-005); acá solo la identidad.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -47,7 +48,7 @@
       "properties": {
         "id": {
           "$ref": "comun.schema.json#/$defs/id_simbolico",
-          "description": "Id usado en procedencia.proyecto; igual al id de docs/licencias/fuentes.json (R-PRY-LICENCIAS). 'manual' está reservado y no figura acá."
+          "description": "Id usado en procedencia.proyecto; los de docs/licencias/fuentes.json con permitido_tomar.estado solo_hechos (R-PRY-LICENCIAS)."
         },
         "repositorio": {
           "type": "string",

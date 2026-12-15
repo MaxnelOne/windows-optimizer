@@ -1,38 +1,22 @@
 {
   "accion": "renombrar",
   "alcance": "sistema",
-  "alcance_regla": "ALC-ARCHIVO-MAQUINA",
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "motivo": "atomo.fil-0095d642c420b030.riesgo",
-      "nivel": "alto"
-    }
+    "riesgo": "alto"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "derivada"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "fil-0095d642c420b030",
+  "id": "fil-d8b1064f07c8158d",
   "objetivo": {
     "ruta": "%SYSTEMROOT%\\System32\\CompatTelRunner.exe"
   },
-  "portabilidad": "estructurado",
   "procedencia": [
     {
       "archivo": "plugins/telemetry.json",
       "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -65,9 +49,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,11 +66,6 @@
     "motivo": "estado_previo_capturable",
     "reversibilidad": "reversible"
   },
-  "textos": {
-    "descripcion": "atomo.fil-0095d642c420b030.descripcion",
-    "titulo": "atomo.fil-0095d642c420b030.titulo"
-  },
   "tipo": "archivo",
-  "tipo_dato": "cadena",
   "valor": "CompatTelRunner.exe.bak"
 }

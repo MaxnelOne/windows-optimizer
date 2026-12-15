@@ -6,11 +6,13 @@
     "solo_hechos": "Se pueden tomar hechos, registrando procedencia. Nada se copia.",
     "dudoso": "No extraer nada hasta que el usuario resuelva.",
     "permitido": "uso.hechos: se pueden tomar hechos.",
-    "prohibido": "No copiar."
+    "prohibido": "No copiar.",
+    "excluido": "No es fuente ni pista: no se lee ni se extrae, tampoco como respaldo secundario."
   },
   "proyectos": [
     {
       "id": "optimizer",
+      "activa": true,
       "repo": "hellzerg/optimizer",
       "url": "https://github.com/hellzerg/optimizer",
       "rama_auditada": "master",
@@ -127,6 +129,7 @@
     },
     {
       "id": "winutil",
+      "activa": true,
       "repo": "ChrisTitusTech/winutil",
       "url": "https://github.com/ChrisTitusTech/winutil",
       "rama_auditada": "main",
@@ -241,6 +244,7 @@
     },
     {
       "id": "privacy-sexy",
+      "activa": true,
       "repo": "undergroundwires/privacy.sexy",
       "url": "https://github.com/undergroundwires/privacy.sexy",
       "rama_auditada": "master",
@@ -340,6 +344,7 @@
     },
     {
       "id": "sophia",
+      "activa": true,
       "repo": "farag2/Sophia-Script-for-Windows",
       "url": "https://github.com/farag2/Sophia-Script-for-Windows",
       "rama_auditada": "main",
@@ -452,6 +457,7 @@
     },
     {
       "id": "win11debloat",
+      "activa": true,
       "repo": "Raphire/Win11Debloat",
       "url": "https://github.com/Raphire/Win11Debloat",
       "rama_auditada": "master",
@@ -552,6 +558,7 @@
     },
     {
       "id": "bleachbit",
+      "activa": true,
       "repo": "bleachbit/bleachbit",
       "url": "https://github.com/bleachbit/bleachbit",
       "rama_auditada": "master",
@@ -668,6 +675,7 @@
     },
     {
       "id": "revi-playbook",
+      "activa": true,
       "repo": "meetrevision/playbook",
       "url": "https://github.com/meetrevision/playbook",
       "rama_auditada": "main",
@@ -788,6 +796,7 @@
     },
     {
       "id": "honectrl",
+      "activa": false,
       "repo": "auraside/Hone",
       "url": "https://github.com/auraside/Hone",
       "rama_auditada": "master",
@@ -859,42 +868,34 @@
         }
       },
       "uso": {
-        "hechos": "dudoso",
+        "hechos": "excluido",
         "codigo_y_texto": "prohibido"
       },
       "observaciones": [
-        "El repo no contiene el script HoneCtrl en ninguno de sus 13 commits: solo configs, binarios e instalador.",
-        "Veredicto dudoso (analisis.md §3): la licencia del repo no restringe el uso de la información; los términos de hone.gg sí restringen la ingeniería inversa y el uso no personal del software, y no está claro si alcanzan al repo."
+        "Excluido (P-05): no es fuente ni pista. No cuenta entre las 14 fuentes activas.",
+        "La auditoría dio dudoso (analisis.md §3): los términos de hone.gg restringen la ingeniería inversa y el uso no personal del software."
       ],
-      "requiere_abogado": [
-        "Alcance y fuerza de los términos de hone.gg sobre el repo de GitHub."
-      ],
+      "requiere_abogado": [],
       "permitido_tomar": {
-        "estado": "dudoso",
+        "estado": "excluido",
         "tomar": [],
         "nunca": [
-          "código literal",
-          "textos (títulos, descripciones, advertencias, comentarios, traducciones)",
-          "categorías, orden, presets y niveles de riesgo",
-          "binarios, tipografías, iconos y marcas",
-          "archivos de configuración enteros o por bloques y listas de terceros"
+          "nada: ni hechos, ni código, ni textos, ni archivos"
         ],
-        "nota": "En espera: no extraer nada hasta que el usuario resuelva (regla R8)."
+        "nota": "Excluido por decisión del usuario (P-05). La entrada se conserva solo como registro de la auditoría."
       },
       "veredicto_uso_informacion": {
-        "resultado": "dudoso",
+        "resultado": "excluido",
         "licencia_del_repo": "https://github.com/auraside/Hone/blob/440c4305cd490a0319f51614a77715a6ad8f0977/LICENSE",
         "terminos_del_sitio": "https://hone.gg/terms",
         "terminos_del_sitio_archivados": "https://web.archive.org/web/20261207063339/https://hone.gg/terms",
-        "depende_de": [
-          "Si los términos de hone.gg alcanzan a los archivos del repo de GitHub.",
-          "Si anotar valores de archivos de texto plano es ingeniería inversa o un uso no personal.",
-          "Si la aceptación por uso o descarga obliga en Argentina."
-        ]
+        "resultado_de_la_auditoria": "dudoso",
+        "decision": "P-05 (2026-12-15): sus términos son demasiado restrictivos. Decisión final."
       }
     },
     {
       "id": "thisiswin11",
+      "activa": true,
       "repo": "builtbybel/ThisIsWin11",
       "url": "https://github.com/builtbybel/ThisIsWin11",
       "rama_auditada": "main",
@@ -996,6 +997,7 @@
     },
     {
       "id": "bloatynosy",
+      "activa": true,
       "repo": "builtbybel/Bloatynosy",
       "url": "https://github.com/builtbybel/Bloatynosy",
       "rama_auditada": "main",
@@ -1087,6 +1089,7 @@
     },
     {
       "id": "xd-antispy",
+      "activa": true,
       "repo": "builtbybel/xd-AntiSpy",
       "url": "https://github.com/builtbybel/xd-AntiSpy",
       "rama_auditada": "main",
@@ -1193,6 +1196,7 @@
     },
     {
       "id": "windows10debloater",
+      "activa": true,
       "repo": "Sycnex/Windows10Debloater",
       "url": "https://github.com/Sycnex/Windows10Debloater",
       "rama_auditada": "master",
@@ -1287,6 +1291,7 @@
     },
     {
       "id": "debloat-windows-10",
+      "activa": true,
       "repo": "W4RH4WK/Debloat-Windows-10",
       "url": "https://github.com/W4RH4WK/Debloat-Windows-10",
       "rama_auditada": "master",
@@ -1379,6 +1384,7 @@
     },
     {
       "id": "tiny11builder",
+      "activa": true,
       "repo": "ntdevlabs/tiny11builder",
       "url": "https://github.com/ntdevlabs/tiny11builder",
       "rama_auditada": "winui-preview (rama por defecto)",
@@ -1443,6 +1449,7 @@
     },
     {
       "id": "atlas",
+      "activa": true,
       "repo": "Atlas-OS/Atlas",
       "url": "https://github.com/Atlas-OS/Atlas",
       "rama_auditada": "main",

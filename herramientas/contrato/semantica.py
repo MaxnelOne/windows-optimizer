@@ -7,42 +7,100 @@ Solo se corren sobre documentos que ya pasaron el esquema.
 import re
 
 if __package__ in (None, ''):
-    from contrato import canonico, idatomo
+    from contrato import canonico, crudo, idatomo
 else:
-    from . import canonico, idatomo
+    from . import canonico, crudo, idatomo
 
 REGLAS = {
     'R-ID-DERIVADO': 'El id de cada átomo es el que da idatomo.derivar_id (ADR 0003).',
     'R-ID-UNICO': 'No hay dos átomos con el mismo id.',
-    'R-REL-EXISTE': 'Todo id de depende_de, conflictos y atomo_inverso existe en el catálogo.',
-    'R-REL-PROPIO': 'Un átomo no se referencia a sí mismo en relaciones ni como inverso.',
+    'R-REL-EXISTE': 'Todo id de depende_de y conflictos existe en el catálogo.',
+    'R-REL-PROPIO': 'Un átomo no se referencia a sí mismo en relaciones.',
     'R-REL-SIMETRIA': 'Si A está en conflicto con B, B está en conflicto con A.',
     'R-REL-CICLO': 'Las dependencias no forman ciclos.',
     'R-REL-DEP-CONFLICTO': 'Un átomo no depende de un átomo con el que está en conflicto.',
-    'R-REL-MISMO-OBJETIVO': 'Dos átomos con la misma clave de objetivo y distinto id se declaran en conflicto.',
-    'R-REL-INVERSO': 'El atomo_inverso tiene la misma clave de objetivo que el átomo.',
+    'R-REL-MISMO-OBJETIVO': 'Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. No alcanza a comando.',
     'R-EFE-POLICIES': 'Un átomo de registro bajo SOFTWARE\\Policies o SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies (sin distinguir mayúsculas) tiene es_directiva true.',
-    'R-I18N-FALTA': 'Toda clave de texto referenciada existe en el idioma base (es).',
-    'R-PROC-PROYECTO': "procedencia.proyecto es 'manual' o un id de catalogo/datos/proyectos.json.",
+    'R-I18N-FALTA': 'El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema.',
+    'R-PROC-PROYECTO': 'procedencia.proyecto está en catalogo/datos/proyectos.json, que solo admite fuentes con estado solo_hechos (HoneCtrl está excluido, también como fuente secundaria).',
     'R-PROC-LINEAS': 'En procedencia.linea, desde <= hasta.',
-    'R-REQ-BUILD-RANGO': 'En requisitos.build, minimo <= maximo cuando ambos son números.',
-    'R-ORDEN': 'Los arreglos que son conjuntos están ordenados (relaciones, incluye, pisable_por, procedencia, filas de tablas, átomos de un lote, características).',
+    'R-REQ-BUILD-RANGO': 'En cada rango de requisitos.build, minimo <= maximo cuando hay maximo.',
+    'R-ORDEN': 'Los arreglos que son conjuntos están ordenados (relaciones, incluye, rangos y sus familias, pisable_por, procedencia, filas de tablas, átomos de un lote, características).',
     'R-FORMATO': 'Los archivos del catálogo están en forma canónica (canonico.archivo): mismo contenido, mismos bytes.',
     'R-LOTE-TIPO': 'Todos los átomos de un lote son del tipo del lote.',
     'R-AGR-ID-UNICO': 'Ids de temas y de características únicos.',
     'R-AGR-REF-TEMA': 'El tema de una característica y el padre de un tema existen.',
     'R-AGR-REF-ATOMO': 'Los átomos de una característica existen en el catálogo.',
     'R-RSP-SECUENCIA': 'Las entradas de un respaldo tienen secuencia 1, 2, 3... sin huecos.',
-    'R-RSP-HKU-SID': 'En un respaldo, objetivo_resuelto de registro con colmena HKU resuelta desde HKCU lleva sid igual al del usuario destino.',
+    'R-RSP-HKU-SID': 'Un objetivo_resuelto de registro con destino usuario lleva el sid de usuario_destino; sin usuario_destino no hay entradas con ese destino.',
+    'R-REG-FORMA-UNICA': 'Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo en la lista cerrada de ramas que Windows redirige, con evidencia de Microsoft (D-12). Hoy la lista está vacía.',
+    'R-REG-HKU': 'Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. En un respaldo vale para los objetivos con destino maquina.',
+    'R-REG-TIPO-ESPECIFICO': 'No se escribe como registro lo que tiene un tipo propio: inicio, creación o borrado de servicios, tareas programadas, reglas de firewall, esquemas de energía y BCD.',
+    'R-COM-ARBOL-NIVELES': 'Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25).',
+    'R-RSP-COMPLETO': 'Un respaldo completo no tiene entradas pendientes.',
+    'R-RSP-ANCESTRO': 'ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. Cada una de claves_restantes es la ruta o una parte inicial suya, más larga que ancestro_existente; si la clave existía, no hay claves_restantes.',
+    'R-RSP-CRUDO': 'En estado_previo, tipo_dato y valor son la forma legible exacta de crudo: están si y solo si codificarlos (ADR 0004) da los mismos tipo y bytes.',
+    'R-RSP-YA-ESTABA': 'En una entrada ya_estaba_aplicado, estado_previo es el estado que deja la acción.',
+    'R-RSP-REVERSIONES': 'Solo tienen reversiones las entradas aplicado, fallido o pendiente con estrategia distinta de ninguna, y después de un intento revertido no hay otro.',
+    'R-I18N-MARCADOR': 'En un texto, toda llave es parte de un marcador {nombre} o está duplicada.',
+    'R-I18N-LISTAS': 'En es, el espacio error tiene exactamente un texto por código de comun#codigo_error, y el espacio ui, uno ui.filtro.<motivo> por motivo de comun#motivo_filtro.',
+    'R-MAN-AL-DIA': 'El manifiesto lista exactamente los archivos del catálogo, con su hash y el hash total.',
+    'R-MAN-PROVISIONAL': 'El manifiesto no publica lotes de un tipo provisional ni lotes con un átomo de una acción provisional (D-05, D-09).',
     'R-EDT-UNICO': 'Cada EditionID aparece una sola vez (sin distinguir mayúsculas).',
-    'R-PRY-UNICO': "Ids de proyecto únicos y distintos de 'manual'.",
-    'R-PRY-LICENCIAS': 'Los ids de proyecto son exactamente los de docs/licencias/fuentes.json (sesión E).',
-    'R-PROC-HONE': 'Un átomo cuya única procedencia es honectrl no entra al catálogo (reglas de licencias R8).',
-    'R-TXT-DERIVADA': 'Las claves de texto se derivan del id: atomo.<id>.<campo>, atomo.<id>.riesgo, tema.<id>.<campo>, caracteristica.<id>.<campo> (RF-08).',
-    'R-I18N-HUERFANA': 'Toda clave del espacio catalogo del idioma base la usa algún documento (0 claves huérfanas, RF-08).',
+    'R-PRY-UNICO': 'Ids de proyecto únicos.',
+    'R-PRY-LICENCIAS': 'Los ids de proyecto son exactamente los de docs/licencias/fuentes.json con permitido_tomar.estado solo_hechos; cualquier otro estado (dudoso, excluido...) es no permitido.',
+    'R-I18N-HUERFANA': 'Toda clave del espacio catalogo del idioma base corresponde a un documento y a un campo conocido (0 claves huérfanas, RF-08). Opcionales: atomo.<id>.advertencia y tema.<id>.descripcion.',
 }
 
-_POLICIES = re.compile(r'^(software\\policies\\|software\\microsoft\\windows\\currentversion\\policies\\)')
+_POLICIES = re.compile(r'^((\.default|s-1-5-19|s-1-5-20)\\)?(software\\policies\\|software\\microsoft\\windows\\currentversion\\policies\\)')
+_HKU = re.compile(r'^(\.default|s-1-5-19|s-1-5-20)(\\|$)')
+_MARCADOR = re.compile(r'\{\{|\}\}|\{[a-z_][a-z0-9_]*\}')
+MAX_NIVELES = 25
+PROVISIONALES = {'R-COM-ARBOL-NIVELES'}  # reglas de esta lista que solo alcanzan a partes provisionales (ADR 0008)
+RAMAS_VISTA_32 = ()  # (colmena, ruta en minúscula con barra final). Cada una exige evidencia de Microsoft (D-12, ADR 0003)
+# Prefijos de HKLM (en minúscula, con barra final) que son de otro tipo de átomo.
+_DE_OTRO_TIPO = [
+    ('tarea_programada', re.compile(r'^software\\microsoft\\windows nt\\currentversion\\schedule\\taskcache\\')),
+    ('firewall', re.compile(r'^system\\currentcontrolset\\services\\sharedaccess\\parameters\\firewallpolicy\\firewallrules\\')),
+    ('energia', re.compile(r'^system\\currentcontrolset\\control\\power\\user\\powerschemes\\')),
+    ('arranque_bcd', re.compile(r'^bcd00000000\\')),
+]
+_SERVICIO = re.compile(r'^system\\currentcontrolset\\services\\[^\\]+\\$')
+
+
+def _reglas_registro(a):
+    """[(regla, mensaje)] de forma única y de tipo específico."""
+    o = a['objetivo']
+    r = canonico.minus_ascii(o['ruta']) + '\\'
+    salida = []
+    if '\\wow6432node\\' in '\\' + r:
+        salida.append(('R-REG-FORMA-UNICA', 'Wow6432Node en la ruta'))
+    if o['colmena'] == 'HKLM' and re.match(r'^system\\controlset[0-9]{3}\\', r):
+        salida.append(('R-REG-FORMA-UNICA', 'ControlSet00N: usar CurrentControlSet'))
+    if o['vista'] == '32' and not any(o['colmena'] == c and r.startswith(rama) for c, rama in RAMAS_VISTA_32):
+        salida.append(('R-REG-FORMA-UNICA', 'la rama no está en la lista de las que admiten vista 32'))
+    if o['colmena'] == 'HKU' and not _HKU.match(r):
+        salida.append(('R-REG-HKU', 'ruta de HKU no admitida'))
+    if o['colmena'] == 'HKLM':
+        tipos = [t for t, p in _DE_OTRO_TIPO if p.match(r)]
+        if _SERVICIO.match(r) and (a['accion'].endswith('_clave') or canonico.minus_ascii(o['nombre']) in ('start', 'delayedautostart')):
+            tipos.append('servicio')
+        salida += [('R-REG-TIPO-ESPECIFICO', f'corresponde al tipo {t}') for t in tipos]
+    return salida
+
+
+def _clave_registro(a):
+    o = a['objetivo']
+    return (o['colmena'], o['vista'], canonico.minus_ascii(o['ruta']))
+
+
+def niveles(arbol):
+    """Niveles de subclaves de un árbol de registro: 0 si no tiene subclaves."""
+    n, capa = 0, list(arbol.get('subclaves', {}).values())
+    while capa:
+        n, capa = n + 1, [h for x in capa for h in x.get('subclaves', {}).values()]
+    return n
+
 
 
 def _ordenado(lista):
@@ -60,27 +118,32 @@ def _orden_atomo(a, err):
     pis = a['efectos']['directiva'].get('pisable_por')
     if pis and not _ordenado(pis):
         err('R-ORDEN', '/efectos/directiva/pisable_por', 'no está ordenado')
-    claves = [(f['proyecto'], f['archivo'], f.get('linea', {}).get('desde', 0), f['opcion']) for f in a['procedencia']]
+    rangos = a['requisitos']['build'].get('rangos', [])
+    if not _ordenado([(r['minimo'], r.get('ubr_minimo', 0), r.get('maximo', float('inf')), r.get('familias', [])) for r in rangos]):
+        err('R-ORDEN', '/requisitos/build/rangos', 'no están ordenados por minimo')
+    for i, r in enumerate(rangos):
+        if not _ordenado(r.get('familias', [])):
+            err('R-ORDEN', f'/requisitos/build/rangos/{i}/familias', 'no está ordenado')
+    claves = [(f['clase_fuente'], f.get('proyecto', f.get('documento', '')), f.get('archivo', f.get('referencia', '')),
+               f.get('linea', {}).get('desde', 0), f.get('opcion', f.get('identificador', ''))) for f in a['procedencia']]
     if not _ordenado(claves):
-        err('R-ORDEN', '/procedencia', 'no está ordenada por proyecto, archivo, línea, opción')
+        err('R-ORDEN', '/procedencia', 'no está ordenada por clase_fuente, proyecto o documento, archivo o referencia, línea, opción o identificador')
 
 
-def claves_texto_atomo(a):
-    """[(ruta, clave_declarada, clave_esperada)]"""
-    claves = [('/textos/' + k, v, f'atomo.{a["id"]}.{k}') for k, v in sorted(a['textos'].items())]
-    m = a['efectos']['riesgo'].get('motivo')
-    if m:
-        claves.append(('/efectos/riesgo/motivo', m, f'atomo.{a["id"]}.riesgo'))
-    return claves
+def textos_atomo(a):
+    """(obligatorias, opcionales): claves de texto que se derivan del id de un átomo (ADR 0009)."""
+    base = f'atomo.{a["id"]}.'
+    obligatorias = [base + 'titulo', base + 'descripcion']
+    if a['efectos']['riesgo'] != 'bajo':
+        obligatorias.append(base + 'riesgo')
+    return obligatorias, [base + 'advertencia']
 
 
-def claves_texto_agrupacion(doc):
-    salida = []
-    for i, t in enumerate(doc['temas']):
-        salida += [(f'/temas/{i}/textos/{k}', v, f'tema.{t["id"]}.{k}') for k, v in sorted(t['textos'].items())]
-    for i, c in enumerate(doc['caracteristicas']):
-        salida += [(f'/caracteristicas/{i}/textos/{k}', v, f'caracteristica.{c["id"]}.{k}') for k, v in sorted(c['textos'].items())]
-    return salida
+def textos_agrupacion(doc):
+    """(obligatorias, opcionales) de una agrupación."""
+    return ([f'tema.{t["id"]}.titulo' for t in doc['temas']] +
+            [f'caracteristica.{c["id"]}.{k}' for c in doc['caracteristicas'] for k in ('titulo', 'descripcion')],
+            [f'tema.{t["id"]}.descripcion' for t in doc['temas']])
 
 
 def validar_atomos(atomos, textos_base, proyectos):
@@ -91,7 +154,23 @@ def validar_atomos(atomos, textos_base, proyectos):
         por_id.setdefault(a['id'], []).append(n)
     claves = {}
     for n, a in atomos:
-        claves.setdefault(idatomo.clave_objetivo(a), []).append(a)
+        k = idatomo.clave_propiedad(a)
+        if k is not None:
+            claves.setdefault(k, []).append(a)
+    borradas = {}  # clave de registro -> átomos que la eliminan
+    for _, a in atomos:
+        if a['tipo'] == 'registro' and a['accion'] == 'eliminar_clave':
+            borradas.setdefault(_clave_registro(a), []).append(a)
+    chocan = {a['id']: set() for _, a in atomos}
+    for _, a in atomos:
+        chocan[a['id']] |= {b['id'] for b in claves.get(idatomo.clave_propiedad(a), [])}
+        if a['tipo'] == 'registro' and a['accion'] in ('establecer_valor', 'crear_clave'):
+            colmena, vista, ruta = _clave_registro(a)
+            partes = ruta.split('\\')
+            for i in range(1, len(partes) + 1):
+                for b in borradas.get((colmena, vista, '\\'.join(partes[:i])), []):
+                    chocan[a['id']].add(b['id'])
+                    chocan[b['id']].add(a['id'])
     deps = {a['id']: a['relaciones']['depende_de'] for _, a in atomos}
     conf = {a['id']: set(a['relaciones']['conflictos']) for _, a in atomos}
 
@@ -106,9 +185,6 @@ def validar_atomos(atomos, textos_base, proyectos):
             err('R-ID-UNICO', '/id', f'repetido en {sorted(por_id[aid])}')
         rel = a['relaciones']
         refs = [('/relaciones/depende_de', x) for x in rel['depende_de']] + [('/relaciones/conflictos', x) for x in rel['conflictos']]
-        inv = a['reversion'].get('atomo_inverso')
-        if inv:
-            refs.append(('/reversion/atomo_inverso', inv))
         for ruta, x in refs:
             if x == aid:
                 err('R-REL-PROPIO', ruta, f'se referencia a sí mismo ({x})')
@@ -120,32 +196,25 @@ def validar_atomos(atomos, textos_base, proyectos):
         for x in rel['depende_de']:
             if x in rel['conflictos']:
                 err('R-REL-DEP-CONFLICTO', '/relaciones', f'depende de y choca con {x}')
-        for otro in claves[idatomo.clave_objetivo(a)]:
-            if otro['id'] != aid and otro['id'] not in rel['conflictos']:
-                err('R-REL-MISMO-OBJETIVO', '/relaciones/conflictos', f'{otro["id"]} actúa sobre el mismo objetivo y no figura en conflictos')
-        if inv and inv in por_id and inv != aid:
-            objetivo_inv = [b for _, b in atomos if b['id'] == inv][0]
-            if idatomo.clave_objetivo(objetivo_inv) != idatomo.clave_objetivo(a):
-                err('R-REL-INVERSO', '/reversion/atomo_inverso', f'{inv} actúa sobre otro objetivo')
+        for otro in sorted(chocan[aid] - {aid} - set(rel['conflictos'])):
+            err('R-REL-MISMO-OBJETIVO', '/relaciones/conflictos', f'{otro} actúa sobre lo mismo y no figura en conflictos')
         if a['tipo'] == 'registro':
+            for regla, msg in _reglas_registro(a):
+                err(regla, '/objetivo', msg)
             ruta_min = canonico.minus_ascii(a['objetivo']['ruta']) + '\\'
             if _POLICIES.match(ruta_min) and not a['efectos']['directiva']['es_directiva']:
                 err('R-EFE-POLICIES', '/efectos/directiva/es_directiva', 'la ruta es de directivas')
-        for ruta, k, esperada in claves_texto_atomo(a):
-            if k != esperada:
-                err('R-TXT-DERIVADA', ruta, f'clave {k}, esperada {esperada}')
+        for k in textos_atomo(a)[0]:
             if k not in textos_base:
-                err('R-I18N-FALTA', ruta, f'clave {k} no está en el idioma base')
-        if all(f['proyecto'] == 'honectrl' for f in a['procedencia']):
-            err('R-PROC-HONE', '/procedencia', 'la única procedencia es honectrl')
+                err('R-I18N-FALTA', '/id', f'clave {k} no está en el idioma base')
         for i, f in enumerate(a['procedencia']):
-            if f['proyecto'] != 'manual' and f['proyecto'] not in proyectos:
-                err('R-PROC-PROYECTO', f'/procedencia/{i}/proyecto', f'proyecto {f["proyecto"]} desconocido')
+            if 'proyecto' in f and f['proyecto'] not in proyectos:
+                err('R-PROC-PROYECTO', f'/procedencia/{i}/proyecto', f'proyecto {f["proyecto"]} desconocido o no permitido')
             if 'linea' in f and f['linea']['desde'] > f['linea']['hasta']:
                 err('R-PROC-LINEAS', f'/procedencia/{i}/linea', 'desde > hasta')
-        b = a['requisitos']['build']
-        if isinstance(b['minimo'], int) and isinstance(b['maximo'], int) and b['minimo'] > b['maximo']:
-            err('R-REQ-BUILD-RANGO', '/requisitos/build', 'minimo > maximo')
+        for i, r in enumerate(a['requisitos']['build'].get('rangos', [])):
+            if r['minimo'] > r.get('maximo', r['minimo']):
+                err('R-REQ-BUILD-RANGO', f'/requisitos/build/rangos/{i}', 'minimo > maximo')
         _orden_atomo(a, err)
 
     # ciclos de dependencias (DFS determinista)
@@ -204,22 +273,60 @@ def validar_agrupacion(doc, ids_atomos, textos_base):
         for j, x in enumerate(c['atomos']):
             if x not in ids_atomos:
                 salida.append(('R-AGR-REF-ATOMO', f'/caracteristicas/{i}/atomos/{j}', f'{x} no existe'))
-    for ruta, k, esperada in claves_texto_agrupacion(doc):
-        if k != esperada:
-            salida.append(('R-TXT-DERIVADA', ruta, f'clave {k}, esperada {esperada}'))
+    for k in textos_agrupacion(doc)[0]:
         if k not in textos_base:
-            salida.append(('R-I18N-FALTA', ruta, f'clave {k} no está en el idioma base'))
+            salida.append(('R-I18N-FALTA', '/', f'clave {k} no está en el idioma base'))
     return sorted(set(salida))
+
+
+def cumple(accion, deseado, actual):
+    """True si el estado capturado (estado_previo) es el que deja la acción de registro. Los valores se
+    comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""
+    if accion == 'establecer_valor':
+        return actual['valor_existia'] and actual['crudo'] == crudo.codificar(deseado['tipo_dato'], deseado['valor'])
+    if accion == 'eliminar_valor':
+        return not actual['valor_existia']
+    return actual['clave_existia'] == (accion == 'crear_clave')
 
 
 def validar_respaldo(doc):
     salida = []
+    sid = doc.get('usuario_destino', {}).get('sid')
     for i, e in enumerate(doc['entradas']):
+        def err(regla, ruta, msg):
+            salida.append((regla, f'/entradas/{i}{ruta}', msg))
         if e['secuencia'] != i + 1:
-            salida.append(('R-RSP-SECUENCIA', f'/entradas/{i}/secuencia', f'esperada {i + 1}, hay {e["secuencia"]}'))
-        o = e['objetivo_resuelto']
-        if e['tipo'] == 'registro' and o.get('colmena') == 'HKU' and 'sid' in o and o['sid'] != doc['usuario_destino']['sid']:
-            salida.append(('R-RSP-HKU-SID', f'/entradas/{i}/objetivo_resuelto/sid', 'no es el SID del usuario destino'))
+            err('R-RSP-SECUENCIA', '/secuencia', f'esperada {i + 1}, hay {e["secuencia"]}')
+        if doc['estado'] == 'completo' and e['resultado'] == 'pendiente':
+            err('R-RSP-COMPLETO', '/resultado', 'pendiente en un respaldo completo')
+        intentos = [r['resultado'] for r in e.get('reversiones', [])]
+        if intentos and (e['resultado'] in ('omitido', 'ya_estaba_aplicado') or e['estrategia'] == 'ninguna'):
+            err('R-RSP-REVERSIONES', '/reversiones', 'la entrada no se revierte')
+        if 'revertido' in intentos[:-1]:
+            err('R-RSP-REVERSIONES', '/reversiones', 'hay intentos después de revertido')
+        if e['tipo'] != 'registro':
+            continue
+        o, previo = e.get('objetivo_resuelto', {}), e.get('estado_previo', {})
+        if o.get('destino') == 'usuario' and o['sid'] != sid:
+            err('R-RSP-HKU-SID', '/objetivo_resuelto/sid', 'no es el SID del usuario destino')
+        if 'ancestro_existente' in previo:
+            ancestro, ruta = (canonico.minus_ascii(x) for x in (previo['ancestro_existente'], o['ruta']))
+            if ancestro and not ruta.startswith(ancestro + '\\'):
+                err('R-RSP-ANCESTRO', '/estado_previo/ancestro_existente', 'no es una parte inicial de la ruta')
+            for j, intento in enumerate(e.get('reversiones', [])):
+                for k in (canonico.minus_ascii(x) for x in intento.get('claves_restantes', [])):
+                    if not (ruta + '\\').startswith(k + '\\') or ancestro and not k.startswith(ancestro + '\\'):
+                        err('R-RSP-ANCESTRO', f'/reversiones/{j}/claves_restantes', f'{k} no es una clave creada por la entrada')
+        elif any('claves_restantes' in r for r in e.get('reversiones', [])):
+            err('R-RSP-ANCESTRO', '/reversiones', 'la clave existía: no se creó ninguna')
+        if o.get('destino') == 'maquina' and o['colmena'] == 'HKU' and not _HKU.match(canonico.minus_ascii(o['ruta'])):
+            err('R-REG-HKU', '/objetivo_resuelto/ruta', 'ruta de HKU no admitida')
+        if 'crudo' in previo and crudo.legible(previo['crudo']) != {k: previo[k] for k in ('tipo_dato', 'valor') if k in previo}:
+            err('R-RSP-CRUDO', '/estado_previo', 'tipo_dato y valor no son la forma legible de crudo')
+        if e['resultado'] == 'ya_estaba_aplicado' and not cumple(e['accion'], e, previo):
+            err('R-RSP-YA-ESTABA', '/estado_previo', 'no es el estado que deja la acción')
+        if 'arbol' in previo and niveles(previo['arbol']) > MAX_NIVELES:
+            err('R-COM-ARBOL-NIVELES', '/estado_previo/arbol', f'más de {MAX_NIVELES} niveles')
     return sorted(set(salida))
 
 
@@ -234,23 +341,50 @@ def validar_ediciones(doc):
 
 
 def validar_proyectos(doc, ids_licencias):
+    """ids_licencias: ids de docs/licencias/fuentes.json con permitido_tomar.estado solo_hechos."""
     salida = []
     ids = [p['id'] for p in doc['proyectos']]
-    if len(set(ids)) != len(ids) or 'manual' in ids:
-        salida.append(('R-PRY-UNICO', '/proyectos', "ids repetidos o 'manual'"))
-    if ids_licencias is not None and set(ids) != set(ids_licencias):
+    if len(set(ids)) != len(ids):
+        salida.append(('R-PRY-UNICO', '/proyectos', 'ids repetidos'))
+    if set(ids) != set(ids_licencias):
         dif = sorted(set(ids) ^ set(ids_licencias))
-        salida.append(('R-PRY-LICENCIAS', '/proyectos', f'difieren de docs/licencias/fuentes.json: {dif}'))
+        salida.append(('R-PRY-LICENCIAS', '/proyectos', f'difieren de las fuentes solo_hechos de docs/licencias/fuentes.json: {dif}'))
     if not _ordenado(ids):
         salida.append(('R-ORDEN', '/proyectos', 'no están ordenados por id'))
     return salida
 
 
-def validar_textos(doc, referenciadas):
-    """referenciadas: conjunto de claves usadas por los documentos del mismo catálogo (solo se
-    comprueba en el espacio catalogo del idioma base es)."""
+def validar_textos(doc, referenciadas, listas):
+    """referenciadas: claves que corresponden a los documentos del mismo catálogo. listas: {espacio:
+    claves que salen de una lista cerrada}. Las dos se comprueban solo en el idioma base."""
     salida = []
-    if doc['espacio'] == 'catalogo' and doc['idioma'] == 'es' and referenciadas is not None:
-        for k in sorted(set(doc['textos']) - referenciadas):
-            salida.append(('R-I18N-HUERFANA', f'/textos/{k}', 'ningún documento usa esta clave'))
+    claves = set(doc['textos'])
+    for k, t in sorted(doc['textos'].items()):
+        for forma in ([t] if isinstance(t, str) else t['formas'].values()):
+            resto = _MARCADOR.sub('', forma)
+            if '{' in resto or '}' in resto:
+                salida.append(('R-I18N-MARCADOR', f'/textos/{k}', 'llave suelta'))
+    if doc['idioma'] == 'es' and doc['espacio'] == 'catalogo':
+        salida += [('R-I18N-HUERFANA', f'/textos/{k}', 'ningún documento usa esta clave') for k in claves - referenciadas]
+    if doc['idioma'] == 'es' and doc['espacio'] in listas:
+        prefijo = 'ui.filtro.' if doc['espacio'] == 'ui' else 'error.'
+        propias = {k for k in claves if k.startswith(prefijo)}
+        salida += [('R-I18N-LISTAS', f'/textos/{k}', 'falta o sobra respecto de la lista cerrada') for k in propias ^ listas[doc['espacio']]]
+    return sorted(set(salida))
+
+
+def validar_manifiesto(doc, esperado, es_provisional, lotes):
+    """esperado: lo que da manifiesto.construir sobre el disco. es_provisional(tipo, accion).
+    lotes: {ruta: lote} de los lotes del catálogo."""
+    salida = []
+    if doc != esperado:
+        salida.append(('R-MAN-AL-DIA', '/', 'no coincide con el catálogo: correr herramientas/contrato/manifiesto.py'))
+    for i, f in enumerate(doc['archivos']):
+        if f['clase'] != 'lote':
+            continue
+        acciones = {(a['tipo'], a['accion']) for a in lotes.get(f['ruta'], {'atomos': []})['atomos']}
+        acciones.add((f['ruta'].rsplit('/', 1)[-1].removesuffix('.json'), None))
+        for tipo, accion in sorted(acciones, key=str):
+            if es_provisional(tipo, accion):
+                salida.append(('R-MAN-PROVISIONAL', f'/archivos/{i}', f'provisional: {tipo}' + (f' / {accion}' if accion else '')))
     return salida

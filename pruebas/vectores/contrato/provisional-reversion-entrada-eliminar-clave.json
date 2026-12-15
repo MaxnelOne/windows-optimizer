@@ -1,0 +1,53 @@
+{
+  "adr": "0008",
+  "casos": [
+    {
+      "caso": "eliminar-clave-en-un-motor-que-no-la-implementa",
+      "entrada": {
+        "accion": "eliminar_clave",
+        "estado_previo": {
+          "arbol": {
+            "subclaves": {},
+            "valores": []
+          },
+          "clave_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-1fedaf1ff343240f",
+        "momento_utc": "2026-12-15T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "ruta": "Software\\Ejemplo",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "nada",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro"
+      },
+      "espera": {
+        "error": {
+          "codigo": "NO_SOPORTADO_EN_MOTOR"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "D-09",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {}
+      }
+    }
+  ],
+  "estado": "provisional",
+  "formato": "vectores-contrato",
+  "tema": "reversion_entrada",
+  "version_esquema": "1.0.0"
+}

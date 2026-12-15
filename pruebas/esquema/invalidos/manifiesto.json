@@ -1,0 +1,101 @@
+{
+  "casos": [
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "sin-hash-total",
+      "espera": [
+        "R-MAN-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/sha256"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "ruta-con-punto-punto",
+      "espera": [
+        "R-MAN-ARCHIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/archivos/0/ruta",
+          "value": "../datos/ediciones.json"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "hash-viejo",
+      "espera": [
+        "R-MAN-AL-DIA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/archivos/0/sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "archivo-sin-listar",
+      "espera": [
+        "R-MAN-AL-DIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/archivos/0"
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "lote-de-tipo-provisional",
+      "espera": [
+        "R-MAN-PROVISIONAL",
+        "R-MAN-AL-DIA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/archivos/0",
+          "value": {
+            "clase": "lote",
+            "ruta": "atomos/servicio.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    },
+    {
+      "base": "../../catalogo/manifiesto.json",
+      "caso": "lote-con-una-accion-provisional",
+      "espera": [
+        "R-MAN-PROVISIONAL",
+        "R-MAN-AL-DIA"
+      ],
+      "lotes": {
+        "atomos/registro.json": "validos/lote/provisional-registro-eliminar-clave.json"
+      },
+      "parche": [
+        {
+          "op": "add",
+          "path": "/archivos/0",
+          "value": {
+            "clase": "lote",
+            "ruta": "atomos/registro.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    }
+  ],
+  "clase": "manifiesto",
+  "formato": "casos-invalidos"
+}

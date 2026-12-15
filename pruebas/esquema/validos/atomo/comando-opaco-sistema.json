@@ -1,38 +1,31 @@
 {
   "accion": "ejecutar",
   "alcance": "sistema",
-  "alcance_regla": "ALC-MANUAL",
+  "deteccion": {
+    "modo": "no_detectable"
+  },
   "efectos": {
     "directiva": {
       "es_directiva": false
     },
     "requiere": "nada",
-    "riesgo": {
-      "motivo": "atomo.cmd-380a3431ff2d2460.riesgo",
-      "nivel": "medio"
-    }
+    "riesgo": "medio"
   },
-  "estado": {
-    "deteccion": {
-      "modo": "no_detectable"
-    },
-    "predeterminado": {
-      "estado": "desconocido",
-      "evidencia": {
-        "fuente": "ninguna",
-        "nivel": "desconocido"
-      }
-    }
-  },
-  "id": "cmd-380a3431ff2d2460",
+  "id": "cmd-7771155be01a8f63",
   "objetivo": {
     "interprete": "cmd"
   },
-  "portabilidad": "opaco",
   "procedencia": [
     {
-      "archivo": "package/Executables/compact.cmd",
+      "archivo": "catalogo/manual/comando.json",
       "clase": "codigo_propio",
+      "clase_fuente": "manual",
+      "opcion": "ejemplo"
+    },
+    {
+      "archivo": "package/Executables/compact.cmd",
+      "clase": "hecho",
+      "clase_fuente": "proyecto",
       "commit": "0123456789abcdef0123456789abcdef01234567",
       "extractor": {
         "nombre": "ejemplo",
@@ -65,9 +58,7 @@
       "evidencia": {
         "fuente": "ninguna",
         "nivel": "desconocido"
-      },
-      "maximo": null,
-      "minimo": null
+      }
     },
     "ediciones": {
       "evidencia": {
@@ -84,11 +75,6 @@
     "motivo": "sin_codigo_reversion",
     "reversibilidad": "irreversible"
   },
-  "textos": {
-    "descripcion": "atomo.cmd-380a3431ff2d2460.descripcion",
-    "titulo": "atomo.cmd-380a3431ff2d2460.titulo"
-  },
   "tipo": "comando",
-  "tipo_dato": "cadena",
   "valor": "compact /CompactOS:always"
 }

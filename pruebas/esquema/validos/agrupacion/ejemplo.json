@@ -4,56 +4,65 @@
       "aplicacion": "todos_o_ninguno",
       "atomos": [
         "pwr-d93a52c042b0246b",
-        "pwr-3faea1a2546eba58"
+        "pwr-b4fd3ab30bcc900f"
       ],
       "id": "energia.alto-rendimiento",
-      "recomendacion": "avanzada",
-      "tema": "rendimiento",
-      "textos": {
-        "descripcion": "caracteristica.energia.alto-rendimiento.descripcion",
-        "titulo": "caracteristica.energia.alto-rendimiento.titulo"
-      }
+      "recomendacion": "opcional",
+      "tema": "rendimiento"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-37ccbb541e34fbaf"
+      ],
+      "id": "ia.copilot",
+      "recomendacion": "opcional",
+      "tema": "privacidad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-7b16d9901565d668"
+      ],
+      "id": "publicidad.id",
+      "recomendacion": "recomendada",
+      "tema": "privacidad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-c5070ec6604c4d82"
+      ],
+      "id": "publicidad.id-por-defecto",
+      "recomendacion": "opcional",
+      "tema": "privacidad"
     },
     {
       "aplicacion": "los_compatibles",
       "atomos": [
         "reg-33a06be211ab3335",
-        "svc-72ff70cfc0a85a15",
+        "svc-b9ba1cb67d9fceb9",
         "tsk-31ab8f1c2998409c"
       ],
       "id": "telemetria.minima",
       "recomendacion": "recomendada",
-      "tema": "privacidad.telemetria",
-      "textos": {
-        "descripcion": "caracteristica.telemetria.minima.descripcion",
-        "titulo": "caracteristica.telemetria.minima.titulo"
-      }
+      "tema": "privacidad.telemetria"
     }
   ],
   "formato": "agrupacion",
   "temas": [
     {
       "id": "privacidad",
-      "orden": 10,
-      "textos": {
-        "titulo": "tema.privacidad.titulo"
-      }
+      "orden": 10
     },
     {
       "id": "rendimiento",
-      "orden": 20,
-      "textos": {
-        "descripcion": "tema.rendimiento.descripcion",
-        "titulo": "tema.rendimiento.titulo"
-      }
+      "orden": 20
     },
     {
       "id": "privacidad.telemetria",
       "orden": 30,
-      "padre": "privacidad",
-      "textos": {
-        "titulo": "tema.privacidad.telemetria.titulo"
-      }
+      "padre": "privacidad"
     }
   ],
   "version_esquema": "1.0.0"

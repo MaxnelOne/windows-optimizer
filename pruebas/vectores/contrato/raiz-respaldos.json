@@ -1,0 +1,98 @@
+{
+  "adr": "0007",
+  "casos": [
+    {
+      "caso": "no-existe",
+      "espera": "crear",
+      "hallazgo": "H-13"
+    },
+    {
+      "carpeta": {
+        "acl_protegida": true,
+        "es_enlace": false,
+        "escriben": [
+          "S-1-5-18",
+          "S-1-5-32-544"
+        ],
+        "propietario": "S-1-5-32-544"
+      },
+      "caso": "la-que-creo-el-motor",
+      "espera": "usar",
+      "hallazgo": "H-13"
+    },
+    {
+      "carpeta": {
+        "acl_protegida": true,
+        "es_enlace": false,
+        "escriben": [
+          "S-1-5-18",
+          "S-1-5-32-544"
+        ],
+        "propietario": "S-1-5-18"
+      },
+      "caso": "propietario-system",
+      "espera": "usar",
+      "hallazgo": "N-03"
+    },
+    {
+      "carpeta": {
+        "acl_protegida": true,
+        "es_enlace": false,
+        "escriben": [
+          "S-1-5-18",
+          "S-1-5-32-544"
+        ],
+        "propietario": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "caso": "creada-antes-por-el-usuario",
+      "espera": "rechazar",
+      "hallazgo": "H-13"
+    },
+    {
+      "carpeta": {
+        "acl_protegida": true,
+        "es_enlace": true,
+        "escriben": [
+          "S-1-5-18",
+          "S-1-5-32-544"
+        ],
+        "propietario": "S-1-5-32-544"
+      },
+      "caso": "es-un-enlace",
+      "espera": "rechazar",
+      "hallazgo": "H-13"
+    },
+    {
+      "carpeta": {
+        "acl_protegida": false,
+        "es_enlace": false,
+        "escriben": [
+          "S-1-5-18",
+          "S-1-5-32-544"
+        ],
+        "propietario": "S-1-5-32-544"
+      },
+      "caso": "hereda-permisos-de-programdata",
+      "espera": "rechazar",
+      "hallazgo": "H-13"
+    },
+    {
+      "carpeta": {
+        "acl_protegida": true,
+        "es_enlace": false,
+        "escriben": [
+          "S-1-5-18",
+          "S-1-5-32-544",
+          "S-1-5-32-545"
+        ],
+        "propietario": "S-1-5-32-544"
+      },
+      "caso": "los-usuarios-pueden-escribir",
+      "espera": "rechazar",
+      "hallazgo": "H-13"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "raiz",
+  "version_esquema": "1.0.0"
+}

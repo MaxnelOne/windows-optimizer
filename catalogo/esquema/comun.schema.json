@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/comun.schema.json",
   "x-version": "1.0.0",
+  "x-estado": "candidato",
   "title": "Definiciones comunes",
   "description": "Tipos compartidos por los esquemas de átomo, agrupación, respaldo, ediciones y textos. No valida documentos por sí mismo: solo se referencia con $ref.",
   "$defs": {
@@ -30,12 +31,13 @@
     "clave_texto": {
       "x-regla": "R-TXT-CLAVE",
       "$comment": "Los textos se guardan como claves de traducción, nunca como texto incrustado.",
-      "description": "Clave de traducción con al menos dos segmentos separados por punto; se resuelve en catalogo/i18n/<idioma>.json.",
+      "description": "Clave de traducción con al menos dos segmentos separados por punto; se resuelve en catalogo/i18n/<idioma>/<espacio>.json. Las del catálogo se derivan del id (ADR 0009).",
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_-]+)+$",
       "maxLength": 200
     },
     "guid": {
+      "x-estado": "provisional",
       "x-regla": "R-COM-GUID",
       "$comment": "GUID normalizado: minúsculas, sin llaves.",
       "description": "GUID en minúsculas y sin llaves.",
@@ -73,30 +75,156 @@
     "tipo_atomo": {
       "x-regla": "R-ATO-TIPO",
       "$comment": "Lista cerrada de tipos de átomo; agregar uno es un cambio MENOR del esquema (ADR 0004).",
-      "description": "Tipo de cambio del sistema.",
+      "description": "Tipo de cambio del sistema. Está congelado el que no tiene x-estado provisional en atomo.schema.json#/$defs/reglas_<tipo>; hoy, solo registro (D-05).",
       "type": "string",
-      "enum": ["registro", "servicio", "tarea_programada", "appx", "caracteristica_opcional", "capacidad", "archivo", "hosts", "firewall", "dns", "defender", "energia", "arranque_bcd", "comando"]
+      "enum": [
+        "registro",
+        "servicio",
+        "tarea_programada",
+        "appx",
+        "caracteristica_opcional",
+        "capacidad",
+        "archivo",
+        "hosts",
+        "firewall",
+        "dns",
+        "defender",
+        "energia",
+        "arranque_bcd",
+        "comando"
+      ]
     },
     "tipo_dato": {
       "x-regla": "R-VALOR-TIPO-DATO",
-      "$comment": "Tipos de registro REG_* y tipos genéricos para los demás átomos.",
-      "description": "Tipo del campo valor: REG_* para registro; entero, cadena, booleano, lista_cadenas u objeto para los demás tipos.",
+      "$comment": "Solo tipos de registro REG_*: en los demás tipos de átomo la forma de valor la fijan el tipo y la acción (D-06).",
+      "description": "Tipo de un valor de registro.",
       "type": "string",
-      "enum": ["REG_SZ", "REG_EXPAND_SZ", "REG_MULTI_SZ", "REG_DWORD", "REG_QWORD", "REG_BINARY", "REG_NONE", "entero", "cadena", "booleano", "lista_cadenas", "objeto"]
+      "enum": [
+        "REG_SZ",
+        "REG_EXPAND_SZ",
+        "REG_MULTI_SZ",
+        "REG_DWORD",
+        "REG_QWORD",
+        "REG_BINARY",
+        "REG_NONE"
+      ]
     },
     "coherencia_valor": {
       "x-regla": "R-VALOR-COHERENCIA",
-      "$comment": "La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal, BINARY/NONE hex minúscula, MULTI_SZ y lista_cadenas arreglo de cadenas.",
+      "$comment": "La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas no vacías; ninguna cadena lleva U+0000. Así cada valor tiene una sola codificación en bytes (ADR 0004).",
       "description": "Se aplica a un objeto que tiene los campos hermanos valor y tipo_dato; exige que la forma de valor coincida con tipo_dato.",
       "allOf": [
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"enum": ["REG_SZ", "REG_EXPAND_SZ", "cadena"]}}}, "then": {"properties": {"valor": {"type": "string"}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"const": "REG_DWORD"}}}, "then": {"properties": {"valor": {"type": "integer", "minimum": 0, "maximum": 4294967295}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"const": "REG_QWORD"}}}, "then": {"properties": {"valor": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$"}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"enum": ["REG_BINARY", "REG_NONE"]}}}, "then": {"properties": {"valor": {"type": "string", "pattern": "^([0-9a-f]{2})*$"}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"enum": ["REG_MULTI_SZ", "lista_cadenas"]}}}, "then": {"properties": {"valor": {"type": "array", "items": {"type": "string"}}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"const": "entero"}}}, "then": {"properties": {"valor": {"type": "integer"}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"const": "booleano"}}}, "then": {"properties": {"valor": {"type": "boolean"}}}},
-        {"if": {"required": ["tipo_dato"], "properties": {"tipo_dato": {"const": "objeto"}}}, "then": {"properties": {"valor": {"type": "object"}}}}
+        {
+          "if": {
+            "required": [
+              "tipo_dato"
+            ],
+            "properties": {
+              "tipo_dato": {
+                "enum": [
+                  "REG_SZ",
+                  "REG_EXPAND_SZ"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valor": {
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "tipo_dato"
+            ],
+            "properties": {
+              "tipo_dato": {
+                "const": "REG_DWORD"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "tipo_dato"
+            ],
+            "properties": {
+              "tipo_dato": {
+                "const": "REG_QWORD"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valor": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "tipo_dato"
+            ],
+            "properties": {
+              "tipo_dato": {
+                "enum": [
+                  "REG_BINARY",
+                  "REG_NONE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valor": {
+                "type": "string",
+                "pattern": "^([0-9a-f]{2})*$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "tipo_dato"
+            ],
+            "properties": {
+              "tipo_dato": {
+                "const": "REG_MULTI_SZ"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valor": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^\\u0000]*$"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "familia_edicion": {
@@ -104,69 +232,172 @@
       "$comment": "Familias de edición; la tabla EditionID -> familia está en catalogo/datos/ediciones.json.",
       "description": "Familia de edición de Windows.",
       "type": "string",
-      "enum": ["Home", "Pro", "Education", "Enterprise", "LTSC", "IoT", "Server", "S", "SE"]
+      "enum": [
+        "Home",
+        "Pro",
+        "Education",
+        "Enterprise",
+        "LTSC",
+        "IoT",
+        "Server",
+        "S",
+        "SE"
+      ]
     },
     "arquitectura": {
       "x-regla": "R-REQ-ARQ-VALOR",
       "$comment": "Arquitectura del sistema operativo (no del proceso).",
-      "description": "Arquitectura del sistema operativo.",
+      "description": "Arquitectura del sistema operativo (RNF-05: x64 y arm64).",
       "type": "string",
-      "enum": ["x64", "arm64", "x86"]
+      "enum": [
+        "x64",
+        "arm64"
+      ]
     },
     "interprete": {
+      "x-estado": "provisional",
       "x-regla": "R-COM-INTERPRETE",
-      "$comment": "Intérpretes admitidos para código opaco; solo lo ejecuta el motor PowerShell.",
+      "$comment": "Intérpretes admitidos para código opaco. Los dos motores lo ejecutan en un proceso hijo (P-09).",
       "description": "Intérprete del código opaco.",
       "type": "string",
-      "enum": ["powershell", "cmd"]
+      "enum": [
+        "powershell",
+        "cmd"
+      ]
     },
     "codigo": {
+      "x-estado": "provisional",
       "x-regla": "R-COM-CODIGO",
       "$comment": "Bloque de código opaco: intérprete más texto no vacío.",
-      "description": "Bloque de código opaco ejecutable solo por el motor PowerShell.",
+      "description": "Bloque de código opaco, siempre redactado por el proyecto (RF-13). Lo ejecutan los dos motores en un proceso hijo; la GUI en C# llama a PowerShell (P-09).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["interprete", "codigo"],
+      "required": [
+        "interprete",
+        "codigo"
+      ],
       "properties": {
-        "interprete": {"$ref": "#/$defs/interprete", "description": "Intérprete que ejecuta el código."},
-        "codigo": {"type": "string", "minLength": 1, "description": "Texto del código. Fin de línea LF; el motor lo pasa tal cual al intérprete."}
+        "interprete": {
+          "$ref": "#/$defs/interprete",
+          "description": "Intérprete que ejecuta el código."
+        },
+        "codigo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Texto del código. Fin de línea LF; el motor lo pasa tal cual al intérprete."
+        }
       }
     },
     "evidencia": {
       "x-regla": "R-EVI-ESTRUCTURA",
-      "$comment": "Toda afirmación sobre requisitos o valores por defecto lleva fuente y nivel.",
+      "$comment": "Toda afirmación sobre requisitos lleva fuente y nivel.",
       "description": "De dónde sale una afirmación y cuánto se confía en ella.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["fuente", "nivel"],
+      "required": [
+        "fuente",
+        "nivel"
+      ],
       "properties": {
-        "fuente": {"type": "string", "enum": ["admx_supportedOn", "policy_csp", "documentacion_microsoft", "codigo_proyecto", "laboratorio", "manual", "ninguna"], "description": "Origen de la afirmación, en orden de prioridad de A3: admx_supportedOn, policy_csp, documentacion_microsoft, codigo_proyecto, laboratorio, manual; ninguna si no hay."},
-        "nivel": {"type": "string", "enum": ["verificado", "inferido", "desconocido"], "description": "verificado: la fuente lo dice explícitamente o se comprobó; inferido: se deduce de una fuente indirecta; desconocido: no hay fuente."},
-        "referencia": {"type": "string", "minLength": 1, "maxLength": 500, "description": "Puntero concreto a la fuente: archivo ADMX y política, nodo CSP, URL de documentación, proyecto:archivo:línea, id de corrida de laboratorio o archivo de ajustes manuales."}
+        "fuente": {
+          "type": "string",
+          "enum": [
+            "admx_supportedOn",
+            "policy_csp",
+            "documentacion_microsoft",
+            "codigo_proyecto",
+            "laboratorio",
+            "manual",
+            "ninguna"
+          ],
+          "description": "Origen de la afirmación, en orden de prioridad de A3: admx_supportedOn, policy_csp, documentacion_microsoft, codigo_proyecto, laboratorio, manual; ninguna si no hay."
+        },
+        "nivel": {
+          "type": "string",
+          "enum": [
+            "verificado",
+            "inferido",
+            "desconocido"
+          ],
+          "description": "verificado: la fuente lo dice explícitamente o se comprobó; inferido: se deduce de una fuente indirecta; desconocido: no hay fuente."
+        },
+        "referencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Puntero concreto a la fuente: archivo ADMX y política, nodo CSP, URL de documentación, proyecto:archivo:línea, id de corrida de laboratorio o archivo de ajustes manuales."
+        }
       },
       "allOf": [
         {
           "x-regla": "R-EVI-DESCONOCIDO",
           "$comment": "nivel desconocido si y solo si fuente ninguna.",
-          "if": {"required": ["fuente"], "properties": {"fuente": {"const": "ninguna"}}},
-          "then": {"properties": {"nivel": {"const": "desconocido"}}, "not": {"required": ["referencia"]}},
-          "else": {"properties": {"nivel": {"enum": ["verificado", "inferido"]}}, "required": ["referencia"]}
+          "if": {
+            "required": [
+              "fuente"
+            ],
+            "properties": {
+              "fuente": {
+                "const": "ninguna"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "nivel": {
+                "const": "desconocido"
+              }
+            },
+            "not": {
+              "required": [
+                "referencia"
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "nivel": {
+                "enum": [
+                  "verificado",
+                  "inferido"
+                ]
+              }
+            },
+            "required": [
+              "referencia"
+            ]
+          }
         },
         {
           "x-regla": "R-EVI-CODIGO-INFERIDO",
           "$comment": "Que un proyecto de debloat lo haga no prueba compatibilidad: codigo_proyecto da como máximo nivel inferido.",
-          "if": {"required": ["fuente"], "properties": {"fuente": {"const": "codigo_proyecto"}}},
-          "then": {"properties": {"nivel": {"const": "inferido"}}}
+          "if": {
+            "required": [
+              "fuente"
+            ],
+            "properties": {
+              "fuente": {
+                "const": "codigo_proyecto"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "nivel": {
+                "const": "inferido"
+              }
+            }
+          }
         }
       ]
     },
     "arbol_registro": {
+      "x-estado": "provisional",
       "x-regla": "R-COM-ARBOL-REGISTRO",
-      "$comment": "Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos.",
-      "description": "Contenido completo de una clave de registro: sus valores y sus subclaves (recursivo).",
+      "$comment": "Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). Una clave que es un enlace lleva solo enlace.",
+      "description": "Contenido completo de una clave de registro: sus valores y sus subclaves (recursivo), o el enlace si la clave es un enlace a otra (P-16).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["valores", "subclaves"],
       "properties": {
         "valores": {
           "type": "array",
@@ -175,11 +406,23 @@
             "type": "object",
             "description": "Un valor de registro.",
             "additionalProperties": false,
-            "required": ["nombre", "tipo_dato", "valor"],
+            "required": [
+              "nombre",
+              "tipo_dato",
+              "valor"
+            ],
             "properties": {
-              "nombre": {"type": "string", "description": "Nombre del valor; cadena vacía para el valor predeterminado."},
-              "tipo_dato": {"$ref": "#/$defs/tipo_dato", "description": "Tipo REG_* del valor."},
-              "valor": {"description": "Dato codificado según tipo_dato (ver coherencia_valor)."}
+              "nombre": {
+                "type": "string",
+                "description": "Nombre del valor; cadena vacía para el valor predeterminado."
+              },
+              "tipo_dato": {
+                "$ref": "#/$defs/tipo_dato",
+                "description": "Tipo REG_* del valor."
+              },
+              "valor": {
+                "description": "Dato codificado según tipo_dato (ver coherencia_valor)."
+              }
             },
             "$ref": "#/$defs/coherencia_valor"
           }
@@ -187,9 +430,120 @@
         "subclaves": {
           "type": "object",
           "description": "Subclaves por nombre, cada una con su propio árbol.",
-          "additionalProperties": {"$ref": "#/$defs/arbol_registro"}
+          "additionalProperties": {
+            "$ref": "#/$defs/arbol_registro"
+          }
+        },
+        "enlace": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "destino",
+            "crudo",
+            "permisos"
+          ],
+          "description": "La clave es un enlace de registro: se guarda el enlace, nunca lo que hay en el destino, y al revertir se vuelve a crear (P-16).",
+          "properties": {
+            "destino": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Ruta a la que apunta, para leerla. Al revertir se usa crudo."
+            },
+            "crudo": {
+              "$ref": "respaldo.schema.json#/$defs/valor_crudo",
+              "description": "Valor SymbolicLinkValue tal cual estaba: tipo 6 y sus bytes."
+            },
+            "permisos": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Permisos de la clave enlace, en SDDL."
+            }
+          }
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "valores",
+            "subclaves"
+          ],
+          "not": {
+            "required": [
+              "enlace"
+            ]
+          }
+        },
+        {
+          "required": [
+            "enlace"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "valores"
+                ]
+              },
+              {
+                "required": [
+                  "subclaves"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "requiere": {
+      "x-regla": "R-EFE-REQUIERE",
+      "$comment": "Lista cerrada de acciones posteriores.",
+      "description": "Qué hace falta para que un cambio, o su reversión, tome efecto. Un motor que no conoce el valor lo trata como reiniciar (ADR 0008).",
+      "type": "string",
+      "enum": [
+        "nada",
+        "reiniciar_explorer",
+        "cerrar_sesion",
+        "reiniciar"
+      ]
+    },
+    "codigo_error": {
+      "x-regla": "R-ERR-CODIGO",
+      "$comment": "Lista cerrada de códigos de error comunes a los dos motores; cada uno tiene su texto error.<código en minúscula> (R-I18N-LISTAS).",
+      "description": "Código de error estable. Significado de cada uno en docs/ARQUITECTURA.md. Agregar uno es un cambio MENOR.",
+      "type": "string",
+      "enum": [
+        "ACCESO_DENEGADO",
+        "CANCELADO",
+        "CAPTURA_IMPOSIBLE",
+        "COLMENA_NO_CARGADA",
+        "DEPENDENCIA_FALLIDA",
+        "ERROR_INTERNO",
+        "FUENTE_NO_DISPONIBLE",
+        "MODIFICADO_ANTES",
+        "MODIFICADO_DESPUES",
+        "NO_SOPORTADO_EN_MOTOR",
+        "OBJETIVO_INEXISTENTE",
+        "PROTEGIDO",
+        "RESPALDO_NO_DISPONIBLE",
+        "SESION_INTERRUMPIDA",
+        "TIEMPO_AGOTADO",
+        "USUARIO_DESTINO_DESCONOCIDO",
+        "USUARIO_DESTINO_DISTINTO"
+      ]
+    },
+    "motivo_filtro": {
+      "description": "Motivos por los que el filtro oculta un átomo, en el orden fijo en que se evalúan (ADR 0006). Cada uno tiene su texto ui.filtro.<motivo en minúscula> (R-I18N-LISTAS). No aparece en ningún documento del catálogo: lo usan los motores y los vectores.",
+      "type": "string",
+      "enum": [
+        "MOTOR",
+        "EDICION",
+        "BUILD",
+        "ARQUITECTURA",
+        "USUARIO_DESTINO",
+        "IRREVERSIBLE",
+        "NO_APLICABLE",
+        "DEPENDENCIA"
+      ]
     }
   }
 }

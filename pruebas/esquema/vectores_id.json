@@ -2,6 +2,36 @@
   "formato": "vectores-id",
   "vectores": [
     {
+      "id": "reg-cd42aa41993a3685",
+      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hkcu\",\"nombre\":\"control\",\"ruta\":\"software\\\\ejemplo\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"a\\u001fb\\u0007c\\td\\\"e\\\\f\"}",
+      "origen": "pruebas/esquema/nucleos_dificiles.json#caracteres-de-control",
+      "sha256": "cd42aa41993a3685b7e7e926337788d7e6250ea99974a08033084fa73ae23e9d"
+    },
+    {
+      "id": "cmd-514fd1e98b4c1a71",
+      "nucleo_canonico": "{\"accion\":\"ejecutar\",\"objetivo\":{\"interprete\":\"powershell\"},\"tipo\":\"comando\",\"valor\":\"Get-Date\\nGet-Item C:\\\\\"}",
+      "origen": "pruebas/esquema/nucleos_dificiles.json#comando-con-crlf",
+      "sha256": "514fd1e98b4c1a713aa47520065bb99d136496f596b04b9877003ca5c23a85e9"
+    },
+    {
+      "id": "reg-89ff05b5db59f8eb",
+      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hkcu\",\"nombre\":\"emoji\",\"ruta\":\"software\\\\ejemplo\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"hola 😀\"}",
+      "origen": "pruebas/esquema/nucleos_dificiles.json#emoji",
+      "sha256": "89ff05b5db59f8eb52308fd6cf27d04302d85057af1444225bcac11aa873f74e"
+    },
+    {
+      "id": "fwl-641644172fb66b18",
+      "nucleo_canonico": "{\"accion\":\"crear_regla\",\"objetivo\":{\"nombre_regla\":\"optimizerrebuild-ejemplo\"},\"tipo\":\"firewall\",\"valor\":{\"accion\":\"bloquear\",\"direccion\":\"salida\",\"direcciones_remotas\":[\"10.0.0.10\",\"10.0.0.2\"],\"perfiles\":[\"dominio\",\"publico\"],\"protocolo\":\"tcp\",\"puertos_remotos\":[\"1000-2000\",\"443\",\"80\"]}}",
+      "origen": "pruebas/esquema/nucleos_dificiles.json#firewall-desordenado",
+      "sha256": "641644172fb66b184a59a7500909eab7671e35c1a0fbecc9f1e4163163d9237d"
+    },
+    {
+      "id": "reg-aed24a3cd98357e6",
+      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hkcu\",\"nombre\":\"Índice\",\"ruta\":\"software\\\\configuraciÓn\\\\aÑo\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"Ñandú\"}",
+      "origen": "pruebas/esquema/nucleos_dificiles.json#tilde-y-enie",
+      "sha256": "aed24a3cd98357e6476e3c5de115506dda4f7f20a4080870b0e2f85dabb60777"
+    },
+    {
       "id": "apx-1101c01e46e0aae3",
       "nucleo_canonico": "{\"accion\":\"desaprovisionar\",\"objetivo\":{\"ambito\":\"imagen\",\"nombre\":\"microsoft.bingnews\"},\"tipo\":\"appx\"}",
       "origen": "pruebas/esquema/validos/atomo/appx-desaprovisionar.json",
@@ -20,16 +50,16 @@
       "sha256": "96a614f31b369bd7ebb2c103b8987a76f1fd94379e582a77e1ff7f3a06b4de5b"
     },
     {
-      "id": "fil-0095d642c420b030",
-      "nucleo_canonico": "{\"accion\":\"renombrar\",\"objetivo\":{\"ruta\":\"%systemroot%\\\\system32\\\\compattelrunner.exe\"},\"tipo\":\"archivo\",\"tipo_dato\":\"cadena\",\"valor\":\"CompatTelRunner.exe.bak\"}",
+      "id": "fil-d8b1064f07c8158d",
+      "nucleo_canonico": "{\"accion\":\"renombrar\",\"objetivo\":{\"ruta\":\"%systemroot%\\\\system32\\\\compattelrunner.exe\"},\"tipo\":\"archivo\",\"valor\":\"CompatTelRunner.exe.bak\"}",
       "origen": "pruebas/esquema/validos/atomo/archivo-sistema-renombrar.json",
-      "sha256": "0095d642c420b030c259b79d821bc46d21ce875b9ad28078f463c32b9ce6155e"
+      "sha256": "d8b1064f07c8158d71bf990f210ab974c92719cff1cb9ce5964389930223300d"
     },
     {
-      "id": "bcd-386e745c9aeaed74",
-      "nucleo_canonico": "{\"accion\":\"establecer\",\"objetivo\":{\"elemento\":\"disabledynamictick\",\"entrada\":\"{current}\"},\"tipo\":\"arranque_bcd\",\"tipo_dato\":\"cadena\",\"valor\":\"yes\"}",
+      "id": "bcd-abeb2a66bdb84533",
+      "nucleo_canonico": "{\"accion\":\"establecer\",\"objetivo\":{\"elemento\":\"disabledynamictick\",\"entrada\":\"{current}\"},\"tipo\":\"arranque_bcd\",\"valor\":\"yes\"}",
       "origen": "pruebas/esquema/validos/atomo/bcd-establecer.json",
-      "sha256": "386e745c9aeaed741e01d94078fdf4c274e2a78cc8d84ad9230307a95a693186"
+      "sha256": "abeb2a66bdb84533dd2f8f1973e8b23c28c3c1f8959f87ae92c587156a2af034"
     },
     {
       "id": "cap-1ed5ed6e1234d5e1",
@@ -44,16 +74,16 @@
       "sha256": "a25d37e57a11eaa7812fa7a32ec3d229b585d0bab1d9487adebdbb95b2c09b0d"
     },
     {
-      "id": "cmd-380a3431ff2d2460",
-      "nucleo_canonico": "{\"accion\":\"ejecutar\",\"objetivo\":{\"interprete\":\"cmd\"},\"tipo\":\"comando\",\"tipo_dato\":\"cadena\",\"valor\":\"compact /CompactOS:always\"}",
+      "id": "cmd-7771155be01a8f63",
+      "nucleo_canonico": "{\"accion\":\"ejecutar\",\"objetivo\":{\"interprete\":\"cmd\"},\"tipo\":\"comando\",\"valor\":\"compact /CompactOS:always\"}",
       "origen": "pruebas/esquema/validos/atomo/comando-opaco-sistema.json",
-      "sha256": "380a3431ff2d2460247639fe1f0d8d222a18233c256816bf1d0b889687f87a6c"
+      "sha256": "7771155be01a8f635847e21c3e4eacdd7ecce05e188ac4ad9ada13e1eb8680ec"
     },
     {
-      "id": "cmd-f3452364db9a4db1",
-      "nucleo_canonico": "{\"accion\":\"ejecutar\",\"objetivo\":{\"interprete\":\"powershell\"},\"tipo\":\"comando\",\"tipo_dato\":\"cadena\",\"valor\":\"Set-ItemProperty -Path 'HKCU:\\\\Control Panel\\\\Desktop' -Name MenuShowDelay -Value '0'\"}",
+      "id": "cmd-655ff1f14454d45c",
+      "nucleo_canonico": "{\"accion\":\"ejecutar\",\"objetivo\":{\"interprete\":\"powershell\"},\"tipo\":\"comando\",\"valor\":\"Set-WinCultureFromLanguageListOptOut -OptOut $true\"}",
       "origen": "pruebas/esquema/validos/atomo/comando-opaco-usuario.json",
-      "sha256": "f3452364db9a4db17052b944f055930fcb33e65fdf0e3952746811d565dc9dfd"
+      "sha256": "655ff1f14454d45c302b03ea03eeccfe4587e6b273fdda6ea8a8a9bce2624d5e"
     },
     {
       "id": "def-44c650b85154b312",
@@ -62,16 +92,16 @@
       "sha256": "44c650b85154b31262a9eba06e321404ebfaa41fd94d9dcf39957c5597e712ca"
     },
     {
-      "id": "def-fb842065cb20d575",
-      "nucleo_canonico": "{\"accion\":\"establecer_preferencia\",\"objetivo\":{\"preferencia\":\"mapsreporting\"},\"tipo\":\"defender\",\"tipo_dato\":\"entero\",\"valor\":0}",
+      "id": "def-5ae30aae7da243a0",
+      "nucleo_canonico": "{\"accion\":\"establecer_preferencia\",\"objetivo\":{\"preferencia\":\"mapsreporting\"},\"tipo\":\"defender\",\"valor\":0}",
       "origen": "pruebas/esquema/validos/atomo/defender-preferencia.json",
-      "sha256": "fb842065cb20d57562fb13b68e5bb36dce9d4afa3136809d7a9b7b60c69d88d8"
+      "sha256": "5ae30aae7da243a0382cc6156d05786463d87c0dccc9a69beac778ae886afc56"
     },
     {
-      "id": "dns-9988621228da4216",
-      "nucleo_canonico": "{\"accion\":\"establecer_servidores\",\"objetivo\":{\"adaptadores\":\"activos\",\"familia_ip\":\"ipv4\"},\"tipo\":\"dns\",\"tipo_dato\":\"lista_cadenas\",\"valor\":[\"1.1.1.1\",\"1.0.0.1\"]}",
+      "id": "dns-5ed709e3d67af759",
+      "nucleo_canonico": "{\"accion\":\"establecer_servidores\",\"objetivo\":{\"adaptadores\":\"activos\",\"familia_ip\":\"ipv4\"},\"tipo\":\"dns\",\"valor\":[\"1.1.1.1\",\"1.0.0.1\"]}",
       "origen": "pruebas/esquema/validos/atomo/dns-establecer.json",
-      "sha256": "9988621228da42167a23d0ce02a045ba008fadfb497d2c8b962e6e490cb4cf99"
+      "sha256": "5ed709e3d67af7594cb8dd72663b92e0c41bf2e8b3ce0c6ea6a7318b4c99ab63"
     },
     {
       "id": "pwr-d93a52c042b0246b",
@@ -80,16 +110,16 @@
       "sha256": "d93a52c042b0246b148c6eef05b0d271bfeb5732c4fab4f022c431bc2b09885f"
     },
     {
-      "id": "pwr-3faea1a2546eba58",
-      "nucleo_canonico": "{\"accion\":\"establecer_indice\",\"objetivo\":{\"configuracion\":\"48e6b7a6-50f5-4782-a5d4-53bb8f07e226\",\"corriente\":\"ca\",\"esquema\":\"activo\",\"subgrupo\":\"2a737441-1930-4402-8d77-b2bebba308a3\"},\"tipo\":\"energia\",\"tipo_dato\":\"entero\",\"valor\":0}",
+      "id": "pwr-b4fd3ab30bcc900f",
+      "nucleo_canonico": "{\"accion\":\"establecer_indice\",\"objetivo\":{\"configuracion\":\"48e6b7a6-50f5-4782-a5d4-53bb8f07e226\",\"corriente\":\"ca\",\"esquema\":\"activo\",\"subgrupo\":\"2a737441-1930-4402-8d77-b2bebba308a3\"},\"tipo\":\"energia\",\"valor\":0}",
       "origen": "pruebas/esquema/validos/atomo/energia-indice.json",
-      "sha256": "3faea1a2546eba58665f0edfdd3b0100e8fce7d779d4b150568c9e010d73f3ab"
+      "sha256": "b4fd3ab30bcc900fc7d7fdfbb24adbee59d6f751b628912d656b1620ed4f9ba2"
     },
     {
-      "id": "fwl-cff5591f2c39a25d",
-      "nucleo_canonico": "{\"accion\":\"crear_regla\",\"objetivo\":{\"nombre_regla\":\"optimizerrebuild-bloquear-compattel\"},\"tipo\":\"firewall\",\"tipo_dato\":\"objeto\",\"valor\":{\"accion\":\"bloquear\",\"direccion\":\"salida\",\"perfiles\":[\"dominio\",\"privado\",\"publico\"],\"programa\":\"%SYSTEMROOT%\\\\System32\\\\CompatTelRunner.exe\"}}",
+      "id": "fwl-db267c6fc53a0751",
+      "nucleo_canonico": "{\"accion\":\"crear_regla\",\"objetivo\":{\"nombre_regla\":\"optimizerrebuild-bloquear-compattel\"},\"tipo\":\"firewall\",\"valor\":{\"accion\":\"bloquear\",\"direccion\":\"salida\",\"perfiles\":[\"dominio\",\"privado\",\"publico\"],\"programa\":\"%SYSTEMROOT%\\\\System32\\\\CompatTelRunner.exe\"}}",
       "origen": "pruebas/esquema/validos/atomo/firewall-crear.json",
-      "sha256": "cff5591f2c39a25d64c43875c40d9df3650c6889bd0be2c4d835294d11f92ccb"
+      "sha256": "db267c6fc53a0751f9f8ee638745ab983f1c2cbd25f887e313b7899296db02e2"
     },
     {
       "id": "fwl-b747e8dfd047df97",
@@ -98,15 +128,15 @@
       "sha256": "b747e8dfd047df9736176044a261267b09a9504202971912356b256c68e1b67e"
     },
     {
-      "id": "hst-d1a11edb1a8af373",
-      "nucleo_canonico": "{\"accion\":\"agregar_entrada\",\"objetivo\":{\"dominio\":\"vortex.data.microsoft.com\"},\"tipo\":\"hosts\",\"tipo_dato\":\"cadena\",\"valor\":\"0.0.0.0\"}",
+      "id": "hst-4a18a5a9d9a34ff3",
+      "nucleo_canonico": "{\"accion\":\"agregar_entrada\",\"objetivo\":{\"dominio\":\"vortex.data.microsoft.com\"},\"tipo\":\"hosts\",\"valor\":\"0.0.0.0\"}",
       "origen": "pruebas/esquema/validos/atomo/hosts-agregar.json",
-      "sha256": "d1a11edb1a8af373f8be5ead56846f335395c375161fecace51f145a5de13cc5"
+      "sha256": "4a18a5a9d9a34ff33f1e47779a168167e25a1df1cb9917466bf9beac8b45c6ee"
     },
     {
       "id": "reg-399b919d9091d0e4",
       "nucleo_canonico": "{\"accion\":\"eliminar_clave\",\"objetivo\":{\"colmena\":\"hklm\",\"ruta\":\"software\\\\microsoft\\\\windows\\\\currentversion\\\\explorer\\\\mycomputer\\\\namespace\\\\{0db7e03f-fc29-4dc6-9020-ff41b59e513a}\",\"vista\":\"nativa\"},\"tipo\":\"registro\"}",
-      "origen": "pruebas/esquema/validos/atomo/registro-eliminar-clave.json",
+      "origen": "pruebas/esquema/validos/atomo/provisional-registro-eliminar-clave.json",
       "sha256": "399b919d9091d0e48575042d7c70c666bc5b1128f88097e957c20c32f33e49a1"
     },
     {
@@ -114,6 +144,12 @@
       "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hkcu\",\"nombre\":\"settings\",\"ruta\":\"software\\\\microsoft\\\\windows\\\\currentversion\\\\explorer\\\\stuckrects3\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_BINARY\",\"valor\":\"30000000feffffff\"}",
       "origen": "pruebas/esquema/validos/atomo/registro-hkcu-binario.json",
       "sha256": "4d803f41ee70a8bedc826bfab74af9926a43a9b7d8fb0f4722c7d76eeeb2bc6c"
+    },
+    {
+      "id": "reg-37ccbb541e34fbaf",
+      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hkcu\",\"nombre\":\"turnoffwindowscopilot\",\"ruta\":\"software\\\\policies\\\\microsoft\\\\windows\\\\windowscopilot\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_DWORD\",\"valor\":1}",
+      "origen": "pruebas/esquema/validos/atomo/registro-hkcu-directiva.json",
+      "sha256": "37ccbb541e34fbafb7ccfe8234e5145923040e9c5feba272a2f2c7cfb7e78a10"
     },
     {
       "id": "reg-c5070ec6604c4d82",
@@ -128,28 +164,40 @@
       "sha256": "7b16d9901565d668c2c72e510f476cb5806a1da2ab69ae4292cedc7675551103"
     },
     {
+      "id": "reg-c54930128d5761f8",
+      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hklm\",\"nombre\":\"shell\",\"ruta\":\"software\\\\microsoft\\\\windows nt\\\\currentversion\\\\winlogon\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"explorer.exe\"}",
+      "origen": "pruebas/esquema/validos/atomo/registro-hklm-cadena.json",
+      "sha256": "c54930128d5761f8a22a302b01790fe5b8ab06b884b18d7bac52424d3167fec8"
+    },
+    {
       "id": "reg-33a06be211ab3335",
       "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hklm\",\"nombre\":\"allowtelemetry\",\"ruta\":\"software\\\\policies\\\\microsoft\\\\windows\\\\datacollection\",\"vista\":\"nativa\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_DWORD\",\"valor\":0}",
       "origen": "pruebas/esquema/validos/atomo/registro-hklm-directiva.json",
       "sha256": "33a06be211ab333510c6b71f82f0c9c881266a2f35d22787e73641ef79f31532"
     },
     {
-      "id": "reg-99f8072617b5fae9",
-      "nucleo_canonico": "{\"accion\":\"establecer_valor\",\"objetivo\":{\"colmena\":\"hklm\",\"nombre\":\"shell\",\"ruta\":\"software\\\\microsoft\\\\windows nt\\\\currentversion\\\\winlogon\",\"vista\":\"32\"},\"tipo\":\"registro\",\"tipo_dato\":\"REG_SZ\",\"valor\":\"explorer.exe\"}",
-      "origen": "pruebas/esquema/validos/atomo/registro-vista32-cadena.json",
-      "sha256": "99f8072617b5fae9392fc2bccd79fd237b9d81b8b985ffbb5cbc6f6ec7bb2918"
+      "id": "reg-fd2360693a214376",
+      "nucleo_canonico": "{\"accion\":\"crear_clave\",\"objetivo\":{\"colmena\":\"hku\",\"ruta\":\".default\\\\software\\\\optimizerrebuild\\\\ejemplo\",\"vista\":\"nativa\"},\"tipo\":\"registro\"}",
+      "origen": "pruebas/esquema/validos/atomo/registro-hku-crear-clave.json",
+      "sha256": "fd2360693a2143765835db12b9cff813e413f19dde5bd19a4550c7b025117636"
     },
     {
-      "id": "svc-72ff70cfc0a85a15",
-      "nucleo_canonico": "{\"accion\":\"establecer_inicio\",\"objetivo\":{\"nombre\":\"diagtrack\",\"por_usuario\":false},\"tipo\":\"servicio\",\"tipo_dato\":\"cadena\",\"valor\":\"deshabilitado\"}",
+      "id": "svc-b9ba1cb67d9fceb9",
+      "nucleo_canonico": "{\"accion\":\"establecer_inicio\",\"objetivo\":{\"nombre\":\"diagtrack\",\"por_usuario\":false},\"tipo\":\"servicio\",\"valor\":\"deshabilitado\"}",
       "origen": "pruebas/esquema/validos/atomo/servicio-deshabilitar.json",
-      "sha256": "72ff70cfc0a85a152a025b5991769e2c7c9eaee981dc30e94d697c5f177d1715"
+      "sha256": "b9ba1cb67d9fceb9e5ab3923db5fb1eb5f57bd1e5930cc38f3d9a2085a8b68e0"
     },
     {
-      "id": "svc-6f553f2230933c6e",
-      "nucleo_canonico": "{\"accion\":\"establecer_inicio\",\"objetivo\":{\"nombre\":\"cdpusersvc\",\"por_usuario\":true},\"tipo\":\"servicio\",\"tipo_dato\":\"cadena\",\"valor\":\"deshabilitado\"}",
+      "id": "svc-6b5674aa30974b0e",
+      "nucleo_canonico": "{\"accion\":\"detener\",\"objetivo\":{\"nombre\":\"diagtrack\",\"por_usuario\":false},\"tipo\":\"servicio\"}",
+      "origen": "pruebas/esquema/validos/atomo/servicio-detener.json",
+      "sha256": "6b5674aa30974b0eeced5255cb1c2813699608687b4354cd77c0ad4747fecb92"
+    },
+    {
+      "id": "svc-bb3f5e20345e3e0f",
+      "nucleo_canonico": "{\"accion\":\"establecer_inicio\",\"objetivo\":{\"nombre\":\"cdpusersvc\",\"por_usuario\":true},\"tipo\":\"servicio\",\"valor\":\"deshabilitado\"}",
       "origen": "pruebas/esquema/validos/atomo/servicio-plantilla-usuario.json",
-      "sha256": "6f553f2230933c6eabf4d49c096ea8a6a47d1bfebd7c0735f792ee9e37f0bfbf"
+      "sha256": "bb3f5e20345e3e0f430b57f4b36bf87d3f404f42feb883ad2e4640e26652b97b"
     },
     {
       "id": "tsk-31ab8f1c2998409c",

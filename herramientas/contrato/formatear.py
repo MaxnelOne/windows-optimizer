@@ -3,7 +3,7 @@
     python -I herramientas/contrato/formatear.py <archivo.json>...
     python -I herramientas/contrato/formatear.py --verificar <archivo.json>...   (no escribe; sale 1 si algo cambiaría)
 
-Ojo: si cambia el id de un átomo, las referencias a su id viejo (relaciones, inversos, agrupación)
+Ojo: si cambia el id de un átomo, las referencias a su id viejo (relaciones, agrupación, textos)
 no se actualizan solas; el validador las va a marcar con R-REL-EXISTE o R-AGR-REF-ATOMO.
 """
 import os
