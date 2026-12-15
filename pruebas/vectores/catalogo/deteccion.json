@@ -6616,66 +6616,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 10
     },
-    "reg-706228b8b7951b72": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "nada",
-        "riesgo": "medio"
-      },
-      "id": "reg-706228b8b7951b72",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "AllowFindMyDevice",
-        "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
-    },
     "reg-70a6407bea176fe5": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -14831,62 +14771,6 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
-    },
-    "reg-f568f62be93da675": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-f568f62be93da675",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "RespectPowerModes",
-        "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
     },
     "reg-f5ef0a260740a48e": {
       "accion": "establecer_valor",
@@ -23772,71 +23656,6 @@
     {
       "atomo": "reg-704b67228cf60aea",
       "caso": "reg-704b67228cf60aea-clave-ausente",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM": {}
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-706228b8b7951b72",
-      "caso": "reg-706228b8b7951b72-aplicado",
-      "espera": "aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
-          "AllowFindMyDevice": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 0
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-706228b8b7951b72",
-      "caso": "reg-706228b8b7951b72-otro-dato",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
-          "AllowFindMyDevice": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 1
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-706228b8b7951b72",
-      "caso": "reg-706228b8b7951b72-otro-tipo",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
-          "AllowFindMyDevice": {
-            "tipo_dato": "REG_SZ",
-            "valor": "0"
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-706228b8b7951b72",
-      "caso": "reg-706228b8b7951b72-valor-ausente",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {}
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-706228b8b7951b72",
-      "caso": "reg-706228b8b7951b72-clave-ausente",
       "espera": "no_aplicado",
       "hallazgo": "T-007",
       "registro": {
@@ -33852,71 +33671,6 @@
             "valor": 0
           }
         }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-f568f62be93da675",
-      "caso": "reg-f568f62be93da675-aplicado",
-      "espera": "aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {
-          "RespectPowerModes": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 1
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-f568f62be93da675",
-      "caso": "reg-f568f62be93da675-otro-dato",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {
-          "RespectPowerModes": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 0
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-f568f62be93da675",
-      "caso": "reg-f568f62be93da675-otro-tipo",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {
-          "RespectPowerModes": {
-            "tipo_dato": "REG_SZ",
-            "valor": "1"
-          }
-        }
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-f568f62be93da675",
-      "caso": "reg-f568f62be93da675-valor-ausente",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {}
-      },
-      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-    },
-    {
-      "atomo": "reg-f568f62be93da675",
-      "caso": "reg-f568f62be93da675-clave-ausente",
-      "espera": "no_aplicado",
-      "hallazgo": "T-007",
-      "registro": {
-        "HKLM": {}
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },

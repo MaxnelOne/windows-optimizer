@@ -58,7 +58,6 @@ documenta: si alguno no hace nada en Windows 11, se saca. Dudas propias:
 |---|---|---|---|---|
 | `reg-e569ec3de4cf7ef4` | Activar el Modo de juego | `AutoGameModeEnabled` | cerrar_sesion | sí |
 | `reg-dcab27f06403901f` | Quitar el aviso inicial de la barra de juegos | `ShowStartupPanel` | cerrar_sesion | no |
-| `reg-f568f62be93da675` | Ajustar la indización al modo de energía | `RespectPowerModes` | reiniciar | no |
 | `reg-11d5a6e00f3cf787` | No agregar las aplicaciones promocionadas del fabricante | `OemPreInstalledAppsEnabled` | cerrar_sesion | no |
 | `reg-9c50ccb3285dd65a` | No agregar las aplicaciones promocionadas de Microsoft | `PreInstalledAppsEnabled` | cerrar_sesion | no |
 | `reg-8ce2083801fd4c95` | Quitar los textos sobre la imagen de bloqueo | `RotatingLockScreenOverlayEnabled` | cerrar_sesion | no |
@@ -291,7 +290,6 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `StartupBoostEnabled` | nada | sí |
 | `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `UserFeedbackAllowed` | nada | sí |
 | `reg-70a6407bea176fe5` | Visor de eventos sin enlaces a internet | `MicrosoftEventVwrDisableLinks` | nada | sí |
-| `reg-706228b8b7951b72` | Desactivar Encontrar mi dispositivo | `AllowFindMyDevice` | nada | sí |
 | `reg-0474e8f244459d9a` | Sin red en suspensión, enchufado | `ACSettingIndex` | reiniciar | sí |
 | `reg-63c6189d452b3fad` | Sin red en suspensión, con batería | `DCSettingIndex` | reiniciar | sí |
 | `reg-45619c2b5f59eb14` | No instalar aplicaciones desde otro dispositivo | `DisablePushToInstall` | nada | sí |

@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 267 |
-| Sobre valores de registro distintos | 266 |
-| En HKCU / HKLM | 115 / 152 |
-| Respaldados por 2 o más proyectos | 212 |
+| Átomos | 265 |
+| Sobre valores de registro distintos | 264 |
+| En HKCU / HKLM | 115 / 150 |
+| Respaldados por 2 o más proyectos | 210 |
 | Respaldados por 1 proyecto y Microsoft | 55 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 162 (60 %) |
+| Microsoft documenta el cambio exacto (RF-14) | 161 (60 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
-| Sin documentación de Microsoft | 91 (34 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `d88508bdd6d9f9fd59ffa30a596263bba1c2235c4f3d3c42bab0e858a59cde41` |
+| Sin documentación de Microsoft | 90 (33 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `e03eef5e7b7254029738e4ec32525166b4d6e971345e8c781c3257e0162c84d4` |
 
 ## Por fuente (regla R14)
 
@@ -25,16 +25,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 130 | 130 |
-| bloatynosy | 176 | 92 | 93 |
+| atlas | 416 | 128 | 128 |
+| bloatynosy | 176 | 91 | 92 |
 | debloat-windows-10 | 162 | 18 | 18 |
-| optimizer | 312 | 102 | 102 |
+| optimizer | 312 | 101 | 101 |
 | privacy-sexy | 590 | 94 | 94 |
-| revi-playbook | 552 | 113 | 113 |
+| revi-playbook | 552 | 112 | 112 |
 | sophia | 111 | 42 | 42 |
 | thisiswin11 | 61 | 35 | 35 |
 | tiny11builder | 55 | 21 | 21 |
-| win11debloat | 248 | 98 | 99 |
+| win11debloat | 248 | 97 | 98 |
 | windows10debloater | 35 | 10 | 10 |
 | winutil | 117 | 56 | 57 |
 | xd-antispy | 50 | 31 | 31 |
@@ -160,7 +160,6 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-23cd5bc80a0c0065` | Desactivar la grabación de juegos | `HKCU\System\GameConfigStore` → `GameDVR_Enabled` | REG_DWORD `0` | 10 | sin respaldo | medio |
 | `reg-323b168dda51c426` | No conectarse a redes wifi abiertas sugeridas | `HKLM\Software\Microsoft\WcmSvc\wifinetworkmanager\config` → `AutoConnectAllowedOEM` | REG_DWORD `0` | 4 | cambio | bajo |
 | `reg-704b67228cf60aea` | Más procesador para audio, video y juegos | `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `SystemResponsiveness` | REG_DWORD `10` | 2 | cambio | medio |
-| `reg-f568f62be93da675` | Ajustar la indización al modo de energía | `HKLM\Software\Microsoft\Windows Search\Gather\Windows\SystemIndex` → `RespectPowerModes` | REG_DWORD `1` | 2 | sin respaldo | medio |
 | `reg-272167f03d219251` | Que los controladores no instalen programas extra | `HKLM\Software\Microsoft\Windows\CurrentVersion\Device Installer` → `DisableCoInstallers` | REG_DWORD `1` | 2 | sin respaldo | medio |
 | `reg-acbac06574e0ebd5` | Configuración sin ayuda por internet | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `AllowOnlineTips` | REG_DWORD `0` | 3 | cambio | medio |
 | `reg-4ef52e42633d73d7` | No ejecutar los archivos autorun | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoAutorun` | REG_DWORD `1` | 1 | cambio | medio |
@@ -204,7 +203,6 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `HKLM\Software\Policies\Microsoft\Edge` → `StartupBoostEnabled` | REG_DWORD `0` | 3 | cambio | medio |
 | `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `HKLM\Software\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | REG_DWORD `0` | 6 | cambio | bajo |
 | `reg-70a6407bea176fe5` | Visor de eventos sin enlaces a internet | `HKLM\Software\Policies\Microsoft\EventViewer` → `MicrosoftEventVwrDisableLinks` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-706228b8b7951b72` | Desactivar Encontrar mi dispositivo | `HKLM\Software\Policies\Microsoft\FindMyDevice` → `AllowFindMyDevice` | REG_DWORD `0` | 4 | cambio | medio |
 | `reg-0474e8f244459d9a` | Sin red en suspensión, enchufado | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `ACSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-63c6189d452b3fad` | Sin red en suspensión, con batería | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `DCSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-45619c2b5f59eb14` | No instalar aplicaciones desde otro dispositivo | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
@@ -324,7 +322,7 @@ catálogo o en esta sección.
 | Repetido | 45 |
 | Sin efecto propio | 38 |
 | Las fuentes se contradicen | 37 |
-| Debilita la seguridad (P-31) | 23 |
+| Debilita la seguridad (P-31) | 24 |
 | Otra edición de Windows | 17 |
 | Duda sobre la seguridad (P-31) | 13 |
 | No se sabe qué hace | 8 |
@@ -332,6 +330,7 @@ catálogo o en esta sección.
 | Es de otro programa, no de Windows | 6 |
 | No se puede expresar como una opción | 5 |
 | Se decide en otra tanda | 2 |
+| Windows no deja escribirla | 1 |
 
 | Valor | Datos que ponen las fuentes | Motivo |
 |---|---|---|
@@ -787,6 +786,7 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon` → `EnableFirstLogonAnimation` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities` → `ApplicationDescription` | `REG_SZ @%ProgramFiles%\Windows Photo…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities` → `ApplicationName` | `REG_SZ @%ProgramFiles%\Windows Photo…` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Microsoft\Windows Search\Gather\Windows\SystemIndex` → `RespectPowerModes` | `REG_DWORD 1` (2) | Windows no deja escribirla: En la máquina virtual, Windows rechazó la escritura como administrador: es una clave protegida. Microsoft no la documenta. |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Id` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppHost` → `Enabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -1023,6 +1023,7 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{65C35B14-6C1D-4122-AC46-7148CC9D6497}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate` → `Update{F3C4FE00-EFD5-403B-9569-398A20F1BA4A}` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\FindMyDevice` → `AllowFindMyDevice` | `REG_DWORD 0` (4) | Debilita la seguridad (P-31): Quita una protección contra robos: ubicar y bloquear el equipo a distancia. |
 | `HKLM\Software\Policies\Microsoft\InputPersonalization` → `AllowInputPersonalization` | `REG_DWORD 0` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\Software\Policies\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | `REG_DWORD 1` (1) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |

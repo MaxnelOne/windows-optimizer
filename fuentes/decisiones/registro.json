@@ -1786,6 +1786,28 @@
           "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location"
         }
       ]
+    },
+    {
+      "motivo": "no_escribible",
+      "nota": "En la máquina virtual, Windows rechazó la escritura como administrador: es una clave protegida. Microsoft no la documenta.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "RespectPowerModes",
+          "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Quita una protección contra robos: ubicar y bloquear el equipo a distancia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowFindMyDevice",
+          "ruta": "Software\\Policies\\Microsoft\\FindMyDevice"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -3244,22 +3266,6 @@
         "descripcion": "El servicio que cataloga tus archivos para buscarlos se detiene mientras el equipo usa la batería. Vale para todas las cuentas del equipo.",
         "riesgo": "Con batería, los archivos nuevos pueden tardar en aparecer en las búsquedas.",
         "titulo": "Pausar la indización con batería"
-      },
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
-    },
-    {
-      "accion": "establecer_valor",
-      "colmena": "HKLM",
-      "microsoft": [],
-      "nombre": "RespectPowerModes",
-      "requiere": "reiniciar",
-      "riesgo": "medio",
-      "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
-      "textos": {
-        "descripcion": "El servicio que cataloga tus archivos tiene en cuenta el modo de energía elegido. Vale para todas las cuentas del equipo.",
-        "riesgo": "Los archivos nuevos pueden tardar más en aparecer en las búsquedas.",
-        "titulo": "Ajustar la indización al modo de energía"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
@@ -8059,37 +8065,6 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 1
-    },
-    {
-      "accion": "establecer_valor",
-      "colmena": "HKLM",
-      "microsoft": [
-        {
-          "documento": "admx",
-          "identificador": "FindMy_AllowFindMyDeviceConfig",
-          "referencia": "FindMy.admx",
-          "respalda": "cambio",
-          "version": "1.0"
-        },
-        {
-          "documento": "policy_csp",
-          "identificador": "Experience/AllowFindMyDevice",
-          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
-          "respalda": "relacionado",
-          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
-        }
-      ],
-      "nombre": "AllowFindMyDevice",
-      "requiere": "nada",
-      "riesgo": "medio",
-      "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
-      "textos": {
-        "descripcion": "La ubicación del equipo no se guarda en tu cuenta de Microsoft. Vale para todas las cuentas del equipo.",
-        "riesgo": "Si perdés el equipo o te lo roban, no vas a poder ubicarlo ni bloquearlo a distancia.",
-        "titulo": "Desactivar Encontrar mi dispositivo"
-      },
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
     },
     {
       "accion": "establecer_valor",

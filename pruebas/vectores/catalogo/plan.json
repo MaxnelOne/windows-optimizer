@@ -397,15 +397,6 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
-          "reg-f568f62be93da675"
-        ],
-        "id": "busqueda.indice-modo-energia",
-        "recomendacion": "opcional",
-        "tema": "busqueda"
-      },
-      {
-        "aplicacion": "todos_o_ninguno",
-        "atomos": [
           "reg-43820ae7fe04bca8"
         ],
         "id": "busqueda.sin-consultas-de-red",
@@ -541,15 +532,6 @@
           "reg-e3b3b234e3f83d5b"
         ],
         "id": "cuenta.portapapeles-local",
-        "recomendacion": "opcional",
-        "tema": "cuenta"
-      },
-      {
-        "aplicacion": "todos_o_ninguno",
-        "atomos": [
-          "reg-706228b8b7951b72"
-        ],
-        "id": "cuenta.sin-encontrar-dispositivo",
         "recomendacion": "opcional",
         "tema": "cuenta"
       },
@@ -8880,66 +8862,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 10
     },
-    "reg-706228b8b7951b72": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "nada",
-        "riesgo": "medio"
-      },
-      "id": "reg-706228b8b7951b72",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "AllowFindMyDevice",
-        "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
-    },
     "reg-70a6407bea176fe5": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -17096,62 +17018,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
-    "reg-f568f62be93da675": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-f568f62be93da675",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "RespectPowerModes",
-        "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
-    },
     "reg-f5ef0a260740a48e": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -22151,34 +22017,6 @@
       ]
     },
     {
-      "caso": "sola-busqueda.indice-modo-energia",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-f568f62be93da675"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "busqueda.indice-modo-energia"
-      ]
-    },
-    {
       "caso": "sola-busqueda.sin-consultas-de-red",
       "entorno": {
         "arquitectura": "x64",
@@ -22652,34 +22490,6 @@
       "hallazgo": "T-007",
       "seleccion": [
         "cuenta.portapapeles-local"
-      ]
-    },
-    {
-      "caso": "sola-cuenta.sin-encontrar-dispositivo",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-706228b8b7951b72"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "cuenta.sin-encontrar-dispositivo"
       ]
     },
     {
@@ -24527,7 +24337,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -24545,7 +24354,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -24828,7 +24636,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c395a65a0f11beaf",
@@ -24842,7 +24649,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -25074,7 +24880,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -25092,7 +24897,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -25344,7 +25148,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c395a65a0f11beaf",
@@ -25358,7 +25161,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -25500,7 +25302,6 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-historial-del-portapapeles",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.portapapeles-local",
         "bloqueo.sin-pantalla",
         "bloqueo.sin-entrar-solo",
@@ -25518,7 +25319,6 @@
         "busqueda.sin-internet",
         "busqueda.sin-destacados",
         "busqueda.sin-consultas-de-red",
-        "busqueda.indice-modo-energia",
         "busqueda.indice-con-bateria",
         "apariencia.oscuro-windows",
         "apariencia.oscuro-aplicaciones",
@@ -25848,7 +25648,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c2df8cd9ba913132",
@@ -25859,7 +25658,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -26091,7 +25889,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -26109,7 +25906,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -26360,7 +26156,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c395a65a0f11beaf",
@@ -26374,7 +26169,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -26606,7 +26400,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -26624,7 +26417,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -26876,7 +26668,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c395a65a0f11beaf",
@@ -26890,7 +26681,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -27122,7 +26912,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -27140,7 +26929,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -27392,7 +27180,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c395a65a0f11beaf",
@@ -27406,7 +27193,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -27548,7 +27334,6 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-historial-del-portapapeles",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.portapapeles-local",
         "bloqueo.sin-pantalla",
         "bloqueo.sin-entrar-solo",
@@ -27566,7 +27351,6 @@
         "busqueda.sin-internet",
         "busqueda.sin-destacados",
         "busqueda.sin-consultas-de-red",
-        "busqueda.indice-modo-energia",
         "busqueda.indice-con-bateria",
         "apariencia.oscuro-windows",
         "apariencia.oscuro-aplicaciones",
@@ -27896,7 +27680,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c2df8cd9ba913132",
@@ -27907,7 +27690,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -28139,7 +27921,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -28157,7 +27938,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -28408,7 +28188,6 @@
           "reg-5b2f19fafab8081a",
           "reg-85dc7e1b8cc9d506",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-cc6a2e746b49a3e4",
           "reg-c395a65a0f11beaf",
@@ -28422,7 +28201,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -28654,7 +28432,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -28672,7 +28449,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -29593,7 +29369,6 @@
         "arrastrados": [],
         "orden": [
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
           "reg-00a288ec22c7786e",
@@ -29605,7 +29380,6 @@
       "hallazgo": "T-007",
       "seleccion": [
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -29707,7 +29481,6 @@
         "arrastrados": [],
         "orden": [
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -29720,7 +29493,6 @@
       "hallazgo": "T-007",
       "seleccion": [
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",
@@ -30153,7 +29925,6 @@
           "reg-d9d86953c0756116",
           "reg-c37bf0b45e93b2e4",
           "reg-5e5e3f4215f696db",
-          "reg-f568f62be93da675",
           "reg-43820ae7fe04bca8",
           "reg-c395a65a0f11beaf",
           "reg-a3720f5c1e8fb55c",
@@ -30166,7 +29937,6 @@
           "reg-c63ec1d079dca606",
           "reg-f75d668ed8272d91",
           "reg-e3b3b234e3f83d5b",
-          "reg-706228b8b7951b72",
           "reg-475f1874f8e875e4",
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
@@ -30383,7 +30153,6 @@
         "apariencia.oscuro-aplicaciones",
         "apariencia.oscuro-windows",
         "busqueda.indice-con-bateria",
-        "busqueda.indice-modo-energia",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
         "busqueda.sin-internet",
@@ -30401,7 +30170,6 @@
         "bloqueo.sin-entrar-solo",
         "bloqueo.sin-pantalla",
         "cuenta.portapapeles-local",
-        "cuenta.sin-encontrar-dispositivo",
         "cuenta.sin-historial-del-portapapeles",
         "cuenta.sin-instalar-a-distancia",
         "cuenta.sin-onedrive",

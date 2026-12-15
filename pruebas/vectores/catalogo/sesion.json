@@ -6616,66 +6616,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 10
     },
-    "reg-706228b8b7951b72": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "nada",
-        "riesgo": "medio"
-      },
-      "id": "reg-706228b8b7951b72",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "AllowFindMyDevice",
-        "ruta": "Software\\Policies\\Microsoft\\FindMyDevice",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
-    },
     "reg-70a6407bea176fe5": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -14832,62 +14772,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
-    "reg-f568f62be93da675": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-f568f62be93da675",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "RespectPowerModes",
-        "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
-    },
     "reg-f5ef0a260740a48e": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -15765,7 +15649,6 @@
         "reg-6f4a47dabef15bca",
         "reg-7041c8d262aa55e4",
         "reg-704b67228cf60aea",
-        "reg-706228b8b7951b72",
         "reg-70a6407bea176fe5",
         "reg-716ad1833b149e67",
         "reg-71c07f58e47e83c0",
@@ -15903,7 +15786,6 @@
         "reg-f33accca3911aa2e",
         "reg-f35bbf4d7a7bd9ac",
         "reg-f504bb91336c2ecd",
-        "reg-f568f62be93da675",
         "reg-f5ef0a260740a48e",
         "reg-f74956629eda4d99",
         "reg-f75af47300341c6a",
@@ -17386,19 +17268,6 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -19188,19 +19057,6 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -20157,12 +20013,6 @@
           },
           {
             "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -20242,12 +20092,6 @@
             "SystemResponsiveness": {
               "tipo_dato": "REG_DWORD",
               "valor": 10
-            }
-          },
-          "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {
-            "RespectPowerModes": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 1
             }
           },
           "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {
@@ -20440,12 +20284,6 @@
             "MicrosoftEventVwrDisableLinks": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
-            }
-          },
-          "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
-            "AllowFindMyDevice": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9": {
@@ -21550,12 +21388,6 @@
             "valor": 0
           }
         },
-        "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {
-          "RespectPowerModes": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 0
-          }
-        },
         "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {
           "HideInsiderPage": {
             "tipo_dato": "REG_DWORD",
@@ -21746,12 +21578,6 @@
           "MicrosoftEventVwrDisableLinks": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
-          }
-        },
-        "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
-          "AllowFindMyDevice": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 1
           }
         },
         "HKLM\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9": {
@@ -22892,7 +22718,6 @@
         "reg-6f4a47dabef15bca",
         "reg-7041c8d262aa55e4",
         "reg-704b67228cf60aea",
-        "reg-706228b8b7951b72",
         "reg-70a6407bea176fe5",
         "reg-716ad1833b149e67",
         "reg-71c07f58e47e83c0",
@@ -23030,7 +22855,6 @@
         "reg-f33accca3911aa2e",
         "reg-f35bbf4d7a7bd9ac",
         "reg-f504bb91336c2ecd",
-        "reg-f568f62be93da675",
         "reg-f5ef0a260740a48e",
         "reg-f74956629eda4d99",
         "reg-f75af47300341c6a",
@@ -25151,32 +24975,10 @@
               "valor_existia": false
             },
             "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "ancestro_existente": "",
-              "clave_existia": false,
-              "valor_existia": false
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "ancestro_existente": "",
-              "clave_existia": false,
-              "valor_existia": false
-            },
-            "resultado": "aplicado"
           }
         ],
         "estado": "completo",
         "intentos": [
-          {
-            "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
-          },
           {
             "resultado": "revertido"
           },
@@ -26046,12 +25848,6 @@
               "valor": 10
             }
           },
-          "HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex": {
-            "RespectPowerModes": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 1
-            }
-          },
           "HKLM\\Software\\Microsoft\\WindowsSelfHost\\UI\\Visibility": {
             "HideInsiderPage": {
               "tipo_dato": "REG_DWORD",
@@ -26242,12 +26038,6 @@
             "MicrosoftEventVwrDisableLinks": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
-            }
-          },
-          "HKLM\\Software\\Policies\\Microsoft\\FindMyDevice": {
-            "AllowFindMyDevice": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9": {
