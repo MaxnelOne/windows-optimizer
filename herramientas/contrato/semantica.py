@@ -96,9 +96,9 @@ def _clave_registro(a):
 
 def niveles(arbol):
     """Niveles de subclaves de un árbol de registro: 0 si no tiene subclaves."""
-    n, capa = 0, list(arbol['subclaves'].values())
+    n, capa = 0, list(arbol.get('subclaves', {}).values())
     while capa:
-        n, capa = n + 1, [h for x in capa for h in x['subclaves'].values()]
+        n, capa = n + 1, [h for x in capa for h in x.get('subclaves', {}).values()]
     return n
 
 

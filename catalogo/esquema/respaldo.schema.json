@@ -6,7 +6,7 @@
   "x-regla": "R-RSP-ESTRUCTURA",
   "$comment": "Documento respaldo.json de una sesión de aplicación.",
   "title": "Respaldo",
-  "description": "Registro de escritura anticipada de una sesión: por cada átomo, el estado previo capturado antes de tocar nada. Autocontenido: se restaura sin el catálogo y con cualquiera de los dos motores. Vive en <raiz>/<id>/respaldo.json, con una sola raíz en la que solo escriben los administradores (ADR 0007). No hay valores nulos: un campo sin dato se omite.",
+  "description": "Registro de una sesión de aplicación. Se escribe completo, con el estado previo de todos los átomos del plan, antes de tocar nada (P-17); después solo se actualizan los resultados. Autocontenido: se restaura sin el catálogo y con cualquiera de los dos motores. Vive en <raiz>/<id>/respaldo.json, con una sola raíz en la que solo escriben los administradores (ADR 0007). No hay valores nulos: un campo sin dato se omite.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -163,21 +163,21 @@
         "completo",
         "incompleto"
       ],
-      "description": "en_curso: la sesión no terminó (si quedó así, hubo un corte; ver ADR 0011); completo: se procesó todo el plan y ninguna entrada queda pendiente (R-RSP-COMPLETO); incompleto: se canceló o se cerró después de un corte."
+      "description": "en_curso: la sesión no terminó (si quedó así, hubo un corte; ver ADR 0011); completo: se procesó todo el plan y ninguna entrada queda pendiente (R-RSP-COMPLETO); incompleto: se canceló, se frenó porque no se podía guardar, o se cerró después de un corte."
     },
     "entradas": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/entrada"
       },
-      "description": "Una entrada por átomo procesado, con secuencia 1, 2, 3... (R-RSP-SECUENCIA). Se restauran en orden inverso."
+      "description": "Una entrada por átomo del plan, en el orden del plan, con secuencia 1, 2, 3... (R-RSP-SECUENCIA). Se restauran en orden inverso."
     }
   },
   "$defs": {
     "entrada": {
       "x-regla": "R-RSP-ENTRADA",
-      "$comment": "Una entrada del registro de escritura anticipada.",
-      "description": "Un átomo procesado. Se escribe con resultado pendiente ANTES de aplicar y se actualiza después.",
+      "$comment": "Una entrada del respaldo.",
+      "description": "Un átomo del plan. Se escribe con su estado previo antes de aplicar el primero, y después se actualiza con su resultado.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -222,7 +222,7 @@
         },
         "estado_previo": {
           "type": "object",
-          "description": "Lo que había antes de aplicar. Forma por tipo en previo_*. Si no se pudo capturar, no se aplica: la entrada es omitida con CAPTURA_IMPOSIBLE y sin este campo."
+          "description": "Lo que había al preparar la sesión, antes de tocar nada. Forma por tipo en previo_*. Si no se pudo capturar, no se aplica: la entrada es omitida con CAPTURA_IMPOSIBLE y sin este campo."
         },
         "resultado": {
           "type": "string",
@@ -233,7 +233,7 @@
             "fallido",
             "omitido"
           ],
-          "description": "pendiente: estado previo capturado y escritura por empezar o sin confirmar; aplicado: se escribió y la relectura lo confirma; ya_estaba_aplicado: no se tocó nada; fallido: se intentó escribir y no quedó; omitido: no se intentó escribir. Se restauran pendiente, aplicado y fallido."
+          "description": "pendiente: estado previo capturado y escritura sin empezar o sin confirmar; aplicado: se escribió y la relectura lo confirma; ya_estaba_aplicado: no se tocó nada; fallido: se intentó escribir y no quedó; omitido: no se intentó escribir. Se restauran pendiente, aplicado y fallido."
         },
         "requiere": {
           "$ref": "comun.schema.json#/$defs/requiere",
@@ -1671,7 +1671,8 @@
         "mensaje": {
           "type": "string",
           "minLength": 1,
-          "description": "Detalle técnico en texto libre, para diagnóstico."
+          "description": "Detalle técnico en texto libre, para diagnóstico. Tiene un máximo para poder calcular el espacio antes de empezar (ADR 0007).",
+          "maxLength": 1000
         }
       }
     },

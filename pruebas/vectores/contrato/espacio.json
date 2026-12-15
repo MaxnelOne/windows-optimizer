@@ -1,0 +1,64 @@
+{
+  "adr": "0007",
+  "casos": [
+    {
+      "caso": "alcanza-justo",
+      "claves_creadas": [
+        0,
+        0
+      ],
+      "espera": {
+        "alcanza": true,
+        "necesario": 16856368
+      },
+      "hallazgo": "P-17",
+      "libre": 16856368,
+      "tamano": 10000
+    },
+    {
+      "caso": "falta-un-byte",
+      "claves_creadas": [
+        0,
+        0
+      ],
+      "espera": {
+        "alcanza": false,
+        "necesario": 16856368
+      },
+      "hallazgo": "P-17",
+      "libre": 16856367,
+      "tamano": 10000
+    },
+    {
+      "caso": "entra-el-archivo-pero-no-sus-actualizaciones",
+      "claves_creadas": [
+        0,
+        0
+      ],
+      "espera": {
+        "alcanza": false,
+        "necesario": 16856368
+      },
+      "hallazgo": "P-17",
+      "libre": 20000,
+      "tamano": 10000
+    },
+    {
+      "caso": "revertir-con-claves-creadas",
+      "claves_creadas": [
+        100,
+        0
+      ],
+      "espera": {
+        "alcanza": true,
+        "necesario": 16858168
+      },
+      "hallazgo": "D-10",
+      "libre": 20000000,
+      "tamano": 10000
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "espacio",
+  "version_esquema": "1.0.0"
+}

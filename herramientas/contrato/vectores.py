@@ -24,6 +24,16 @@ def _deteccion(c, atomos, doc, esq):
     return ref.detectar(atomos[c['atomo']], Registro(c['registro'], c.get('fallas')), c['usuario_destino']), c['espera']
 
 
+def _por_fuera(cambios, reg):
+    for x in cambios:
+        if x.get('borrar'):
+            reg.borrar(x['ruta'])
+            continue
+        reg.crear(x['ruta'])
+        if 'nombre' in x:
+            reg.poner(x['ruta'], x['nombre'], crudo.codificar(**x['valor']))
+
+
 def _ida_y_vuelta(c, atomos, doc, esq):
     reg = Registro(c['registro'], c.get('fallas'))
     e = ref.aplicar(atomos[c['atomo']], reg, c['usuario_destino'])
@@ -33,13 +43,7 @@ def _ida_y_vuelta(c, atomos, doc, esq):
         del obtenido['estado_previo']  # el caso no lo afirma
     obtenido['registro_aplicado'] = reg.volcado()
     esperado['registro_aplicado'] = Registro(esperado.get('registro_aplicado', c['registro'])).volcado()
-    for x in c.get('cambios_externos', []):
-        if x.get('borrar'):
-            reg.borrar(x['ruta'])
-            continue
-        reg.crear(x['ruta'])
-        if 'nombre' in x:
-            reg.poner(x['ruta'], x['nombre'], crudo.codificar(**x['valor']))
+    _por_fuera(c.get('cambios_externos', []), reg)
     r = ref.revertir(e, reg, c.get('confirma', False))
     if r is not None:
         obtenido['reversion'] = r
@@ -50,9 +54,34 @@ def _ida_y_vuelta(c, atomos, doc, esq):
 
 def _reversion_varias(c, atomos, doc, esq):
     reg = Registro(c['registro'])
-    entradas = [ref.aplicar(atomos[n], reg, c['usuario_destino']) for n in c['aplica']]
+    entradas = ref.aplicar_plan([atomos[n] for n in c['aplica']], reg, c['usuario_destino'])[1]
     obtenido = {'intentos': ref.revertir_varias(entradas, c['revierte'], reg, c.get('falla_respaldo')), 'registro_final': reg.volcado()}
     return obtenido, {'intentos': c['espera'], 'registro_final': Registro(c.get('registro_final', c['registro'])).volcado()}
+
+
+def _sesion(c, atomos, doc, esq):
+    """Aplica un plan entero, cierra la sesión si quedó en_curso y revierte todo en orden inverso."""
+    reg, lista = Registro(c['registro'], c.get('fallas')), [atomos[n] for n in c['aplica']]
+    estado, entradas = ref.aplicar_plan(lista, reg, c['usuario_destino'], c.get('falla_respaldo'),
+                                        lambda: _por_fuera(c.get('cambios_entre_fases', []), reg), c.get('cancela'))
+    esperado = dict(c['espera'])
+    obtenido = {'estado': estado, 'entradas': [{k: e[k] for k in ('resultado', 'error', 'estado_previo') if k in e} for e in entradas],
+                'registro_aplicado': reg.volcado()}
+    if estado == 'en_curso':
+        detectados = [ref.detectar(a, reg, c['usuario_destino']) for a in lista]
+        cerradas = ref.cerrar_interrumpida([(e['resultado'], d) for e, d in zip(entradas, detectados)])
+        entradas = [{**e, 'resultado': r} for e, r in zip(entradas, cerradas)]
+        obtenido['al_reabrir'] = cerradas
+    obtenido['intentos'] = ref.revertir_varias(entradas, list(range(len(entradas)))[::-1], reg)
+    obtenido['registro_final'] = reg.volcado()
+    for k in ('registro_aplicado', 'registro_final'):
+        esperado[k] = Registro(esperado.get(k, c['registro'])).volcado()
+    return obtenido, esperado
+
+
+def _espacio(c, atomos, doc, esq):
+    n = ref.espacio_necesario(c['tamano'], c['claves_creadas'])
+    return {'necesario': n, 'alcanza': c['libre'] >= n}, c['espera']
 
 
 def _reversion_entrada(c, atomos, doc, esq):
@@ -96,14 +125,9 @@ def _plan(c, atomos, doc, esq):
     if 'conflictos' in p:
         return {'conflictos': [sorted(nombres[i] for i in par) for par in p['conflictos']]}, c['espera']
     obtenido = {'orden': [nombres[i] for i in p['orden']], 'arrastrados': sorted(nombres[i] for i in p['arrastrados'])}
-    if 'resultados' in c or 'falla_respaldo' in c:
-        falla = c.get('falla_respaldo')
-        if isinstance(falla, dict):
-            falla = {k: ids[n] for k, n in falla.items()}
-        guardado, escritos = ref.ejecutar(p['orden'], lista, {ids[n]: v for n, v in c.get('resultados', {}).items()}, falla)
-        obtenido['resultados'] = {nombres[i]: v for i, v in guardado.items()}
-        if falla:
-            obtenido['escritos'] = [nombres[i] for i in escritos]
+    if 'resultados' in c:
+        r = ref.ejecutar(p['orden'], lista, {ids[n]: v for n, v in c['resultados'].items()})
+        obtenido['resultados'] = {nombres[i]: v for i, v in r.items()}
     return obtenido, c['espera']
 
 
@@ -115,7 +139,7 @@ def _raiz(c, atomos, doc, esq):
     return ref.raiz_segura(c.get('carpeta')), c['espera']
 
 
-TEMAS = {'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
+TEMAS = {'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
          'filtro': _filtro, 'plan': _plan, 'interrupcion': _interrupcion, 'raiz': _raiz}
 
 

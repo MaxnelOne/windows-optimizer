@@ -22,10 +22,12 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `deteccion-registro.json` | deteccion | átomo, registro, usuario destino | estado de detección |
 | `ida-y-vuelta-registro.json` | ida_y_vuelta | átomo, registro; opcional `cambios_externos` entre aplicar y revertir (`borrar` borra la clave), y `confirma` | ver abajo |
 | `reversion-varias.json` | reversion_varias | átomos que se aplican en orden y posiciones que se revierten; opcional `falla_respaldo` | los intentos que quedaron guardados |
+| `sesion.json` | sesion | átomos en el orden del plan; opcionales `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso) | ver abajo |
+| `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres | los bytes necesarios y si alcanza |
 | `reversion-entrada.json` | reversion_entrada | una entrada de respaldo entera, `motor_acciones` y el registro | el intento; `null` si la entrada no se revierte |
 | `deshecho-por-fuera.json` | deshecho | átomo, su `deteccion` y las entradas de todos los respaldos, de la más vieja a la más nueva; `usuario_destino` de una entrada, si es otro | `true` si hay que avisar (RF-10) |
 | `filtro.json`, `compatibilidad.json` | filtro | `entorno`, `opciones`, `detecciones` | motivo por átomo; `null` si se muestra |
-| `plan.json` | plan | `seleccion` de características; `agrupacion` está al final del archivo | `orden` y `arrastrados`, o `conflictos`; con `resultados` o `falla_respaldo`, lo guardado en el respaldo (`resultados`) y lo que se tocó en el sistema (`escritos`) |
+| `plan.json` | plan | `seleccion` de características; `agrupacion` está al final del archivo | `orden` y `arrastrados`, o `conflictos`; con `resultados`, también el resultado de cada átomo |
 | `requiere.json` | requiere | `[resultado, requiere]` por entrada | lo único que se pide al terminar |
 | `interrupcion.json` | interrupcion | `[resultado guardado, detección actual]` por entrada | resultado al cerrar |
 | `apertura.json` | apertura | `manifiesto` y `contenido` de los archivos, o la versión de un respaldo | `usar` o `rechazar` |
@@ -39,9 +41,14 @@ aunque no se escriban. Si no hay ninguna clave de un `HKU\<sid>`, esa colmena no
 marca una clave `ilegible` (no se puede leer), `ilegible_al_releer` (deja de poder leerse después de
 escribirla) o que `no_conserva` lo escrito sin dar error.
 
-`falla_respaldo` dice cuándo no se puede guardar el respaldo (P-17): `inicio`; en el plan,
-`{"antes": átomo}` al guardar su entrada o `{"despues": átomo}` al anotar su resultado; en
-`reversion_varias`, la posición de la entrada cuyo intento no se pudo anotar.
+`falla_respaldo` dice cuándo no se puede guardar el respaldo (P-17, D-10): `preparar` (en `sesion`) o
+`inicio` (en `reversion_varias`), antes de empezar; o `{"en": posición, "reserva": sí o no}`, al anotar ese
+resultado o ese intento. Sin reserva es también lo que deja un corte de luz.
+
+En `sesion` se aplica el plan; si el respaldo quedó `en_curso` se cierra como al volver a abrir
+(`al_reabrir`); y se revierte todo en orden inverso. `espera` lleva `estado` y `entradas`, como quedaron en
+el disco (`null` si no se llegó a guardar), `intentos` y los dos registros, con la misma regla que
+`ida_y_vuelta`.
 
 En `ida_y_vuelta`, `espera` lleva `resultado`, `error`, `estado_previo`, `registro_aplicado`,
 `reversion` y `registro_final`. Si falta `registro_aplicado` o `registro_final`, el registro quedó

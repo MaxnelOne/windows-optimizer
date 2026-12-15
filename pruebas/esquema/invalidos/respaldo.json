@@ -1183,6 +1183,50 @@
     },
     {
       "base": "validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "enlace-sin-permisos",
+      "espera": [
+        "R-COM-ARBOL-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/arbol/subclaves/Enlace/enlace/permisos"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
+      "caso": "enlace-con-lo-que-hay-en-el-destino",
+      "espera": [
+        "R-COM-ARBOL-REGISTRO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/estado_previo/arbol/subclaves/Enlace/valores",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/registro.json",
+      "caso": "mensaje-de-error-sin-limite",
+      "espera": [
+        "R-RSP-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/error",
+          "value": {
+            "codigo": "PROTEGIDO",
+            "mensaje": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/provisional-eliminar-clave.json",
       "caso": "arbol-de-26-niveles",
       "espera": [
         "R-COM-ARBOL-NIVELES"

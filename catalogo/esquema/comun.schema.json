@@ -394,14 +394,10 @@
     "arbol_registro": {
       "x-estado": "provisional",
       "x-regla": "R-COM-ARBOL-REGISTRO",
-      "$comment": "Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES).",
-      "description": "Contenido completo de una clave de registro: sus valores y sus subclaves (recursivo).",
+      "$comment": "Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). Una clave que es un enlace lleva solo enlace.",
+      "description": "Contenido completo de una clave de registro: sus valores y sus subclaves (recursivo), o el enlace si la clave es un enlace a otra (P-16).",
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "valores",
-        "subclaves"
-      ],
       "properties": {
         "valores": {
           "type": "array",
@@ -437,8 +433,66 @@
           "additionalProperties": {
             "$ref": "#/$defs/arbol_registro"
           }
+        },
+        "enlace": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "destino",
+            "crudo",
+            "permisos"
+          ],
+          "description": "La clave es un enlace de registro: se guarda el enlace, nunca lo que hay en el destino, y al revertir se vuelve a crear (P-16).",
+          "properties": {
+            "destino": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Ruta a la que apunta, para leerla. Al revertir se usa crudo."
+            },
+            "crudo": {
+              "$ref": "respaldo.schema.json#/$defs/valor_crudo",
+              "description": "Valor SymbolicLinkValue tal cual estaba: tipo 6 y sus bytes."
+            },
+            "permisos": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Permisos de la clave enlace, en SDDL."
+            }
+          }
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "valores",
+            "subclaves"
+          ],
+          "not": {
+            "required": [
+              "enlace"
+            ]
+          }
+        },
+        {
+          "required": [
+            "enlace"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "valores"
+                ]
+              },
+              {
+                "required": [
+                  "subclaves"
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     "requiere": {
       "x-regla": "R-EFE-REQUIERE",
@@ -459,11 +513,13 @@
       "type": "string",
       "enum": [
         "ACCESO_DENEGADO",
+        "CANCELADO",
         "CAPTURA_IMPOSIBLE",
         "COLMENA_NO_CARGADA",
         "DEPENDENCIA_FALLIDA",
         "ERROR_INTERNO",
         "FUENTE_NO_DISPONIBLE",
+        "MODIFICADO_ANTES",
         "MODIFICADO_DESPUES",
         "NO_SOPORTADO_EN_MOTOR",
         "OBJETIVO_INEXISTENTE",

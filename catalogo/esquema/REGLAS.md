@@ -37,7 +37,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-CMD-OBJETIVO | esquema `atomo` | provisional | Objetivo de comando: solo el intérprete. |
 | R-CMD-VALOR | esquema `atomo` | provisional | El código a ejecutar va en valor como cadena no vacía. |
 | R-COM-ARBOL-NIVELES | semántica | provisional | Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25). |
-| R-COM-ARBOL-REGISTRO | esquema `comun` | provisional | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). |
+| R-COM-ARBOL-REGISTRO | esquema `comun` | provisional | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). Una clave que es un enlace lleva solo enlace. |
 | R-COM-CODIGO | esquema `comun` | provisional | Bloque de código opaco: intérprete más texto no vacío. |
 | R-COM-COMMIT | esquema `comun` | candidato | Commit de git completo: 40 dígitos hex en minúscula. |
 | R-COM-GUID | esquema `comun` | provisional | GUID normalizado: minúsculas, sin llaves. |
@@ -141,7 +141,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-CAPTURA | esquema `respaldo` | candidato | Si no se pudo capturar, no se aplica: omitido nunca lleva estado_previo; todo otro resultado lo lleva, junto con objetivo_resuelto. |
 | R-RSP-COMPLETO | semántica | candidato | Un respaldo completo no tiene entradas pendientes. |
 | R-RSP-CRUDO | semántica | candidato | En estado_previo, tipo_dato y valor son la forma legible exacta de crudo: están si y solo si codificarlos (ADR 0004) da los mismos tipo y bytes. |
-| R-RSP-ENTRADA | esquema `respaldo` | candidato | Una entrada del registro de escritura anticipada. |
+| R-RSP-ENTRADA | esquema `respaldo` | candidato | Una entrada del respaldo. |
 | R-RSP-ERROR | esquema `respaldo` | candidato | error si y solo si resultado es fallido u omitido. |
 | R-RSP-ESTRATEGIA | esquema `respaldo` | provisional | codigo_reversion si y solo si la estrategia es codigo. |
 | R-RSP-ESTRUCTURA | esquema `respaldo` | candidato | Documento respaldo.json de una sesión de aplicación. |

@@ -199,10 +199,10 @@
         "copilot",
         "copilot-otro-valor"
       ],
-      "caso": "respaldo-que-no-se-puede-guardar-al-empezar",
+      "caso": "sin-respaldo-legible-o-sin-espacio-no-empieza",
       "espera": [],
       "falla_respaldo": "inicio",
-      "hallazgo": "P-17",
+      "hallazgo": "D-10",
       "registro": {
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
       },
@@ -229,10 +229,13 @@
         "copilot",
         "copilot-otro-valor"
       ],
-      "caso": "intento-que-no-se-puede-guardar-frena",
+      "caso": "intento-que-no-se-puede-anotar-frena",
       "espera": [],
-      "falla_respaldo": 1,
-      "hallazgo": "P-17",
+      "falla_respaldo": {
+        "en": 1,
+        "reserva": false
+      },
+      "hallazgo": "D-10",
       "registro": {
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
       },
@@ -247,6 +250,73 @@
       "revierte": [
         1,
         0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "intento-anotado-con-la-reserva-tambien-frena",
+      "espera": [
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "resultado": "revertido"
+        }
+      ],
+      "falla_respaldo": {
+        "en": 1,
+        "reserva": true
+      },
+      "hallazgo": "D-10",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1,
+        0
+      ],
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "copilot",
+        "copilot-otro-valor"
+      ],
+      "caso": "solo-la-segunda-no-borra-la-clave-de-la-primera",
+      "espera": [
+        {
+          "claves_restantes": [
+            "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+          ],
+          "resultado": "revertido"
+        }
+      ],
+      "hallazgo": "P-17",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "revierte": [
+        1
       ],
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     }

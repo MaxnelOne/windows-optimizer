@@ -138,24 +138,65 @@ def detectar(atomo, reg, sid):
     return 'aplicado' if cumple(atomo['accion'], atomo, actual) else 'no_aplicado'
 
 
-def aplicar(atomo, reg, sid):
-    """Aplica sobre reg y devuelve la entrada del respaldo, sin secuencia ni momento."""
-    accion, o = atomo['accion'], resolver(atomo, sid)
-    e = {'id_atomo': idatomo.derivar_id(atomo), 'tipo': atomo['tipo'], 'accion': accion, 'objetivo_resuelto': o,
-         'requiere': atomo['efectos']['requiere'], 'estrategia': atomo['reversion']['estrategia']}
-    e.update({k: atomo[k] for k in ('valor', 'tipo_dato') if k in atomo})
-    if sin_colmena(o, reg):
-        return {**e, 'resultado': 'omitido', 'error': {'codigo': 'COLMENA_NO_CARGADA'}}
-    previo = capturar(accion, o, reg)
-    if previo is None:
-        return {**e, 'resultado': 'omitido', 'error': {'codigo': 'CAPTURA_IMPOSIBLE'}}
-    e['estado_previo'] = previo
-    if cumple(accion, atomo, previo):
-        return {**e, 'resultado': 'ya_estaba_aplicado'}
+def omitir(entrada, codigo):
+    """Un omitido no tiene nada que revertir: no lleva estado_previo."""
+    return {**{k: v for k, v in entrada.items() if k != 'estado_previo'}, 'resultado': 'omitido', 'error': {'codigo': codigo}}
+
+
+def corta(atomo, hechas):
+    """hechas: {id: entrada}. Un fallido u omitido corta a los que dependen de él."""
+    return any(hechas[d]['resultado'] in ('fallido', 'omitido') for d in atomo['relaciones']['depende_de'] if d in hechas)
+
+
+def preparar(atomos, reg, sid):
+    """Primera fase (P-17): las entradas de todo el plan con su estado previo, sin tocar nada."""
+    hechas = {}
+    for a in atomos:
+        o = resolver(a, sid)
+        e = {'id_atomo': idatomo.derivar_id(a), 'tipo': a['tipo'], 'accion': a['accion'], 'objetivo_resuelto': o,
+             'requiere': a['efectos']['requiere'], 'estrategia': a['reversion']['estrategia']}
+        e.update({k: a[k] for k in ('valor', 'tipo_dato') if k in a})
+        previo = None if sin_colmena(o, reg) else capturar(a['accion'], o, reg)
+        if corta(a, hechas):
+            e = omitir(e, 'DEPENDENCIA_FALLIDA')
+        elif previo is None:
+            e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
+        else:
+            e.update(estado_previo=previo, resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
+        hechas[a['id']] = e
+    return list(hechas.values())
+
+
+def faltantes(o, previo):
+    """Rutas completas, en minúscula, de las claves de objetivo.ruta que no existían en esa captura."""
+    if previo['clave_existia']:
+        return set()
+    partes = o['ruta'].split('\\')
+    n = len(previo['ancestro_existente'].split('\\')) if previo['ancestro_existente'] else 0
+    return {m(raiz(o) + '\\' + '\\'.join(partes[:i])) for i in range(n + 1, len(partes) + 1)}
+
+
+def sigue_igual(o, previo, actual, creadas):
+    """True si nada cambió desde la captura, salvo las claves que creó esta misma sesión."""
+    if any(actual.get(k) != previo.get(k) for k in ('valor_existia', 'crudo', 'arbol')):
+        return False
+    antes, ahora = faltantes(o, previo), faltantes(o, actual)
+    return ahora <= antes and antes - ahora <= creadas
+
+
+def cambiar(entrada, reg, creadas):
+    """Segunda fase, para una entrada pendiente: releer, comparar con lo capturado, escribir y
+    confirmar. Devuelve la entrada con su resultado. creadas: claves que creó la sesión; se actualiza."""
+    e, accion, o = entrada, entrada['accion'], entrada['objetivo_resuelto']
+    actual = None if sin_colmena(o, reg) else capturar(accion, o, reg)
+    if actual is None:
+        return omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
+    if not sigue_igual(o, e['estado_previo'], actual, creadas):
+        return omitir(e, 'MODIFICADO_ANTES')
     ruta = raiz(o) + '\\' + o['ruta']
     if reg.fallas.get(m(ruta)) != 'no_conserva':
         if accion == 'establecer_valor':
-            reg.poner(ruta, o['nombre'], crudo.codificar(atomo['tipo_dato'], atomo['valor']))
+            reg.poner(ruta, o['nombre'], crudo.codificar(e['tipo_dato'], e['valor']))
         elif accion == 'eliminar_valor':
             reg.quitar(ruta, o['nombre'])
         elif accion == 'crear_clave':
@@ -165,11 +206,53 @@ def aplicar(atomo, reg, sid):
     if reg.fallas.get(m(ruta)) == 'ilegible_al_releer':
         reg.fallas[m(ruta)] = 'ilegible'
     despues = capturar(accion, o, reg)
+    creadas |= faltantes(o, actual) - (faltantes(o, despues) if despues else set())
     if despues is None:
         return {**e, 'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
-    if cumple(accion, atomo, despues):
+    if cumple(accion, e, despues):
         return {**e, 'resultado': 'aplicado'}
     return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
+
+
+def aplicar_plan(atomos, reg, sid, falla=None, entre_fases=lambda: None, cancela=None):
+    """(estado, entradas) que quedan en el disco; (None, []) si no se llegó a guardar el respaldo.
+    atomos: en el orden del plan. falla (ADR 0007): 'preparar', si no se puede guardar el respaldo
+    completo; {'en': i, 'reserva': bool}, si no se pudo anotar el resultado del átomo i. Con la reserva
+    se anota y se cierra; sin ella, o con un corte de luz, queda lo último que se guardó. cancela: el
+    átomo en curso cuando la persona canceló; se termina y se cierra."""
+    disco = preparar(atomos, reg, sid)
+    if falla == 'preparar':
+        return None, []
+    entre_fases()
+    creadas = set()
+    for i, a in enumerate(atomos):
+        nuevas = list(disco)
+        if disco[i]['resultado'] == 'pendiente':
+            hechas = {x['id']: y for x, y in zip(atomos[:i], disco)}
+            nuevas[i] = omitir(disco[i], 'DEPENDENCIA_FALLIDA') if corta(a, hechas) else cambiar(disco[i], reg, creadas)
+        if falla and falla['en'] == i and not falla['reserva']:
+            return 'en_curso', disco
+        disco = nuevas
+        codigo = 'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i else 'CANCELADO' if cancela == i else None
+        if codigo:
+            return 'incompleto', [omitir(e, codigo) if e['resultado'] == 'pendiente' else e for e in disco]
+    return 'completo', disco
+
+
+def aplicar(atomo, reg, sid):
+    """La entrada que deja un plan de un solo átomo, sin secuencia ni momento."""
+    return aplicar_plan([atomo], reg, sid)[1][0]
+
+
+MARGEN, POR_ENTRADA = 16 * 2**20, 8192
+
+
+def espacio_necesario(tamano, claves_creadas):
+    """Bytes libres que hacen falta para empezar (ADR 0007). tamano: bytes del respaldo listo para
+    guardar. claves_creadas: por cada entrada que va a recibir un resultado o un intento, la suma de
+    los largos, en caracteres, de las rutas de las claves que puede llevar en claves_restantes."""
+    maximo = tamano + sum(POR_ENTRADA + 6 * c for c in claves_creadas)
+    return 3 * maximo + MARGEN
 
 
 def limpiar(base, rutas, reg):
@@ -225,13 +308,14 @@ def revertir_entrada(entrada, reg, motor_acciones, esquemas, confirma=False):
 
 def revertir_varias(entradas, orden, reg, falla=None):
     """Revierte las entradas (por índice) en el orden dado y devuelve los intentos guardados. Después
-    de cada una reintenta las claves_restantes de las reversiones anteriores. falla (ADR 0007):
-    'inicio' si el respaldo no se puede guardar antes de empezar, o el índice de la entrada cuyo
-    intento no se pudo guardar. En los dos casos se frena ahí."""
+    de cada una reintenta las claves_restantes de las reversiones anteriores. falla (D-10): 'inicio' si
+    el respaldo no se puede leer entero o no hay espacio; {'en': índice, 'reserva': bool} si no se pudo
+    anotar ese intento, que se guarda solo si alcanza la reserva. En todos los casos se frena ahí."""
     intentos = {}
     for i in () if falla == 'inicio' else orden:
         r = revertir(entradas[i], reg)
-        if i == falla:
+        frena = bool(falla) and falla['en'] == i
+        if frena and not falla['reserva']:
             break
         intentos[i] = r
         for j, previo in intentos.items():
@@ -239,6 +323,8 @@ def revertir_varias(entradas, orden, reg, falla=None):
                 quedan = limpiar(raiz(entradas[j]['objetivo_resuelto']), previo.pop('claves_restantes'), reg)
                 if quedan:
                     previo['claves_restantes'] = quedan
+        if frena:
+            break
     return list(intentos.values())
 
 
@@ -340,26 +426,13 @@ def planificar(seleccion, agrupacion, atomos, motivos):
     return {'orden': orden, 'arrastrados': sorted(set(peso) - elegidos)}
 
 
-def ejecutar(orden, atomos, resultados, falla=None):
-    """(guardado, escritos): el resultado de cada átomo en el respaldo, y los que se escribieron en el
-    sistema. resultados: {id: resultado} de los que no dan 'aplicado' por sí mismos. Un fallo corta
-    solo a sus dependientes. falla (ADR 0007), cuando el respaldo no se puede guardar: 'inicio',
-    {'antes': id} al guardar la entrada o {'despues': id} al anotar su resultado. Se frena ahí."""
-    deps = {a['id']: a['relaciones']['depende_de'] for a in atomos}
-    guardado, escritos = {}, []
-    for x in () if falla == 'inicio' else orden:
-        if falla == {'antes': x}:
-            break
-        if any(guardado[d] in ('fallido', 'omitido') for d in deps[x]):
-            guardado[x] = 'omitido'
-            continue
-        guardado[x] = resultados.get(x, 'aplicado')
-        if guardado[x] in ('aplicado', 'fallido'):
-            escritos.append(x)
-            if falla == {'despues': x}:
-                guardado[x] = 'pendiente'
-                break
-    return guardado, escritos
+def ejecutar(orden, atomos, resultados):
+    """Resultado de cada átomo del plan. resultados: {id: resultado} de los que no dan 'aplicado' por
+    sí mismos. Un fallo corta solo a sus dependientes."""
+    por_id, hechas = {a['id']: a for a in atomos}, {}
+    for x in orden:
+        hechas[x] = {'resultado': 'omitido' if corta(por_id[x], hechas) else resultados.get(x, 'aplicado')}
+    return {x: e['resultado'] for x, e in hechas.items()}
 
 
 FUERZA = ['nada', 'reiniciar_explorer', 'cerrar_sesion', 'reiniciar']
