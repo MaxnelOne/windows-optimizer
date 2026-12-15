@@ -52,16 +52,27 @@ El caso más simple que recorre todo el sistema. Incluye desde el inicio el pedi
 
 ### Etapa 2 · Rebanada vertical 2: registro HKLM y directivas
 Ejercita los cambios de todo el sistema, las claves de directiva y la elevación con otra cuenta (RF-05).
-En paralelo, **C hace un spike**: leer el catálogo y pasar los vectores de la rebanada 1 desde C#. Valida que el contrato sea neutral al lenguaje antes de que el motor PS crezca.
+
+### Etapa 2b · Primera versión utilizable (0.1), solo PowerShell
+Apenas cierra la etapa 2 se publica para uso propio una versión con lo que ya está probado: ajustes de registro, con respaldo y reversión.
+- A: extracción de átomos de registro de las 14 fuentes, agrupados en temas.
+- B: interfaz de consola completa para ese catálogo y el lanzador.
+- D: prueba de punta a punta en la VM con el catálogo completo de registro.
+- F: armado del paquete portable.
+
+Los demás tipos se agregan después, en versiones 0.x.
 
 ### Etapa 3 · Rebanadas por tipo
 Servicios, tareas programadas, appx, características y capacidades, archivos, hosts y firewall, y comandos opacos. Una rebanada por tipo, con el mismo patrón.
 
 ### Etapa 4 · Clasificación y escala
-Requisitos de edición y build con evidencia (ADMX → Policy CSP → código de los proyectos → manual), extracción completa de las 14 fuentes y agrupación en temas.
+Requisitos de edición y build con evidencia (ADMX → Policy CSP → código de los proyectos → manual), y extracción de las 14 fuentes para los tipos que falten.
 
-### Etapa 5 · Producto
-GUI en C#, release, firma, CI e idiomas adicionales.
+### Etapa 5 · Producto PowerShell 1.0
+Release, CI e idiomas adicionales.
+
+### Etapa 6 · Versión C# (pospuesta, P-19)
+Motor y GUI en C#. No empieza hasta que la versión PowerShell esté en uso. R ya comprobó que el contrato se lee y se ejecuta igual desde C# (`docs/revisiones/T-004.md`), así que posponerla no obliga a rehacer nada. Incluye la firma del ejecutable.
 
 ## Formato de reporte de cada sesión
 
