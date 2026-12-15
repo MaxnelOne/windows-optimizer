@@ -11,7 +11,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from contrato import canonico  # noqa: E402
-from pipeline import extraer as X, lectores as L  # noqa: E402
+from pipeline import extraer as X, lectores as L, lectores_texto as T  # noqa: E402
 
 RUTA = 'Software\\Prueba'
 
@@ -29,12 +29,13 @@ def crudo(proyecto, dato='1', tipo='DWord', archivo='a.json', clave='HKCU:\\' + 
 
 
 def decision(valor=1, **cambios):
-    return {'ruta': RUTA, 'nombre': 'Valor', 'accion': 'establecer_valor', 'tipo_dato': 'REG_DWORD', 'valor': valor,
+    return {'colmena': 'HKCU', 'ruta': RUTA, 'nombre': 'Valor', 'accion': 'establecer_valor', 'tipo_dato': 'REG_DWORD', 'valor': valor,
             'requiere': 'nada', 'riesgo': 'bajo', 'microsoft': [], 'textos': {'titulo': 'T', 'descripcion': 'D'}, **cambios}
 
 
 def decisiones(*incluir, excluir=()):
-    return {'colmena': 'HKCU', 'fuentes': ['a', 'b'], 'incluir': list(incluir), 'excluir': list(excluir)}
+    return {'fuentes': ['a', 'b'], 'grupos_cerrados': ['Sin clasificar'], 'incluir': list(incluir),
+            'excluir': [{'motivo': 'repetido', 'nota': 'n', 'valores': [d]} for d in excluir]}
 
 
 LOCK = {i: {'sha': i * 40} for i in 'ab'}
@@ -112,12 +113,17 @@ class Armar(unittest.TestCase):
             X.comprobar_decisiones(datos, decisiones())
         with self.assertRaises(X.ErrorExtraccion):
             X.comprobar_decisiones(datos, decisiones(decision(), excluir=[decision(nombre='Otro')]))
+        with self.assertRaises(X.ErrorExtraccion):
+            X.comprobar_decisiones(datos, decisiones(decision(), excluir=[decision()]))
 
-    def test_comparar_datos(self):
-        self.assertEqual(X.comparar_datos(pares(crudo('a'), crudo('b')))[:2], (1, 1))
-        self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b')))[2]), 0)
-        self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b', '2')))[2]), 1)
-        self.assertEqual(len(X.comparar_datos(pares(crudo('a'), crudo('b', '1', 'String')))[2]), 1)
+    def test_motivo_automatico(self):
+        for crudos, motivo in (([crudo('a')], 'una_fuente'), ([crudo('a'), crudo('b', '2')], 'contradictorio'), ([crudo('a'), crudo('b')], None)):
+            self.assertEqual(list(X.sin_decidir(pares(*crudos), decisiones()).values()), [motivo])
+
+    def test_equipo(self):
+        datos = pares(*(crudo(i, clave='HKLM:\\' + RUTA) for i in 'ab'))
+        a = X.armar(datos, decisiones(decision(colmena='HKLM')), LOCK, AUDITORIA)[0][0]
+        self.assertEqual((a['alcance'], a['objetivo']['colmena']), ('sistema', 'HKLM'))
 
 
 class Decisiones(unittest.TestCase):
@@ -165,6 +171,28 @@ class ConClones(unittest.TestCase):
                 clon = os.path.join(self.d, i)
                 escribir(clon, archivo, datos)
                 n = [X.normalizar(c) for c in L.LECTORES[i](clon)]
+                self.assertEqual([(x['objetivo']['ruta'], x['objetivo']['nombre'], x['valor']) for x in n], [(RUTA, 'Valor', 1)])
+
+    def test_lectores_de_codigo(self):
+        """Solo lo que la fuente aplica, y nada que salga de una variable."""
+        cs = ('class X { const string k = @"HKEY_CURRENT_USER\\' + RUTA.replace('\\', '\\\\')[0:8] + '\\Prueba"; const int v = 1;\n'
+              'public override bool DoFeature() {\nRegistry.SetValue(k, "Valor", v, RegistryValueKind.DWord);\nRegistry.SetValue(otra, "Valor", 1);\n}\n'
+              'public override bool UndoFeature() {\nRegistry.SetValue(k, "Valor", 0, RegistryValueKind.DWord);\n}}')
+        sophia = 'src/Sophia_Script_for_Windows_11/'
+        escribir(os.path.join(self.d, 'sophia'), sophia + 'Sophia.ps1', b'Uno -Disable\n# Dos -Disable\n')
+        rama = '\t\t"{}"\n\t\t{{\n\t\t\tNew-ItemProperty -Path HKCU:\\{} -Name Valor -PropertyType DWord -Value {} -Force\n\t\t}}\n'
+        for i, archivo, datos in [
+                ('xd-antispy', 'xd-AntiSpy/Settings/X.cs', cs),
+                ('debloat-windows-10', 'scripts/x.ps1', f'$r = 1\nSet-ItemProperty -Path "HKCU:\\{RUTA}" "Valor" 1\nSet-ItemProperty "HKCU:\\{RUTA}" "Otro" $r\n# Set-ItemProperty "HKCU:\\{RUTA}" "No" 1\n'),
+                ('revi-playbook', 'src/Configuration/Tasks/registry/x.yml', f"  - !registryValue: {{path: 'HKCU\\{RUTA}', value: 'Valor', type: REG_DWORD, data: '1'}}\n"),
+                ('privacy-sexy', 'src/application/collections/windows.yaml',
+                 f'  -\n    function: SetRegistryValue\n    parameters:\n      keyPath: HKCU\\{RUTA}\n      valueName: Valor\n      dataType: REG_DWORD\n      data: "1" # nota\n  -\n'),
+                ('atlas', 'package/Executables/AtlasModules/Scripts/Tweaks/x.psd1', f"@{{ Path = 'HKCU\\{RUTA}'; Name = 'Valor'; Type = 'DWord'; Data = 1 }}\n"),
+                ('sophia', sophia + 'Module/Sophia.psm1', 'function Uno\n' + rama.format('Disable', RUTA, 1) + rama.format('Enable', RUTA, 0) + 'function Dos\n' + rama.format('Disable', RUTA, 2))]:
+            with self.subTest(i):
+                clon = os.path.join(self.d, i)
+                escribir(clon, archivo, datos.encode())
+                n = [X.normalizar(c) for c in T.LECTORES[i](clon)]
                 self.assertEqual([(x['objetivo']['ruta'], x['objetivo']['nombre'], x['valor']) for x in n], [(RUTA, 'Valor', 1)])
 
     def test_textos_copiados(self):

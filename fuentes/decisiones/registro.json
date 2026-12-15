@@ -1,0 +1,2013 @@
+{
+  "excluir": [
+    {
+      "motivo": "contradictorio",
+      "nota": "Las fuentes difieren en el tipo (REG_DWORD y REG_SZ) y el valor junta varias banderas: escribirlo entero apaga Teclas especiales a quien las necesita.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "Flags",
+          "ruta": "Control Panel\\Accessibility\\StickyKeys"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Con MouseSpeed en 0 no hay aceleración y Windows no usa los umbrales (Microsoft, mouse_event).",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "MouseThreshold1",
+          "ruta": "Control Panel\\Mouse"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "MouseThreshold2",
+          "ruta": "Control Panel\\Mouse"
+        }
+      ]
+    },
+    {
+      "motivo": "borra_datos",
+      "nota": "Microsoft dice que al activarla se borran las capturas de Recall ya guardadas: el valor se repone, las capturas no.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableAIDataAnalysis",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableAIDataAnalysis",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowRecallEnablement",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai).",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "TurnOffWindowsCopilot",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "TurnOffWindowsCopilot",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Mostraba el botón del panel Copilot, reemplazado por una aplicación común que se desancla como cualquier otra.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "ShowCopilotButton",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        }
+      ]
+    },
+    {
+      "motivo": "otra_edicion",
+      "nota": "Microsoft indica en su CSP que no rige en Pro.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "RemoveMicrosoftCopilotApp",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableSettingsAgent",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableCopilotPinScreen",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableCloudOptimizedContent",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableConsumerAccountStateContent",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableGetStarted",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableSoftLanding",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableWindowsConsumerFeatures",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableWindowsSpotlightFeatures",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "ConfigureWindowsSpotlight",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "IncludeEnterpriseSpotlight",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableSpotlightCollectionOnDesktop",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableWindowsSpotlightFeatures",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableWindowsSpotlightOnActionCenter",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableWindowsSpotlightOnSettings",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableWindowsSpotlightWindowsWelcomeExperience",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "La plantilla de Microsoft la limita a Windows 8.1 o a un buscador anterior.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableWebSearch",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ConnectedSearchUseWeb",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ConnectedSearchUseWebOverMeteredConnections",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ConnectedSearchPrivacy",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "AlwaysUseAutoLangDetection",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de componentes de Windows XP que ya no existen.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "MicrosoftKBSearch",
+          "ruta": "Software\\Policies\\Microsoft\\PCHealth\\HelpSvc"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableContentFileUpdates",
+          "ruta": "Software\\Policies\\Microsoft\\SearchCompanion"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Pertenece al menú Inicio o a la búsqueda de Windows 10.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "SystemPaneSuggestionsEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "SubscribedContent-338388Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "SubscribedContent-353698Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DeviceHistoryEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "HistoryViewEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es una marca que Windows anota, no un ajuste.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "PreInstalledAppsEverEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "RemediationRequired",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AllowIndexingEncryptedStoresOrItems",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Nombre anterior del Modo de juego: el que documenta Microsoft es AutoGameModeEnabled.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "AllowAutoGameMode",
+          "ruta": "Software\\Microsoft\\GameBar"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_saber",
+      "nota": "Ni las fuentes ni Microsoft permiten saber qué apaga exactamente.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "ContentDeliveryAllowed",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "SubscribedContentEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "SubscribedContent-314559Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        }
+      ]
+    },
+    {
+      "motivo": "otra_tanda",
+      "nota": "Cambia la imagen de la pantalla de bloqueo: se decide con ese grupo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "RotatingLockScreenEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "TaskbarDa",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableClickToDo",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableSearchBoxSuggestions",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "IsDynamicSearchBoxEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "IsMSACloudSearchEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "IsAADCloudSearchEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "Enabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisabledByGroupPolicy",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\AdvertisingInfo"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "DisableTailoredExperiencesWithDiagnosticData",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "DisableTailoredExperiencesWithDiagnosticData",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Unas fuentes ponen 0 y otra 1, y Microsoft no lo documenta.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "IsDeviceSearchHistoryEnabled",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "GameDVR_DXGIHonorFSEWindowsCompatible",
+          "ruta": "System\\GameConfigStore"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "GameDVR_HonorUserFSEBehaviorMode",
+          "ruta": "System\\GameConfigStore"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Solo sirve junto con otros valores de GameConfigStore en los que las fuentes se contradicen.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "GameDVR_FSEBehaviorMode",
+          "ruta": "System\\GameConfigStore"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "GameDVR_EFSEFeatureFlags",
+          "ruta": "System\\GameConfigStore"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es una copia interna de las directivas: la vía que documenta Microsoft es AllowGameDVR en Policies.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "value",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR"
+        }
+      ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Apaga el filtro de contenido para adultos de la búsqueda.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "SafeSearchMode",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"
+        }
+      ]
+    }
+  ],
+  "formato": "decisiones-registro/2",
+  "fuentes": [
+    "atlas",
+    "bloatynosy",
+    "debloat-windows-10",
+    "optimizer",
+    "privacy-sexy",
+    "revi-playbook",
+    "sophia",
+    "thisiswin11",
+    "tiny11builder",
+    "win11debloat",
+    "windows10debloater",
+    "winutil",
+    "xd-antispy"
+  ],
+  "grupos_cerrados": [
+    "Copilot, Recall e IA",
+    "Widgets",
+    "Sugerencias y publicidad",
+    "Búsqueda",
+    "Barra de juegos y grabación"
+  ],
+  "incluir": [
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Remarks: mouse acceleration level",
+          "referencia": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-mouse_event",
+          "respalda": "relacionado",
+          "version": "0bbc807636f66bcedbaa95e8d0b17a0152e6ef70"
+        }
+      ],
+      "nombre": "MouseSpeed",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Control Panel\\Mouse",
+      "textos": {
+        "descripcion": "Mover el mouse rápido deja de llevar el puntero más lejos que moverlo despacio. Al principio el puntero puede parecer más lento.",
+        "titulo": "Desactivar la aceleración del mouse"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "0"
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "codigo_proyecto",
+          "nivel": "inferido",
+          "referencia": "win11debloat:Config/Features.json:972"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "System.IsPinnedToNameSpaceTree",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+      "textos": {
+        "descripcion": "La lista de la izquierda del Explorador queda sin Galería, la vista que junta tus imágenes por fecha. La carpeta Imágenes sigue en su lugar.",
+        "titulo": "Ocultar Galería del panel del Explorador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "codigo_proyecto",
+          "nivel": "inferido",
+          "referencia": "win11debloat:Config/Features.json:963"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "System.IsPinnedToNameSpaceTree",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+      "textos": {
+        "descripcion": "Saca la entrada Inicio del panel izquierdo del Explorador de archivos. No borra ningún archivo ni cambia el menú Inicio.",
+        "titulo": "Ocultar Inicio del panel del Explorador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Gaming: UseNexusForGameBarEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "cambio",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "UseNexusForGameBarEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\GameBar",
+      "textos": {
+        "descripcion": "El botón central del control de Xbox deja de abrir la barra de juegos. Podés seguir abriéndola con Windows + G.",
+        "riesgo": "Si jugás solo con el control, perdés el acceso directo a la barra de juegos.",
+        "titulo": "No abrir la barra de juegos con el control"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.21 Inking & Typing: RestrictImplicitInkCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "RestrictImplicitInkCollection",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\InputPersonalization",
+      "textos": {
+        "descripcion": "Windows deja de recolectar lo que escribís con lápiz o con el dedo para adaptar el reconocimiento a tu letra.",
+        "riesgo": "El reconocimiento de escritura a mano ya no se adapta a tu letra y puede acertar menos.",
+        "titulo": "No aprender de lo que escribís a mano"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.21 Inking & Typing: RestrictImplicitTextCollection",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "RestrictImplicitTextCollection",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\InputPersonalization",
+      "textos": {
+        "descripcion": "Windows deja de recolectar el texto que escribís para armar un diccionario personal y mejorar las sugerencias.",
+        "riesgo": "Las sugerencias de palabras y la corrección ya no se adaptan a tu vocabulario.",
+        "titulo": "No aprender de lo que escribís con el teclado"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "HarvestContacts",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+      "textos": {
+        "descripcion": "Apaga el ajuste que deja a Windows tomar datos de tus contactos al personalizar la escritura. Microsoft no documenta este ajuste.",
+        "riesgo": "Las sugerencias al escribir pueden dejar de conocer los nombres de tus contactos.",
+        "titulo": "No usar tus contactos para las sugerencias de escritura"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.16 Feedback & diagnostics: NumberOfSIUFInPeriod",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "NumberOfSIUFInPeriod",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Siuf\\Rules",
+      "textos": {
+        "descripcion": "Es una de las dos partes de la opción «Nunca» para los comentarios de Windows. La otra es el tiempo entre pedidos, y Microsoft indica poner las dos en cero. No cambia qué datos de diagnóstico se envían.",
+        "titulo": "Poner en cero la cantidad de pedidos de opinión"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.16 Feedback & diagnostics: PeriodInNanoSeconds",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "PeriodInNanoSeconds",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Siuf\\Rules",
+      "textos": {
+        "descripcion": "Es la otra parte de la opción «Nunca» para los comentarios de Windows, junto con la cantidad de pedidos. Sola no alcanza. No cambia qué datos de diagnóstico se envían.",
+        "titulo": "Poner en cero el tiempo entre pedidos de opinión"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.6 Speech: HasAccepted",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "HasAccepted",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+      "textos": {
+        "descripcion": "Tu voz deja de enviarse a los servicios de reconocimiento de voz de Microsoft.",
+        "riesgo": "Deja de funcionar el dictado por voz que depende de internet, y también las aplicaciones que usan ese servicio.",
+        "titulo": "Desactivar el reconocimiento de voz en línea"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.1 General: Enabled (la página lo documenta en HKLM)",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "relacionado",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+      "textos": {
+        "descripcion": "Impide que las aplicaciones usen tu identificador de publicidad para mostrarte anuncios según lo que hacés en ellas. Vas a seguir viendo anuncios, pero menos personalizados.",
+        "titulo": "Desactivar el identificador de publicidad"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "GlobalFolderOptionsVista: hidden",
+          "referencia": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gppref/a6ca3a17-1971-4b22-bf3b-e1a5d5c50fca",
+          "respalda": "relacionado",
+          "version": "817392bbb417d3771ef4fdfbbc11e4226d76470f"
+        }
+      ],
+      "nombre": "Hidden",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "El Explorador muestra los archivos y carpetas marcados como ocultos. Los archivos protegidos del sistema siguen sin verse.",
+        "titulo": "Mostrar los archivos ocultos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "GlobalFolderOptionsVista: hideFileExt",
+          "referencia": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gppref/a6ca3a17-1971-4b22-bf3b-e1a5d5c50fca",
+          "respalda": "relacionado",
+          "version": "817392bbb417d3771ef4fdfbbc11e4226d76470f"
+        }
+      ],
+      "nombre": "HideFileExt",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "advertencia": "Al cambiarle el nombre a un archivo, cuidá de no borrar la extensión: sin ella, Windows no sabe con qué abrirlo.",
+        "descripcion": "El Explorador muestra la extensión de todos los archivos, como .pdf o .exe. Ayuda a reconocer un programa que se hace pasar por documento.",
+        "titulo": "Mostrar las extensiones de los archivos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "LaunchTo",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Las ventanas nuevas del Explorador arrancan en Este equipo, con tus discos y carpetas, en lugar de la página de inicio.",
+        "titulo": "Abrir el Explorador en Este equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Taskbar: SystemSettings_DesktopTaskbar_TaskView",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "relacionado",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "ShowTaskViewButton",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "La barra deja de mostrar ese botón. Podés seguir abriendo la vista de tareas con Windows + Tab.",
+        "titulo": "Ocultar el botón Vista de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "documentacion_microsoft",
+          "nivel": "inferido",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Start: Start_IrisRecommendations",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "cambio",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "Start_IrisRecommendations",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "El menú Inicio deja de recomendarte consejos, accesos directos y aplicaciones nuevas. Los archivos recientes tienen su propia opción y no cambian.",
+        "titulo": "Quitar las sugerencias del menú Inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "18.1 General: Start_TrackProgs",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "Start_TrackProgs",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Windows deja de anotar qué aplicaciones abrís para ordenar el menú Inicio y los resultados de búsqueda.",
+        "riesgo": "El menú Inicio deja de mostrar las aplicaciones más usadas y la búsqueda ya no prioriza las que abrís seguido.",
+        "titulo": "No registrar qué aplicaciones abrís"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "documentacion_microsoft",
+          "nivel": "inferido",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Taskbar: SystemSettings_DesktopTaskbar_Al",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "relacionado",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "TaskbarAl",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Mueve el botón Inicio y los iconos de la barra de tareas del centro a la izquierda.",
+        "titulo": "Alinear a la izquierda los iconos de la barra de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "documentacion_microsoft",
+          "nivel": "verificado",
+          "referencia": "https://support.microsoft.com/en-us/servicing/os/windows-11/2023/10/october-31-2023-kb5031455-os-builds-22621-2506-and-22631-2506-preview"
+        },
+        "rangos": [
+          {
+            "maximo": 22621,
+            "minimo": 22621,
+            "ubr_minimo": 2506
+          },
+          {
+            "minimo": 22631,
+            "ubr_minimo": 2506
+          }
+        ]
+      },
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Taskbar: End Task",
+          "referencia": "https://learn.microsoft.com/en-us/windows/advanced-settings/",
+          "respalda": "relacionado",
+          "version": "4ff44c4153f1d2780adff499a65f4302ceb2d064"
+        }
+      ],
+      "nombre": "TaskbarEndTask",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+      "textos": {
+        "advertencia": "Finalizar tarea cierra la aplicación en el momento: lo que no guardaste se pierde.",
+        "descripcion": "Suma la opción Finalizar tarea al menú que aparece al hacer clic derecho sobre el icono de una aplicación abierta.",
+        "titulo": "Agregar Finalizar tarea a la barra de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "policy_csp",
+          "identificador": "Experience/AllowTailoredExperiencesWithDiagnosticData",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "TailoredExperiencesWithDiagnosticDataEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+      "textos": {
+        "descripcion": "Windows deja de usar los datos de diagnóstico de tu equipo para elegir qué sugerencias, consejos y ofertas mostrarte. Pueden seguir apareciendo, pero más genéricos.",
+        "titulo": "Desactivar las experiencias personalizadas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ToastEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+      "textos": {
+        "descripcion": "Windows deja de mostrar los avisos emergentes que mandan las aplicaciones y otros remitentes.",
+        "riesgo": "Te podés perder avisos importantes, como recordatorios del calendario, mensajes o alertas de seguridad.",
+        "titulo": "Desactivar los avisos de las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/ConfigureSearchOnTaskbarMode",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "SearchboxTaskbarMode",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "textos": {
+        "descripcion": "La barra deja de mostrar el cuadro o el icono para buscar. Podés seguir buscando si abrís Inicio y empezás a escribir.",
+        "titulo": "Ocultar la búsqueda de la barra de tareas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/ConfigureSearchOnTaskbarMode",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "SearchboxTaskbarMode",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "textos": {
+        "descripcion": "La barra de tareas muestra un icono en lugar del cuadro para buscar, así ocupa menos lugar.",
+        "titulo": "Mostrar la búsqueda solo como icono"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - colors: AppsUseLightTheme",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "relacionado",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "AppsUseLightTheme",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "textos": {
+        "descripcion": "Las aplicaciones que respetan el tema de Windows pasan a colores oscuros.",
+        "titulo": "Usar el modo oscuro en las aplicaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - colors: EnableTransparency",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "cambio",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "EnableTransparency",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "textos": {
+        "descripcion": "Las ventanas, el menú Inicio y la barra de tareas usan fondos sólidos en lugar de translúcidos.",
+        "titulo": "Desactivar las transparencias"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Personalization - colors: SystemUsesLightTheme",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+          "respalda": "relacionado",
+          "version": "e14be81aad7c30478ca472c39ac58a6454f7f4db"
+        }
+      ],
+      "nombre": "SystemUsesLightTheme",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "textos": {
+        "descripcion": "La barra de tareas, el menú Inicio y otras partes de Windows pasan a colores oscuros. El de las aplicaciones es un ajuste aparte.",
+        "titulo": "Usar el modo oscuro en Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableClickToDo",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/DisableClickToDo",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableClickToDo",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "textos": {
+        "descripcion": "Windows no analiza el contenido de la pantalla para ofrecerte acciones y esconde los accesos a esa función. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar Click to Do"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableCocreator",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/DisableCocreator",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableCocreator",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+      "textos": {
+        "descripcion": "Paint deja de ofrecer Cocreator, que crea imágenes a partir de tu dibujo y de un texto. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar Cocreator en Paint"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableImageCreator",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/DisableImageCreator",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableImageCreator",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+      "textos": {
+        "descripcion": "Paint deja de ofrecer la creación de imágenes a partir de un texto. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar el Creador de imágenes de Paint"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableGenerativeFill",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/DisableGenerativeFill",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableGenerativeFill",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+      "textos": {
+        "descripcion": "Paint deja de ofrecer el agregado de objetos inventados por IA dentro de una imagen. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar el relleno generativo de Paint"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableGenerativeErase",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+      "textos": {
+        "descripcion": "Paint deja de ofrecer el borrado de objetos con fondo inventado por IA. Sin documentación de Microsoft. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar el borrado generativo de Paint"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "DisableRemoveBackground",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+      "textos": {
+        "descripcion": "Paint deja de ofrecer el recorte automático de la figura principal. Sin documentación de Microsoft. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar Quitar fondo en Paint"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "policy_csp",
+          "nivel": "verificado",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowNewsAndInterests",
+          "referencia": "NewsAndInterests.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "NewsAndInterests/AllowNewsAndInterests",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "AllowNewsAndInterests",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Dsh",
+      "textos": {
+        "descripcion": "Apaga la función de widgets entera, también lo que muestra en la barra de tareas. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar los widgets"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "NewsAndInterests.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWidgetsBoard",
+          "referencia": "NewsAndInterests.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "NewsAndInterests/DisableWidgetsBoard",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableWidgetsBoard",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Dsh",
+      "textos": {
+        "descripcion": "No se puede abrir el tablero de widgets y su botón no aparece en la barra de tareas. Vale para todas las cuentas del equipo.",
+        "titulo": "Desactivar el tablero de widgets"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "NewsAndInterests.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableWidgetsOnLockScreen",
+          "referencia": "NewsAndInterests.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "NewsAndInterests/DisableWidgetsOnLockScreen",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisableWidgetsOnLockScreen",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Dsh",
+      "textos": {
+        "descripcion": "La pantalla de bloqueo no muestra tarjetas como el clima o las noticias. Vale para todas las cuentas del equipo.",
+        "titulo": "Quitar los widgets de la pantalla de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SilentInstalledAppsEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Windows deja de agregar por su cuenta aplicaciones promocionadas.",
+        "titulo": "No instalar aplicaciones sugeridas sin avisar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "PreInstalledAppsEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Windows no agrega a tu cuenta las aplicaciones promocionadas que trae previstas.",
+        "titulo": "No agregar las aplicaciones promocionadas de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "OemPreInstalledAppsEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Windows no agrega a tu cuenta las aplicaciones promocionadas que eligió el fabricante del equipo.",
+        "titulo": "No agregar las aplicaciones promocionadas del fabricante"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SubscribedContent-338393Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Apaga uno de los tres avisos con contenido sugerido dentro de Configuración.",
+        "titulo": "Quitar las sugerencias de Configuración (1 de 3)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SubscribedContent-353694Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Apaga uno de los tres avisos con contenido sugerido dentro de Configuración.",
+        "titulo": "Quitar las sugerencias de Configuración (2 de 3)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SubscribedContent-353696Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Apaga uno de los tres avisos con contenido sugerido dentro de Configuración.",
+        "titulo": "Quitar las sugerencias de Configuración (3 de 3)"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SubscribedContent-310093Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Al iniciar sesión después de una actualización no aparece la presentación de novedades.",
+        "titulo": "No mostrar las novedades después de actualizar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SubscribedContent-338389Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Windows no muestra avisos con consejos y sugerencias mientras lo usás.",
+        "titulo": "Quitar los consejos de Windows"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SoftLandingEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "Windows no muestra globos que presentan funciones mientras lo usás.",
+        "titulo": "Quitar las ayudas emergentes sobre funciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ScoobeSystemSettingEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+      "textos": {
+        "descripcion": "Windows no repite la pantalla que propone completar la configuración con sus servicios.",
+        "titulo": "No pedir que termines de configurar el equipo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "RotatingLockScreenOverlayEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "La imagen de la pantalla de bloqueo no lleva datos ni enlaces encima.",
+        "titulo": "Quitar los textos sobre la imagen de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "SubscribedContent-338387Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "textos": {
+        "descripcion": "La pantalla de bloqueo no muestra trucos ni datos curiosos.",
+        "titulo": "Quitar los consejos de la pantalla de bloqueo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ShowSyncProviderNotifications",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "El Explorador de archivos no muestra avisos de OneDrive ni de otros servicios de sincronización.",
+        "riesgo": "También podés dejar de ver avisos útiles sobre el estado de la sincronización.",
+        "titulo": "Quitar los avisos de servicios en la nube del Explorador"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Start_AccountNotifications",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "El menú Inicio no muestra avisos relacionados con tu cuenta de Microsoft.",
+        "riesgo": "Podés dejar de ver ahí un aviso importante sobre tu cuenta.",
+        "titulo": "Quitar los avisos de cuenta del menú Inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested",
+      "textos": {
+        "descripcion": "No aparecen las notificaciones que Windows usa para recomendarte funciones o servicios.",
+        "titulo": "Desactivar las notificaciones sugeridas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableThirdPartySuggestions",
+          "referencia": "CloudContent.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Experience/AllowThirdPartySuggestionsInWindowsSpotlight",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableThirdPartySuggestions",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+      "textos": {
+        "descripcion": "La pantalla de bloqueo, los consejos y demás lugares dejan de promocionar aplicaciones y contenido de terceros.",
+        "titulo": "No sugerir contenido de otras empresas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "policy_csp",
+          "nivel": "verificado",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"
+        },
+        "rangos": [
+          {
+            "minimo": 22621,
+            "ubr_minimo": 1928
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "HideRecommendedPersonalizedSites",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Start/HideRecommendedPersonalizedSites",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "HideRecommendedPersonalizedSites",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "La sección Recomendado del menú Inicio no incluye páginas web elegidas para vos. Vale para todas las cuentas del equipo.",
+        "titulo": "Quitar los sitios web recomendados de Inicio"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "BingSearchEnabled",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "textos": {
+        "descripcion": "La búsqueda de Windows deja de traer resultados web. Sin documentación de Microsoft.",
+        "titulo": "Quitar los resultados de Bing de la búsqueda"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableSearchBoxSuggestions",
+          "referencia": "WindowsExplorer.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "DisableSearchBoxSuggestions",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "El Explorador de archivos no guarda tus búsquedas ni las propone mientras escribís.",
+        "riesgo": "Perdés la lista de búsquedas recientes del Explorador.",
+        "titulo": "Desactivar las sugerencias del cuadro de búsqueda"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowCloudSearch",
+          "referencia": "Search.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/AllowCloudSearch",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "AllowCloudSearch",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+      "textos": {
+        "descripcion": "La búsqueda de Windows no consulta OneDrive, SharePoint ni otros servicios en la nube. Vale para todas las cuentas del equipo.",
+        "riesgo": "Si encontrabas archivos de OneDrive que no están bajados, vas a tener que buscarlos en OneDrive.",
+        "titulo": "No buscar en la nube"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowSearchToUseLocation",
+          "referencia": "Search.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/AllowSearchToUseLocation",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "AllowSearchToUseLocation",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+      "textos": {
+        "descripcion": "La búsqueda de Windows no puede consultar dónde estás. Vale para todas las cuentas del equipo.",
+        "titulo": "No usar la ubicación en la búsqueda"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowSearchHighlights",
+          "referencia": "Search.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/AllowSearchHighlights",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "EnableDynamicContentInWSB",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+      "textos": {
+        "descripcion": "El cuadro y la ventana de búsqueda no muestran ilustraciones, efemérides ni temas del día. Vale para todas las cuentas del equipo.",
+        "titulo": "Quitar los destacados de la búsqueda"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PreventIndexOnBattery",
+          "referencia": "Search.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "PreventIndexOnBattery",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+      "textos": {
+        "descripcion": "El servicio que cataloga tus archivos para buscarlos se detiene mientras el equipo usa la batería. Vale para todas las cuentas del equipo.",
+        "riesgo": "Con batería, los archivos nuevos pueden tardar en aparecer en las búsquedas.",
+        "titulo": "Pausar la indización con batería"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "RespectPowerModes",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
+      "textos": {
+        "descripcion": "El servicio que cataloga tus archivos tiene en cuenta el modo de energía elegido. Sin documentación de Microsoft. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los archivos nuevos pueden tardar más en aparecer en las búsquedas.",
+        "titulo": "Ajustar la indización al modo de energía"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "PreventRemoteQueries",
+          "referencia": "Search.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Search/PreventRemoteQueries",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "PreventRemoteQueries",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Windows Search",
+      "textos": {
+        "descripcion": "Los demás equipos de la red no pueden usar el índice de este para buscar en lo que compartís. Vale para todas las cuentas del equipo.",
+        "riesgo": "Buscar desde otro equipo en tus carpetas compartidas va a ser más lento.",
+        "titulo": "Impedir las consultas remotas al índice"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AppCaptureEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+      "textos": {
+        "descripcion": "La barra de juegos no graba lo que pasa en la pantalla.",
+        "riesgo": "No vas a poder grabar clips con Windows hasta volver a activarlo.",
+        "titulo": "Desactivar las capturas de la barra de juegos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "GameDVR_Enabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "System\\GameConfigStore",
+      "textos": {
+        "descripcion": "Windows no prepara la grabación cuando detecta un juego.",
+        "riesgo": "No vas a poder grabar clips con Windows hasta volver a activarlo.",
+        "titulo": "Desactivar la grabación de juegos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowGameDVR",
+          "referencia": "GameDVR.admx",
+          "respalda": "cambio",
+          "version": "0.9"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ApplicationManagement/AllowGameDVR",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationmanagement",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "AllowGameDVR",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\GameDVR",
+      "textos": {
+        "descripcion": "Windows no permite grabar ni transmitir partidas con sus funciones propias. Vale para todas las cuentas del equipo.",
+        "riesgo": "La barra de juegos pierde la grabación. Los programas de otras empresas no cambian.",
+        "titulo": "Bloquear la grabación y transmisión de juegos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ShowStartupPanel",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\GameBar",
+      "textos": {
+        "descripcion": "Al empezar un juego no aparece el aviso de la barra de juegos.",
+        "titulo": "Quitar el aviso inicial de la barra de juegos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "Gaming: AutoGameModeEnabled",
+          "referencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "respalda": "cambio",
+          "version": "5773fe414b8395712b0b419fb93add3954bd6b18"
+        }
+      ],
+      "nombre": "AutoGameModeEnabled",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\GameBar",
+      "textos": {
+        "descripcion": "Mientras jugás, Windows reduce la actividad de fondo para favorecer al juego.",
+        "titulo": "Activar el Modo de juego"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    }
+  ],
+  "tipo": "registro"
+}

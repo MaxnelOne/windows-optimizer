@@ -37,7 +37,10 @@ revertible; un intento `fallido` tampoco impide otro. `error.mensaje` dice que f
 - siempre, si existen la clave y el valor, y el número de tipo;
 - los datos, en la forma que da la vía para ese tipo. Lo que la vía no muestra, como los bytes después del cero final
   de un texto, no cuenta como diferencia: la relectura propia sigue comparando los bytes exactos (ADR 0004);
-- si la vía no da los datos de ese tipo, alcanzan la existencia y el tipo;
+- si la vía no da los datos de ese tipo, alcanzan la existencia y el tipo. Con WMI (`StdRegProv`) pasa en cuatro casos:
+  `REG_NONE`; un tipo que no está en la lista del contrato; un `REG_EXPAND_SZ` que tiene `%`, porque WMI lo da expandido;
+  y un número o un `REG_MULTI_SZ` cuyos bytes no tienen la forma de su tipo. La lista es cerrada: en todo otro caso se
+  comparan los datos;
 - un error de la vía no es "no existe": es "no se pudo comparar".
 
 ## Alternativas

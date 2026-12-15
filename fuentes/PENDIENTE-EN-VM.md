@@ -1,6 +1,6 @@
 # Pendiente de probar en Windows real (T-009)
 
-Nada de esto está probado: en la PC del usuario solo se lee (P-14). Los 26 átomos de T-006 se validaron contra el contrato y
+Nada de esto está probado: en la PC del usuario solo se lee (P-14). Los átomos del catálogo se validaron contra el contrato y
 con registros simulados. Falta ver **qué hace Windows**. Todo se prueba en la máquina virtual.
 
 ## Para cada átomo
@@ -12,7 +12,7 @@ con registros simulados. Falta ver **qué hace Windows**. Todo se prueba en la m
 4. Revertir: el registro vuelve igual (diff vacío) y el efecto desaparece.
 5. Repetir los pasos 2 y 4 habiendo elevado con otra cuenta: cambia la persona que abrió el programa, no la que elevó.
 
-Con lo que salga se corrigen `requiere`, textos y requisitos en `decisiones/registro-hkcu.json`, con evidencia `laboratorio`.
+Con lo que salga se corrigen `requiere`, textos y requisitos en `decisiones/registro.json`, con evidencia `laboratorio`.
 
 ## Lista
 
@@ -45,9 +45,60 @@ Con lo que salga se corrigen `requiere`, textos y requisitos en `decisiones/regi
 | `reg-1d9068da230966b9` | Desactivar las transparencias | reiniciar_explorer | Barra de tareas e Inicio con fondo sólido | ¿Hace falta reiniciar el Explorador, o cambia solo? |
 | `reg-85dc7e1b8cc9d506` | Usar el modo oscuro en Windows | reiniciar_explorer | La barra de tareas e Inicio se ven oscuros | Lo mismo: confirmar que 0 es oscuro. ¿Hace falta reiniciar el Explorador, o cambia solo? |
 
+## Tanda 1 de T-011
+
+En todos hay que ver que lo que dice el título pase de verdad y que `requiere` alcance. Primero los que Microsoft no
+documenta: si alguno no hace nada en Windows 11, se saca. Dudas propias:
+- `DisableSearchBoxSuggestions`: Microsoft lo documenta para el Explorador. ¿Saca también los resultados web de Inicio?
+- `BingSearchEnabled`: ¿sigue teniendo efecto en la compilación 26300?
+- `DisableGenerativeErase` y `DisableRemoveBackground`: no están en las plantillas de la 26300. ¿Hacen algo?
+- `AllowGameDVR`: ¿la barra de juegos se abre igual, sin grabar?
+
+| Átomo | Qué hace | Valor | Pide hoy | Cambio exacto en Microsoft |
+|---|---|---|---|---|
+| `reg-e569ec3de4cf7ef4` | Activar el Modo de juego | `AutoGameModeEnabled` | cerrar_sesion | sí |
+| `reg-dcab27f06403901f` | Quitar el aviso inicial de la barra de juegos | `ShowStartupPanel` | cerrar_sesion | no |
+| `reg-f568f62be93da675` | Ajustar la indización al modo de energía | `RespectPowerModes` | reiniciar | no |
+| `reg-11d5a6e00f3cf787` | No agregar las aplicaciones promocionadas del fabricante | `OemPreInstalledAppsEnabled` | cerrar_sesion | no |
+| `reg-9c50ccb3285dd65a` | No agregar las aplicaciones promocionadas de Microsoft | `PreInstalledAppsEnabled` | cerrar_sesion | no |
+| `reg-8ce2083801fd4c95` | Quitar los textos sobre la imagen de bloqueo | `RotatingLockScreenOverlayEnabled` | cerrar_sesion | no |
+| `reg-eecbff5df42cdfc3` | No instalar aplicaciones sugeridas sin avisar | `SilentInstalledAppsEnabled` | cerrar_sesion | no |
+| `reg-bfe89973b77fa1b7` | Quitar las ayudas emergentes sobre funciones | `SoftLandingEnabled` | cerrar_sesion | no |
+| `reg-da157436aecf5673` | No mostrar las novedades después de actualizar | `SubscribedContent-310093Enabled` | cerrar_sesion | no |
+| `reg-3f5d8187529dee1f` | Quitar los consejos de la pantalla de bloqueo | `SubscribedContent-338387Enabled` | cerrar_sesion | no |
+| `reg-f5ef0a260740a48e` | Quitar los consejos de Windows | `SubscribedContent-338389Enabled` | cerrar_sesion | no |
+| `reg-ce5e79c54b9604ea` | Quitar las sugerencias de Configuración (1 de 3) | `SubscribedContent-338393Enabled` | cerrar_sesion | no |
+| `reg-735cf65a32843f26` | Quitar las sugerencias de Configuración (2 de 3) | `SubscribedContent-353694Enabled` | cerrar_sesion | no |
+| `reg-f504bb91336c2ecd` | Quitar las sugerencias de Configuración (3 de 3) | `SubscribedContent-353696Enabled` | cerrar_sesion | no |
+| `reg-e40104c3f6e76cc4` | Quitar los avisos de servicios en la nube del Explorador | `ShowSyncProviderNotifications` | reiniciar_explorer | no |
+| `reg-6f4a47dabef15bca` | Quitar los avisos de cuenta del menú Inicio | `Start_AccountNotifications` | reiniciar_explorer | no |
+| `reg-1b66e1483f00f997` | Desactivar las capturas de la barra de juegos | `AppCaptureEnabled` | cerrar_sesion | no |
+| `reg-83a30c679523f67f` | Desactivar las notificaciones sugeridas | `Enabled` | cerrar_sesion | no |
+| `reg-43c430b78de88531` | Desactivar Cocreator en Paint | `DisableCocreator` | cerrar_sesion | sí |
+| `reg-47672954b2b6f174` | Desactivar el borrado generativo de Paint | `DisableGenerativeErase` | cerrar_sesion | no |
+| `reg-8139a038ce59d497` | Desactivar el relleno generativo de Paint | `DisableGenerativeFill` | cerrar_sesion | sí |
+| `reg-9aea14dce1eff7ba` | Desactivar el Creador de imágenes de Paint | `DisableImageCreator` | cerrar_sesion | sí |
+| `reg-dbcc0fea57730d3e` | Desactivar Quitar fondo en Paint | `DisableRemoveBackground` | cerrar_sesion | no |
+| `reg-00a288ec22c7786e` | Quitar los resultados de Bing de la búsqueda | `BingSearchEnabled` | reiniciar_explorer | no |
+| `reg-79ec36af2a606158` | No pedir que termines de configurar el equipo | `ScoobeSystemSettingEnabled` | cerrar_sesion | no |
+| `reg-937e653bc751f875` | Desactivar los widgets | `AllowNewsAndInterests` | reiniciar_explorer | sí |
+| `reg-a3720f5c1e8fb55c` | Desactivar el tablero de widgets | `DisableWidgetsBoard` | reiniciar_explorer | sí |
+| `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `DisableWidgetsOnLockScreen` | cerrar_sesion | sí |
+| `reg-4e50e2efe3f6a987` | No sugerir contenido de otras empresas | `DisableThirdPartySuggestions` | cerrar_sesion | sí |
+| `reg-cc6a2e746b49a3e4` | Desactivar las sugerencias del cuadro de búsqueda | `DisableSearchBoxSuggestions` | reiniciar_explorer | sí |
+| `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HideRecommendedPersonalizedSites` | reiniciar_explorer | sí |
+| `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `AllowGameDVR` | cerrar_sesion | sí |
+| `reg-5fa0b7dc5a5cbc29` | No buscar en la nube | `AllowCloudSearch` | cerrar_sesion | sí |
+| `reg-095c19f5c479fb2c` | No usar la ubicación en la búsqueda | `AllowSearchToUseLocation` | cerrar_sesion | sí |
+| `reg-5aafa655c83e8d9a` | Quitar los destacados de la búsqueda | `EnableDynamicContentInWSB` | reiniciar_explorer | sí |
+| `reg-5e5e3f4215f696db` | Pausar la indización con batería | `PreventIndexOnBattery` | reiniciar | sí |
+| `reg-43820ae7fe04bca8` | Impedir las consultas remotas al índice | `PreventRemoteQueries` | reiniciar | sí |
+| `reg-4ef170d5a87eb506` | Desactivar Click to Do | `DisableClickToDo` | cerrar_sesion | sí |
+| `reg-23cd5bc80a0c0065` | Desactivar la grabación de juegos | `GameDVR_Enabled` | cerrar_sesion | no |
+
 ## En conjunto
 
-- Los 25 átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`cerrar_sesion`) y una sola reversión.
+- Todos los átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`reiniciar`) y una sola reversión.
 - Desde un valor de búsqueda distinto de 0 y de 1, aplicar `c808cf36` y, en otra sesión, `751ca6fd`: al revertir solo la primera se pide confirmación.
-- Compatibilidad: 21 átomos no tienen build mínimo con evidencia y ninguno tiene edición ni arquitectura. Donde un valor no tenga
+- Compatibilidad: muchos átomos no tienen build mínimo con evidencia y ninguno tiene edición ni arquitectura. Donde un valor no tenga
   efecto, anotar edición y build: es el dato que falta para ocultarlo.
