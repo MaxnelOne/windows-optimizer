@@ -598,6 +598,121 @@
           "ruta": "Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent"
         }
       ]
+    },
+    {
+      "motivo": "debilita_seguridad",
+      "nota": "Quita la marca de los archivos bajados de internet o deja de pasarlos por el antivirus.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "SaveZoneInformation",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ScanWithAntiVirus",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que otra opción que ya está en el catálogo.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "NoDriveTypeAutoRun",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoWebServices",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoUseStoreOpenWith",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Es de asistentes, botones o tareas de versiones anteriores que Windows 11 no tiene.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "HideSCAMeetNow",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoInternetOpenWith",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoOnlinePrintsWizard",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "NoPublishingWizard",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "HideSCAMeetNow",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoInternetOpenWith",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoOnlinePrintsWizard",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoPublishingWizard",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "HidePeopleBar",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Es lo que Windows ya hace si nadie lo cambia.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "NoDataExecutionPrevention",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer"
+        },
+        {
+          "colmena": "HKCU",
+          "nombre": "UseCompactMode",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+        }
+      ]
+    },
+    {
+      "motivo": "contradictorio",
+      "nota": "Tres fuentes piden el modo personalizado, que solo tiene sentido con otros valores; otras dos, modos distintos.",
+      "valores": [
+        {
+          "colmena": "HKCU",
+          "nombre": "VisualFXSetting",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -622,7 +737,8 @@
     "Sugerencias y publicidad",
     "Búsqueda",
     "Barra de juegos y grabación",
-    "Diagnóstico y telemetría"
+    "Diagnóstico y telemetría",
+    "Explorador de archivos"
   ],
   "incluir": [
     {
@@ -2766,6 +2882,504 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "Autorun",
+          "referencia": "AutoPlay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoDriveTypeAutoRun",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Nada se abre solo al conectar una unidad. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un disco, cámara o memoria deja de abrir su ventana al conectarlo: hay que abrirlo desde el Explorador.",
+        "titulo": "Desactivar la reproducción automática en todas las unidades"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 255
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoAutorun",
+          "referencia": "AutoPlay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "NoAutorun",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Windows ignora los programas que una unidad pide abrir sola. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un disco, cámara o memoria deja de abrir su ventana al conectarlo: hay que abrirlo desde el Explorador.",
+        "titulo": "No ejecutar los archivos autorun"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoAutoplayfornonVolume",
+          "referencia": "AutoPlay.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Autoplay/DisallowAutoplayForNonVolumeDevices",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-autoplay",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoAutoplayfornonVolume",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "Nada se abre solo al conectar una cámara o un teléfono. Vale para todas las cuentas del equipo.",
+        "riesgo": "Un disco, cámara o memoria deja de abrir su ventana al conectarlo: hay que abrirlo desde el Explorador.",
+        "titulo": "Sin reproducción automática en cámaras y teléfonos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ShellPreventWPWDownload_2",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/ShellPreventWPWDownload_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoWebServices",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Dos asistentes viejos, para publicar archivos y encargar fotos, dejan de pedir proveedores por internet. Vale para todas las cuentas del equipo.",
+        "titulo": "No bajar listas de proveedores web"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ShowRecent",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+      "textos": {
+        "descripcion": "El Explorador no lista los últimos archivos que abriste.",
+        "titulo": "No mostrar los archivos recientes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ShowFrequent",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+      "textos": {
+        "descripcion": "El Explorador no lista las carpetas que más usás.",
+        "titulo": "No mostrar las carpetas frecuentes"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "Explorer.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22621
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableGraphRecentItems",
+          "referencia": "Explorer.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "FileExplorer/DisableGraphRecentItems",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-fileexplorer",
+          "respalda": "relacionado",
+          "version": "56b86b10d274254edca2d46a4948c70f53f4014a"
+        }
+      ],
+      "nombre": "DisableGraphRecentItems",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "No consulta a Microsoft por archivos recientes o recomendados de tu cuenta. Vale para todas las cuentas del equipo.",
+        "titulo": "Explorador sin archivos de tu cuenta en la nube"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "EnthusiastMode",
+      "requiere": "nada",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\OperationStatusManager",
+      "textos": {
+        "descripcion": "La ventana de copia se abre con el gráfico de velocidad y el tiempo que falta.",
+        "titulo": "Ver el detalle al copiar archivos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "AutoCheckSelect",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Saca los cuadraditos que aparecen al lado de cada archivo. Seguís eligiendo varios con Ctrl.",
+        "titulo": "Sin casillas para seleccionar"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "ShowDriveLettersFirst",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+      "textos": {
+        "descripcion": "Los discos aparecen solo con su nombre, sin C: ni D:.",
+        "riesgo": "Puede costar distinguir dos discos con el mismo nombre.",
+        "titulo": "Ocultar las letras de las unidades"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "MultipleInvokePromptMinimum",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+      "textos": {
+        "descripcion": "Abrir, Imprimir y otras acciones siguen en el menú hasta con 100 archivos.",
+        "riesgo": "Si abrís muchos archivos juntos sin querer, el equipo puede quedar lento un rato.",
+        "titulo": "Menú completo con más de 15 archivos elegidos"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 100
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoResolveSearch",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_StartMenu/NoResolveSearch",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-startmenu",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoResolveSearch",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Windows no busca en todo el disco el archivo de un acceso directo roto.",
+        "riesgo": "Un acceso directo a un archivo que moviste deja de repararse solo.",
+        "titulo": "No recorrer el disco"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoResolveTrack",
+          "referencia": "StartMenu.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_StartMenu/NoResolveTrack",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-startmenu",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoResolveTrack",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Windows no usa el seguimiento del disco para encontrar un archivo movido.",
+        "riesgo": "Un acceso directo a un archivo que moviste deja de repararse solo.",
+        "titulo": "No usar el rastreo de NTFS"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "LinkResolveIgnoreLinkInfo",
+          "referencia": "WindowsExplorer.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_WindowsExplorer/LinkResolveIgnoreLinkInfo",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-windowsexplorer",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "LinkResolveIgnoreLinkInfo",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Windows no prueba la ruta de donde salió el acceso directo.",
+        "riesgo": "Un acceso directo a un archivo que moviste deja de repararse solo.",
+        "titulo": "No volver a la ubicación original"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ShellNoUseStoreOpenWith_1",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_ICM/ShellNoUseStoreOpenWith_1",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoUseStoreOpenWith",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "Si ningún programa reconoce el archivo, Windows no propone buscar uno en Microsoft Store.",
+        "titulo": "No ofrecer la tienda para abrir un archivo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "NoLowDiskSpaceChecks",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Windows no te avisa cuando un disco está por llenarse.",
+        "riesgo": "Si el disco del sistema se llena sin que lo notes, los programas y las actualizaciones pueden fallar.",
+        "titulo": "Sin aviso de poco espacio en disco"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AppCompatRemoveProgramCompatPropPage",
+          "referencia": "AppCompat.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_AppCompat/AppCompatRemoveProgramCompatPropPage",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "DisablePropPage",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\AppCompat",
+      "textos": {
+        "descripcion": "La saca de las propiedades de los programas. Vale para todas las cuentas del equipo.",
+        "riesgo": "No vas a poder ajustar ahí un programa viejo que no anda bien.",
+        "titulo": "Sin la pestaña Compatibilidad"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [],
+      "nombre": "DisallowShaking",
+      "requiere": "reiniciar_explorer",
+      "riesgo": "bajo",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "textos": {
+        "descripcion": "Mover una ventana de lado a lado ya no esconde el resto.",
+        "titulo": "Que agitar una ventana no minimice las demás"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AllowOnlineTips",
+          "referencia": "ControlPanel.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AllowOnlineTips",
+      "requiere": "cerrar_sesion",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "No baja consejos ni videos de ayuda de Microsoft. Vale para todas las cuentas del equipo.",
+        "riesgo": "Perdés las ayudas que Configuración muestra al costado.",
+        "titulo": "Configuración sin ayuda por internet"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKCU",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "NoBalloonFeatureAdvertisements",
+          "referencia": "Taskbar.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "ADMX_Taskbar/NoBalloonFeatureAdvertisements",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "NoBalloonFeatureAdvertisements",
+      "requiere": "cerrar_sesion",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+      "textos": {
+        "descripcion": "Windows no muestra los avisos marcados como promoción de una función.",
+        "titulo": "Sin globos que presentan funciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [],
+      "nombre": "SettingsPageVisibility",
+      "requiere": "nada",
+      "riesgo": "medio",
+      "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "textos": {
+        "descripcion": "Al abrir Configuración no aparece la portada con recomendaciones. Vale para todas las cuentas del equipo.",
+        "riesgo": "También perdés los accesos rápidos de esa portada. Si tu equipo ya oculta otras páginas con este ajuste, vuelven a verse.",
+        "titulo": "Configuración sin la página Inicio"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "hide:home"
     }
   ],
   "tipo": "registro"
