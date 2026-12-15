@@ -35,7 +35,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 
 | Id | Tarea | Dueño | Depende de | Estado |
 |---|---|---|---|---|
-| T-011 | Agrupación según RF-17 a RF-19 y extracción de registro (HKCU, HKLM y directivas) de las 14 fuentes para Windows 11 Pro x64 | A | T-008c (regla) | en curso: 2 de 4 tandas (`f902393`), 373 de 598 candidatos decididos (P-31, P-32) |
+| T-011 | Agrupación según RF-17 a RF-19 y extracción de registro (HKCU, HKLM y directivas) de las 14 fuentes para Windows 11 Pro x64 | A | T-008c (regla) | en revisión: 598 de 598 candidatos decididos (`742777d` y ajustes finales; P-31 a P-33) |
 | T-015 | Consola desplegable (RF-17), grupos por característica (RF-18) e interruptor "Opciones avanzadas" (RF-19) | B | T-008c | en revisión (`1f08611`) |
 | T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | en curso |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | pendiente |
@@ -93,6 +93,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-30 | Lo irreversible se muestra solo con "Opciones avanzadas" activado (RF-19). Es el nombre del interruptor de P-10; no vuelve la categoría que eliminó P-18. | 2026-12-15 |
 | P-31 | **Nunca se debilita la seguridad de Windows**, aunque lo hagan todas las fuentes. El propósito es optimizarla: sí entra quitar o apagar componentes obsoletos o con fallas conocidas. | 2026-12-15 |
 | P-32 | Entran los cambios que están en dos o más fuentes, y los de una sola fuente si Microsoft documenta el cambio exacto. El resto se anota para después de la 1.0.0 (P-24). | 2026-12-15 |
+| P-33 | Precisión de P-31: desactivar una función de protección que solo sirve en equipos portátiles y no aporta en una PC de escritorio (por ejemplo, Encontrar mi dispositivo) no cuenta como debilitar la seguridad. Se publica con una advertencia para quien use una notebook. | 2026-12-15 |
 | P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
 | P-16 | **Los enlaces de registro se respaldan como enlaces y se recrean al revertir** (destino, bytes originales y permisos), así que la opción es reversible. Nunca se sigue el enlace: no se lee ni se borra nada del destino como si fuera propio. Solo si el ensayo en la VM muestra que Windows no deja recrear cierto tipo de enlace, ese caso se trata como irreversible (P-10). Reemplaza la versión anterior, que los daba por irreversibles. | 2026-12-15 |
 | P-17 | **Primero se respalda todo, después se cambia.** Antes de tocar nada: se lee el estado previo de todos los cambios elegidos, se calcula el espacio necesario y se comprueba que alcance con margen para todo el proceso, se escribe el respaldo completo y se relee. Si algo de eso falla, se avisa la causa y no se cambia nada hasta resolverla. | 2026-12-15 |
