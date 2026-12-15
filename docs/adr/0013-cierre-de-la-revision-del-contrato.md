@@ -1,7 +1,7 @@
 # 0013. Cierre de la revisión del contrato v1
 
-Estado: aceptado (T-004). El contrato 1.0.0 queda **candidato a congelar**: lo confirma la orquestadora
-después de que R revise.
+Estado: aceptado (T-004). El contrato 1.0.0 quedó **congelado** el 2026-12-15: R lo aprobó en la
+comprobación final (`docs/revisiones/T-004.md`) y el usuario dio su OK.
 
 ## Contexto
 R revisó el contrato como consumidor (`docs/revisiones/T-003.md`): 28 hallazgos, 9 bloqueantes, y 7
@@ -118,4 +118,4 @@ Nada de esto está probado: en la PC del usuario solo se lee (P-14).
 
 ## Consecuencias
 - Quien abra la rebanada de un tipo empieza por las filas diferidas de esta tabla.
-- Si R encuentra algo más, se corrige dentro de 1.0.0 mientras siga candidato, y se agrega acá.
+- Desde el congelado, todo cambio sigue el ADR 0008: MAYOR, MENOR o PARCHE.

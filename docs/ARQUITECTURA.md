@@ -178,7 +178,7 @@ nunca se commitean).
 - [0013](adr/0013-cierre-de-la-revision-del-contrato.md) Cierre de la revisión: destino de H-01 a H-28, S-01 a S-07 y N-01 a N-06
 
 ## Fases de la sesión A
-- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 candidata a congelar
+- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada
   (núcleo y `registro`); los otros 13 tipos y `eliminar_clave`, provisionales (ADR 0008).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado
   exacto, y extractores **por fuente** que emiten átomos de cualquier tipo, con un filtro de salida
