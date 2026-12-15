@@ -125,16 +125,16 @@ el nombre de la clave, sin leer qué hace cada valor.
 | Grupo | Valores | En 2 o más fuentes | Fuentes |
 |---|--:|--:|--:|
 | Microsoft Defender y seguridad de Windows | 155 | 29 | 8 |
-| Explorador de archivos | 141 | 40 | 12 |
+| Explorador de archivos | 138 | 38 | 12 |
 | Sin clasificar | 130 | 39 | 12 |
 | Edge | 111 | 39 | 10 |
 | Windows Update y controladores | 100 | 36 | 10 |
 | Juegos y rendimiento | 97 | 16 | 9 |
 | Diagnóstico y telemetría | 64 | 32 | 13 |
-| Sincronización y cuenta | 58 | 25 | 9 |
+| Sincronización y cuenta | 60 | 27 | 9 |
 | Sugerencias y publicidad | 58 | 32 | 13 |
-| Permisos de las aplicaciones | 51 | 19 | 9 |
-| Menú Inicio | 50 | 19 | 11 |
+| Permisos de las aplicaciones | 53 | 20 | 9 |
+| Menú Inicio | 50 | 18 | 11 |
 | Búsqueda | 40 | 20 | 13 |
 | Voz y escritura | 37 | 15 | 10 |
 | Mouse y teclado | 36 | 5 | 9 |
@@ -145,7 +145,7 @@ el nombre de la clave, sin leer qué hace cada valor.
 | Accesibilidad | 24 | 5 | 9 |
 | Escritorio y ventanas | 24 | 15 | 10 |
 | Notificaciones | 24 | 9 | 13 |
-| Barra de tareas | 23 | 9 | 10 |
+| Barra de tareas | 22 | 9 | 10 |
 | Barra de juegos y grabación | 20 | 12 | 11 |
 | Energía | 19 | 2 | 9 |
 | Ubicación y sensores | 13 | 5 | 9 |
