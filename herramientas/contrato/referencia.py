@@ -152,12 +152,14 @@ def confirma_otro(accion, o, reg):
 
 def comprobar_vista(atomos, reg, windows, sid, simulacion=False):
     """Al abrir (ADR 0016): qué hacer, y los átomos cuya lectura propia difiere de la de otro proceso o no se
-    pudo comparar. windows: el registro que ve el otro proceso."""
+    pudo comparar. windows: el registro que ve el otro proceso. Lo que el motor no puede leer no cuenta."""
     difieren, sin_comparar = [], []
     for n, a in atomos.items():
         o = resolver(a, sid)
         propia, otra = capturar(a['accion'], o, reg), capturar(a['accion'], o, windows)
-        if propia is None or otra is None:
+        if propia is None:
+            continue
+        if otra is None:
             sin_comparar.append(n)
         elif propia != otra:
             difieren.append(n)

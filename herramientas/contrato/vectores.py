@@ -155,7 +155,7 @@ def _carpeta(c, atomos, doc, esq):
 
 
 def _vista(c, atomos, doc, esq):
-    reg = Registro(c['registro'])
+    reg = Registro(c['registro'], c.get('fallas'))
     otro = Registro(c.get('registro_independiente', c['registro']), c.get('fallas_independiente'))
     return ref.comprobar_vista(atomos, reg, otro, c['usuario_destino'], c.get('simulacion', False)), c['espera']
 

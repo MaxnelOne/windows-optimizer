@@ -12,8 +12,16 @@ sigue cambiado (M2-01 en `docs/revisiones/T-010-parte-2.md`).
 (`StdRegProv`) es cómo lo cumple el motor PowerShell; C# puede usar otra vía.
 
 **Al abrir**, sin simulación, se comparan los objetivos de registro del catálogo, ya resueltos, con la lectura
-independiente. Si alguno difiere o no se puede comparar, no se aplica ni se revierte nada. En simulación, solo se avisa.
-Texto: `ui.bloqueo.registro_privado`.
+independiente. En simulación, solo se avisa.
+
+| Qué pasó al abrir | Alcance | Texto |
+|---|---|---|
+| alguna lectura difiere | no se aplica ni se revierte nada | `ui.bloqueo.lectura_distinta` |
+| la vía independiente no responde o no puede leer un objetivo que el motor sí leyó | no se aplica ni se revierte nada | `ui.bloqueo.lectura_imposible` |
+| el motor no puede leer una clave | solo esa opción queda sin poder aplicarse: su detección es `desconocido` | ninguno general |
+
+El último caso no dice nada sobre la vista del programa: no hay lectura propia para comparar, y bloquear todo por una
+clave con permisos raros dejaría sin uso el resto del catálogo. Si hay de los dos, vale `lectura_distinta`.
 
 **Después de cada escritura o borrado**, al aplicar y al revertir, además de releer se confirma con la lectura
 independiente. Hace falta porque con la copia privada vacía las dos lecturas coinciden hasta la primera escritura.
