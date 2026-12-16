@@ -80,7 +80,7 @@ function New-FilaOpcion($App, [string]$Id, [string]$Padre) {
         $atomos = @(Get-AtomosVisibles $App $App.PorCaracteristica[$Id]); $estado = Get-EstadoCaracteristica $App $App.PorCaracteristica[$Id]
         foreach ($a in $atomos) { if ($App.Deshechos[$a.id]) { $estado = 'deshecha' } }
         $n = Get-Gravedad $App $atomos; $alerta = $script:Alertas[$n]
-        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t "caracteristica.$Id.titulo"); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n }
+        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t 'ui.formato.pregunta' @{ titulo = (Get-Texto $t "caracteristica.$Id.titulo") }); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n }
         if ($alerta) { $f.alerta = Get-Texto $t "ui.alerta.$alerta" }
         $App.Filas[$Id] = $f
     }
@@ -117,6 +117,7 @@ function Get-DetalleOpcion($App, $Fila) {
     foreach ($n in 6..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
     $ya = @{}; foreach ($l in $avisos) { if (-not $ya[$l.t]) { $ya[$l.t] = 1; $l } }
     if (@($atomos | Where-Object { $App.Deshechos[$_.id] }).Count) { New-Linea $App 'ui.opcion.deshecha' @{} 'Yellow' }
+    if ((Get-EstadoCaracteristica $App $App.PorCaracteristica[$Fila.opcion]) -ceq 'aplicado') { New-Linea $App 'ui.opcion.ya_aplicada' @{} 'DarkGray' }
     # RF-09: las directivas que la organización puede pisar
     $adm = $App.Sistema.Entorno.administracion; $pisan = @($atomos | ForEach-Object { $_.efectos.directiva.pisable_por })
     if (($adm.dominio -and $pisan -ccontains 'gpo_dominio') -or ($adm.mdm -and $pisan -ccontains 'mdm')) { New-Linea $App 'ui.opcion.pisable' @{} 'Yellow' }
@@ -143,7 +144,7 @@ function New-VistaPrincipal($App) {
     $v = @{ Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) if ($Fila.nodo) { Switch-Eleccion $App $Eleccion $Fila.nodo.clase $Fila.nodo.id } else { Switch-Eleccion $App $Eleccion 'opcion' $Fila.opcion } }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
-        Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') })
+        Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.no'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') })
             (New-Pie 'ui.pie.detalle' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') }), (New-Pie 'ui.pie.revertir' @{ tecla = (Get-Texto $t 'ui.tecla.revertir') })) }
     $ocultas = @($App.Catalogo.Caracteristicas).Count - $App.Visibles.Count
     if ($ocultas) { $v.Acciones['ui.tecla.ocultas'] = 'ocultas'; $v.Pie += New-Pie 'ui.pie.ocultas' @{ tecla = (Get-Texto $t 'ui.tecla.ocultas'); cantidad = $ocultas } }

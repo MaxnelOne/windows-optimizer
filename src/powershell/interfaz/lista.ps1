@@ -201,8 +201,12 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
     $cuerpo = @(for ($i = $e.Tope; $i -lt $filas.Count -and $i -lt $e.Tope + $queda; $i++) { $filas[$i] })
     if (-not $Vista.Lineas) {
         $marcas = @{}; foreach ($k in 'cursor', 'si', 'no') { $marcas[$k] = Get-Texto $t "ui.marca.$k" }
+        if ($Vista.Arbol) { foreach ($k in 'parte', 'plegado', 'desplegado') { $marcas[$k] = Get-Texto $t "ui.marca.$k" } }
+        # Todas del mismo ancho, para que los títulos queden en columna
+        $mayor = 0; foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k] -and $marcas[$k].Length -gt $mayor) { $mayor = $marcas[$k].Length } }
+        foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k]) { $marcas[$k] = $marcas[$k].PadRight($mayor) } }
         $fijo = $marcas.cursor.Length + $marcas.si.Length + 4
-        if ($Vista.Arbol) { $fijo += 2; foreach ($k in 'parte', 'plegado', 'desplegado') { $marcas[$k] = Get-Texto $t "ui.marca.$k" } }
+        if ($Vista.Arbol) { $fijo += 2 }
         $w = @{ todo = $Ancho; alerta = $lista.alerta; estado = $lista.estado }; $libre = $Ancho - $fijo - $w.estado; if ($w.alerta) { $libre -= $w.alerta + 2 }
         # En una ventana angosta se achica todo, no solo el título
         foreach ($k in 'alerta', 'estado') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - 9)); $w[$k] -= $quita; $libre += $quita }

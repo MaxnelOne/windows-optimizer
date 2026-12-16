@@ -24,13 +24,13 @@ Todo se maneja con teclas sueltas. Abajo de cada pantalla están las que valen a
 |---|---|
 | Arriba, Abajo, RePág, AvPág, Inicio, Fin | mueven el cursor |
 | Derecha, Izquierda | despliega y pliega un grupo; Izquierda sobre una parte vuelve a su grupo |
-| Espacio | marca o desmarca una opción, o un grupo entero (`[-]` es en parte) |
+| Espacio | cambia entre Sí y No una opción, o un grupo entero (`[Parte]`: algunas en Sí). Con No, el programa no toca ese ajuste |
 | V | activa o desactiva las opciones avanzadas, que son las que no se pueden deshacer, si hay. Siempre arrancan desactivadas |
-| A | muestra lo que se va a hacer con lo marcado. Todavía no cambia nada |
+| A | muestra lo que se va a hacer con lo que está en Sí. Todavía no cambia nada |
 | S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman |
 | D | muestra entero el detalle de la opción |
 | R | elige respaldos y cambios para revertir. Enter pasa a la pantalla siguiente |
-| T | marca todo o nada, al revertir |
+| T | pone todo en Sí o todo en No, al revertir |
 | O | muestra las opciones que no se pueden usar acá, si hay |
 | Esc | vuelve. En la lista principal, sale. Mientras trabaja, cancela |
 

@@ -32,7 +32,7 @@ Describe 'Detalle completo de una opción' {
         try {
             foreach ($c in $catalogo.Caracteristicas) {
                 $n++; $r = Get-Renglones $app $c.id; foreach ($x in $r) { if ($x.Length -gt 61) { $mal += "$($c.id) largo" } }
-                $cambia = Get-Junto (Get-Parte $r 'ui.detalle.cambia' 'ui.detalle.revertir'); $de = Get-Junto (Get-Parte $r 'ui.detalle.fuentes'); $exacto = $false; $ms = $false
+                $cambia = Get-Junto (Get-Parte $r 'ui.detalle.cambia' 'ui.detalle.si_no'); $de = Get-Junto (Get-Parte $r 'ui.detalle.fuentes'); $exacto = $false; $ms = $false
                 foreach ($id in $c.atomos) {
                     $a = $catalogo.PorId[$id]; $o = $a.objetivo; $p = Get-Captura $registro $a.accion (Resolve-Objetivo $a $Sid)
                     $ahora = $t['ui.valor.no_existe']; if ($p.valor_existia) { $ahora = "$($p.valor) ($($p.tipo_dato))" }
@@ -81,6 +81,18 @@ Describe 'Detalle completo de una opción' {
     It 'con varios cambios, cada fuente dice a cuáles se refiere, y cuáles no tienen ninguna de Microsoft' {
         $r = (Get-Renglones (New-AppSola { param($a) $a[0].procedencia = @((New-Microsoft 'Uno' 'cambio'), (New-Microsoft 'Dos' 'cambio')); $a[1].procedencia = @((New-Microsoft 'Uno' 'cambio')) } 3) 'sola' 200) -join "`n"
         foreach ($x in 'Uno (cambios: 1, 2)', 'Dos (cambios: 1)', "$($t['ui.fuente.sin_microsoft']) (cambios: 3)", 'Nombre: v1', 'Nombre: v2', 'Nombre: v3') { "$x $($r.Contains($x))" | Should BeExactly "$x True" }
+    }
+    It 'dice qué significa No, en la lista y en el detalle, y no confunde lo ya aplicado con el Sí' {
+        $r = New-RegistroCatalogo; $r.SembrarValor("HKU\$Sid\Software\Prueba", 'v1', 4, '00000000'); $a = New-AppSola { param($a) $a[0].valor = [long]0 } 1 $r
+        $v = New-VistaPrincipal $a; $c = @((Get-Cuadro $a $v (New-Estado) 100 30).Lineas | ForEach-Object { $_.t }) -join "`n"
+        $c | Should Match '> +\[No\] +¿.+\? +ya aplicada'
+        foreach ($k in 'ui.pie.no', 'ui.opcion.ya_aplicada') { "$k $($c.Contains($t[$k]))" | Should BeExactly "$k True" }
+        (Get-Renglones $a 'sola' 200) -ccontains "  $($t['ui.detalle.no'])" | Should Be $true
+        $b = New-AppSola { }; @((Get-Cuadro $b (New-VistaPrincipal $b) (New-Estado @('sola')) 100 30).Lineas | ForEach-Object { $_.t }) -join "`n" | Should Match '> +\[Sí\] +¿.+\? +sin aplicar'
+    }
+    It 'en la lista cada opción es una pregunta; los grupos y la confirmación, no' {
+        foreach ($f in (New-VistaPrincipal $app).Filas) { if ($f.opcion) { $f.titulo[0] | Should Be ([char]0xBF) } elseif ($f.nodo) { $f.titulo.Contains('?') | Should Be $false; foreach ($x in $f.partes) { $x.titulo | Should BeExactly ("¿{0}?" -f $t["caracteristica.$($x.opcion).titulo"]) } } }
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $p = New-PantallaPrueba @('Esc') $t; $a = New-App $catalogo $s (Open-Sesion $s) $p; $a.Eleccion = @((Get-Todo $a).Marcadas); Show-Plan $a; ($p.Salida -join '').Contains('¿') | Should Be $false
     }
     It 'el mismo lugar de un proyecto sale una sola vez, con sus líneas en orden' {
         $f = { param($desde, $hasta) @{ clase_fuente = 'proyecto'; proyecto = 'atlas'; archivo = 'a/b.reg'; linea = @{ desde = [long]$desde; hasta = [long]$hasta } } }

@@ -83,7 +83,7 @@ $r.ocultas = @($catalogo.Atomos | Where-Object { $app.Motivos[$_.id] } | ForEach
 $plan = @((Get-PlanDe $app $todo.Marcadas).orden); $plan2 = @((Get-PlanDe $app $todo.Faltan).orden)
 $principal = 'espera Esc: salir'
 function Get-PasosAplicar($Ids, [int]$Cuantas) {
-    @($principal) + @(ConvertTo-Pasos (Get-Recorrido $app $Ids)) + @("espera ($Cuantas marcada", 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', $principal, 'tecla Esc')
+    @($principal) + @(ConvertTo-Pasos (Get-Recorrido $app $Ids)) + @("espera ($Cuantas en Sí", 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', $principal, 'tecla Esc')
 }
 # El respaldo más nuevo y todos sus cambios ya vienen marcados
 $deshacer = 'letra r', 'espera Elegí qué respaldos', 'tecla Enter', 'espera Elegí qué cambios', 'tecla Enter', 'espera Lo que se va a revertir', 'letra s', 'espera Resultado', 'foto revertido', 'tecla Enter', $principal, 'tecla Esc'

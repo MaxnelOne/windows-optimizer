@@ -120,6 +120,7 @@ function Get-DetalleCompleto($App, $Fila) {
     Get-DetalleOpcion $App $Fila | Where-Object { -not $_.fin }
     $vacia; New-Linea $App 'ui.detalle.cambia' @{} 'Cyan'
     foreach ($a in $atomos) { $n++; Get-DetalleCambio $App $a $n $atomos.Count }
+    $vacia; New-Linea $App 'ui.detalle.si_no' @{} 'Cyan'; New-Linea $App 'ui.detalle.no' @{} '' 2
     $vacia; New-Linea $App 'ui.detalle.revertir' @{} 'Cyan'; Get-DetalleReversion $App $atomos
     $vacia; New-Linea $App 'ui.detalle.fuentes' @{} 'Cyan'; Get-DetalleFuentes $App $atomos
 }

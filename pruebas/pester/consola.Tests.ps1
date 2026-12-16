@@ -232,7 +232,7 @@ Describe 'Grupos' {
     $c = New-CatalogoGrupos; $s = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s.Registro.Sembrar("HKU\$Sid\Software")
     $app = New-App $c $s (Open-Sesion $s) @{}; $v = New-VistaPrincipal $app
     function Invoke-Pasos($Teclas, $Estado = (New-Estado), $A = $app, $De = $v) { foreach ($t in $Teclas) { $Estado = Get-Paso $A $Estado @{ nombre = $t; letra = '' } $De (Get-Lista $De $Estado 80) 10 }; $Estado }
-    function Get-Filas($Estado, $A = $app, $De = $v) { @((Get-Cuadro $A $De $Estado 110 40).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '\[(x|-| )\]' }) }
+    function Get-Filas($Estado, $A = $app, $De = $v) { @((Get-Cuadro $A $De $Estado 110 40).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '\[(Sí|No|Parte)\]' }) }
     It 'empiezan plegados; derecha despliega, izquierda vuelve al grupo y pliega' {
         @(Get-Filas (New-Estado)).Count | Should Be 4
         $e = Invoke-Pasos 'Fin', 'Derecha'; "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 7'
@@ -243,9 +243,9 @@ Describe 'Grupos' {
     }
     It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
         $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
-        $g | Should Match '▼ \[-\] Grupo 2 +riesgo medio +1/3 marcadas, 0 aplicadas'
-        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[x\] Grupo 2 .*2/3 marcadas'
-        @(Get-Filas (New-Estado))[3] | Should Match '► \[ \] Grupo 2 .*0/3 marcadas'
+        $g | Should Match '▼ \[Parte\] Grupo 2 +riesgo medio +1 de 3 en Sí, 0 ya aplicadas'
+        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*2 de 3 en Sí'
+        @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 3 en Sí'
     }
     It 'el grupo entero no elige entre las que se excluyen, y lo avisa con sus nombres' {
         $e = Invoke-Pasos 'Fin', 'Espacio'
@@ -254,7 +254,7 @@ Describe 'Grupos' {
     }
     It 'una opción de un conjunto se ve marcada en los dos lugares y entra una sola vez en el plan' {
         $e = Invoke-Pasos 'Abajo', 'Espacio', 'Derecha'; $f = @(Get-Filas $e)
-        $f[1] | Should Match '\[x\] Conjunto'; $f[2] | Should Match '\[x\] Opción g1.03'; $f[4] | Should Match '\[-\] Grupo 1'; $f[5] | Should Match '\[-\] Grupo 2'
+        $f[1] | Should Match '\[Sí\] +Conjunto'; $f[2] | Should Match '\[Sí\] +¿Opción g1.03\?'; $f[4] | Should Match '\[Parte\] Grupo 1'; $f[5] | Should Match '\[Parte\] Grupo 2'
         @((Get-PlanDe $app $e.Eleccion).orden).Count | Should Be 2
     }
     It 'dice cuántas partes están ocultas, en el tema y en el grupo' {
