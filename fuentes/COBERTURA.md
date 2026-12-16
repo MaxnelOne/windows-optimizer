@@ -43,274 +43,274 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Id | Qué hace | Objetivo | Dato | Fuentes | Microsoft | Riesgo |
 |---|---|---|---|--:|---|---|
-| `reg-a60ad3dffc2c0a3e` | Cerrar sin preguntar lo que traba el apagado | `HKCU\Control Panel\Desktop` → `AutoEndTasks` | REG_SZ `1` | 4 | sin respaldo | medio |
-| `reg-f33accca3911aa2e` | Mover ventanas mostrando solo el borde | `HKCU\Control Panel\Desktop` → `DragFullWindows` | REG_SZ `0` | 2 | sin respaldo | bajo |
-| `reg-d12ac86287033172` | Fondo de pantalla sin perder calidad | `HKCU\Control Panel\Desktop` → `JPEGImportQuality` | REG_DWORD `100` | 3 | sin respaldo | bajo |
-| `reg-deb96f1bedb3ff65` | Que las ventanas no se acomoden solas | `HKCU\Control Panel\Desktop` → `WindowArrangementActive` | REG_SZ `0` | 2 | sin respaldo | bajo |
-| `reg-8b8a9fa58443a1f2` | Sin animación al minimizar | `HKCU\Control Panel\Desktop\WindowMetrics` → `MinAnimate` | REG_SZ `0` | 3 | sin respaldo | bajo |
-| `reg-13b07a88656a8224` | No mostrar tu lista de idiomas a los sitios web | `HKCU\Control Panel\International\User Profile` → `HttpAcceptLanguageOptOut` | REG_DWORD `1` | 7 | cambio | medio |
-| `reg-270ec26e0244887c` | Que Impr Pant copie la pantalla sin abrir Recortes | `HKCU\Control Panel\Keyboard` → `PrintScreenKeyForSnippingEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-a0539871c23b629d` | Desactivar la aceleración del mouse | `HKCU\Control Panel\Mouse` → `MouseSpeed` | REG_SZ `0` | 5 | relacionado | bajo |
-| `reg-163068032a6b75df` | Sacar el cartel de equipo no compatible (1 de 2) | `HKCU\Control Panel\UnsupportedHardwareNotificationCache` → `SV1` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-0d71b5ebf8e7fb9e` | Sacar el cartel de equipo no compatible (2 de 2) | `HKCU\Control Panel\UnsupportedHardwareNotificationCache` → `SV2` | REG_DWORD `0` | 4 | sin respaldo | bajo |
-| `reg-ca0fa49c76e6595c` | Ocultar Galería del panel del Explorador | `HKCU\Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
-| `reg-95f9a7d5504107df` | Ocultar la página Inicio del panel del Explorador | `HKCU\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-a60ad3dffc2c0a3e` | Cerrar los programas trabados al apagar | `HKCU\Control Panel\Desktop` → `AutoEndTasks` | REG_SZ `1` | 4 | sin respaldo | medio |
+| `reg-f33accca3911aa2e` | Mostrar solo el borde al mover una ventana | `HKCU\Control Panel\Desktop` → `DragFullWindows` | REG_SZ `0` | 2 | sin respaldo | bajo |
+| `reg-d12ac86287033172` | Quitar la compresión del fondo de pantalla | `HKCU\Control Panel\Desktop` → `JPEGImportQuality` | REG_DWORD `100` | 3 | sin respaldo | bajo |
+| `reg-deb96f1bedb3ff65` | Desactivar el acople automático de ventanas | `HKCU\Control Panel\Desktop` → `WindowArrangementActive` | REG_SZ `0` | 2 | sin respaldo | bajo |
+| `reg-8b8a9fa58443a1f2` | Quitar la animación al minimizar ventanas | `HKCU\Control Panel\Desktop\WindowMetrics` → `MinAnimate` | REG_SZ `0` | 3 | sin respaldo | bajo |
+| `reg-13b07a88656a8224` | Ocultar tu lista de idiomas a los sitios web | `HKCU\Control Panel\International\User Profile` → `HttpAcceptLanguageOptOut` | REG_DWORD `1` | 7 | cambio | medio |
+| `reg-270ec26e0244887c` | Usar Impr Pant para copiar en vez de abrir Recortes | `HKCU\Control Panel\Keyboard` → `PrintScreenKeyForSnippingEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-a0539871c23b629d` | Quitar la aceleración del mouse | `HKCU\Control Panel\Mouse` → `MouseSpeed` | REG_SZ `0` | 5 | relacionado | bajo |
+| `reg-163068032a6b75df` | Ocultar el cartel de requisitos de Windows 11 (1 de 2) | `HKCU\Control Panel\UnsupportedHardwareNotificationCache` → `SV1` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-0d71b5ebf8e7fb9e` | Ocultar el cartel de requisitos de Windows 11 (2 de 2) | `HKCU\Control Panel\UnsupportedHardwareNotificationCache` → `SV2` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-ca0fa49c76e6595c` | Ocultar Galería en el panel del Explorador | `HKCU\Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-95f9a7d5504107df` | Ocultar la página Inicio en el panel del Explorador | `HKCU\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
 | `reg-e569ec3de4cf7ef4` | Activar el Modo de juego | `HKCU\Software\Microsoft\GameBar` → `AutoGameModeEnabled` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-dcab27f06403901f` | Quitar el aviso inicial de la barra de juegos | `HKCU\Software\Microsoft\GameBar` → `ShowStartupPanel` | REG_DWORD `0` | 4 | sin respaldo | bajo |
-| `reg-529f85c03bff6292` | No abrir la barra de juegos con el control | `HKCU\Software\Microsoft\GameBar` → `UseNexusForGameBarEnabled` | REG_DWORD `0` | 4 | cambio | medio |
-| `reg-0c9fad9f33cb0fdf` | Sin estadísticas de escritura | `HKCU\Software\Microsoft\Input\Settings` → `InsightsEnabled` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-e4b2cf7ae5537601` | No aprender de lo que escribís a mano | `HKCU\Software\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | REG_DWORD `1` | 8 | cambio | medio |
-| `reg-798dbbdf251e8bb1` | No aprender de lo que escribís con el teclado | `HKCU\Software\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | REG_DWORD `1` | 8 | cambio | medio |
-| `reg-76016d80952dcb7f` | No usar tus contactos para las sugerencias de escritura | `HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore` → `HarvestContacts` | REG_DWORD `0` | 9 | sin respaldo | medio |
-| `reg-98c3fb485416f369` | Que Windows no maneje las luces | `HKCU\Software\Microsoft\Lighting` → `AmbientLightingEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-170d3a95c64831c2` | No mandar datos de uso | `HKCU\Software\Microsoft\MediaPlayer\Preferences` → `UsageTracking` | REG_DWORD `0` | 2 | sin respaldo | medio |
-| `reg-61e74fb6f133cbe5` | No bajar el volumen durante una llamada | `HKCU\Software\Microsoft\Multimedia\Audio` → `UserDuckingPreference` | REG_DWORD `3` | 2 | sin respaldo | bajo |
+| `reg-dcab27f06403901f` | Quitar el aviso de la barra de juegos al abrir un juego | `HKCU\Software\Microsoft\GameBar` → `ShowStartupPanel` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-529f85c03bff6292` | Desactivar el botón de Xbox para la barra de juegos | `HKCU\Software\Microsoft\GameBar` → `UseNexusForGameBarEnabled` | REG_DWORD `0` | 4 | cambio | medio |
+| `reg-0c9fad9f33cb0fdf` | Desactivar las estadísticas de escritura | `HKCU\Software\Microsoft\Input\Settings` → `InsightsEnabled` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-e4b2cf7ae5537601` | Desactivar el aprendizaje de lo que escribís a mano | `HKCU\Software\Microsoft\InputPersonalization` → `RestrictImplicitInkCollection` | REG_DWORD `1` | 8 | cambio | medio |
+| `reg-798dbbdf251e8bb1` | Desactivar el aprendizaje de lo que escribís con teclado | `HKCU\Software\Microsoft\InputPersonalization` → `RestrictImplicitTextCollection` | REG_DWORD `1` | 8 | cambio | medio |
+| `reg-76016d80952dcb7f` | Bloquear el uso de tus contactos al sugerir palabras | `HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore` → `HarvestContacts` | REG_DWORD `0` | 9 | sin respaldo | medio |
+| `reg-98c3fb485416f369` | Desactivar la Iluminación dinámica | `HKCU\Software\Microsoft\Lighting` → `AmbientLightingEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-170d3a95c64831c2` | Desactivar el envío de datos de uso del reproductor | `HKCU\Software\Microsoft\MediaPlayer\Preferences` → `UsageTracking` | REG_DWORD `0` | 2 | sin respaldo | medio |
+| `reg-61e74fb6f133cbe5` | Mantener el volumen durante las llamadas | `HKCU\Software\Microsoft\Multimedia\Audio` → `UserDuckingPreference` | REG_DWORD `3` | 2 | sin respaldo | bajo |
 | `reg-fd01e48487036fac` | Quitar el permiso para personalizar la escritura | `HKCU\Software\Microsoft\Personalization\Settings` → `AcceptedPrivacyPolicy` | REG_DWORD `0` | 8 | sin respaldo | bajo |
-| `reg-5af8eee3a21639b0` | Poner en cero la cantidad de pedidos de opinión | `HKCU\Software\Microsoft\Siuf\Rules` → `NumberOfSIUFInPeriod` | REG_DWORD `0` | 9 | cambio | bajo |
-| `reg-2c6a1d0adb473681` | Poner en cero el tiempo entre pedidos de opinión | `HKCU\Software\Microsoft\Siuf\Rules` → `PeriodInNanoSeconds` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-f8ca846fba9f4910` | Desactivar el reconocimiento de voz en línea | `HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` → `HasAccepted` | REG_DWORD `0` | 8 | cambio | medio |
-| `reg-b9d32afd44a2d3cb` | Sin autocorrección | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableAutocorrection` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-93de9b722cde5c2c` | No poner punto con dos espacios | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableDoubleTapSpace` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-4cbc8a96d58bb53a` | No agregar un espacio tras la sugerencia | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnablePredictionSpaceInsertion` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-2070d93bc4f731e0` | Sin marcar los errores de ortografía | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableSpellchecking` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-4c5e1c835e344623` | No proponer palabras | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableTextPrediction` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-68f5525ac2254e67` | Que Windows no cambie tu impresora predeterminada | `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows` → `LegacyDefaultPrinterMode` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-5af8eee3a21639b0` | Limitar a cero la cantidad de pedidos de opinión | `HKCU\Software\Microsoft\Siuf\Rules` → `NumberOfSIUFInPeriod` | REG_DWORD `0` | 9 | cambio | bajo |
+| `reg-2c6a1d0adb473681` | Limitar a cero el tiempo entre pedidos de opinión | `HKCU\Software\Microsoft\Siuf\Rules` → `PeriodInNanoSeconds` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-f8ca846fba9f4910` | Desactivar el reconocimiento de voz por internet | `HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` → `HasAccepted` | REG_DWORD `0` | 8 | cambio | medio |
+| `reg-b9d32afd44a2d3cb` | Desactivar la autocorrección | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableAutocorrection` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-93de9b722cde5c2c` | Desactivar el punto automático con dos espacios | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableDoubleTapSpace` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-4cbc8a96d58bb53a` | Desactivar el espacio automático tras una sugerencia | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnablePredictionSpaceInsertion` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-2070d93bc4f731e0` | Quitar el subrayado de errores de ortografía | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableSpellchecking` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-4c5e1c835e344623` | Desactivar las sugerencias del teclado táctil | `HKCU\Software\Microsoft\TabletTip\1.7` → `EnableTextPrediction` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-68f5525ac2254e67` | Mantener fija la impresora predeterminada | `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows` → `LegacyDefaultPrinterMode` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-7b16d9901565d668` | Desactivar el identificador de publicidad | `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` → `Enabled` | REG_DWORD `0` | 12 | relacionado | bajo |
-| `reg-449a738275c3a6a9` | Aplicaciones de la tienda sin segundo plano | `HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications` → `GlobalUserDisabled` | REG_DWORD `1` | 5 | sin respaldo | medio |
-| `reg-eac9e4d1a58a1e8b` | Que las aplicaciones no vean tus datos de movimiento | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-52dd2d2b6edfb3cc` | Que una aplicación no vea datos de las otras | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-716ad1833b149e67` | Que las aplicaciones no vean tu calendario | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-973780b34610d3e5` | Que las aplicaciones no entren a todos tus archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-fdffca957f2a8d55` | Que las aplicaciones no lean tus mensajes | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-e6879862b9b10ba2` | Que las aplicaciones no entren a Documentos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-e64672df1f89951b` | Que las aplicaciones no sepan dónde estás | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-04d87916a3839d15` | Que las aplicaciones no entren a Imágenes | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-a3d5f68efd6fd78d` | Que las aplicaciones no manejen Bluetooth ni wifi | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-b1777aade38b8879` | Que las aplicaciones no vean los datos de tu cuenta | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-c1e10343db3edf0a` | Que las aplicaciones no vean tus tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-544486e6de5a0d85` | Que las aplicaciones no entren a Videos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
-| `reg-ce574e8d359af375` | No recibir archivos de equipos cercanos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP` → `NearShareChannelUserAuthzPolicy` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-11d5a6e00f3cf787` | No agregar las aplicaciones promocionadas del fabricante | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `OemPreInstalledAppsEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
-| `reg-9c50ccb3285dd65a` | No agregar las aplicaciones promocionadas de Microsoft | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `PreInstalledAppsEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
+| `reg-449a738275c3a6a9` | Bloquear las aplicaciones de la tienda en segundo plano | `HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications` → `GlobalUserDisabled` | REG_DWORD `1` | 5 | sin respaldo | medio |
+| `reg-eac9e4d1a58a1e8b` | Bloquear el acceso de las aplicaciones a tu movimiento | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\activity` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-52dd2d2b6edfb3cc` | Bloquear el acceso de una aplicación a datos de las otras | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-716ad1833b149e67` | Bloquear el acceso de las aplicaciones a tu calendario | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-973780b34610d3e5` | Bloquear el acceso de las aplicaciones a todo el disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\broadFileSystemAccess` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-fdffca957f2a8d55` | Bloquear el acceso de las aplicaciones a tus mensajes | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-e6879862b9b10ba2` | Bloquear el acceso de las aplicaciones a Documentos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\documentsLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-e64672df1f89951b` | Bloquear el acceso de las aplicaciones a tu ubicación | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-04d87916a3839d15` | Bloquear el acceso de las aplicaciones a Imágenes | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\picturesLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-a3d5f68efd6fd78d` | Bloquear el control de Bluetooth y wifi por aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\radios` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-b1777aade38b8879` | Bloquear el acceso de las aplicaciones a tus datos de cuenta | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-c1e10343db3edf0a` | Bloquear el acceso de las aplicaciones a tus tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-544486e6de5a0d85` | Bloquear el acceso de las aplicaciones a Videos | `HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\videosLibrary` → `Value` | REG_SZ `Deny` | 2 | sin respaldo | medio |
+| `reg-ce574e8d359af375` | Desactivar Uso compartido en proximidad | `HKCU\Software\Microsoft\Windows\CurrentVersion\CDP` → `NearShareChannelUserAuthzPolicy` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-11d5a6e00f3cf787` | Bloquear las aplicaciones promocionadas del fabricante | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `OemPreInstalledAppsEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
+| `reg-9c50ccb3285dd65a` | Bloquear las aplicaciones promocionadas de Microsoft | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `PreInstalledAppsEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
 | `reg-8ce2083801fd4c95` | Quitar los textos sobre la imagen de bloqueo | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `RotatingLockScreenOverlayEnabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
-| `reg-eecbff5df42cdfc3` | No instalar aplicaciones sugeridas sin avisar | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SilentInstalledAppsEnabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
+| `reg-eecbff5df42cdfc3` | Bloquear la instalación de aplicaciones sugeridas | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SilentInstalledAppsEnabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
 | `reg-bfe89973b77fa1b7` | Quitar las ayudas emergentes sobre funciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SoftLandingEnabled` | REG_DWORD `0` | 5 | sin respaldo | bajo |
-| `reg-da157436aecf5673` | No mostrar las novedades después de actualizar | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-310093Enabled` | REG_DWORD `0` | 8 | sin respaldo | bajo |
+| `reg-da157436aecf5673` | Quitar la pantalla de novedades después de actualizar | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-310093Enabled` | REG_DWORD `0` | 8 | sin respaldo | bajo |
 | `reg-3f5d8187529dee1f` | Quitar los consejos de la pantalla de bloqueo | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338387Enabled` | REG_DWORD `0` | 6 | sin respaldo | bajo |
 | `reg-f5ef0a260740a48e` | Quitar los consejos de Windows | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338389Enabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
 | `reg-ce5e79c54b9604ea` | Quitar las sugerencias de Configuración (1 de 3) | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-338393Enabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
 | `reg-735cf65a32843f26` | Quitar las sugerencias de Configuración (2 de 3) | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-353694Enabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
 | `reg-f504bb91336c2ecd` | Quitar las sugerencias de Configuración (3 de 3) | `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` → `SubscribedContent-353696Enabled` | REG_DWORD `0` | 9 | sin respaldo | bajo |
-| `reg-7041c8d262aa55e4` | No ofrecer seguir lo que hacías en el teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration` → `IsResumeAllowed` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-d79a9ec25f5b95e0` | Menú completo con más de 15 archivos elegidos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `MultipleInvokePromptMinimum` | REG_DWORD `100` | 2 | sin respaldo | medio |
+| `reg-7041c8d262aa55e4` | Quitar la propuesta de seguir tareas del teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration` → `IsResumeAllowed` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-d79a9ec25f5b95e0` | Mostrar el menú completo con más de 15 archivos elegidos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `MultipleInvokePromptMinimum` | REG_DWORD `100` | 2 | sin respaldo | medio |
 | `reg-3aeaadff7652b61b` | Ocultar las letras de las unidades | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowDriveLettersFirst` | REG_DWORD `2` | 2 | sin respaldo | medio |
-| `reg-d04cc00bbd37138e` | No mostrar las carpetas frecuentes | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowFrequent` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-df6d25f7707a5d81` | No mostrar los archivos recientes | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowRecent` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-72cf5822f9e81bc5` | Sin casillas para seleccionar | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `AutoCheckSelect` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-4e22db23d672525b` | Que agitar una ventana no minimice las demás | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `DisallowShaking` | REG_DWORD `1` | 3 | sin respaldo | bajo |
-| `reg-406d4c6fe989d4d2` | Sin diseños al pasar por Maximizar | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `EnableSnapAssistFlyout` | REG_DWORD `0` | 4 | sin respaldo | bajo |
-| `reg-0a631a8654939673` | Sin diseños al arrastrar hacia arriba | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `EnableSnapBar` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-d04cc00bbd37138e` | Ocultar las carpetas frecuentes del Explorador | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowFrequent` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-df6d25f7707a5d81` | Ocultar los archivos recientes del Explorador | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer` → `ShowRecent` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-72cf5822f9e81bc5` | Ocultar las casillas para seleccionar archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `AutoCheckSelect` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-4e22db23d672525b` | Desactivar el gesto de agitar para minimizar ventanas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `DisallowShaking` | REG_DWORD `1` | 3 | sin respaldo | bajo |
+| `reg-406d4c6fe989d4d2` | Quitar los diseños al pasar por Maximizar | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `EnableSnapAssistFlyout` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-0a631a8654939673` | Quitar los diseños al arrastrar una ventana hacia arriba | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `EnableSnapBar` | REG_DWORD `0` | 2 | sin respaldo | bajo |
 | `reg-b507fed3b670e7dc` | Mostrar los archivos ocultos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Hidden` | REG_DWORD `1` | 8 | relacionado | bajo |
 | `reg-bc7f093c39f64942` | Mostrar las extensiones de los archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `HideFileExt` | REG_DWORD `0` | 9 | relacionado | bajo |
-| `reg-31ee0c156b4a17bd` | Un clic abre la última ventana usada | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LastActiveClick` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-31ee0c156b4a17bd` | Abrir con un clic la última ventana usada | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LastActiveClick` | REG_DWORD `1` | 2 | sin respaldo | bajo |
 | `reg-8ab34d60af0d8aba` | Abrir el Explorador en Este equipo | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `LaunchTo` | REG_DWORD `1` | 7 | sin respaldo | bajo |
-| `reg-e40104c3f6e76cc4` | Quitar los avisos de servicios en la nube del Explorador | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowSyncProviderNotifications` | REG_DWORD `0` | 9 | sin respaldo | medio |
+| `reg-e40104c3f6e76cc4` | Quitar los avisos de OneDrive en el Explorador | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowSyncProviderNotifications` | REG_DWORD `0` | 9 | sin respaldo | medio |
 | `reg-690b345894a58fc8` | Ocultar el botón Vista de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `ShowTaskViewButton` | REG_DWORD `0` | 9 | relacionado | bajo |
-| `reg-012f584b5cfc6833` | No sugerir qué ventana poner al lado | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `SnapAssist` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-6f4a47dabef15bca` | Quitar los avisos de cuenta del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_AccountNotifications` | REG_DWORD `0` | 4 | sin respaldo | medio |
+| `reg-012f584b5cfc6833` | Quitar las sugerencias al acomodar una ventana | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `SnapAssist` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-6f4a47dabef15bca` | Quitar los avisos sobre tu cuenta en el menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_AccountNotifications` | REG_DWORD `0` | 4 | sin respaldo | medio |
 | `reg-4ea60cdaabb79f34` | Quitar las sugerencias del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_IrisRecommendations` | REG_DWORD `0` | 6 | cambio | bajo |
-| `reg-6930395eeb3aebd6` | Menú Inicio con más lugar para tus anclados | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_Layout` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-c11ff9275fe8da69` | No mostrar archivos abiertos hace poco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackDocs` | REG_DWORD `0` | 2 | cambio | medio |
-| `reg-cee817213f454dbe` | No registrar qué aplicaciones abrís | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackProgs` | REG_DWORD `0` | 6 | cambio | medio |
+| `reg-6930395eeb3aebd6` | Mostrar más aplicaciones ancladas en el menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_Layout` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-c11ff9275fe8da69` | Ocultar los archivos abiertos hace poco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackDocs` | REG_DWORD `0` | 2 | cambio | medio |
+| `reg-cee817213f454dbe` | Desactivar el registro de las aplicaciones que abrís | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackProgs` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-a5d43ce1f457b160` | Alinear a la izquierda los iconos de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAl` | REG_DWORD `0` | 7 | relacionado | bajo |
-| `reg-047eca31bd25371e` | Barra de tareas sin animaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAnimations` | REG_DWORD `0` | 4 | sin respaldo | bajo |
-| `reg-9f0649ad21b19c42` | Agregar Finalizar tarea a la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings` → `TaskbarEndTask` | REG_DWORD `1` | 6 | relacionado | bajo |
-| `reg-364266f0b307760d` | Escritorio sin el icono sobre la foto del día | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel` → `{2cc5ca98-6485-489a-920e-b3e88a6ccce3}` | REG_DWORD `1` | 2 | sin respaldo | bajo |
-| `reg-0ed3494383ff16cc` | Ver el detalle al copiar archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager` → `EnthusiastMode` | REG_DWORD `1` | 4 | sin respaldo | bajo |
-| `reg-b52d89ff38531649` | Abrir sin espera los programas del inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize` → `StartupDelayInMSec` | REG_DWORD `0` | 2 | sin respaldo | medio |
+| `reg-047eca31bd25371e` | Quitar las animaciones de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAnimations` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-9f0649ad21b19c42` | Agregar Finalizar tarea al menú de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings` → `TaskbarEndTask` | REG_DWORD `1` | 6 | relacionado | bajo |
+| `reg-364266f0b307760d` | Ocultar el icono de la foto del día en el escritorio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel` → `{2cc5ca98-6485-489a-920e-b3e88a6ccce3}` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-0ed3494383ff16cc` | Mostrar el detalle al copiar archivos | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager` → `EnthusiastMode` | REG_DWORD `1` | 4 | sin respaldo | bajo |
+| `reg-b52d89ff38531649` | Quitar la espera de los programas que abren al encender | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize` → `StartupDelayInMSec` | REG_DWORD `0` | 2 | sin respaldo | medio |
 | `reg-1b66e1483f00f997` | Desactivar las capturas de la barra de juegos | `HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR` → `AppCaptureEnabled` | REG_DWORD `0` | 6 | sin respaldo | medio |
-| `reg-83a30c679523f67f` | Desactivar las notificaciones sugeridas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-3d40cc8d4f8f554e` | No volver a la ubicación original | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `LinkResolveIgnoreLinkInfo` | REG_DWORD `1` | 2 | cambio | medio |
-| `reg-f767dd11d3d508d8` | Sin aviso de poco espacio en disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoLowDiskSpaceChecks` | REG_DWORD `1` | 3 | sin respaldo | medio |
-| `reg-15c86ef6b6b9466d` | No recorrer el disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveSearch` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-5178d161085e2c96` | No usar el rastreo de NTFS | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveTrack` | REG_DWORD `1` | 2 | cambio | medio |
-| `reg-f29ce0c274adde1c` | Menú Inicio sin la lista de todas las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMorePrograms` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-0d47678ed833c3e3` | Desactivar las experiencias personalizadas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` → `TailoredExperiencesWithDiagnosticDataEnabled` | REG_DWORD `0` | 10 | relacionado | bajo |
+| `reg-83a30c679523f67f` | Quitar las notificaciones sugeridas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-3d40cc8d4f8f554e` | Desactivar la búsqueda en la ubicación original | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `LinkResolveIgnoreLinkInfo` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-f767dd11d3d508d8` | Quitar el aviso de poco espacio en disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoLowDiskSpaceChecks` | REG_DWORD `1` | 3 | sin respaldo | medio |
+| `reg-15c86ef6b6b9466d` | Desactivar la búsqueda en todo el disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveSearch` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-5178d161085e2c96` | Desactivar el rastreo de NTFS | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveTrack` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-f29ce0c274adde1c` | Ocultar la lista de aplicaciones del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMorePrograms` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-0d47678ed833c3e3` | Desactivar los consejos y ofertas personalizados | `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` → `TailoredExperiencesWithDiagnosticDataEnabled` | REG_DWORD `0` | 10 | relacionado | bajo |
 | `reg-aa58ea9d7b739878` | Desactivar los avisos de las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications` → `ToastEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
-| `reg-00a288ec22c7786e` | Quitar los resultados de Bing de la búsqueda | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `BingSearchEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
+| `reg-00a288ec22c7786e` | Quitar los resultados de internet al buscar | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `BingSearchEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
 | `reg-c808cf3656af00d9` | Ocultar la búsqueda de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `0` | 7 | relacionado | bajo |
-| `reg-751ca6fd29635d9f` | Mostrar la búsqueda solo como icono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `1` | 5 | relacionado | bajo |
-| `reg-e298d65e97719b96` | No sincronizar el idioma | `HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-8d1b1aff3d57b2cd` | Menú Inicio con todas las aplicaciones en una lista | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `AllAppsViewMode` | REG_DWORD `2` | 2 | sin respaldo | bajo |
-| `reg-49730132f473db26` | Menú Inicio sin el panel del teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe` → `IsEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-d1af1175edb0b5d4` | Configuración sin avisos sobre tu cuenta | `HKCU\Software\Microsoft\Windows\CurrentVersion\SystemSettings\AccountNotifications` → `EnableAccountNotifications` | REG_DWORD `0` | 2 | sin respaldo | medio |
-| `reg-5b2f19fafab8081a` | Usar el modo oscuro en las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `AppsUseLightTheme` | REG_DWORD `0` | 6 | relacionado | bajo |
-| `reg-1d9068da230966b9` | Desactivar las transparencias | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `EnableTransparency` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-85dc7e1b8cc9d506` | Usar el modo oscuro en Windows | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `SystemUsesLightTheme` | REG_DWORD `0` | 5 | relacionado | bajo |
-| `reg-79ec36af2a606158` | No pedir que termines de configurar el equipo | `HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement` → `ScoobeSystemSettingEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
-| `reg-9cc6ed3f27fd668d` | Sin vista previa del escritorio | `HKCU\Software\Microsoft\Windows\DWM` → `EnableAeroPeek` | REG_DWORD `0` | 3 | sin respaldo | bajo |
-| `reg-4e50e2efe3f6a987` | No sugerir contenido de otras empresas | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableThirdPartySuggestions` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-15396be2d7bd3776` | Sin el panel de notificaciones | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `DisableNotificationCenter` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-cc6a2e746b49a3e4` | Desactivar las sugerencias del cuadro de búsqueda | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | REG_DWORD `1` | 5 | cambio | medio |
-| `reg-53bd81a8168a4b56` | Alt + Tab solo con ventanas | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `MultiTaskingAltTabFilter` | REG_DWORD `4` | 1 | cambio | bajo |
-| `reg-736d9c532d7d7767` | Sin globos que presentan funciones | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoBalloonFeatureAdvertisements` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-efeaa5b8579c1ffc` | No ofrecer la tienda para abrir un archivo | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-4a0abfa70bfde74e` | No buscar datos de discos | `HKCU\Software\Policies\Microsoft\WindowsMediaPlayer` → `PreventCDDVDMetadataRetrieval` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-69061f47004e5e69` | No buscar datos de canciones | `HKCU\Software\Policies\Microsoft\WindowsMediaPlayer` → `PreventMusicFileMetadataRetrieval` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-751ca6fd29635d9f` | Mostrar la búsqueda de la barra solo como icono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `1` | 5 | relacionado | bajo |
+| `reg-e298d65e97719b96` | Desactivar la sincronización del idioma | `HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-8d1b1aff3d57b2cd` | Mostrar todas las aplicaciones en una lista alfabética | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `AllAppsViewMode` | REG_DWORD `2` | 2 | sin respaldo | bajo |
+| `reg-49730132f473db26` | Ocultar el panel del teléfono en el menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe` → `IsEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-d1af1175edb0b5d4` | Quitar los avisos sobre tu cuenta en Configuración | `HKCU\Software\Microsoft\Windows\CurrentVersion\SystemSettings\AccountNotifications` → `EnableAccountNotifications` | REG_DWORD `0` | 2 | sin respaldo | medio |
+| `reg-5b2f19fafab8081a` | Activar el modo oscuro en las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `AppsUseLightTheme` | REG_DWORD `0` | 6 | relacionado | bajo |
+| `reg-1d9068da230966b9` | Quitar las transparencias | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `EnableTransparency` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-85dc7e1b8cc9d506` | Activar el modo oscuro en Windows | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `SystemUsesLightTheme` | REG_DWORD `0` | 5 | relacionado | bajo |
+| `reg-79ec36af2a606158` | Quitar los pedidos de terminar de configurar el equipo | `HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement` → `ScoobeSystemSettingEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
+| `reg-9cc6ed3f27fd668d` | Desactivar la vista previa del escritorio | `HKCU\Software\Microsoft\Windows\DWM` → `EnableAeroPeek` | REG_DWORD `0` | 3 | sin respaldo | bajo |
+| `reg-4e50e2efe3f6a987` | Quitar las recomendaciones de otras empresas | `HKCU\Software\Policies\Microsoft\Windows\CloudContent` → `DisableThirdPartySuggestions` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-15396be2d7bd3776` | Ocultar el panel de notificaciones | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `DisableNotificationCenter` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-cc6a2e746b49a3e4` | Quitar las sugerencias al buscar en el Explorador | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `DisableSearchBoxSuggestions` | REG_DWORD `1` | 5 | cambio | medio |
+| `reg-53bd81a8168a4b56` | Quitar las pestañas de Alt + Tab | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `MultiTaskingAltTabFilter` | REG_DWORD `4` | 1 | cambio | bajo |
+| `reg-736d9c532d7d7767` | Quitar los globos que presentan funciones | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoBalloonFeatureAdvertisements` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-efeaa5b8579c1ffc` | Quitar la sugerencia de la tienda al abrir un archivo | `HKCU\Software\Policies\Microsoft\Windows\Explorer` → `NoUseStoreOpenWith` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-4a0abfa70bfde74e` | Desactivar la búsqueda de datos de discos | `HKCU\Software\Policies\Microsoft\WindowsMediaPlayer` → `PreventCDDVDMetadataRetrieval` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-69061f47004e5e69` | Desactivar la búsqueda de datos de canciones | `HKCU\Software\Policies\Microsoft\WindowsMediaPlayer` → `PreventMusicFileMetadataRetrieval` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-23cd5bc80a0c0065` | Desactivar la grabación de juegos | `HKCU\System\GameConfigStore` → `GameDVR_Enabled` | REG_DWORD `0` | 10 | sin respaldo | medio |
-| `reg-323b168dda51c426` | No conectarse a redes wifi abiertas sugeridas | `HKLM\Software\Microsoft\WcmSvc\wifinetworkmanager\config` → `AutoConnectAllowedOEM` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-704b67228cf60aea` | Más procesador para audio, video y juegos | `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `SystemResponsiveness` | REG_DWORD `10` | 2 | cambio | medio |
-| `reg-272167f03d219251` | Que los controladores no instalen programas extra | `HKLM\Software\Microsoft\Windows\CurrentVersion\Device Installer` → `DisableCoInstallers` | REG_DWORD `1` | 2 | sin respaldo | medio |
-| `reg-acbac06574e0ebd5` | Configuración sin ayuda por internet | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `AllowOnlineTips` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-4ef52e42633d73d7` | No ejecutar los archivos autorun | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoAutorun` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-dab2bdfd0d81ebcb` | Desactivar la reproducción automática en todas las unidades | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoDriveTypeAutoRun` | REG_DWORD `255` | 2 | cambio | medio |
-| `reg-40d32ade44cddb43` | No bajar listas de proveedores web | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoWebServices` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-9fef2e12c7664d2c` | Configuración sin su página Inicio | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `SettingsPageVisibility` | REG_SZ `hide:home` | 2 | sin respaldo | medio |
+| `reg-323b168dda51c426` | Bloquear la conexión automática a redes wifi sugeridas | `HKLM\Software\Microsoft\WcmSvc\wifinetworkmanager\config` → `AutoConnectAllowedOEM` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-704b67228cf60aea` | Dar más procesador a audio, video y juegos | `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile` → `SystemResponsiveness` | REG_DWORD `10` | 2 | cambio | medio |
+| `reg-272167f03d219251` | Bloquear los programas extra de los controladores | `HKLM\Software\Microsoft\Windows\CurrentVersion\Device Installer` → `DisableCoInstallers` | REG_DWORD `1` | 2 | sin respaldo | medio |
+| `reg-acbac06574e0ebd5` | Quitar la ayuda por internet de Configuración | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `AllowOnlineTips` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-4ef52e42633d73d7` | Bloquear los archivos autorun | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoAutorun` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-dab2bdfd0d81ebcb` | Desactivar la reproducción automática en las unidades | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoDriveTypeAutoRun` | REG_DWORD `255` | 2 | cambio | medio |
+| `reg-40d32ade44cddb43` | Bloquear la descarga de listas de proveedores web | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoWebServices` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-9fef2e12c7664d2c` | Ocultar la página Inicio de Configuración | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `SettingsPageVisibility` | REG_SZ `hide:home` | 2 | sin respaldo | medio |
 | `reg-43c430b78de88531` | Desactivar Cocreator en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableCocreator` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-47672954b2b6f174` | Desactivar el borrado generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeErase` | REG_DWORD `1` | 2 | sin respaldo | bajo |
 | `reg-8139a038ce59d497` | Desactivar el relleno generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeFill` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-9aea14dce1eff7ba` | Desactivar el Creador de imágenes de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableImageCreator` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-dbcc0fea57730d3e` | Desactivar Quitar fondo en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableRemoveBackground` | REG_DWORD `1` | 2 | sin respaldo | bajo |
-| `reg-c63ec1d079dca606` | No volver a entrar solo después de reiniciar | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` → `DisableAutomaticRestartSignOn` | REG_DWORD `1` | 2 | cambio | medio |
-| `reg-9569e323b5f23296` | Cuentas nuevas sin la animación de bienvenida | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` → `EnableFirstLogonAnimation` | REG_DWORD `0` | 1 | cambio | bajo |
-| `reg-c2df8cd9ba913132` | Ver qué está haciendo al arrancar y apagar | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` → `verbosestatus` | REG_DWORD `1` | 4 | cambio | bajo |
-| `reg-1abd4f98db40e5a5` | No mandar muestras de lo que escribís | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\TextInput` → `AllowLinguisticDataCollection` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-223c6aeb937976d9` | Configuración sin la página del programa Insider | `HKLM\Software\Microsoft\WindowsSelfHost\UI\Visibility` → `HideInsiderPage` | REG_DWORD `1` | 3 | sin respaldo | bajo |
-| `reg-7df780f6f82eb90f` | No recibir las novedades antes que los demás | `HKLM\Software\Microsoft\WindowsUpdate\UX\Settings` → `IsContinuousInnovationOptedIn` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-d54fe82e4a83d868` | Apagar la huella y la cara en todo Windows | `HKLM\Software\Policies\Microsoft\Biometrics` → `Enabled` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-54594eff0a5b34ff` | No iniciar sesión con huella ni cara | `HKLM\Software\Policies\Microsoft\Biometrics\Credential Provider` → `Enabled` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-937e653bc751f875` | Desactivar los widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `AllowNewsAndInterests` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-dbcc0fea57730d3e` | Desactivar el recorte automático del fondo en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableRemoveBackground` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-c63ec1d079dca606` | Desactivar el inicio de sesión automático al reiniciar | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` → `DisableAutomaticRestartSignOn` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-9569e323b5f23296` | Quitar la animación de bienvenida en cuentas nuevas | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` → `EnableFirstLogonAnimation` | REG_DWORD `0` | 1 | cambio | bajo |
+| `reg-c2df8cd9ba913132` | Mostrar cada paso al arrancar y al apagar | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System` → `verbosestatus` | REG_DWORD `1` | 4 | cambio | bajo |
+| `reg-1abd4f98db40e5a5` | Bloquear el envío de muestras de lo que escribís | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\TextInput` → `AllowLinguisticDataCollection` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-223c6aeb937976d9` | Ocultar la página del programa Insider en Configuración | `HKLM\Software\Microsoft\WindowsSelfHost\UI\Visibility` → `HideInsiderPage` | REG_DWORD `1` | 3 | sin respaldo | bajo |
+| `reg-7df780f6f82eb90f` | Desactivar la entrega anticipada de novedades | `HKLM\Software\Microsoft\WindowsUpdate\UX\Settings` → `IsContinuousInnovationOptedIn` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-d54fe82e4a83d868` | Desactivar la huella y la cara en todo Windows | `HKLM\Software\Policies\Microsoft\Biometrics` → `Enabled` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-54594eff0a5b34ff` | Bloquear el inicio de sesión con huella o cara | `HKLM\Software\Policies\Microsoft\Biometrics\Credential Provider` → `Enabled` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-937e653bc751f875` | Desactivar todos los widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `AllowNewsAndInterests` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-a3720f5c1e8fb55c` | Desactivar el tablero de widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsBoard` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsOnLockScreen` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-c08a694b77a1d320` | Páginas de error sin sugerencias | `HKLM\Software\Policies\Microsoft\Edge` → `AlternateErrorPagesEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-bacd71256230b7ca` | No iniciar sesión en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `BrowserSignin` | REG_DWORD `0` | 2 | cambio | medio |
-| `reg-24b63152d0a9bb20` | Pedir a los sitios que no te rastreen | `HKLM\Software\Policies\Microsoft\Edge` → `ConfigureDoNotTrack` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-5820a5a19430ab11` | Que Edge no pida ser el navegador ni usar Bing | `HKLM\Software\Policies\Microsoft\Edge` → `DefaultBrowserSettingsCampaignEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-33a297871ee557d8` | Que Edge no mande datos de diagnóstico | `HKLM\Software\Policies\Microsoft\Edge` → `DiagnosticData` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-305a16bce13d8f8f` | Buscar en el historial sin IA | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeHistoryAISearchEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-0b79a2da678dc1bb` | Edge sin asistente de compras | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeShoppingAssistantEnabled` | REG_DWORD `0` | 5 | cambio | bajo |
-| `reg-2104225d2e3c8ebe` | Que Edge no baje un modelo de IA | `HKLM\Software\Policies\Microsoft\Edge` → `GenAILocalFoundationalModelSettings` | REG_DWORD `1` | 2 | cambio | medio |
-| `reg-947ff1263935973d` | Edge sin pantalla de bienvenida | `HKLM\Software\Policies\Microsoft\Edge` → `HideFirstRunExperience` | REG_DWORD `1` | 4 | cambio | bajo |
-| `reg-46c475ffa1901003` | Edge sin barra lateral | `HKLM\Software\Policies\Microsoft\Edge` → `HubsSidebarEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-227104343ee67024` | Que Edge no ofrezca importar datos de Chrome | `HKLM\Software\Policies\Microsoft\Edge` → `ImportOnEachLaunch` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-8f9239c515563d5d` | Edge sin promoción de versiones de prueba | `HKLM\Software\Policies\Microsoft\Edge` → `MicrosoftEdgeInsiderPromotionEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-90072c5be9d7f3f9` | Nueva pestaña sin Copilot | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageBingChatEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-ecd119d46d39fe23` | Nueva pestaña sin sitios puestos por Edge | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageHideDefaultTopSites` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-273323ed2573af2a` | Nueva pestaña sin accesos rápidos | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageQuickLinksEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-b50bc30a3c68fb3b` | Que Edge no personalice anuncios con la navegación | `HKLM\Software\Policies\Microsoft\Edge` → `PersonalizationReportingEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-0901fda4acb7a927` | PDF sin publicidad de Acrobat | `HKLM\Software\Policies\Microsoft\Edge` → `ShowAcrobatSubscriptionButton` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-0b594c57c1d8161f` | Edge sin Microsoft Rewards | `HKLM\Software\Policies\Microsoft\Edge` → `ShowMicrosoftRewards` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-ec8d5a093fc58272` | Edge sin recomendaciones de funciones | `HKLM\Software\Policies\Microsoft\Edge` → `ShowRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-f0194648259788a8` | Edge sin consejos de servicios de Microsoft | `HKLM\Software\Policies\Microsoft\Edge` → `SpotlightExperiencesAndRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-8a8258133cc00ccc` | Que Edge no arranque con Windows | `HKLM\Software\Policies\Microsoft\Edge` → `StartupBoostEnabled` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-cb4b0ccc6316644c` | Edge sin envío de comentarios | `HKLM\Software\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | REG_DWORD `0` | 6 | cambio | bajo |
-| `reg-70a6407bea176fe5` | Visor de eventos sin enlaces a internet | `HKLM\Software\Policies\Microsoft\EventViewer` → `MicrosoftEventVwrDisableLinks` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-c08a694b77a1d320` | Quitar las sugerencias de las páginas de error de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `AlternateErrorPagesEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-bacd71256230b7ca` | Bloquear el uso de tu cuenta en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `BrowserSignin` | REG_DWORD `0` | 2 | cambio | medio |
+| `reg-24b63152d0a9bb20` | Pedir a los sitios web que eviten rastrearte | `HKLM\Software\Policies\Microsoft\Edge` → `ConfigureDoNotTrack` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-5820a5a19430ab11` | Quitar los pedidos de Edge para ser predeterminado | `HKLM\Software\Policies\Microsoft\Edge` → `DefaultBrowserSettingsCampaignEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-33a297871ee557d8` | Desactivar los datos de diagnóstico de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `DiagnosticData` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-305a16bce13d8f8f` | Desactivar la IA al buscar en el historial de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeHistoryAISearchEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-0b79a2da678dc1bb` | Desactivar el asistente de compras de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `EdgeShoppingAssistantEnabled` | REG_DWORD `0` | 5 | cambio | bajo |
+| `reg-2104225d2e3c8ebe` | Bloquear la descarga de un modelo de IA en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `GenAILocalFoundationalModelSettings` | REG_DWORD `1` | 2 | cambio | medio |
+| `reg-947ff1263935973d` | Quitar la pantalla de bienvenida de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `HideFirstRunExperience` | REG_DWORD `1` | 4 | cambio | bajo |
+| `reg-46c475ffa1901003` | Ocultar la barra lateral de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `HubsSidebarEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-227104343ee67024` | Quitar la oferta de Edge de importar datos de Chrome | `HKLM\Software\Policies\Microsoft\Edge` → `ImportOnEachLaunch` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-8f9239c515563d5d` | Quitar la promoción de versiones de prueba de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `MicrosoftEdgeInsiderPromotionEnabled` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-90072c5be9d7f3f9` | Quitar Copilot de la nueva pestaña de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageBingChatEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-ecd119d46d39fe23` | Quitar los sitios puestos por Edge en la nueva pestaña | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageHideDefaultTopSites` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-273323ed2573af2a` | Ocultar los accesos rápidos en la nueva pestaña de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `NewTabPageQuickLinksEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-b50bc30a3c68fb3b` | Bloquear el uso de tu navegación de Edge para anuncios | `HKLM\Software\Policies\Microsoft\Edge` → `PersonalizationReportingEnabled` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-0901fda4acb7a927` | Quitar la publicidad de Acrobat del lector PDF de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `ShowAcrobatSubscriptionButton` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-0b594c57c1d8161f` | Ocultar Microsoft Rewards en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `ShowMicrosoftRewards` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-ec8d5a093fc58272` | Quitar las recomendaciones de funciones de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `ShowRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-f0194648259788a8` | Quitar los consejos de servicios de Microsoft en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `SpotlightExperiencesAndRecommendationsEnabled` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-8a8258133cc00ccc` | Desactivar el arranque anticipado de Edge | `HKLM\Software\Policies\Microsoft\Edge` → `StartupBoostEnabled` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-cb4b0ccc6316644c` | Desactivar el envío de comentarios en Edge | `HKLM\Software\Policies\Microsoft\Edge` → `UserFeedbackAllowed` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-70a6407bea176fe5` | Quitar los enlaces a internet del Visor de eventos | `HKLM\Software\Policies\Microsoft\EventViewer` → `MicrosoftEventVwrDisableLinks` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-706228b8b7951b72` | Desactivar Encontrar mi dispositivo | `HKLM\Software\Policies\Microsoft\FindMyDevice` → `AllowFindMyDevice` | REG_DWORD `0` | 4 | cambio | medio |
-| `reg-0474e8f244459d9a` | Sin red en suspensión, enchufado | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `ACSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-63c6189d452b3fad` | Sin red en suspensión, con batería | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `DCSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-45619c2b5f59eb14` | No instalar aplicaciones desde otro dispositivo | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-2a69c174a747bd9f` | No bajar modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
-| `reg-88bf6bb65a71203b` | Fuera del programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-0474e8f244459d9a` | Permitir el corte de la red en suspensión, enchufado | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `ACSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-63c6189d452b3fad` | Permitir el corte de la red en suspensión, con batería | `HKLM\Software\Policies\Microsoft\Power\PowerSettings\f15576e8-98b7-4186-b944-eafa664402d9` → `DCSettingIndex` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-45619c2b5f59eb14` | Bloquear la instalación de aplicaciones a distancia | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-2a69c174a747bd9f` | Bloquear la descarga de modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
+| `reg-88bf6bb65a71203b` | Desactivar el programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-8554cc3cfc1ad42d` | Bloquear sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-589b0cfacb19dae7` | No preguntar nombres a toda la red (LLMNR) | `HKLM\Software\Policies\Microsoft\Windows NT\DNSClient` → `EnableMulticast` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-523c0a3ad1e610e9` | No imprimir por HTTP | `HKLM\Software\Policies\Microsoft\Windows NT\Printers` → `DisableHTTPPrinting` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-32eabbbf3dc8ae37` | No bajar controladores por HTTP | `HKLM\Software\Policies\Microsoft\Windows NT\Printers` → `DisableWebPnPDownload` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-8554cc3cfc1ad42d` | Bloquear los sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-589b0cfacb19dae7` | Desactivar la búsqueda de equipos por LLMNR | `HKLM\Software\Policies\Microsoft\Windows NT\DNSClient` → `EnableMulticast` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-523c0a3ad1e610e9` | Bloquear la impresión por HTTP | `HKLM\Software\Policies\Microsoft\Windows NT\Printers` → `DisableHTTPPrinting` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-32eabbbf3dc8ae37` | Bloquear la descarga de controladores por HTTP | `HKLM\Software\Policies\Microsoft\Windows NT\Printers` → `DisableWebPnPDownload` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-4e9bc879df247085` | Desactivar la telemetría de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `AITEnable` | REG_DWORD `0` | 5 | cambio | medio |
 | `reg-88d0f4b0c42f4201` | Desactivar el inventario de programas | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableInventory` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-3614294336d84c35` | Sin el asistente de compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-d9d86953c0756116` | Sin la pestaña Compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePropPage` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-3614294336d84c35` | Desactivar el asistente de compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePCA` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-d9d86953c0756116` | Ocultar la pestaña Compatibilidad | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisablePropPage` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-646322d25cd58191` | Desactivar la Grabación de acciones | `HKLM\Software\Policies\Microsoft\Windows\AppCompat` → `DisableUAR` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-c29c823c620a8f61` | Que las aplicaciones no se activen con la voz | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsActivateWithVoice` | REG_DWORD `2` | 1 | cambio | medio |
-| `reg-fe95fd582fc9a96d` | Que las aplicaciones no hablen con dispositivos cercanos | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsSyncWithDevices` | REG_DWORD `2` | 1 | cambio | bajo |
-| `reg-adbbb4c8ce7cddd6` | No archivar las aplicaciones que usás poco | `HKLM\Software\Policies\Microsoft\Windows\Appx` → `AllowAutomaticAppArchiving` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-6e0ee6b004443ada` | Que nadie proyecte su pantalla en este equipo | `HKLM\Software\Policies\Microsoft\Windows\Connect` → `AllowProjectionToPC` | REG_DWORD `0` | 1 | cambio | bajo |
-| `reg-c937a87e20371267` | Sin avisos que llegan por internet | `HKLM\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications` → `NoCloudApplicationNotification` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-11fc4b3aa3c96369` | Mandar solo los datos de diagnóstico obligatorios | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-942bcd37488e7347` | Que el diagnóstico no use un proxy con contraseña | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableEnterpriseAuthProxy` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-1dfe16aae3c86a30` | Sin avisos sobre cambios en el diagnóstico | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableTelemetryOptInChangeNotification` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-d7c2a9ea8313378a` | No juntar registros de diagnóstico adicionales | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDiagnosticLogCollection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-c29c823c620a8f61` | Bloquear la activación de aplicaciones con la voz | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsActivateWithVoice` | REG_DWORD `2` | 1 | cambio | medio |
+| `reg-fe95fd582fc9a96d` | Bloquear el contacto de aplicaciones con equipos cercanos | `HKLM\Software\Policies\Microsoft\Windows\AppPrivacy` → `LetAppsSyncWithDevices` | REG_DWORD `2` | 1 | cambio | bajo |
+| `reg-adbbb4c8ce7cddd6` | Desactivar el archivado de aplicaciones poco usadas | `HKLM\Software\Policies\Microsoft\Windows\Appx` → `AllowAutomaticAppArchiving` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-6e0ee6b004443ada` | Bloquear la proyección de otras pantallas en este equipo | `HKLM\Software\Policies\Microsoft\Windows\Connect` → `AllowProjectionToPC` | REG_DWORD `0` | 1 | cambio | bajo |
+| `reg-c937a87e20371267` | Bloquear los avisos que llegan por internet | `HKLM\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications` → `NoCloudApplicationNotification` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-11fc4b3aa3c96369` | Limitar el diagnóstico a los datos obligatorios | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `AllowTelemetry` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-942bcd37488e7347` | Bloquear el diagnóstico por un proxy con contraseña | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableEnterpriseAuthProxy` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-1dfe16aae3c86a30` | Quitar los avisos de cambios en el diagnóstico | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `DisableTelemetryOptInChangeNotification` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-d7c2a9ea8313378a` | Desactivar los registros de diagnóstico adicionales | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDiagnosticLogCollection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDumpCollection` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-8b45bb38bdf766e2` | No compartir actualizaciones con otros equipos | `HKLM\Software\Policies\Microsoft\Windows\DeliveryOptimization` → `DODownloadMode` | REG_DWORD `0` | 6 | cambio | medio |
-| `reg-98f1a3a426c0078d` | No bajar los programas que pide un dispositivo | `HKLM\Software\Policies\Microsoft\Windows\Device Metadata` → `PreventDeviceMetadataFromNetwork` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-c37bf0b45e93b2e4` | Explorador sin archivos de la cuenta en la nube | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-726eef72872d247f` | Menú Inicio sin la lista de aplicaciones nuevas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-8b45bb38bdf766e2` | Desactivar el intercambio de actualizaciones entre equipos | `HKLM\Software\Policies\Microsoft\Windows\DeliveryOptimization` → `DODownloadMode` | REG_DWORD `0` | 6 | cambio | medio |
+| `reg-98f1a3a426c0078d` | Bloquear la descarga de aplicaciones de los fabricantes | `HKLM\Software\Policies\Microsoft\Windows\Device Metadata` → `PreventDeviceMetadataFromNetwork` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-c37bf0b45e93b2e4` | Ocultar los archivos recientes de la nube en el Explorador | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-726eef72872d247f` | Ocultar la lista de aplicaciones nuevas del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-461d671c04c48585` | Quitar los sitios web recomendados del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-5e4480678e8ed232` | Menú Inicio sin la sección Recomendado | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-b6a321f65816bdcf` | Sin reproducción automática en cámaras y teléfonos | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoplayfornonVolume` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-f75af47300341c6a` | Menú Inicio sin la lista de más usadas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ShowOrHideMostUsedApps` | REG_DWORD `2` | 3 | cambio | bajo |
-| `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `HKLM\Software\Policies\Microsoft\Windows\GameDVR` → `AllowGameDVR` | REG_DWORD `0` | 6 | cambio | medio |
-| `reg-e4781776ab7bb3a3` | Apagar la ubicación en todo el equipo | `HKLM\Software\Policies\Microsoft\Windows\LocationAndSensors` → `DisableLocation` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-71c07f58e47e83c0` | Apagar los sensores del equipo | `HKLM\Software\Policies\Microsoft\Windows\LocationAndSensors` → `DisableSensors` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-b99ac71dc24b039b` | Página de mapas sin internet | `HKLM\Software\Policies\Microsoft\Windows\Maps` → `AllowUntriggeredNetworkTrafficOnSettingsPage` | REG_DWORD `0` | 1 | cambio | bajo |
-| `reg-879f2e46ddfca65b` | No actualizar los mapas | `HKLM\Software\Policies\Microsoft\Windows\Maps` → `AutoDownloadAndUpdateMapData` | REG_DWORD `0` | 1 | cambio | bajo |
-| `reg-160e4d3c227de64e` | No guardar mensajes de texto en la nube | `HKLM\Software\Policies\Microsoft\Windows\Messaging` → `AllowMessageSync` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-8dd70fe37086784f` | Sin revisiones periódicas | `HKLM\Software\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator` → `DisablePassivePolling` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-71ecb06b98de45bd` | Sin pruebas activas | `HKLM\Software\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator` → `NoActiveProbe` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-b558d7b70d446dec` | No usar OneDrive en este equipo | `HKLM\Software\Policies\Microsoft\Windows\OneDrive` → `DisableFileSyncNGSC` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-f75d668ed8272d91` | Ir directo a la contraseña | `HKLM\Software\Policies\Microsoft\Windows\Personalization` → `NoLockScreen` | REG_DWORD `1` | 4 | cambio | bajo |
-| `reg-33a0217480f81b13` | Sin cámara en la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Windows\Personalization` → `NoLockScreenCamera` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-dd58eba3ce10f029` | Anotar lo que ejecuta PowerShell | `HKLM\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging` → `EnableScriptBlockLogging` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-8bca7ac3bcefc54b` | Sin la revisión automática de problemas | `HKLM\Software\Policies\Microsoft\Windows\ScheduledDiagnostics` → `EnabledExecution` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-f8e3827591345426` | No sincronizar los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
-| `reg-5a7f510b7842527a` | Impedir que se reactive: los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-a588b26b125c5196` | No sincronizar la lista de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableAppSyncSettingSync` | REG_DWORD `2` | 1 | cambio | bajo |
-| `reg-3104369157402d62` | Impedir que se reactive: la lista de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableAppSyncSettingSyncUserOverride` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-e03de717fbf72b2f` | No sincronizar las contraseñas | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableCredentialsSettingSync` | REG_DWORD `2` | 3 | cambio | medio |
-| `reg-28a7f7bbf4c3e20f` | Impedir que se reactive: las contraseñas | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableCredentialsSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-f8244e1f170c4c1a` | No sincronizar el tema del escritorio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableDesktopThemeSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
-| `reg-36b122979379f2b4` | Impedir que se reactive: el tema del escritorio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableDesktopThemeSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-004b804448a0b005` | No sincronizar la personalización | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisablePersonalizationSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
-| `reg-e8bc44bba08580a3` | Impedir que se reactive: la personalización | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisablePersonalizationSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-a9c4ccdfec56a8d0` | No sincronizar los ajustes de Windows | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSettingSync` | REG_DWORD `2` | 3 | cambio | medio |
-| `reg-179f13fbb249e62b` | Impedir que se reactive: los ajustes de Windows | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | medio |
-| `reg-467889c7c048b641` | No sincronizar el menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableStartLayoutSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
-| `reg-d0851cfd2cf5ed3c` | Impedir que se reactive: el menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableStartLayoutSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-75bd7dae1f4b2ef1` | No sincronizar con conexiones de uso medido | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSyncOnPaidNetwork` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-d64290e81bb32a51` | No sincronizar el navegador | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWebBrowserSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
-| `reg-fac48c8a410b200c` | Impedir que se reactive: el navegador | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWebBrowserSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-dbc63bb141765ae0` | No sincronizar los demás ajustes | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWindowsSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
-| `reg-0b3ad5a862f68b8d` | Impedir que se reactive: los demás ajustes | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWindowsSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-f13a9af9d93b5a7a` | Que Windows no borre archivos para hacer lugar | `HKLM\Software\Policies\Microsoft\Windows\StorageSense` → `AllowStorageSenseGlobal` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-475f1874f8e875e4` | Sin historial del portapapeles | `HKLM\Software\Policies\Microsoft\Windows\System` → `AllowClipboardHistory` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-e3b3b234e3f83d5b` | No compartir el portapapeles entre equipos | `HKLM\Software\Policies\Microsoft\Windows\System` → `AllowCrossDeviceClipboard` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-e231fd8e29e0a8dc` | Fondo nítido al escribir la contraseña | `HKLM\Software\Policies\Microsoft\Windows\System` → `DisableAcrylicBackgroundOnLogon` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-d8b2ab34f205ee50` | Sin avisos en la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Windows\System` → `DisableLockScreenAppNotifications` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-5e4480678e8ed232` | Ocultar la sección Recomendado del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-b6a321f65816bdcf` | Desactivar la reproducción automática en cámaras y teléfonos | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoplayfornonVolume` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-f75af47300341c6a` | Ocultar la lista de más usadas del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ShowOrHideMostUsedApps` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-a67cf2b0d587b621` | Bloquear la grabación de juegos en todo el equipo | `HKLM\Software\Policies\Microsoft\Windows\GameDVR` → `AllowGameDVR` | REG_DWORD `0` | 6 | cambio | medio |
+| `reg-e4781776ab7bb3a3` | Desactivar la ubicación en todo el equipo | `HKLM\Software\Policies\Microsoft\Windows\LocationAndSensors` → `DisableLocation` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-71c07f58e47e83c0` | Desactivar los sensores del equipo | `HKLM\Software\Policies\Microsoft\Windows\LocationAndSensors` → `DisableSensors` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-b99ac71dc24b039b` | Bloquear el uso automático de la red en la página de mapas | `HKLM\Software\Policies\Microsoft\Windows\Maps` → `AllowUntriggeredNetworkTrafficOnSettingsPage` | REG_DWORD `0` | 1 | cambio | bajo |
+| `reg-879f2e46ddfca65b` | Desactivar la actualización automática de mapas | `HKLM\Software\Policies\Microsoft\Windows\Maps` → `AutoDownloadAndUpdateMapData` | REG_DWORD `0` | 1 | cambio | bajo |
+| `reg-160e4d3c227de64e` | Desactivar la copia de mensajes de texto en la nube | `HKLM\Software\Policies\Microsoft\Windows\Messaging` → `AllowMessageSync` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-8dd70fe37086784f` | Desactivar las revisiones periódicas de conexión | `HKLM\Software\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator` → `DisablePassivePolling` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-71ecb06b98de45bd` | Desactivar las pruebas activas de conexión | `HKLM\Software\Policies\Microsoft\Windows\NetworkConnectivityStatusIndicator` → `NoActiveProbe` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-b558d7b70d446dec` | Desactivar OneDrive en este equipo | `HKLM\Software\Policies\Microsoft\Windows\OneDrive` → `DisableFileSyncNGSC` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-f75d668ed8272d91` | Quitar la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Windows\Personalization` → `NoLockScreen` | REG_DWORD `1` | 4 | cambio | bajo |
+| `reg-33a0217480f81b13` | Desactivar la cámara en la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Windows\Personalization` → `NoLockScreenCamera` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-dd58eba3ce10f029` | Registrar lo que ejecuta PowerShell | `HKLM\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging` → `EnableScriptBlockLogging` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-8bca7ac3bcefc54b` | Desactivar la revisión automática de problemas | `HKLM\Software\Policies\Microsoft\Windows\ScheduledDiagnostics` → `EnabledExecution` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-f8e3827591345426` | Desactivar la sincronización de ajustes de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-5a7f510b7842527a` | Bloquear la reactivación: los ajustes de las aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableApplicationSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-a588b26b125c5196` | Desactivar la sincronización de la lista de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableAppSyncSettingSync` | REG_DWORD `2` | 1 | cambio | bajo |
+| `reg-3104369157402d62` | Bloquear la reactivación: la lista de aplicaciones | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableAppSyncSettingSyncUserOverride` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-e03de717fbf72b2f` | Desactivar la sincronización de contraseñas | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableCredentialsSettingSync` | REG_DWORD `2` | 3 | cambio | medio |
+| `reg-28a7f7bbf4c3e20f` | Bloquear la reactivación: las contraseñas | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableCredentialsSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-f8244e1f170c4c1a` | Desactivar la sincronización del tema del escritorio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableDesktopThemeSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-36b122979379f2b4` | Bloquear la reactivación: el tema del escritorio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableDesktopThemeSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-004b804448a0b005` | Desactivar la sincronización de la personalización | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisablePersonalizationSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-e8bc44bba08580a3` | Bloquear la reactivación: la personalización | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisablePersonalizationSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-a9c4ccdfec56a8d0` | Desactivar la sincronización de ajustes de Windows | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSettingSync` | REG_DWORD `2` | 3 | cambio | medio |
+| `reg-179f13fbb249e62b` | Bloquear la reactivación: los ajustes de Windows | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSettingSyncUserOverride` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-467889c7c048b641` | Desactivar la sincronización del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableStartLayoutSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-d0851cfd2cf5ed3c` | Bloquear la reactivación: el menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableStartLayoutSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-75bd7dae1f4b2ef1` | Pausar la sincronización en conexiones de uso medido | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableSyncOnPaidNetwork` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-d64290e81bb32a51` | Desactivar la sincronización del navegador | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWebBrowserSettingSync` | REG_DWORD `2` | 2 | cambio | bajo |
+| `reg-fac48c8a410b200c` | Bloquear la reactivación: el navegador | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWebBrowserSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-dbc63bb141765ae0` | Desactivar la sincronización de los demás ajustes | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWindowsSettingSync` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-0b3ad5a862f68b8d` | Bloquear la reactivación: los demás ajustes | `HKLM\Software\Policies\Microsoft\Windows\SettingSync` → `DisableWindowsSettingSyncUserOverride` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-f13a9af9d93b5a7a` | Desactivar la limpieza automática de archivos | `HKLM\Software\Policies\Microsoft\Windows\StorageSense` → `AllowStorageSenseGlobal` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-475f1874f8e875e4` | Desactivar el historial del portapapeles | `HKLM\Software\Policies\Microsoft\Windows\System` → `AllowClipboardHistory` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-e3b3b234e3f83d5b` | Desactivar el portapapeles compartido entre equipos | `HKLM\Software\Policies\Microsoft\Windows\System` → `AllowCrossDeviceClipboard` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-e231fd8e29e0a8dc` | Quitar el desenfoque del fondo al iniciar sesión | `HKLM\Software\Policies\Microsoft\Windows\System` → `DisableAcrylicBackgroundOnLogon` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-d8b2ab34f205ee50` | Ocultar los avisos en la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Windows\System` → `DisableLockScreenAppNotifications` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-ceb8fa2e35e44d50` | Desactivar el registro de actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableActivityFeed` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-60aeceefe1504eb9` | No seguir tareas entre equipos de la misma cuenta | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableCdp` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-05e3d6f8e19039f5` | No vincular un teléfono | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableMmx` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-776b6154624c9da1` | No anotar las actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `PublishUserActivities` | REG_DWORD `0` | 6 | cambio | bajo |
-| `reg-ee74a035540129e1` | No anotar las directivas aplicadas | `HKLM\Software\Policies\Microsoft\Windows\System` → `RSoPLogging` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-2d1db6f8357b0c4a` | No subir las actividades a la nube | `HKLM\Software\Policies\Microsoft\Windows\System` → `UploadUserActivities` | REG_DWORD `0` | 5 | cambio | bajo |
-| `reg-c16131829ef0a630` | No compartir muestras de escritura a mano | `HKLM\Software\Policies\Microsoft\Windows\TabletPC` → `PreventHandwritingDataSharing` | REG_DWORD `1` | 5 | relacionado | bajo |
-| `reg-2c95f2e29a0cbcb0` | Que el mantenimiento no despierte el equipo | `HKLM\Software\Policies\Microsoft\Windows\Task Scheduler\Maintenance` → `WakeUp` | REG_DWORD `0` | 1 | cambio | bajo |
-| `reg-2e635cf451e6b2dd` | Apagar Conectar ahora de Windows | `HKLM\Software\Policies\Microsoft\Windows\WCN\Registrars` → `EnableRegistrars` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-77ee773b0e747be4` | Sacar sus asistentes | `HKLM\Software\Policies\Microsoft\Windows\WCN\UI` → `DisableWcnUi` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-f74956629eda4d99` | No mandar informes de errores | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | REG_DWORD `1` | 5 | cambio | medio |
-| `reg-ae687143c0090ae4` | Informes de errores sin datos adicionales | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontSendAdditionalData` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-5fa0b7dc5a5cbc29` | No buscar en la nube | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowCloudSearch` | REG_DWORD `0` | 3 | cambio | medio |
-| `reg-095c19f5c479fb2c` | No usar la ubicación en la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowSearchToUseLocation` | REG_DWORD `0` | 3 | cambio | bajo |
-| `reg-5aafa655c83e8d9a` | Quitar los destacados de la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `EnableDynamicContentInWSB` | REG_DWORD `0` | 2 | cambio | bajo |
-| `reg-5e5e3f4215f696db` | Pausar la indización con batería | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventIndexOnBattery` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-43820ae7fe04bca8` | Impedir las consultas remotas al índice | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-e94692350529ed48` | Sin Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
+| `reg-60aeceefe1504eb9` | Desactivar la continuidad de tareas entre equipos | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableCdp` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-05e3d6f8e19039f5` | Bloquear la vinculación con un teléfono | `HKLM\Software\Policies\Microsoft\Windows\System` → `EnableMmx` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-776b6154624c9da1` | Bloquear el guardado de actividades | `HKLM\Software\Policies\Microsoft\Windows\System` → `PublishUserActivities` | REG_DWORD `0` | 6 | cambio | bajo |
+| `reg-ee74a035540129e1` | Desactivar el registro de directivas aplicadas | `HKLM\Software\Policies\Microsoft\Windows\System` → `RSoPLogging` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-2d1db6f8357b0c4a` | Bloquear la subida de actividades a la nube | `HKLM\Software\Policies\Microsoft\Windows\System` → `UploadUserActivities` | REG_DWORD `0` | 5 | cambio | bajo |
+| `reg-c16131829ef0a630` | Bloquear el envío de muestras de escritura a mano | `HKLM\Software\Policies\Microsoft\Windows\TabletPC` → `PreventHandwritingDataSharing` | REG_DWORD `1` | 5 | relacionado | bajo |
+| `reg-2c95f2e29a0cbcb0` | Bloquear el encendido por mantenimiento automático | `HKLM\Software\Policies\Microsoft\Windows\Task Scheduler\Maintenance` → `WakeUp` | REG_DWORD `0` | 1 | cambio | bajo |
+| `reg-2e635cf451e6b2dd` | Desactivar Conectar ahora de Windows | `HKLM\Software\Policies\Microsoft\Windows\WCN\Registrars` → `EnableRegistrars` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-77ee773b0e747be4` | Bloquear los asistentes de Conectar ahora | `HKLM\Software\Policies\Microsoft\Windows\WCN\UI` → `DisableWcnUi` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-f74956629eda4d99` | Desactivar los informes de errores | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `Disabled` | REG_DWORD `1` | 5 | cambio | medio |
+| `reg-ae687143c0090ae4` | Limitar los informes de errores a los datos básicos | `HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting` → `DontSendAdditionalData` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-5fa0b7dc5a5cbc29` | Desactivar la búsqueda en tus cuentas de la nube | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowCloudSearch` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-095c19f5c479fb2c` | Bloquear el uso de tu ubicación en la búsqueda | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `AllowSearchToUseLocation` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-5aafa655c83e8d9a` | Quitar las imágenes y efemérides del buscador | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `EnableDynamicContentInWSB` | REG_DWORD `0` | 2 | cambio | bajo |
+| `reg-5e5e3f4215f696db` | Pausar la indización de archivos con batería | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventIndexOnBattery` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-43820ae7fe04bca8` | Bloquear las búsquedas de otros equipos en este | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-e94692350529ed48` | Desactivar Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
 | `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-800dae90bf05b8ee` | Bajar solas e instalar según un horario | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | REG_DWORD `4` | 1 | cambio | medio |
-| `reg-346142e211d78705` | Esperar a que una persona reinicie | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-989d1a942ed984ef` | Mantener las actualizaciones automáticas | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | REG_DWORD `0` | 1 | cambio | medio |
+| `reg-800dae90bf05b8ee` | Usar la descarga automática con horario de instalación | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | REG_DWORD `4` | 1 | cambio | medio |
+| `reg-346142e211d78705` | Bloquear el reinicio automático con la sesión abierta | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-989d1a942ed984ef` | Activar las actualizaciones automáticas | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-6531ccf65cf0042e` | Quitar la IA del Bloc de notas | `HKLM\Software\Policies\WindowsNotepad` → `DisableAIFeatures` | REG_DWORD `1` | 5 | cambio | bajo |
-| `reg-0d0f1c76095f5230` | Guardar poco cuando Windows se cae | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `CrashDumpEnabled` | REG_DWORD `3` | 2 | cambio | medio |
-| `reg-f35bbf4d7a7bd9ac` | Sacar la carita | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisableEmoticon` | REG_DWORD `1` | 2 | sin respaldo | bajo |
-| `reg-30b60167a836dd4f` | Mostrar los datos del error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisplayParameters` | REG_DWORD `1` | 4 | sin respaldo | bajo |
+| `reg-0d0f1c76095f5230` | Guardar solo un archivo chico cuando Windows se cae | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `CrashDumpEnabled` | REG_DWORD `3` | 2 | cambio | medio |
+| `reg-f35bbf4d7a7bd9ac` | Ocultar la carita de la pantalla de error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisableEmoticon` | REG_DWORD `1` | 2 | sin respaldo | bajo |
+| `reg-30b60167a836dd4f` | Mostrar los códigos en la pantalla de error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisplayParameters` | REG_DWORD `1` | 4 | sin respaldo | bajo |
 | `reg-5f6e8b5cb101a615` | Permitir rutas de más de 260 caracteres | `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem` → `LongPathsEnabled` | REG_DWORD `1` | 5 | cambio | medio |
-| `reg-ed6504dd3cbeb621` | Que la placa de video organice su trabajo | `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` → `HwSchMode` | REG_DWORD `2` | 3 | sin respaldo | medio |
-| `reg-89a9f642c868bf73` | Que un desconocido no liste cuentas ni carpetas | `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` → `RestrictAnonymous` | REG_DWORD `1` | 2 | relacionado | medio |
-| `reg-854b6c62227ca30e` | No frenar los programas en segundo plano | `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling` → `PowerThrottlingOff` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-fd26b227c143059e` | No permitir el control remoto | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowFullControl` | REG_DWORD `0` | 2 | sin respaldo | medio |
-| `reg-c620b4be7e6fcb3f` | No permitir invitaciones | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowToGetHelp` | REG_DWORD `0` | 3 | sin respaldo | medio |
-| `reg-f32a7efa5baae36c` | Que la placa madre no instale programas | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` → `DisableWpbtExecution` | REG_DWORD `1` | 3 | sin respaldo | medio |
-| `reg-c1fc36b0f31d859c` | Apagar de verdad (sin inicio rápido) | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power` → `HiberbootEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
-| `reg-45d2d1b322dc6023` | Hora compatible con Linux en el mismo equipo | `HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation` → `RealTimeIsUniversal` | REG_DWORD `1` | 2 | sin respaldo | medio |
+| `reg-ed6504dd3cbeb621` | Activar la programación de GPU por hardware | `HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` → `HwSchMode` | REG_DWORD `2` | 3 | sin respaldo | medio |
+| `reg-89a9f642c868bf73` | Bloquear el acceso anónimo a la lista de cuentas y carpetas | `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` → `RestrictAnonymous` | REG_DWORD `1` | 2 | relacionado | medio |
+| `reg-854b6c62227ca30e` | Quitar el freno a los programas en segundo plano | `HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling` → `PowerThrottlingOff` | REG_DWORD `1` | 4 | cambio | medio |
+| `reg-fd26b227c143059e` | Bloquear el control del equipo por Asistencia remota | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowFullControl` | REG_DWORD `0` | 2 | sin respaldo | medio |
+| `reg-c620b4be7e6fcb3f` | Bloquear las invitaciones de Asistencia remota | `HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance` → `fAllowToGetHelp` | REG_DWORD `0` | 3 | sin respaldo | medio |
+| `reg-f32a7efa5baae36c` | Bloquear los programas que instala la placa madre | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` → `DisableWpbtExecution` | REG_DWORD `1` | 3 | sin respaldo | medio |
+| `reg-c1fc36b0f31d859c` | Desactivar el inicio rápido | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power` → `HiberbootEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
+| `reg-45d2d1b322dc6023` | Usar la hora universal en el reloj del equipo | `HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation` → `RealTimeIsUniversal` | REG_DWORD `1` | 2 | sin respaldo | medio |
 
 ## Excluidos (P-24)
 
