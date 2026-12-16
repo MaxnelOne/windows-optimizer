@@ -10842,6 +10842,94 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-54594eff0a5b34ff",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Enabled",
+        "ruta": "Software\\Policies\\Microsoft\\Biometrics\\Credential Provider",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "Biometrics_EnableCredProv",
+          "referencia": "Biometrics.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7728,
+            "hasta": 7734
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "nada",
         "riesgo": "bajo"
       },
@@ -26767,6 +26855,128 @@
           },
           "opcion": "Disable_Windows_Suggestions",
           "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-d54fe82e4a83d868",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Enabled",
+        "ruta": "Software\\Policies\\Microsoft\\Biometrics",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "Biometrics_EnableBio",
+          "referencia": "Biometrics.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1124,
+            "hasta": 1124
+          },
+          "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 7716,
+            "hasta": 7722
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/TIW11/Modules/OpenTweaks/Assessments/Privacy/Biometrics.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "24e8f2a0bff240134afe3771646d67a78fb97b9f",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 34,
+            "hasta": 34
+          },
+          "opcion": "Biometrics",
+          "proyecto": "thisiswin11",
           "spdx": "MIT"
         }
       ],

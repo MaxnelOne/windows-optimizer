@@ -5270,6 +5270,66 @@
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
     },
+    "reg-54594eff0a5b34ff": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-54594eff0a5b34ff",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Enabled",
+        "ruta": "Software\\Policies\\Microsoft\\Biometrics\\Credential Provider",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-5820a5a19430ab11": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -12517,6 +12577,66 @@
         "colmena": "HKCU",
         "nombre": "EnableAccountNotifications",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "reg-d54fe82e4a83d868": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-d54fe82e4a83d868",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Enabled",
+        "ruta": "Software\\Policies\\Microsoft\\Biometrics",
         "vista": "nativa"
       },
       "relaciones": {
@@ -22085,6 +22205,71 @@
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
     {
+      "atomo": "reg-54594eff0a5b34ff",
+      "caso": "reg-54594eff0a5b34ff-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics\\Credential Provider": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-54594eff0a5b34ff",
+      "caso": "reg-54594eff0a5b34ff-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics\\Credential Provider": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-54594eff0a5b34ff",
+      "caso": "reg-54594eff0a5b34ff-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics\\Credential Provider": {
+          "Enabled": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-54594eff0a5b34ff",
+      "caso": "reg-54594eff0a5b34ff-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics\\Credential Provider": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-54594eff0a5b34ff",
+      "caso": "reg-54594eff0a5b34ff-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
       "atomo": "reg-5820a5a19430ab11",
       "caso": "reg-5820a5a19430ab11-aplicado",
       "espera": "aplicado",
@@ -30989,6 +31174,71 @@
             "valor": 0
           }
         }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-d54fe82e4a83d868",
+      "caso": "reg-d54fe82e4a83d868-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-d54fe82e4a83d868",
+      "caso": "reg-d54fe82e4a83d868-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-d54fe82e4a83d868",
+      "caso": "reg-d54fe82e4a83d868-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics": {
+          "Enabled": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-d54fe82e4a83d868",
+      "caso": "reg-d54fe82e4a83d868-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Biometrics": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-d54fe82e4a83d868",
+      "caso": "reg-d54fe82e4a83d868-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },
