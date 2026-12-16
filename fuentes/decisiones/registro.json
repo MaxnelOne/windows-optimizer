@@ -1499,22 +1499,6 @@
     },
     {
       "motivo": "debilita_seguridad",
-      "nota": "Saca la entrada con huella o cara, que suele ser más segura que una contraseña.",
-      "valores": [
-        {
-          "colmena": "HKLM",
-          "nombre": "Enabled",
-          "ruta": "Software\\Policies\\Microsoft\\Biometrics"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "Enabled",
-          "ruta": "Software\\Policies\\Microsoft\\Biometrics\\Credential Provider"
-        }
-      ]
-    },
-    {
-      "motivo": "debilita_seguridad",
       "nota": "Apaga el firewall.",
       "valores": [
         {
@@ -8112,6 +8096,54 @@
         "descripcion": "La ubicación del equipo no se guarda en tu cuenta de Microsoft. Vale para todas las cuentas del equipo.",
         "riesgo": "Si perdés el equipo o te lo roban, no vas a poder ubicarlo ni bloquearlo a distancia.",
         "titulo": "Desactivar Encontrar mi dispositivo"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "Biometrics_EnableCredProv",
+          "referencia": "Biometrics.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "Enabled",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Biometrics\\Credential Provider",
+      "textos": {
+        "descripcion": "Nadie puede usar huella ni cara para entrar a este equipo. No apaga el servicio biométrico de Windows. Vale para todas las cuentas del equipo.",
+        "riesgo": "Dejás de poder entrar con huella o cara y pasás a PIN o contraseña: comprobá que los recordás antes de aplicar.",
+        "titulo": "No iniciar sesión con huella ni cara"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "Biometrics_EnableBio",
+          "referencia": "Biometrics.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "Enabled",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Biometrics",
+      "textos": {
+        "descripcion": "Ni el inicio de sesión ni las aplicaciones pueden usar las funciones biométricas de Windows. Vale para todas las cuentas del equipo.",
+        "riesgo": "Dejás de poder entrar con huella o cara y pasás a PIN o contraseña: comprobá que los recordás antes de aplicar.",
+        "titulo": "Apagar la huella y la cara en todo Windows"
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0

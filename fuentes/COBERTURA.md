@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 266 |
-| Sobre valores de registro distintos | 265 |
-| En HKCU / HKLM | 115 / 151 |
-| Respaldados por 2 o más proyectos | 211 |
-| Respaldados por 1 proyecto y Microsoft | 55 |
+| Átomos | 268 |
+| Sobre valores de registro distintos | 267 |
+| En HKCU / HKLM | 115 / 153 |
+| Respaldados por 2 o más proyectos | 212 |
+| Respaldados por 1 proyecto y Microsoft | 56 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 162 (60 %) |
+| Microsoft documenta el cambio exacto (RF-14) | 164 (61 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (33 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `453563936e28f5b4c8b8782338a0db658e2691f81593903031abcbd5da66b9ea` |
+| SHA-256 de `catalogo/atomos/registro.json` | `1bdbc004dbca2c5d6f75274da95aa7a4c8e0e91842042f97c9abbaccb8d805b5` |
 
 ## Por fuente (regla R14)
 
@@ -28,11 +28,11 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | atlas | 416 | 129 | 129 |
 | bloatynosy | 176 | 92 | 93 |
 | debloat-windows-10 | 162 | 18 | 18 |
-| optimizer | 312 | 102 | 102 |
-| privacy-sexy | 590 | 94 | 94 |
+| optimizer | 312 | 103 | 103 |
+| privacy-sexy | 590 | 96 | 96 |
 | revi-playbook | 552 | 112 | 112 |
 | sophia | 111 | 42 | 42 |
-| thisiswin11 | 61 | 35 | 35 |
+| thisiswin11 | 61 | 36 | 36 |
 | tiny11builder | 55 | 21 | 21 |
 | win11debloat | 248 | 98 | 99 |
 | windows10debloater | 35 | 10 | 10 |
@@ -177,6 +177,8 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-1abd4f98db40e5a5` | No mandar muestras de lo que escribís | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\TextInput` → `AllowLinguisticDataCollection` | REG_DWORD `0` | 2 | cambio | bajo |
 | `reg-223c6aeb937976d9` | Configuración sin la página del programa Insider | `HKLM\Software\Microsoft\WindowsSelfHost\UI\Visibility` → `HideInsiderPage` | REG_DWORD `1` | 3 | sin respaldo | bajo |
 | `reg-7df780f6f82eb90f` | No recibir las novedades antes que los demás | `HKLM\Software\Microsoft\WindowsUpdate\UX\Settings` → `IsContinuousInnovationOptedIn` | REG_DWORD `0` | 3 | cambio | bajo |
+| `reg-d54fe82e4a83d868` | Apagar la huella y la cara en todo Windows | `HKLM\Software\Policies\Microsoft\Biometrics` → `Enabled` | REG_DWORD `0` | 3 | cambio | medio |
+| `reg-54594eff0a5b34ff` | No iniciar sesión con huella ni cara | `HKLM\Software\Policies\Microsoft\Biometrics\Credential Provider` → `Enabled` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-937e653bc751f875` | Desactivar los widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `AllowNewsAndInterests` | REG_DWORD `0` | 3 | cambio | bajo |
 | `reg-a3720f5c1e8fb55c` | Desactivar el tablero de widgets | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsBoard` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `HKLM\Software\Policies\Microsoft\Dsh` → `DisableWidgetsOnLockScreen` | REG_DWORD `1` | 1 | cambio | bajo |
@@ -323,7 +325,7 @@ catálogo o en esta sección.
 | Repetido | 45 |
 | Sin efecto propio | 38 |
 | Las fuentes se contradicen | 37 |
-| Debilita la seguridad (P-31) | 23 |
+| Debilita la seguridad (P-31) | 21 |
 | Otra edición de Windows | 17 |
 | Duda sobre la seguridad (P-31) | 13 |
 | No se sabe qué hace | 8 |
@@ -949,8 +951,6 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\AppHVSI` → `AllowAppHVSI_ProviderSet` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\AppHVSI` → `AuditApplicationGuard` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\AppV\CEIP` → `CEIPEnable` | `REG_DWORD 0` (2) | Otra edición de Windows: App-V es solo de Enterprise y Education. |
-| `HKLM\Software\Policies\Microsoft\Biometrics` → `Enabled` | `REG_DWORD 0` (3) | Debilita la seguridad (P-31): Saca la entrada con huella o cara, que suele ser más segura que una contraseña. |
-| `HKLM\Software\Policies\Microsoft\Biometrics\Credential Provider` → `Enabled` | `REG_DWORD 0` (1) | Debilita la seguridad (P-31): Saca la entrada con huella o cara, que suele ser más segura que una contraseña. |
 | `HKLM\Software\Policies\Microsoft\DeviceHealthAttestationService` → `EnableDeviceHealthAttestationService` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AddressBarMicrosoftSearchInBingProviderEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Edge` → `AIGenThemesEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |

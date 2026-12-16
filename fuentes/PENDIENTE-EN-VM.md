@@ -328,6 +328,8 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-346142e211d78705` | Esperar a que una persona reinicie | `NoAutoRebootWithLoggedOnUsers` | reiniciar | sí |
 | `reg-989d1a942ed984ef` | Mantener las actualizaciones automáticas | `NoAutoUpdate` | reiniciar | sí |
 | `reg-6531ccf65cf0042e` | Bloc de notas sin inteligencia artificial | `DisableAIFeatures` | nada | sí |
+| `reg-54594eff0a5b34ff` | No iniciar sesión con huella ni cara | `Enabled` | reiniciar | sí |
+| `reg-d54fe82e4a83d868` | Apagar la huella y la cara en todo Windows | `Enabled` | reiniciar | sí |
 
 ## Pendiente de T-017: Desactivar Copilot
 
