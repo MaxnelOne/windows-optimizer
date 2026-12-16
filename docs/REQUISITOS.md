@@ -57,5 +57,5 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 | RNF-02 | **Medible:** cada fase tiene métricas numéricas de terminado, y quien entrega las informa. | Cada reporte de sesión incluye la tabla de métricas. |
 | RNF-03 | **Trazable:** cada decisión de diseño está en un ADR; cada tarea en el BACKLOG con su criterio de terminado. | Revisión cruzada: 0 decisiones sin ADR. |
 | RNF-04 | Motor PowerShell compatible con **Windows PowerShell 5.1** (el que trae Windows) y con PowerShell 7. | Las pruebas Pester corren en los dos. |
-| RNF-05 | **Para la 1.0.0: Windows 11 Pro x64** (P-27). Después: Windows 10 22H2, Windows 11 y Windows Server (ediciones con experiencia de escritorio), x64 y arm64. | Pruebas en la VM del laboratorio y uso en la PC del usuario; después, Matriz del laboratorio. |
+| RNF-05 | **De la 0.1 a la 0.4: Windows 11 Pro x64** (P-27). **Para la 1.0.0, todas** (P-35): Windows 10 22H2, Windows 11 y Windows Server (ediciones con experiencia de escritorio), x64 y arm64. | Pruebas en la VM del laboratorio y uso en la PC del usuario; después, Matriz del laboratorio. |
 | RNF-06 | Portable: sin instalador; no deja nada fuera de su carpeta salvo los respaldos y el registro de auditoría, en una ruta documentada. | Diff del sistema de archivos antes y después en VM. |
