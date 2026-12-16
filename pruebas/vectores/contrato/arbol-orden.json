@@ -1,0 +1,705 @@
+{
+  "adr": "0018",
+  "agrupacion": {
+    "caracteristicas": [
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "opinion",
+          "servicio-a"
+        ],
+        "id": "c.a",
+        "orden": 20,
+        "recomendacion": "opcional",
+        "tema": "escritorio"
+      },
+      {
+        "aplicacion": "los_compatibles",
+        "atomos": [
+          "boton",
+          "servicio-b",
+          "widgets"
+        ],
+        "id": "c.b",
+        "orden": 10,
+        "recomendacion": "opcional",
+        "tema": "escritorio"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "boton"
+        ],
+        "id": "g.a",
+        "orden": 100,
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "servicio-a"
+        ],
+        "id": "g.b",
+        "orden": 20,
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "servicio-b"
+        ],
+        "id": "g.c",
+        "orden": 20,
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "x0"
+        ],
+        "id": "g.d",
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "x1"
+        ],
+        "id": "g.e",
+        "orden": 9,
+        "recomendacion": "opcional",
+        "tema": "barra"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "opinion"
+        ],
+        "id": "s.a",
+        "recomendacion": "opcional",
+        "tema": "escritorio"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "widgets"
+        ],
+        "id": "s.b",
+        "orden": 0,
+        "recomendacion": "opcional",
+        "tema": "escritorio"
+      }
+    ],
+    "temas": [
+      {
+        "id": "escritorio",
+        "orden": 100
+      },
+      {
+        "id": "barra",
+        "orden": 110,
+        "padre": "escritorio"
+      }
+    ]
+  },
+  "atomos": {
+    "boton": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ba8f19bda584c019",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "boton",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "opinion": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-a751871c344b7975",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "opinion",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "servicio-a": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-b70a0c8e961be773",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "servicio-a",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "servicio-b": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-e09ad8ed7ecefe7c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "servicio-b",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "widgets": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-8b99cf000da4e201",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "widgets",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "x0": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-5707b85b2449a2fe",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "x",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-95169379be6563fd"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "x1": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-95169379be6563fd",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "x",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-5707b85b2449a2fe"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    }
+  },
+  "casos": [
+    {
+      "caso": "con-orden-sin-orden-y-con-empate",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": [
+        {
+          "id": "escritorio",
+          "nodos": [
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "s.b"
+            },
+            {
+              "clase": "opcion",
+              "estado": "nada",
+              "id": "s.a"
+            },
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "nada",
+              "id": "c.b",
+              "ocultas": 0,
+              "partes": [
+                "s.b",
+                "g.c",
+                "g.a"
+              ],
+              "visibles": 3
+            },
+            {
+              "aplicadas": 0,
+              "clase": "conjunto",
+              "estado": "nada",
+              "id": "c.a",
+              "ocultas": 0,
+              "partes": [
+                "s.a",
+                "g.b"
+              ],
+              "visibles": 2
+            },
+            {
+              "aplicadas": 0,
+              "clase": "grupo",
+              "estado": "nada",
+              "id": "barra",
+              "ocultas": 0,
+              "partes": [
+                "g.e",
+                "g.b",
+                "g.c",
+                "g.a",
+                "g.d"
+              ],
+              "visibles": 5
+            }
+          ],
+          "ocultas": 0
+        }
+      ],
+      "hallazgo": "ADR 0018",
+      "marcadas": []
+    },
+    {
+      "caso": "el-plan-de-un-grupo-no-sigue-la-pantalla",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [
+          "g.e",
+          "g.d"
+        ],
+        "marcadas": [
+          "g.a",
+          "g.b",
+          "g.c"
+        ],
+        "plan": [
+          "boton",
+          "servicio-a",
+          "servicio-b"
+        ]
+      },
+      "hallazgo": "ADR 0018",
+      "marcadas": [],
+      "toca": {
+        "clase": "grupo",
+        "id": "barra"
+      }
+    },
+    {
+      "caso": "el-plan-de-opciones-sueltas-no-sigue-la-pantalla",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "archivo": [
+            "vaciar_carpeta"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "desmarcadas": [],
+        "elegir": [],
+        "marcadas": [
+          "s.a",
+          "s.b"
+        ],
+        "plan": [
+          "opinion",
+          "widgets"
+        ]
+      },
+      "hallazgo": "ADR 0018",
+      "marcadas": [
+        "s.b"
+      ],
+      "toca": {
+        "clase": "opcion",
+        "id": "s.a"
+      }
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "arbol",
+  "version_esquema": "1.1.0"
+}

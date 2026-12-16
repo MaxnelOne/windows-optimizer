@@ -527,20 +527,21 @@ class Arbol:
 
     def __init__(self, agrupacion, atomos, motivos, detecciones):
         self.temas = sorted(agrupacion['temas'], key=lambda t: (t['orden'], t['id']))
-        self.cars = {c['id']: c for c in sorted(agrupacion['caracteristicas'], key=lambda c: c['id'])}
+        # `orden` es solo de la pantalla: planificar no lo mira (ADR 0018). Las que no lo traen van después, por id.
+        self.cars = {c['id']: c for c in sorted(agrupacion['caracteristicas'], key=lambda c: ('orden' not in c, c.get('orden', 0), c['id']))}
         self.motivos, self.detecciones = motivos, detecciones
         conj = {i: set(c['atomos']) for i, c in self.cars.items()}
         # Un conjunto no tiene átomos propios: son todos de características más chicas que contiene enteras.
         self.partes = {i: [j for j in self.cars if conj[j] < conj[i]] for i in self.cars}
         self.conjuntos = {i for i, p in self.partes.items() if p and set().union(*(conj[j] for j in p)) == conj[i]}
         orden = {t['id']: k for k, t in enumerate(self.temas)}
-        self.opciones = sorted((i for i in self.cars if i not in self.conjuntos), key=lambda i: (orden[self.cars[i]['tema']], i))
+        self.opciones = sorted((i for i in self.cars if i not in self.conjuntos), key=lambda i: orden[self.cars[i]['tema']])
         self.visibles = [i for i in self.opciones if caracteristica_visible(self.cars[i], motivos)]
         choca = {a['id']: set(a['relaciones']['conflictos']) for a in atomos}
         self.excluye = {i: [j for j in self.visibles if j != i and any(choca[x] & conj[j] for x in conj[i])] for i in self.opciones}
 
     def de(self, clase, i):
-        """Opciones de un grupo o de un conjunto, también las ocultas, en el orden del plan."""
+        """Opciones de un grupo o de un conjunto, también las ocultas, en el orden de la pantalla."""
         return [j for j in self.opciones if (j in self.partes[i] if clase == 'conjunto' else self.cars[j]['tema'] == i)]
 
     def oculta(self, i):
@@ -568,7 +569,7 @@ class Arbol:
                 continue
             grupos = [self._grupo('grupo', g['id'], marcadas) for g in self.temas if g.get('padre') == t['id']]
             sueltas = [{'clase': 'opcion', 'id': i, 'estado': 'completo' if i in marcadas else 'nada'} for i in self.visibles if self.cars[i]['tema'] == t['id']]
-            conjuntos = [self._grupo('conjunto', i, marcadas) for i in sorted(self.conjuntos) if self.cars[i]['tema'] == t['id']]
+            conjuntos = [self._grupo('conjunto', i, marcadas) for i in self.cars if i in self.conjuntos and self.cars[i]['tema'] == t['id']]
             ocultas = sum(g['ocultas'] for g in grupos) + sum(self.oculta(i) for i in self.de('grupo', t['id']))
             nodos = [n for n in sueltas + conjuntos + grupos if n['clase'] == 'opcion' or n['partes']]
             if nodos or ocultas:

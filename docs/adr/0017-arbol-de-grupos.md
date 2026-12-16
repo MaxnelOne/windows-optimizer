@@ -19,8 +19,8 @@ aplicación va junto, y un conjunto que toca varias apunta a las mismas partes. 
 Una opción sin grupo cuelga de su tema: es una característica de Windows con un solo cambio. Cuando aparece el segundo,
 se crea el grupo. El `id` de una opción no dice dónde está ni cambia al moverla.
 
-**Orden** dentro de un tema: opciones sueltas, conjuntos y grupos. Temas y grupos, por `orden` e id; opciones y
-conjuntos, por id. Es el mismo orden del plan (ADR 0011).
+**Orden** dentro de un tema: opciones sueltas, conjuntos y grupos. Temas y grupos, por `orden` e id;
+opciones y conjuntos, por id o por su `orden` si lo traen (ADR 0018). El plan no usa el orden de las opciones (ADR 0011).
 
 **Selección**: es una lista de **opciones**. Un conjunto nunca entra en ella: marcarlo marca sus partes, que por eso se
 ven marcadas en los dos lugares y se aplican una vez. El plan es la unión de las opciones marcadas (ADR 0011).

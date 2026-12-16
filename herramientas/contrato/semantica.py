@@ -302,7 +302,7 @@ def arbol_del_catalogo(doc):
                 salida.append(f'{x}: está en dos opciones, {duenio[x]} y {c["id"]}')
             duenio[x] = c['id']
     salida += [f'{i}: un grupo tiene dos opciones o más' for i, p in padre.items() if p and opciones[i] < 2]
-    return salida + categorias_repetidas(doc)
+    return salida + categorias_repetidas(doc) + sin_orden_claro(doc)
 
 
 def casi_lo_mismo(a, b):
@@ -323,6 +323,18 @@ def categorias_repetidas(doc):
     salida = [f'{i}: un conjunto junta opciones de dos grupos o más' for i, p in sorted(partes.items()) if len({tema[j] for j in p}) < 2]
     for n, (a, x) in enumerate(categorias):
         salida += [f'{b} es casi lo mismo que {a}' for b, y in categorias[n + 1:] if x and y and casi_lo_mismo(x, y)]
+    return salida
+
+
+def sin_orden_claro(doc):
+    """Si una opción trae `orden`, lo traen todas y sin empates dentro de un tema (ADR 0018)."""
+    vistos, salida = {}, []
+    for c in doc['caracteristicas'] if any('orden' in c for c in doc['caracteristicas']) else []:
+        otra = vistos.setdefault((c['tema'], c.get('orden')), c['id'])
+        if 'orden' not in c:
+            salida.append(f'{c["id"]}: le falta el orden')
+        elif otra != c['id']:
+            salida.append(f'{c["id"]}: tiene el mismo orden que {otra}')
     return salida
 
 

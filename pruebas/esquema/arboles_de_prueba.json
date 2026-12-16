@@ -1285,6 +1285,381 @@
       "espera": [
         "el conjunto c es casi lo mismo que el tema t"
       ]
+    },
+    {
+      "agrupacion": {
+        "caracteristicas": [
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g0-0"
+            ],
+            "id": "g0",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g1-0"
+            ],
+            "id": "g1",
+            "orden": 10,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g2-0"
+            ],
+            "id": "g2",
+            "orden": 20,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g3-0"
+            ],
+            "id": "g3",
+            "orden": 30,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g4-0"
+            ],
+            "id": "g4",
+            "orden": 40,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h0-0"
+            ],
+            "id": "h0",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h1-0"
+            ],
+            "id": "h1",
+            "orden": 10,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h2-0"
+            ],
+            "id": "h2",
+            "orden": 20,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h3-0"
+            ],
+            "id": "h3",
+            "orden": 30,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h4-0"
+            ],
+            "id": "h4",
+            "orden": 40,
+            "recomendacion": "opcional",
+            "tema": "h"
+          }
+        ],
+        "temas": [
+          {
+            "id": "t",
+            "orden": 1
+          },
+          {
+            "id": "g",
+            "orden": 2,
+            "padre": "t"
+          },
+          {
+            "id": "h",
+            "orden": 3,
+            "padre": "t"
+          }
+        ]
+      },
+      "caso": "todas-con-orden",
+      "espera": []
+    },
+    {
+      "agrupacion": {
+        "caracteristicas": [
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g0-0"
+            ],
+            "id": "g0",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g1-0"
+            ],
+            "id": "g1",
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g2-0"
+            ],
+            "id": "g2",
+            "orden": 20,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g3-0"
+            ],
+            "id": "g3",
+            "orden": 30,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g4-0"
+            ],
+            "id": "g4",
+            "orden": 40,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h0-0"
+            ],
+            "id": "h0",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h1-0"
+            ],
+            "id": "h1",
+            "orden": 10,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h2-0"
+            ],
+            "id": "h2",
+            "orden": 20,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h3-0"
+            ],
+            "id": "h3",
+            "orden": 30,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h4-0"
+            ],
+            "id": "h4",
+            "orden": 40,
+            "recomendacion": "opcional",
+            "tema": "h"
+          }
+        ],
+        "temas": [
+          {
+            "id": "t",
+            "orden": 1
+          },
+          {
+            "id": "g",
+            "orden": 2,
+            "padre": "t"
+          },
+          {
+            "id": "h",
+            "orden": 3,
+            "padre": "t"
+          }
+        ]
+      },
+      "caso": "a-una-le-falta-el-orden",
+      "espera": [
+        "g1: le falta el orden"
+      ]
+    },
+    {
+      "agrupacion": {
+        "caracteristicas": [
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g0-0"
+            ],
+            "id": "g0",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g1-0"
+            ],
+            "id": "g1",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g2-0"
+            ],
+            "id": "g2",
+            "orden": 20,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g3-0"
+            ],
+            "id": "g3",
+            "orden": 30,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "g4-0"
+            ],
+            "id": "g4",
+            "orden": 40,
+            "recomendacion": "opcional",
+            "tema": "g"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h0-0"
+            ],
+            "id": "h0",
+            "orden": 0,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h1-0"
+            ],
+            "id": "h1",
+            "orden": 10,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h2-0"
+            ],
+            "id": "h2",
+            "orden": 20,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h3-0"
+            ],
+            "id": "h3",
+            "orden": 30,
+            "recomendacion": "opcional",
+            "tema": "h"
+          },
+          {
+            "aplicacion": "todos_o_ninguno",
+            "atomos": [
+              "h4-0"
+            ],
+            "id": "h4",
+            "orden": 40,
+            "recomendacion": "opcional",
+            "tema": "h"
+          }
+        ],
+        "temas": [
+          {
+            "id": "t",
+            "orden": 1
+          },
+          {
+            "id": "g",
+            "orden": 2,
+            "padre": "t"
+          },
+          {
+            "id": "h",
+            "orden": 3,
+            "padre": "t"
+          }
+        ]
+      },
+      "caso": "dos-con-el-mismo-orden",
+      "espera": [
+        "g1: tiene el mismo orden que g0"
+      ]
     }
   ],
   "formato": "arboles-de-prueba"
