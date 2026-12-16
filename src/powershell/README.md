@@ -48,7 +48,7 @@ avisa y sale con 1.
 | `interfaz/elevacion.ps1` | pasa a administrador: corre una copia comprobada en una carpeta que solo tocan los administradores, y la borra al cargar |
 | `interfaz/salida.ps1`, `interfaz/Dibujo.cs` | la consola de verdad: leer teclas y escribir renglones |
 | `motor/` | la lógica: catálogo, filtro, plan, registro, respaldo, aplicar y revertir |
-| `motor/arbol.ps1` | los grupos que muestra la lista, en qué orden van las opciones y qué se marca con cada una (ADR 0017 y 0018) |
+| `motor/arbol.ps1` | los grupos que muestra la lista, en qué orden van las opciones y qué más cambia al poner una en Sí o en No (ADR 0017 y 0018) |
 | `motor/lectura.ps1` | confirma cada cambio con una lectura de otro proceso, por WMI (ADR 0016). Arriba del archivo dice qué tipos no puede comparar |
 | `motor/sistema.ps1` | arma el equipo, real o simulado, que usa la lógica |
 | `nativo/Datos.cs` | JSON canónico y validador de esquemas |

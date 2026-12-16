@@ -243,7 +243,7 @@ Describe 'Grupos' {
     }
     It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
         $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
-        $g | Should Match '▼ \[Parte\] Grupo 2 +riesgo medio +1 de 3 en Sí, 0 ya aplicadas'
+        $g | Should Match '▼ \[Parte\] Grupo 2 +riesgo medio +1 de 3 en Sí, 0 aplicadas'
         $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*2 de 3 en Sí'
         @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 3 en Sí'
     }

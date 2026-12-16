@@ -53,10 +53,12 @@ function Format-ValorTipo($App, $De, [bool]$Existe) {
     $v = Format-Valor $App $De $Existe
     if ($Existe -and $De.tipo_dato) { Get-Texto $App.Catalogo.Textos 'ui.valor.con_tipo' @{ valor = $v; tipo = $De.tipo_dato } } else { $v }
 }
-function Get-DetalleCambio($App, $Atomo, [int]$N, [int]$Total) {
+# De: el título de la opción. Si el único cambio se llama igual, no se repite
+function Get-DetalleCambio($App, $Atomo, [int]$N, [int]$Total, [string]$De) {
     $t = $App.Catalogo.Textos; $s = 2; $o = $Atomo.objetivo; $hay = $App.Lecturas[$Atomo.id]; $ilegible = Get-Texto $t 'ui.valor.ilegible'
-    $titulo = Format-Titulo $App $Atomo.id; if ($Total -gt 1) { $titulo = Get-Texto $t 'ui.plan.linea' @{ n = $N; titulo = $titulo } }
-    New-Linea $App 'ui.detalle.cambio' @{ titulo = $titulo } '' $s
+    $titulo = Format-Titulo $App $Atomo.id
+    if ($Total -eq 1 -and $titulo -ceq $De) { $s = 0 }
+    else { if ($Total -gt 1) { $titulo = Get-Texto $t 'ui.plan.linea' @{ n = $N; titulo = $titulo } }; New-Linea $App 'ui.detalle.cambio' @{ titulo = $titulo } '' $s }
     New-Linea $App 'ui.detalle.accion' @{ accion = (Get-Texto $t "ui.accion.$($Atomo.accion)") } '' ($s + 2)
     New-Linea $App 'ui.detalle.clave' @{ clave = (Format-Objetivo @{ colmena = $o.colmena; ruta = $o.ruta }) } '' ($s + 2)
     if ($Atomo.accion -ceq 'crear_clave') {
@@ -119,7 +121,7 @@ function Get-DetalleCompleto($App, $Fila) {
     $atomos = @(foreach ($x in $App.PorCaracteristica[$Fila.opcion].atomos) { $App.Catalogo.PorId[$x] }); $n = 0; $vacia = @{ t = ''; s = 0 }
     Get-DetalleOpcion $App $Fila | Where-Object { -not $_.fin }
     $vacia; New-Linea $App 'ui.detalle.cambia' @{} 'Cyan'
-    foreach ($a in $atomos) { $n++; Get-DetalleCambio $App $a $n $atomos.Count }
+    foreach ($a in $atomos) { $n++; Get-DetalleCambio $App $a $n $atomos.Count (Get-Texto $App.Catalogo.Textos "caracteristica.$($Fila.opcion).titulo") }
     $vacia; New-Linea $App 'ui.detalle.si_no' @{} 'Cyan'; New-Linea $App 'ui.detalle.no' @{} '' 2
     $vacia; New-Linea $App 'ui.detalle.revertir' @{} 'Cyan'; Get-DetalleReversion $App $atomos
     $vacia; New-Linea $App 'ui.detalle.fuentes' @{} 'Cyan'; Get-DetalleFuentes $App $atomos
