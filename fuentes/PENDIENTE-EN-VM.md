@@ -20,7 +20,7 @@ Con lo que salga se corrigen `requiere`, textos y requisitos en `decisiones/regi
 |---|---|---|---|---|
 | `reg-a0539871c23b629d` | Desactivar la aceleración del mouse | cerrar_sesion | En Configuración, "Mejorar la precisión del puntero" queda apagada; el puntero no acelera | ¿Rige sin cerrar sesión? ¿Alcanza con este valor, o los umbrales en 6 y 10 lo cambian? |
 | `reg-ca0fa49c76e6595c` | Ocultar Galería del panel del Explorador | reiniciar_explorer | Galería no está en el panel del Explorador | Build mínimo 22000 inferido: ¿desde qué build existe Galería? `Software\Classes` es un enlace a `HKU\<SID>_Classes`: ¿se escribe y se limpia la clave a través de él? |
-| `reg-95f9a7d5504107df` | Ocultar Inicio del panel del Explorador | reiniciar_explorer | Inicio no está en el panel del Explorador | Build mínimo 22000 inferido: ¿desde qué build tiene efecto? Mismo enlace que Galería. Con `8ab34d60`, ¿qué abre el Explorador? |
+| `reg-95f9a7d5504107df` | Ocultar la página Inicio del panel del Explorador | reiniciar_explorer | Inicio no está en el panel del Explorador | Build mínimo 22000 inferido: ¿desde qué build tiene efecto? Mismo enlace que Galería. Con `8ab34d60`, ¿qué abre el Explorador? |
 | `reg-529f85c03bff6292` | No abrir la barra de juegos con el control | cerrar_sesion | El botón central del control no abre la barra de juegos; Windows + G sí | Hace falta un control físico: si la VM no lo permite, comprobar solo el interruptor de Configuración. ¿Existe en Windows 10? |
 | `reg-e4b2cf7ae5537601` | No aprender de lo que escribís a mano | cerrar_sesion | El interruptor de personalización de entrada manuscrita y escritura queda apagado | ¿Queda apagado con este solo, o hace falta también `798dbbdf` y `76016d80`? |
 | `reg-798dbbdf251e8bb1` | No aprender de lo que escribís con el teclado | cerrar_sesion | El mismo interruptor | Lo mismo, con `e4b2cf7a` y `76016d80` |
@@ -85,7 +85,7 @@ documenta: si alguno no hace nada en Windows 11, se saca. Dudas propias:
 | `reg-c395a65a0f11beaf` | Quitar los widgets de la pantalla de bloqueo | `DisableWidgetsOnLockScreen` | cerrar_sesion | sí |
 | `reg-4e50e2efe3f6a987` | No sugerir contenido de otras empresas | `DisableThirdPartySuggestions` | cerrar_sesion | sí |
 | `reg-cc6a2e746b49a3e4` | Desactivar las sugerencias del cuadro de búsqueda | `DisableSearchBoxSuggestions` | reiniciar_explorer | sí |
-| `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HideRecommendedPersonalizedSites` | reiniciar_explorer | sí |
+| `reg-461d671c04c48585` | Quitar los sitios web recomendados del menú Inicio | `HideRecommendedPersonalizedSites` | reiniciar_explorer | sí |
 | `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `AllowGameDVR` | cerrar_sesion | sí |
 | `reg-5fa0b7dc5a5cbc29` | No buscar en la nube | `AllowCloudSearch` | cerrar_sesion | sí |
 | `reg-095c19f5c479fb2c` | No usar la ubicación en la búsqueda | `AllowSearchToUseLocation` | cerrar_sesion | sí |
@@ -142,12 +142,12 @@ Igual que la tanda 1. **Candidatos a salir** si en la 26300 no hacen nada, porqu
 | `reg-0ed3494383ff16cc` | Ver el detalle al copiar archivos | `EnthusiastMode` | nada | no |
 | `reg-b52d89ff38531649` | Abrir sin espera los programas del inicio | `StartupDelayInMSec` | cerrar_sesion | no |
 | `reg-f767dd11d3d508d8` | Sin aviso de poco espacio en disco | `NoLowDiskSpaceChecks` | cerrar_sesion | no |
-| `reg-9fef2e12c7664d2c` | Configuración sin la página Inicio | `SettingsPageVisibility` | nada | no |
+| `reg-9fef2e12c7664d2c` | Configuración sin su página Inicio | `SettingsPageVisibility` | nada | no |
 | `reg-e298d65e97719b96` | No sincronizar el idioma | `Enabled` | cerrar_sesion | no |
-| `reg-8d1b1aff3d57b2cd` | Todas las aplicaciones en una lista | `AllAppsViewMode` | reiniciar_explorer | no |
-| `reg-49730132f473db26` | Inicio sin el panel del teléfono | `IsEnabled` | reiniciar_explorer | no |
+| `reg-8d1b1aff3d57b2cd` | Menú Inicio con todas las aplicaciones en una lista | `AllAppsViewMode` | reiniciar_explorer | no |
+| `reg-49730132f473db26` | Menú Inicio sin el panel del teléfono | `IsEnabled` | reiniciar_explorer | no |
 | `reg-c16131829ef0a630` | No compartir muestras de escritura a mano | `PreventHandwritingDataSharing` | cerrar_sesion | no |
-| `reg-6930395eeb3aebd6` | Inicio con más lugar para tus anclados | `Start_Layout` | reiniciar_explorer | sí |
+| `reg-6930395eeb3aebd6` | Menú Inicio con más lugar para tus anclados | `Start_Layout` | reiniciar_explorer | sí |
 | `reg-c11ff9275fe8da69` | No mostrar archivos abiertos hace poco | `Start_TrackDocs` | reiniciar_explorer | sí |
 | `reg-acbac06574e0ebd5` | Configuración sin ayuda por internet | `AllowOnlineTips` | cerrar_sesion | sí |
 | `reg-3d40cc8d4f8f554e` | No volver a la ubicación original | `LinkResolveIgnoreLinkInfo` | cerrar_sesion | sí |
@@ -155,7 +155,7 @@ Igual que la tanda 1. **Candidatos a salir** si en la 26300 no hacen nada, porqu
 | `reg-dab2bdfd0d81ebcb` | Desactivar la reproducción automática en todas las unidades | `NoDriveTypeAutoRun` | cerrar_sesion | sí |
 | `reg-15c86ef6b6b9466d` | No recorrer el disco | `NoResolveSearch` | cerrar_sesion | sí |
 | `reg-5178d161085e2c96` | No usar el rastreo de NTFS | `NoResolveTrack` | cerrar_sesion | sí |
-| `reg-f29ce0c274adde1c` | Inicio sin la lista de todas las aplicaciones | `NoStartMenuMorePrograms` | reiniciar_explorer | sí |
+| `reg-f29ce0c274adde1c` | Menú Inicio sin la lista de todas las aplicaciones | `NoStartMenuMorePrograms` | reiniciar_explorer | sí |
 | `reg-40d32ade44cddb43` | No bajar listas de proveedores web | `NoWebServices` | cerrar_sesion | sí |
 | `reg-1abd4f98db40e5a5` | No mandar muestras de lo que escribís | `AllowLinguisticDataCollection` | cerrar_sesion | sí |
 | `reg-88bf6bb65a71203b` | Fuera del programa de mejora de la experiencia | `CEIPEnable` | reiniciar | sí |
@@ -175,12 +175,12 @@ Igual que la tanda 1. **Candidatos a salir** si en la 26300 no hacen nada, porqu
 | `reg-d7c2a9ea8313378a` | No juntar registros de diagnóstico adicionales | `LimitDiagnosticLogCollection` | reiniciar | sí |
 | `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `LimitDumpCollection` | reiniciar | sí |
 | `reg-c37bf0b45e93b2e4` | Explorador sin archivos de tu cuenta en la nube | `DisableGraphRecentItems` | reiniciar_explorer | sí |
-| `reg-726eef72872d247f` | Inicio sin la lista de aplicaciones nuevas | `HideRecentlyAddedApps` | reiniciar_explorer | sí |
-| `reg-5e4480678e8ed232` | Inicio sin la sección Recomendado | `HideRecommendedSection` | reiniciar_explorer | sí |
+| `reg-726eef72872d247f` | Menú Inicio sin la lista de aplicaciones nuevas | `HideRecentlyAddedApps` | reiniciar_explorer | sí |
+| `reg-5e4480678e8ed232` | Menú Inicio sin la sección Recomendado | `HideRecommendedSection` | reiniciar_explorer | sí |
 | `reg-b6a321f65816bdcf` | Sin reproducción automática en cámaras y teléfonos | `NoAutoplayfornonVolume` | cerrar_sesion | sí |
 | `reg-736d9c532d7d7767` | Sin globos que presentan funciones | `NoBalloonFeatureAdvertisements` | cerrar_sesion | sí |
 | `reg-efeaa5b8579c1ffc` | No ofrecer la tienda para abrir un archivo | `NoUseStoreOpenWith` | cerrar_sesion | sí |
-| `reg-f75af47300341c6a` | Inicio sin la lista de más usadas | `ShowOrHideMostUsedApps` | reiniciar_explorer | sí |
+| `reg-f75af47300341c6a` | Menú Inicio sin la lista de más usadas | `ShowOrHideMostUsedApps` | reiniciar_explorer | sí |
 | `reg-160e4d3c227de64e` | No guardar mensajes de texto en la nube | `AllowMessageSync` | cerrar_sesion | sí |
 | `reg-b558d7b70d446dec` | No usar OneDrive en este equipo | `DisableFileSyncNGSC` | reiniciar | sí |
 | `reg-8bca7ac3bcefc54b` | Sin la revisión automática de problemas | `EnabledExecution` | reiniciar | sí |
@@ -327,7 +327,7 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-800dae90bf05b8ee` | Bajar solas e instalar según un horario | `AUOptions` | reiniciar | sí |
 | `reg-346142e211d78705` | Esperar a que una persona reinicie | `NoAutoRebootWithLoggedOnUsers` | reiniciar | sí |
 | `reg-989d1a942ed984ef` | Mantener las actualizaciones automáticas | `NoAutoUpdate` | reiniciar | sí |
-| `reg-6531ccf65cf0042e` | Bloc de notas sin inteligencia artificial | `DisableAIFeatures` | nada | sí |
+| `reg-6531ccf65cf0042e` | Quitar la IA del Bloc de notas | `DisableAIFeatures` | nada | sí |
 | `reg-54594eff0a5b34ff` | No iniciar sesión con huella ni cara | `Enabled` | reiniciar | sí |
 | `reg-d54fe82e4a83d868` | Apagar la huella y la cara en todo Windows | `Enabled` | reiniciar | sí |
 

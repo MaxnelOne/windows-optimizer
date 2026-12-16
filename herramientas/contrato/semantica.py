@@ -302,7 +302,32 @@ def arbol_del_catalogo(doc):
                 salida.append(f'{x}: está en dos opciones, {duenio[x]} y {c["id"]}')
             duenio[x] = c['id']
     salida += [f'{i}: un grupo tiene dos opciones o más' for i, p in padre.items() if p and opciones[i] < 2]
+    return salida + categorias_repetidas(doc)
+
+
+def casi_lo_mismo(a, b):
+    """Dos juntas de opciones que comparten al menos el 80 % de cada una."""
+    return 5 * len(a & b) >= 4 * max(len(a), len(b))
+
+
+def categorias_repetidas(doc):
+    """Compara entre sí todas las categorías (temas, grupos y conjuntos) y exige que un conjunto cruce grupos (ADR 0017)."""
+    atomos = {c['id']: set(c['atomos']) for c in doc['caracteristicas']}
+    tema = {c['id']: c['tema'] for c in doc['caracteristicas']}
+    chicas = {i: {j for j in atomos if atomos[j] < atomos[i]} for i in atomos}
+    partes = {i: {j for j in p if not chicas[j]} for i, p in chicas.items() if p}
+    opciones = [i for i in atomos if i not in partes]
+    categorias = [(f'{"el grupo" if "padre" in t else "el tema"} {t["id"]}',
+                   {i for i in opciones if tema[i] == t['id'] or padre_de(doc, tema[i]) == t['id']}) for t in doc['temas']]
+    categorias += [(f'el conjunto {i}', p) for i, p in sorted(partes.items())]
+    salida = [f'{i}: un conjunto junta opciones de dos grupos o más' for i, p in sorted(partes.items()) if len({tema[j] for j in p}) < 2]
+    for n, (a, x) in enumerate(categorias):
+        salida += [f'{b} es casi lo mismo que {a}' for b, y in categorias[n + 1:] if x and y and casi_lo_mismo(x, y)]
     return salida
+
+
+def padre_de(doc, tema):
+    return next((t.get('padre') for t in doc['temas'] if t['id'] == tema), None)
 
 
 def cumple(accion, deseado, actual):

@@ -41,6 +41,7 @@ from contrato.esquemas import Esquemas  # noqa: E402
 DIR = os.path.join(RAIZ, 'pruebas', 'esquema')
 REGLAS_MD = os.path.join(RAIZ, 'catalogo', 'esquema', 'REGLAS.md')
 VECTORES = os.path.join(DIR, 'vectores_id.json')
+ARBOLES = os.path.join(DIR, 'arboles_de_prueba.json')
 DIFICILES = os.path.join(DIR, 'nucleos_dificiles.json')
 DIR_VECTORES = os.path.join(RAIZ, 'pruebas', 'vectores', 'contrato')
 SIN_FORMATO = {'respaldo'}  # los respaldos los escriben los motores; no se exige forma canónica
@@ -276,6 +277,10 @@ def main(argv):
     arbol = [x for clase, r, doc, *_ in validos if clase == 'agrupacion' and r.startswith('catalogo/') for x in semantica.arbol_del_catalogo(doc)]
     print(f'[3c] problemas en el árbol de grupos del catálogo (ADR 0017): {len(arbol)}')
     fallas += arbol
+    arboles = canonico.leer(ARBOLES)[0]['casos']
+    mal = [(c['caso'], c['espera'], sal) for c in arboles for sal in [semantica.arbol_del_catalogo(c['agrupacion'])] if sal != c['espera']]
+    print(f'[3d] árboles de prueba con el resultado esperado (ADR 0017): {len(arboles) - len(mal)}/{len(arboles)}')
+    fallas += [f'árbol {n}: espera {e}, obtuvo {o}' for n, e, o in mal]
 
     casos = correr_casos(ctx)
     ok_inv = sum(1 for c in casos if c[5])

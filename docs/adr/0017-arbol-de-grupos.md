@@ -12,7 +12,7 @@ aplicación va junto, y un conjunto que toca varias apunta a las mismas partes. 
 | Nodo | Qué es en los datos |
 |---|---|
 | **Tema** | un tema sin `padre`. No se marca |
-| **Grupo** | un tema con `padre`: una característica o aplicación de Windows, con su nombre |
+| **Grupo** | un tema con `padre`: una característica o aplicación de Windows |
 | **Opción** | una característica con átomos propios: la parte más chica que sirve por sí sola. Los átomos que solo funcionan juntos son una sola opción |
 | **Conjunto** | una característica cuyos átomos son todos de otras más chicas que contiene enteras. Sus partes son esas opciones |
 
@@ -47,6 +47,16 @@ opciones o más; va después de su tema y antes del siguiente; un átomo está e
 `los_compatibles`, cuelga de un tema y no tiene átomos propios. El título de una opción se entiende sin leer el del
 grupo, porque también se ve dentro de un conjunto.
 
+**Categorías sin repetir** (P-36): dos categorías cualesquiera, sean temas, grupos o conjuntos, no pueden ser casi lo mismo:
+compartir al menos el 80 % de las opciones de las dos. Un tema cuenta las suyas y las de sus grupos.
+- Una misma opción puede verse en más de una categoría si tiene relación real con ellas: es el mismo id, con el mismo
+  nombre, y se marca y se aplica una vez. Hoy eso solo lo hace un conjunto.
+- Las partes de un conjunto son de dos grupos o más (las opciones sueltas de un tema cuentan como uno).
+- Si marcar un grupo entero tiene un sentido claro, lo dice el título del grupo, y su descripción avisa qué más se pierde.
+
+**Opciones que se incluyen**: si una hace también lo que hace otra, su descripción lo dice y nombra a la otra. Si hacen lo
+mismo, queda una. Esto se revisa a mano: depende de qué hace cada valor en Windows y no de sus átomos.
+
 Vectores: `arbol.json`, con el árbol para una selección y lo que pasa al tocar un nodo.
 
 ## Alternativas
@@ -55,5 +65,6 @@ Vectores: `arbol.json`, con el árbol para una selección y lo que pasa al tocar
 - Permitir dos marcadas que se excluyen y frenar al confirmar: el error aparece tarde. El plan igual lo rechaza.
 
 ## Consecuencias
-- Dos conjuntos con las mismas partes, o una opción que contiene a otra, no se pueden expresar; el validador lo frena.
+- Dos conjuntos con las mismas partes, o una opción que contiene los átomos de otra, no se pueden expresar; el validador lo frena.
+- El catálogo quedó sin conjuntos: los cuatro que tenía repetían un grupo. Los motores los siguen admitiendo (`arbol.json`).
 - Las características que ya había siguen valiendo sin cambios.
