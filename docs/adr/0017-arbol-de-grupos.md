@@ -54,6 +54,15 @@ compartir al menos el 80 % de las opciones de las dos. Un tema cuenta las suyas 
 - Las partes de un conjunto son de dos grupos o más (las opciones sueltas de un tema cuentan como uno).
 - Si marcar un grupo entero tiene un sentido claro, lo dice el título del grupo, y su descripción avisa qué más se pierde.
 
+**Títulos como pregunta de sí o no** (RF-21, P-38): el título dice qué hace el programa si se responde Sí. Se guarda sin
+signos; el motor agrega `¿ ?` en la lista y lo usa tal cual en el plan.
+- Empieza con un verbo en infinitivo de una lista cerrada (`VERBOS`, en `semantica.py`), siempre con el mismo sentido:
+  Desactivar, deja de funcionar; Bloquear, se impide; Ocultar, un elemento de la pantalla deja de verse; Quitar, un aviso,
+  una sugerencia o un efecto deja de aparecer; Limitar, sigue con menos; Activar, Mostrar y otros, lo que dicen.
+- No lleva no, sin, ni, nunca, nada, nadie, ningún ni tampoco. Vale también para los átomos. Los nombres de tema y grupo
+  tampoco niegan; llevan verbo solo si responder Sí a todo el grupo tiene un único sentido.
+- No promete más de lo que hace el cambio. La descripción cuenta el resultado de responder Sí.
+
 **Opciones que se incluyen**: si una hace también lo que hace otra, su descripción lo dice y nombra a la otra. Si hacen lo
 mismo, queda una. Esto se revisa a mano: depende de qué hace cada valor en Windows y no de sus átomos.
 

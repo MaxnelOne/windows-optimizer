@@ -1,0 +1,131 @@
+{
+  "casos": [
+    {
+      "caso": "correcto",
+      "espera": [],
+      "textos": {
+        "caracteristica.x.titulo": "Quitar la aceleración del mouse"
+      }
+    },
+    {
+      "caso": "correcto-en-atomo",
+      "espera": [],
+      "textos": {
+        "atomo.x.titulo": "Desactivar Recall"
+      }
+    },
+    {
+      "caso": "palabra-que-contiene-una-negacion",
+      "espera": [],
+      "textos": {
+        "caracteristica.x.titulo": "Mostrar el menú normal de sincronización"
+      }
+    },
+    {
+      "caso": "empieza-con-no",
+      "espera": [
+        "caracteristica.x.titulo: niega con «No»",
+        "caracteristica.x.titulo: no empieza con un verbo de la lista"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "No bajar mapas por su cuenta"
+      }
+    },
+    {
+      "caso": "sin-en-el-medio",
+      "espera": [
+        "caracteristica.x.titulo: niega con «sin»"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Usar el mouse sin aceleración"
+      }
+    },
+    {
+      "caso": "que-x-no",
+      "espera": [
+        "caracteristica.x.titulo: niega con «no»"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Bloquear que las aplicaciones no entren"
+      }
+    },
+    {
+      "caso": "ningun-con-tilde",
+      "espera": [
+        "caracteristica.x.titulo: niega con «ningún»"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Permitir ningún aviso"
+      }
+    },
+    {
+      "caso": "nadie-en-atomo",
+      "espera": [
+        "atomo.x.titulo: niega con «nadie»"
+      ],
+      "textos": {
+        "atomo.x.titulo": "Permitir que nadie entre"
+      }
+    },
+    {
+      "caso": "sin-verbo",
+      "espera": [
+        "caracteristica.x.titulo: no empieza con un verbo de la lista"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Iconos a la izquierda"
+      }
+    },
+    {
+      "caso": "verbo-fuera-de-la-lista",
+      "espera": [
+        "caracteristica.x.titulo: no empieza con un verbo de la lista"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Impedir la descarga de mapas"
+      }
+    },
+    {
+      "caso": "verbo-en-atomo",
+      "espera": [
+        "atomo.x.titulo: no empieza con un verbo de la lista"
+      ],
+      "textos": {
+        "atomo.x.titulo": "Página de mapas"
+      }
+    },
+    {
+      "caso": "con-signos",
+      "espera": [
+        "caracteristica.x.titulo: lleva signos"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "¿Quitar la aceleración del mouse?"
+      }
+    },
+    {
+      "caso": "grupo-sin-verbo",
+      "espera": [],
+      "textos": {
+        "tema.x.titulo": "Explorador de archivos"
+      }
+    },
+    {
+      "caso": "grupo-que-niega",
+      "espera": [
+        "tema.x.titulo: niega con «sin»"
+      ],
+      "textos": {
+        "tema.x.titulo": "Paint sin inteligencia artificial"
+      }
+    },
+    {
+      "caso": "la-descripcion-puede-negar",
+      "espera": [],
+      "textos": {
+        "caracteristica.x.descripcion": "Windows no baja mapas."
+      }
+    }
+  ],
+  "formato": "titulos-de-prueba"
+}

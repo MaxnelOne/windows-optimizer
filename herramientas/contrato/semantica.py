@@ -279,6 +279,30 @@ def validar_agrupacion(doc, ids_atomos, textos_base):
     return sorted(set(salida))
 
 
+# Con qué empieza el título de una opción o de un átomo, siempre con el mismo sentido (ADR 0017, RF-21).
+VERBOS = ('Abrir', 'Activar', 'Agregar', 'Alinear', 'Bloquear', 'Buscar', 'Cerrar', 'Dar', 'Desactivar', 'Guardar',
+          'Limitar', 'Mantener', 'Mostrar', 'Ocultar', 'Pausar', 'Pedir', 'Permitir', 'Quitar', 'Registrar', 'Usar')
+NEGACIONES = {'no', 'sin', 'ni', 'nunca', 'nada', 'nadie', 'ningún', 'ninguno', 'ninguna', 'tampoco'}
+
+
+def titulos_confusos(textos):
+    """Títulos que no se pueden leer como una pregunta de sí o no: niegan, traen signos o no empiezan con un verbo."""
+    salida = []
+    for clave, texto in sorted(textos.items()):
+        clase, _, resto = clave.partition('.')
+        if clase not in ('atomo', 'caracteristica', 'tema') or not resto.endswith('.titulo'):
+            continue
+        palabras = re.findall(r'\w+', texto)
+        niega = [p for p in palabras if p.lower() in NEGACIONES]
+        if niega:
+            salida.append(f'{clave}: niega con «{niega[0]}»')
+        if re.search(r'[¿?.]', texto):
+            salida.append(f'{clave}: lleva signos')
+        if clase != 'tema' and (not palabras or palabras[0] not in VERBOS):
+            salida.append(f'{clave}: no empieza con un verbo de la lista')
+    return salida
+
+
 def arbol_del_catalogo(doc):
     """Reglas del ADR 0017 para la agrupación que se publica. No son del esquema 1.0.0: un motor no las exige."""
     salida, temas = [], doc['temas']
