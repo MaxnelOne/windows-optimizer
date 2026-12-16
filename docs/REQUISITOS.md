@@ -33,7 +33,7 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 - **Dividir:** si una opción de una fuente hace varias cosas, se divide en las opciones más chicas que sirven por sí solas. Los cambios que solo funcionan juntos (por ejemplo, dos valores que Windows lee a la vez) siguen siendo una sola opción.
 - **Conservar el conjunto:** esas partes quedan adentro de la opción original, que pasa a ser un grupo desplegable. El nombre y los textos los escribe el proyecto; no se copian de la fuente.
 - **Agrupar:** si varias fuentes tocan la misma característica o aplicación, se unen en un solo grupo sin repetir cambios. Este criterio manda sobre el anterior.
-- **Conjuntos que tocan varias aplicaciones:** cada parte vive en el grupo de su aplicación. El conjunto original también se ofrece como grupo y apunta a esas mismas partes: marcarla en un lugar la muestra marcada en el otro, y se aplica una sola vez.
+- **Conjuntos que tocan varias aplicaciones:** cada parte vive en el grupo de su aplicación. El conjunto original también se ofrece como grupo y apunta a esas mismas partes: marcarla en un lugar la muestra marcada en el otro, y se aplica una sola vez. Si todas sus partes están en un mismo grupo, el conjunto no se ofrece: repetiría ese grupo (P-36).
 - **Estados de un grupo:** nada marcado, marcado en parte y marcado completo. También muestra cuántas de sus partes ya están aplicadas.
 - **Partes ocultas:** si un grupo tiene partes irreversibles ocultas, dice cuántas son. Marcar el grupo completo marca solo lo visible.
 - **Opciones que se excluyen entre sí** (por ejemplo, buscador oculto o solo como icono): marcar el grupo completo no elige por la persona; se avisa y se elige a mano.
