@@ -37,7 +37,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 |---|---|---|---|---|
 | T-011 | Agrupación según RF-17 a RF-19 y extracción de registro (HKCU, HKLM y directivas) de las 14 fuentes para Windows 11 Pro x64 | A | T-008c (regla) | en revisión: 598 de 598 candidatos decididos (`742777d` y ajustes finales; P-31 a P-33) |
 | T-015 | Consola desplegable (RF-17), grupos por característica (RF-18) e interruptor "Opciones avanzadas" (RF-19) | B | T-008c | en revisión (`1f08611`) |
-| T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | en curso |
+| T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | candidata lista (`0fb96a3` de B, con `dd26071` de A): Pester 155/155 en 5.1 y 7. Falta que el usuario apruebe la lista, la revisión de R y el OK para integrar |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | pendiente |
 | T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | pendiente |
 | T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | pendiente |
