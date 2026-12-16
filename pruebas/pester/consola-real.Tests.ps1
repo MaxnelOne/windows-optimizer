@@ -25,11 +25,13 @@ Describe 'Consola real' {
         $r.fotos.plan.Contains('Simulación: nada de esto cambia tu equipo.') | Should Be $true # acentos bien
         $r.fotos.fin.Contains('marcada') | Should Be $false # borró lo que había dibujado
     }
-    It 'un conjunto, una parte suelta y lo irreversible con las opciones avanzadas: se aplica y se revierte' {
-        $app = Get-AppReal $true; $conjunto = @(Get-Nodos $app | Where-Object { $_.clase -ceq 'conjunto' })[0]
-        $parte = @(Get-Nodos $app | Where-Object { $_.clase -ceq 'grupo' } | ForEach-Object { $_.partes } | Where-Object { $conjunto.partes -cnotcontains $_ })[0]
+    It 'un grupo entero, una parte de otro y lo irreversible con las opciones avanzadas: se aplica y se revierte' {
+        $app = Get-AppReal $true; $esFijo = { param($i) @($app.PorCaracteristica[$i].atomos | Where-Object { $catalogo.PorId[$_].reversion.reversibilidad -ceq 'irreversible' }).Count }
+        # Un grupo sin opciones que se excluyan ni irreversibles, para saber cuántas marca
+        $grupo = @(Get-Nodos $app | Where-Object { $_.clase -ceq 'grupo' -and -not @($_.partes | Where-Object { $app.Arbol.Excluye[$_].Count -or (& $esFijo $_) }).Count })[0]
+        $parte = @(Get-Nodos $app | Where-Object { $_.clase -ceq 'grupo' } | ForEach-Object { $_.partes } | Where-Object { $grupo.partes -cnotcontains $_ -and -not (& $esFijo $_) })[0]
         $fijo = @($app.Arbol.Visibles | Where-Object { @($app.PorCaracteristica[$_].atomos | Where-Object { $catalogo.PorId[$_].reversion.reversibilidad -ceq 'irreversible' }).Count })[0]
-        $r = Invoke-Teclas $abrir (@('ventana 120 40', 'espera Esc: salir', 'letra v', 'espera desactivar opciones') + @(ConvertTo-Pasos (Get-Recorrido $app @("conjunto:$($conjunto.id)", $parte, $fijo))) + @("espera ($($conjunto.partes.Count + 2) marcadas)", 'foto marcada', 'letra a', 'espera Lo que se va a hacer'
+        $r = Invoke-Teclas $abrir (@('ventana 120 40', 'espera Esc: salir', 'letra v', 'espera desactivar opciones') + @(ConvertTo-Pasos (Get-Recorrido $app @("grupo:$($grupo.id)", $parte, $fijo))) + @("espera ($($grupo.partes.Count + 2) marcadas)", 'foto marcada', 'letra a', 'espera Lo que se va a hacer'
                 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', 'espera Esc: salir', 'letra r', 'espera Elegí qué respaldos', 'foto respaldos', 'tecla Enter', 'espera Elegí qué cambios', 'tecla Enter', 'espera Lo que se va a revertir'
                 'letra s', 'espera revertido', 'tecla Enter', 'espera Esc: salir', 'letra v', 'espera V: activar', 'tecla Esc'))
         $r.fin | Should Match '^FIN-DEL-PROGRAMA 0 ctrlc False cursor True'

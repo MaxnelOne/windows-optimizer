@@ -166,6 +166,13 @@ GRUPOS = [
     ('0017: conserva marcada una opción que se ocultó', "        marcadas, salida = set(marcadas) & set(self.visibles), []", "        marcadas, salida = set(marcadas), []\n        self.visibles = self.visibles + sorted(marcadas - set(self.visibles))\n        self.excluye = {**{i: [] for i in self.visibles}, **self.excluye}"),
     ('0017: el grupo con elecciones pendientes figura completo', "'en_parte' if self.sin_elegir(ven, marcadas) else 'completo'", "'en_parte' if any(not set(ven) & set(self.excluye[j]) for j in self.sin_elegir(ven, marcadas)) else 'completo'"),
     ('0017: cuenta aplicada una opción a medias', "return all(self.detecciones", "return any(self.detecciones"),
+    ('0018: no mira el orden', "('orden' not in c, c.get('orden', 0), c['id'])", "c['id']"),
+    ('0018: pone primero las que no tienen orden', "('orden' not in c, c.get('orden', 0), c['id'])", "(c.get('orden', -1), c['id'])"),
+    ('0018: toma el orden 0 como si faltara', "('orden' not in c, c.get('orden', 0), c['id'])", "(not c.get('orden'), c.get('orden', 0), c['id'])"),
+    ('0018: compara el orden como texto', "('orden' not in c, c.get('orden', 0), c['id'])", "('orden' not in c, str(c.get('orden', 0)), c['id'])"),
+    ('0018: no desempata por id', "('orden' not in c, c.get('orden', 0), c['id'])", "('orden' not in c, c.get('orden', 0), [-ord(x) for x in c['id']])"),
+    ('0018: ordena las opciones y no los conjuntos', "for i in self.cars if i in self.conjuntos and", "for i in sorted(self.conjuntos) if"),
+    ('0018: usa el orden también en el plan', "k = (0, temas[c['tema']], c['tema'], c['id'], i, x)", "k = (0, temas[c['tema']], c['tema'], f\"{c.get('orden', 10**6):09}\" + c['id'], i, x)"),
 ]
 
 
@@ -187,7 +194,7 @@ def main():
         fuente = f.read()
     esq = Esquemas()
     problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
-    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES), ('ADR 0016 y 0017', GRUPOS)):
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES), ('ADR 0016 a 0018', GRUPOS)):
         bien = 0
         for nombre, antes, despues in motores:
             if fuente.count(antes) != 1:

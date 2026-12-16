@@ -224,7 +224,8 @@ def plan(atomos):
             caso(f'tema-{t}' + (f'-sin-{x}' if x else ''), [c for c in del_tema if c != x])
     casos.append({'caso': 'sin-usuario-destino', 'seleccion': [c for c in todas if c not in {x for x, _ in choques}], 'entorno': {k: v for k, v in ENTORNO.items() if k != 'usuario_destino'},
                   'espera': espera([c for c in todas if c not in {x for x, _ in choques}], 26100, 1, False)})
-    return documento('plan', '0011', atomos, casos, agrupacion={k: doc[k] for k in ('temas', 'caracteristicas')})
+    return documento('plan', '0011', atomos, casos, agrupacion={'temas': doc['temas'],
+                     'caracteristicas': [{k: v for k, v in c.items() if k != 'orden'} for c in doc['caracteristicas']]})  # no cambia el plan (ADR 0018)
 
 
 def generar():

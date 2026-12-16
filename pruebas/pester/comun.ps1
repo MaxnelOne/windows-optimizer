@@ -243,7 +243,7 @@ function Test-VectorArbol($c, $at, $doc) {
     $nombre = @{}; $porId = @{}; $det = @{}; foreach ($n in $at.Keys) { $nombre[$at[$n].id] = $n; $porId[$at[$n].id] = $at[$n] }
     if ($c.detecciones) { foreach ($n in $c.detecciones.Keys) { $det[$at[$n].id] = $c.detecciones[$n] } }
     $op = @{}; if ($c.opciones) { $op = $c.opciones }
-    $car = foreach ($x in $doc.agrupacion.caracteristicas) { @{ id = $x.id; tema = $x.tema; aplicacion = $x.aplicacion; atomos = @($x.atomos | ForEach-Object { $at[$_].id }) } }
+    $car = foreach ($x in $doc.agrupacion.caracteristicas) { @{ id = $x.id; tema = $x.tema; orden = $x.orden; aplicacion = $x.aplicacion; atomos = @($x.atomos | ForEach-Object { $at[$_].id }) } }
     $mot = Get-Motivos $Esquemas @($at.Values) $c.entorno $op $det; $a = New-Arbol $doc.agrupacion.temas $car $porId $mot $det
     if ($c.ContainsKey('toca')) {
         $r = Switch-Nodo $a $c.toca.clase $c.toca.id $c.marcadas; $p = Get-Plan $r.Marcadas $doc.agrupacion.temas $car $porId $mot

@@ -17,7 +17,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | Microsoft documenta el cambio exacto (RF-14) | 164 (61 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (33 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `1bdbc004dbca2c5d6f75274da95aa7a4c8e0e91842042f97c9abbaccb8d805b5` |
+| SHA-256 de `catalogo/atomos/registro.json` | `5a906f4bc75081f3587bba6955c5dfac845549fd96c21ef0b65ef4bacfaa4747` |
 
 ## Por fuente (regla R14)
 
@@ -54,7 +54,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-163068032a6b75df` | Sacar el cartel de equipo no compatible (1 de 2) | `HKCU\Control Panel\UnsupportedHardwareNotificationCache` → `SV1` | REG_DWORD `0` | 2 | sin respaldo | bajo |
 | `reg-0d71b5ebf8e7fb9e` | Sacar el cartel de equipo no compatible (2 de 2) | `HKCU\Control Panel\UnsupportedHardwareNotificationCache` → `SV2` | REG_DWORD `0` | 4 | sin respaldo | bajo |
 | `reg-ca0fa49c76e6595c` | Ocultar Galería del panel del Explorador | `HKCU\Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
-| `reg-95f9a7d5504107df` | Ocultar Inicio del panel del Explorador | `HKCU\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
+| `reg-95f9a7d5504107df` | Ocultar la página Inicio del panel del Explorador | `HKCU\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}` → `System.IsPinnedToNameSpaceTree` | REG_DWORD `0` | 4 | sin respaldo | bajo |
 | `reg-e569ec3de4cf7ef4` | Activar el Modo de juego | `HKCU\Software\Microsoft\GameBar` → `AutoGameModeEnabled` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-dcab27f06403901f` | Quitar el aviso inicial de la barra de juegos | `HKCU\Software\Microsoft\GameBar` → `ShowStartupPanel` | REG_DWORD `0` | 4 | sin respaldo | bajo |
 | `reg-529f85c03bff6292` | No abrir la barra de juegos con el control | `HKCU\Software\Microsoft\GameBar` → `UseNexusForGameBarEnabled` | REG_DWORD `0` | 4 | cambio | medio |
@@ -119,7 +119,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-012f584b5cfc6833` | No sugerir qué ventana poner al lado | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `SnapAssist` | REG_DWORD `0` | 3 | sin respaldo | bajo |
 | `reg-6f4a47dabef15bca` | Quitar los avisos de cuenta del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_AccountNotifications` | REG_DWORD `0` | 4 | sin respaldo | medio |
 | `reg-4ea60cdaabb79f34` | Quitar las sugerencias del menú Inicio | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_IrisRecommendations` | REG_DWORD `0` | 6 | cambio | bajo |
-| `reg-6930395eeb3aebd6` | Inicio con más lugar para tus anclados | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_Layout` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-6930395eeb3aebd6` | Menú Inicio con más lugar para tus anclados | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_Layout` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-c11ff9275fe8da69` | No mostrar archivos abiertos hace poco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackDocs` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-cee817213f454dbe` | No registrar qué aplicaciones abrís | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `Start_TrackProgs` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-a5d43ce1f457b160` | Alinear a la izquierda los iconos de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` → `TaskbarAl` | REG_DWORD `0` | 7 | relacionado | bajo |
@@ -134,15 +134,15 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-f767dd11d3d508d8` | Sin aviso de poco espacio en disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoLowDiskSpaceChecks` | REG_DWORD `1` | 3 | sin respaldo | medio |
 | `reg-15c86ef6b6b9466d` | No recorrer el disco | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveSearch` | REG_DWORD `1` | 3 | cambio | medio |
 | `reg-5178d161085e2c96` | No usar el rastreo de NTFS | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoResolveTrack` | REG_DWORD `1` | 2 | cambio | medio |
-| `reg-f29ce0c274adde1c` | Inicio sin la lista de todas las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMorePrograms` | REG_DWORD `1` | 1 | cambio | medio |
+| `reg-f29ce0c274adde1c` | Menú Inicio sin la lista de todas las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoStartMenuMorePrograms` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-0d47678ed833c3e3` | Desactivar las experiencias personalizadas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` → `TailoredExperiencesWithDiagnosticDataEnabled` | REG_DWORD `0` | 10 | relacionado | bajo |
 | `reg-aa58ea9d7b739878` | Desactivar los avisos de las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications` → `ToastEnabled` | REG_DWORD `0` | 4 | sin respaldo | medio |
 | `reg-00a288ec22c7786e` | Quitar los resultados de Bing de la búsqueda | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `BingSearchEnabled` | REG_DWORD `0` | 7 | sin respaldo | bajo |
 | `reg-c808cf3656af00d9` | Ocultar la búsqueda de la barra de tareas | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `0` | 7 | relacionado | bajo |
 | `reg-751ca6fd29635d9f` | Mostrar la búsqueda solo como icono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Search` → `SearchboxTaskbarMode` | REG_DWORD `1` | 5 | relacionado | bajo |
 | `reg-e298d65e97719b96` | No sincronizar el idioma | `HKCU\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language` → `Enabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
-| `reg-8d1b1aff3d57b2cd` | Todas las aplicaciones en una lista | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `AllAppsViewMode` | REG_DWORD `2` | 2 | sin respaldo | bajo |
-| `reg-49730132f473db26` | Inicio sin el panel del teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe` → `IsEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
+| `reg-8d1b1aff3d57b2cd` | Menú Inicio con todas las aplicaciones en una lista | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start` → `AllAppsViewMode` | REG_DWORD `2` | 2 | sin respaldo | bajo |
+| `reg-49730132f473db26` | Menú Inicio sin el panel del teléfono | `HKCU\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe` → `IsEnabled` | REG_DWORD `0` | 2 | sin respaldo | bajo |
 | `reg-d1af1175edb0b5d4` | Configuración sin avisos sobre tu cuenta | `HKCU\Software\Microsoft\Windows\CurrentVersion\SystemSettings\AccountNotifications` → `EnableAccountNotifications` | REG_DWORD `0` | 2 | sin respaldo | medio |
 | `reg-5b2f19fafab8081a` | Usar el modo oscuro en las aplicaciones | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `AppsUseLightTheme` | REG_DWORD `0` | 6 | relacionado | bajo |
 | `reg-1d9068da230966b9` | Desactivar las transparencias | `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` → `EnableTransparency` | REG_DWORD `0` | 4 | cambio | bajo |
@@ -165,7 +165,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-4ef52e42633d73d7` | No ejecutar los archivos autorun | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoAutorun` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-dab2bdfd0d81ebcb` | Desactivar la reproducción automática en todas las unidades | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoDriveTypeAutoRun` | REG_DWORD `255` | 2 | cambio | medio |
 | `reg-40d32ade44cddb43` | No bajar listas de proveedores web | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `NoWebServices` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-9fef2e12c7664d2c` | Configuración sin la página Inicio | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `SettingsPageVisibility` | REG_SZ `hide:home` | 2 | sin respaldo | medio |
+| `reg-9fef2e12c7664d2c` | Configuración sin su página Inicio | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` → `SettingsPageVisibility` | REG_SZ `hide:home` | 2 | sin respaldo | medio |
 | `reg-43c430b78de88531` | Desactivar Cocreator en Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableCocreator` | REG_DWORD `1` | 3 | cambio | bajo |
 | `reg-47672954b2b6f174` | Desactivar el borrado generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeErase` | REG_DWORD `1` | 2 | sin respaldo | bajo |
 | `reg-8139a038ce59d497` | Desactivar el relleno generativo de Paint | `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Paint` → `DisableGenerativeFill` | REG_DWORD `1` | 3 | cambio | bajo |
@@ -234,11 +234,11 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-8b45bb38bdf766e2` | No compartir actualizaciones con otros equipos | `HKLM\Software\Policies\Microsoft\Windows\DeliveryOptimization` → `DODownloadMode` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-98f1a3a426c0078d` | No bajar los programas que pide un dispositivo | `HKLM\Software\Policies\Microsoft\Windows\Device Metadata` → `PreventDeviceMetadataFromNetwork` | REG_DWORD `1` | 3 | cambio | medio |
 | `reg-c37bf0b45e93b2e4` | Explorador sin archivos de la cuenta en la nube | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-726eef72872d247f` | Inicio sin la lista de aplicaciones nuevas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
-| `reg-461d671c04c48585` | Quitar los sitios web recomendados de Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
-| `reg-5e4480678e8ed232` | Inicio sin la sección Recomendado | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-726eef72872d247f` | Menú Inicio sin la lista de aplicaciones nuevas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-461d671c04c48585` | Quitar los sitios web recomendados del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
+| `reg-5e4480678e8ed232` | Menú Inicio sin la sección Recomendado | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedSection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-b6a321f65816bdcf` | Sin reproducción automática en cámaras y teléfonos | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `NoAutoplayfornonVolume` | REG_DWORD `1` | 1 | cambio | medio |
-| `reg-f75af47300341c6a` | Inicio sin la lista de más usadas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ShowOrHideMostUsedApps` | REG_DWORD `2` | 3 | cambio | bajo |
+| `reg-f75af47300341c6a` | Menú Inicio sin la lista de más usadas | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ShowOrHideMostUsedApps` | REG_DWORD `2` | 3 | cambio | bajo |
 | `reg-a67cf2b0d587b621` | Bloquear la grabación y transmisión de juegos | `HKLM\Software\Policies\Microsoft\Windows\GameDVR` → `AllowGameDVR` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-e4781776ab7bb3a3` | Apagar la ubicación en todo el equipo | `HKLM\Software\Policies\Microsoft\Windows\LocationAndSensors` → `DisableLocation` | REG_DWORD `1` | 3 | cambio | medio |
 | `reg-71c07f58e47e83c0` | Apagar los sensores del equipo | `HKLM\Software\Policies\Microsoft\Windows\LocationAndSensors` → `DisableSensors` | REG_DWORD `1` | 1 | cambio | medio |
@@ -298,7 +298,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-800dae90bf05b8ee` | Bajar solas e instalar según un horario | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | REG_DWORD `4` | 1 | cambio | medio |
 | `reg-346142e211d78705` | Esperar a que una persona reinicie | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | REG_DWORD `1` | 4 | cambio | medio |
 | `reg-989d1a942ed984ef` | Mantener las actualizaciones automáticas | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | REG_DWORD `0` | 1 | cambio | medio |
-| `reg-6531ccf65cf0042e` | Bloc de notas sin inteligencia artificial | `HKLM\Software\Policies\WindowsNotepad` → `DisableAIFeatures` | REG_DWORD `1` | 5 | cambio | bajo |
+| `reg-6531ccf65cf0042e` | Quitar la IA del Bloc de notas | `HKLM\Software\Policies\WindowsNotepad` → `DisableAIFeatures` | REG_DWORD `1` | 5 | cambio | bajo |
 | `reg-0d0f1c76095f5230` | Guardar poco cuando Windows se cae | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `CrashDumpEnabled` | REG_DWORD `3` | 2 | cambio | medio |
 | `reg-f35bbf4d7a7bd9ac` | Sacar la carita | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisableEmoticon` | REG_DWORD `1` | 2 | sin respaldo | bajo |
 | `reg-30b60167a836dd4f` | Mostrar los datos del error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisplayParameters` | REG_DWORD `1` | 4 | sin respaldo | bajo |

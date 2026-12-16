@@ -3,7 +3,7 @@
 # opciones: un grupo o un conjunto nunca entra en ella, solo marca o desmarca sus partes.
 #
 # Arbol   Temas      @{ id; ocultas; nodos }, en orden. Ocultas: solo las que se ocultan por ser irreversibles
-#         Visibles   ids de las opciones que se muestran, en el orden del plan
+#         Visibles   ids de las opciones que se muestran, en el orden de la pantalla
 #         Ven        lo mismo, como conjunto
 #         Excluye    id -> ids de las opciones visibles que no se pueden usar junto con ella
 #         Nodos      "clase:id" -> nodo
@@ -34,7 +34,8 @@ function New-Arbol($Temas, $Caracteristicas, $PorId, $Motivos, $Detecciones) {
         }
         if ($cubre.Count -eq $c.atomos.Count) { $partes[$c.id] = @($hay.Keys | Where-Object { $hay[$_] }) }
     }
-    $clave = @{}; foreach ($c in $Caracteristicas) { $clave[$c.id] = $orden[$c.tema] }
+    # Por tema y por orden; las que no lo traen, al final (ADR 0018). El plan no mira este campo
+    $clave = @{}; foreach ($c in $Caracteristicas) { $n = '1'; if ($null -ne $c.orden) { $n = '0' + ([long]$c.orden).ToString('d12') }; $clave[$c.id] = $orden[$c.tema] + [char]1 + $n }
     $opciones = @(Sort-Por @($Caracteristicas | ForEach-Object { $_.id } | Where-Object { -not $partes.ContainsKey($_) }) $clave)
     $oculta = @{}; $aplicada = @{}; $duenio = @{}
     foreach ($i in $opciones) {

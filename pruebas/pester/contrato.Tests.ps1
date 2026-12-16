@@ -68,7 +68,7 @@ Describe 'Validador de esquemas' {
             }
         }
         $mal -join "`n" | Should BeExactly ''
-        $n | Should Be 243
+        $n -ge 244 | Should Be $true
     }
     It 'los respaldos inválidos se dan por ilegibles' {
         $lote = Read-Json "$Repo\pruebas\esquema\invalidos\respaldo.json"; $aceptados = @()

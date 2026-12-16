@@ -112,6 +112,20 @@
           }
         }
       ]
+    },
+    {
+      "base": "validos/agrupacion/ejemplo.json",
+      "caso": "orden-de-opcion-negativo",
+      "espera": [
+        "R-AGR-CARACTERISTICA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/caracteristicas/0/orden",
+          "value": -1
+        }
+      ]
     }
   ],
   "clase": "agrupacion",
