@@ -33,7 +33,7 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 - **Dividir:** si una opción de una fuente hace varias cosas, se divide en las opciones más chicas que sirven por sí solas. Los cambios que solo funcionan juntos (por ejemplo, dos valores que Windows lee a la vez) siguen siendo una sola opción.
 - **Conservar el conjunto:** esas partes quedan adentro de la opción original, que pasa a ser un grupo desplegable. El nombre y los textos los escribe el proyecto; no se copian de la fuente.
 - **Agrupar:** si varias fuentes tocan la misma característica o aplicación, se unen en un solo grupo sin repetir cambios. Este criterio manda sobre el anterior.
-- **Conjuntos que tocan varias aplicaciones:** cada parte vive en el grupo de su aplicación. El conjunto original también se ofrece como grupo y apunta a esas mismas partes: marcarla en un lugar la muestra marcada en el otro, y se aplica una sola vez.
+- **Conjuntos que tocan varias aplicaciones:** cada parte vive en el grupo de su aplicación. El conjunto original también se ofrece como grupo y apunta a esas mismas partes: marcarla en un lugar la muestra marcada en el otro, y se aplica una sola vez. Si todas sus partes están en un mismo grupo, el conjunto no se ofrece: repetiría ese grupo (P-36).
 - **Estados de un grupo:** nada marcado, marcado en parte y marcado completo. También muestra cuántas de sus partes ya están aplicadas.
 - **Partes ocultas:** si un grupo tiene partes irreversibles ocultas, dice cuántas son. Marcar el grupo completo marca solo lo visible.
 - **Opciones que se excluyen entre sí** (por ejemplo, buscador oculto o solo como icono): marcar el grupo completo no elige por la persona; se avisa y se elige a mano.
@@ -57,5 +57,5 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 | RNF-02 | **Medible:** cada fase tiene métricas numéricas de terminado, y quien entrega las informa. | Cada reporte de sesión incluye la tabla de métricas. |
 | RNF-03 | **Trazable:** cada decisión de diseño está en un ADR; cada tarea en el BACKLOG con su criterio de terminado. | Revisión cruzada: 0 decisiones sin ADR. |
 | RNF-04 | Motor PowerShell compatible con **Windows PowerShell 5.1** (el que trae Windows) y con PowerShell 7. | Las pruebas Pester corren en los dos. |
-| RNF-05 | **Para la 1.0.0: Windows 11 Pro x64** (P-27). Después: Windows 10 22H2, Windows 11 y Windows Server (ediciones con experiencia de escritorio), x64 y arm64. | Pruebas en la VM del laboratorio y uso en la PC del usuario; después, Matriz del laboratorio. |
+| RNF-05 | **De la 0.1 a la 0.4: Windows 11 Pro x64** (P-27). **Para la 1.0.0, todas** (P-35): Windows 10 22H2, Windows 11 y Windows Server (ediciones con experiencia de escritorio), x64 y arm64. | Pruebas en la VM del laboratorio y uso en la PC del usuario; después, Matriz del laboratorio. |
 | RNF-06 | Portable: sin instalador; no deja nada fuera de su carpeta salvo los respaldos y el registro de auditoría, en una ruta documentada. | Diff del sistema de archivos antes y después en VM. |

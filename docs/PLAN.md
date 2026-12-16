@@ -50,7 +50,7 @@ El caso más simple que recorre todo el sistema. Incluye desde el inicio el pedi
 
 **Salida medible:** 100% de vectores en verde en PS 5.1 y 7; ida y vuelta aplicar → revertir deja el registro idéntico (diff vacío); 0 literales en la interfaz.
 
-### Alcance de la 1.0.0 (P-27)
+### Alcance de la 0.1 a la 0.4 (P-27)
 Solo **PowerShell, Windows 11 Pro x64 y español**. Cada etapa deja una versión que se puede usar, así que se puede frenar en cualquiera sin perder lo hecho. Orden de prioridad:
 
 ### Etapa 2 · Versión 0.1: registro completo
@@ -62,11 +62,16 @@ Solo **PowerShell, Windows 11 Pro x64 y español**. Cada etapa deja una versión
 - 0.2: servicios y tareas programadas.
 - 0.3: aplicaciones preinstaladas, características de Windows y comandos que se puedan revertir. Los irreversibles van en "Opciones avanzadas".
 
-### Etapa 4 · Versión 1.0.0
-Corrección de lo que aparezca en uso, revisión final y paquete.
+### Etapa 4 · Versión 0.4: cierre para Windows 11 Pro x64
+Corrección de lo que aparezca en uso, revisión y paquete.
+
+### Etapa 5 · Versión 1.0.0: PowerShell final, para todas las ediciones (P-35)
+- A: requisitos de edición, versión y arquitectura de cada opción, con evidencia, y las opciones que se dejaron afuera por ser de otra edición o versión.
+- B y D: pruebas en las plataformas de RNF-05, elevación con otra cuenta y equipos administrados por una empresa.
+- F: CI. R: revisión final.
 
 ### Después de la 1.0.0
-Otras ediciones y versiones de Windows, arm64, Windows Server, equipos administrados por una empresa, CI, otros idiomas, opciones descartadas (X-02) y la versión C# (P-19, P-26).
+Versión C# (P-19, P-26), otros idiomas y opciones descartadas (X-02).
 
 ### Cómo se ahorra uso (P-28)
 - Trabajan solo A y B. D y R, solo cuando hace falta.
