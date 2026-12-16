@@ -44,6 +44,7 @@ avisa y sale con 1.
 | `Optimizador.ps1`, `Optimizador.cmd` | abren el programa |
 | `interfaz/consola.ps1` | las pantallas y en qué orden van. Todo texto sale de una clave `ui.*`, `error.*` o del catálogo |
 | `interfaz/lista.ps1` | la lista: qué cambia con cada tecla (`Get-Paso`) y cómo se ve (`Get-Cuadro`), sin tocar la consola |
+| `interfaz/detalle.ps1` | la página de detalle de una opción: qué cambia, qué pasa al revertir y sus fuentes (RF-20) |
 | `interfaz/elevacion.ps1` | pasa a administrador: corre una copia comprobada en una carpeta que solo tocan los administradores, y la borra al cargar |
 | `interfaz/salida.ps1`, `interfaz/Dibujo.cs` | la consola de verdad: leer teclas y escribir renglones |
 | `motor/` | la lógica: catálogo, filtro, plan, registro, respaldo, aplicar y revertir |

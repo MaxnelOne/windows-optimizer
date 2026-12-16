@@ -32,6 +32,7 @@ try {
     Import-Module (Join-Path $PSScriptRoot 'OptimizerRebuild.psm1') -Force -DisableNameChecking
     $idioma = [Globalization.CultureInfo]::CurrentUICulture
     $datos = Open-Catalogo $catalogo @($idioma.Name, $idioma.TwoLetterISOLanguageName)
+    if ($datos) { $datos.Proyectos = Open-Proyectos $catalogo }
 }
 catch { $detalle = [string]$_ }
 if (-not $datos) { Stop-SinMotor 'ui.bloqueo.catalogo' $detalle }

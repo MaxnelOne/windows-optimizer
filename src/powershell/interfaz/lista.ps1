@@ -7,6 +7,8 @@
 #                     filas, cada una con padre) se despliega. opcion: el id que se marca, si no es el de la fila
 #         Arbol       si hay grupos, el de arbol.ps1. Una fila con nodo se marca según sus partes
 #         Detalle     id -> líneas del panel de la fila del cursor. Las que faltan las da DetalleDe {param($App, $Fila)}
+#                     Si no entran, la última línea es la que tiene fin
+#         Completo    {param($App, $Fila)} -> líneas de la página de detalle. Sin él, las del panel
 #         Lineas      en lugar de Filas, una página de texto que se desplaza
 #         Acciones    clave ui.tecla.* -> acción. Enter: la acción de esa tecla, si tiene
 #         Pie         @{ clave; datos }, una por tecla
@@ -214,8 +216,11 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
     $largo = [Math]::Max(0, $Ancho - $tramo.Length)
     $l = $cabeza + @(@{ t = ($raya * $largo) + $tramo; c = 'DarkGray' }) + $cuerpo
     if ($Vista.Detalle) {
-        $d = @(Split-Lineas (Get-DetalleDe $App $Vista $lista $e.Cursor) $Ancho)
-        if ($d.Count -gt $panel) { $d = @($d | Select-Object -First ($panel - 1)) + @(Split-Lineas @(New-Linea $App 'ui.aviso.hay_mas' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') } 'Yellow') $Ancho | Select-Object -First 1) }
+        $de = @(Get-DetalleDe $App $Vista $lista $e.Cursor); $d = @(Split-Lineas $de $Ancho)
+        if ($d.Count -gt $panel) {
+            $ultima = @($de | Where-Object { $_.fin }); if (-not $ultima.Count) { $ultima = @(New-Linea $App 'ui.aviso.hay_mas' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') } 'Yellow') }
+            $d = @($d | Select-Object -First ($panel - 1)) + @(Split-Lineas $ultima $Ancho | Select-Object -First 1)
+        }
         while ($d.Count -lt $panel) { $d += @{ t = '' } }
         $l += @(@{ t = $raya * $Ancho; c = 'DarkGray' }) + $d
     }
@@ -247,7 +252,10 @@ function Show-Vista($App, $Vista, $Estado) {
         }
         $Estado = Get-Paso $App $c.Estado $k $Vista $c.Lista $c.Alto
         if ($Estado.Accion -ceq 'detalle') {
-            if ($Vista.Detalle -and $Estado.Cursor) { [void](Show-Pagina $App 'ui.titulo.detalle' (Get-DetalleDe $App $Vista $c.Lista $Estado.Cursor)); if ($App.Salir) { $Estado.Accion = 'volver'; return $Estado } }
+            if ($Vista.Detalle -and $Estado.Cursor) {
+                if ($Vista.Completo) { $l = @(& $Vista.Completo $App $c.Lista.Filas[$c.Lista.Indice[$Estado.Cursor]]) } else { $l = Get-DetalleDe $App $Vista $c.Lista $Estado.Cursor }
+                [void](Show-Pagina $App 'ui.titulo.detalle' $l); if ($App.Salir) { $Estado.Accion = 'volver'; return $Estado }
+            }
             $Estado.Accion = ''; continue
         }
         if ($Estado.Accion) { return $Estado }

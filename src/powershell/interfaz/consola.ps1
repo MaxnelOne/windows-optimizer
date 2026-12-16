@@ -14,12 +14,14 @@ function Update-Estado($App) {
     $s = $App.Sistema; $sid = ''; if ($s.UsuarioDestino) { $sid = $s.UsuarioDestino.sid }
     $e = $s.Entorno.Clone(); $e.motor_acciones = $script:AccionesMotor; $e.usuario_destino = $sid; $e.proceso = $s.ProcesoSid
     $entradas = @(); $r = @($App.Sesion.Respaldos); for ($i = $r.Count - 1; $i -ge 0; $i--) { $entradas += $r[$i].Doc.entradas }
-    $App.Detecciones = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
+    $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
         if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
         $o = Resolve-Objetivo $a $sid
-        $App.Detecciones[$a.id] = Get-Deteccion $s.Registro $a $o
+        # Como Get-Deteccion, pero guarda lo leído para mostrarlo en el detalle. Sin lectura: no se pudo
+        $c = $null; if (-not (Test-SinColmena $s.Registro $o)) { $c = Get-Captura $s.Registro $a.accion $o }
+        if ($null -ne $c) { $App.Lecturas[$a.id] = $c; $App.Detecciones[$a.id] = 'no_aplicado'; if (Test-Cumple $a.accion $a $c) { $App.Detecciones[$a.id] = 'aplicado' } }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
     $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
@@ -124,6 +126,7 @@ function Get-DetalleOpcion($App, $Fila) {
     New-Linea $App 'ui.opcion.detalle' @{ alcance = (Get-Texto $t "ui.alcance.$alcance"); despues = (Get-Texto $t "ui.despues.$despues") } 'DarkGray'
     $niveles = @($atomos | ForEach-Object { $_.requisitos.ediciones.evidencia.nivel; $_.requisitos.build.evidencia.nivel; $_.requisitos.arquitecturas.evidencia.nivel })
     if ($niveles -ccontains 'desconocido') { New-Linea $App 'ui.opcion.sin_verificar' @{} 'DarkGray' }
+    Get-ResumenOpcion $App @(foreach ($x in $App.PorCaracteristica[$Fila.opcion].atomos) { $App.Catalogo.PorId[$x] })
 }
 function New-VistaPrincipal($App) {
     $t = $App.Catalogo.Textos; $s = $App.Sistema; $e = $s.Entorno; $filas = @()
@@ -137,7 +140,7 @@ function New-VistaPrincipal($App) {
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
     if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
-    $v = @{ Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }
+    $v = @{ Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) if ($Fila.nodo) { Switch-Eleccion $App $Eleccion $Fila.nodo.clase $Fila.nodo.id } else { Switch-Eleccion $App $Eleccion 'opcion' $Fila.opcion } }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
         Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') })

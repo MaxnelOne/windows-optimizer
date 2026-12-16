@@ -3,6 +3,9 @@
   "formato": "textos",
   "idioma": "es",
   "textos": {
+    "ui.accion.crear_clave": "crea una clave del registro",
+    "ui.accion.eliminar_valor": "borra un valor del registro",
+    "ui.accion.establecer_valor": "escribe un valor del registro",
     "ui.alcance.sistema": "a todas las cuentas del equipo",
     "ui.alcance.usuario": "solo a tu cuenta",
     "ui.alerta.advertencia": "atención",
@@ -45,6 +48,22 @@
     "ui.despues.nada": "se ve enseguida",
     "ui.despues.reiniciar": "se ve al reiniciar el equipo",
     "ui.despues.reiniciar_explorer": "se ve al reiniciar el Explorador de Windows",
+    "ui.detalle.accion": "Acción: {accion}",
+    "ui.detalle.ahora": "Ahora: {valor}",
+    "ui.detalle.cambia": "Qué cambia",
+    "ui.detalle.cambio": "{titulo}",
+    "ui.detalle.clave": "Clave: {clave}",
+    "ui.detalle.de_cambios": "{texto} (cambios: {cambios})",
+    "ui.detalle.fuentes": "Fuentes",
+    "ui.detalle.nombre": "Nombre: {nombre}",
+    "ui.detalle.queda": "Queda: {valor}",
+    "ui.detalle.revertir": "Al revertir",
+    "ui.detalle.texto": "{texto}",
+    "ui.detalle.vuelve": "Vuelve a lo que había justo antes de aplicarla. Si un valor no existía, se borra.",
+    "ui.documento.admx": "Plantilla de directivas (ADMX)",
+    "ui.documento.ayuda_cmdlet": "Ayuda de PowerShell",
+    "ui.documento.learn": "Microsoft Learn",
+    "ui.documento.policy_csp": "Directivas de MDM (Policy CSP)",
     "ui.elevacion.cambiado": "No se pudo abrir: los archivos del programa cambiaron mientras se abría, o no se pudieron leer. No se cambió nada. Volvé a abrirlo, y si sigue igual, descomprimí de nuevo el paquete.",
     "ui.elevacion.pidiendo": "El programa necesita permiso de administrador. Windows te lo va a pedir en otra ventana.",
     "ui.elevacion.rechazada": "No diste permiso de administrador, así que el programa no puede seguir. No se cambió nada.",
@@ -70,6 +89,21 @@
     "ui.formato.tema": "{titulo}: {descripcion}",
     "ui.formato.tema_ocultas": "{tema} (ocultas: {n})",
     "ui.formato.tramo": "{desde} a {hasta} de {total}",
+    "ui.fuente.archivo": {
+      "formas": {
+        "one": "{archivo}, línea {lineas}",
+        "other": "{archivo}, líneas {lineas}"
+      },
+      "variable": "n"
+    },
+    "ui.fuente.cambio": "Microsoft documenta este cambio exacto:",
+    "ui.fuente.documento": "{documento}: {identificador}",
+    "ui.fuente.propias": "Archivos de este programa:",
+    "ui.fuente.proyecto": "{nombre}: {repositorio}",
+    "ui.fuente.proyectos": "Proyectos que hacen este cambio:",
+    "ui.fuente.rango": "{desde} a {hasta}",
+    "ui.fuente.relacionado": "Microsoft documenta algo relacionado, no este cambio exacto:",
+    "ui.fuente.sin_microsoft": "No encontramos documentación de Microsoft sobre este cambio.",
     "ui.grupo.alerta": "Lo más serio de sus partes: {alerta}.",
     "ui.grupo.conjunto": "Junta opciones de varios grupos. Si marcás una acá, también queda marcada en su grupo, y se aplica una sola vez.",
     "ui.grupo.cuenta": {
@@ -109,10 +143,25 @@
     "ui.marca.recorte": "…",
     "ui.marca.si": "[x]",
     "ui.opcion.advertencia": "Atención: {texto}",
+    "ui.opcion.cambios": {
+      "formas": {
+        "one": "{n} cambio",
+        "other": "{n} cambios"
+      },
+      "variable": "n"
+    },
     "ui.opcion.deshecha": "La habías aplicado y se deshizo por fuera del programa.",
     "ui.opcion.detalle": "Afecta {alcance}; {despues}.",
+    "ui.opcion.fuentes": {
+      "formas": {
+        "one": "{n} fuente",
+        "other": "{n} fuentes"
+      },
+      "variable": "n"
+    },
     "ui.opcion.irreversible": "No se puede deshacer.",
     "ui.opcion.pisable": "La organización que administra este equipo puede deshacerla.",
+    "ui.opcion.resumen": "{cambios} y {fuentes}. Apretá {tecla} para ver todo.",
     "ui.opcion.reversion_desconocida": "No sabemos si se puede deshacer por completo.",
     "ui.opcion.sin_verificar": "Sin verificar en tu versión de Windows.",
     "ui.pie.aplicar": {
@@ -277,8 +326,12 @@
     "ui.titulo.resultado": "Resultado",
     "ui.titulo.revertir": "Lo que se va a revertir",
     "ui.titulo.trabajando": "Trabajando",
+    "ui.valor.clave_existe": "la clave existe",
+    "ui.valor.con_tipo": "{valor} ({tipo})",
+    "ui.valor.ilegible": "no se pudo leer",
     "ui.valor.no_existe": "no existe",
     "ui.valor.otro": "un dato que no se puede mostrar (tipo {tipo}, {n} bytes)",
+    "ui.valor.predeterminado": "el predeterminado de la clave",
     "ui.valor.vacio": "vacío"
   },
   "version_esquema": "1.0.0"
