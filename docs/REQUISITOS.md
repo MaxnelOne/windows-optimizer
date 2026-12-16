@@ -27,6 +27,7 @@ Cada requisito tiene un id (`RF-` funcional, `RNF-` no funcional). Las tareas de
 | RF-17 | **Lista desplegable.** Los temas contienen grupos y los grupos contienen opciones. Un grupo se puede marcar completo o desplegar para elegir qué partes aplicar. Ver detalle abajo. | 100% de los grupos se pueden marcar completos y por partes; marcar un grupo da el mismo plan que marcar todas sus partes visibles. |
 | RF-18 | **Un grupo por característica o aplicación.** Todo lo que modifica la misma característica o aplicación de Windows, venga de la fuente que venga, está junto en un grupo con su nombre (por ejemplo, "Desactivar Copilot"). | 0 características o aplicaciones repartidas en dos grupos; 0 cambios repetidos dentro de un grupo. |
 | RF-19 | **Opciones avanzadas.** Lo irreversible está oculto por defecto y solo aparece al activar "Opciones avanzadas". Se apaga de nuevo cada vez que se abre el programa. | Con el interruptor apagado, 0 cambios irreversibles visibles y 0 incluidos en el plan, aunque se marque un grupo completo. |
+| RF-20 | **Detalle completo de cada opción**: qué cambia exactamente (lugar, nombre, valor actual y valor nuevo de cada cambio), qué pasa al revertir y de qué fuentes sale. Se distingue si Microsoft documenta el cambio exacto, algo relacionado o nada (P-37). | Prueba de consola: las 222 opciones muestran todos sus cambios y todas sus fuentes. |
 
 ### Detalle de RF-17 a RF-19 (orden de las opciones)
 
