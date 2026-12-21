@@ -338,6 +338,22 @@ El grupo se arma en la 0.3, con la desinstalación de la aplicación. Hechos ya 
 - `RemoveMicrosoftCopilotApp` no figura para Pro en la documentación de Microsoft.
 - `ShowCopilotButton` era del panel anterior, que ya no existe.
 
+## Servicios y tareas programadas (T-016)
+
+Las preguntas del contrato (V-1 a V-5) están en el ADR 0019. En cada uno: que el cambio dure después de **Reiniciar**, que al revertir quede
+como antes y que una actualización de Windows no lo reponga. Con lo que salga se corrige `decisiones/servicios.json`.
+
+| Átomo | Objetivo | Efecto que hay que ver | Dudas |
+|---|---|---|---|
+| `svc-b9ba1cb67d9fceb9` | `DiagTrack` deshabilitado | No corre después de reiniciar | ¿Configuración, la Tienda y Windows Update siguen andando? |
+| `svc-57a3151d55535749` | `WSearch` deshabilitado | No corre; el menú Inicio encuentra aplicaciones | ¿Qué deja de encontrar? ¿El Explorador y Configuración siguen buscando? ¿Algo lo vuelve a habilitar? |
+| `svc-fa86e70d890e5821` | `PcaSvc` deshabilitado | No corre | ¿Un instalador viejo sigue pudiendo abrirse? |
+| `svc-c7983489600ebd1a` | `MapsBroker` deshabilitado | No corre | ¿Qué muestra la página de mapas de Configuración? |
+| `svc-2953831ef56b0a27` | `WSAIFabricSvc` manual | No arranca solo al encender | ¿Lo arranca algo enseguida? Si es así, la opción no sirve y se saca |
+| `svc-fb7f0573b00a60b7` | plantilla `OneSyncSvc` deshabilitada | Al volver a entrar, la copia no corre | V-3. ¿Falla la configuración de cuentas? |
+| `tsk-31ab8f1c2998409c`, `tsk-bb368c0cffafe6ce`, `tsk-e45343d7f7b395c0` | las tres del análisis de programas | Quedan deshabilitadas | ¿Cuáles existen en 24H2 y 25H2? ¿Windows Update sigue ofreciendo la versión siguiente? |
+| las otras 10 `tsk-*` | ver `INVENTARIO-SERVICIOS.md` | Quedan deshabilitadas | ¿Existen en 24H2 y 25H2? ¿Alguna vuelve sola? |
+
 ## En conjunto
 
 - Todos los átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`reiniciar`) y una sola reversión.
