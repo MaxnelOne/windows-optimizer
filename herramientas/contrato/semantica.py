@@ -36,6 +36,7 @@ REGLAS = {
     'R-REG-FORMA-UNICA': 'Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo en la lista cerrada de ramas que Windows redirige, con evidencia de Microsoft (D-12). Hoy la lista está vacía.',
     'R-REG-HKU': 'Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. En un respaldo vale para los objetivos con destino maquina.',
     'R-REG-TIPO-ESPECIFICO': 'No se escribe como registro lo que tiene un tipo propio: inicio, creación o borrado de servicios, tareas programadas, reglas de firewall, esquemas de energía y BCD.',
+    'R-SVC-REQUIERE': 'establecer_inicio no detiene ni arranca nada: efectos.requiere es reiniciar o, en una plantilla por usuario, cerrar_sesion (ADR 0019).',
     'R-COM-ARBOL-NIVELES': 'Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25).',
     'R-RSP-COMPLETO': 'Un respaldo completo no tiene entradas pendientes.',
     'R-RSP-ANCESTRO': 'ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. Cada una de claves_restantes es la ruta o una parte inicial suya, más larga que ancestro_existente; si la clave existía, no hay claves_restantes.',
@@ -198,6 +199,10 @@ def validar_atomos(atomos, textos_base, proyectos):
                 err('R-REL-DEP-CONFLICTO', '/relaciones', f'depende de y choca con {x}')
         for otro in sorted(chocan[aid] - {aid} - set(rel['conflictos'])):
             err('R-REL-MISMO-OBJETIVO', '/relaciones/conflictos', f'{otro} actúa sobre lo mismo y no figura en conflictos')
+        if a['tipo'] == 'servicio' and a['accion'] == 'establecer_inicio':
+            hace_falta = 'cerrar_sesion' if a['objetivo']['por_usuario'] else 'reiniciar'
+            if a['efectos']['requiere'] != hace_falta:
+                err('R-SVC-REQUIERE', '/efectos/requiere', f'tiene que ser {hace_falta}')
         if a['tipo'] == 'registro':
             for regla, msg in _reglas_registro(a):
                 err(regla, '/objetivo', msg)
@@ -367,10 +372,14 @@ def padre_de(doc, tema):
 
 
 def cumple(accion, deseado, actual):
-    """True si el estado capturado (estado_previo) es el que deja la acción de registro. Los valores se
+    """True si el estado capturado (estado_previo) es el que deja la acción. Los valores se
     comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""
     if accion == 'establecer_valor':
         return actual['valor_existia'] and actual['crudo'] == crudo.codificar(deseado['tipo_dato'], deseado['valor'])
+    if accion == 'establecer_inicio':
+        return actual['inicio'] == deseado['valor']
+    if accion in ('deshabilitar', 'habilitar'):
+        return actual['habilitada'] == (accion == 'habilitar')
     if accion == 'eliminar_valor':
         return not actual['valor_existia']
     return actual['clave_existia'] == (accion == 'crear_clave')
@@ -391,6 +400,9 @@ def validar_respaldo(doc):
             err('R-RSP-REVERSIONES', '/reversiones', 'la entrada no se revierte')
         if 'revertido' in intentos[:-1]:
             err('R-RSP-REVERSIONES', '/reversiones', 'hay intentos después de revertido')
+        if e['tipo'] in ('servicio', 'tarea_programada') and e['accion'] in ('establecer_inicio', 'deshabilitar', 'habilitar'):
+            if e['resultado'] == 'ya_estaba_aplicado' and not cumple(e['accion'], e, e['estado_previo']):
+                err('R-RSP-YA-ESTABA', '/estado_previo', 'no es el estado que deja la acción')
         if e['tipo'] != 'registro':
             continue
         o, previo = e.get('objetivo_resuelto', {}), e.get('estado_previo', {})

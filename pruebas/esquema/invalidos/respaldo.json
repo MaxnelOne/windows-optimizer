@@ -244,7 +244,10 @@
             "estrategia": "restaurar_estado_previo",
             "id_atomo": "tsk-31ab8f1c2998409c",
             "momento_utc": "2026-12-14T20:00:07Z",
-            "objetivo_resuelto": {},
+            "objetivo_resuelto": {
+              "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+              "nombre": "Microsoft Compatibility Appraiser"
+            },
             "requiere": "nada",
             "resultado": "aplicado",
             "secuencia": 7,
@@ -1369,6 +1372,129 @@
             },
             "valores": []
           }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-previo-sin-inicio",
+      "espera": [
+        "R-RSP-PREVIO-SERVICIO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/estado_previo/inicio"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-previo-que-no-existia",
+      "espera": [
+        "R-RSP-PREVIO-SERVICIO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/estado_previo/existia",
+          "value": false
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-previo-con-marca-que-sobra",
+      "espera": [
+        "R-RSP-PREVIO-SERVICIO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/estado_previo/retrasado",
+          "value": true
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-previo-con-instancias",
+      "espera": [
+        "R-RSP-PREVIO-SERVICIO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/1/estado_previo/instancias",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-sin-valor",
+      "espera": [
+        "R-SVC-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/0/valor"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-sin-objetivo",
+      "espera": [
+        "R-SVC-OBJETIVO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/objetivo_resuelto",
+          "value": {}
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "servicio-ya-aplicado-con-otro-previo",
+      "espera": [
+        "R-RSP-YA-ESTABA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/0/resultado",
+          "value": "ya_estaba_aplicado"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "tarea-previo-sin-habilitada",
+      "espera": [
+        "R-RSP-PREVIO-TAREA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/2/estado_previo/habilitada"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/servicios-y-tareas.json",
+      "caso": "tarea-ya-aplicada-con-otro-previo",
+      "espera": [
+        "R-RSP-YA-ESTABA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/entradas/2/resultado",
+          "value": "ya_estaba_aplicado"
         }
       ]
     }

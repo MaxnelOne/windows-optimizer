@@ -41,7 +41,7 @@ Los casos de prueba de cada uno están en `pruebas/esquema/bloqueantes.json`, y
 | H-14 rangos de build | resuelto | `build.rangos` con `ubr_minimo` y `familias` | ADR 0006, R-REQ-BUILD |
 | H-15 perfil Default | resuelto (reservado) | `destino: perfil_default`; nadie lo escribe todavía (P-11) | ADR 0005, R-RSP-OBJ-DESTINO |
 | H-16 appx | diferido: rebanada de appx (etapa 3) | propuesta de R: `aprovisionado` solo para imagen y todos los usuarios, `paquetes[]`, `patron` como alternativa a `nombre`, reinstalar solo desde la cuenta del usuario | tipo provisional |
-| H-17 servicios | diferido: rebanada de servicios (etapa 3) | propuesta de R: API primero y registro si está protegido; `establecer_inicio` no detiene; instancias que ya no existen se ignoran. La columna "aplicar" ya está para `registro` | tipo provisional |
+| H-17 servicios | resuelto en T-016 (ADR 0019), sin el paso al registro | propuesta de R: API primero y registro si está protegido; `establecer_inicio` no detiene; instancias que ya no existen se ignoran. La columna "aplicar" ya está para `registro` | ADR 0019, tipo cerrado en 1.2.0 |
 | H-18 comandos | diferido: rebanada de comandos (etapa 3) | propuesta de R: proceso hijo 5.1 de 64 bits, `-NoProfile -NonInteractive`, código de salida 0/1/otro, tiempo límite escrito | tipo provisional |
 | H-19 otros tipos | diferido: rebanada de cada tipo (etapa 3) | características y capacidades: los estados pendientes cuentan como aplicados; firewall: crear y eliminar solo `OptimizerRebuild-*`; hosts: copia y hash del archivo; archivo: formato de la copia de carpetas | tipos provisionales |
 | H-20 dominio, MDM, Server Core | resuelto | `administracion {dominio, mdm}` e `instalacion`, con su API | ADR 0006, `respaldo.entorno` |

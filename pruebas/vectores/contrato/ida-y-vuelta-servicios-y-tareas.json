@@ -1,0 +1,1381 @@
+{
+  "adr": "0019",
+  "atomos": {
+    "a-pedido": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "svc-afc1c9f47229c6b1",
+      "objetivo": {
+        "nombre": "Medidor",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [
+          "svc-1f6ce4585be9ffd5",
+          "svc-5c45edafd52b85e7",
+          "svc-61bb3ffee782d5db"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "manual"
+    },
+    "apagar": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "svc-1f6ce4585be9ffd5",
+      "objetivo": {
+        "nombre": "Medidor",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [
+          "svc-5c45edafd52b85e7",
+          "svc-61bb3ffee782d5db",
+          "svc-afc1c9f47229c6b1"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "automatico": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "svc-5c45edafd52b85e7",
+      "objetivo": {
+        "nombre": "Medidor",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [
+          "svc-1f6ce4585be9ffd5",
+          "svc-61bb3ffee782d5db",
+          "svc-afc1c9f47229c6b1"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "automatico"
+    },
+    "diferido": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "svc-61bb3ffee782d5db",
+      "objetivo": {
+        "nombre": "Medidor",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [
+          "svc-1f6ce4585be9ffd5",
+          "svc-5c45edafd52b85e7",
+          "svc-afc1c9f47229c6b1"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "automatico_retrasado"
+    },
+    "plantilla": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "svc-b0ef7512abaa19b5",
+      "objetivo": {
+        "nombre": "Copias",
+        "por_usuario": true
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "tarea-no": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-e8dd2d4f39cf9f22",
+      "objetivo": {
+        "carpeta": "\\Ejemplo\\",
+        "nombre": "Medir"
+      },
+      "relaciones": {
+        "conflictos": [
+          "tsk-b101efc812369589"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tarea-si": {
+      "accion": "habilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-b101efc812369589",
+      "objetivo": {
+        "carpeta": "\\Ejemplo\\",
+        "nombre": "Medir"
+      },
+      "relaciones": {
+        "conflictos": [
+          "tsk-e8dd2d4f39cf9f22"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    }
+  },
+  "casos": [
+    {
+      "atomo": "apagar",
+      "caso": "de-automatico-a-apagado-sin-detenerlo",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": true,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": true,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": true,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "de-diferido-a-apagado-la-marca-queda",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": true,
+            "inicio": "automatico",
+            "retrasado": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": true,
+              "inicio": "deshabilitado",
+              "retrasado": true
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": true,
+          "existia": true,
+          "inicio": "automatico_retrasado"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "de-a-pedido-a-apagado",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "manual"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "manual"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "de-a-pedido-con-marca-a-apagado",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "manual",
+            "retrasado": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": true
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "manual",
+          "retrasado": true
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "automatico",
+      "caso": "de-apagado-a-automatico",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "deshabilitado"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "automatico",
+      "caso": "de-a-pedido-con-marca-a-automatico-repone-la-marca",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "manual",
+            "retrasado": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "manual",
+          "retrasado": true
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "diferido",
+      "caso": "de-automatico-a-diferido",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico",
+              "retrasado": true
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "diferido",
+      "caso": "de-apagado-a-diferido-saca-la-marca-al-volver",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico",
+              "retrasado": true
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "deshabilitado"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "ya-estaba-apagado",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado"
+          }
+        }
+      },
+      "espera": {
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "deshabilitado"
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "no-existe",
+      "equipo": {
+        "servicios": {}
+      },
+      "espera": {
+        "error": {
+          "codigo": "OBJETIVO_INEXISTENTE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "no-se-puede-leer",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "ilegible",
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "error": {
+          "codigo": "CAPTURA_IMPOSIBLE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "acceso-denegado-al-cambiar",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "acceso_denegado",
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "error": {
+          "codigo": "ACCESO_DENEGADO"
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "fallido",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "caso": "no-conserva-el-cambio",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "no_conserva",
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "error": {
+          "codigo": "PROTEGIDO"
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "fallido",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "en_ejecucion": false
+              }
+            }
+          }
+        }
+      ],
+      "caso": "se-detuvo-solo-despues",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": true,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": true,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": true,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "inicio": "manual"
+              }
+            }
+          }
+        }
+      ],
+      "caso": "alguien-lo-cambio-despues",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "manual"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "MODIFICADO_DESPUES"
+          },
+          "resultado": "omitido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "inicio": "manual"
+              }
+            }
+          }
+        }
+      ],
+      "caso": "alguien-lo-cambio-despues-y-se-confirma",
+      "confirma": true,
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": null
+            }
+          }
+        }
+      ],
+      "caso": "se-desinstalo-despues",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {}
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "OBJETIVO_INEXISTENTE"
+          },
+          "resultado": "omitido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "falla": "acceso_denegado"
+              }
+            }
+          }
+        }
+      ],
+      "caso": "acceso-denegado-al-volver",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "acceso_denegado",
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "ACCESO_DENEGADO"
+          },
+          "resultado": "fallido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "falla": "ilegible"
+              }
+            }
+          }
+        }
+      ],
+      "caso": "no-se-puede-leer-al-volver",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "ilegible",
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "ACCESO_DENEGADO"
+          },
+          "resultado": "fallido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "apagar",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "falla": "no_conserva"
+              }
+            }
+          }
+        }
+      ],
+      "caso": "no-conserva-la-vuelta",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "no_conserva",
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "PROTEGIDO"
+          },
+          "resultado": "fallido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "plantilla",
+      "caso": "plantilla-sin-tocar-las-instancias",
+      "equipo": {
+        "servicios": {
+          "Copias": {
+            "clase": "plantilla",
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          },
+          "Copias_1a2b3": {
+            "clase": "instancia",
+            "en_ejecucion": true,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "Copias": {
+              "clase": "plantilla",
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            },
+            "Copias_1a2b3": {
+              "clase": "instancia",
+              "en_ejecucion": true,
+              "inicio": "automatico"
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-no",
+      "caso": "tarea-que-se-deshabilita",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "tareas": {
+            "\\Ejemplo\\Medir": {
+              "habilitada": false
+            }
+          }
+        },
+        "estado_previo": {
+          "existia": true,
+          "habilitada": true
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-si",
+      "caso": "tarea-que-se-habilita",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "tareas": {
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "estado_previo": {
+          "existia": true,
+          "habilitada": false
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-no",
+      "caso": "tarea-que-ya-estaba",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "estado_previo": {
+          "existia": true,
+          "habilitada": false
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-no",
+      "caso": "tarea-que-no-existe",
+      "equipo": {
+        "tareas": {}
+      },
+      "espera": {
+        "error": {
+          "codigo": "OBJETIVO_INEXISTENTE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-no",
+      "caso": "tarea-con-acceso-denegado",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "falla": "acceso_denegado",
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "error": {
+          "codigo": "ACCESO_DENEGADO"
+        },
+        "estado_previo": {
+          "existia": true,
+          "habilitada": true
+        },
+        "resultado": "fallido",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-no",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "tareas": {
+              "\\Ejemplo\\Medir": {
+                "habilitada": true
+              }
+            }
+          }
+        }
+      ],
+      "caso": "tarea-que-alguien-rehabilito",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "tareas": {
+            "\\Ejemplo\\Medir": {
+              "habilitada": false
+            }
+          }
+        },
+        "estado_previo": {
+          "existia": true,
+          "habilitada": true
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "atomo": "tarea-no",
+      "cambios_externos": [
+        {
+          "equipo": {
+            "tareas": {
+              "\\Ejemplo\\Medir": null
+            }
+          }
+        }
+      ],
+      "caso": "tarea-que-borraron",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "tareas": {
+            "\\Ejemplo\\Medir": {
+              "habilitada": false
+            }
+          }
+        },
+        "equipo_final": {
+          "tareas": {}
+        },
+        "estado_previo": {
+          "existia": true,
+          "habilitada": true
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "error": {
+            "codigo": "OBJETIVO_INEXISTENTE"
+          },
+          "resultado": "omitido"
+        }
+      },
+      "hallazgo": "T-016"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "ida_y_vuelta",
+  "version_esquema": "1.2.0"
+}

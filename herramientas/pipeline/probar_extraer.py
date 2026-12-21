@@ -1,4 +1,4 @@
-"""Pruebas del extractor de registro (T-006), sin red y sin los clones.
+"""Pruebas del extractor de registro (T-006) y del inventario de servicios y tareas (T-016), sin red y sin los clones.
 
     python -I herramientas/pipeline/probar_extraer.py
 """
@@ -11,7 +11,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from contrato import canonico  # noqa: E402
-from pipeline import extraer as X, lectores as L, lectores_texto as T  # noqa: E402
+from pipeline import extraer as X, lectores as L, lectores_texto as T, servicios as S  # noqa: E402
 
 RUTA = 'Software\\Prueba'
 
@@ -218,6 +218,40 @@ class ConClones(unittest.TestCase):
         d['build']['rangos'][0]['minimo'] = 22621
         with self.assertRaises(X.ErrorExtraccion):
             X.comprobar_referencias(decisiones(d), self.d)
+
+
+class Servicios(unittest.TestCase):
+    def leidas(self, texto, archivo='x.ps1'):
+        return [(x['tipo'], x['nombre'], x['estado']) for x in S.ordenes('a', archivo, texto)]
+
+    def test_formas_de_escribir_un_servicio(self):
+        for texto, espera in [
+                ('Set-Service -Name Uno -StartupType Disabled', [('servicio', 'Uno', 'deshabilitado')]),
+                ('Set-Service "Uno" -StartupType Manual', [('servicio', 'Uno', 'manual')]),
+                ('Get-Service -Name Uno, Dos | Set-Service -StartupType Automatic', [('servicio', 'Uno', 'automatico'), ('servicio', 'Dos', 'automatico')]),
+                ('sc.exe config Uno start= delayed-auto', [('servicio', 'Uno', 'automatico_retrasado')]),
+                ("Cambiar -Name 'Uno' -StartupType $(if ($x) { 2 } else { 4 })", [('servicio', 'Uno', 'automatico'), ('servicio', 'Uno', 'deshabilitado')]),
+                ("Cambiar -Name 'Uno' -StartupType $y", [('servicio', 'Uno', S.VARIABLE)]),
+                ('$s = @(\n "Uno" # nota\n #"Dos"\n "Tres"\n)\nforeach ($x in $s) {\n Get-Service -Name $x | Set-Service -StartupType Disabled\n}',
+                 [('servicio', 'Uno', 'deshabilitado'), ('servicio', 'Tres', 'deshabilitado')]),
+                ('Set-Service -Name $otro -StartupType Disabled', [('servicio', None, None)]),
+                ('# Set-Service -Name Uno -StartupType Disabled', [])]:
+            with self.subTest(texto):
+                self.assertEqual(self.leidas(texto), espera)
+
+    def test_formas_de_escribir_una_tarea(self):
+        for texto, archivo, espera in [
+                ('schtasks /change /tn "\\A\\B c" /disable', 'x.bat', [('tarea', '\\A\\B c', 'deshabilitada')]),
+                ('schtasks /end /tn "\\A\\B"', 'x.bat', []),
+                ('rem schtasks /change /tn "\\A\\B" /disable', 'x.bat', []),
+                ("Disable-ScheduledTask -TaskPath '\\A\\' -TaskName 'B'", 'x.ps1', [('tarea', '\\A\\B', 'deshabilitada')]),
+                ('Get-ScheduledTask  B | Enable-ScheduledTask', 'x.ps1', [('tarea', 'B', 'habilitada')])]:
+            with self.subTest(texto):
+                self.assertEqual(self.leidas(texto, archivo), espera)
+
+    def test_completa_la_carpeta_solo_si_hay_una(self):
+        tareas = [S._lectura('a', 'x', 1, 'tarea', n, 'deshabilitada') for n in ('\\A\\B', 'b', '\\A\\C', '\\D\\C', 'C')]
+        self.assertEqual([x['nombre'] for x in S.completar_rutas(tareas)], ['\\A\\B', '\\A\\B', '\\A\\C', '\\D\\C', 'C'])
 
 
 if __name__ == '__main__':

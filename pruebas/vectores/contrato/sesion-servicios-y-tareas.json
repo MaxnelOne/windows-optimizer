@@ -1,0 +1,682 @@
+{
+  "adr": "0019",
+  "atomos": {
+    "apagar": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "svc-1f6ce4585be9ffd5",
+      "objetivo": {
+        "nombre": "Medidor",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "despues-del-servicio": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-72cb5648c662ec54",
+      "objetivo": {
+        "carpeta": "\\Ejemplo\\",
+        "nombre": "Enviar"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "svc-1f6ce4585be9ffd5"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "publicidad": {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "reg-7b16d9901565d668",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Enabled",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    "tarea-no": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-e8dd2d4f39cf9f22",
+      "objetivo": {
+        "carpeta": "\\Ejemplo\\",
+        "nombre": "Medir"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    }
+  },
+  "casos": [
+    {
+      "aplica": [
+        "publicidad",
+        "apagar",
+        "tarea-no",
+        "despues-del-servicio"
+      ],
+      "caso": "los-tres-tipos-en-un-plan",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": true
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": false
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        }
+      },
+      "hallazgo": "T-016",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "publicidad",
+        "apagar",
+        "tarea-no",
+        "despues-del-servicio"
+      ],
+      "caso": "servicio-protegido-corta-solo-al-que-depende",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "acceso_denegado",
+            "inicio": "automatico"
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": true
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "fallido"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "acceso_denegado",
+              "inicio": "automatico"
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          }
+        }
+      },
+      "hallazgo": "T-016",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "apagar"
+      ],
+      "cambios_entre_fases": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "inicio": "manual"
+              }
+            }
+          }
+        }
+      ],
+      "caso": "cambia-el-inicio-entre-la-captura-y-la-escritura",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "MODIFICADO_ANTES"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "manual"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "manual"
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "aplica": [
+        "apagar"
+      ],
+      "cambios_entre_fases": [
+        {
+          "equipo": {
+            "servicios": {
+              "Medidor": {
+                "en_ejecucion": true
+              }
+            }
+          }
+        }
+      ],
+      "caso": "arranca-entre-la-captura-y-la-escritura",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "manual"
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "manual"
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": true,
+              "inicio": "deshabilitado"
+            }
+          }
+        },
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": true,
+              "inicio": "manual"
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "aplica": [
+        "tarea-no"
+      ],
+      "cambios_entre_fases": [
+        {
+          "equipo": {
+            "tareas": {
+              "\\Ejemplo\\Medir": null
+            }
+          }
+        }
+      ],
+      "caso": "la-tarea-desaparece-entre-la-captura-y-la-escritura",
+      "equipo": {
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "OBJETIVO_INEXISTENTE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "tareas": {}
+        },
+        "equipo_final": {
+          "tareas": {}
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "T-016"
+    },
+    {
+      "aplica": [
+        "apagar",
+        "tarea-no"
+      ],
+      "caso": "corte-de-luz-despues-de-apagar-el-servicio",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "automatico"
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Medir": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "al_reabrir": [
+          "aplicado",
+          "fallido"
+        ],
+        "entradas": [
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "pendiente"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "pendiente"
+          }
+        ],
+        "equipo_aplicado": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado"
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "estado": "en_curso",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "falla_respaldo": {
+        "en": 0,
+        "reserva": false
+      },
+      "hallazgo": "T-016"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "sesion",
+  "version_esquema": "1.2.0"
+}

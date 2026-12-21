@@ -1,7 +1,8 @@
 # 0004. Semántica por tipo: detección derivada, aplicación, captura y restauración
 
 Estado: aceptado (A1), reescrito en T-004 (H-05, H-06, H-12, H-17, P-15). Congelado para `registro`,
-salvo `eliminar_clave`; provisional para esa acción y los otros 13 tipos (ADR 0008).
+salvo `eliminar_clave`; provisional para esa acción y los otros tipos (ADR 0008), salvo `servicio` y
+`tarea_programada`, cerrados en el ADR 0019.
 
 ## Contexto
 Un átomo estructurado no trae código: los dos motores (PS y C#) tienen que interpretar los datos de
@@ -76,16 +77,17 @@ Vectores: `codificacion.json`, `deteccion-registro.json` e `ida-y-vuelta-registr
   limpian al revertir.
 - **Rutas de más de 32 niveles**: abrirlas o crearlas de una vez da error 87. Se baja de a tramos.
 
-### Los otros 13 tipos (provisional)
+### `servicio` y `tarea_programada`
+Inicio de un servicio y habilitación de una tarea: ADR 0019.
+
+### Lo demás (provisional)
 Cada fila se cierra en la rebanada de su tipo, con su columna "aplicar" y sus vectores. Las propuestas
-de la revisión que faltan incorporar están en el ADR 0013 (H-16 a H-19 y H-24).
+de la revisión que faltan incorporar están en el ADR 0013 (H-16, H-18, H-19 y H-24).
 
 | Tipo / acción | Aplicado si | No aplicable si | Estado previo | Restaurar |
 |---|---|---|---|---|
-| servicio / establecer_inicio | `Start` (+`DelayedAutostart`) de `HKLM\SYSTEM\CurrentControlSet\Services\<n>` coincide: 0 arranque, 1 sistema, 2 automatico (con DelayedAutostart=1: automatico_retrasado), 3 manual, 4 deshabilitado. Con `por_usuario`: la plantilla y todas las instancias `<n>_*` | el servicio no existe | existia, inicio, en_ejecucion, instancias | escribir el inicio previo (por registro, para no depender de `sc`/`Set-Service` con servicios protegidos) |
 | servicio / detener, iniciar | el servicio no está / está en ejecución | el servicio no existe | en_ejecucion | iniciar / detener |
 | servicio / eliminar | la clave del servicio no existe | nunca | existia, clave (árbol) | recrear la clave; efecto tras reiniciar |
-| tarea_programada / deshabilitar, habilitar | la tarea existe y está deshabilitada / habilitada | la tarea no existe | existia, habilitada | volver a la habilitación previa |
 | tarea_programada / eliminar | la tarea no existe | nunca | existia, habilitada, xml | registrar el XML |
 | appx / desinstalar (usuario) | el usuario destino no tiene paquete con ese Name | nunca | instalado, aprovisionado, nombre_completo | reinstalar solo si hay fuente (Tienda/winget); si no, `no_reversible` |
 | appx / desinstalar (todos_usuarios) | ningún perfil lo tiene | nunca | igual | igual |
