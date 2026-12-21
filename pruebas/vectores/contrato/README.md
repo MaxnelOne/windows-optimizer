@@ -1,6 +1,6 @@
 # Vectores de comportamiento del contrato
 
-Casos con entrada y resultado esperado que fijan lo que los ADR 0004 a 0008, 0011 y 0012 dicen en
+Casos con entrada y resultado esperado que fijan lo que los ADR 0004 a 0008, 0011, 0012 y 0019 dicen en
 prosa. Los comprueba la implementación de referencia (`herramientas/contrato/referencia.py`) cada vez
 que corre `python -I pruebas/esquema/correr.py`, y los motores PowerShell y C# tienen que dar lo mismo.
 Son inventados: no salen del catálogo real. Los de los átomos reales están en `pruebas/vectores/catalogo/`.
@@ -36,6 +36,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `arbol.json` | arbol | `marcadas`, `entorno`, `opciones`, `detecciones`; opcional `toca`, el nodo que se marca o desmarca; `agrupacion` está en el archivo | sin `toca`, el árbol que se muestra; con `toca`, las `marcadas` que quedan, las `desmarcadas` por excluirse, las que hay que `elegir` a mano y el orden del `plan` |
 | `arbol-orden.json` | arbol | igual que `arbol.json`, con `orden` en algunas opciones y conjuntos (ADR 0018, contrato 1.1.0) | igual; el `plan` sigue por id |
 | `raiz-respaldos.json` | raiz | propiedades de la carpeta encontrada | `crear`, `usar` o `rechazar` |
+| `*-servicios-y-tareas.json` | deteccion, ida_y_vuelta, sesion y filtro | igual que los de registro, con `equipo` (contrato 1.2.0, ADR 0019) | igual, con `equipo_aplicado` y `equipo_final` |
 
 **Leerlos desde PowerShell.** El nombre `""` es el valor predeterminado de una clave, y `ConvertFrom-Json` no
 admite una propiedad sin nombre. Hay que leerlos como diccionario: `-AsHashtable` en PowerShell 7 y
@@ -53,6 +54,15 @@ Para la lectura de otro proceso (ADR 0016), una clave `privada` es una en la que
 termina de aplicar, y `cambios_antes_de` es lo que otro programa toca antes de revertir la posición `en`; borrar
 `HKU\<sid>` es descargar esa colmena.
 
+## Servicios y tareas simulados
+`equipo` es `{servicios: {nombre: {…}}, tareas: {ruta completa: {…}}}`. Un servicio tiene `inicio` (`automatico`, `manual` o
+`deshabilitado`), `retrasado` (la marca de inicio diferido; si falta, no la tiene), `en_ejecucion` y `clase` (`servicio` si
+falta, `plantilla`, `instancia` o `controlador`); una tarea, `habilitada`. `falla`: `ilegible`, `acceso_denegado` al
+escribir, o `no_conserva` lo escrito sin dar error. En `cambios_externos` y `cambios_entre_fases`, un elemento con `equipo`
+cambia esos campos, y `null` borra el servicio o la tarea. Si falta `equipo_aplicado` o `equipo_final`, quedó **igual que
+al empezar**. Los casos sin `registro` ni `usuario_destino` no los usan.
+
+## Respaldo y sesión
 `falla_respaldo` dice cuándo no se puede guardar el respaldo (P-17, D-10): `preparar` (en `sesion`) o
 `inicio` (en `reversion_varias`), antes de empezar; o `{"en": posición, "reserva": sí o no}`, al anotar ese
 resultado o ese intento. Sin reserva es también lo que deja un corte de luz.

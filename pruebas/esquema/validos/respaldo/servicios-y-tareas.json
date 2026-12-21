@@ -1,0 +1,113 @@
+{
+  "catalogo": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version_catalogo": "0.1.0",
+    "version_esquema": "1.0.0"
+  },
+  "creado_utc": "2026-12-14T20:00:00Z",
+  "entorno": {
+    "administracion": {
+      "dominio": false,
+      "mdm": false
+    },
+    "arquitectura": "x64",
+    "build": 26100,
+    "edition_id": "Professional",
+    "familia": "Pro",
+    "instalacion": "Client",
+    "ubr": 2605
+  },
+  "entradas": [
+    {
+      "accion": "establecer_inicio",
+      "estado_previo": {
+        "en_ejecucion": true,
+        "existia": true,
+        "inicio": "automatico"
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "svc-b9ba1cb67d9fceb9",
+      "momento_utc": "2026-12-14T20:00:03Z",
+      "objetivo_resuelto": {
+        "nombre": "DiagTrack",
+        "por_usuario": false
+      },
+      "requiere": "reiniciar",
+      "resultado": "aplicado",
+      "secuencia": 1,
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    {
+      "accion": "establecer_inicio",
+      "estado_previo": {
+        "en_ejecucion": false,
+        "existia": true,
+        "inicio": "manual",
+        "retrasado": true
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "svc-bb3f5e20345e3e0f",
+      "momento_utc": "2026-12-14T20:00:03Z",
+      "objetivo_resuelto": {
+        "nombre": "CDPUserSvc",
+        "por_usuario": true
+      },
+      "requiere": "cerrar_sesion",
+      "resultado": "aplicado",
+      "secuencia": 2,
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    {
+      "accion": "deshabilitar",
+      "estado_previo": {
+        "existia": true,
+        "habilitada": true
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "tsk-31ab8f1c2998409c",
+      "momento_utc": "2026-12-14T20:00:03Z",
+      "objetivo_resuelto": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "requiere": "nada",
+      "resultado": "aplicado",
+      "secuencia": 3,
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "error": {
+        "codigo": "OBJETIVO_INEXISTENTE"
+      },
+      "estrategia": "restaurar_estado_previo",
+      "id_atomo": "tsk-31ab8f1c2998409c",
+      "momento_utc": "2026-12-14T20:00:03Z",
+      "objetivo_resuelto": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "requiere": "nada",
+      "resultado": "omitido",
+      "secuencia": 4,
+      "tipo": "tarea_programada"
+    }
+  ],
+  "estado": "completo",
+  "formato": "respaldo",
+  "id": "2f1c9a40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+  "motor": {
+    "implementacion": "powershell",
+    "version": "0.1.0"
+  },
+  "proceso": {
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+  },
+  "usuario_destino": {
+    "nombre": "EQUIPO\\usuario",
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+  },
+  "version_esquema": "1.2.0"
+}

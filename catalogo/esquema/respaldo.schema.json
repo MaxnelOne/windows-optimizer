@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/respaldo.schema.json",
-  "x-version": "1.1.0",
+  "x-version": "1.2.0",
   "x-estado": "congelado",
   "x-regla": "R-RSP-ESTRUCTURA",
   "$comment": "Documento respaldo.json de una sesión de aplicación.",
@@ -211,7 +211,7 @@
         },
         "objetivo_resuelto": {
           "type": "object",
-          "description": "Dónde se escribió de verdad en este equipo. Para registro, objetivo_resuelto_registro; los demás tipos lo definen al cerrar su rebanada. En una entrada omitida puede faltar."
+          "description": "Dónde se escribió de verdad en este equipo. Para registro, objetivo_resuelto_registro; para servicio y tarea_programada, el objetivo del átomo tal cual; los demás tipos lo definen al cerrar su rebanada. En una entrada omitida puede faltar."
         },
         "valor": {
           "description": "Copia de valor del átomo, si tiene: lo que el átomo quiso dejar. Sirve para saber, al revertir, si alguien lo cambió después."
@@ -692,7 +692,6 @@
           }
         },
         {
-          "x-estado": "provisional",
           "if": {
             "required": [
               "tipo"
@@ -704,15 +703,44 @@
             }
           },
           "then": {
+            "$ref": "atomo.schema.json#/$defs/reglas_servicio",
             "properties": {
+              "objetivo_resuelto": {
+                "$ref": "atomo.schema.json#/$defs/objetivo_servicio"
+              },
               "estado_previo": {
                 "$ref": "#/$defs/previo_servicio"
+              }
+            },
+            "x-regla": "R-RSP-PREVIO-SERVICIO",
+            "if": {
+              "required": [
+                "accion"
+              ],
+              "properties": {
+                "accion": {
+                  "const": "establecer_inicio"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "estado_previo": {
+                  "required": [
+                    "inicio",
+                    "en_ejecucion"
+                  ],
+                  "properties": {
+                    "existia": {
+                      "const": true
+                    }
+                  }
+                }
               }
             }
           }
         },
         {
-          "x-estado": "provisional",
           "if": {
             "required": [
               "tipo"
@@ -724,9 +752,41 @@
             }
           },
           "then": {
+            "$ref": "atomo.schema.json#/$defs/reglas_tarea_programada",
             "properties": {
+              "objetivo_resuelto": {
+                "$ref": "atomo.schema.json#/$defs/objetivo_tarea_programada"
+              },
               "estado_previo": {
                 "$ref": "#/$defs/previo_tarea_programada"
+              }
+            },
+            "x-regla": "R-RSP-PREVIO-TAREA",
+            "if": {
+              "required": [
+                "accion"
+              ],
+              "properties": {
+                "accion": {
+                  "enum": [
+                    "deshabilitar",
+                    "habilitar"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "estado_previo": {
+                  "required": [
+                    "habilitada"
+                  ],
+                  "properties": {
+                    "existia": {
+                      "const": true
+                    }
+                  }
+                }
               }
             }
           }
@@ -1290,9 +1350,8 @@
       }
     },
     "previo_servicio": {
-      "x-estado": "provisional",
       "x-regla": "R-RSP-PREVIO-SERVICIO",
-      "$comment": "Inicio y ejecución previos; para eliminar, la clave del servicio.",
+      "$comment": "Inicio y ejecución previos. establecer_inicio lleva existia (siempre true), inicio y en_ejecucion; retrasado, solo si queda una marca de inicio diferido sin efecto.",
       "description": "Estado previo de un servicio.",
       "type": "object",
       "additionalProperties": false,
@@ -1302,13 +1361,11 @@
       "properties": {
         "existia": {
           "type": "boolean",
-          "description": "Si el servicio existía."
+          "description": "Si el servicio existía. Con establecer_inicio es siempre true: lo que no existe no se respalda ni se cambia (ADR 0019)."
         },
         "inicio": {
           "type": "string",
           "enum": [
-            "arranque",
-            "sistema",
             "automatico",
             "automatico_retrasado",
             "manual",
@@ -1318,48 +1375,41 @@
         },
         "en_ejecucion": {
           "type": "boolean",
-          "description": "Si estaba en ejecución."
+          "description": "Si estaba en ejecución al capturar. Es informativo: no se compara ni se repone, porque cambiar el inicio no detiene ni arranca nada."
         },
         "clave": {
+          "x-estado": "provisional",
           "$ref": "comun.schema.json#/$defs/arbol_registro",
           "description": "Para eliminar: subárbol HKLM\\SYSTEM\\CurrentControlSet\\Services\\<nombre> completo."
         },
-        "instancias": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
+        "retrasado": {
+          "const": true,
+          "description": "Solo si inicio es manual o deshabilitado y el servicio tiene puesta la marca de inicio diferido (DelayedAutostart), que en ese estado no hace nada. Se guarda para dejarlo igual que antes."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
             "required": [
-              "nombre",
-              "inicio"
-            ],
+              "retrasado"
+            ]
+          },
+          "then": {
             "properties": {
-              "nombre": {
-                "type": "string",
-                "description": "Nombre de la instancia por usuario."
-              },
               "inicio": {
-                "type": "string",
                 "enum": [
-                  "arranque",
-                  "sistema",
-                  "automatico",
-                  "automatico_retrasado",
                   "manual",
                   "deshabilitado"
-                ],
-                "description": "Tipo de inicio previo de la instancia."
+                ]
               }
             }
-          },
-          "description": "Para plantillas por usuario: estado previo de cada instancia."
+          }
         }
-      }
+      ]
     },
     "previo_tarea_programada": {
-      "x-estado": "provisional",
       "x-regla": "R-RSP-PREVIO-TAREA",
-      "$comment": "Existencia, habilitación y XML para eliminar.",
+      "$comment": "deshabilitar y habilitar llevan existia (siempre true) y habilitada.",
       "description": "Estado previo de una tarea programada.",
       "type": "object",
       "additionalProperties": false,
@@ -1369,13 +1419,14 @@
       "properties": {
         "existia": {
           "type": "boolean",
-          "description": "Si la tarea existía."
+          "description": "Si la tarea existía. Con deshabilitar y habilitar es siempre true (ADR 0019)."
         },
         "habilitada": {
           "type": "boolean",
-          "description": "Si estaba habilitada."
+          "description": "Si la tarea estaba habilitada. No se guarda nada más: sus desencadenadores no se tocan."
         },
         "xml": {
+          "x-estado": "provisional",
           "type": "string",
           "description": "Para eliminar: exportación XML de la tarea."
         }

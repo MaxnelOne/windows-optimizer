@@ -2,6 +2,7 @@
 
 Formato de los archivos: pruebas/vectores/contrato/README.md. Los motores leen los mismos archivos.
 """
+import copy
 import glob
 import os
 
@@ -21,11 +22,26 @@ def _codificacion(c, atomos, doc, esq):
 
 
 def _deteccion(c, atomos, doc, esq):
-    return ref.detectar(atomos[c['atomo']], Registro(c['registro'], c.get('fallas')), c['usuario_destino']), c['espera']
+    return ref.detectar(atomos[c['atomo']], Registro(c.get('registro', {}), c.get('fallas'), c.get('equipo')), c.get('usuario_destino')), c['espera']
+
+
+def _fotos(esperado, c, cuales):
+    """Agrega cómo quedaron los servicios y las tareas; sin el campo en espera, igual que al empezar."""
+    if 'equipo' in c:
+        for k in cuales:
+            esperado[k] = Registro({}, None, c['espera'].get(k, c['equipo'])).equipo
 
 
 def _por_fuera(cambios, reg):
     for x in cambios:
+        if 'equipo' in x:
+            for clase, cosas in x['equipo'].items():
+                for n, cambio in cosas.items():
+                    if cambio is None:
+                        del reg.equipo[clase][ref.m(n)]
+                    else:
+                        reg.equipo[clase][ref.m(n)].update(cambio)
+            continue
         if x.get('borrar'):
             reg.borrar(x['ruta'])
             continue
@@ -35,13 +51,17 @@ def _por_fuera(cambios, reg):
 
 
 def _ida_y_vuelta(c, atomos, doc, esq):
-    reg = Registro(c['registro'], c.get('fallas'))
+    c = {'registro': {}, 'usuario_destino': None, **c}
+    reg = Registro(c['registro'], c.get('fallas'), c.get('equipo'))
     e = ref.aplicar(atomos[c['atomo']], reg, c['usuario_destino'])
     esperado = dict(c['espera'])
+    _fotos(esperado, c, ('equipo_aplicado', 'equipo_final'))
     obtenido = {k: e[k] for k in ('resultado', 'error', 'estado_previo') if k in e}
     if 'estado_previo' not in esperado and 'estado_previo' in obtenido:
         del obtenido['estado_previo']  # el caso no lo afirma
     obtenido['registro_aplicado'] = reg.volcado()
+    if 'equipo' in c:
+        obtenido['equipo_aplicado'] = copy.deepcopy(reg.equipo)
     esperado['registro_aplicado'] = Registro(esperado.get('registro_aplicado', c['registro'])).volcado()
     _por_fuera(c.get('cambios_externos', []), reg)
     r = ref.revertir(e, reg, c.get('confirma', False))
@@ -49,6 +69,8 @@ def _ida_y_vuelta(c, atomos, doc, esq):
         r.pop('frena', None)
         obtenido['reversion'] = r
     obtenido['registro_final'] = reg.volcado()
+    if 'equipo' in c:
+        obtenido['equipo_final'] = reg.equipo
     esperado['registro_final'] = Registro(esperado.get('registro_final', c['registro'])).volcado()
     return obtenido, esperado
 
@@ -67,12 +89,16 @@ def _reversion_varias(c, atomos, doc, esq):
 
 def _sesion(c, atomos, doc, esq):
     """Aplica un plan entero, cierra la sesión si quedó en_curso y revierte todo en orden inverso."""
-    reg, lista = Registro(c['registro'], c.get('fallas')), [atomos[n] for n in c['aplica']]
+    c = {'registro': {}, 'usuario_destino': None, **c}
+    reg, lista = Registro(c['registro'], c.get('fallas'), c.get('equipo')), [atomos[n] for n in c['aplica']]
     estado, entradas = ref.aplicar_plan(lista, reg, c['usuario_destino'], c.get('falla_respaldo'),
                                         lambda: _por_fuera(c.get('cambios_entre_fases', []), reg), c.get('cancela'))
     esperado = dict(c['espera'])
     obtenido = {'estado': estado, 'entradas': [{k: e[k] for k in ('resultado', 'error', 'estado_previo') if k in e} for e in entradas],
                 'registro_aplicado': reg.volcado()}
+    if 'equipo' in c:
+        obtenido['equipo_aplicado'] = copy.deepcopy(reg.equipo)
+        _fotos(esperado, c, ('equipo_aplicado', 'equipo_final'))
     if estado == 'en_curso':
         detectados = [ref.detectar(a, reg, c['usuario_destino']) for a in lista]
         cerradas = ref.cerrar_interrumpida([(e['resultado'], d) for e, d in zip(entradas, detectados)])
@@ -80,6 +106,8 @@ def _sesion(c, atomos, doc, esq):
         obtenido['al_reabrir'] = cerradas
     obtenido['intentos'] = ref.revertir_varias(entradas, list(range(len(entradas)))[::-1], reg)
     obtenido['registro_final'] = reg.volcado()
+    if 'equipo' in c:
+        obtenido['equipo_final'] = reg.equipo
     for k in ('registro_aplicado', 'registro_final'):
         esperado[k] = Registro(esperado.get(k, c['registro'])).volcado()
     return obtenido, esperado
