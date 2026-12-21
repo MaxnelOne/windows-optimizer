@@ -85,7 +85,8 @@ Describe 'Consola' {
     It 'sin usuario destino no se ofrece ningún cambio de usuario, y se dice por qué' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $s.UsuarioDestino = $null
         $r = Invoke-Consola @('Enter', 'ui.tecla.ocultas', 'Enter', 'Abajo', 'Espacio', 'ui.tecla.aplicar') $s
-        $deUsuario = @($r.app.PorCaracteristica[[string[]]$r.app.Arbol.Visibles] | Where-Object { @($_.atomos | Where-Object { $catalogo.PorId[$_].objetivo.colmena -ceq 'HKCU' }).Count }).Count
+        # Una opción puede seguir a la vista por sus cambios de equipo; los de usuario, ninguno
+        $deUsuario = @($catalogo.Atomos | Where-Object { $_.objetivo.colmena -ceq 'HKCU' -and -not $r.app.Motivos[$_.id] }).Count
         "$deUsuario $(Test-Muestra $r.texto 'ui.inicio.sin_usuario') $(Test-Muestra $r.texto 'ui.filtro.usuario_destino')" | Should BeExactly '0 True True'
         Get-Suelto $r.texto | Should BeExactly ''
     }
