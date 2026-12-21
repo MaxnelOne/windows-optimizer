@@ -361,6 +361,14 @@ Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las o
 - B frenó la búsqueda con `127.0.0.1` en `WUServer` y `WUStatusServer`. Falta ver que con `" "`, que es lo que documenta Microsoft, la frene igual.
 - `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa: medido por B. Coincide con lo que dicen las opciones.
 
+## Aplicaciones y características (T-017)
+
+- Por cada clase de `decisiones/aplicaciones.json`, una aplicación: quitarla para la cuenta y volverla a registrar sin red; quitar el
+  aprovisionamiento y ver si la Tienda la ofrece. La clase se escribió sin medir y la Tienda cambia.
+- Que lo marcado en `rompe` rompa eso y nada más (Tienda, compras, Calculadora, Xbox, Bloc de notas, Terminal, Fotos, Paint, Recortes).
+- Apagar y volver a encender una característica sin red (`Recall`, `Printing-XPSServices-Features`); quitar y volver a agregar una
+  capacidad (`App.StepsRecorder`) con y sin red.
+
 ## En conjunto
 
 - Todos los átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`reiniciar`) y una sola reversión.

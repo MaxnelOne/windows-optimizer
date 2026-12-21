@@ -1,0 +1,248 @@
+{
+  "caracteristicas": [
+    {
+      "nombres": [
+        "Printing-Foundation-Features"
+      ],
+      "rompe": "toda la impresión"
+    },
+    {
+      "nombres": [
+        "Printing-PrintToPDFServices-Features"
+      ],
+      "rompe": "Microsoft Print to PDF"
+    },
+    {
+      "nombres": [
+        "SearchEngine-Client-Package"
+      ],
+      "rompe": "la búsqueda de Windows"
+    },
+    {
+      "nombres": [
+        "MediaPlayback"
+      ],
+      "rompe": "Windows Media Player heredado y parte de la reproducción multimedia"
+    },
+    {
+      "nombres": [
+        "DirectX.Configuration.Database"
+      ],
+      "rompe": "los arreglos de compatibilidad de juegos DirectX"
+    },
+    {
+      "nombres": [
+        "Microsoft.Windows.StorageManagement",
+        "Microsoft.OneCore.StorageManagement"
+      ],
+      "rompe": "Espacios de almacenamiento"
+    }
+  ],
+  "nota": "Cómo vuelve cada aplicación de 2 o más fuentes en Windows 11 24H2 y qué rompe. Es lo que se sabe hoy, sin medir: la Tienda cambia, así que se confirma en la VM antes de la rebanada (PENDIENTE-EN-VM).",
+  "reinstalar": [
+    {
+      "nombres": [
+        "Clipchamp.Clipchamp",
+        "Microsoft.BingNews",
+        "Microsoft.BingSearch",
+        "Microsoft.BingWeather",
+        "Microsoft.Copilot",
+        "Microsoft.GamingApp",
+        "Microsoft.GetHelp",
+        "Microsoft.Getstarted",
+        "Microsoft.MicrosoftOfficeHub",
+        "Microsoft.MicrosoftSolitaireCollection",
+        "Microsoft.MicrosoftStickyNotes",
+        "Microsoft.OutlookForWindows",
+        "Microsoft.Paint",
+        "Microsoft.PowerAutomateDesktop",
+        "Microsoft.ScreenSketch",
+        "Microsoft.Todos",
+        "Microsoft.WidgetsPlatformRuntime",
+        "Microsoft.Windows.Photos",
+        "Microsoft.WindowsAlarms",
+        "Microsoft.WindowsCalculator",
+        "Microsoft.WindowsCamera",
+        "Microsoft.WindowsFeedbackHub",
+        "Microsoft.WindowsNotepad",
+        "Microsoft.WindowsSoundRecorder",
+        "Microsoft.WindowsTerminal",
+        "Microsoft.Xbox.TCUI",
+        "Microsoft.XboxGamingOverlay",
+        "Microsoft.XboxIdentityProvider",
+        "Microsoft.XboxSpeechToTextOverlay",
+        "Microsoft.YourPhone",
+        "Microsoft.ZuneMusic",
+        "Microsoft.ZuneVideo",
+        "MicrosoftCorporationII.MicrosoftFamily",
+        "MicrosoftCorporationII.QuickAssist",
+        "MicrosoftWindows.Client.WebExperience",
+        "MicrosoftWindows.CrossDevice"
+      ],
+      "nota": "Viene en la imagen de Windows 11 y está en la Tienda: quitada para las cuentas vuelve sin internet; sin aprovisionamiento, desde la Tienda.",
+      "valor": "windows"
+    },
+    {
+      "nombres": [
+        "Microsoft.StartExperiencesApp",
+        "Microsoft.StorePurchaseApp",
+        "Microsoft.Windows.DevHome",
+        "Microsoft.WindowsStore"
+      ],
+      "nota": "Viene en la imagen pero no está en la Tienda: quitada para las cuentas vuelve sin internet; sin aprovisionamiento no vuelve.",
+      "valor": "windows_sin_tienda"
+    },
+    {
+      "nombres": [
+        "2FE3CB00.PicsArt-PhotoStudio",
+        "46928bounde.EclipseManager",
+        "4DF9E0F8.Netflix",
+        "613EBCEA.PolarrPhotoEditorAcademicEdition",
+        "7EE7776C.LinkedInforWindows",
+        "9E2F88E3.Twitter",
+        "A278AB0D.DisneyMagicKingdoms",
+        "A278AB0D.MarchofEmpires",
+        "ActiproSoftwareLLC.562882FEEB491",
+        "AdobeSystemsIncorporated.AdobePhotoshopExpress",
+        "AmazonVideo.PrimeVideo",
+        "BytedancePte.Ltd.TikTok",
+        "CAF9E577.Plex",
+        "ClearChannelRadioDigital.iHeartRadio",
+        "D52A8D61.FarmVille2CountryEscape",
+        "D5EA27B7.Duolingo-LearnLanguagesforFree",
+        "DB6EA5DB.CyberLinkMediaSuiteEssentials",
+        "Disney.37853FC22B2CE",
+        "DolbyLaboratories.DolbyAccess",
+        "Drawboard.DrawboardPDF",
+        "Flipboard.Flipboard",
+        "GAMELOFTSA.Asphalt8Airborne",
+        "KeeperSecurityInc.Keeper",
+        "Microsoft.BingTranslator",
+        "Microsoft.GamingServices",
+        "Microsoft.MinecraftUWP",
+        "Microsoft.NetworkSpeedTest",
+        "Microsoft.Office.OneNote",
+        "Microsoft.Office.Sway",
+        "Microsoft.Teams",
+        "Microsoft.Whiteboard",
+        "NORDCURRENT.COOKINGFEVER",
+        "PandoraMediaInc.29680B314EFC2",
+        "Playtika.CaesarsSlotsFreeCasino",
+        "SlingTVLLC.SlingTV",
+        "SpotifyAB.SpotifyMusic",
+        "ThumbmunkeysLtd.PhototasticCollage",
+        "TuneIn.TuneInRadio",
+        "WinZipComputing.WinZipUniversal",
+        "XINGAG.XING",
+        "flaregamesGmbH.RoyalRevolt2",
+        "king.com.BubbleWitch3Saga",
+        "king.com.CandyCrushSaga",
+        "king.com.CandyCrushSodaSaga"
+      ],
+      "nota": "No viene en la imagen (Windows la baja como sugerencia o la instala aparte): vuelve solo desde la Tienda.",
+      "valor": "tienda"
+    },
+    {
+      "nombres": [
+        "6Wunderkinder.Wunderlist",
+        "89006A2E.AutodeskSketchBook",
+        "Facebook.Facebook",
+        "Fitbit.FitbitCoach",
+        "Microsoft.3DBuilder",
+        "Microsoft.549981C3F5F10",
+        "Microsoft.Appconnector",
+        "Microsoft.BingFinance",
+        "Microsoft.BingFoodAndDrink",
+        "Microsoft.BingHealthAndFitness",
+        "Microsoft.BingSports",
+        "Microsoft.BingTravel",
+        "Microsoft.CommsPhone",
+        "Microsoft.ConnectivityStore",
+        "Microsoft.Messaging",
+        "Microsoft.Microsoft3DViewer",
+        "Microsoft.MicrosoftPowerBIForWindows",
+        "Microsoft.MixedReality.Portal",
+        "Microsoft.MSPaint",
+        "Microsoft.News",
+        "Microsoft.OneConnect",
+        "Microsoft.People",
+        "Microsoft.Print3D",
+        "Microsoft.RemoteDesktop",
+        "Microsoft.SkypeApp",
+        "Microsoft.Wallet",
+        "Microsoft.WindowsMaps",
+        "Microsoft.WindowsPhone",
+        "Microsoft.WindowsReadingList",
+        "Microsoft.XboxApp",
+        "Microsoft.XboxGameOverlay",
+        "ShazamEntertainmentLtd.Shazam",
+        "microsoft.windowscommunicationsapps"
+      ],
+      "nota": "Retirada por su autor o solo de Windows 10: si se quita, no vuelve.",
+      "valor": "no"
+    }
+  ],
+  "rompe": [
+    {
+      "nombres": [
+        "Microsoft.WindowsStore"
+      ],
+      "rompe": "la Tienda: no se instalan ni se actualizan aplicaciones"
+    },
+    {
+      "nombres": [
+        "Microsoft.StorePurchaseApp"
+      ],
+      "rompe": "las compras en la Tienda y dentro de las aplicaciones"
+    },
+    {
+      "nombres": [
+        "Microsoft.WindowsCalculator"
+      ],
+      "rompe": "la Calculadora"
+    },
+    {
+      "nombres": [
+        "Microsoft.GamingServices"
+      ],
+      "rompe": "los juegos de Xbox y Game Pass no abren"
+    },
+    {
+      "nombres": [
+        "Microsoft.Xbox.TCUI",
+        "Microsoft.XboxIdentityProvider"
+      ],
+      "rompe": "el inicio de sesión de Xbox dentro de los juegos"
+    },
+    {
+      "nombres": [
+        "Microsoft.WindowsNotepad"
+      ],
+      "rompe": "el Bloc de notas, que abre los .txt"
+    },
+    {
+      "nombres": [
+        "Microsoft.WindowsTerminal"
+      ],
+      "rompe": "la consola predeterminada de Windows 11"
+    },
+    {
+      "nombres": [
+        "Microsoft.Windows.Photos"
+      ],
+      "rompe": "el visor de imágenes predeterminado"
+    },
+    {
+      "nombres": [
+        "Microsoft.Paint"
+      ],
+      "rompe": "Paint"
+    },
+    {
+      "nombres": [
+        "Microsoft.ScreenSketch"
+      ],
+      "rompe": "Recortes y Win+Mayús+S"
+    }
+  ]
+}
