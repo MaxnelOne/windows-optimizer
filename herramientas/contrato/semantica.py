@@ -279,6 +279,93 @@ def validar_agrupacion(doc, ids_atomos, textos_base):
     return sorted(set(salida))
 
 
+# Con qué empieza el título de una opción o de un átomo, siempre con el mismo sentido (ADR 0017, RF-21).
+VERBOS = ('Abrir', 'Activar', 'Agregar', 'Alinear', 'Bloquear', 'Buscar', 'Cerrar', 'Dar', 'Desactivar', 'Guardar',
+          'Limitar', 'Mantener', 'Mostrar', 'Ocultar', 'Pausar', 'Pedir', 'Permitir', 'Quitar', 'Registrar', 'Usar')
+NEGACIONES = {'no', 'sin', 'ni', 'nunca', 'nada', 'nadie', 'ningún', 'ninguno', 'ninguna', 'tampoco'}
+
+
+def titulos_confusos(textos):
+    """Títulos que no se pueden leer como una pregunta de sí o no: niegan, traen signos o no empiezan con un verbo."""
+    salida = []
+    for clave, texto in sorted(textos.items()):
+        clase, _, resto = clave.partition('.')
+        if clase not in ('atomo', 'caracteristica', 'tema') or not resto.endswith('.titulo'):
+            continue
+        palabras = re.findall(r'\w+', texto)
+        niega = [p for p in palabras if p.lower() in NEGACIONES]
+        if niega:
+            salida.append(f'{clave}: niega con «{niega[0]}»')
+        if re.search(r'[¿?.]', texto):
+            salida.append(f'{clave}: lleva signos')
+        if clase != 'tema' and (not palabras or palabras[0] not in VERBOS):
+            salida.append(f'{clave}: no empieza con un verbo de la lista')
+    return salida
+
+
+def arbol_del_catalogo(doc):
+    """Reglas del ADR 0017 para la agrupación que se publica. No son del esquema 1.0.0: un motor no las exige."""
+    salida, temas = [], doc['temas']
+    padre = {t['id']: t.get('padre') for t in temas}
+    salida += [f'{i}: un grupo no contiene grupos' for i, p in padre.items() if p and padre.get(p)]
+    raices = [t['id'] for t in temas if not padre[t['id']]]
+    esperado = [x for r in raices for x in [r] + [t['id'] for t in temas if padre[t['id']] == r]]
+    if esperado != [t['id'] for t in temas]:
+        salida.append('temas: cada grupo tiene que ir después de su tema y antes del tema siguiente')
+    conj = {c['id']: set(c['atomos']) for c in doc['caracteristicas']}
+    duenio, opciones = {}, {i: 0 for i in padre}
+    for c in doc['caracteristicas']:
+        partes = [j for j in conj if conj[j] < conj[c['id']]]
+        if partes:
+            if set().union(*(conj[j] for j in partes)) != conj[c['id']] or c['aplicacion'] != 'los_compatibles' or padre[c['tema']]:
+                salida.append(f'{c["id"]}: un conjunto es los_compatibles, va en un tema y solo junta opciones enteras')
+            continue
+        opciones[c['tema']] += 1
+        for x in c['atomos']:
+            if x in duenio:
+                salida.append(f'{x}: está en dos opciones, {duenio[x]} y {c["id"]}')
+            duenio[x] = c['id']
+    salida += [f'{i}: un grupo tiene dos opciones o más' for i, p in padre.items() if p and opciones[i] < 2]
+    return salida + categorias_repetidas(doc) + sin_orden_claro(doc)
+
+
+def casi_lo_mismo(a, b):
+    """Dos juntas de opciones que comparten al menos el 80 % de cada una."""
+    return 5 * len(a & b) >= 4 * max(len(a), len(b))
+
+
+def categorias_repetidas(doc):
+    """Compara entre sí todas las categorías (temas, grupos y conjuntos) y exige que un conjunto cruce grupos (ADR 0017)."""
+    atomos = {c['id']: set(c['atomos']) for c in doc['caracteristicas']}
+    tema = {c['id']: c['tema'] for c in doc['caracteristicas']}
+    chicas = {i: {j for j in atomos if atomos[j] < atomos[i]} for i in atomos}
+    partes = {i: {j for j in p if not chicas[j]} for i, p in chicas.items() if p}
+    opciones = [i for i in atomos if i not in partes]
+    categorias = [(f'{"el grupo" if "padre" in t else "el tema"} {t["id"]}',
+                   {i for i in opciones if tema[i] == t['id'] or padre_de(doc, tema[i]) == t['id']}) for t in doc['temas']]
+    categorias += [(f'el conjunto {i}', p) for i, p in sorted(partes.items())]
+    salida = [f'{i}: un conjunto junta opciones de dos grupos o más' for i, p in sorted(partes.items()) if len({tema[j] for j in p}) < 2]
+    for n, (a, x) in enumerate(categorias):
+        salida += [f'{b} es casi lo mismo que {a}' for b, y in categorias[n + 1:] if x and y and casi_lo_mismo(x, y)]
+    return salida
+
+
+def sin_orden_claro(doc):
+    """Si una opción trae `orden`, lo traen todas y sin empates dentro de un tema (ADR 0018)."""
+    vistos, salida = {}, []
+    for c in doc['caracteristicas'] if any('orden' in c for c in doc['caracteristicas']) else []:
+        otra = vistos.setdefault((c['tema'], c.get('orden')), c['id'])
+        if 'orden' not in c:
+            salida.append(f'{c["id"]}: le falta el orden')
+        elif otra != c['id']:
+            salida.append(f'{c["id"]}: tiene el mismo orden que {otra}')
+    return salida
+
+
+def padre_de(doc, tema):
+    return next((t.get('padre') for t in doc['temas'] if t['id'] == tema), None)
+
+
 def cumple(accion, deseado, actual):
     """True si el estado capturado (estado_previo) es el que deja la acción de registro. Los valores se
     comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""

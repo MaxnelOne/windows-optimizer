@@ -26,7 +26,8 @@ class Registro:
     32 bits, o HKU\\<sid>. Los ancestros de una clave existen siempre.
     fallas: {ruta completa: falla} simula una clave que no se puede leer ('ilegible'), que deja de
     poder leerse después de escribirla ('ilegible_al_releer') o que descarta las escrituras sin dar
-    error ('no_conserva')."""
+    error ('no_conserva'). Para la lectura de otro proceso (ADR 0016): una clave en la que este proceso escribe
+    en una copia privada ('privada'), o que esa lectura no puede comparar ('sin_independiente')."""
 
     def __init__(self, claves, fallas=None):
         self.claves = {}
@@ -35,6 +36,12 @@ class Registro:
             self.crear(ruta)
             for n, v in valores.items():
                 self.poner(ruta, n, v if 'datos' in v else crudo.codificar(v['tipo_dato'], v['valor']))
+        self.separar()
+
+    def separar(self, fallas=None):
+        """Desde acá, lo que se escriba en una clave 'privada' no lo ve nadie más."""
+        self.fallas.update({m(k): v for k, v in (fallas or {}).items()})
+        self.de_windows = {r: (n, dict(v)) for r, (n, v) in self.claves.items()}
 
     def existe(self, ruta):
         return m(ruta) in self.claves
@@ -131,6 +138,38 @@ def sin_colmena(resuelto, reg):
     return 'sid' in resuelto and not reg.existe(raiz(resuelto))
 
 
+def confirma_otro(accion, o, reg):
+    """La lectura independiente contra la propia (ADR 0016): True, False, o None si no se pudo comparar."""
+    falla = reg.fallas.get(m(raiz(o) + '\\' + o['ruta']))
+    if falla == 'sin_independiente':
+        return None
+    if falla != 'privada':
+        return True
+    windows = Registro({})
+    windows.claves = reg.de_windows
+    return capturar(accion, o, windows) == capturar(accion, o, reg)
+
+
+def comprobar_vista(atomos, reg, windows, sid, simulacion=False):
+    """Al abrir (ADR 0016): qué hacer, y los átomos cuya lectura propia difiere de la de otro proceso o no se
+    pudo comparar. windows: el registro que ve el otro proceso. Lo que el motor no puede leer no cuenta."""
+    difieren, sin_comparar = [], []
+    for n, a in atomos.items():
+        o = resolver(a, sid)
+        propia, otra = capturar(a['accion'], o, reg), capturar(a['accion'], o, windows)
+        if propia is None:
+            continue
+        if otra is None:
+            sin_comparar.append(n)
+        elif propia != otra:
+            difieren.append(n)
+    mal = difieren or sin_comparar
+    return {'accion': 'seguir' if not mal else 'avisar' if simulacion else 'bloquear', 'difieren': sorted(difieren), 'sin_comparar': sorted(sin_comparar)}
+
+
+NO_CONFIRMADO = {False: 'PROTEGIDO', None: 'ACCESO_DENEGADO'}
+
+
 def detectar(atomo, reg, sid):
     o = resolver(atomo, sid)
     actual = None if sin_colmena(o, reg) else capturar(atomo['accion'], o, reg)
@@ -187,13 +226,14 @@ def sigue_igual(o, previo, actual, creadas):
 
 def cambiar(entrada, reg, creadas):
     """Segunda fase, para una entrada pendiente: releer, comparar con lo capturado, escribir y
-    confirmar. Devuelve la entrada con su resultado. creadas: claves que creó la sesión; se actualiza."""
+    confirmar, también con la lectura de otro proceso. Devuelve la entrada con su resultado y si hay que
+    frenar todo (ADR 0016). creadas: claves que creó la sesión; se actualiza."""
     e, accion, o = entrada, entrada['accion'], entrada['objetivo_resuelto']
     actual = None if sin_colmena(o, reg) else capturar(accion, o, reg)
     if actual is None:
-        return omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
+        return omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE'), False
     if not sigue_igual(o, e['estado_previo'], actual, creadas):
-        return omitir(e, 'MODIFICADO_ANTES')
+        return omitir(e, 'MODIFICADO_ANTES'), False
     ruta = raiz(o) + '\\' + o['ruta']
     if reg.fallas.get(m(ruta)) != 'no_conserva':
         if accion == 'establecer_valor':
@@ -209,10 +249,13 @@ def cambiar(entrada, reg, creadas):
     despues = capturar(accion, o, reg)
     creadas |= faltantes(o, actual) - (faltantes(o, despues) if despues else set())
     if despues is None:
-        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
-    if cumple(accion, e, despues):
-        return {**e, 'resultado': 'aplicado'}
-    return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}, False
+    if not cumple(accion, e, despues):
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}, False
+    confirma = confirma_otro(accion, o, reg)
+    if not confirma:
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': NO_CONFIRMADO[confirma]}}, True
+    return {**e, 'resultado': 'aplicado'}, False
 
 
 def aplicar_plan(atomos, reg, sid, falla=None, entre_fases=lambda: None, cancela=None):
@@ -228,14 +271,14 @@ def aplicar_plan(atomos, reg, sid, falla=None, entre_fases=lambda: None, cancela
     entre_fases()
     creadas = set()
     for i, a in enumerate(atomos):
-        nuevas = list(disco)
+        nuevas, frena = list(disco), False
         if disco[i]['resultado'] == 'pendiente':
             hechas = {x['id']: y for x, y in zip(atomos[:i], disco)}
-            nuevas[i] = omitir(disco[i], 'DEPENDENCIA_FALLIDA') if corta(a, hechas) else cambiar(disco[i], reg, creadas)
+            nuevas[i], frena = (omitir(disco[i], 'DEPENDENCIA_FALLIDA'), False) if corta(a, hechas) else cambiar(disco[i], reg, creadas)
         if falla and falla['en'] == i and not falla['reserva']:
             return 'en_curso', disco
         disco = nuevas
-        codigo = 'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i else 'CANCELADO' if cancela == i else None
+        codigo = 'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i else 'ERROR_INTERNO' if frena else 'CANCELADO' if cancela == i else None
         if codigo:
             return 'incompleto', [omitir(e, codigo) if e['resultado'] == 'pendiente' else e for e in disco]
     return 'completo', disco
@@ -279,7 +322,8 @@ def limpiar(base, rutas, reg):
 
 
 def revertir(entrada, reg, confirma=False):
-    """Un intento de reversión, o None si la entrada no se revierte."""
+    """Un intento de reversión, o None si la entrada no se revierte. frena: no lo confirmó otro proceso y hay
+    que frenar todo (ADR 0016); no se guarda."""
     if entrada['resultado'] not in ('pendiente', 'aplicado', 'fallido') or entrada['estrategia'] == 'ninguna':
         return None
     accion, o, previo = entrada['accion'], entrada['objetivo_resuelto'], entrada['estado_previo']
@@ -306,6 +350,9 @@ def revertir(entrada, reg, confirma=False):
         partes = o['ruta'].split('\\')
         n = len(previo['ancestro_existente'].split('\\')) if previo['ancestro_existente'] else 0
         quedan = limpiar(base, ['\\'.join(partes[:i]) for i in range(len(partes), n, -1)], reg)
+    confirma = confirma_otro(accion, o, reg)
+    if not confirma:
+        return {'resultado': 'fallido', 'error': {'codigo': NO_CONFIRMADO[confirma]}, 'frena': True}
     return {'resultado': 'revertido', **({'claves_restantes': quedan} if quedan else {})}
 
 
@@ -316,25 +363,28 @@ def revertir_entrada(entrada, reg, motor_acciones, esquemas, confirma=False):
     return revertir(entrada, reg, confirma)
 
 
-def revertir_varias(entradas, orden, reg, falla=None, cancela=None):
+def revertir_varias(entradas, orden, reg, falla=None, cancela=None, entre=lambda i: None):
     """Revierte las entradas (por índice) en el orden dado y devuelve los intentos guardados. Después
     de cada una reintenta las claves_restantes de las reversiones anteriores. falla (D-10): 'inicio' si
     el respaldo no se puede leer entero o no hay espacio; {'en': índice, 'reserva': bool} si no se pudo
     anotar ese intento, que se guarda solo si alcanza la reserva. cancela: la entrada en curso cuando la
-    persona canceló, que se termina y se anota. En todos los casos se frena ahí."""
+    persona canceló, que se termina y se anota. En todos los casos se frena ahí. entre(i): lo que pasa por fuera antes de la entrada i."""
     intentos = {}
     for i in () if falla == 'inicio' else orden:
+        entre(i)
         r = revertir(entradas[i], reg)
+        sin_confirmar = bool(r) and r.pop('frena', False)
         frena = bool(falla) and falla['en'] == i
         if frena and not falla['reserva']:
             break
         intentos[i] = r
         for j, previo in intentos.items():
-            if j != i and previo and 'claves_restantes' in previo:
+            # Sin la colmena no se sabe si siguen: la lista no se toca y se reintenta cuando esté cargada.
+            if j != i and previo and 'claves_restantes' in previo and not sin_colmena(entradas[j]['objetivo_resuelto'], reg):
                 quedan = limpiar(raiz(entradas[j]['objetivo_resuelto']), previo.pop('claves_restantes'), reg)
                 if quedan:
                     previo['claves_restantes'] = quedan
-        if frena or cancela == i:
+        if frena or sin_confirmar or cancela == i:
             break
     return list(intentos.values())
 
@@ -469,6 +519,79 @@ def planificar(seleccion, agrupacion, atomos, motivos):
         orden.append(listo)
         faltan.remove(listo)
     return {'orden': orden, 'arrastrados': sorted(set(peso) - elegidos)}
+
+
+# ---------- árbol de grupos (ADR 0017) ----------
+class Arbol:
+    """Lo que muestra la interfaz, derivado de la agrupación. marcadas: ids de las opciones marcadas."""
+
+    def __init__(self, agrupacion, atomos, motivos, detecciones):
+        self.temas = sorted(agrupacion['temas'], key=lambda t: (t['orden'], t['id']))
+        # `orden` es solo de la pantalla: planificar no lo mira (ADR 0018). Las que no lo traen van después, por id.
+        self.cars = {c['id']: c for c in sorted(agrupacion['caracteristicas'], key=lambda c: ('orden' not in c, c.get('orden', 0), c['id']))}
+        self.motivos, self.detecciones = motivos, detecciones
+        conj = {i: set(c['atomos']) for i, c in self.cars.items()}
+        # Un conjunto no tiene átomos propios: son todos de características más chicas que contiene enteras.
+        self.partes = {i: [j for j in self.cars if conj[j] < conj[i]] for i in self.cars}
+        self.conjuntos = {i for i, p in self.partes.items() if p and set().union(*(conj[j] for j in p)) == conj[i]}
+        orden = {t['id']: k for k, t in enumerate(self.temas)}
+        self.opciones = sorted((i for i in self.cars if i not in self.conjuntos), key=lambda i: orden[self.cars[i]['tema']])
+        self.visibles = [i for i in self.opciones if caracteristica_visible(self.cars[i], motivos)]
+        choca = {a['id']: set(a['relaciones']['conflictos']) for a in atomos}
+        self.excluye = {i: [j for j in self.visibles if j != i and any(choca[x] & conj[j] for x in conj[i])] for i in self.opciones}
+
+    def de(self, clase, i):
+        """Opciones de un grupo o de un conjunto, también las ocultas, en el orden de la pantalla."""
+        return [j for j in self.opciones if (j in self.partes[i] if clase == 'conjunto' else self.cars[j]['tema'] == i)]
+
+    def oculta(self, i):
+        """Oculta solo por ser irreversible."""
+        return i not in self.visibles and {self.motivos[x] for x in self.cars[i]['atomos']} <= {None, 'IRREVERSIBLE'}
+
+    def aplicada(self, i):
+        return all(self.detecciones.get(x) == 'aplicado' for x in self.cars[i]['atomos'] if self.motivos[x] is None)
+
+    def sin_elegir(self, partes, marcadas):
+        """De estas partes, las que no están marcadas y todavía se pueden marcar sin sacar otra."""
+        return [i for i in partes if i not in marcadas and not marcadas & set(self.excluye[i])]
+
+    def _grupo(self, clase, i, marcadas):
+        partes = self.de(clase, i)
+        ven = [j for j in partes if j in self.visibles]
+        estado = 'nada' if not marcadas & set(ven) else 'en_parte' if self.sin_elegir(ven, marcadas) else 'completo'
+        return {'clase': clase, 'id': i, 'estado': estado, 'visibles': len(ven), 'aplicadas': sum(map(self.aplicada, ven)),
+                'ocultas': sum(map(self.oculta, partes)), 'partes': ven}
+
+    def mostrar(self, marcadas):
+        marcadas, salida = set(marcadas) & set(self.visibles), []
+        for t in self.temas:
+            if 'padre' in t:
+                continue
+            grupos = [self._grupo('grupo', g['id'], marcadas) for g in self.temas if g.get('padre') == t['id']]
+            sueltas = [{'clase': 'opcion', 'id': i, 'estado': 'completo' if i in marcadas else 'nada'} for i in self.visibles if self.cars[i]['tema'] == t['id']]
+            conjuntos = [self._grupo('conjunto', i, marcadas) for i in self.cars if i in self.conjuntos and self.cars[i]['tema'] == t['id']]
+            ocultas = sum(g['ocultas'] for g in grupos) + sum(self.oculta(i) for i in self.de('grupo', t['id']))
+            nodos = [n for n in sueltas + conjuntos + grupos if n['clase'] == 'opcion' or n['partes']]
+            if nodos or ocultas:
+                salida.append({'id': t['id'], 'ocultas': ocultas, 'nodos': nodos})
+        return salida
+
+    def tocar(self, clase, i, marcadas):
+        """Marcar o desmarcar un nodo: (marcadas, las que se desmarcaron por excluirse, las que hay que elegir a mano)."""
+        marcadas = set(marcadas) & set(self.visibles)
+        if clase == 'opcion':
+            if i not in self.visibles:
+                return marcadas, [], []
+            if i in marcadas:
+                return marcadas - {i}, [], []
+            fuera = marcadas & set(self.excluye[i])
+            return marcadas - fuera | {i}, sorted(fuera), []
+        ven = [j for j in self.de(clase, i) if j in self.visibles]
+        nuevas = {j for j in self.sin_elegir(ven, marcadas) if not set(ven) & set(self.excluye[j])}
+        if not nuevas and marcadas & set(ven):
+            return marcadas - set(ven), [], []
+        marcadas |= nuevas
+        return marcadas, [], self.sin_elegir(ven, marcadas)
 
 
 def ejecutar(orden, atomos, resultados):

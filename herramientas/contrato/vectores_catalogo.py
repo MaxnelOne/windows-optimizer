@@ -32,7 +32,19 @@ def documento(tema, adr, atomos, casos, **mas):
 
 
 def clave(a, sid=SID):
-    return f'HKU\\{sid}\\{a["objetivo"]["ruta"]}'
+    return ('HKLM' if de_sistema(a) else f'HKU\\{sid}') + '\\' + a['objetivo']['ruta']
+
+
+def de_sistema(a):
+    return a['objetivo']['colmena'] == 'HKLM'
+
+
+def irreversible(a):
+    return a['reversion']['reversibilidad'] == 'irreversible'
+
+
+def vacio(a):
+    return {'HKLM' if de_sistema(a) else f'HKU\\{SID}': {}}
 
 
 def del_atomo(a):
@@ -49,10 +61,12 @@ def otro_dato(a):
 
 
 def otro_tipo(a):
-    """El mismo número escrito con otro tipo: se lee igual, pero no es lo mismo (P-15)."""
+    """El mismo número o texto escrito con otro tipo: se lee igual, pero no es lo mismo (P-15)."""
     if a['tipo_dato'] == 'REG_DWORD':
         return {'tipo_dato': 'REG_SZ', 'valor': str(a['valor'])}
-    return {'tipo_dato': 'REG_DWORD', 'valor': int(a['valor'])}
+    if a['valor'].isdecimal():
+        return {'tipo_dato': 'REG_DWORD', 'valor': int(a['valor'])}
+    return {'tipo_dato': 'REG_EXPAND_SZ', 'valor': a['valor']}
 
 
 def previo_con(v):
@@ -68,14 +82,17 @@ def deteccion(atomos):
                 ('otro-dato', {k: {n: otro_dato(a)}}, 'no_aplicado'),
                 ('otro-tipo', {k: {n: otro_tipo(a)}}, 'no_aplicado'),
                 ('valor-ausente', {k: {}}, 'no_aplicado'),
-                ('clave-ausente', {f'HKU\\{SID}': {}}, 'no_aplicado'),
+                ('clave-ausente', vacio(a), 'no_aplicado'),
                 ('aplicado-solo-en-la-otra-cuenta', {f'HKU\\{SID}': {}, clave(a, OTRO_SID): {n: del_atomo(a)}}, 'no_aplicado')]:
+            if de_sistema(a) and estado.endswith('otra-cuenta'):
+                continue  # no depende de la cuenta
             casos.append({'caso': f'{i}-{estado}', 'atomo': i, 'usuario_destino': SID, 'registro': registro, 'espera': espera})
     return documento('deteccion', '0004', atomos, casos)
 
 
 def ida_y_vuelta(atomos):
-    """Aplicar deja el valor; revertir deja el registro igual que al empezar (por eso falta registro_final)."""
+    """Aplicar deja el valor; revertir deja el registro igual que al empezar (por eso falta registro_final).
+    Lo irreversible no tiene reversión: el registro queda como lo dejó el cambio."""
     casos = []
     for i, a in atomos.items():
         k, n = clave(a), a['objetivo']['nombre']
@@ -84,19 +101,20 @@ def ida_y_vuelta(atomos):
                 ('otro-dato', {k: {n: otro_dato(a)}}, previo_con(otro_dato(a))),
                 ('otro-tipo', {k: {n: otro_tipo(a)}}, previo_con(otro_tipo(a))),
                 ('valor-ausente', {k: {}}, {'clave_existia': True, 'valor_existia': False}),
-                ('clave-ausente', {f'HKU\\{SID}': {}}, {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False})]:
+                ('clave-ausente', vacio(a), {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False})]:
+            fin = {'registro_final': puesto} if irreversible(a) else {'reversion': {'resultado': 'revertido'}}
             casos.append({'caso': f'{i}-{estado}', 'atomo': i, 'usuario_destino': SID, 'registro': registro,
-                          'espera': {'resultado': 'aplicado', 'estado_previo': previo, 'registro_aplicado': puesto, 'reversion': {'resultado': 'revertido'}}})
+                          'espera': {'resultado': 'aplicado', 'estado_previo': previo, 'registro_aplicado': puesto, **fin}})
         casos.append({'caso': f'{i}-ya-aplicado', 'atomo': i, 'usuario_destino': SID, 'registro': puesto,
                       'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': previo_con(del_atomo(a))}})
     return documento('ida_y_vuelta', '0007', atomos, casos)
 
 
 def sesion(atomos):
-    """Todo el catálogo en un solo plan, sin el segundo átomo de cada par en conflicto."""
+    """Todo el catálogo en un solo plan, sin el segundo átomo de cada par en conflicto ni lo irreversible."""
     aplica = []
     for i in atomos:
-        if not set(atomos[i]['relaciones']['conflictos']) & set(aplica):
+        if not irreversible(atomos[i]) and not set(atomos[i]['relaciones']['conflictos']) & set(aplica):
             aplica.append(i)
     puesto, cambiado = {}, {}
     for i in aplica:
@@ -108,7 +126,7 @@ def sesion(atomos):
               'espera': {'estado': 'completo', 'entradas': [{'resultado': 'aplicado', 'estado_previo': previo(atomos[i])} for i in aplica],
                          'intentos': [{'resultado': 'revertido'}] * len(aplica), 'registro_aplicado': puesto}}
              for c, registro, previo in [('todo-el-catalogo-sobre-otros-valores', cambiado, lambda a: previo_con(otro_dato(a))),
-                                         ('todo-el-catalogo-sobre-un-perfil-vacio', {f'HKU\\{SID}': {}}, lambda a: nada)]]
+                                         ('todo-el-catalogo-sobre-un-perfil-vacio', {f'HKU\\{SID}': {}, 'HKLM': {}}, lambda a: nada)]]
     return documento('sesion', '0007', atomos, casos)
 
 
@@ -127,8 +145,8 @@ def lo_permite(rangos, build, ubr):
 def filtro(atomos):
     """Los dos lados de cada límite de build que usa el catálogo; todas las ediciones y arquitecturas; y alcance."""
     for a in atomos.values():
-        if a['requisitos']['ediciones']['incluye'] != ['*'] or a['requisitos']['arquitecturas']['incluye'] != ['*'] or a['alcance'] != 'usuario':
-            raise SystemExit(f'{a["id"]}: pide edición, arquitectura o alcance de sistema: falta generar sus casos')
+        if a['requisitos']['ediciones']['incluye'] != ['*'] or a['requisitos']['arquitecturas']['incluye'] != ['*']:
+            raise SystemExit(f'{a["id"]}: pide edición o arquitectura: falta generar sus casos')
     puntos = {(19045, 6000), (26100, 1)}
     for a in atomos.values():
         for r in a['requisitos']['build'].get('rangos', []):
@@ -139,9 +157,11 @@ def filtro(atomos):
             if 'maximo' in r:
                 puntos |= {(r['maximo'], max(u, 9999)), (r['maximo'] + 1, 0)}
 
-    def caso(nombre, espera, **cambios):
+    def caso(nombre, espera, opciones=None, **cambios):
+        def con_interruptor(a):
+            return espera(a) or ('IRREVERSIBLE' if irreversible(a) and not opciones else None)
         e = {k: v for k, v in {**ENTORNO, **cambios}.items() if v is not None}
-        return {'caso': nombre, 'entorno': e, 'opciones': {}, 'detecciones': {}, 'espera': {i: espera(a) for i, a in atomos.items()}}
+        return {'caso': nombre, 'entorno': e, 'opciones': opciones or {}, 'detecciones': {}, 'espera': {i: con_interruptor(a) for i, a in atomos.items()}}
 
     def por_build(build, ubr):
         return lambda a: None if lo_permite(a['requisitos']['build'].get('rangos'), build, ubr) else 'BUILD'
@@ -149,10 +169,11 @@ def filtro(atomos):
     casos = [caso(f'build-{b}-{u}', por_build(b, u), build=b, ubr=u) for b, u in sorted(puntos)]
     casos += [caso(f'edicion-{canonico.minus_ascii(f)}', lambda a: None, familia=f) for f in FAMILIAS]
     casos += [caso('edicion-desconocida', lambda a: None, familia=None),
+              caso('con-opciones-avanzadas', lambda a: None, {'mostrar_irreversibles': True}),
               caso('arquitectura-arm64', lambda a: None, arquitectura='arm64'),
               caso('elevado-con-la-misma-cuenta', lambda a: None, proceso=SID),
-              caso('sin-usuario-destino', lambda a: 'USUARIO_DESTINO', usuario_destino=None),
-              caso('sin-usuario-destino-y-build-viejo', lambda a: por_build(19045, 6000)(a) or 'USUARIO_DESTINO', usuario_destino=None, build=19045, ubr=6000),
+              caso('sin-usuario-destino', lambda a: None if de_sistema(a) else 'USUARIO_DESTINO', usuario_destino=None),
+              caso('sin-usuario-destino-y-build-viejo', lambda a: por_build(19045, 6000)(a) or (None if de_sistema(a) else 'USUARIO_DESTINO'), usuario_destino=None, build=19045, ubr=6000),
               caso('motor-sin-establecer-valor', lambda a: 'MOTOR', motor_acciones={'registro': ['crear_clave', 'eliminar_valor']})]
     return documento('filtro', '0006', atomos, casos)
 
@@ -160,24 +181,25 @@ def filtro(atomos):
 def plan(atomos):
     """De las características elegidas al plan, con la agrupación real (ADR 0011)."""
     doc = canonico.leer(AGRUPACION)[0]
-    if any(a['relaciones']['depende_de'] for a in atomos.values()) or any(c['aplicacion'] != 'todos_o_ninguno' for c in doc['caracteristicas']):
-        raise SystemExit('hay dependencias o los_compatibles: falta generar sus casos')
+    if any(a['relaciones']['depende_de'] for a in atomos.values()):
+        raise SystemExit('hay dependencias: falta generar sus casos')
     tema = {t['id']: (t['orden'], t['id']) for t in doc['temas']}
     en_orden = sorted(doc['caracteristicas'], key=lambda c: (tema[c['tema']], c['id']))
     todas = [c['id'] for c in en_orden]
     choques = {tuple(sorted((c['id'], d['id']))) for c in en_orden for d in en_orden for x in c['atomos'] for y in d['atomos']
                if y in atomos[x]['relaciones']['conflictos']}
 
-    def espera(elegidas, build, ubr):
+    def espera(elegidas, build, ubr, usuario=True):
         """Las características visibles, por tema e id; adentro, en su orden. Cada átomo, la primera vez."""
         orden = []
         for c in en_orden:
-            if c['id'] in elegidas and all(lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr) for x in c['atomos']):
-                orden += [x for x in c['atomos'] if x not in orden]
+            sirven = [x for x in c['atomos'] if not irreversible(atomos[x]) and lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr) and (usuario or de_sistema(atomos[x]))]
+            if c['id'] in elegidas and (c['aplicacion'] == 'los_compatibles' or sirven == c['atomos']):
+                orden += [x for x in sirven if x not in orden]
         pares = sorted({tuple(sorted((x, y))) for x in orden for y in atomos[x]['relaciones']['conflictos'] if y in orden})
         return {'conflictos': [list(p) for p in pares]} if pares else {'orden': orden, 'arrastrados': []}
 
-    casos = []
+    casos = []  # sin el interruptor de lo irreversible: marcarlo no lo aplica (RF-19)
 
     def caso(nombre, seleccion, build=26100, ubr=1):
         casos.append({'caso': nombre, 'seleccion': seleccion, 'entorno': {**ENTORNO, 'build': build, 'ubr': ubr}, 'espera': espera(seleccion, build, ubr)})
@@ -200,9 +222,10 @@ def plan(atomos):
             if x and x not in del_tema or not x and any(set(par) <= set(del_tema) for par in choques):
                 continue
             caso(f'tema-{t}' + (f'-sin-{x}' if x else ''), [c for c in del_tema if c != x])
-    casos.append({'caso': 'sin-usuario-destino', 'seleccion': todas, 'entorno': {k: v for k, v in ENTORNO.items() if k != 'usuario_destino'},
-                  'espera': {'orden': [], 'arrastrados': []}})
-    return documento('plan', '0011', atomos, casos, agrupacion={k: doc[k] for k in ('temas', 'caracteristicas')})
+    casos.append({'caso': 'sin-usuario-destino', 'seleccion': [c for c in todas if c not in {x for x, _ in choques}], 'entorno': {k: v for k, v in ENTORNO.items() if k != 'usuario_destino'},
+                  'espera': espera([c for c in todas if c not in {x for x, _ in choques}], 26100, 1, False)})
+    return documento('plan', '0011', atomos, casos, agrupacion={'temas': doc['temas'],
+                     'caracteristicas': [{k: v for k, v in c.items() if k != 'orden'} for c in doc['caracteristicas']]})  # no cambia el plan (ADR 0018)
 
 
 def generar():

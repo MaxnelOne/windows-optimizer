@@ -177,9 +177,14 @@ nunca se commitean).
 - [0011](adr/0011-plan-de-aplicacion-y-reversion.md) Plan de aplicación y de reversión
 - [0012](adr/0012-manifiesto-del-catalogo.md) Manifiesto del catálogo
 - [0013](adr/0013-cierre-de-la-revision-del-contrato.md) Cierre de la revisión: destino de H-01 a H-28, S-01 a S-07 y N-01 a N-06
+- [0014](adr/0014-aclaraciones-al-contrato-1.0.0.md) Aclaraciones al contrato 1.0.0
+- [0015](adr/0015-resultados-de-los-ensayos-de-escritura.md) Resultados de los ensayos de escritura
+- [0016](adr/0016-lectura-independiente-del-registro.md) Lectura independiente del registro
+- [0017](adr/0017-arbol-de-grupos.md) Árbol de grupos, opciones y conjuntos
+- [0018](adr/0018-orden-de-las-opciones.md) Orden de las opciones en pantalla (contrato 1.1.0)
 
 ## Fases de la sesión A
-- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada
+- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.1.0
   (núcleo y `registro`); los otros 13 tipos y `eliminar_clave`, provisionales (ADR 0008).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado
   exacto, y extractores **por fuente** que emiten átomos de cualquier tipo, con un filtro de salida

@@ -88,7 +88,7 @@ OTROS = [
     ('calcula solo el espacio del archivo', 'return 3 * maximo + MARGEN', 'return tamano'),
     ('revierte sin poder leer el respaldo o sin espacio', "for i in () if falla == 'inicio' else orden:", 'for i in orden:'),
     ('sigue revirtiendo si no pudo anotar el intento', "        if frena and not falla['reserva']:\n            break", "        if frena and not falla['reserva']:\n            continue"),
-    ('sigue revirtiendo después de usar la reserva', 'if frena or cancela == i:', 'if cancela == i:'),
+    ('sigue revirtiendo después de usar la reserva', 'if frena or sin_confirmar or cancela == i:', 'if sin_confirmar or cancela == i:'),
     ('RF-10: mira solo las entradas del propio átomo', "e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and", "e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and e['id_atomo'] == id_atomo and"),
     ('RF-10: cuenta ya_estaba_aplicado', "not in ('ya_estaba_aplicado', 'omitido') and clave", "not in ('omitido',) and clave"),
     ('RF-10: avisa de lo ya revertido', " and 'revertido' not in u.get('reversiones', [])", ''),
@@ -130,12 +130,12 @@ ACLARACIONES = [
      _FASE1.replace('if corta(a, hechas):', "if corta(a, hechas) and not (previo and cumple(a['accion'], a, previo)):")),
     ('punto 3: cancelar en el último cierra completo', "'CANCELADO' if cancela == i else None", "'CANCELADO' if cancela == i < len(atomos) - 1 else None"),
     ('punto 3: frenar en el último cierra completo', "'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i else", "'RESPALDO_NO_DISPONIBLE' if falla and falla['en'] == i < len(atomos) - 1 else"),
-    ('modificado antes le gana a la dependencia', "omitir(disco[i], 'DEPENDENCIA_FALLIDA') if corta(a, hechas) else cambiar(disco[i], reg, creadas)",
-     "cambiar(disco[i], reg, creadas) if not corta(a, hechas) or not sigue_igual(disco[i]['objetivo_resuelto'], disco[i]['estado_previo'], capturar(a['accion'], disco[i]['objetivo_resuelto'], reg) or {}, creadas) else omitir(disco[i], 'DEPENDENCIA_FALLIDA')"),
+    ('modificado antes le gana a la dependencia', "(omitir(disco[i], 'DEPENDENCIA_FALLIDA'), False) if corta(a, hechas) else cambiar(disco[i], reg, creadas)",
+     "cambiar(disco[i], reg, creadas) if not corta(a, hechas) or not sigue_igual(disco[i]['objetivo_resuelto'], disco[i]['estado_previo'], capturar(a['accion'], disco[i]['objetivo_resuelto'], reg) or {}, creadas) else (omitir(disco[i], 'DEPENDENCIA_FALLIDA'), False)"),
     ('punto 6: deja respaldo de un plan vacío', ' or not atomos:', ':'),
     ('punto 6: deja respaldo si se canceló antes del primer cambio', " or cancela == 'preparar'", ''),
     ('punto 6: no deja respaldo si todo estaba aplicado', ' or not atomos:', " or not any(e['resultado'] == 'pendiente' for e in disco):"),
-    ('punto 6: cancelar una reversión no la frena', 'if frena or cancela == i:', 'if frena:'),
+    ('punto 6: cancelar una reversión no la frena', 'if frena or sin_confirmar or cancela == i:', 'if frena or sin_confirmar:'),
     ('punto 7: borra un respaldo entero que no llegó a su nombre', "if c.get('temporal') == 'entero':", 'if False:'),
     ('punto 7: borra una carpeta con archivos ajenos', "if c.get('otros') or c.get('temporal') == 'ilegible'", "if c.get('temporal') == 'ilegible'"),
     ('M-05: borra una carpeta cuyo temporal no se pudo leer', " or c.get('temporal') == 'ilegible'", ''),
@@ -145,6 +145,34 @@ ACLARACIONES = [
     ('M-06: cierra como interrumpido todo lo que recupera', "'recuperar_y_cerrar' if c['estado'] == 'en_curso' else 'recuperar_y_usar'", "'recuperar_y_cerrar'"),
     ('punto 8: solo limpia la reserva de lo que está en curso', "'borra': sobra}", "'borra': sobra if c['estado'] == 'en_curso' else []}"),
     ('punto 9: limpia una carpeta con un respaldo ilegible', "    if 'respaldo' in c:\n        return {'accion': 'saltear', 'borra': []}", "    if 'respaldo' in c:\n        return {'accion': 'saltear', 'borra': sobra}"),
+]
+
+GRUPOS = [
+    ('0016: no compara al abrir', "'seguir' if not mal else", "'seguir' if True else"),
+    ('0016: al abrir solo avisa', "'avisar' if simulacion else 'bloquear'", "'avisar'"),
+    ('0016: toma por igual lo que no pudo comparar', "    mal = difieren or sin_comparar\n", "    mal = difieren\n"),
+    ('0016: no confirma con otro proceso', "    if falla != 'privada':\n", "    if True:\n"),
+    ('0016: al aplicar no frena', "        return {**e, 'resultado': 'fallido', 'error': {'codigo': NO_CONFIRMADO[confirma]}}, True\n", "        return {**e, 'resultado': 'fallido', 'error': {'codigo': NO_CONFIRMADO[confirma]}}, False\n"),
+    ('0016: da por revertido lo que otro proceso no ve', "    confirma = confirma_otro(accion, o, reg)\n    if not confirma:\n        return {'resultado'", "    confirma = True\n    if not confirma:\n        return {'resultado'"),
+    ('0016: al revertir no frena', 'if frena or sin_confirmar or cancela == i:', 'if frena or cancela == i:'),
+    ('pendiente 3: sin la colmena da por limpiadas las claves', " and not sin_colmena(entradas[j]['objetivo_resuelto'], reg):\n", ':\n'),
+    ('0017: cuenta un conjunto como una opción más', "self.conjuntos = {i for i, p in self.partes.items() if p and", "self.conjuntos = {i for i, p in self.partes.items() if False and"),
+    ('0017: marca también lo oculto', "ven = [j for j in self.de(clase, i) if j in self.visibles]\n        nuevas", "ven = self.de(clase, i)\n        nuevas"),
+    ('0017: elige por la persona entre las que se excluyen', "if not set(ven) & set(self.excluye[j])}", '}'),
+    ('0017: deja marcadas dos que se excluyen', 'return marcadas - fuera | {i}', 'return marcadas | {i}'),
+    ('0017: un grupo en parte se desmarca', 'if not nuevas and marcadas & set(ven):', 'if marcadas & set(ven):'),
+    ('0017: no dice cuántas oculta', "'ocultas': sum(map(self.oculta, partes))", "'ocultas': 0"),
+    ('0017: cuenta como oculta la de otra versión de Windows', "<= {None, 'IRREVERSIBLE'}", "<= {None, 'IRREVERSIBLE', 'BUILD'}"),
+    ('0017: conserva marcada una opción que se ocultó', "        marcadas, salida = set(marcadas) & set(self.visibles), []", "        marcadas, salida = set(marcadas), []\n        self.visibles = self.visibles + sorted(marcadas - set(self.visibles))\n        self.excluye = {**{i: [] for i in self.visibles}, **self.excluye}"),
+    ('0017: el grupo con elecciones pendientes figura completo', "'en_parte' if self.sin_elegir(ven, marcadas) else 'completo'", "'en_parte' if any(not set(ven) & set(self.excluye[j]) for j in self.sin_elegir(ven, marcadas)) else 'completo'"),
+    ('0017: cuenta aplicada una opción a medias', "return all(self.detecciones", "return any(self.detecciones"),
+    ('0018: no mira el orden', "('orden' not in c, c.get('orden', 0), c['id'])", "c['id']"),
+    ('0018: pone primero las que no tienen orden', "('orden' not in c, c.get('orden', 0), c['id'])", "(c.get('orden', -1), c['id'])"),
+    ('0018: toma el orden 0 como si faltara', "('orden' not in c, c.get('orden', 0), c['id'])", "(not c.get('orden'), c.get('orden', 0), c['id'])"),
+    ('0018: compara el orden como texto', "('orden' not in c, c.get('orden', 0), c['id'])", "('orden' not in c, str(c.get('orden', 0)), c['id'])"),
+    ('0018: no desempata por id', "('orden' not in c, c.get('orden', 0), c['id'])", "('orden' not in c, c.get('orden', 0), [-ord(x) for x in c['id']])"),
+    ('0018: ordena las opciones y no los conjuntos', "for i in self.cars if i in self.conjuntos and", "for i in sorted(self.conjuntos) if"),
+    ('0018: usa el orden también en el plan', "k = (0, temas[c['tema']], c['tema'], c['id'], i, x)", "k = (0, temas[c['tema']], c['tema'], f\"{c.get('orden', 10**6):09}\" + c['id'], i, x)"),
 ]
 
 
@@ -166,7 +194,7 @@ def main():
         fuente = f.read()
     esq = Esquemas()
     problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
-    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES)):
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES), ('ADR 0016 a 0018', GRUPOS)):
         bien = 0
         for nombre, antes, despues in motores:
             if fuente.count(antes) != 1:

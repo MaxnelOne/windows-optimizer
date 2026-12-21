@@ -86,3 +86,71 @@ El lock deja afuera los binarios (`omitidos`) y los archivos `hosts` de optimize
 `src/Executables/hosts` de revi-playbook como `SettingsModifier:Win32/PossibleHostsFileHijack` (gravedad media). No
 se tocó el antivirus ni se agregaron exclusiones: el archivo no se necesita y dejó de bajarse. La cantidad de
 archivos omitidos de cada fuente está en `archivos_omitidos`.
+
+## Estimación para T-011: Windows 11 Pro x64 y grupos
+
+Se repite con `python -I herramientas/pipeline/inventario.py --grupos`. **Es un techo, no un resultado**: clasifica por
+el nombre de la clave, sin leer qué hace cada valor.
+- "Aplicarían" descuenta lo que seguro no va. No detecta los valores que Windows 11 ignora ni las directivas que solo
+  valen en Enterprise o Education: eso se sabe al buscar cada uno en la documentación.
+- Varios valores pueden ser una sola opción, y las escrituras "sin resolver" de arriba no están contadas.
+
+| Fuente | Valores HKCU y HKLM | Aplicarían | De esos, en 2 o más fuentes |
+|---|--:|--:|--:|
+| atlas | 389 | 360 | 232 |
+| bleachbit | 35 | 0 | 0 |
+| bloatynosy | 169 | 145 | 132 |
+| debloat-windows-10 | 159 | 139 | 52 |
+| optimizer | 596 | 296 | 229 |
+| privacy-sexy | 599 | 504 | 203 |
+| revi-playbook | 494 | 378 | 205 |
+| sophia | 244 | 231 | 115 |
+| thisiswin11 | 62 | 58 | 48 |
+| tiny11builder | 57 | 47 | 41 |
+| win11debloat | 226 | 178 | 130 |
+| windows10debloater | 28 | 24 | 23 |
+| winutil | 117 | 96 | 81 |
+| xd-antispy | 56 | 52 | 50 |
+| **Distintos en total** | 2003 | 1430 | 463 |
+
+| No aplicaría porque | Valores |
+|---|--:|
+| menú contextual o asociación de archivos | 230 |
+| programa de otro fabricante u Office | 129 |
+| solo Windows 10 o ya retirado | 64 |
+| servicio o controlador (versión 0.2) | 62 |
+| datos o marca del equipo, no un ajuste | 53 |
+| limpieza de historiales | 35 |
+
+| Grupo | Valores | En 2 o más fuentes | Fuentes |
+|---|--:|--:|--:|
+| Microsoft Defender y seguridad de Windows | 155 | 29 | 8 |
+| Explorador de archivos | 138 | 38 | 12 |
+| Sin clasificar | 130 | 39 | 12 |
+| Edge | 111 | 39 | 10 |
+| Windows Update y controladores | 100 | 36 | 10 |
+| Juegos y rendimiento | 97 | 16 | 9 |
+| Diagnóstico y telemetría | 64 | 32 | 13 |
+| Sincronización y cuenta | 60 | 27 | 9 |
+| Sugerencias y publicidad | 58 | 32 | 13 |
+| Permisos de las aplicaciones | 53 | 20 | 9 |
+| Menú Inicio | 50 | 18 | 11 |
+| Búsqueda | 40 | 20 | 13 |
+| Voz y escritura | 37 | 15 | 10 |
+| Mouse y teclado | 36 | 5 | 9 |
+| Red | 33 | 2 | 6 |
+| Pantalla de bloqueo e inicio de sesión | 28 | 6 | 8 |
+| Colores y fondo | 27 | 8 | 13 |
+| Copilot, Recall e IA | 26 | 13 | 9 |
+| Accesibilidad | 24 | 5 | 9 |
+| Escritorio y ventanas | 24 | 15 | 10 |
+| Notificaciones | 24 | 9 | 13 |
+| Barra de tareas | 22 | 9 | 10 |
+| Barra de juegos y grabación | 20 | 12 | 11 |
+| Energía | 19 | 2 | 9 |
+| Ubicación y sensores | 13 | 5 | 9 |
+| Impresoras y asistencia remota | 12 | 2 | 7 |
+| Espacio de almacenamiento | 10 | 4 | 5 |
+| Reproductor multimedia y sonido | 10 | 2 | 3 |
+| Configuración y panel de control | 5 | 1 | 7 |
+| Widgets | 4 | 2 | 7 |

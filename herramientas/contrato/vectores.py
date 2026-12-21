@@ -46,6 +46,7 @@ def _ida_y_vuelta(c, atomos, doc, esq):
     _por_fuera(c.get('cambios_externos', []), reg)
     r = ref.revertir(e, reg, c.get('confirma', False))
     if r is not None:
+        r.pop('frena', None)
         obtenido['reversion'] = r
     obtenido['registro_final'] = reg.volcado()
     esperado['registro_final'] = Registro(esperado.get('registro_final', c['registro'])).volcado()
@@ -55,7 +56,12 @@ def _ida_y_vuelta(c, atomos, doc, esq):
 def _reversion_varias(c, atomos, doc, esq):
     reg = Registro(c['registro'])
     entradas = ref.aplicar_plan([atomos[n] for n in c['aplica']], reg, c['usuario_destino'])[1]
-    obtenido = {'intentos': ref.revertir_varias(entradas, c['revierte'], reg, c.get('falla_respaldo'), c.get('cancela')), 'registro_final': reg.volcado()}
+    reg.separar(c.get('fallas_al_revertir'))
+
+    def entre(i):
+        if i == c.get('cambios_antes_de', {}).get('en'):
+            _por_fuera(c['cambios_antes_de']['cambios'], reg)
+    obtenido = {'intentos': ref.revertir_varias(entradas, c['revierte'], reg, c.get('falla_respaldo'), c.get('cancela'), entre), 'registro_final': reg.volcado()}
     return obtenido, {'intentos': c['espera'], 'registro_final': Registro(c.get('registro_final', c['registro'])).volcado()}
 
 
@@ -90,6 +96,8 @@ def _espacio(c, atomos, doc, esq):
 def _reversion_entrada(c, atomos, doc, esq):
     reg = Registro(c['registro'], c.get('fallas'))
     r = ref.revertir_entrada(c['entrada'], reg, c['motor_acciones'], esq, c.get('confirma', False))
+    if r:
+        r.pop('frena', None)
     return (r, reg.volcado()), (c['espera'], Registro(c.get('registro_final', c['registro'])).volcado())
 
 
@@ -146,7 +154,26 @@ def _carpeta(c, atomos, doc, esq):
     return ref.abrir_carpeta(c['carpeta'], esq), c['espera']
 
 
-TEMAS = {'carpeta': _carpeta, 'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
+def _vista(c, atomos, doc, esq):
+    reg = Registro(c['registro'], c.get('fallas'))
+    otro = Registro(c.get('registro_independiente', c['registro']), c.get('fallas_independiente'))
+    return ref.comprobar_vista(atomos, reg, otro, c['usuario_destino'], c.get('simulacion', False)), c['espera']
+
+
+def _arbol(c, atomos, doc, esq):
+    nombres = {a['id']: n for n, a in atomos.items()}
+    g = {**doc['agrupacion'], 'caracteristicas': [{**x, 'atomos': [atomos[n]['id'] for n in x['atomos']]} for x in doc['agrupacion']['caracteristicas']]}
+    lista, det = list(atomos.values()), {atomos[n]['id']: d for n, d in c.get('detecciones', {}).items()}
+    motivos = ref.filtrar(lista, c['entorno'], c.get('opciones', {}), det, esq)
+    arbol = ref.Arbol(g, lista, motivos, det)
+    if 'toca' not in c:
+        return arbol.mostrar(c['marcadas']), c['espera']
+    marcadas, fuera, elegir = arbol.tocar(c['toca']['clase'], c['toca']['id'], c['marcadas'])
+    p = ref.planificar(marcadas, g, lista, motivos)
+    return {'marcadas': sorted(marcadas), 'desmarcadas': fuera, 'elegir': elegir, 'plan': [nombres[x] for x in p.get('orden', [])]}, c['espera']
+
+
+TEMAS = {'arbol': _arbol, 'vista': _vista, 'carpeta': _carpeta, 'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
          'filtro': _filtro, 'plan': _plan, 'interrupcion': _interrupcion, 'raiz': _raiz}
 
 
