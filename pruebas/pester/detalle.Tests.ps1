@@ -53,7 +53,7 @@ Describe 'Detalle completo de una opción' {
         }
         finally { $app.Sistema.Registro = $registro }
         ($mal | Select-Object -First 8) -join ', ' | Should BeExactly ''
-        "$($n -ge 222) $($fuentes -ge 1142)" | Should BeExactly 'True True'
+        "$n $fuentes" | Should BeExactly '221 1133'
     }
     It 'lo que guarda la lectura da el mismo estado que el motor' {
         $s = $app.Sistema; $mal = @($catalogo.Atomos | Where-Object { $app.Detecciones[$_.id] -cne (Get-Lectura $s $_ (Resolve-Objetivo $_ $Sid)).deteccion -or -not $app.Lecturas[$_.id] }); $mal.Count | Should Be 0

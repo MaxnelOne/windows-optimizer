@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 268 |
-| Sobre valores de registro distintos | 267 |
-| En HKCU / HKLM | 115 / 153 |
-| Respaldados por 2 o más proyectos | 212 |
-| Respaldados por 1 proyecto y Microsoft | 56 |
+| Átomos | 265 |
+| Sobre valores de registro distintos | 264 |
+| En HKCU / HKLM | 115 / 150 |
+| Respaldados por 2 o más proyectos | 211 |
+| Respaldados por 1 proyecto y Microsoft | 54 |
 | Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 164 (61 %) |
+| Microsoft documenta el cambio exacto (RF-14) | 161 (60 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (33 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `5a906f4bc75081f3587bba6955c5dfac845549fd96c21ef0b65ef4bacfaa4747` |
+| SHA-256 de `catalogo/atomos/registro.json` | `6bf0f6a1a86cad1df943744c05e5a4da449abda0eb9b2e57d0100009b84f4d2d` |
 
 ## Por fuente (regla R14)
 
@@ -25,16 +25,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 129 | 129 |
-| bloatynosy | 176 | 92 | 93 |
+| atlas | 416 | 128 | 128 |
+| bloatynosy | 176 | 91 | 92 |
 | debloat-windows-10 | 162 | 18 | 18 |
-| optimizer | 312 | 103 | 103 |
+| optimizer | 312 | 101 | 101 |
 | privacy-sexy | 590 | 96 | 96 |
 | revi-playbook | 552 | 112 | 112 |
 | sophia | 111 | 42 | 42 |
 | thisiswin11 | 61 | 36 | 36 |
 | tiny11builder | 55 | 21 | 21 |
-| win11debloat | 248 | 98 | 99 |
+| win11debloat | 248 | 96 | 97 |
 | windows10debloater | 35 | 10 | 10 |
 | winutil | 117 | 56 | 57 |
 | xd-antispy | 50 | 31 | 31 |
@@ -295,9 +295,6 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-43820ae7fe04bca8` | Bloquear las búsquedas de otros equipos en este | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-e94692350529ed48` | Desactivar Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
 | `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-800dae90bf05b8ee` | Usar la descarga automática con horario de instalación | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | REG_DWORD `4` | 1 | cambio | medio |
-| `reg-346142e211d78705` | Bloquear el reinicio automático con la sesión abierta | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | REG_DWORD `1` | 4 | cambio | medio |
-| `reg-989d1a942ed984ef` | Activar las actualizaciones automáticas | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | REG_DWORD `0` | 1 | cambio | medio |
 | `reg-6531ccf65cf0042e` | Quitar la IA del Bloc de notas | `HKLM\Software\Policies\WindowsNotepad` → `DisableAIFeatures` | REG_DWORD `1` | 5 | cambio | bajo |
 | `reg-0d0f1c76095f5230` | Guardar solo un archivo chico cuando Windows se cae | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `CrashDumpEnabled` | REG_DWORD `3` | 2 | cambio | medio |
 | `reg-f35bbf4d7a7bd9ac` | Ocultar la carita de la pantalla de error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisableEmoticon` | REG_DWORD `1` | 2 | sin respaldo | bajo |
@@ -321,7 +318,7 @@ catálogo o en esta sección.
 |---|--:|
 | Una sola fuente, sin el cambio exacto en Microsoft | 624 |
 | Toca una protección de Windows y no consta que la mejore (P-31) | 148 |
-| Windows 11 lo ignora | 64 |
+| Windows 11 lo ignora | 67 |
 | Repetido | 45 |
 | Sin efecto propio | 38 |
 | Las fuentes se contradicen | 37 |
@@ -1259,7 +1256,10 @@ catálogo o en esta sección.
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `TargetReleaseVersion` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Solo no hace nada: necesita además una cantidad de días o una versión de Windows. |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `UpdateNotificationLevel` | `REG_DWORD 2` (1); `eliminar_valor` (1) | Duda sobre la seguridad (P-31): Oculta también el aviso de que falta reiniciar para terminar una actualización. |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AlwaysAutoRebootAtScheduledTime` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | `REG_DWORD 2` (3); `REG_DWORD 3` (1); `REG_DWORD 4` (1) | Windows 11 lo ignora: Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01). |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUPowerManagement` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | `REG_DWORD 1` (4) | Windows 11 lo ignora: Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01). |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Windows 11 lo ignora: Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01). |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` → `ScheduledInstallDay` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` → `ScheduledInstallTime` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\WinRM\Client` → `AllowBasic` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
@@ -1378,7 +1378,7 @@ Quedan 9 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan;
 
 ## Comparación del dato entre fuentes
 
-De los valores publicados, en 53 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
+De los valores publicados, en 51 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
 | Valor | Datos |
 |---|---|
@@ -1429,8 +1429,6 @@ De los valores publicados, en 53 las fuentes ponen más de un dato. Entre parén
 | `HKLM\software\policies\microsoft\windows\system` → `disableacrylicbackgroundonlogon` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\system` → `enableactivityfeed` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\windows search` → `allowcloudsearch` | `REG_DWORD 0` (3); `REG_DWORD 2` (1) |
-| `HKLM\software\policies\microsoft\windows\windowsupdate\au` → `auoptions` | `REG_DWORD 2` (3); `REG_DWORD 3` (1); `REG_DWORD 4` (1) |
-| `HKLM\software\policies\microsoft\windows\windowsupdate\au` → `noautoupdate` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
 | `HKLM\system\currentcontrolset\control\crashcontrol` → `disableemoticon` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) |
 | `HKLM\system\currentcontrolset\control\crashcontrol` → `displayparameters` | `REG_DWORD 1` (4); `REG_DWORD 0` (1) |
 | `HKLM\system\currentcontrolset\control\filesystem` → `longpathsenabled` | `REG_DWORD 1` (5); `REG_DWORD 0` (1) |

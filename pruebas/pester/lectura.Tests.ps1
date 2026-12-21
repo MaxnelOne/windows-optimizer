@@ -5,6 +5,8 @@
 
 $tres = @($colores | ForEach-Object { $c = $_; ($catalogo.Caracteristicas | Where-Object { $_.id -ceq $c }).atomos } | ForEach-Object { $catalogo.PorId[$_] })
 function New-RegistroVacio { $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $r }
+# Con las claves de los tres ya creadas: así cada cambio es una sola escritura, sea cual sea su posición en el catálogo
+function New-RegistroTres { $r = New-RegistroCatalogo; foreach ($a in $tres) { $o = Resolve-Objetivo $a $Sid; $r.Sembrar("$(Get-RaizRegistro $o)\$($o.ruta)") }; $r }
 function New-LecturaRota { @{ Valores = { throw 'sin servicio' }; Dato = { throw 'sin servicio' } } }
 function Get-Resumen($Entradas) { @($Entradas | ForEach-Object { "$($_.resultado) $($_.error.codigo)".Trim() }) -join ', ' }
 function Get-Revertibles($Sistema) { @(@(Get-RespaldoEnDisco $Sistema) | ForEach-Object { $_.entradas } | Where-Object { Test-Revertible $_ }).Count }
@@ -12,8 +14,8 @@ function Get-Revertibles($Sistema) { @(@(Get-RespaldoEnDisco $Sistema) | ForEach
 Describe 'Lectura independiente' {
     It 'al aplicar, si el cambio no llega a Windows frena y la entrada se puede revertir' {
         foreach ($x in @('difiere', 'PROTEGIDO'), @('imposible', 'ACCESO_DENEGADO')) {
-            $s = New-SistemaPrueba (New-RegistroCatalogo); $se = Open-Sesion $s
-            $s.Afuera = $(if ($x[0] -ceq 'difiere') { New-LecturaDe (New-RegistroCatalogo) } else { New-LecturaRota })
+            $s = New-SistemaPrueba (New-RegistroTres); $se = Open-Sesion $s
+            $s.Afuera = $(if ($x[0] -ceq 'difiere') { New-LecturaDe (New-RegistroTres) } else { New-LecturaRota })
             $r = Invoke-Aplicar $s $se $tres; $d = @(Get-RespaldoEnDisco $s)[0]
             "$($d.estado): $(Get-Resumen $d.entradas); $($r.sin_confirmar.como) $($s.Registro.Escrituras) $(Get-Revertibles $s)" | Should BeExactly "incompleto: fallido $($x[1]), omitido ERROR_INTERNO, omitido ERROR_INTERNO; $($x[0]) 1 1"
             $d.entradas[0].error.mensaje -match '^Lectura independiente' -and $d.entradas[0].error.mensaje -ceq $d.entradas[2].error.mensaje | Should Be $true
@@ -87,7 +89,7 @@ Describe 'Lectura independiente' {
         }
     }
     It 'si falla después de abrir, la consola lo dice y no deja seguir' {
-        $s = New-SistemaPrueba (New-RegistroCatalogo); $s.Afuera = New-LecturaDe (New-RegistroCatalogo)
+        $s = New-SistemaPrueba (New-RegistroTres); $s.Afuera = New-LecturaDe (New-RegistroTres)
         $r = Invoke-Consola (@(Get-Marcar $colores) + $aplicar + @(Get-Marcar $colores[0]) + 'ui.tecla.aplicar' + 'Enter' + 'ui.tecla.revertir' + 'Enter') $s
         foreach ($k in 'ui.resultado.sin_confirmar', 'ui.bloqueo.lectura_distinta', 'error.protegido') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         "$($s.Registro.Escrituras) $(Test-Muestra $r.texto 'ui.resultado.como_revertir') $(Get-Suelto $r.texto)" | Should BeExactly '1 False '
