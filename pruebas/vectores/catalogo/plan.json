@@ -50,6 +50,76 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "reg-37d4c26805a836f4"
+        ],
+        "id": "apagar-actualizaciones.automaticas",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576"
+        ],
+        "id": "apagar-actualizaciones.conexion",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182"
+        ],
+        "id": "apagar-actualizaciones.controladores",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-21ef687c5e221547"
+        ],
+        "id": "apagar-actualizaciones.manual",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72"
+        ],
+        "id": "apagar-actualizaciones.servicios",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "tsk-7642c60c4947bf0c"
+        ],
+        "id": "apagar-actualizaciones.tarea",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "reg-feea336961ab030a"
+        ],
+        "id": "apagar-actualizaciones.tienda",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-5b2f19fafab8081a"
         ],
         "id": "apariencia.oscuro-aplicaciones",
@@ -2222,6 +2292,11 @@
         "orden": 290
       },
       {
+        "id": "apagar-actualizaciones",
+        "orden": 295,
+        "padre": "actualizaciones"
+      },
+      {
         "id": "uso",
         "orden": 300
       },
@@ -4164,6 +4239,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-21ef687c5e221547": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-21ef687c5e221547",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SetDisableUXWUAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-223c6aeb937976d9": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -4567,6 +4702,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-288f6da39217a633": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-288f6da39217a633",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DoNotConnectToWindowsUpdateInternetLocations",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-28a7f7bbf4c3e20f": {
       "accion": "establecer_valor",
@@ -5568,6 +5763,126 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-37280bc4fa321d1c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-37280bc4fa321d1c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWindowsUpdateAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-37d4c26805a836f4": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-37d4c26805a836f4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoAutoUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-3aeaadff7652b61b": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -6214,6 +6529,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-45f3c221e24a8406": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-45f3c221e24a8406",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUStatusServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
     "reg-461d671c04c48585": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -6480,6 +6855,66 @@
         "colmena": "HKLM",
         "nombre": "DisableGenerativeErase",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-496221d4e6ef1576": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-496221d4e6ef1576",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UseWUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
         "vista": "nativa"
       },
       "relaciones": {
@@ -11985,6 +12420,66 @@
       "tipo_dato": "REG_SZ",
       "valor": "0"
     },
+    "reg-a2a20d192f6f5b20": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-a2a20d192f6f5b20",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UpdateServiceUrlAlternate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
     "reg-a3720f5c1e8fb55c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -12345,6 +12840,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-a741663b4ba77bc6": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-a741663b4ba77bc6",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ExcludeWUDriversInQualityUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-a9c4ccdfec56a8d0": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -12520,6 +13075,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-ad3fe829067cef95": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-ad3fe829067cef95",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
     },
     "reg-adbbb4c8ce7cddd6": {
       "accion": "establecer_valor",
@@ -15337,6 +15952,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-dcc267cc83135182": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-dcc267cc83135182",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SearchOrderConfig",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-dd58eba3ce10f029": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -17783,6 +18458,119 @@
       "tipo_dato": "REG_DWORD",
       "valor": 2
     },
+    "reg-feea336961ab030a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-feea336961ab030a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AutoDownload",
+        "ruta": "Software\\Policies\\Microsoft\\WindowsStore",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    "svc-0d67156b11b92f72": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-0d67156b11b92f72",
+      "objetivo": {
+        "nombre": "UsoSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
     "svc-2953831ef56b0a27": {
       "accion": "establecer_inicio",
       "alcance": "sistema",
@@ -17835,6 +18623,59 @@
       },
       "tipo": "servicio",
       "valor": "manual"
+    },
+    "svc-38490bbbc4784a49": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-38490bbbc4784a49",
+      "objetivo": {
+        "nombre": "wuauserv",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
     },
     "svc-57a3151d55535749": {
       "accion": "establecer_inicio",
@@ -18219,6 +19060,58 @@
       "objetivo": {
         "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
         "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-7642c60c4947bf0c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "alto"
+      },
+      "id": "tsk-7642c60c4947bf0c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
       },
       "relaciones": {
         "conflictos": [],
@@ -25336,6 +26229,258 @@
       ]
     },
     {
+      "caso": "sola-apagar-actualizaciones.automaticas",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-37d4c26805a836f4"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.automaticas"
+      ]
+    },
+    {
+      "caso": "sola-apagar-actualizaciones.conexion",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.conexion"
+      ]
+    },
+    {
+      "caso": "sola-apagar-actualizaciones.controladores",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.controladores"
+      ]
+    },
+    {
+      "caso": "sola-apagar-actualizaciones.manual",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-21ef687c5e221547"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.manual"
+      ]
+    },
+    {
+      "caso": "sola-apagar-actualizaciones.servicios",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.servicios"
+      ]
+    },
+    {
+      "caso": "sola-apagar-actualizaciones.tarea",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "tsk-7642c60c4947bf0c"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.tarea"
+      ]
+    },
+    {
+      "caso": "sola-apagar-actualizaciones.tienda",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-feea336961ab030a"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.tienda"
+      ]
+    },
+    {
       "caso": "sola-archivos.rutas-largas",
       "entorno": {
         "arquitectura": "x64",
@@ -27064,6 +28209,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -27405,6 +28557,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -27644,6 +28810,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -27947,6 +29120,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -28043,6 +29230,13 @@
         "uso.error-con-detalles",
         "escritorio.sin-luces",
         "archivos.rutas-largas",
+        "apagar-actualizaciones.tienda",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.automaticas",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-compartir",
@@ -28474,6 +29668,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -28713,6 +29921,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -29015,6 +30230,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -29254,6 +30483,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -29557,6 +30793,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -29796,6 +31046,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -30099,6 +31356,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -30195,6 +31466,13 @@
         "uso.error-con-detalles",
         "escritorio.sin-luces",
         "archivos.rutas-largas",
+        "apagar-actualizaciones.tienda",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.automaticas",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-compartir",
@@ -30626,6 +31904,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -30865,6 +32157,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -31167,6 +32466,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -31406,6 +32719,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -32672,6 +33992,60 @@
       ]
     },
     {
+      "caso": "tema-apagar-actualizaciones",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda"
+      ]
+    },
+    {
       "caso": "tema-uso",
       "entorno": {
         "arquitectura": "x64",
@@ -33120,6 +34494,20 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
+          "reg-37d4c26805a836f4",
+          "reg-288f6da39217a633",
+          "reg-37280bc4fa321d1c",
+          "reg-ad3fe829067cef95",
+          "reg-45f3c221e24a8406",
+          "reg-a2a20d192f6f5b20",
+          "reg-496221d4e6ef1576",
+          "reg-a741663b4ba77bc6",
+          "reg-dcc267cc83135182",
+          "reg-21ef687c5e221547",
+          "svc-38490bbbc4784a49",
+          "svc-0d67156b11b92f72",
+          "tsk-7642c60c4947bf0c",
+          "reg-feea336961ab030a",
           "reg-5f6e8b5cb101a615",
           "reg-30b60167a836dd4f",
           "reg-f35bbf4d7a7bd9ac",
@@ -33344,6 +34732,13 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
+        "apagar-actualizaciones.automaticas",
+        "apagar-actualizaciones.conexion",
+        "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.servicios",
+        "apagar-actualizaciones.tarea",
+        "apagar-actualizaciones.tienda",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",

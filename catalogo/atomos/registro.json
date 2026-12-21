@@ -4166,6 +4166,77 @@
       "alcance": "sistema",
       "efectos": {
         "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-21ef687c5e221547",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SetDisableUXWUAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableUXWUAccess",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
           "es_directiva": false
         },
         "requiere": "nada",
@@ -5013,6 +5084,86 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-288f6da39217a633",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DoNotConnectToWindowsUpdateInternetLocations",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DoNotConnectToWindowsUpdateInternetLocations",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     {
       "accion": "establecer_valor",
@@ -6978,6 +7129,183 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-37280bc4fa321d1c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWindowsUpdateAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "RemoveWindowsUpdate_ICM",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-37d4c26805a836f4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoAutoUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "AutoUpdateCfg",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "NoAutoUpdate",
+          "referencia": "https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings",
+          "respalda": "cambio",
+          "version": "73576177d4d886516747c93075421703aa369d2d"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 28390,
+            "hasta": 28396
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {
@@ -8298,6 +8626,77 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-45f3c221e24a8406",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUStatusServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "reiniciar_explorer",
         "riesgo": "bajo"
       },
@@ -8830,6 +9229,86 @@
           "opcion": "Disable_Paint_AI_Features",
           "proyecto": "win11debloat",
           "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-496221d4e6ef1576",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UseWUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "CorpWuURL",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
         }
       ],
       "relaciones": {
@@ -20681,6 +21160,77 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-a2a20d192f6f5b20",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UpdateServiceUrlAlternate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "reiniciar_explorer",
         "riesgo": "bajo"
       },
@@ -21473,6 +22023,145 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-a741663b4ba77bc6",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ExcludeWUDriversInQualityUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "ExcludeWUDriversInQualityUpdate",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "Data/WinRules.ini",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "489a9de326be39aea641cfce3a7686ec24834014",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1235,
+            "hasta": 1238
+          },
+          "opcion": "ExcludeWUDriversInQualityUpdate",
+          "proyecto": "bloatynosy",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 1453,
+            "hasta": 1453
+          },
+          "opcion": "ExcludeDrivers",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 27958,
+            "hasta": 27964
+          },
+          "opcion": "SetRegistryValue",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Regfiles/Disable_Driver_Updates.reg",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 4,
+            "hasta": 4
+          },
+          "opcion": "Disable_Driver_Updates",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "cerrar_sesion",
         "riesgo": "medio"
       },
@@ -21840,6 +22529,77 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-ad3fe829067cef95",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
     },
     {
       "accion": "establecer_valor",
@@ -27872,6 +28632,77 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-dcc267cc83135182",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SearchOrderConfig",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DriverSearchPlaces_SearchOrderConfiguration",
+          "referencia": "DeviceSetup.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "nada",
         "riesgo": "medio"
       },
@@ -33239,6 +34070,111 @@
             "hasta": 1153
           },
           "opcion": "EnhancePrivacy",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-feea336961ab030a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AutoDownload",
+        "ruta": "Software\\Policies\\Microsoft\\WindowsStore",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "DisableAutoInstall",
+          "referencia": "WindowsStore.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "archivo": "scripts/remove-default-apps.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 167,
+            "hasta": 167
+          },
+          "opcion": "remove-default-apps",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/OptimizeHelper.cs",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 906,
+            "hasta": 906
+          },
+          "opcion": "DisableStoreUpdates",
           "proyecto": "optimizer",
           "spdx": "GPL-3.0-only"
         }

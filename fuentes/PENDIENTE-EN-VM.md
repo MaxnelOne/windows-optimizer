@@ -348,7 +348,16 @@ como antes y que una actualización de Windows no lo reponga. Con lo que salga s
 | `svc-2953831ef56b0a27` | `WSAIFabricSvc` manual | No arranca solo al encender | ¿Lo arranca algo enseguida? Si es así, la opción no sirve y se saca |
 | `svc-fb7f0573b00a60b7` | plantilla `OneSyncSvc` deshabilitada | Al volver a entrar, la copia no corre | V-3. ¿Falla la configuración de cuentas? |
 | `tsk-31ab8f1c2998409c`, `tsk-bb368c0cffafe6ce`, `tsk-e45343d7f7b395c0` | las tres del análisis de programas | Quedan deshabilitadas | ¿Cuáles existen en 24H2 y 25H2? ¿Windows Update sigue ofreciendo la versión siguiente? |
-| las otras 10 `tsk-*` | ver `INVENTARIO-SERVICIOS.md` | Quedan deshabilitadas | ¿Existen en 24H2 y 25H2? ¿Alguna vuelve sola? |
+| las otras 11 `tsk-*` | ver `INVENTARIO-SERVICIOS.md` | Quedan deshabilitadas | ¿Existen en 24H2 y 25H2? ¿Alguna vuelve sola? |
+
+## Desactivar Windows Update (P-39)
+
+Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las siete opciones del grupo aplicadas y después de reiniciar:
+- ¿Configuración deja de encontrar actualizaciones? ¿Y con la de la conexión sola? ¿Aplicadas por partes, cada una hace lo que dice?
+- ¿`WaaSMedicSvc` vuelve a habilitar `wuauserv` o `UsoSvc`? ¿En cuánto tiempo?
+- ¿Un administrador puede deshabilitar las tareas de `UpdateOrchestrator`? Si puede, entran.
+- ¿Microsoft Defender sigue bajando definiciones? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
+- Al revertir todo, ¿vuelve a buscar e instalar actualizaciones?
 
 ## En conjunto
 

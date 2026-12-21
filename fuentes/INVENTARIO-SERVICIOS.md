@@ -25,7 +25,7 @@ de la misma fuente. `según la opción`: el estado sale de una variable. Un nomb
 | xd-antispy | 2 | 1 | 3 | 0 |
 | **Distintos** | 128 | 150 | | |
 | **En 2 o más fuentes** | 38 | 45 | | |
-| **En el catálogo** | 6 | 13 | | |
+| **En el catálogo** | 8 | 14 | | |
 
 Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 
@@ -39,12 +39,12 @@ Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 | `diagnosticshub.standardcollector.service` | 4 | deshabilitado (4: debloat-windows-10, optimizer, privacy-sexy, revi-playbook) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
 | `MapsBroker` | 4 | deshabilitado (3: atlas, debloat-windows-10, privacy-sexy); automatico (1: atlas); manual (1: winutil) | **En el catálogo** |
 | `PcaSvc` | 4 | deshabilitado (4: atlas, optimizer, privacy-sexy, revi-playbook) | **En el catálogo** |
-| `wuauserv` | 4 | deshabilitado (4: atlas, privacy-sexy, tiny11builder, winutil); manual (2: atlas, winutil) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `wuauserv` | 4 | deshabilitado (4: atlas, privacy-sexy, tiny11builder, winutil); manual (2: atlas, winutil) | **En el catálogo** |
 | `lfsvc` | 3 | deshabilitado (3: atlas, debloat-windows-10, winutil); manual (1: atlas) | Repetido. La opción de registro que ya está logra lo mismo sin tocar el servicio: informes de errores, ubicación del equipo y huella y cara. |
-| `Sense` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
-| `UsoSvc` | 3 | deshabilitado (3: atlas, privacy-sexy, winutil); automatico (1: winutil); manual (1: atlas) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
-| `WdNisSvc` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
-| `WinDefend` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `Sense` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
+| `UsoSvc` | 3 | deshabilitado (3: atlas, privacy-sexy, winutil); automatico (1: winutil); manual (1: atlas) | **En el catálogo** |
+| `WdNisSvc` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
+| `WinDefend` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
 | `wisvc` | 3 | deshabilitado (3: optimizer, privacy-sexy, revi-playbook) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
 | `WMPNetworkSvc` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
 | `WSAIFabricSvc` | 3 | manual (2: bloatynosy, win11debloat); deshabilitado (1: winutil) | **En el catálogo** |
@@ -53,7 +53,7 @@ Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 | `XblGameSave` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Rompe algo que se usa, sin una mejora medible. Arrancan solo a pedido, así que no se gana nada, y sin ellos fallan la cuenta, las partidas guardadas y el juego en red de Xbox. |
 | `XboxNetApiSvc` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Rompe algo que se usa, sin una mejora medible. Arrancan solo a pedido, así que no se gana nada, y sin ellos fallan la cuenta, las partidas guardadas y el juego en red de Xbox. |
 | `diagsvc` | 2 | deshabilitado (2: optimizer, privacy-sexy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
-| `edgeupdate` | 2 | deshabilitado (1: privacy-sexy); manual (1: revi-playbook) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `edgeupdate` | 2 | deshabilitado (1: privacy-sexy); manual (1: revi-playbook) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
 | `NetBT` | 2 | deshabilitado (2: atlas, revi-playbook); sistema (1: atlas) | Rompe algo que se usa, sin una mejora medible. Red: sin ellos fallan la conexión, la red local, el punto de acceso móvil o la red de WSL y las máquinas virtuales. |
 | `NlaSvc` | 2 | deshabilitado (1: privacy-sexy); manual (1: atlas) | Rompe algo que se usa, sin una mejora medible. Red: sin ellos fallan la conexión, la red local, el punto de acceso móvil o la red de WSL y las máquinas virtuales. |
 | `NvTelemetryContainer` | 2 | deshabilitado (2: optimizer, privacy-sexy) | Es de otro programa, no de Windows. De NVIDIA y de Visual Studio. |
@@ -62,18 +62,18 @@ Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 | `SharedAccess` | 2 | deshabilitado (2: debloat-windows-10, winutil) | Rompe algo que se usa, sin una mejora medible. Red: sin ellos fallan la conexión, la red local, el punto de acceso móvil o la red de WSL y las máquinas virtuales. |
 | `Spooler` | 2 | automatico (1: atlas); deshabilitado (1: atlas); manual (1: optimizer) | Rompe algo que se usa, sin una mejora medible. Impresión. Además las fuentes no coinciden en el estado. |
 | `SysMain` | 2 | deshabilitado (1: optimizer); según la opción (1: atlas) | Rompe algo que se usa, sin una mejora medible. SysMain también maneja la compresión de memoria: con poca RAM puede andar peor, y Microsoft no documenta una mejora. |
-| `VSS` | 2 | deshabilitado (1: privacy-sexy); manual (1: sophia) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `VSS` | 2 | deshabilitado (1: privacy-sexy); manual (1: sophia) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
 | `VSStandardCollectorService150` | 2 | deshabilitado (2: optimizer, privacy-sexy); automatico (1: optimizer) | Es de otro programa, no de Windows. De NVIDIA y de Visual Studio. |
-| `WaaSMedicSvc` | 2 | deshabilitado (2: atlas, privacy-sexy); manual (1: atlas) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WaaSMedicSvc` | 2 | deshabilitado (2: atlas, privacy-sexy); manual (1: atlas) | Windows no deja escribirla. Son de Windows Update (P-39), pero rechazan el cambio a un administrador: medido en la máquina virtual. No se toma posesión. |
 | `WbioSrvc` | 2 | deshabilitado (2: debloat-windows-10, privacy-sexy) | Repetido. La opción de registro que ya está logra lo mismo sin tocar el servicio: informes de errores, ubicación del equipo y huella y cara. |
-| `WdFilter` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WdFilter` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
 | `WdiServiceHost` | 2 | deshabilitado (2: optimizer, revi-playbook); automatico (1: optimizer) | Rompe algo que se usa, sin una mejora medible. Los solucionadores de problemas de Windows dependen de ellos, y arrancan solo a pedido. |
 | `WdiSystemHost` | 2 | automatico (1: optimizer); deshabilitado (1: revi-playbook) | Rompe algo que se usa, sin una mejora medible. Los solucionadores de problemas de Windows dependen de ellos, y arrancan solo a pedido. |
-| `WdNisDrv` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WdNisDrv` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Edge y copias para restaurar el sistema. |
 | `wercplsupport` | 2 | deshabilitado (2: optimizer, privacy-sexy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
 | `AdobeARMservice` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
 | `adobeupdateservice` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
-| `BITS` | 1 | deshabilitado (1: winutil); manual (1: winutil) | Una sola fuente |
+| `BITS` | 1 | deshabilitado (1: winutil); manual (1: winutil) | Rompe algo que se usa, sin una mejora medible. Lo usan otros programas para descargar, y para apagar Windows Update no hace falta. Además cambia su inicio solo. |
 | `BluetoothUserService` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
 | `BTAGService` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
 | `BthA2dp` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
@@ -95,7 +95,7 @@ Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 | `dbupdate` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
 | `dbupdatem` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
 | `DcpSvc` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
-| `DoSvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `DoSvc` | 1 | deshabilitado (1: privacy-sexy) | Windows no deja escribirla. Son de Windows Update (P-39), pero rechazan el cambio a un administrador: medido en la máquina virtual. No se toma posesión. |
 | `edgeupdatem` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
 | `eventlog` | 1 | automatico (1: atlas) | Una sola fuente |
 | `Fax` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
@@ -181,13 +181,13 @@ Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 | `\Microsoft\Windows\Application Experience\AitAgent` | 3 | deshabilitada (3: optimizer, privacy-sexy, revi-playbook); habilitada (1: optimizer) | No existe en Windows 11. No está en Windows 11. |
 | `\Microsoft\Windows\Feedback\Siuf\DmClient` | 3 | deshabilitada (3: debloat-windows-10, optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | **En el catálogo** |
 | `\Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem` | 3 | deshabilitada (3: atlas, optimizer, revi-playbook); habilitada (2: atlas, optimizer) | **En el catálogo** |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Cleanup` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Verification` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus y SmartScreen. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Cleanup` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus y SmartScreen. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus y SmartScreen. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Verification` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus y SmartScreen. |
 | `\Microsoft\Office\OfficeTelemetryAgentFallBack2016` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
 | `\Microsoft\Office\OfficeTelemetryAgentLogOn2016` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
-| `\Microsoft\Windows\AppID\SmartScreenSpecific` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\AppID\SmartScreenSpecific` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus y SmartScreen. |
 | `\Microsoft\Windows\Application Experience\MareBackup` | 2 | deshabilitada (2: privacy-sexy, sophia) | Rompe algo que se usa, sin una mejora medible. Junta la lista de programas que usa la copia de seguridad de Windows. |
 | `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser Exp` | 2 | deshabilitada (2: sophia, win11debloat) | **En el catálogo** |
 | `\Microsoft\Windows\CloudExperienceHost\CreateObjectTask` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) | No se sabe qué hace. No consta qué deja de andar. |
@@ -196,13 +196,13 @@ Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 | `\Microsoft\Windows\Device Information\Device` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Duda sobre la seguridad (P-31). Censo del equipo: puede servir para decidir qué actualizaciones le tocan. |
 | `\Microsoft\Windows\Device Information\Device User` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Duda sobre la seguridad (P-31). Censo del equipo: puede servir para decidir qué actualizaciones le tocan. |
 | `\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticResolver` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Duda sobre la seguridad (P-31). Es la que avisa cuando un disco está por fallar. |
-| `\Microsoft\Windows\ExploitGuard\ExploitGuard MDM policy Refresh` | 2 | deshabilitada (1: privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\ExploitGuard\ExploitGuard MDM policy Refresh` | 2 | deshabilitada (1: privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus y SmartScreen. |
 | `\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | **En el catálogo** |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\WindowsUpdate\Automatic App Update` | 2 | deshabilitada (2: optimizer, privacy-sexy) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
-| `\Microsoft\Windows\WindowsUpdate\Scheduled Start` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Windows no deja escribirla. Son de Windows Update (P-39), pero las fuentes necesitan tomar permisos para cambiarlas. Falta medirlo: la máquina virtual no las tiene. |
+| `\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Windows no deja escribirla. Son de Windows Update (P-39), pero las fuentes necesitan tomar permisos para cambiarlas. Falta medirlo: la máquina virtual no las tiene. |
+| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Windows no deja escribirla. Son de Windows Update (P-39), pero las fuentes necesitan tomar permisos para cambiarlas. Falta medirlo: la máquina virtual no las tiene. |
+| `\Microsoft\Windows\WindowsUpdate\Automatic App Update` | 2 | deshabilitada (2: optimizer, privacy-sexy) | No existe en Windows 11. No está en el Windows 11 26300 que se miró, y la opción de la Tienda ya lo cubre. |
+| `\Microsoft\Windows\WindowsUpdate\Scheduled Start` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | **En el catálogo** |
 | `\Microsoft\XblGameSave\XblGameSaveTask` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | Rompe algo que se usa, sin una mejora medible. Partidas guardadas de Xbox. |
 | `\Microsoft\XblGameSave\XblGameSaveTaskLogon` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | Rompe algo que se usa, sin una mejora medible. Partidas guardadas de Xbox. |
 | `\Mozilla\Firefox Default Browser Agent 308046B0AF4A39CB` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
