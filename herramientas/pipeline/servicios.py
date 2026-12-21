@@ -1,6 +1,6 @@
-"""Inventario de servicios y tareas programadas que tocan las fuentes (T-016).
+"""Servicios y tareas programadas: de lo que tocan las fuentes a los átomos del catálogo (T-016).
 
-    python -I herramientas/pipeline/servicios.py               (escribe fuentes/INVENTARIO-SERVICIOS.md)
+    python -I herramientas/pipeline/servicios.py               (escribe el inventario, los lotes y los textos)
     python -I herramientas/pipeline/servicios.py --verificar   (no escribe; sale 1 si cambiaría)
     python -I herramientas/pipeline/servicios.py --lecturas    (además lista cada lectura con archivo y línea)
 
@@ -10,6 +10,9 @@ usa variables se resuelve solo si la lista está escrita en el mismo archivo; si
 
 Lectura: {proyecto, archivo, linea, tipo, nombre, estado}. En una tarea, `nombre` es la ruta completa; si la fuente
 da solo el nombre y las demás coinciden en una carpeta, se completa.
+
+Qué se publica, qué no y con qué textos se decide en fuentes/decisiones/servicios.json. Todo lo que está en dos fuentes o más
+tiene que tener una decisión.
 """
 import argparse
 import collections
@@ -20,8 +23,8 @@ import sys
 
 if __package__ in (None, ''):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from contrato import canonico  # noqa: E402
-from pipeline import fuentes, lectores, lectores_texto  # noqa: E402
+from contrato import canonico, idatomo, manifiesto  # noqa: E402
+from pipeline import extraer, fuentes, lectores, lectores_texto  # noqa: E402
 
 INFORME = os.path.join(fuentes.RAIZ, 'fuentes', 'INVENTARIO-SERVICIOS.md')
 SCRIPTS_ATLAS = r'package/Executables/AtlasModules/(Toggles|Scripts/(Tweaks|Modules/Atlas\.(Network|Privacy|Search|Power|Services|Hardware)|Install/Tasks))/'
@@ -250,10 +253,78 @@ def agrupar(lecturas):
     return estados, {k: sorted(c.items(), key=lambda p: (-p[1], p[0]))[0][0] for k, c in nombres.items()}
 
 
-def informe(lecturas, ids):
+DECISIONES = os.path.join(fuentes.RAIZ, 'fuentes', 'decisiones', 'servicios.json')
+EXTRACTOR = {'nombre': 'servicios', 'version': '1.0.0'}
+CLASE = {'servicio': 'servicio', 'tarea_programada': 'tarea'}
+
+
+def clave(tipo, objetivo):
+    return CLASE[tipo], canonico.minus_ascii(objetivo.get('carpeta', '') + objetivo['nombre'])
+
+
+def comprobar_decisiones(lecturas, decisiones):
+    estados = agrupar(lecturas)[0]
+    dentro = [clave(d['tipo'], d['objetivo']) for d in decisiones['incluir']]
+    fuera = [(CLASE[e['tipo']], canonico.minus_ascii(n)) for e in decisiones['excluir'] for n in e['nombres']]
+    faltan = sorted(k for k, v in estados.items() if len(set().union(*v.values())) >= extraer.MINIMO_FUENTES and k not in dentro + fuera)
+    sobran = sorted(k for k in dentro + fuera if k not in estados or (dentro + fuera).count(k) > 1)
+    if faltan or sobran or {e['motivo'] for e in decisiones['excluir']} - set(extraer.MOTIVOS):
+        raise extraer.ErrorExtraccion(f'sin decisión: {faltan}; decididos dos veces o que ninguna fuente trae: {sobran}; o con un motivo desconocido')
+
+
+def armar(lecturas, decisiones, lock, auditoria):
+    """({tipo: átomos ordenados}, textos)."""
+    desconocida = {'fuente': 'ninguna', 'nivel': 'desconocido'}
+    lotes, textos = {t: [] for t in CLASE}, {}
+    for d in decisiones['incluir']:
+        a = {k: d[k] for k in ('tipo', 'accion', 'objetivo', 'valor') if k in d}
+        a['id'] = idatomo.derivar_id(a)
+        estado = d.get('valor') or {'deshabilitar': 'deshabilitada', 'habilitar': 'habilitada'}[d['accion']]
+        vistas = [x for x in lecturas if x['nombre'] and (x['tipo'], canonico.minus_ascii(x['nombre'])) == clave(d['tipo'], d['objetivo']) and x['estado'] == estado]
+        if len({x['proyecto'] for x in vistas}) < extraer.MINIMO_FUENTES and not any(m['respalda'] == 'cambio' for m in d['microsoft']):
+            raise extraer.ErrorExtraccion(f'{d["objetivo"]}: menos de {extraer.MINIMO_FUENTES} fuentes hacen este cambio y Microsoft no lo documenta')
+        registros = [{**x, 'linea': {'desde': x['linea'], 'hasta': x['linea']}, 'opcion': os.path.basename(x['archivo'])} for x in vistas]
+        a.update({'alcance': 'sistema', 'efectos': {'directiva': {'es_directiva': False}, 'requiere': d['requiere'], 'riesgo': d['riesgo']},
+                  'relaciones': {'conflictos': [], 'depende_de': []},
+                  'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']}, 'build': {'evidencia': desconocida},
+                                 'ediciones': {'evidencia': desconocida, 'incluye': ['*']}},
+                  'reversion': {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'},
+                  'procedencia': extraer.procedencia(registros, d['microsoft'], lock, auditoria, EXTRACTOR)})
+        lotes[d['tipo']].append(a)
+        textos.update({f'atomo.{a["id"]}.{k}': v for k, v in d['textos'].items()})
+        if not d['microsoft']:
+            textos[f'atomo.{a["id"]}.descripcion'] += extraer.SIN_VERIFICAR
+    return {t: sorted(x, key=lambda a: a['id']) for t, x in lotes.items()}, textos
+
+
+def generar(destino):
+    """({ruta: texto}, lecturas) de todo lo que sale de acá, sin escribir."""
+    lecturas, decisiones = leer_todo(destino), canonico.leer(DECISIONES)[0]
+    comprobar_decisiones(lecturas, decisiones)
+    ids = [f['id'] for f in canonico.leer(fuentes.LOCK)[0]['fuentes']]
+    lock = {f['id']: f for f in canonico.leer(fuentes.LOCK)[0]['fuentes']}
+    auditoria = {p['id']: p for p in canonico.leer(fuentes.LICENCIAS)[0]['proyectos']}
+    lotes, textos = armar(lecturas, decisiones, lock, auditoria)
+    copiados = extraer.textos_copiados(textos, destino, ids)
+    if copiados:
+        raise extraer.ErrorExtraccion(f'textos con {extraer.PALABRAS_IGUALES} o más palabras seguidas iguales a una fuente: {copiados}')
+    version = canonico.leer(os.path.join(fuentes.RAIZ, 'catalogo', 'esquema', 'lote.schema.json'))[0]['x-version']
+    doc = canonico.leer(extraer.TEXTOS)[0]
+    doc['textos'] = {**{k: v for k, v in doc['textos'].items() if not k.startswith(('atomo.svc-', 'atomo.tsk-'))}, **textos}
+    salidas = {os.path.join(fuentes.RAIZ, 'catalogo', 'atomos', f'{t}.json'):
+               canonico.archivo({'formato': 'lote-atomos', 'tipo': t, 'version_esquema': version, 'atomos': x}) for t, x in lotes.items()}
+    return {**salidas, extraer.TEXTOS: canonico.archivo(doc), INFORME: informe(lecturas, ids, decisiones)}, lecturas
+
+
+def informe(lecturas, ids, decisiones):
     estados, nombres = agrupar(lecturas)
+    decidido = {clave(d['tipo'], d['objetivo']): '**En el catálogo**' for d in decisiones['incluir']}
+    for e in decisiones['excluir']:
+        decidido.update({(CLASE[e['tipo']], canonico.minus_ascii(x)): f'{extraer.MOTIVOS[e["motivo"]]}. {e["nota"]}' for x in e['nombres']})
     s = ['# Servicios y tareas programadas en las fuentes (T-016)', '',
-         'Generado por `python -I herramientas/pipeline/servicios.py`: no se edita a mano. Son hechos leídos de las fuentes, no', 'una recomendación. Entre paréntesis, cuántas fuentes. `automatico`, `manual` y `habilitada` suelen ser la vuelta atrás',
+         'Generado por `python -I herramientas/pipeline/servicios.py`: no se edita a mano. Son hechos leídos de las fuentes; lo que se',
+         'publica se decide en [`decisiones/servicios.json`](decisiones/servicios.json). Entre paréntesis, cuántas fuentes.',
+         '`automatico`, `manual` y `habilitada` suelen ser la vuelta atrás',
          'de la misma fuente. `según la opción`: el estado sale de una variable. Un nombre con `*` abarca varios.', '', '## Por fuente', '',
          '| Fuente | Servicios | Tareas | Lecturas | Sin resolver |', '|---|--:|--:|--:|--:|']
     for i in ids:
@@ -264,12 +335,13 @@ def informe(lecturas, ids):
     n = {k: len(set().union(*v.values())) for k, v in estados.items()}
     s.append(f'| **Distintos** | {len(total["servicio"])} | {len(total["tarea"])} | | |')
     s.append(f'| **En 2 o más fuentes** | {sum(n[k] >= 2 for k in total["servicio"])} | {sum(n[k] >= 2 for k in total["tarea"])} | | |')
+    s.append(f'| **En el catálogo** | {sum(d["tipo"] == "servicio" for d in decisiones["incluir"])} | {sum(d["tipo"] != "servicio" for d in decisiones["incluir"])} | | |')
     s += ['', 'Sin lector: ' + '; '.join(f'`{k}` ({v})' for k, v in SIN_LECTOR.items()) + '.']
     for tipo, titulo in (('servicio', 'Servicios'), ('tarea', 'Tareas')):
-        s += ['', f'## {titulo}', '', '| Nombre | Fuentes | Estado que ponen |', '|---|--:|---|']
+        s += ['', f'## {titulo}', '', '| Nombre | Fuentes | Estado que ponen | Decisión |', '|---|--:|---|---|']
         for k in sorted(total[tipo], key=lambda k: (-n[k], k)):
             v = '; '.join(f'{e} ({len(p)}: {", ".join(sorted(p))})' for e, p in sorted(estados[k].items(), key=lambda x: (-len(x[1]), x[0])))
-            s.append(f'| `{nombres[k]}` | {n[k]} | {v} |')
+            s.append(f'| `{nombres[k]}` | {n[k]} | {v} | {decidido.get(k, "Una sola fuente")} |')
     return '\n'.join(s) + '\n'
 
 
@@ -282,21 +354,30 @@ def main(argv):
     p.add_argument('--lecturas', action='store_true')
     a = p.parse_args(argv)
     try:
-        lecturas = leer_todo(a.destino)
-    except lectores.ErrorLectura as e:
+        salidas, lecturas = generar(a.destino)
+    except (extraer.ErrorExtraccion, lectores.ErrorLectura) as e:
         print(f'ERROR: {e}', file=sys.stderr)
         return 2
     if a.lecturas:
         for x in lecturas:
             print(f'{x["proyecto"]}:{x["archivo"]}:{x["linea"]}: {x["tipo"]} {x["nombre"]} -> {x["estado"]}')
-    texto = informe(lecturas, [f['id'] for f in canonico.leer(fuentes.LOCK)[0]['fuentes']])
-    actual = open(INFORME, encoding='utf-8', newline='').read() if os.path.exists(INFORME) else None
-    if actual != texto and not a.verificar:
-        with open(INFORME, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(texto)
-    print(next(x for x in texto.splitlines() if x.startswith('| **Distintos')))
-    print('RESULTADO: ' + ('FALLA: el inventario no está al día' if a.verificar and actual != texto else 'OK'))
-    return int(a.verificar and actual != texto)
+    cambian = []
+    for ruta, texto in salidas.items():
+        actual = open(ruta, encoding='utf-8', newline='').read() if os.path.exists(ruta) else None
+        if actual != texto:
+            cambian.append(os.path.relpath(ruta, fuentes.RAIZ).replace(os.sep, '/'))
+            if not a.verificar:
+                extraer.escribir(ruta, texto)
+    previo = canonico.leer(manifiesto.RUTA)[0]
+    nuevo = manifiesto.construir(previo['version_catalogo'], previo['version_esquema'])
+    if nuevo != previo:
+        cambian.append('catalogo/manifiesto.json')
+        if not a.verificar:
+            canonico.escribir(manifiesto.RUTA, nuevo)
+    print('\n'.join(x for x in salidas[INFORME].splitlines() if x.startswith('| **') and x.count('|') == 6))
+    print(('cambiarían: ' if a.verificar else 'escritos: ') + (', '.join(cambian) or 'ninguno'))
+    print('RESULTADO: ' + ('FALLA' if a.verificar and cambian else 'OK'))
+    return int(a.verificar and bool(cambian))
 
 
 if __name__ == '__main__':

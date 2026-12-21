@@ -341,7 +341,7 @@ def main(argv):
 
     reales, problemas = vectores.correr(vectores_catalogo.DESTINO, esq)
     viejos = vectores_catalogo.desactualizados()
-    ids = {a['id'] for a in canonico.leer(vectores_catalogo.LOTE)[0]['atomos']}
+    ids = {a['id'] for a in [x for f in vectores_catalogo.LOTES for x in canonico.leer(f)[0]['atomos']]}
     con_vector = {i for i in ids if any(c.startswith(i) and o == e for _, c, _, o, e in reales)}
     print(f'[8b] vectores de los átomos reales: {sum(f[3] == f[4] for f in reales)}/{len(reales)}; átomos con vector: '
           f'{len(con_vector)}/{len(ids)}; al día: {"NO" if viejos else "sí"}')

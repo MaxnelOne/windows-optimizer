@@ -224,6 +224,15 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "tsk-adfd70bf57a8e083"
+        ],
+        "id": "avisos.sin-aviso-de-arranque",
+        "recomendacion": "opcional",
+        "tema": "avisos"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-15396be2d7bd3776"
         ],
         "id": "avisos.sin-centro",
@@ -404,6 +413,15 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "svc-57a3151d55535749"
+        ],
+        "id": "busqueda.sin-indice",
+        "recomendacion": "opcional",
+        "tema": "busqueda"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-00a288ec22c7786e"
         ],
         "id": "busqueda.sin-internet",
@@ -521,6 +539,15 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "svc-fb7f0573b00a60b7"
+        ],
+        "id": "cuenta.sin-sincronizar-correo",
+        "recomendacion": "opcional",
+        "tema": "cuenta"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-ce574e8d359af375"
         ],
         "id": "cuenta.sin-uso-en-proximidad",
@@ -565,9 +592,11 @@
         "tema": "diagnostico"
       },
       {
-        "aplicacion": "todos_o_ninguno",
+        "aplicacion": "los_compatibles",
         "atomos": [
-          "reg-3614294336d84c35"
+          "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d"
         ],
         "id": "diagnostico.sin-asistente-de-compatibilidad",
         "recomendacion": "opcional",
@@ -612,19 +641,23 @@
         "tema": "diagnostico"
       },
       {
-        "aplicacion": "todos_o_ninguno",
+        "aplicacion": "los_compatibles",
         "atomos": [
-          "reg-f74956629eda4d99"
+          "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8"
         ],
         "id": "diagnostico.sin-informes-de-errores",
         "recomendacion": "opcional",
         "tema": "diagnostico"
       },
       {
-        "aplicacion": "todos_o_ninguno",
+        "aplicacion": "los_compatibles",
         "atomos": [
           "reg-88d0f4b0c42f4201",
-          "reg-4e9bc879df247085"
+          "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0"
         ],
         "id": "diagnostico.sin-inventario",
         "recomendacion": "opcional",
@@ -641,9 +674,13 @@
         "tema": "escritura"
       },
       {
-        "aplicacion": "todos_o_ninguno",
+        "aplicacion": "los_compatibles",
         "atomos": [
-          "reg-88bf6bb65a71203b"
+          "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66"
         ],
         "id": "diagnostico.sin-programa-de-mejora",
         "recomendacion": "opcional",
@@ -673,6 +710,15 @@
           "reg-8bca7ac3bcefc54b"
         ],
         "id": "diagnostico.sin-revision-programada",
+        "recomendacion": "opcional",
+        "tema": "diagnostico"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "svc-b9ba1cb67d9fceb9"
+        ],
+        "id": "diagnostico.sin-servicio-de-telemetria",
         "recomendacion": "opcional",
         "tema": "diagnostico"
       },
@@ -904,6 +950,15 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "tsk-dcf30a3885827402"
+        ],
+        "id": "energia.sin-analisis-de-consumo",
+        "recomendacion": "opcional",
+        "tema": "energia"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-2c95f2e29a0cbcb0"
         ],
         "id": "energia.sin-despertar-por-mantenimiento",
@@ -1064,6 +1119,15 @@
           "reg-e94692350529ed48"
         ],
         "id": "ia.sin-recall",
+        "recomendacion": "opcional",
+        "tema": "inteligencia-artificial"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "svc-2953831ef56b0a27"
+        ],
+        "id": "ia.sin-servicio-al-arrancar",
         "recomendacion": "opcional",
         "tema": "inteligencia-artificial"
       },
@@ -1405,10 +1469,12 @@
         "tema": "escritura"
       },
       {
-        "aplicacion": "todos_o_ninguno",
+        "aplicacion": "los_compatibles",
         "atomos": [
           "reg-5af8eee3a21639b0",
-          "reg-2c6a1d0adb473681"
+          "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c"
         ],
         "id": "privacidad.opinion",
         "recomendacion": "opcional",
@@ -1450,6 +1516,15 @@
           "reg-b99ac71dc24b039b"
         ],
         "id": "privacidad.sin-mapas",
+        "recomendacion": "opcional",
+        "tema": "privacidad"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
+          "svc-c7983489600ebd1a"
+        ],
+        "id": "privacidad.sin-mapas-descargados",
         "recomendacion": "opcional",
         "tema": "privacidad"
       },
@@ -17707,6 +17782,1000 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    "svc-2953831ef56b0a27": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-2953831ef56b0a27",
+      "objetivo": {
+        "nombre": "WSAIFabricSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "manual"
+    },
+    "svc-57a3151d55535749": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-57a3151d55535749",
+      "objetivo": {
+        "nombre": "WSearch",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-b9ba1cb67d9fceb9": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-b9ba1cb67d9fceb9",
+      "objetivo": {
+        "nombre": "DiagTrack",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-c7983489600ebd1a": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-c7983489600ebd1a",
+      "objetivo": {
+        "nombre": "MapsBroker",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-fa86e70d890e5821": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-fa86e70d890e5821",
+      "objetivo": {
+        "nombre": "PcaSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-fb7f0573b00a60b7": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "svc-fb7f0573b00a60b7",
+      "objetivo": {
+        "nombre": "OneSyncSvc",
+        "por_usuario": true
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "tsk-1d252b1446cd0a3f": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-1d252b1446cd0a3f",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "nombre": "Consolidator"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-266523c7807b62a5": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-266523c7807b62a5",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "nombre": "UsbCeip"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-31ab8f1c2998409c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-31ab8f1c2998409c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-a9622f99b177df66": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-a9622f99b177df66",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Autochk\\",
+        "nombre": "Proxy"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-adfd70bf57a8e083": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-adfd70bf57a8e083",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "StartupAppTask"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-b02ce47d78efb6c7": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-b02ce47d78efb6c7",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+        "nombre": "DmClient"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-bb368c0cffafe6ce": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-bb368c0cffafe6ce",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser Exp"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-c3ab1ac1ed07bbc8": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-c3ab1ac1ed07bbc8",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Windows Error Reporting\\",
+        "nombre": "QueueReporting"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-c5546df4a3c6650d": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-c5546df4a3c6650d",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "PcaPatchDbTask"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-c5716090b8fb0b2c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-c5716090b8fb0b2c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+        "nombre": "DmClientOnScenarioDownload"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-dcf30a3885827402": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-dcf30a3885827402",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\",
+        "nombre": "AnalyzeSystem"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-e45343d7f7b395c0": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-e45343d7f7b395c0",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "ProgramDataUpdater"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-f20b94dd7c047d0d": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-f20b94dd7c047d0d",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+        "nombre": "Microsoft-Windows-DiskDiagnosticDataCollector"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
     }
   },
   "casos": [
@@ -17721,6 +18790,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17749,6 +18825,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17759,7 +18842,9 @@
         "arrastrados": [],
         "orden": [
           "reg-5af8eee3a21639b0",
-          "reg-2c6a1d0adb473681"
+          "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c"
         ]
       },
       "hallazgo": "T-007",
@@ -17778,6 +18863,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17806,6 +18898,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17836,6 +18935,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17864,6 +18970,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17883,6 +18996,41 @@
       ]
     },
     {
+      "caso": "sola-privacidad.sin-mapas-descargados",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "svc-c7983489600ebd1a"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "privacidad.sin-mapas-descargados"
+      ]
+    },
+    {
       "caso": "sola-privacidad.sin-prueba-de-conexion",
       "entorno": {
         "arquitectura": "x64",
@@ -17893,6 +19041,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17922,6 +19077,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17950,6 +19112,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -17978,6 +19147,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18006,6 +19182,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18035,6 +19218,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18065,6 +19255,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18093,6 +19290,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18121,6 +19325,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18149,6 +19360,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18177,6 +19395,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18205,6 +19430,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18233,6 +19465,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18261,6 +19500,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18290,6 +19536,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18318,6 +19571,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18348,6 +19608,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18376,6 +19643,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18404,6 +19678,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18432,6 +19713,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18461,6 +19749,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18489,6 +19784,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18498,7 +19800,9 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "reg-3614294336d84c35"
+          "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d"
         ]
       },
       "hallazgo": "T-007",
@@ -18517,6 +19821,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18545,6 +19856,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18573,6 +19891,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18603,6 +19928,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18612,7 +19944,8 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "reg-f74956629eda4d99"
+          "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8"
         ]
       },
       "hallazgo": "T-007",
@@ -18631,6 +19964,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18641,7 +19981,10 @@
         "arrastrados": [],
         "orden": [
           "reg-88d0f4b0c42f4201",
-          "reg-4e9bc879df247085"
+          "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0"
         ]
       },
       "hallazgo": "T-007",
@@ -18660,6 +20003,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18669,7 +20019,11 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "reg-88bf6bb65a71203b"
+          "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66"
         ]
       },
       "hallazgo": "T-007",
@@ -18688,6 +20042,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18716,6 +20077,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18744,6 +20112,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18762,6 +20137,41 @@
       ]
     },
     {
+      "caso": "sola-diagnostico.sin-servicio-de-telemetria",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "svc-b9ba1cb67d9fceb9"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "diagnostico.sin-servicio-de-telemetria"
+      ]
+    },
+    {
       "caso": "sola-diagnostico.visor-sin-enlaces",
       "entorno": {
         "arquitectura": "x64",
@@ -18772,6 +20182,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18800,6 +20217,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18828,6 +20252,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18856,6 +20287,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18884,6 +20322,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18912,6 +20357,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18940,6 +20392,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18968,6 +20427,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -18996,6 +20462,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19024,6 +20497,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19052,6 +20532,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19080,6 +20567,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19108,6 +20602,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19136,6 +20637,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19164,6 +20672,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19192,6 +20707,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19220,6 +20742,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19248,6 +20777,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19276,6 +20812,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19304,6 +20847,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19333,6 +20883,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19361,6 +20918,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19389,6 +20953,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19417,6 +20988,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19447,6 +21025,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19475,6 +21060,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19506,6 +21098,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19534,6 +21133,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19562,6 +21168,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19590,6 +21203,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19606,6 +21226,41 @@
       ]
     },
     {
+      "caso": "sola-ia.sin-servicio-al-arrancar",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "svc-2953831ef56b0a27"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "ia.sin-servicio-al-arrancar"
+      ]
+    },
+    {
       "caso": "sola-paint.sin-borrado",
       "entorno": {
         "arquitectura": "x64",
@@ -19616,6 +21271,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19644,6 +21306,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19672,6 +21341,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19700,6 +21376,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19728,6 +21411,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19756,6 +21446,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19784,6 +21481,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19812,6 +21516,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19840,6 +21551,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19868,6 +21586,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19896,6 +21621,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19924,6 +21656,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19952,6 +21691,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -19980,6 +21726,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20008,6 +21761,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20036,6 +21796,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20064,6 +21831,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20092,6 +21866,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20120,6 +21901,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20148,6 +21936,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20176,6 +21971,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20204,6 +22006,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20232,6 +22041,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20260,6 +22076,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20288,6 +22111,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20316,6 +22146,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20344,6 +22181,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20372,6 +22216,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20400,6 +22251,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20428,6 +22286,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20456,6 +22321,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20485,6 +22357,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20513,6 +22392,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20541,6 +22427,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20569,6 +22462,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20597,6 +22497,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20625,6 +22532,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20653,6 +22567,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20681,6 +22602,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20709,6 +22637,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20737,6 +22672,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20765,6 +22707,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20793,6 +22742,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20821,6 +22777,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20849,6 +22812,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20877,6 +22847,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20905,6 +22882,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20935,6 +22919,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20963,6 +22954,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -20991,6 +22989,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21019,6 +23024,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21047,6 +23059,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21075,6 +23094,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21103,6 +23129,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21131,6 +23164,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21159,6 +23199,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21187,6 +23234,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21215,6 +23269,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21244,6 +23305,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21272,6 +23340,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21300,6 +23375,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21328,6 +23410,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21356,6 +23445,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21384,6 +23480,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21412,6 +23515,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21440,6 +23550,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21468,6 +23585,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21496,6 +23620,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21524,6 +23655,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21552,6 +23690,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21580,6 +23725,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21608,6 +23760,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21636,6 +23795,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21664,6 +23830,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21692,6 +23865,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21710,6 +23890,41 @@
       ]
     },
     {
+      "caso": "sola-busqueda.sin-indice",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "svc-57a3151d55535749"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "busqueda.sin-indice"
+      ]
+    },
+    {
       "caso": "sola-busqueda.sin-internet",
       "entorno": {
         "arquitectura": "x64",
@@ -21720,6 +23935,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21748,6 +23970,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21776,6 +24005,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21804,6 +24040,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21832,6 +24075,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21860,6 +24110,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21888,6 +24145,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21916,6 +24180,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21944,6 +24215,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -21972,6 +24250,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22000,6 +24285,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22028,6 +24320,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22056,6 +24355,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22084,6 +24390,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22112,6 +24425,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22140,6 +24460,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22168,6 +24495,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22196,6 +24530,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22224,6 +24565,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22252,6 +24600,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22280,6 +24635,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22308,6 +24670,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22326,6 +24695,41 @@
       ]
     },
     {
+      "caso": "sola-cuenta.sin-sincronizar-correo",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "svc-fb7f0573b00a60b7"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "cuenta.sin-sincronizar-correo"
+      ]
+    },
+    {
       "caso": "sola-cuenta.sin-uso-en-proximidad",
       "entorno": {
         "arquitectura": "x64",
@@ -22336,6 +24740,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22364,6 +24775,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22392,6 +24810,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22420,6 +24845,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22449,6 +24881,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22480,6 +24919,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22511,6 +24957,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22540,6 +24993,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22568,6 +25028,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22596,6 +25063,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22625,6 +25099,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22654,6 +25135,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22683,6 +25171,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22711,6 +25206,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22739,6 +25241,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22767,6 +25276,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22795,6 +25311,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22823,6 +25346,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22851,6 +25381,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22879,6 +25416,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22908,6 +25452,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22936,6 +25487,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22964,6 +25522,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -22992,6 +25557,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23020,6 +25592,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23048,6 +25627,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23076,6 +25662,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23104,6 +25697,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23122,6 +25722,41 @@
       ]
     },
     {
+      "caso": "sola-avisos.sin-aviso-de-arranque",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "tsk-adfd70bf57a8e083"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "avisos.sin-aviso-de-arranque"
+      ]
+    },
+    {
       "caso": "sola-avisos.sin-centro",
       "entorno": {
         "arquitectura": "x64",
@@ -23132,6 +25767,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23160,6 +25802,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23188,6 +25837,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23216,6 +25872,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23244,6 +25907,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23272,6 +25942,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23300,6 +25977,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23328,6 +26012,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23357,6 +26048,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23385,6 +26083,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23403,6 +26108,41 @@
       ]
     },
     {
+      "caso": "sola-energia.sin-analisis-de-consumo",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "tsk-dcf30a3885827402"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "energia.sin-analisis-de-consumo"
+      ]
+    },
+    {
       "caso": "sola-energia.sin-despertar-por-mantenimiento",
       "entorno": {
         "arquitectura": "x64",
@@ -23413,6 +26153,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23441,6 +26188,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23469,6 +26223,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23497,6 +26258,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23526,6 +26294,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23554,6 +26329,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23582,6 +26364,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23610,6 +26399,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23638,6 +26434,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23666,6 +26469,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23694,6 +26504,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23724,6 +26541,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23753,6 +26577,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23782,6 +26613,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23810,6 +26648,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23838,6 +26683,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23866,6 +26718,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23894,6 +26753,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23923,6 +26789,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23951,6 +26824,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23975,6 +26855,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -23997,6 +26884,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -24028,6 +26916,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -24058,6 +26947,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -24133,6 +27023,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -24155,6 +27046,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -24183,6 +27075,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -24193,6 +27086,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -24225,6 +27119,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -24256,6 +27157,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -24268,6 +27176,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -24275,6 +27185,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -24305,18 +27216,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -24352,6 +27274,7 @@
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -24430,6 +27353,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -24452,6 +27376,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -24492,6 +27417,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -24503,6 +27429,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -24538,6 +27465,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -24569,6 +27497,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -24599,6 +27528,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -24673,6 +27603,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -24695,6 +27626,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -24723,6 +27655,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -24733,6 +27666,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -24765,6 +27699,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -24777,6 +27718,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -24784,6 +27727,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -24814,18 +27758,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -24861,6 +27816,7 @@
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -24939,6 +27895,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -24961,6 +27918,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -25001,6 +27959,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -25012,6 +27971,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -25060,6 +28020,7 @@
         "energia.sin-limite-de-fondo",
         "energia.sin-inicio-rapido",
         "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-analisis-de-consumo",
         "energia.prioridad-multimedia",
         "uso.control-sin-barra-de-juegos",
         "juegos.sin-grabacion",
@@ -25070,6 +28031,7 @@
         "uso.sin-avisos",
         "avisos.sin-nube",
         "avisos.sin-centro",
+        "avisos.sin-aviso-de-arranque",
         "archivos.sin-aviso-de-espacio",
         "uso.sin-borrado-automatico",
         "uso.sin-bajar-volumen",
@@ -25098,6 +28060,7 @@
         "diagnostico.sin-copia-de-mensajes",
         "cuenta.sin-vincular-telefono",
         "cuenta.sin-uso-en-proximidad",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-reanudar",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-onedrive",
@@ -25120,6 +28083,7 @@
         "busqueda.sin-ubicacion",
         "busqueda.sin-nube",
         "busqueda.sin-internet",
+        "busqueda.sin-indice",
         "busqueda.sin-destacados",
         "busqueda.sin-consultas-de-red",
         "busqueda.indice-con-bateria",
@@ -25194,6 +28158,7 @@
         "paint.sin-creador",
         "paint.sin-cocreator",
         "paint.sin-borrado",
+        "ia.sin-servicio-al-arrancar",
         "ia.sin-recall",
         "ia.sin-click-to-do",
         "ia.bloc-de-notas",
@@ -25224,6 +28189,7 @@
         "permisos.calendario",
         "diagnostico.volcado-chico",
         "diagnostico.visor-sin-enlaces",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.sin-revision-programada",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-proxy",
@@ -25255,6 +28221,7 @@
         "barra.inicio-sin-sugerencias",
         "privacidad.sugerencias-personalizadas",
         "privacidad.sin-prueba-de-conexion",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-mapas",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.reproductor-sin-internet",
@@ -25274,6 +28241,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -25286,6 +28260,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -25293,6 +28269,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -25321,18 +28298,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -25367,6 +28355,7 @@
           "reg-fd01e48487036fac",
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-dbcc0fea57730d3e",
           "reg-273323ed2573af2a",
@@ -25436,6 +28425,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -25455,6 +28445,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -25495,6 +28486,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -25506,6 +28498,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -25541,6 +28534,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -25572,6 +28566,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -25602,6 +28597,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -25676,6 +28672,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -25698,6 +28695,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -25726,6 +28724,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -25736,6 +28735,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -25768,6 +28768,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -25780,6 +28787,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -25787,6 +28796,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -25817,18 +28827,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -25864,6 +28885,7 @@
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -25941,6 +28963,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -25963,6 +28986,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -26003,6 +29027,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -26014,6 +29039,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -26049,6 +29075,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -26080,6 +29107,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -26110,6 +29138,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -26184,6 +29213,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -26206,6 +29236,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -26234,6 +29265,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -26244,6 +29276,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -26276,6 +29309,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -26288,6 +29328,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -26295,6 +29337,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -26325,18 +29368,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -26372,6 +29426,7 @@
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -26450,6 +29505,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -26472,6 +29528,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -26512,6 +29569,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -26523,6 +29581,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -26558,6 +29617,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -26589,6 +29649,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -26619,6 +29680,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -26693,6 +29755,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -26715,6 +29778,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -26743,6 +29807,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -26753,6 +29818,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -26785,6 +29851,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -26797,6 +29870,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -26804,6 +29879,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -26834,18 +29910,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -26881,6 +29968,7 @@
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -26959,6 +30047,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -26981,6 +30070,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -27021,6 +30111,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -27032,6 +30123,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -27080,6 +30172,7 @@
         "energia.sin-limite-de-fondo",
         "energia.sin-inicio-rapido",
         "energia.sin-despertar-por-mantenimiento",
+        "energia.sin-analisis-de-consumo",
         "energia.prioridad-multimedia",
         "uso.control-sin-barra-de-juegos",
         "juegos.sin-grabacion",
@@ -27090,6 +30183,7 @@
         "uso.sin-avisos",
         "avisos.sin-nube",
         "avisos.sin-centro",
+        "avisos.sin-aviso-de-arranque",
         "archivos.sin-aviso-de-espacio",
         "uso.sin-borrado-automatico",
         "uso.sin-bajar-volumen",
@@ -27118,6 +30212,7 @@
         "diagnostico.sin-copia-de-mensajes",
         "cuenta.sin-vincular-telefono",
         "cuenta.sin-uso-en-proximidad",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-reanudar",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-onedrive",
@@ -27140,6 +30235,7 @@
         "busqueda.sin-ubicacion",
         "busqueda.sin-nube",
         "busqueda.sin-internet",
+        "busqueda.sin-indice",
         "busqueda.sin-destacados",
         "busqueda.sin-consultas-de-red",
         "busqueda.indice-con-bateria",
@@ -27214,6 +30310,7 @@
         "paint.sin-creador",
         "paint.sin-cocreator",
         "paint.sin-borrado",
+        "ia.sin-servicio-al-arrancar",
         "ia.sin-recall",
         "ia.sin-click-to-do",
         "ia.bloc-de-notas",
@@ -27244,6 +30341,7 @@
         "permisos.calendario",
         "diagnostico.volcado-chico",
         "diagnostico.visor-sin-enlaces",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.sin-revision-programada",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-proxy",
@@ -27275,6 +30373,7 @@
         "barra.inicio-sin-sugerencias",
         "privacidad.sugerencias-personalizadas",
         "privacidad.sin-prueba-de-conexion",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-mapas",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.reproductor-sin-internet",
@@ -27294,6 +30393,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -27306,6 +30412,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -27313,6 +30421,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -27341,18 +30450,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -27387,6 +30507,7 @@
           "reg-fd01e48487036fac",
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-dbcc0fea57730d3e",
           "reg-273323ed2573af2a",
@@ -27456,6 +30577,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -27475,6 +30597,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -27515,6 +30638,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -27526,6 +30650,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -27561,6 +30686,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -27592,6 +30718,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -27622,6 +30749,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -27696,6 +30824,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -27718,6 +30847,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -27746,6 +30876,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -27756,6 +30887,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -27788,6 +30920,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -27800,6 +30939,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -27807,6 +30948,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3",
@@ -27837,18 +30979,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-716ad1833b149e67",
@@ -27884,6 +31037,7 @@
           "reg-f8ca846fba9f4910",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -27961,6 +31115,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
@@ -27983,6 +31138,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
@@ -28023,6 +31179,7 @@
           "reg-61e74fb6f133cbe5",
           "reg-f13a9af9d93b5a7a",
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878",
@@ -28034,6 +31191,7 @@
           "reg-23cd5bc80a0c0065",
           "reg-529f85c03bff6292",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -28069,6 +31227,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -28100,6 +31259,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -28130,6 +31290,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -28204,6 +31365,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -28226,6 +31388,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -28254,6 +31417,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -28264,6 +31428,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -28296,6 +31461,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28308,6 +31480,8 @@
           "reg-cee817213f454dbe",
           "reg-5af8eee3a21639b0",
           "reg-2c6a1d0adb473681",
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-7b16d9901565d668",
           "reg-4a0abfa70bfde74e",
           "reg-69061f47004e5e69",
@@ -28315,6 +31489,7 @@
           "reg-13b07a88656a8224",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-0d47678ed833c3e3"
@@ -28328,6 +31503,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas"
       ]
@@ -28343,6 +31519,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28407,6 +31590,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28421,18 +31611,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230"
         ]
@@ -28452,6 +31653,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico"
       ]
@@ -28467,6 +31669,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28527,6 +31736,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28575,6 +31791,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28585,14 +31808,16 @@
         "arrastrados": [],
         "orden": [
           "reg-6531ccf65cf0042e",
-          "reg-4ef170d5a87eb506"
+          "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27"
         ]
       },
       "hallazgo": "T-007",
       "seleccion": [
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
-        "ia.sin-recall"
+        "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar"
       ]
     },
     {
@@ -28606,6 +31831,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28642,6 +31874,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28678,6 +31917,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28710,6 +31956,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28752,6 +32005,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28790,6 +32050,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28825,6 +32092,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28863,6 +32137,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28901,6 +32182,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -28943,6 +32231,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29002,6 +32297,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29046,6 +32348,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29076,6 +32385,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29088,6 +32404,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-00a288ec22c7786e",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c"
@@ -29098,6 +32415,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion"
@@ -29114,6 +32432,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29146,6 +32471,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29186,6 +32518,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29204,6 +32543,7 @@
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
           "reg-7041c8d262aa55e4",
+          "svc-fb7f0573b00a60b7",
           "reg-ce574e8d359af375",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e"
@@ -29220,6 +32560,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes"
@@ -29236,6 +32577,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29291,6 +32639,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29327,6 +32682,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29374,6 +32736,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29384,6 +32753,7 @@
         "arrastrados": [],
         "orden": [
           "reg-f767dd11d3d508d8",
+          "tsk-adfd70bf57a8e083",
           "reg-15396be2d7bd3776",
           "reg-c937a87e20371267",
           "reg-aa58ea9d7b739878"
@@ -29392,6 +32762,7 @@
       "hallazgo": "T-007",
       "seleccion": [
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos"
@@ -29408,6 +32779,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29447,6 +32825,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29457,6 +32842,7 @@
         "arrastrados": [],
         "orden": [
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -29469,6 +32855,7 @@
       "hallazgo": "T-007",
       "seleccion": [
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",
@@ -29488,6 +32875,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29526,6 +32920,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29571,6 +32972,13 @@
             "crear_clave",
             "eliminar_valor",
             "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
           ]
         },
         "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
@@ -29579,8 +32987,11 @@
       "espera": {
         "arrastrados": [],
         "orden": [
+          "tsk-b02ce47d78efb6c7",
+          "tsk-c5716090b8fb0b2c",
           "reg-879f2e46ddfca65b",
           "reg-b99ac71dc24b039b",
+          "svc-c7983489600ebd1a",
           "reg-71ecb06b98de45bd",
           "reg-8dd70fe37086784f",
           "reg-9fef2e12c7664d2c",
@@ -29591,18 +33002,29 @@
           "reg-8c16698dd82c23ec",
           "reg-11fc4b3aa3c96369",
           "reg-3614294336d84c35",
+          "svc-fa86e70d890e5821",
+          "tsk-c5546df4a3c6650d",
           "reg-1dfe16aae3c86a30",
           "reg-646322d25cd58191",
           "reg-ceb8fa2e35e44d50",
           "reg-776b6154624c9da1",
           "reg-2d1db6f8357b0c4a",
           "reg-f74956629eda4d99",
+          "tsk-c3ab1ac1ed07bbc8",
           "reg-88d0f4b0c42f4201",
           "reg-4e9bc879df247085",
+          "tsk-31ab8f1c2998409c",
+          "tsk-bb368c0cffafe6ce",
+          "tsk-e45343d7f7b395c0",
           "reg-88bf6bb65a71203b",
+          "tsk-1d252b1446cd0a3f",
+          "tsk-266523c7807b62a5",
+          "tsk-f20b94dd7c047d0d",
+          "tsk-a9622f99b177df66",
           "reg-942bcd37488e7347",
           "reg-ee74a035540129e1",
           "reg-8bca7ac3bcefc54b",
+          "svc-b9ba1cb67d9fceb9",
           "reg-70a6407bea176fe5",
           "reg-0d0f1c76095f5230",
           "reg-fe95fd582fc9a96d",
@@ -29614,6 +33036,7 @@
           "reg-2a69c174a747bd9f",
           "reg-6531ccf65cf0042e",
           "reg-4ef170d5a87eb506",
+          "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-43c430b78de88531",
           "reg-9aea14dce1eff7ba",
@@ -29649,6 +33072,7 @@
           "reg-5e5e3f4215f696db",
           "reg-43820ae7fe04bca8",
           "reg-5aafa655c83e8d9a",
+          "svc-57a3151d55535749",
           "reg-5fa0b7dc5a5cbc29",
           "reg-095c19f5c479fb2c",
           "reg-c395a65a0f11beaf",
@@ -29669,6 +33093,7 @@
           "reg-45619c2b5f59eb14",
           "reg-b558d7b70d446dec",
           "reg-60aeceefe1504eb9",
+          "svc-fb7f0573b00a60b7",
           "reg-05e3d6f8e19039f5",
           "reg-160e4d3c227de64e",
           "reg-a9c4ccdfec56a8d0",
@@ -29701,10 +33126,12 @@
           "reg-45d2d1b322dc6023",
           "reg-adbbb4c8ce7cddd6",
           "reg-f13a9af9d93b5a7a",
+          "tsk-adfd70bf57a8e083",
           "reg-c937a87e20371267",
           "reg-ed6504dd3cbeb621",
           "reg-a67cf2b0d587b621",
           "reg-704b67228cf60aea",
+          "tsk-dcf30a3885827402",
           "reg-2c95f2e29a0cbcb0",
           "reg-c1fc36b0f31d859c",
           "reg-854b6c62227ca30e",
@@ -29738,6 +33165,7 @@
         "privacidad.reproductor-sin-internet",
         "privacidad.sin-idiomas-a-los-sitios",
         "privacidad.sin-mapas",
+        "privacidad.sin-mapas-descargados",
         "privacidad.sin-prueba-de-conexion",
         "privacidad.sugerencias-personalizadas",
         "barra.inicio-sin-sugerencias",
@@ -29769,6 +33197,7 @@
         "diagnostico.sin-proxy",
         "diagnostico.sin-registro-de-directivas",
         "diagnostico.sin-revision-programada",
+        "diagnostico.sin-servicio-de-telemetria",
         "diagnostico.visor-sin-enlaces",
         "diagnostico.volcado-chico",
         "permisos.calendario",
@@ -29799,6 +33228,7 @@
         "ia.bloc-de-notas",
         "ia.sin-click-to-do",
         "ia.sin-recall",
+        "ia.sin-servicio-al-arrancar",
         "paint.sin-borrado",
         "paint.sin-cocreator",
         "paint.sin-creador",
@@ -29873,6 +33303,7 @@
         "busqueda.indice-con-bateria",
         "busqueda.sin-consultas-de-red",
         "busqueda.sin-destacados",
+        "busqueda.sin-indice",
         "busqueda.sin-internet",
         "busqueda.sin-nube",
         "busqueda.sin-ubicacion",
@@ -29895,6 +33326,7 @@
         "cuenta.sin-onedrive",
         "cuenta.sin-otros-dispositivos",
         "cuenta.sin-reanudar",
+        "cuenta.sin-sincronizar-correo",
         "cuenta.sin-uso-en-proximidad",
         "cuenta.sin-vincular-telefono",
         "diagnostico.sin-copia-de-mensajes",
@@ -29923,6 +33355,7 @@
         "uso.sin-bajar-volumen",
         "uso.sin-borrado-automatico",
         "archivos.sin-aviso-de-espacio",
+        "avisos.sin-aviso-de-arranque",
         "avisos.sin-centro",
         "avisos.sin-nube",
         "uso.sin-avisos",
@@ -29933,6 +33366,7 @@
         "juegos.sin-grabacion",
         "uso.control-sin-barra-de-juegos",
         "energia.prioridad-multimedia",
+        "energia.sin-analisis-de-consumo",
         "energia.sin-despertar-por-mantenimiento",
         "energia.sin-inicio-rapido",
         "energia.sin-limite-de-fondo",

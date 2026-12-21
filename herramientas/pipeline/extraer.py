@@ -40,7 +40,7 @@ MOTIVOS = {
     'equipo_administrado': 'Solo con cuenta de trabajo o equipo administrado', 'otro_programa': 'Es de otro programa, no de Windows',
     'no_escribible': 'Windows no deja escribirla',
     'debilita_seguridad': 'Debilita la seguridad (P-31)', 'duda_seguridad': 'Duda sobre la seguridad (P-31)',
-    'protegido': 'Toca una protección de Windows y no consta que la mejore (P-31)', 'sin_saber': 'No se sabe qué hace', 'otra_tanda': 'Se decide en otra tanda'}
+    'protegido': 'Toca una protección de Windows y no consta que la mejore (P-31)', 'sin_saber': 'No se sabe qué hace', 'rompe': 'Rompe algo que se usa, sin una mejora medible', 'no_existe': 'No existe en Windows 11', 'otra_tanda': 'Se decide en otra tanda'}
 
 COLMENAS = {'hkcu': 'HKCU', 'hkey_current_user': 'HKCU', 'hklm': 'HKLM', 'hkey_local_machine': 'HKLM',
             'hku': 'HKU', 'hkey_users': 'HKU', 'hkcr': 'HKCR', 'hkey_classes_root': 'HKCR'}
@@ -107,11 +107,11 @@ def licencia(auditoria, archivo):
     return auditoria['licencia']['spdx']
 
 
-def procedencia(registros, microsoft, lock, auditoria):
+def procedencia(registros, microsoft, lock, auditoria, extractor=EXTRACTOR):
     salida = [{'clase_fuente': 'microsoft', 'clase': 'hecho', **m} for m in microsoft]
     for r in registros:
         salida.append({'clase_fuente': 'proyecto', 'clase': 'hecho', 'proyecto': r['proyecto'], 'commit': lock[r['proyecto']]['sha'],
-                       'archivo': r['archivo'], 'linea': r['linea'], 'opcion': r['opcion'], 'extractor': EXTRACTOR,
+                       'archivo': r['archivo'], 'linea': r['linea'], 'opcion': r['opcion'], 'extractor': extractor,
                        'spdx': licencia(auditoria[r['proyecto']], r['archivo'])})
     return sorted(salida, key=lambda f: (f['clase_fuente'], f.get('proyecto', f.get('documento')), f.get('archivo', f.get('referencia')),
                                          f.get('linea', {}).get('desde', 0), f.get('opcion', f.get('identificador'))))

@@ -1,7 +1,8 @@
 # Servicios y tareas programadas en las fuentes (T-016)
 
-Generado por `python -I herramientas/pipeline/servicios.py`: no se edita a mano. Son hechos leídos de las fuentes, no
-una recomendación. Entre paréntesis, cuántas fuentes. `automatico`, `manual` y `habilitada` suelen ser la vuelta atrás
+Generado por `python -I herramientas/pipeline/servicios.py`: no se edita a mano. Son hechos leídos de las fuentes; lo que se
+publica se decide en [`decisiones/servicios.json`](decisiones/servicios.json). Entre paréntesis, cuántas fuentes.
+`automatico`, `manual` y `habilitada` suelen ser la vuelta atrás
 de la misma fuente. `según la opción`: el estado sale de una variable. Un nombre con `*` abarca varios.
 
 ## Por fuente
@@ -24,293 +25,294 @@ de la misma fuente. `según la opción`: el estado sale de una variable. Un nomb
 | xd-antispy | 2 | 1 | 3 | 0 |
 | **Distintos** | 128 | 150 | | |
 | **En 2 o más fuentes** | 38 | 45 | | |
+| **En el catálogo** | 6 | 13 | | |
 
 Sin lector: `bleachbit` (limpia historiales, no toca servicios ni tareas).
 
 ## Servicios
 
-| Nombre | Fuentes | Estado que ponen |
-|---|--:|---|
-| `DiagTrack` | 11 | deshabilitado (10: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, thisiswin11, win11debloat, windows10debloater, winutil); automatico (4: sophia, thisiswin11, windows10debloater, xd-antispy) |
-| `dmwappushservice` | 7 | deshabilitado (6: debloat-windows-10, optimizer, privacy-sexy, thisiswin11, tiny11builder, windows10debloater); automatico (3: thisiswin11, windows10debloater, xd-antispy) |
-| `WerSvc` | 6 | deshabilitado (6: optimizer, privacy-sexy, revi-playbook, sophia, win11debloat, winutil); manual (1: sophia) |
-| `diagnosticshub.standardcollector.service` | 4 | deshabilitado (4: debloat-windows-10, optimizer, privacy-sexy, revi-playbook) |
-| `MapsBroker` | 4 | deshabilitado (3: atlas, debloat-windows-10, privacy-sexy); automatico (1: atlas); manual (1: winutil) |
-| `PcaSvc` | 4 | deshabilitado (4: atlas, optimizer, privacy-sexy, revi-playbook) |
-| `wuauserv` | 4 | deshabilitado (4: atlas, privacy-sexy, tiny11builder, winutil); manual (2: atlas, winutil) |
-| `lfsvc` | 3 | deshabilitado (3: atlas, debloat-windows-10, winutil); manual (1: atlas) |
-| `Sense` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) |
-| `UsoSvc` | 3 | deshabilitado (3: atlas, privacy-sexy, winutil); automatico (1: winutil); manual (1: atlas) |
-| `WdNisSvc` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) |
-| `WinDefend` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) |
-| `wisvc` | 3 | deshabilitado (3: optimizer, privacy-sexy, revi-playbook) |
-| `WMPNetworkSvc` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) |
-| `WSAIFabricSvc` | 3 | manual (2: bloatynosy, win11debloat); deshabilitado (1: winutil) |
-| `WSearch` | 3 | deshabilitado (2: optimizer, winutil); según la opción (1: atlas) |
-| `XblAuthManager` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) |
-| `XblGameSave` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) |
-| `XboxNetApiSvc` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) |
-| `diagsvc` | 2 | deshabilitado (2: optimizer, privacy-sexy) |
-| `edgeupdate` | 2 | deshabilitado (1: privacy-sexy); manual (1: revi-playbook) |
-| `NetBT` | 2 | deshabilitado (2: atlas, revi-playbook); sistema (1: atlas) |
-| `NlaSvc` | 2 | deshabilitado (1: privacy-sexy); manual (1: atlas) |
-| `NvTelemetryContainer` | 2 | deshabilitado (2: optimizer, privacy-sexy) |
-| `OneSyncSvc` | 2 | deshabilitado (2: privacy-sexy, winutil); automatico (1: winutil) |
-| `RemoteRegistry` | 2 | deshabilitado (2: debloat-windows-10, optimizer) |
-| `SharedAccess` | 2 | deshabilitado (2: debloat-windows-10, winutil) |
-| `Spooler` | 2 | automatico (1: atlas); deshabilitado (1: atlas); manual (1: optimizer) |
-| `SysMain` | 2 | deshabilitado (1: optimizer); según la opción (1: atlas) |
-| `VSS` | 2 | deshabilitado (1: privacy-sexy); manual (1: sophia) |
-| `VSStandardCollectorService150` | 2 | deshabilitado (2: optimizer, privacy-sexy); automatico (1: optimizer) |
-| `WaaSMedicSvc` | 2 | deshabilitado (2: atlas, privacy-sexy); manual (1: atlas) |
-| `WbioSrvc` | 2 | deshabilitado (2: debloat-windows-10, privacy-sexy) |
-| `WdFilter` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) |
-| `WdiServiceHost` | 2 | deshabilitado (2: optimizer, revi-playbook); automatico (1: optimizer) |
-| `WdiSystemHost` | 2 | automatico (1: optimizer); deshabilitado (1: revi-playbook) |
-| `WdNisDrv` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) |
-| `wercplsupport` | 2 | deshabilitado (2: optimizer, privacy-sexy) |
-| `AdobeARMservice` | 1 | deshabilitado (1: privacy-sexy) |
-| `adobeupdateservice` | 1 | deshabilitado (1: privacy-sexy) |
-| `BITS` | 1 | deshabilitado (1: winutil); manual (1: winutil) |
-| `BluetoothUserService` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BTAGService` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthA2dp` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthAvctpSvc` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthEnum` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthHFEnum` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthLEEnum` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthMini` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BTHMODEM` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BthPan` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BTHPORT` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `bthserv` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `BTHUSB` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `cbdhsvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `CDPSvc` | 1 | manual (1: atlas) |
-| `condrv` | 1 | automatico (1: revi-playbook) |
-| `CscService` | 1 | deshabilitado (1: winutil) |
-| `dam` | 1 | deshabilitado (1: revi-playbook) |
-| `dbupdate` | 1 | deshabilitado (1: privacy-sexy) |
-| `dbupdatem` | 1 | deshabilitado (1: privacy-sexy) |
-| `DcpSvc` | 1 | deshabilitado (1: optimizer) |
-| `DoSvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `edgeupdatem` | 1 | deshabilitado (1: privacy-sexy) |
-| `eventlog` | 1 | automatico (1: atlas) |
-| `Fax` | 1 | deshabilitado (1: optimizer) |
-| `fdPHost` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `FDResPub` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `GpuEnergyDrv` | 1 | deshabilitado (1: revi-playbook) |
-| `gupdate` | 1 | deshabilitado (1: privacy-sexy) |
-| `gupdatem` | 1 | deshabilitado (1: privacy-sexy) |
-| `HidBth` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `HomeGroupListener` | 1 | deshabilitado (1: optimizer) |
-| `HomeGroupProvider` | 1 | deshabilitado (1: optimizer) |
-| `KSecPkg` | 1 | arranque (1: atlas); deshabilitado (1: atlas) |
-| `LanmanServer` | 1 | automatico (1: atlas); deshabilitado (1: atlas) |
-| `LanmanWorkstation` | 1 | automatico (1: atlas); deshabilitado (1: atlas) |
-| `lmhosts` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `LogiRegistryService` | 1 | deshabilitado (1: privacy-sexy) |
-| `MDDlpSvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `MessagingService` | 1 | deshabilitado (1: privacy-sexy) |
-| `Microsoft_Bluetooth_AvrcpTransport` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `MicrosoftEdgeElevationService` | 1 | deshabilitado (1: atlas) |
-| `mpsdrv` | 1 | deshabilitado (1: privacy-sexy) |
-| `MpsSvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `mrxsmb` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `mrxsmb10` | 1 | deshabilitado (1: privacy-sexy) |
-| `mrxsmb20` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `MsSecCore` | 1 | deshabilitado (1: privacy-sexy) |
-| `MsSecFlt` | 1 | deshabilitado (1: privacy-sexy) |
-| `MsSecWfp` | 1 | deshabilitado (1: privacy-sexy) |
-| `ndu` | 1 | deshabilitado (1: debloat-windows-10) |
-| `netman` | 1 | manual (1: atlas) |
-| `netprofm` | 1 | deshabilitado (1: privacy-sexy) |
-| `NetTcpPortSharing` | 1 | deshabilitado (1: debloat-windows-10) |
-| `NVDisplay.ContainerLocalSystem` | 1 | automatico (1: atlas); deshabilitado (1: atlas) |
-| `PrintWorkFlowUserSvc` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `Razer Game Scanner Service` | 1 | deshabilitado (1: privacy-sexy) |
-| `rdbss` | 1 | manual (1: atlas); sistema (1: atlas) |
-| `rdyboost` | 1 | según la opción (1: atlas) |
-| `RemoteAccess` | 1 | deshabilitado (1: debloat-windows-10) |
-| `RetailDemo` | 1 | deshabilitado (1: privacy-sexy) |
-| `RFCOMM` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `SecurityHealthService` | 1 | deshabilitado (1: privacy-sexy) |
-| `SensorService` | 1 | deshabilitado (1: optimizer) |
-| `SensrSvc` | 1 | deshabilitado (1: optimizer) |
-| `SgrmAgent` | 1 | deshabilitado (1: privacy-sexy) |
-| `SgrmBroker` | 1 | deshabilitado (1: privacy-sexy) |
-| `srv2` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `SSDPSRV` | 1 | deshabilitado (1: atlas); manual (1: atlas) |
-| `StorSvc` | 1 | manual (1: winutil) |
-| `swprv` | 1 | manual (1: sophia) |
-| `tcpipreg` | 1 | deshabilitado (1: revi-playbook) |
-| `Telemetry` | 1 | deshabilitado (1: revi-playbook) |
-| `TrkWks` | 1 | deshabilitado (1: debloat-windows-10) |
-| `UCPD` | 1 | deshabilitado (1: revi-playbook) |
-| `UnistoreSvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `UserDataSvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `WdBoot` | 1 | deshabilitado (1: privacy-sexy) |
-| `webthreatdefsvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `webthreatdefusersvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `Wecsvc` | 1 | deshabilitado (1: revi-playbook) |
-| `wlidsvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `WpnService` | 1 | deshabilitado (1: privacy-sexy) |
-| `WpnUserService` | 1 | deshabilitado (1: privacy-sexy) |
-| `wscsvc` | 1 | deshabilitado (1: privacy-sexy) |
-| `xbgm` | 1 | deshabilitado (1: optimizer) |
-| `XboxGipSvc` | 1 | deshabilitado (1: optimizer) |
+| Nombre | Fuentes | Estado que ponen | Decisión |
+|---|--:|---|---|
+| `DiagTrack` | 11 | deshabilitado (10: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, thisiswin11, win11debloat, windows10debloater, winutil); automatico (4: sophia, thisiswin11, windows10debloater, xd-antispy) | **En el catálogo** |
+| `dmwappushservice` | 7 | deshabilitado (6: debloat-windows-10, optimizer, privacy-sexy, thisiswin11, tiny11builder, windows10debloater); automatico (3: thisiswin11, windows10debloater, xd-antispy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
+| `WerSvc` | 6 | deshabilitado (6: optimizer, privacy-sexy, revi-playbook, sophia, win11debloat, winutil); manual (1: sophia) | Repetido. La opción de registro que ya está logra lo mismo sin tocar el servicio: informes de errores, ubicación del equipo y huella y cara. |
+| `diagnosticshub.standardcollector.service` | 4 | deshabilitado (4: debloat-windows-10, optimizer, privacy-sexy, revi-playbook) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
+| `MapsBroker` | 4 | deshabilitado (3: atlas, debloat-windows-10, privacy-sexy); automatico (1: atlas); manual (1: winutil) | **En el catálogo** |
+| `PcaSvc` | 4 | deshabilitado (4: atlas, optimizer, privacy-sexy, revi-playbook) | **En el catálogo** |
+| `wuauserv` | 4 | deshabilitado (4: atlas, privacy-sexy, tiny11builder, winutil); manual (2: atlas, winutil) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `lfsvc` | 3 | deshabilitado (3: atlas, debloat-windows-10, winutil); manual (1: atlas) | Repetido. La opción de registro que ya está logra lo mismo sin tocar el servicio: informes de errores, ubicación del equipo y huella y cara. |
+| `Sense` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `UsoSvc` | 3 | deshabilitado (3: atlas, privacy-sexy, winutil); automatico (1: winutil); manual (1: atlas) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WdNisSvc` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WinDefend` | 3 | deshabilitado (3: debloat-windows-10, privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `wisvc` | 3 | deshabilitado (3: optimizer, privacy-sexy, revi-playbook) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
+| `WMPNetworkSvc` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
+| `WSAIFabricSvc` | 3 | manual (2: bloatynosy, win11debloat); deshabilitado (1: winutil) | **En el catálogo** |
+| `WSearch` | 3 | deshabilitado (2: optimizer, winutil); según la opción (1: atlas) | **En el catálogo** |
+| `XblAuthManager` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Rompe algo que se usa, sin una mejora medible. Arrancan solo a pedido, así que no se gana nada, y sin ellos fallan la cuenta, las partidas guardadas y el juego en red de Xbox. |
+| `XblGameSave` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Rompe algo que se usa, sin una mejora medible. Arrancan solo a pedido, así que no se gana nada, y sin ellos fallan la cuenta, las partidas guardadas y el juego en red de Xbox. |
+| `XboxNetApiSvc` | 3 | deshabilitado (3: debloat-windows-10, optimizer, privacy-sexy) | Rompe algo que se usa, sin una mejora medible. Arrancan solo a pedido, así que no se gana nada, y sin ellos fallan la cuenta, las partidas guardadas y el juego en red de Xbox. |
+| `diagsvc` | 2 | deshabilitado (2: optimizer, privacy-sexy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
+| `edgeupdate` | 2 | deshabilitado (1: privacy-sexy); manual (1: revi-playbook) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `NetBT` | 2 | deshabilitado (2: atlas, revi-playbook); sistema (1: atlas) | Rompe algo que se usa, sin una mejora medible. Red: sin ellos fallan la conexión, la red local, el punto de acceso móvil o la red de WSL y las máquinas virtuales. |
+| `NlaSvc` | 2 | deshabilitado (1: privacy-sexy); manual (1: atlas) | Rompe algo que se usa, sin una mejora medible. Red: sin ellos fallan la conexión, la red local, el punto de acceso móvil o la red de WSL y las máquinas virtuales. |
+| `NvTelemetryContainer` | 2 | deshabilitado (2: optimizer, privacy-sexy) | Es de otro programa, no de Windows. De NVIDIA y de Visual Studio. |
+| `OneSyncSvc` | 2 | deshabilitado (2: privacy-sexy, winutil); automatico (1: winutil) | **En el catálogo** |
+| `RemoteRegistry` | 2 | deshabilitado (2: debloat-windows-10, optimizer) | Sin efecto propio. Windows 11 ya lo trae deshabilitado. |
+| `SharedAccess` | 2 | deshabilitado (2: debloat-windows-10, winutil) | Rompe algo que se usa, sin una mejora medible. Red: sin ellos fallan la conexión, la red local, el punto de acceso móvil o la red de WSL y las máquinas virtuales. |
+| `Spooler` | 2 | automatico (1: atlas); deshabilitado (1: atlas); manual (1: optimizer) | Rompe algo que se usa, sin una mejora medible. Impresión. Además las fuentes no coinciden en el estado. |
+| `SysMain` | 2 | deshabilitado (1: optimizer); según la opción (1: atlas) | Rompe algo que se usa, sin una mejora medible. SysMain también maneja la compresión de memoria: con poca RAM puede andar peor, y Microsoft no documenta una mejora. |
+| `VSS` | 2 | deshabilitado (1: privacy-sexy); manual (1: sophia) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `VSStandardCollectorService150` | 2 | deshabilitado (2: optimizer, privacy-sexy); automatico (1: optimizer) | Es de otro programa, no de Windows. De NVIDIA y de Visual Studio. |
+| `WaaSMedicSvc` | 2 | deshabilitado (2: atlas, privacy-sexy); manual (1: atlas) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WbioSrvc` | 2 | deshabilitado (2: debloat-windows-10, privacy-sexy) | Repetido. La opción de registro que ya está logra lo mismo sin tocar el servicio: informes de errores, ubicación del equipo y huella y cara. |
+| `WdFilter` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `WdiServiceHost` | 2 | deshabilitado (2: optimizer, revi-playbook); automatico (1: optimizer) | Rompe algo que se usa, sin una mejora medible. Los solucionadores de problemas de Windows dependen de ellos, y arrancan solo a pedido. |
+| `WdiSystemHost` | 2 | automatico (1: optimizer); deshabilitado (1: revi-playbook) | Rompe algo que se usa, sin una mejora medible. Los solucionadores de problemas de Windows dependen de ellos, y arrancan solo a pedido. |
+| `WdNisDrv` | 2 | deshabilitado (2: privacy-sexy, tiny11builder) | Debilita la seguridad (P-31). Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema. |
+| `wercplsupport` | 2 | deshabilitado (2: optimizer, privacy-sexy) | Sin efecto propio. Arranca solo cuando algo lo pide: apagarlo no libera nada y puede romper lo que lo pide. |
+| `AdobeARMservice` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `adobeupdateservice` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `BITS` | 1 | deshabilitado (1: winutil); manual (1: winutil) | Una sola fuente |
+| `BluetoothUserService` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BTAGService` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthA2dp` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthAvctpSvc` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthEnum` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthHFEnum` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthLEEnum` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthMini` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BTHMODEM` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BthPan` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BTHPORT` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `bthserv` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `BTHUSB` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `cbdhsvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `CDPSvc` | 1 | manual (1: atlas) | Una sola fuente |
+| `condrv` | 1 | automatico (1: revi-playbook) | Una sola fuente |
+| `CscService` | 1 | deshabilitado (1: winutil) | Una sola fuente |
+| `dam` | 1 | deshabilitado (1: revi-playbook) | Una sola fuente |
+| `dbupdate` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `dbupdatem` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `DcpSvc` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `DoSvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `edgeupdatem` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `eventlog` | 1 | automatico (1: atlas) | Una sola fuente |
+| `Fax` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `fdPHost` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `FDResPub` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `GpuEnergyDrv` | 1 | deshabilitado (1: revi-playbook) | Una sola fuente |
+| `gupdate` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `gupdatem` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `HidBth` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `HomeGroupListener` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `HomeGroupProvider` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `KSecPkg` | 1 | arranque (1: atlas); deshabilitado (1: atlas) | Una sola fuente |
+| `LanmanServer` | 1 | automatico (1: atlas); deshabilitado (1: atlas) | Una sola fuente |
+| `LanmanWorkstation` | 1 | automatico (1: atlas); deshabilitado (1: atlas) | Una sola fuente |
+| `lmhosts` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `LogiRegistryService` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `MDDlpSvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `MessagingService` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `Microsoft_Bluetooth_AvrcpTransport` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `MicrosoftEdgeElevationService` | 1 | deshabilitado (1: atlas) | Una sola fuente |
+| `mpsdrv` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `MpsSvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `mrxsmb` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `mrxsmb10` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `mrxsmb20` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `MsSecCore` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `MsSecFlt` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `MsSecWfp` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `ndu` | 1 | deshabilitado (1: debloat-windows-10) | Una sola fuente |
+| `netman` | 1 | manual (1: atlas) | Una sola fuente |
+| `netprofm` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `NetTcpPortSharing` | 1 | deshabilitado (1: debloat-windows-10) | Una sola fuente |
+| `NVDisplay.ContainerLocalSystem` | 1 | automatico (1: atlas); deshabilitado (1: atlas) | Una sola fuente |
+| `PrintWorkFlowUserSvc` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `Razer Game Scanner Service` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `rdbss` | 1 | manual (1: atlas); sistema (1: atlas) | Una sola fuente |
+| `rdyboost` | 1 | según la opción (1: atlas) | Una sola fuente |
+| `RemoteAccess` | 1 | deshabilitado (1: debloat-windows-10) | Una sola fuente |
+| `RetailDemo` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `RFCOMM` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `SecurityHealthService` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `SensorService` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `SensrSvc` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `SgrmAgent` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `SgrmBroker` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `srv2` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `SSDPSRV` | 1 | deshabilitado (1: atlas); manual (1: atlas) | Una sola fuente |
+| `StorSvc` | 1 | manual (1: winutil) | Una sola fuente |
+| `swprv` | 1 | manual (1: sophia) | Una sola fuente |
+| `tcpipreg` | 1 | deshabilitado (1: revi-playbook) | Una sola fuente |
+| `Telemetry` | 1 | deshabilitado (1: revi-playbook) | Una sola fuente |
+| `TrkWks` | 1 | deshabilitado (1: debloat-windows-10) | Una sola fuente |
+| `UCPD` | 1 | deshabilitado (1: revi-playbook) | Una sola fuente |
+| `UnistoreSvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `UserDataSvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `WdBoot` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `webthreatdefsvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `webthreatdefusersvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `Wecsvc` | 1 | deshabilitado (1: revi-playbook) | Una sola fuente |
+| `wlidsvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `WpnService` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `WpnUserService` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `wscsvc` | 1 | deshabilitado (1: privacy-sexy) | Una sola fuente |
+| `xbgm` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
+| `XboxGipSvc` | 1 | deshabilitado (1: optimizer) | Una sola fuente |
 
 ## Tareas
 
-| Nombre | Fuentes | Estado que ponen |
-|---|--:|---|
-| `\Microsoft\Windows\Customer Experience Improvement Program\Consolidator` | 8 | deshabilitada (8: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat, windows10debloater); habilitada (2: optimizer, windows10debloater) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip` | 8 | deshabilitada (8: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat, windows10debloater); habilitada (2: optimizer, windows10debloater) |
-| `\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector` | 7 | deshabilitada (7: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser` | 6 | deshabilitada (6: debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Autochk\Proxy` | 6 | deshabilitada (6: atlas, debloat-windows-10, optimizer, privacy-sexy, sophia, win11debloat); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Application Experience\StartupAppTask` | 5 | deshabilitada (5: debloat-windows-10, optimizer, privacy-sexy, sophia, win11debloat); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Windows Error Reporting\QueueReporting` | 5 | deshabilitada (5: debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia); habilitada (2: optimizer, sophia) |
-| `\Microsoft\Windows\Application Experience\PcaPatchDbTask` | 4 | deshabilitada (4: atlas, debloat-windows-10, optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Application Experience\ProgramDataUpdater` | 4 | deshabilitada (4: debloat-windows-10, optimizer, privacy-sexy, win11debloat); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask` | 4 | deshabilitada (4: debloat-windows-10, optimizer, privacy-sexy, revi-playbook); habilitada (1: optimizer) |
-| `\Microsoft\Office\OfficeTelemetryAgentFallBack` | 3 | deshabilitada (3: debloat-windows-10, optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Office\OfficeTelemetryAgentLogOn` | 3 | deshabilitada (3: debloat-windows-10, optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Application Experience\AitAgent` | 3 | deshabilitada (3: optimizer, privacy-sexy, revi-playbook); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Feedback\Siuf\DmClient` | 3 | deshabilitada (3: debloat-windows-10, optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) |
-| `\Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem` | 3 | deshabilitada (3: atlas, optimizer, revi-playbook); habilitada (2: atlas, optimizer) |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Cleanup` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Windows Defender\Windows Defender Verification` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Office\OfficeTelemetryAgentFallBack2016` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Office\OfficeTelemetryAgentLogOn2016` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\AppID\SmartScreenSpecific` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Application Experience\MareBackup` | 2 | deshabilitada (2: privacy-sexy, sophia) |
-| `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser Exp` | 2 | deshabilitada (2: sophia, win11debloat) |
-| `\Microsoft\Windows\CloudExperienceHost\CreateObjectTask` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\BthSQM` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\Uploader` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Device Information\Device` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Device Information\Device User` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticResolver` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\ExploitGuard\ExploitGuard MDM policy Refresh` | 2 | deshabilitada (1: privacy-sexy); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) |
-| `\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) |
-| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) |
-| `\Microsoft\Windows\WindowsUpdate\Automatic App Update` | 2 | deshabilitada (2: optimizer, privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\Scheduled Start` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) |
-| `\Microsoft\XblGameSave\XblGameSaveTask` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) |
-| `\Microsoft\XblGameSave\XblGameSaveTaskLogon` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) |
-| `\Mozilla\Firefox Default Browser Agent 308046B0AF4A39CB` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\Mozilla\Firefox Default Browser Agent D2CEEC440E2074BD` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\NvTmRep_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `\NvTmRepOnLogon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) |
-| `OneDrive*` | 2 | eliminada (2: debloat-windows-10, xd-antispy) |
-| `*OneDrive*` | 1 | eliminada (1: sophia) |
-| `\Adobe Acrobat Update Task` | 1 | deshabilitada (1: privacy-sexy) |
-| `\DropboxUpdateTaskMachineCore` | 1 | deshabilitada (1: privacy-sexy) |
-| `\DropboxUpdateTaskMachineUA` | 1 | deshabilitada (1: privacy-sexy) |
-| `\GoogleUpdateTaskMachineCore` | 1 | deshabilitada (1: privacy-sexy) |
-| `\GoogleUpdateTaskMachineCore{*}` | 1 | deshabilitada (1: privacy-sexy) |
-| `\GoogleUpdateTaskMachineUA` | 1 | deshabilitada (1: privacy-sexy) |
-| `\GoogleUpdateTaskMachineUA{*}` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Office\*` | 1 | deshabilitada (1: revi-playbook) |
-| `\Microsoft\Office\Office 15 Subscription Heartbeat` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319` | 1 | deshabilitada (1: debloat-windows-10) |
-| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 64` | 1 | deshabilitada (1: debloat-windows-10) |
-| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 64 Critical` | 1 | deshabilitada (1: debloat-windows-10) |
-| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 Critical` | 1 | deshabilitada (1: debloat-windows-10) |
-| `\Microsoft\Windows\Application Experience\SdbinstMergeDbTask` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\AppxDeploymentClient\UCPD velocity` | 1 | deshabilitada (1: revi-playbook) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\Server\ServerCeipAssistant` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\Server\ServerRoleCollector` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\Customer Experience Improvement Program\Server\ServerRoleUsageCollector` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\DiskCleanup\SilentCleanup` | 1 | habilitada (1: atlas) |
-| `\Microsoft\Windows\DiskFootprint\Diagnostics` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\ErrorDetails\EnableErrorDetailsUpdate` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\FileHistory\File History (maintenance mode)` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Flighting\FeatureConfig\UsageDataReporting` | 1 | deshabilitada (1: atlas) |
-| `\Microsoft\Windows\HelloFace\FODCleanupTask` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\InstallService\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) |
-| `\Microsoft\Windows\InstallService\RestoreDevice` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\InstallService\ScanForUpdates` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\InstallService\ScanForUpdatesAsUser` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\InstallService\SmartRetry` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\InstallService\WakeUpAndContinueUpdates` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\InstallService\WakeUpAndScanForUpdates` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\Maintenance\WinSAT` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\MemoryDiagnostic\ProcessMemoryDiagnosticEvents` | 1 | deshabilitada (1: revi-playbook) |
-| `\Microsoft\Windows\MemoryDiagnostic\RunFullMemoryDiagnostic` | 1 | deshabilitada (1: revi-playbook) |
-| `\Microsoft\Windows\Mobile Broadband Accounts\MNO Metadata Parser` | 1 | deshabilitada (1: debloat-windows-10) |
-| `\Microsoft\Windows\NetTrace\GatherNetworkInfo` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\PI\Sqm-Tasks` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Shell\FamilySafetyMonitor` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Shell\FamilySafetyRefresh` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Shell\FamilySafetyUpload` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) |
-| `\Microsoft\Windows\Time Synchronization\ForceSynchronizeTime` | 1 | deshabilitada (1: optimizer) |
-| `\Microsoft\Windows\Time Synchronization\SynchronizeTime` | 1 | deshabilitada (1: optimizer) |
-| `\Microsoft\Windows\UpdateAssistant\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) |
-| `\Microsoft\Windows\UpdateOrchestrator\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) |
-| `\Microsoft\Windows\UpdateOrchestrator\AC Power Download` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\AC Power Install` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Backup Scan` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Battery Saver Deferred Install` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Driver Install` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Maintenance Install` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\MusUx_LogonUpdateResults` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\MusUx_UpdateInterval` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Policy Install` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Reboot` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Reboot_AC` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Reboot_Battery` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Refresh Settings` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Report policies` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Resume On Boot` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Retry Scan` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Wake To Work` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Schedule Work` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_OobeAppReady` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Universal Orchestrator Idle Start` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\Universal Orchestrator Start` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistant` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistantAllUsersRun` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistantCalendarRun` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistantWakeupRun` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\UpdateModelTask` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\USO_Broker_Display` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker_Display` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker_ReadyToReboot` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\UpdateOrchestrator\UUS Failover Task` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WaaSMedic\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) |
-| `\Microsoft\Windows\WaaSMedic\PerformRemediation` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) |
-| `\Microsoft\Windows\WindowsUpdate\AUScheduledInstall` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\AUSessionConnect` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\RUXIM\PLUGScheduler` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\Scheduled Start With Network` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\sih` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\sihboot` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\Windows\WindowsUpdate\sihpostreboot` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Microsoft\WindowsUpdate\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) |
-| `\MicrosoftEdgeUpdateTaskMachineCore{*}` | 1 | deshabilitada (1: privacy-sexy) |
-| `\MicrosoftEdgeUpdateTaskMachineUA{*}` | 1 | deshabilitada (1: privacy-sexy) |
-| `\OneDrive Per-Machine Standalone Update` | 1 | deshabilitada (1: privacy-sexy) |
-| `\OneDrive Reporting Task-*` | 1 | deshabilitada (1: privacy-sexy) |
-| `\OneDrive Standalone Update Task-*` | 1 | deshabilitada (1: privacy-sexy) |
-| `\Sophia\SoftwareDistribution` | 1 | eliminada (1: sophia) |
-| `\Sophia\Temp` | 1 | eliminada (1: sophia) |
-| `\Sophia\Windows Cleanup` | 1 | eliminada (1: sophia) |
-| `MapsToastTask` | 1 | deshabilitada (1: sophia) |
-| `MapsUpdateTask` | 1 | deshabilitada (1: sophia) |
-| `OneDrive Standalone Update Task` | 1 | eliminada (1: optimizer) |
-| `OneDrive Standalone Update Task v2` | 1 | eliminada (1: optimizer) |
-| `OneDrive* Update*` | 1 | habilitada (1: sophia) |
-| `RegIdleBackup` | 1 | habilitada (1: sophia) |
+| Nombre | Fuentes | Estado que ponen | Decisión |
+|---|--:|---|---|
+| `\Microsoft\Windows\Customer Experience Improvement Program\Consolidator` | 8 | deshabilitada (8: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat, windows10debloater); habilitada (2: optimizer, windows10debloater) | **En el catálogo** |
+| `\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip` | 8 | deshabilitada (8: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat, windows10debloater); habilitada (2: optimizer, windows10debloater) | **En el catálogo** |
+| `\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector` | 7 | deshabilitada (7: atlas, debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat); habilitada (1: optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser` | 6 | deshabilitada (6: debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia, win11debloat); habilitada (1: optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Autochk\Proxy` | 6 | deshabilitada (6: atlas, debloat-windows-10, optimizer, privacy-sexy, sophia, win11debloat); habilitada (1: optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Application Experience\StartupAppTask` | 5 | deshabilitada (5: debloat-windows-10, optimizer, privacy-sexy, sophia, win11debloat); habilitada (1: optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Windows Error Reporting\QueueReporting` | 5 | deshabilitada (5: debloat-windows-10, optimizer, privacy-sexy, revi-playbook, sophia); habilitada (2: optimizer, sophia) | **En el catálogo** |
+| `\Microsoft\Windows\Application Experience\PcaPatchDbTask` | 4 | deshabilitada (4: atlas, debloat-windows-10, optimizer, privacy-sexy); habilitada (1: optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Application Experience\ProgramDataUpdater` | 4 | deshabilitada (4: debloat-windows-10, optimizer, privacy-sexy, win11debloat); habilitada (1: optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask` | 4 | deshabilitada (4: debloat-windows-10, optimizer, privacy-sexy, revi-playbook); habilitada (1: optimizer) | No existe en Windows 11. No está en Windows 11. |
+| `\Microsoft\Office\OfficeTelemetryAgentFallBack` | 3 | deshabilitada (3: debloat-windows-10, optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\Microsoft\Office\OfficeTelemetryAgentLogOn` | 3 | deshabilitada (3: debloat-windows-10, optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\Microsoft\Windows\Application Experience\AitAgent` | 3 | deshabilitada (3: optimizer, privacy-sexy, revi-playbook); habilitada (1: optimizer) | No existe en Windows 11. No está en Windows 11. |
+| `\Microsoft\Windows\Feedback\Siuf\DmClient` | 3 | deshabilitada (3: debloat-windows-10, optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | **En el catálogo** |
+| `\Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem` | 3 | deshabilitada (3: atlas, optimizer, revi-playbook); habilitada (2: atlas, optimizer) | **En el catálogo** |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Cleanup` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\Windows Defender\Windows Defender Verification` | 3 | deshabilitada (2: debloat-windows-10, privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Office\OfficeTelemetryAgentFallBack2016` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\Microsoft\Office\OfficeTelemetryAgentLogOn2016` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\Microsoft\Windows\AppID\SmartScreenSpecific` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\Application Experience\MareBackup` | 2 | deshabilitada (2: privacy-sexy, sophia) | Rompe algo que se usa, sin una mejora medible. Junta la lista de programas que usa la copia de seguridad de Windows. |
+| `\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser Exp` | 2 | deshabilitada (2: sophia, win11debloat) | **En el catálogo** |
+| `\Microsoft\Windows\CloudExperienceHost\CreateObjectTask` | 2 | deshabilitada (2: debloat-windows-10, optimizer); habilitada (1: optimizer) | No se sabe qué hace. No consta qué deja de andar. |
+| `\Microsoft\Windows\Customer Experience Improvement Program\BthSQM` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | No existe en Windows 11. No está en Windows 11. |
+| `\Microsoft\Windows\Customer Experience Improvement Program\Uploader` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | No existe en Windows 11. No está en Windows 11. |
+| `\Microsoft\Windows\Device Information\Device` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Duda sobre la seguridad (P-31). Censo del equipo: puede servir para decidir qué actualizaciones le tocan. |
+| `\Microsoft\Windows\Device Information\Device User` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Duda sobre la seguridad (P-31). Censo del equipo: puede servir para decidir qué actualizaciones le tocan. |
+| `\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticResolver` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Duda sobre la seguridad (P-31). Es la que avisa cuando un disco está por fallar. |
+| `\Microsoft\Windows\ExploitGuard\ExploitGuard MDM policy Refresh` | 2 | deshabilitada (1: privacy-sexy); habilitada (1: optimizer) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | **En el catálogo** |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\WindowsUpdate\Automatic App Update` | 2 | deshabilitada (2: optimizer, privacy-sexy) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\Windows\WindowsUpdate\Scheduled Start` | 2 | deshabilitada (2: privacy-sexy, revi-playbook) | Debilita la seguridad (P-31). Antivirus, SmartScreen y actualizaciones de Windows. |
+| `\Microsoft\XblGameSave\XblGameSaveTask` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | Rompe algo que se usa, sin una mejora medible. Partidas guardadas de Xbox. |
+| `\Microsoft\XblGameSave\XblGameSaveTaskLogon` | 2 | deshabilitada (2: optimizer, windows10debloater); habilitada (2: optimizer, windows10debloater) | Rompe algo que se usa, sin una mejora medible. Partidas guardadas de Xbox. |
+| `\Mozilla\Firefox Default Browser Agent 308046B0AF4A39CB` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\Mozilla\Firefox Default Browser Agent D2CEEC440E2074BD` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\NvTmRep_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `\NvTmRepOnLogon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}` | 2 | deshabilitada (2: optimizer, privacy-sexy); habilitada (1: optimizer) | Es de otro programa, no de Windows. De Office, NVIDIA y Firefox. |
+| `OneDrive*` | 2 | eliminada (2: debloat-windows-10, xd-antispy) | No se puede expresar como una opción. Eliminar no se ofrece (ADR 0019), y es de OneDrive. |
+| `*OneDrive*` | 1 | eliminada (1: sophia) | Una sola fuente |
+| `\Adobe Acrobat Update Task` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\DropboxUpdateTaskMachineCore` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\DropboxUpdateTaskMachineUA` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\GoogleUpdateTaskMachineCore` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\GoogleUpdateTaskMachineCore{*}` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\GoogleUpdateTaskMachineUA` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\GoogleUpdateTaskMachineUA{*}` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Office\*` | 1 | deshabilitada (1: revi-playbook) | Una sola fuente |
+| `\Microsoft\Office\Office 15 Subscription Heartbeat` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319` | 1 | deshabilitada (1: debloat-windows-10) | Una sola fuente |
+| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 64` | 1 | deshabilitada (1: debloat-windows-10) | Una sola fuente |
+| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 64 Critical` | 1 | deshabilitada (1: debloat-windows-10) | Una sola fuente |
+| `\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 Critical` | 1 | deshabilitada (1: debloat-windows-10) | Una sola fuente |
+| `\Microsoft\Windows\Application Experience\SdbinstMergeDbTask` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\AppxDeploymentClient\UCPD velocity` | 1 | deshabilitada (1: revi-playbook) | Una sola fuente |
+| `\Microsoft\Windows\Customer Experience Improvement Program\Server\ServerCeipAssistant` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\Customer Experience Improvement Program\Server\ServerRoleCollector` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\Customer Experience Improvement Program\Server\ServerRoleUsageCollector` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\DiskCleanup\SilentCleanup` | 1 | habilitada (1: atlas) | Una sola fuente |
+| `\Microsoft\Windows\DiskFootprint\Diagnostics` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\ErrorDetails\EnableErrorDetailsUpdate` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\FileHistory\File History (maintenance mode)` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\Flighting\FeatureConfig\UsageDataReporting` | 1 | deshabilitada (1: atlas) | Una sola fuente |
+| `\Microsoft\Windows\HelloFace\FODCleanupTask` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\RestoreDevice` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\ScanForUpdates` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\ScanForUpdatesAsUser` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\SmartRetry` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\WakeUpAndContinueUpdates` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\InstallService\WakeUpAndScanForUpdates` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\Maintenance\WinSAT` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\MemoryDiagnostic\ProcessMemoryDiagnosticEvents` | 1 | deshabilitada (1: revi-playbook) | Una sola fuente |
+| `\Microsoft\Windows\MemoryDiagnostic\RunFullMemoryDiagnostic` | 1 | deshabilitada (1: revi-playbook) | Una sola fuente |
+| `\Microsoft\Windows\Mobile Broadband Accounts\MNO Metadata Parser` | 1 | deshabilitada (1: debloat-windows-10) | Una sola fuente |
+| `\Microsoft\Windows\NetTrace\GatherNetworkInfo` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\PI\Sqm-Tasks` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\Shell\FamilySafetyMonitor` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\Shell\FamilySafetyRefresh` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\Shell\FamilySafetyUpload` | 1 | deshabilitada (1: optimizer); habilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\Time Synchronization\ForceSynchronizeTime` | 1 | deshabilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\Time Synchronization\SynchronizeTime` | 1 | deshabilitada (1: optimizer) | Una sola fuente |
+| `\Microsoft\Windows\UpdateAssistant\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\AC Power Download` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\AC Power Install` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Backup Scan` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Battery Saver Deferred Install` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Driver Install` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Maintenance Install` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\MusUx_LogonUpdateResults` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\MusUx_UpdateInterval` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Policy Install` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Reboot` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Reboot_AC` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Reboot_Battery` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Refresh Settings` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Report policies` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Resume On Boot` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Retry Scan` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Wake To Work` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Schedule Work` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_OobeAppReady` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Universal Orchestrator Idle Start` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\Universal Orchestrator Start` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistant` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistantAllUsersRun` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistantCalendarRun` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\UpdateAssistantWakeupRun` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\UpdateModelTask` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\USO_Broker_Display` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker_Display` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker_ReadyToReboot` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\UpdateOrchestrator\UUS Failover Task` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WaaSMedic\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) | Una sola fuente |
+| `\Microsoft\Windows\WaaSMedic\PerformRemediation` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\AUScheduledInstall` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\AUSessionConnect` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\RUXIM\PLUGScheduler` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\Scheduled Start With Network` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\sih` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\sihboot` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\Windows\WindowsUpdate\sihpostreboot` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Microsoft\WindowsUpdate\*` | 1 | deshabilitada (1: winutil); habilitada (1: winutil) | Una sola fuente |
+| `\MicrosoftEdgeUpdateTaskMachineCore{*}` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\MicrosoftEdgeUpdateTaskMachineUA{*}` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\OneDrive Per-Machine Standalone Update` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\OneDrive Reporting Task-*` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\OneDrive Standalone Update Task-*` | 1 | deshabilitada (1: privacy-sexy) | Una sola fuente |
+| `\Sophia\SoftwareDistribution` | 1 | eliminada (1: sophia) | Una sola fuente |
+| `\Sophia\Temp` | 1 | eliminada (1: sophia) | Una sola fuente |
+| `\Sophia\Windows Cleanup` | 1 | eliminada (1: sophia) | Una sola fuente |
+| `MapsToastTask` | 1 | deshabilitada (1: sophia) | Una sola fuente |
+| `MapsUpdateTask` | 1 | deshabilitada (1: sophia) | Una sola fuente |
+| `OneDrive Standalone Update Task` | 1 | eliminada (1: optimizer) | Una sola fuente |
+| `OneDrive Standalone Update Task v2` | 1 | eliminada (1: optimizer) | Una sola fuente |
+| `OneDrive* Update*` | 1 | habilitada (1: sophia) | Una sola fuente |
+| `RegIdleBackup` | 1 | habilitada (1: sophia) | Una sola fuente |

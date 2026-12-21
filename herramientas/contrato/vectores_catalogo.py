@@ -5,7 +5,8 @@
 
 Lo esperado sale de la tabla de casos de este archivo y NO de la implementación de referencia: si se
 calculara con ella, los vectores no probarían nada. correr.py los comprueba después contra la referencia.
-Cubre las acciones de valor (establecer_valor); con otra acción en el catálogo, falla: hay que ampliarlo.
+Cubre las acciones de valor (establecer_valor), el inicio de un servicio y deshabilitar una tarea; con otra acción en
+el catálogo, falla: hay que ampliarlo.
 """
 import os
 import sys
@@ -15,7 +16,7 @@ if __package__ in (None, ''):
 from contrato import canonico, crudo  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LOTE = os.path.join(RAIZ, 'catalogo', 'atomos', 'registro.json')
+LOTES = [os.path.join(RAIZ, 'catalogo', 'atomos', f'{t}.json') for t in ('registro', 'servicio', 'tarea_programada')]
 AGRUPACION = os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json')
 DESTINO = os.path.join(RAIZ, 'pruebas', 'vectores', 'catalogo')
 
@@ -23,7 +24,8 @@ SID = 'S-1-5-21-1111111111-2222222222-3333333333-1001'
 OTRO_SID = 'S-1-5-21-1111111111-2222222222-3333333333-500'  # la cuenta con la que se elevó
 FAMILIAS = ['Home', 'Pro', 'Education', 'Enterprise', 'LTSC', 'IoT', 'Server', 'S', 'SE']
 ENTORNO = {'arquitectura': 'x64', 'build': 26100, 'ubr': 1, 'familia': 'Pro', 'proceso': OTRO_SID, 'usuario_destino': SID,
-           'motor_acciones': {'registro': ['crear_clave', 'eliminar_valor', 'establecer_valor']}}
+           'motor_acciones': {'registro': ['crear_clave', 'eliminar_valor', 'establecer_valor'], 'servicio': ['establecer_inicio'],
+                              'tarea_programada': ['deshabilitar', 'habilitar']}}
 
 
 def documento(tema, adr, atomos, casos, **mas):
@@ -36,7 +38,7 @@ def clave(a, sid=SID):
 
 
 def de_sistema(a):
-    return a['objetivo']['colmena'] == 'HKLM'
+    return a['objetivo'].get('colmena', 'HKLM') == 'HKLM'
 
 
 def irreversible(a):
@@ -71,6 +73,52 @@ def otro_tipo(a):
 
 def previo_con(v):
     return {'clave_existia': True, 'valor_existia': True, 'crudo': crudo.codificar(v['tipo_dato'], v['valor']), **v}
+
+
+def es_registro(a):
+    return a['tipo'] == 'registro'
+
+
+def equipo(a, cambiado, corre=False):
+    """El servicio o la tarea de este átomo, como lo deja (cambiado) o como suele venir."""
+    if a['tipo'] == 'tarea_programada':
+        return {'tareas': {a['objetivo']['carpeta'] + a['objetivo']['nombre']: {'habilitada': not cambiado}}}
+    return servicio(a, a['valor'] if cambiado else 'automatico', corre=corre)
+
+
+def servicio(a, inicio, retrasado=False, corre=False):
+    clase = {'clase': 'plantilla'} if a['objetivo']['por_usuario'] else {}
+    return {'servicios': {a['objetivo']['nombre']: {'inicio': inicio, 'retrasado': retrasado, 'en_ejecucion': corre, **clase}}}
+
+
+def deteccion_equipo(atomos):
+    casos = []
+    for i, a in atomos.items():
+        filas = [('aplicado', equipo(a, True), 'aplicado'), ('sin-aplicar', equipo(a, False), 'no_aplicado'), ('no-existe', {}, 'no_aplicable')]
+        if a['tipo'] == 'servicio':
+            filas += [(f'inicio-{x}', servicio(a, x), 'aplicado' if x == a['valor'] else 'no_aplicado') for x in ('manual', 'deshabilitado')]
+            filas += [('inicio-diferido', servicio(a, 'automatico', True), 'no_aplicado'), ('aplicado-y-en-ejecucion', equipo(a, True, True), 'aplicado')]
+        casos += [{'caso': f'{i}-{n}', 'atomo': i, 'equipo': e, 'espera': r} for n, e, r in filas]
+    return documento('deteccion', '0019', atomos, casos)
+
+
+def previo_equipo(a, inicio='automatico', corre=False):
+    return {'existia': True, **({'habilitada': True} if a['tipo'] == 'tarea_programada' else {'inicio': inicio, 'en_ejecucion': corre})}
+
+
+def ida_y_vuelta_equipo(atomos):
+    casos = []
+    for i, a in atomos.items():
+        filas = [('de-fabrica', equipo(a, False), equipo(a, True), previo_equipo(a))]
+        if a['tipo'] == 'servicio':
+            filas += [('en-ejecucion', equipo(a, False, True), equipo(a, True, True), previo_equipo(a, corre=True)),
+                      ('diferido', servicio(a, 'automatico', True), servicio(a, a['valor'], True), previo_equipo(a, 'automatico_retrasado'))]
+        casos += [{'caso': f'{i}-{n}', 'atomo': i, 'equipo': antes, 'espera': {'resultado': 'aplicado', 'estado_previo': p, 'equipo_aplicado': despues,
+                   'reversion': {'resultado': 'revertido'}}} for n, antes, despues, p in filas]
+        hecho = {'existia': True, 'habilitada': False} if a['tipo'] == 'tarea_programada' else previo_equipo(a, a['valor'])
+        casos.append({'caso': f'{i}-ya-aplicado', 'atomo': i, 'equipo': equipo(a, True), 'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': hecho}})
+        casos.append({'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}})
+    return documento('ida_y_vuelta', '0019', atomos, casos)
 
 
 def deteccion(atomos):
@@ -117,13 +165,20 @@ def sesion(atomos):
         if not irreversible(atomos[i]) and not set(atomos[i]['relaciones']['conflictos']) & set(aplica):
             aplica.append(i)
     puesto, cambiado = {}, {}
+    antes, despues = {'servicios': {}, 'tareas': {}}, {'servicios': {}, 'tareas': {}}
     for i in aplica:
         a = atomos[i]
+        if not es_registro(a):
+            for donde, ya in ((antes, False), (despues, True)):
+                for k, v in equipo(a, ya).items():
+                    donde[k].update(v)
+            continue
         puesto.setdefault(clave(a), {})[a['objetivo']['nombre']] = del_atomo(a)
         cambiado.setdefault(clave(a), {})[a['objetivo']['nombre']] = otro_dato(a)
     nada = {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False}
-    casos = [{'caso': c, 'aplica': aplica, 'usuario_destino': SID, 'registro': registro,
-              'espera': {'estado': 'completo', 'entradas': [{'resultado': 'aplicado', 'estado_previo': previo(atomos[i])} for i in aplica],
+    casos = [{'caso': c, 'aplica': aplica, 'usuario_destino': SID, 'registro': registro, 'equipo': antes,
+              'espera': {'estado': 'completo', 'equipo_aplicado': despues,
+                         'entradas': [{'resultado': 'aplicado', 'estado_previo': (previo if es_registro(atomos[i]) else previo_equipo)(atomos[i])} for i in aplica],
                          'intentos': [{'resultado': 'revertido'}] * len(aplica), 'registro_aplicado': puesto}}
              for c, registro, previo in [('todo-el-catalogo-sobre-otros-valores', cambiado, lambda a: previo_con(otro_dato(a))),
                                          ('todo-el-catalogo-sobre-un-perfil-vacio', {f'HKU\\{SID}': {}, 'HKLM': {}}, lambda a: nada)]]
@@ -174,7 +229,8 @@ def filtro(atomos):
               caso('elevado-con-la-misma-cuenta', lambda a: None, proceso=SID),
               caso('sin-usuario-destino', lambda a: None if de_sistema(a) else 'USUARIO_DESTINO', usuario_destino=None),
               caso('sin-usuario-destino-y-build-viejo', lambda a: por_build(19045, 6000)(a) or (None if de_sistema(a) else 'USUARIO_DESTINO'), usuario_destino=None, build=19045, ubr=6000),
-              caso('motor-sin-establecer-valor', lambda a: 'MOTOR', motor_acciones={'registro': ['crear_clave', 'eliminar_valor']})]
+              caso('motor-sin-establecer-valor', lambda a: 'MOTOR', motor_acciones={'registro': ['crear_clave', 'eliminar_valor']}),
+              caso('motor-de-la-0.1', lambda a: None if es_registro(a) else 'MOTOR', motor_acciones={'registro': ENTORNO['motor_acciones']['registro']})]
     return documento('filtro', '0006', atomos, casos)
 
 
@@ -231,12 +287,15 @@ def plan(atomos):
 def generar():
     """{nombre de archivo: texto}"""
     atomos = {}
-    for a in canonico.leer(LOTE)[0]['atomos']:
-        if a['accion'] != 'establecer_valor':
+    for a in [a for lote in LOTES for a in canonico.leer(lote)[0]['atomos']]:
+        if a['accion'] not in ('establecer_valor', 'establecer_inicio', 'deshabilitar') or a.get('valor') == 'automatico':
             raise SystemExit(f'{a["id"]}: no hay casos para {a["accion"]}')
         atomos[a['id']] = {k: v for k, v in a.items() if k != 'procedencia'}
-    temas = {'deteccion': deteccion, 'ida-y-vuelta': ida_y_vuelta, 'sesion': sesion, 'filtro': filtro, 'plan': plan}
-    return {n + '.json': canonico.archivo(f(atomos)) for n, f in temas.items()}
+    registro = {i: a for i, a in atomos.items() if es_registro(a)}
+    resto = {i: a for i, a in atomos.items() if i not in registro}
+    temas = {'deteccion': (deteccion, registro), 'ida-y-vuelta': (ida_y_vuelta, registro), 'deteccion-servicios-y-tareas': (deteccion_equipo, resto),
+             'ida-y-vuelta-servicios-y-tareas': (ida_y_vuelta_equipo, resto), 'sesion': (sesion, atomos), 'filtro': (filtro, atomos), 'plan': (plan, atomos)}
+    return {n + '.json': canonico.archivo(f(x)) for n, (f, x) in temas.items()}
 
 
 def desactualizados():
