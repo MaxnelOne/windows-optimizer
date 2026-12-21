@@ -24,16 +24,15 @@ function New-Entradas($Sistema, $Atomos) {
             estrategia = $a.reversion.estrategia; momento_utc = (Get-Momento $Sistema); resultado = 'pendiente' }
         foreach ($k in 'valor', 'tipo_dato') { if ($a.ContainsKey($k)) { $e[$k] = $a[$k] } }
         $hechas[$a.id] = $e
-        if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion) { Set-Omitida $e 'NO_SOPORTADO_EN_MOTOR'; $e; continue }
-        if ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid) { Set-Omitida $e 'USUARIO_DESTINO_DESCONOCIDO'; $e; continue }
-        $e.objetivo_resuelto = Resolve-Objetivo $a $sid
+        if (-not (Test-Soportado $a)) { Set-Omitida $e 'NO_SOPORTADO_EN_MOTOR'; $e; continue }
+        if (Test-SinUsuario $a $sid) { Set-Omitida $e 'USUARIO_DESTINO_DESCONOCIDO'; $e; continue }
+        $e.objetivo_resuelto = Get-ObjetivoResuelto $a $sid
         # La dependencia gana a cualquier otro motivo
         if (Test-DependenciaCortada $a $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA'; $e; continue }
-        if (Test-SinColmena $Sistema.Registro $e.objetivo_resuelto) { Set-Omitida $e 'COLMENA_NO_CARGADA'; $e; continue }
-        $p = Get-Captura $Sistema.Registro $a.accion $e.objetivo_resuelto
-        if ($null -eq $p) { Set-Omitida $e 'CAPTURA_IMPOSIBLE'; $e; continue }
-        $e.estado_previo = $p
-        if (Test-Cumple $a.accion $a $p) { $e.resultado = 'ya_estaba_aplicado' }
+        $p = Get-Lectura $Sistema $a $e.objetivo_resuelto
+        if ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
+        $e.estado_previo = $p.captura
+        if ($p.deteccion -ceq 'aplicado') { $e.resultado = 'ya_estaba_aplicado' }
         $e
     }
 }
@@ -91,7 +90,7 @@ function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}
         if ($e.resultado -ceq 'pendiente') {
             if (Test-DependenciaCortada $atomos[$i] $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA' }
             else {
-                $h = Invoke-Cambio $Sistema.Registro $e $creadas $Sistema.Afuera; $dudoso = $h.sin_confirmar
+                $h = & $script:Tipos[$e.tipo].Cambiar $Sistema $e $creadas; $dudoso = $h.sin_confirmar
                 if ($h.resultado -ceq 'omitido') { Set-Omitida $e $h.error.codigo }
                 else { $e['resultado'] = $h.resultado; if ($h.error) { $e['error'] = $h.error } }
             }
@@ -127,14 +126,14 @@ function Test-Revertible($Entrada) {
     -not ($i -and $i.resultado -ceq 'revertido')
 }
 # Un intento sobre una entrada que pudo escribir otro motor. $null si la entrada no se revierte
-function Invoke-ReversionEntrada($Esquemas, $Registro, $Acciones, $Entrada, [bool]$Confirma, $Afuera) {
-    if (@($Acciones[$Entrada.tipo]) -cnotcontains $Entrada.accion -or $Esquemas.Validar('respaldo.schema.json#/$defs/entrada', $Entrada).Length) {
+function Invoke-ReversionEntrada($Sistema, $Acciones, $Entrada, [bool]$Confirma) {
+    if (@($Acciones[$Entrada.tipo]) -cnotcontains $Entrada.accion -or $Sistema.Esquemas.Validar('respaldo.schema.json#/$defs/entrada', $Entrada).Length) {
         return @{ resultado = 'omitido'; error = @{ codigo = 'NO_SOPORTADO_EN_MOTOR' } }
     }
     if (-not (Test-Revertible $Entrada)) { return $null }
-    Invoke-Reposicion $Registro $Entrada $Confirma $Afuera
+    & $script:Tipos[$Entrada.tipo].Reponer $Sistema $Entrada $Confirma
 }
-# Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron. Si un
+# Solo registro: es el único tipo que deja claves_restantes. Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron. Si un
 # borrado no llegó a Windows la lista queda como estaba, y se anota en Salida.sin_confirmar
 function Update-Restantes($Sistema, $Respaldos, $Menos, $Salida) {
     foreach ($r in $Respaldos) {
@@ -209,7 +208,7 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
     for ($n = 0; $n -lt $orden.Count; $n++) {
         $e = $orden[$n].entrada; $r = $orden[$n].respaldo
         & $AlAvanzar 'entrada' @{ posicion = $n; entrada = $e; total = $orden.Count }
-        $i = Invoke-ReversionEntrada $Sistema.Esquemas $Sistema.Registro $script:AccionesMotor $e $Confirma $Sistema.Afuera
+        $i = Invoke-ReversionEntrada $Sistema $script:AccionesMotor $e $Confirma
         if ($i.sin_confirmar) { $salida.sin_confirmar = $i.sin_confirmar; $i.Remove('sin_confirmar') }
         $i.momento_utc = Get-Momento $Sistema; $i.motor = $Sistema.Motor; $i.proceso = @{ sid = $Sistema.ProcesoSid }
         $e['reversiones'] = [object[]](@($e.reversiones | Where-Object { $_ }) + @([OptimizerRebuild.Json]::Copiar($i)))

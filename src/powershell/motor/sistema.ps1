@@ -63,22 +63,16 @@ function New-Sistema($Catalogo, [string]$UsuarioDestinoSid) {
 # La simulación: el registro de verdad se lee una vez y todo lo demás pasa en memoria. No hay forma de que
 # escriba, porque después de esta copia nada del programa tiene el registro ni el disco de Windows.
 function ConvertTo-Simulado($Sistema, $Atomos) {
-    $real = $Sistema.Registro; $mem = New-Object OptimizerRebuild.RegistroSimulado
     $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
-    foreach ($a in $Atomos) {
-        if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
-        $o = Resolve-Objetivo $a $sid; $base = Get-RaizRegistro $o; $ruta = $base + '\' + $o.ruta
-        if (Test-SinColmena $real $o) { continue }
-        $mem.Sembrar($base)
-        $c = Get-Captura $real $a.accion $o
-        if ($null -eq $c) { $mem.Fallar($ruta, 'ilegible'); continue }
-        if ($c.clave_existia) { $mem.Sembrar($ruta) } elseif ($c.ancestro_existente) { $mem.Sembrar($base + '\' + $c.ancestro_existente) }
-        if ($c.valor_existia) { $mem.SembrarValor($ruta, $o.nombre, $c.crudo.tipo, $c.crudo.datos) }
-    }
-    $disco = New-Object OptimizerRebuild.DiscoSimulado
+    $mem = New-Object OptimizerRebuild.RegistroSimulado; $disco = New-Object OptimizerRebuild.DiscoSimulado
     $disco.SembrarCarpeta([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($Sistema.Raiz)), $null)
-    $s = $Sistema.Clone(); $s.Registro = $mem; $s.Disco = $disco; $s.Simulado = $true
-    $s.Afuera = New-LecturaDe $mem; $s.Dudoso = Get-LecturaInicial $Sistema $Atomos
+    $s = $Sistema.Clone(); $s.Registro = $mem; $s.Disco = $disco; $s.Simulado = $true; $s.Afuera = New-LecturaDe $mem
+    foreach ($a in $Atomos) {
+        if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
+        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $Sistema $a $o
+        if (-not $l.codigo -or $l.codigo -ceq 'CAPTURA_IMPOSIBLE') { & $script:Tipos[$a.tipo].Sembrar $s $o $l.captura }
+    }
+    $s.Dudoso = Get-LecturaInicial $Sistema $Atomos
     $s
 }
 

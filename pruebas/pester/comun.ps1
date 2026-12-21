@@ -115,7 +115,7 @@ function Test-VectorCodificacion($c, $at, $doc) {
     $o, $c.espera
 }
 function Test-VectorDeteccion($c, $at, $doc) {
-    $a = $at[$c.atomo]; (Get-Deteccion (New-RegistroSimulado $c.registro $c.fallas) $a (Resolve-Objetivo $a $c.usuario_destino)), $c.espera
+    $a = $at[$c.atomo]; (Get-Lectura @{ Registro = New-RegistroSimulado $c.registro $c.fallas } $a (Resolve-Objetivo $a $c.usuario_destino)).deteccion, $c.espera
 }
 function Test-VectorIdaYVuelta($c, $at, $doc) {
     $reg = New-RegistroSimulado $c.registro $c.fallas; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
@@ -188,7 +188,7 @@ function Test-VectorEspacio($c, $at, $doc) {
 }
 function Test-VectorReversionEntrada($c, $at, $doc) {
     $reg = New-RegistroSimulado $c.registro $c.fallas
-    $r = Invoke-ReversionEntrada $Esquemas $reg $c.motor_acciones $c.entrada ([bool]$c.confirma) (New-LecturaDe $reg)
+    $r = Invoke-ReversionEntrada @{ Esquemas = $Esquemas; Registro = $reg; Afuera = (New-LecturaDe $reg) } $c.motor_acciones $c.entrada ([bool]$c.confirma)
     if ($r -and $r.error) { $r.error = Get-SinDetalle $r.error }
     @($r, $reg.Volcado()), @($c.espera, (Get-Volcado $(if ($c.ContainsKey('registro_final')) { $c.registro_final } else { $c.registro })))
 }

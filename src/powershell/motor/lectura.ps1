@@ -141,13 +141,13 @@ function Compare-Vista($Sistema, $Atomos) {
     $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
     $r = @{ difieren = @(); sin_comparar = @(); duda = $null }
     foreach ($a in $Atomos) {
-        if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
-        $o = Resolve-Objetivo $a $sid; if (Test-SinColmena $Sistema.Registro $o) { continue }
+        if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
+        $o = Get-ObjetivoResuelto $a $sid
         # Dos veces: algo pudo cambiar el valor justo entre una lectura y la otra
         for ($n = 0; $n -lt 2; $n++) {
-            $mal = $null; $c = Get-Captura $Sistema.Registro $a.accion $o
-            if ($null -eq $c) { break }
-            $mal = Test-Afuera $Sistema.Afuera $o $c; if (-not $mal) { break }
+            $mal = $null; $c = Get-Lectura $Sistema $a $o
+            if ($c.codigo) { break }
+            $mal = & $script:Tipos[$a.tipo].Afuera $Sistema $o $c.captura; if (-not $mal) { break }
         }
         if (-not $mal) { continue }
         if ($mal.como -ceq 'difiere') { $r.difieren += $a.id } else { $r.sin_comparar += $a.id }

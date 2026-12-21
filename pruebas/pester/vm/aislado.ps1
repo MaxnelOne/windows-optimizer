@@ -19,7 +19,7 @@ if ($Que) {
         if ($Que -ceq 'aplicar') { $r = Invoke-Aplicar $s $se $atomos; $l.hizo = @($r.respaldo.Doc.entradas | ForEach-Object { "$($_.resultado) $($_.error.codigo)".Trim() }) -join ', ' }
         if ($Que -ceq 'revertir') { $r = Invoke-Revertir $s $se @($se.Respaldos | ForEach-Object { @{ id = $_.Doc.id } }); $l.hizo = @($r.intentos | ForEach-Object { "$($_.intento.resultado) $($_.intento.error.codigo)".Trim() }) -join ', ' }
         $l.quedan = @($se.Respaldos | ForEach-Object { $_.Doc.entradas } | Where-Object { Test-Revertible $_ }).Count
-        $l.ve = @($atomos | ForEach-Object { Get-Deteccion $s.Registro $_ (Resolve-Objetivo $_ $sid) }) -join ', '
+        $l.ve = @($atomos | ForEach-Object { (Get-Lectura $s $_ (Resolve-Objetivo $_ $sid)).deteccion }) -join ', '
     }
     catch { $l.error = "$_" }
     [IO.File]::WriteAllText("$Sale.tmp", (ConvertTo-Json -InputObject $l)); [IO.File]::Move("$Sale.tmp", $Sale); exit 0

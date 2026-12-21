@@ -17,11 +17,10 @@ function Update-Estado($App) {
     $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
-        if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
-        $o = Resolve-Objetivo $a $sid
-        # Como Get-Deteccion, pero guarda lo leído para mostrarlo en el detalle. Sin lectura: no se pudo
-        $c = $null; if (-not (Test-SinColmena $s.Registro $o)) { $c = Get-Captura $s.Registro $a.accion $o }
-        if ($null -ne $c) { $App.Lecturas[$a.id] = $c; $App.Detecciones[$a.id] = 'no_aplicado'; if (Test-Cumple $a.accion $a $c) { $App.Detecciones[$a.id] = 'aplicado' } }
+        if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
+        # Lo leído se guarda para mostrarlo en el detalle. Sin lectura: no se pudo
+        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion
+        if (-not $l.codigo) { $App.Lecturas[$a.id] = $l.captura }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
     $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
@@ -295,7 +294,7 @@ function Show-Reversion($App, $Elegidos) {
     $porId = @{}; $filas = @(foreach ($x in $orden) {
             $e = $x.entrada; $p = $e.estado_previo; $id = "$($x.respaldo.Doc.id) $($e.secuencia)"; $porId[$id] = $x
             $f = @{ id = $id; titulo = (Format-Titulo $App $e.id_atomo); estado = ''; detalle = @(New-Linea $App 'ui.respaldo.del' @{ fecha = (Format-Fecha $x.respaldo.Doc.creado_utc) } 'DarkGray') }
-            if (@($script:AccionesMotor[$e.tipo]) -cnotcontains $e.accion) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
+            if (-not (Test-Soportado $e)) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
             $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $e.objetivo_resuelto) } 'DarkGray'
             if ($p.ContainsKey('valor_existia')) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = (Format-Valor $App $p $p.valor_existia) } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
             $f
@@ -325,7 +324,7 @@ function Show-Reversion($App, $Elegidos) {
 # Un valor que cambió otro después: cuál se pierde y cuál vuelve
 function Get-LineasPisar($App, $Entrada) {
     New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $Entrada.id_atomo) }
-    $p = $Entrada.estado_previo; $a = Get-Captura $App.Sistema.Registro $Entrada.accion $Entrada.objetivo_resuelto
+    $p = $Entrada.estado_previo; $a = (Get-Lectura $App.Sistema $Entrada $Entrada.objetivo_resuelto).captura
     if ($a -and $a.ContainsKey('valor_existia')) { New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Valor $App $a $a.valor_existia); despues = (Format-Valor $App $p $p.valor_existia) } '' 4 }
 }
 # Revierte, muestra el resultado y devuelve los intentos

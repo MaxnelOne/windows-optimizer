@@ -56,7 +56,7 @@ Describe 'Detalle completo de una opción' {
         "$($n -ge 222) $($fuentes -ge 1142)" | Should BeExactly 'True True'
     }
     It 'lo que guarda la lectura da el mismo estado que el motor' {
-        $s = $app.Sistema; $mal = @($catalogo.Atomos | Where-Object { $app.Detecciones[$_.id] -cne (Get-Deteccion $s.Registro $_ (Resolve-Objetivo $_ $Sid)) -or -not $app.Lecturas[$_.id] }); $mal.Count | Should Be 0
+        $s = $app.Sistema; $mal = @($catalogo.Atomos | Where-Object { $app.Detecciones[$_.id] -cne (Get-Lectura $s $_ (Resolve-Objetivo $_ $Sid)).deteccion -or -not $app.Lecturas[$_.id] }); $mal.Count | Should Be 0
     }
     It 'con D y las flechas se recorre entero en 61x20, y el panel dice cuántos cambios y fuentes hay' {
         $id = @($app.Arbol.Visibles | Sort-Object { - $app.PorCaracteristica[$_].atomos.Count }, { $_ })[0]; $r = Get-Renglones $app $id

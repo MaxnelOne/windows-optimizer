@@ -25,7 +25,8 @@ function Get-EspacioAplicar([long]$Tamano, [long[]]$ClavesCreadas, [long]$Otros)
     $escrito = $Tamano + $script:PorEntrada * @($ClavesCreadas).Count
     $escrito + $script:Margen + (Get-EspacioRevertir (Get-Maximo ($escrito + $Otros) $ClavesCreadas))
 }
-function Get-LargoClaves($Entrada) { $n = 0; foreach ($k in Get-ClavesFaltantes $Entrada.objetivo_resuelto $Entrada.estado_previo) { $n += $k.Length }; $n }
+# Una entrada de un tipo que este motor no conoce solo puede sumar un omitido, que ya está en lo fijo
+function Get-LargoClaves($Entrada) { if ($script:Tipos[$Entrada.tipo]) { & $script:Tipos[$Entrada.tipo].Largo $Entrada } else { 0 } }
 
 # ---------- raíz ----------
 # crear, usar o rechazar. Carpeta: un InfoCarpeta, o $null si no existe
@@ -81,7 +82,6 @@ function Remove-CarpetaRespaldo($Sistema, [string]$Carpeta) {
 # Lo que el esquema no puede decir (reglas R-RSP-* de REGLAS.md). Devuelve las reglas que no se cumplen
 function Get-ErroresRespaldo($Doc) {
     $sid = $null; if ($Doc.usuario_destino) { $sid = $Doc.usuario_destino.sid }
-    $m = { param($s) [OptimizerRebuild.Texto]::Minusculas($s) }
     $i = 0
     foreach ($e in $Doc.entradas) {
         $i++
@@ -90,25 +90,7 @@ function Get-ErroresRespaldo($Doc) {
         $intentos = @(); if ($e.reversiones) { $intentos = @($e.reversiones) }
         if ($intentos.Count -and ('omitido', 'ya_estaba_aplicado' -ccontains $e.resultado -or $e.estrategia -ceq 'ninguna')) { 'R-RSP-REVERSIONES' }
         for ($j = 0; $j -lt $intentos.Count - 1; $j++) { if ($intentos[$j].resultado -ceq 'revertido') { 'R-RSP-REVERSIONES' } }
-        if ($e.tipo -cne 'registro' -or -not $e.objetivo_resuelto) { continue }
-        $o = $e.objetivo_resuelto; $p = $e.estado_previo; $ruta = & $m $o.ruta
-        if ($o.destino -ceq 'usuario' -and $o.sid -cne $sid) { 'R-RSP-HKU-SID' }
-        if ($o.destino -ceq 'maquina' -and $o.colmena -ceq 'HKU' -and $ruta -cnotmatch '^(\.default|s-1-5-19|s-1-5-20)(\\|$)') { 'R-REG-HKU' }
-        if (-not $p) { continue }
-        $restantes = @($intentos | ForEach-Object { $_.claves_restantes } | Where-Object { $_ } | ForEach-Object { & $m $_ })
-        if ($p.ContainsKey('ancestro_existente')) {
-            $a = & $m $p.ancestro_existente
-            if ($a -and -not $ruta.StartsWith("$a\", [StringComparison]::Ordinal)) { 'R-RSP-ANCESTRO' }
-            foreach ($k in $restantes) {
-                if (-not "$ruta\".StartsWith("$k\", [StringComparison]::Ordinal) -or ($a -and -not $k.StartsWith("$a\", [StringComparison]::Ordinal))) { 'R-RSP-ANCESTRO' }
-            }
-        }
-        elseif ($restantes.Count) { 'R-RSP-ANCESTRO' }
-        if ($p.crudo) {
-            $hay = @{}; foreach ($k in 'tipo_dato', 'valor') { if ($p.ContainsKey($k)) { $hay[$k] = $p[$k] } }
-            if (-not [OptimizerRebuild.Json]::Iguales($hay, (ConvertFrom-Crudo $p.crudo))) { 'R-RSP-CRUDO' }
-        }
-        if ($e.resultado -ceq 'ya_estaba_aplicado' -and $e.accion -cne 'eliminar_clave' -and -not (Test-Cumple $e.accion $e $p)) { 'R-RSP-YA-ESTABA' }
+        if ($e.objetivo_resuelto -and $script:Tipos[$e.tipo]) { & $script:Tipos[$e.tipo].Errores $e $sid }
     }
 }
 # Cómo está un archivo a partir de sus bytes: @{ como = entero | cortado | ilegible; doc }
@@ -166,7 +148,7 @@ function Close-Interrumpida($Sistema, $Respaldo) {
     foreach ($e in $Respaldo.Doc.entradas) {
         if ($e.resultado -cne 'pendiente') { continue }
         $d = 'desconocido'
-        if (@($script:AccionesMotor[$e.tipo]) -ccontains $e.accion) { $d = Get-Deteccion $Sistema.Registro $e $e.objetivo_resuelto }
+        if (Test-Soportado $e) { $d = (Get-Lectura $Sistema $e $e.objetivo_resuelto).deteccion }
         $e['resultado'] = Get-Cierre (, @('pendiente', $d))
         if ($e.resultado -ceq 'fallido') { $e['error'] = @{ codigo = 'SESION_INTERRUMPIDA' } }
         $e['momento_utc'] = Get-Momento $Sistema

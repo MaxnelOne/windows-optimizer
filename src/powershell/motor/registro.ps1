@@ -97,13 +97,6 @@ function Test-Cumple([string]$Accion, $Deseado, $Actual) {
     }
     throw $Accion
 }
-# aplicado, no_aplicado o desconocido. Objetivo ya resuelto; Deseado: el átomo o una entrada
-function Get-Deteccion($Registro, $Deseado, $Objetivo) {
-    if (Test-SinColmena $Registro $Objetivo) { return 'desconocido' }
-    $c = Get-Captura $Registro $Deseado.accion $Objetivo
-    if ($null -eq $c) { return 'desconocido' }
-    if (Test-Cumple $Deseado.accion $Deseado $c) { 'aplicado' } else { 'no_aplicado' }
-}
 
 # Claves de la ruta que no existían en esa captura, de la más profunda a la menos profunda
 function Get-ClavesFaltantes($Objetivo, $Captura) {
@@ -161,13 +154,6 @@ function Invoke-Cambio($Registro, $Entrada, $Creadas, $Afuera) {
 # Borra las claves vacías, de la más profunda a la menos profunda. Devuelve las que quedan
 function Clear-ClavesVacias($Registro, [string]$Base, $Rutas) { foreach ($r in $Rutas) { if (-not $Registro.BorrarSiVacia($Base + '\' + $r)) { $r } } }
 
-# $true si alguien cambió el objetivo después: ni está como lo dejó el átomo ni como estaba antes
-function Test-ModificadoDespues($Registro, $Entrada) {
-    $o = $Entrada.objetivo_resuelto
-    if (Test-SinColmena $Registro $o) { return $false }
-    $a = Get-Captura $Registro $Entrada.accion $o
-    $null -ne $a -and -not (Test-ComoAntes $Entrada $a) -and -not (Test-Cumple $Entrada.accion $Entrada $a)
-}
 function Test-ComoAntes($Entrada, $Actual) {
     $p = $Entrada.estado_previo
     if ($Entrada.accion -ceq 'crear_clave') { return $Actual.clave_existia -eq $p.clave_existia }
@@ -203,4 +189,34 @@ function Invoke-Reposicion($Registro, $Entrada, [bool]$Confirma, $Afuera) {
     $mal = Test-ClavesAfuera $Afuera $o $faltantes $quedan; if ($mal) { return New-SinConfirmar $mal }
     if ($quedan.Count) { $r.claves_restantes = $quedan }
     $r
+}
+
+# Las reglas de una entrada de registro que el esquema no puede decir (R-RSP-* y R-REG-HKU)
+function Get-ErroresRegistro($Entrada, [string]$Sid) {
+    $m = { param($s) [OptimizerRebuild.Texto]::Minusculas($s) }
+    $o = $Entrada.objetivo_resuelto; $p = $Entrada.estado_previo; $ruta = & $m $o.ruta
+    if ($o.destino -ceq 'usuario' -and $o.sid -cne $Sid) { 'R-RSP-HKU-SID' }
+    if ($o.destino -ceq 'maquina' -and $o.colmena -ceq 'HKU' -and $ruta -cnotmatch '^(\.default|s-1-5-19|s-1-5-20)(\\|$)') { 'R-REG-HKU' }
+    if (-not $p) { return }
+    $restantes = @($Entrada.reversiones | ForEach-Object { $_.claves_restantes } | Where-Object { $_ } | ForEach-Object { & $m $_ })
+    if ($p.ContainsKey('ancestro_existente')) {
+        $a = & $m $p.ancestro_existente
+        if ($a -and -not $ruta.StartsWith("$a\", [StringComparison]::Ordinal)) { 'R-RSP-ANCESTRO' }
+        foreach ($k in $restantes) {
+            if (-not "$ruta\".StartsWith("$k\", [StringComparison]::Ordinal) -or ($a -and -not $k.StartsWith("$a\", [StringComparison]::Ordinal))) { 'R-RSP-ANCESTRO' }
+        }
+    }
+    elseif ($restantes.Count) { 'R-RSP-ANCESTRO' }
+    if ($p.crudo) {
+        $hay = @{}; foreach ($k in 'tipo_dato', 'valor') { if ($p.ContainsKey($k)) { $hay[$k] = $p[$k] } }
+        if (-not [OptimizerRebuild.Json]::Iguales($hay, (ConvertFrom-Crudo $p.crudo))) { 'R-RSP-CRUDO' }
+    }
+    if ($Entrada.resultado -ceq 'ya_estaba_aplicado' -and $Entrada.accion -cne 'eliminar_clave' -and -not (Test-Cumple $Entrada.accion $Entrada $p)) { 'R-RSP-YA-ESTABA' }
+}
+# Copia lo capturado a un registro en memoria. Sin captura, la clave queda ilegible ahí también
+function Set-RegistroSembrado($Registro, $Objetivo, $Captura) {
+    $base = Get-RaizRegistro $Objetivo; $ruta = $base + '\' + $Objetivo.ruta; $Registro.Sembrar($base)
+    if ($null -eq $Captura) { $Registro.Fallar($ruta, 'ilegible'); return }
+    if ($Captura.clave_existia) { $Registro.Sembrar($ruta) } elseif ($Captura.ancestro_existente) { $Registro.Sembrar($base + '\' + $Captura.ancestro_existente) }
+    if ($Captura.valor_existia) { $Registro.SembrarValor($ruta, $Objetivo.nombre, $Captura.crudo.tipo, $Captura.crudo.datos) }
 }

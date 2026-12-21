@@ -328,7 +328,7 @@ Describe 'Simulación' {
         $real = New-SistemaPrueba (New-RegistroCatalogo); $antes = $real.Registro.Volcado(); $s = ConvertTo-Simulado $real $catalogo.Atomos
         [object]::ReferenceEquals($s.Registro, $real.Registro) -or [object]::ReferenceEquals($s.Disco, $real.Disco) | Should Be $false
         $real.Registro.Pasos.CortarEn = 1 # cualquier escritura en el "verdadero" cortaría el programa
-        foreach ($a in $catalogo.Atomos) { $o = Resolve-Objetivo $a $Sid; "$($a.id) $(Get-Deteccion $s.Registro $a $o)" | Should BeExactly "$($a.id) $(Get-Deteccion $real.Registro $a $o)" }
+        foreach ($a in $catalogo.Atomos) { $o = Resolve-Objetivo $a $Sid; "$($a.id) $((Get-Lectura $s $a $o).deteccion)" | Should BeExactly "$($a.id) $((Get-Lectura $real $a $o).deteccion)" }
         $r = Invoke-Consola ($todas + $aplicar + $revertir + 'Esc') $s
         Test-Muestra $r.texto 'ui.resultado.revertido' | Should Be $true
         "$($real.Registro.Escrituras) $($real.Registro.Pasos.Cuenta)" | Should BeExactly '0 0'
