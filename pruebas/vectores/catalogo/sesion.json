@@ -5222,6 +5222,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-514fadd0fa12d380": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-514fadd0fa12d380",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "FallbackOrder",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "MMPC"
+    },
     "reg-5178d161085e2c96": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -17437,6 +17497,7 @@
         "reg-4ea60cdaabb79f34",
         "reg-4ef170d5a87eb506",
         "reg-4ef52e42633d73d7",
+        "reg-514fadd0fa12d380",
         "reg-5178d161085e2c96",
         "reg-523c0a3ad1e610e9",
         "reg-529f85c03bff6292",
@@ -18890,6 +18951,19 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "4d004d005000430031000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": "MMPC1",
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -22440,6 +22514,9 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -22760,6 +22837,10 @@
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "FallbackOrder": {
+              "tipo_dato": "REG_SZ",
+              "valor": "MMPC"
+            },
             "UpdateOnStartUp": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
@@ -24110,6 +24191,10 @@
           }
         },
         "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+          "FallbackOrder": {
+            "tipo_dato": "REG_SZ",
+            "valor": "MMPC1"
+          },
           "UpdateOnStartUp": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
@@ -25233,6 +25318,7 @@
         "reg-4ea60cdaabb79f34",
         "reg-4ef170d5a87eb506",
         "reg-4ef52e42633d73d7",
+        "reg-514fadd0fa12d380",
         "reg-5178d161085e2c96",
         "reg-523c0a3ad1e610e9",
         "reg-529f85c03bff6292",
@@ -25533,6 +25619,14 @@
       },
       "espera": {
         "entradas": [
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
           {
             "estado_previo": {
               "ancestro_existente": "",
@@ -28866,6 +28960,9 @@
           },
           {
             "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -29186,6 +29283,10 @@
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "FallbackOrder": {
+              "tipo_dato": "REG_SZ",
+              "valor": "MMPC"
+            },
             "UpdateOnStartUp": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
