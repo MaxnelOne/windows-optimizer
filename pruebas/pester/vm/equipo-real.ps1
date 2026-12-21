@@ -34,7 +34,7 @@ function Get-Foto {
     $l = foreach ($x in $casos) {
         $o = $x.a.objetivo
         if ($o.carpeta) { $k = Get-ScheduledTask -TaskPath $o.carpeta -TaskName $o.nombre -ErrorAction SilentlyContinue; "$($o.carpeta)$($o.nombre): $(if ($k) { (Export-ScheduledTask -TaskPath $o.carpeta -TaskName $o.nombre) -replace '\s+', ' ' } else { 'no está' })" }
-        else { $f = "$env:TEMP\servicio.reg"; & "$env:SystemRoot\System32\reg.exe" export "HKLM\SYSTEM\CurrentControlSet\Services\$($o.nombre)" $f /y 2>$null | Out-Null; "$($o.nombre): $(if ($LASTEXITCODE) { 'no está' } else { [IO.File]::ReadAllText($f) })" }
+        else { $f = "$env:TEMP\servicio.reg"; & "$env:SystemRoot\System32\cmd.exe" /c "reg.exe export `"HKLM\SYSTEM\CurrentControlSet\Services\$($o.nombre)`" `"$f`" /y >nul 2>&1"; "$($o.nombre): $(if ($LASTEXITCODE) { 'no está' } else { [IO.File]::ReadAllText($f) })" }
     }
     [string]::Join("`n", @($l))
 }
