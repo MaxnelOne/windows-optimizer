@@ -1781,6 +1781,27 @@
           "ruta": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex"
         }
       ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01).",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "AUOptions",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoAutoRebootWithLoggedOnUsers",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "NoAutoUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+        }
+      ]
     }
   ],
   "formato": "decisiones-registro/2",
@@ -6384,78 +6405,6 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0
-    },
-    {
-      "accion": "establecer_valor",
-      "colmena": "HKLM",
-      "microsoft": [
-        {
-          "documento": "admx",
-          "identificador": "AutoUpdateCfg",
-          "referencia": "WindowsUpdate.admx",
-          "respalda": "cambio",
-          "version": "1.0"
-        }
-      ],
-      "nombre": "NoAutoUpdate",
-      "requiere": "reiniciar",
-      "riesgo": "medio",
-      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-      "textos": {
-        "descripcion": "Windows busca e instala las actualizaciones solo. Vale para todas las cuentas del equipo.",
-        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
-        "titulo": "Activar las actualizaciones automáticas"
-      },
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
-    },
-    {
-      "accion": "establecer_valor",
-      "colmena": "HKLM",
-      "microsoft": [
-        {
-          "documento": "admx",
-          "identificador": "AutoUpdateCfg",
-          "referencia": "WindowsUpdate.admx",
-          "respalda": "cambio",
-          "version": "1.0"
-        }
-      ],
-      "nombre": "AUOptions",
-      "requiere": "reiniciar",
-      "riesgo": "medio",
-      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-      "textos": {
-        "descripcion": "Es la forma de instalar en la que rige esperar el reinicio. Vale para todas las cuentas del equipo.",
-        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
-        "titulo": "Usar la descarga automática con horario de instalación"
-      },
-      "tipo_dato": "REG_DWORD",
-      "valor": 4
-    },
-    {
-      "accion": "establecer_valor",
-      "colmena": "HKLM",
-      "microsoft": [
-        {
-          "documento": "admx",
-          "identificador": "NoAutoRebootWithLoggedOnUsers_Title",
-          "referencia": "WindowsUpdate.admx",
-          "respalda": "cambio",
-          "version": "1.0"
-        }
-      ],
-      "nombre": "NoAutoRebootWithLoggedOnUsers",
-      "requiere": "reiniciar",
-      "riesgo": "medio",
-      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-      "textos": {
-        "descripcion": "Windows avisa y no reinicia solo si hay una sesión abierta. Vale para todas las cuentas del equipo.",
-        "riesgo": "Hasta que reinicies, los arreglos de seguridad no terminan de aplicarse. Reiniciá pronto cuando te avise.",
-        "titulo": "Bloquear el reinicio automático con la sesión abierta"
-      },
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
     },
     {
       "accion": "establecer_valor",

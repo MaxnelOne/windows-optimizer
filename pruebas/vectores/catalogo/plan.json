@@ -50,17 +50,6 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705"
-        ],
-        "id": "actualizaciones.sin-reinicio-con-sesion",
-        "recomendacion": "opcional",
-        "tema": "actualizaciones"
-      },
-      {
-        "aplicacion": "todos_o_ninguno",
-        "atomos": [
           "reg-5b2f19fafab8081a"
         ],
         "id": "apariencia.oscuro-aplicaciones",
@@ -5328,66 +5317,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
-    "reg-346142e211d78705": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-346142e211d78705",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "NoAutoRebootWithLoggedOnUsers",
-        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
-    },
     "reg-3614294336d84c35": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -9909,66 +9838,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
-    "reg-800dae90bf05b8ee": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-800dae90bf05b8ee",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "AUOptions",
-        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 4
-    },
     "reg-8139a038ce59d497": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -11562,66 +11431,6 @@
       "tipo": "registro",
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
-    },
-    "reg-989d1a942ed984ef": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-989d1a942ed984ef",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "NoAutoUpdate",
-        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
     },
     "reg-98c3fb485416f369": {
       "accion": "establecer_valor",
@@ -23004,36 +22813,6 @@
       ]
     },
     {
-      "caso": "sola-actualizaciones.sin-reinicio-con-sesion",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "actualizaciones.sin-reinicio-con-sesion"
-      ]
-    },
-    {
       "caso": "sola-archivos.rutas-largas",
       "entorno": {
         "arquitectura": "x64",
@@ -24393,7 +24172,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -24702,9 +24480,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -24937,7 +24712,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -25215,9 +24989,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -25310,7 +25081,6 @@
         "uso.error-con-detalles",
         "escritorio.sin-luces",
         "archivos.rutas-largas",
-        "actualizaciones.sin-reinicio-con-sesion",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-compartir",
@@ -25713,9 +25483,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -25948,7 +25715,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -26225,9 +25991,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -26460,7 +26223,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -26738,9 +26500,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -26973,7 +26732,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -27251,9 +27009,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -27346,7 +27101,6 @@
         "uso.error-con-detalles",
         "escritorio.sin-luces",
         "archivos.rutas-largas",
-        "actualizaciones.sin-reinicio-con-sesion",
         "actualizaciones.sin-programas-del-fabricante",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-compartir",
@@ -27749,9 +27503,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -27984,7 +27735,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -28261,9 +28011,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-98c3fb485416f369",
           "reg-30b60167a836dd4f",
@@ -28496,7 +28243,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
@@ -29558,10 +29304,7 @@
           "reg-7df780f6f82eb90f",
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
-          "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705"
+          "reg-98f1a3a426c0078d"
         ]
       },
       "hallazgo": "T-007",
@@ -29570,8 +29313,7 @@
         "actualizaciones.sin-adelantos",
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
-        "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion"
+        "actualizaciones.sin-programas-del-fabricante"
       ]
     },
     {
@@ -29953,9 +29695,6 @@
           "reg-8b45bb38bdf766e2",
           "reg-223c6aeb937976d9",
           "reg-98f1a3a426c0078d",
-          "reg-989d1a942ed984ef",
-          "reg-800dae90bf05b8ee",
-          "reg-346142e211d78705",
           "reg-5f6e8b5cb101a615",
           "reg-30b60167a836dd4f",
           "reg-f35bbf4d7a7bd9ac",
@@ -30173,7 +29912,6 @@
         "actualizaciones.sin-compartir",
         "actualizaciones.sin-pagina-insider",
         "actualizaciones.sin-programas-del-fabricante",
-        "actualizaciones.sin-reinicio-con-sesion",
         "archivos.rutas-largas",
         "escritorio.sin-luces",
         "uso.error-con-detalles",
