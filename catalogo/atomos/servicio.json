@@ -8,6 +8,121 @@
           "es_directiva": false
         },
         "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-0d67156b11b92f72",
+      "objetivo": {
+        "nombre": "UsoSvc",
+        "por_usuario": false
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "UsoSvc",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server",
+          "respalda": "relacionado",
+          "version": "a67a8c2abcdc729692a24f904778f0b5e8f67773"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 47,
+            "hasta": 47
+          },
+          "opcion": "ToggleWindowsUpdates.ps1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 28574,
+            "hasta": 28574
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "functions/public/Invoke-WPFUpdatesdisable.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 35,
+            "hasta": 35
+          },
+          "opcion": "Invoke-WPFUpdatesdisable.ps1",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
         "riesgo": "medio"
       },
       "id": "svc-2953831ef56b0a27",
@@ -88,6 +203,172 @@
       },
       "tipo": "servicio",
       "valor": "manual"
+    },
+    {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-38490bbbc4784a49",
+      "objetivo": {
+        "nombre": "wuauserv",
+        "por_usuario": false
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "wuauserv",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server",
+          "respalda": "relacionado",
+          "version": "a67a8c2abcdc729692a24f904778f0b5e8f67773"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 47,
+            "hasta": 47
+          },
+          "opcion": "ToggleWindowsUpdates.ps1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 28539,
+            "hasta": 28539
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "tiny11Coremaker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 436,
+            "hasta": 436
+          },
+          "opcion": "tiny11Coremaker.ps1",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "tiny11Coremaker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 444,
+            "hasta": 444
+          },
+          "opcion": "tiny11Coremaker.ps1",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "tiny11Coremaker.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "38f7ab6b1f177098c026a19b73ec84bca9c4b874",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 445,
+            "hasta": 445
+          },
+          "opcion": "tiny11Coremaker.ps1",
+          "proyecto": "tiny11builder",
+          "spdx": "NONE"
+        },
+        {
+          "archivo": "functions/public/Invoke-WPFUpdatesdisable.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 35,
+            "hasta": 35
+          },
+          "opcion": "Invoke-WPFUpdatesdisable.ps1",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
     },
     {
       "accion": "establecer_inicio",

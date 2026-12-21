@@ -4,17 +4,14 @@
       "motivo": "debilita_seguridad",
       "nombres": [
         "Sense",
-        "UsoSvc",
         "VSS",
-        "WaaSMedicSvc",
         "WdFilter",
         "WdNisDrv",
         "WdNisSvc",
         "WinDefend",
-        "edgeupdate",
-        "wuauserv"
+        "edgeupdate"
       ],
-      "nota": "Antivirus, actualizaciones de Windows, de Edge y copias para restaurar el sistema.",
+      "nota": "Antivirus, actualizaciones de Edge y copias para restaurar el sistema.",
       "tipo": "servicio"
     },
     {
@@ -107,17 +104,12 @@
       "nombres": [
         "\\Microsoft\\Windows\\AppID\\SmartScreenSpecific",
         "\\Microsoft\\Windows\\ExploitGuard\\ExploitGuard MDM policy Refresh",
-        "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan",
-        "\\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work",
-        "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate",
         "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Cache Maintenance",
         "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Cleanup",
         "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Scheduled Scan",
-        "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Verification",
-        "\\Microsoft\\Windows\\WindowsUpdate\\Automatic App Update",
-        "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start"
+        "\\Microsoft\\Windows\\Windows Defender\\Windows Defender Verification"
       ],
-      "nota": "Antivirus, SmartScreen y actualizaciones de Windows.",
+      "nota": "Antivirus y SmartScreen.",
       "tipo": "tarea_programada"
     },
     {
@@ -195,6 +187,41 @@
         "OneDrive*"
       ],
       "nota": "Eliminar no se ofrece (ADR 0019), y es de OneDrive.",
+      "tipo": "tarea_programada"
+    },
+    {
+      "motivo": "no_escribible",
+      "nombres": [
+        "DoSvc",
+        "WaaSMedicSvc"
+      ],
+      "nota": "Son de Windows Update (P-39), pero rechazan el cambio a un administrador: medido en la máquina virtual. No se toma posesión.",
+      "tipo": "servicio"
+    },
+    {
+      "motivo": "rompe",
+      "nombres": [
+        "BITS"
+      ],
+      "nota": "Lo usan otros programas para descargar, y para apagar Windows Update no hace falta. Además cambia su inicio solo.",
+      "tipo": "servicio"
+    },
+    {
+      "motivo": "no_escribible",
+      "nombres": [
+        "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan",
+        "\\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work",
+        "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate"
+      ],
+      "nota": "Son de Windows Update (P-39), pero las fuentes necesitan tomar permisos para cambiarlas. Falta medirlo: la máquina virtual no las tiene.",
+      "tipo": "tarea_programada"
+    },
+    {
+      "motivo": "no_existe",
+      "nombres": [
+        "\\Microsoft\\Windows\\WindowsUpdate\\Automatic App Update"
+      ],
+      "nota": "No está en el Windows 11 26300 que se miró, y la opción de la Tienda ya lo cubre.",
       "tipo": "tarea_programada"
     }
   ],
@@ -576,6 +603,74 @@
       "textos": {
         "descripcion": "Windows no baja preguntas de opinión nuevas cuando pasa algo que las dispara. Vale para todas las cuentas del equipo.",
         "titulo": "Desactivar la descarga de preguntas de opinión por evento"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "establecer_inicio",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "wuauserv",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server",
+          "respalda": "relacionado",
+          "version": "a67a8c2abcdc729692a24f904778f0b5e8f67773"
+        }
+      ],
+      "objetivo": {
+        "nombre": "wuauserv",
+        "por_usuario": false
+      },
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "textos": {
+        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: revisá que se sigan actualizando.",
+        "descripcion": "El servicio que busca, baja e instala las actualizaciones deja de arrancar. Los programas que lo usan tampoco pueden hacerlo. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Desactivar el servicio Windows Update"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    {
+      "accion": "establecer_inicio",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "UsoSvc",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server",
+          "respalda": "relacionado",
+          "version": "a67a8c2abcdc729692a24f904778f0b5e8f67773"
+        }
+      ],
+      "objetivo": {
+        "nombre": "UsoSvc",
+        "por_usuario": false
+      },
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "textos": {
+        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: revisá que se sigan actualizando.",
+        "descripcion": "El servicio que decide cuándo buscar e instalar las actualizaciones deja de arrancar con Windows. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Desactivar el servicio que organiza las actualizaciones"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    {
+      "accion": "deshabilitar",
+      "microsoft": [],
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
+      },
+      "requiere": "nada",
+      "riesgo": "alto",
+      "textos": {
+        "descripcion": "Windows no abre cada tanto el servicio de actualizaciones para que busque. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Desactivar el arranque programado de Windows Update"
       },
       "tipo": "tarea_programada"
     }

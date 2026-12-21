@@ -65,15 +65,26 @@ Vectores: `deteccion-servicios-y-tareas.json`, `ida-y-vuelta-servicios-y-tareas.
 `filtro-servicios-y-tareas.json`.
 
 ## Depende de los ensayos en la máquina virtual
-Nada de esto está medido todavía. Si un ensayo da otra cosa, se corrige antes de publicar.
+B midió en Windows 11 Enterprise 26100, con un administrador común. Esa máquina no reinicia ni crea copias por usuario: lo que
+depende de eso sigue abierto. Si un ensayo da otra cosa, se corrige antes de publicar.
 
-| # | Qué hay que comprobar | Si falla |
-|---|---|---|
-| V-1 | `ChangeServiceConfigW` deshabilita cada servicio del catálogo, dura después de reiniciar y vuelve | sale del catálogo |
-| V-2 | cambiar el inicio no toca la marca de inicio diferido | se guarda y se repone siempre |
-| V-3 | con la plantilla deshabilitada, al volver a entrar las copias nacen deshabilitadas; y al revertir, como antes | `requiere` pasa a `reiniciar` |
-| V-4 | un administrador puede cambiar `Enabled` de cada tarea del catálogo, y volver deja su XML igual | sale del catálogo |
-| V-5 | «Apagar» con inicio rápido no alcanza y «Reiniciar» sí | se ajusta el texto que pide reiniciar |
+| # | Qué hay que comprobar | Medido | Si falla |
+|---|---|---|---|
+| V-1 | `ChangeServiceConfigW` deshabilita cada servicio del catálogo, dura después de reiniciar y vuelve | en parte: 212 de 214 comunes van y vuelven idénticos. Falta reiniciar | sale del catálogo |
+| V-2 | cambiar el inicio no toca la marca de inicio diferido | sí | se guarda y se repone siempre |
+| V-3 | con la plantilla deshabilitada, al volver a entrar las copias nacen deshabilitadas; y al revertir, como antes | la plantilla se cambia y vuelve, las 23. Faltan las copias | `requiere` pasa a `reiniciar` |
+| V-4 | un administrador puede cambiar `Enabled` de cada tarea del catálogo, y volver deja su XML igual | 195 de 230 se dejan, y su XML vuelve igual | sale del catálogo |
+| V-5 | «Apagar» con inicio rápido no alcanza y «Reiniciar» sí | sin medir | se ajusta el texto que pide reiniciar |
+
+Otros hechos medidos, que confirman las reglas:
+- **Solo se sabe intentando** si Windows deja cambiar un servicio: `DoSvc` acepta que le pidan el inicio que ya tiene y rechaza un
+  cambio de verdad. Por eso es un `fallido` con `ACCESO_DENEGADO` y no un filtro previo.
+- Al volver de automático a manual, `DelayedAutostart` puede quedar en 0 donde antes no estaba. Es el mismo estado: se lee por la API,
+  que no los distingue, y no se borra. En una plantilla, donde se lee el registro, faltar y 0 también son lo mismo.
+- `BITS` y `CryptSvc` cambian su inicio solos. No se publica un servicio que hace eso: `MODIFICADO_DESPUES` culparía a la persona.
+
+**Windows Update (P-39)**: las tareas de `UpdateOrchestrator` quedan afuera hasta medirlas en un Windows completo. `WaaSMedicSvc` y
+`DoSvc` rechazan el cambio, y el primero puede volver a habilitar a `wuauserv`: por eso la opción principal son las directivas.
 
 ## Alternativas
 - Detener el servicio al deshabilitarlo: arrastra a los que dependen de él, puede colgarse, y al revertir habría que arrancarlos en

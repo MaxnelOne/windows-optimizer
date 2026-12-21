@@ -1000,79 +1000,12 @@
     },
     {
       "motivo": "duda_seguridad",
-      "nota": "Deja sin controladores de Windows Update, que también traen arreglos de seguridad.",
-      "valores": [
-        {
-          "colmena": "HKLM",
-          "nombre": "ExcludeWUDriversInQualityUpdate",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "ExcludeWUDriversInQualityUpdate",
-          "ruta": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "ExcludeWUDriversInQualityUpdate",
-          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Update"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "ExcludeWUDriversInQualityUpdate",
-          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "value",
-          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\ExcludeWUDriversInQualityUpdate"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "DontSearchWindowsUpdate",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "DriverServerSelection",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "SearchOrderConfig",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "SearchOrderConfig",
-          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DriverSearching"
-        }
-      ]
-    },
-    {
-      "motivo": "duda_seguridad",
       "nota": "Oculta también el aviso de que falta reiniciar para terminar una actualización.",
       "valores": [
         {
           "colmena": "HKLM",
           "nombre": "UpdateNotificationLevel",
           "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
-        }
-      ]
-    },
-    {
-      "motivo": "debilita_seguridad",
-      "nota": "Atrasa los arreglos de seguridad, o deja sin actualizar las aplicaciones de la tienda.",
-      "valores": [
-        {
-          "colmena": "HKLM",
-          "nombre": "DeferQualityUpdates",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
-        },
-        {
-          "colmena": "HKLM",
-          "nombre": "AutoDownload",
-          "ruta": "Software\\Policies\\Microsoft\\WindowsStore"
         }
       ]
     },
@@ -1795,11 +1728,70 @@
           "colmena": "HKLM",
           "nombre": "NoAutoRebootWithLoggedOnUsers",
           "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+        }
+      ]
+    },
+    {
+      "motivo": "no_expresable",
+      "nota": "Sola no hace nada: necesita además una cantidad de días. Para cortar los arreglos está el grupo «Desactivar Windows Update» (P-39).",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DeferQualityUpdates",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate"
+        }
+      ]
+    },
+    {
+      "motivo": "repetido",
+      "nota": "Hace lo mismo que las dos directivas de controladores del grupo «Desactivar Windows Update» (P-39), que Microsoft documenta.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings"
         },
         {
           "colmena": "HKLM",
-          "nombre": "NoAutoUpdate",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Update"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "ExcludeWUDriversInQualityUpdate",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "value",
+          "ruta": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\ExcludeWUDriversInQualityUpdate"
+        },
+        {
+          "colmena": "HKLM",
+          "nombre": "SearchOrderConfig",
+          "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\DriverSearching"
+        }
+      ]
+    },
+    {
+      "motivo": "ignorado",
+      "nota": "La plantilla de Microsoft dice que solo rige en Windows Vista y anteriores.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DontSearchWindowsUpdate",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
+        }
+      ]
+    },
+    {
+      "motivo": "sin_efecto",
+      "nota": "Elige entre Windows Update y un servidor de empresa. Con la búsqueda de controladores bloqueada no cambia nada.",
+      "valores": [
+        {
+          "colmena": "HKLM",
+          "nombre": "DriverServerSelection",
+          "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching"
         }
       ]
     }
@@ -8096,6 +8088,300 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DoNotConnectToWindowsUpdateInternetLocations",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "DoNotConnectToWindowsUpdateInternetLocations",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: revisá que se sigan actualizando.",
+        "descripcion": "Es una de las seis partes de cortar la conexión con Windows Update. Sola no alcanza. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Bloquear los servidores de Windows Update en internet"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "RemoveWindowsUpdate_ICM",
+          "referencia": "ICM.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "DisableWindowsUpdateAccess",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: revisá que se sigan actualizando.",
+        "descripcion": "Es una de las seis partes de cortar la conexión con Windows Update. También impide que se instalen controladores desde ahí. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Bloquear todas las funciones de Windows Update"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "WUServer",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "descripcion": "Windows busca las actualizaciones en un servidor que no existe. Sola no alcanza: va con las otras cinco partes. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Usar una dirección vacía para buscar actualizaciones"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "WUStatusServer",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "descripcion": "Windows informa el estado de las actualizaciones a un servidor que no existe. Sola no alcanza: va con las otras cinco partes. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Usar una dirección vacía para informar el estado"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "UpdateServiceUrlAlternate",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "descripcion": "Deja en blanco el servidor de repuesto para las descargas. Sola no alcanza: va con las otras cinco partes. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Usar una dirección alternativa vacía para descargar"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "CorpWuURL",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "learn",
+          "identificador": "29. Windows Update",
+          "referencia": "https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+          "respalda": "cambio",
+          "version": "e4001c8608854f472f17aacb8c7cc5774d9a1767"
+        }
+      ],
+      "nombre": "UseWUServer",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Hace que rijan las direcciones vacías de las otras partes. Sola no alcanza. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Usar el servidor propio en lugar del de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "AutoUpdateCfg",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "learn",
+          "identificador": "NoAutoUpdate",
+          "referencia": "https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings",
+          "respalda": "cambio",
+          "version": "73576177d4d886516747c93075421703aa369d2d"
+        }
+      ],
+      "nombre": "NoAutoUpdate",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "textos": {
+        "descripcion": "Windows no busca ni instala actualizaciones por su cuenta. Se pueden seguir buscando a mano en Configuración. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Desactivar las actualizaciones automáticas"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableUXWUAccess",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "SetDisableUXWUAccess",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "descripcion": "En Configuración no se pueden buscar, descargar ni instalar actualizaciones. Vale para todas las cuentas del equipo.",
+        "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
+        "titulo": "Bloquear la búsqueda manual de actualizaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "ExcludeWUDriversInQualityUpdate",
+          "referencia": "WindowsUpdate.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "ExcludeWUDriversInQualityUpdate",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "textos": {
+        "descripcion": "Las actualizaciones de Windows llegan sin controladores. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los controladores también traen arreglos de seguridad y de fallas: hay que bajarlos a mano del sitio del fabricante.",
+        "titulo": "Bloquear los controladores en las actualizaciones"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DriverSearchPlaces_SearchOrderConfiguration",
+          "referencia": "DeviceSetup.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "SearchOrderConfig",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+      "textos": {
+        "descripcion": "Al conectar algo nuevo, Windows usa solo los controladores que ya tiene. Un dispositivo puede quedar sin funcionar hasta que instales el suyo. Vale para todas las cuentas del equipo.",
+        "riesgo": "Los controladores también traen arreglos de seguridad y de fallas: hay que bajarlos a mano del sitio del fabricante.",
+        "titulo": "Bloquear la búsqueda de controladores en Windows Update"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "DisableAutoInstall",
+          "referencia": "WindowsStore.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        }
+      ],
+      "nombre": "AutoDownload",
+      "requiere": "reiniciar",
+      "riesgo": "alto",
+      "ruta": "Software\\Policies\\Microsoft\\WindowsStore",
+      "textos": {
+        "descripcion": "Las aplicaciones de Microsoft Store no se actualizan solas. Se pueden actualizar a mano desde la Tienda. Vale para todas las cuentas del equipo.",
+        "riesgo": "Las aplicaciones quedan sin arreglos de seguridad ni de fallas hasta que las actualices a mano.",
+        "titulo": "Desactivar la actualización automática de la Tienda"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
     }
   ],
   "regla_seguridad": [

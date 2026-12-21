@@ -613,6 +613,111 @@
           "es_directiva": false
         },
         "requiere": "nada",
+        "riesgo": "alto"
+      },
+      "id": "tsk-7642c60c4947bf0c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
+      },
+      "procedencia": [
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 29048,
+            "hasta": 29048
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 33,
+            "hasta": 33
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 41,
+            "hasta": 41
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
         "riesgo": "bajo"
       },
       "id": "tsk-a9622f99b177df66",

@@ -53,6 +53,83 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-37d4c26805a836f4"
+      ],
+      "id": "apagar-actualizaciones.automaticas",
+      "orden": 20,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-288f6da39217a633",
+        "reg-37280bc4fa321d1c",
+        "reg-ad3fe829067cef95",
+        "reg-45f3c221e24a8406",
+        "reg-a2a20d192f6f5b20",
+        "reg-496221d4e6ef1576"
+      ],
+      "id": "apagar-actualizaciones.conexion",
+      "orden": 10,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-a741663b4ba77bc6",
+        "reg-dcc267cc83135182"
+      ],
+      "id": "apagar-actualizaciones.controladores",
+      "orden": 60,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-21ef687c5e221547"
+      ],
+      "id": "apagar-actualizaciones.manual",
+      "orden": 30,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "svc-38490bbbc4784a49",
+        "svc-0d67156b11b92f72"
+      ],
+      "id": "apagar-actualizaciones.servicios",
+      "orden": 40,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "tsk-7642c60c4947bf0c"
+      ],
+      "id": "apagar-actualizaciones.tarea",
+      "orden": 50,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-feea336961ab030a"
+      ],
+      "id": "apagar-actualizaciones.tienda",
+      "orden": 70,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-5b2f19fafab8081a"
       ],
       "id": "apariencia.oscuro-aplicaciones",
@@ -2447,6 +2524,11 @@
     {
       "id": "actualizaciones",
       "orden": 290
+    },
+    {
+      "id": "apagar-actualizaciones",
+      "orden": 295,
+      "padre": "actualizaciones"
     },
     {
       "id": "uso",

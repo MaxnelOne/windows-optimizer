@@ -1,6 +1,59 @@
 {
   "adr": "0019",
   "atomos": {
+    "svc-0d67156b11b92f72": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-0d67156b11b92f72",
+      "objetivo": {
+        "nombre": "UsoSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
     "svc-2953831ef56b0a27": {
       "accion": "establecer_inicio",
       "alcance": "sistema",
@@ -53,6 +106,59 @@
       },
       "tipo": "servicio",
       "valor": "manual"
+    },
+    "svc-38490bbbc4784a49": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-38490bbbc4784a49",
+      "objetivo": {
+        "nombre": "wuauserv",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
     },
     "svc-57a3151d55535749": {
       "accion": "establecer_inicio",
@@ -437,6 +543,58 @@
       "objetivo": {
         "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
         "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-7642c60c4947bf0c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "alto"
+      },
+      "id": "tsk-7642c60c4947bf0c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
       },
       "relaciones": {
         "conflictos": [],
@@ -998,6 +1156,142 @@
   },
   "casos": [
     {
+      "atomo": "svc-0d67156b11b92f72",
+      "caso": "svc-0d67156b11b92f72-de-fabrica",
+      "equipo": {
+        "servicios": {
+          "UsoSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "UsoSvc": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-0d67156b11b92f72",
+      "caso": "svc-0d67156b11b92f72-en-ejecucion",
+      "equipo": {
+        "servicios": {
+          "UsoSvc": {
+            "en_ejecucion": true,
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "UsoSvc": {
+              "en_ejecucion": true,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": true,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-0d67156b11b92f72",
+      "caso": "svc-0d67156b11b92f72-diferido",
+      "equipo": {
+        "servicios": {
+          "UsoSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "UsoSvc": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": true
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico_retrasado"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-0d67156b11b92f72",
+      "caso": "svc-0d67156b11b92f72-ya-aplicado",
+      "equipo": {
+        "servicios": {
+          "UsoSvc": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado",
+            "retrasado": false
+          }
+        }
+      },
+      "espera": {
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "deshabilitado"
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-0d67156b11b92f72",
+      "caso": "svc-0d67156b11b92f72-no-existe",
+      "equipo": {},
+      "espera": {
+        "error": {
+          "codigo": "OBJETIVO_INEXISTENTE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "T-007"
+    },
+    {
       "atomo": "svc-2953831ef56b0a27",
       "caso": "svc-2953831ef56b0a27-de-fabrica",
       "equipo": {
@@ -1124,6 +1418,142 @@
     {
       "atomo": "svc-2953831ef56b0a27",
       "caso": "svc-2953831ef56b0a27-no-existe",
+      "equipo": {},
+      "espera": {
+        "error": {
+          "codigo": "OBJETIVO_INEXISTENTE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-38490bbbc4784a49",
+      "caso": "svc-38490bbbc4784a49-de-fabrica",
+      "equipo": {
+        "servicios": {
+          "wuauserv": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "wuauserv": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-38490bbbc4784a49",
+      "caso": "svc-38490bbbc4784a49-en-ejecucion",
+      "equipo": {
+        "servicios": {
+          "wuauserv": {
+            "en_ejecucion": true,
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "wuauserv": {
+              "en_ejecucion": true,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": true,
+          "existia": true,
+          "inicio": "automatico"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-38490bbbc4784a49",
+      "caso": "svc-38490bbbc4784a49-diferido",
+      "equipo": {
+        "servicios": {
+          "wuauserv": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "servicios": {
+            "wuauserv": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": true
+            }
+          }
+        },
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "automatico_retrasado"
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-38490bbbc4784a49",
+      "caso": "svc-38490bbbc4784a49-ya-aplicado",
+      "equipo": {
+        "servicios": {
+          "wuauserv": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado",
+            "retrasado": false
+          }
+        }
+      },
+      "espera": {
+        "estado_previo": {
+          "en_ejecucion": false,
+          "existia": true,
+          "inicio": "deshabilitado"
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "svc-38490bbbc4784a49",
+      "caso": "svc-38490bbbc4784a49-no-existe",
       "equipo": {},
       "espera": {
         "error": {
@@ -1991,6 +2421,66 @@
     {
       "atomo": "tsk-31ab8f1c2998409c",
       "caso": "tsk-31ab8f1c2998409c-no-existe",
+      "equipo": {},
+      "espera": {
+        "error": {
+          "codigo": "OBJETIVO_INEXISTENTE"
+        },
+        "resultado": "omitido"
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "tsk-7642c60c4947bf0c",
+      "caso": "tsk-7642c60c4947bf0c-de-fabrica",
+      "equipo": {
+        "tareas": {
+          "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+            "habilitada": true
+          }
+        }
+      },
+      "espera": {
+        "equipo_aplicado": {
+          "tareas": {
+            "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+              "habilitada": false
+            }
+          }
+        },
+        "estado_previo": {
+          "existia": true,
+          "habilitada": true
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "tsk-7642c60c4947bf0c",
+      "caso": "tsk-7642c60c4947bf0c-ya-aplicado",
+      "equipo": {
+        "tareas": {
+          "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "estado_previo": {
+          "existia": true,
+          "habilitada": false
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007"
+    },
+    {
+      "atomo": "tsk-7642c60c4947bf0c",
+      "caso": "tsk-7642c60c4947bf0c-no-existe",
       "equipo": {},
       "espera": {
         "error": {
