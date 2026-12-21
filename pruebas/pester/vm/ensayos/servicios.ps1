@@ -87,6 +87,9 @@ foreach ($p in $plantillas) {
     $pu += "$($p.n): error $e, por $por $($p.inicio) -> $luego, vuelve $(-not @(Get-Cambios $antes (Get-Foto $p.n)).Count); $(@($x | Sort-Object -Unique) -join '; ')"
 }
 Add-Dato 'por usuario' $pu
+# Lo mismo por el registro, que es como las cambia el motor (ADR 0019)
+$mal = @(); foreach ($p in $plantillas) { $antes = Get-Foto $p.n; $a = 4; if ($p.inicio -eq 4) { $a = 3 }; try { Set-Reg $p.n 'Start' $a; if ((Get-Reg $p.n) -notlike "$a/*") { $mal += "$($p.n) no quedo" }; Set-Reg $p.n 'Start' $p.inicio } catch { $mal += "$($p.n) no se deja" }; if (@(Get-Cambios $antes (Get-Foto $p.n)).Count) { $mal += "$($p.n) no vuelve" } }
+Add-Caso 'las plantillas se cambian por el registro y vuelven identicas' '' ($mal -join ' | ')
 # Una persona que entra con la plantilla deshabilitada: nace la copia?
 $una = @($plantillas | Where-Object { $_.n -ceq 'CDPUserSvc' })[0]
 if ($una) {
@@ -107,4 +110,4 @@ Add-Dato 'cambiaron solos' $solos
 $mal = @(); foreach ($s in $puede) { $e = [Scm]::Inicio($s.n, $s.inicio); $x = Get-Reg $s.n; if ($e -or $x -cne $inicial[$s.n]) { $mal += "$($s.n) $e $x" } }
 Add-Caso 'al revertir todo, cada inicio queda como al principio' '' ($mal -join ' | ')
 Start-Sleep 20; Add-Dato '20 s despues de revertir cambiaron solos' @($puede | Where-Object { (Get-Reg $_.n) -cne $inicial[$_.n] } | ForEach-Object { "$($_.n) $($inicial[$_.n]) -> $(Get-Reg $_.n)" })
-Save-Ensayo 4
+Save-Ensayo 5

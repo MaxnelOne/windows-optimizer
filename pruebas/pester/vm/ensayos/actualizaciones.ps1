@@ -30,9 +30,13 @@ function Clear-Politicas { [Microsoft.Win32.Registry]::LocalMachine.DeleteSubKey
 Add-Dato 'servicios' @($servicios | ForEach-Object { "$_ $(Get-Reg $_) protegido $([Scm]::Ver($_)[3])" })
 Add-Dato 'tareas' @(Get-Tareas | ForEach-Object { "$($_.Path) $(if ($_.Enabled) { 'habilitada' } else { 'deshabilitada' })" })
 $habiaPol = @(Get-FotoClave $pol); Add-Dato 'directivas que ya habia' $habiaPol
+Add-Dato 'busqueda tal como viene' (Find-Actualizaciones)
+# La Sandbox trae Windows Update apagado: se le sacan sus directivas y se prende UsoSvc. WaaSMedicSvc sigue deshabilitado, asi que
+# aca no se puede saber si Windows lo volveria a prender solo
+Clear-Politicas; Add-Dato 'prender UsoSvc' ([Scm]::Inicio('UsoSvc', 2)); Add-Dato 'prender WaaSMedicSvc' ([Scm]::Inicio('WaaSMedicSvc', 3)); Add-Dato 'arrancar' @(Restart-Cliente)
 $base = Find-Actualizaciones; Add-Dato 'busqueda de partida' $base; $sirve = $base -like 'encuentra*'
 Add-Caso 'la VM puede buscar actualizaciones (si no, lo de abajo no prueba nada)' 'True' $sirve
-if ($habiaPol[0] -notlike '*no existe') { 'La VM trae directivas propias: no se siguen los ensayos que las cambian'; Save-Ensayo 6 }
+if (-not $sirve) { 'Ni asi busca: no se sigue'; Save-Ensayo 6 }
 
 '== 2. Que se deja cambiar: ida y vuelta de cada cosa'
 $s2 = @(); $malos = @(); $siServ = @()
