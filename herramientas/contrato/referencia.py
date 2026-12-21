@@ -378,7 +378,7 @@ def preparar(atomos, reg, sid):
         elif 'colmena' not in o and sin_fuente(e, previo):
             e = omitir(e, 'FUENTE_NO_DISPONIBLE')
         else:
-            e.update(estado_previo=comparable(previo) if 'colmena' not in o else previo,
+            e.update(estado_previo={k: v for k, v in previo.items() if k != 'aplicado'},
                      resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
         hechas[a['id']] = e
     return list(hechas.values())
