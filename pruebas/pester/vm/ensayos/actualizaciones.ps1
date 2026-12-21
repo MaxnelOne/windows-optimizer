@@ -26,6 +26,17 @@ function Restart-Cliente { foreach ($s in 'wuauserv', 'UsoSvc') { try { Stop-Ser
 function Invoke-Empujon { $uso = "$env:SystemRoot\System32\UsoClient.exe"; if (Test-Path $uso) { & $uso StartScan | Out-Null }; [void][Scm]::Arrancar('WaaSMedicSvc'); foreach ($t in Get-Tareas) { if ($t.Enabled) { try { [void]$t.Run($null) } catch { $null = $_ } } } }
 function Clear-Politicas { [Microsoft.Win32.Registry]::LocalMachine.DeleteSubKeyTree($pol, $false) }
 
+# Quién cambió el tipo de inicio de un servicio (evento 7040 del sistema)
+function Get-Quien([DateTime]$Desde) { try { @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 7040; StartTime = $Desde } -ErrorAction Stop | ForEach-Object { $u = [string]$_.UserId; "$($_.Properties[3].Value): $($_.Properties[1].Value) a $($_.Properties[2].Value), cuenta $u" } | Select-Object -First 30) } catch { 'sin eventos' } }
+# Sin las directivas, qué hace falta para que vuelva a buscar: de lo más simple a lo más fuerte. Para en lo primero que alcanza
+function Get-Vuelta {
+    $copia = 'SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\UpdatePolicy\GPCache'
+    [void](Restart-Cliente); $b = Find-Actualizaciones; "reiniciar los servicios: $b"; if ($b -like 'encuentra*') { return }
+    "copia de las directivas: $(@(Get-FotoClave $copia | Where-Object { $_ -match 'WUServer|UseWUServer|DoNotConnect' }) -join ' ; ')"
+    & "$env:SystemRoot\System32\gpupdate.exe" /target:computer /force /wait:60 | Out-Null; [void](Restart-Cliente); $b = Find-Actualizaciones; "gpupdate: $b"; if ($b -like 'encuentra*') { return }
+    foreach ($n in 'Refresh Group Policy Cache', 'Scheduled Start') { try { [void](Get-Tarea "\Microsoft\Windows\WindowsUpdate\$n").Run($null) } catch { "tarea $($n): $(Get-Codigo $_)" } }; Start-Sleep 30; $b = Find-Actualizaciones; "las tareas de WindowsUpdate: $b"; if ($b -like 'encuentra*') { return }
+    for ($n = 1; $n -le 5; $n++) { Start-Sleep 120; $b = Find-Actualizaciones; if ($b -like 'encuentra*') { break } }; "esperar $(2 * [Math]::Min($n, 5)) minutos: $b"
+}
 '== 1. Lo que trae la VM'
 Add-Dato 'servicios' @($servicios | ForEach-Object { "$_ $(Get-Reg $_) protegido $([Scm]::Ver($_)[3])" })
 Add-Dato 'tareas' @(Get-Tareas | ForEach-Object { "$($_.Path) $(if ($_.Enabled) { 'habilitada' } else { 'deshabilitada' })" })
@@ -53,7 +64,14 @@ $p = 'si'; try { Set-Reg "$pol\AU" 'NoAutoUpdate' 1; Clear-Politicas } catch { $
 Add-Caso 'cada cosa vuelve identica' '' ($malos -join ', ')
 $foto = Get-FotoTodo; $partida = Get-Estado; Add-Dato 'estado de partida' $partida
 
-'== 3. Solo las directivas'
+"== 3. Solo los servicios que se dejan, $Espera s"
+foreach ($s in $siServ) { [void][Scm]::Inicio($s.n, 4) }; foreach ($s in $siServ) { try { Stop-Service $s.n -Force -ErrorAction Stop -WarningAction SilentlyContinue } catch { $null = $_ } }
+$puesto = Get-Estado; $desde = Get-Date; $b = Find-Actualizaciones; Invoke-Empujon; $visto = @()
+for ($n = 0; $n -lt $Espera; $n += 15) { Start-Sleep 15; foreach ($s in $siServ) { $r = Get-Reg $s.n; if ($r -cnotlike '4/*') { $visto += "$($s.n) paso a $r" } } }
+Add-Dato 'solo servicios' ([ordered]@{ recien_puesto = $puesto; busqueda_pedida = $b; volvieron_solos = @($visto | Sort-Object -Unique); al_final = (Get-Estado); eventos = (Get-Eventos $desde); quien_cambio_el_inicio = (Get-Quien $desde); busqueda_al_final = (Find-Actualizaciones) })
+foreach ($s in $siServ) { [void][Scm]::Inicio($s.n, $s.i) }; [void](Restart-Cliente); Add-Dato 'servicios de vuelta, vuelve a buscar' (Find-Actualizaciones)
+
+'== 4. Solo las directivas'
 $variantes = [ordered]@{
     'AU NoAutoUpdate=1' = { Set-Reg "$pol\AU" 'NoAutoUpdate' 1 }
     'DisableWindowsUpdateAccess=1' = { Set-Reg $pol 'DisableWindowsUpdateAccess' 1 }
@@ -65,13 +83,7 @@ foreach ($k in $variantes.Keys) {
     Add-Dato "con $k" ([ordered]@{ busqueda_pedida = $b; eventos = (Get-Eventos $desde); directiva_sigue = -not @(Get-Cambios $antesP (Get-FotoClave $pol)).Count; estado = (Get-Estado) })
     Clear-Politicas
 }
-[void](Restart-Cliente); Add-Dato 'sin directivas, vuelve a buscar' (Find-Actualizaciones)
-
-"== 4. Solo los servicios que se dejan, $Espera s"
-foreach ($s in $siServ) { [void][Scm]::Inicio($s.n, 4) }; foreach ($s in $siServ) { try { Stop-Service $s.n -Force -ErrorAction Stop -WarningAction SilentlyContinue } catch { $null = $_ } }
-$puesto = Get-Estado; $desde = Get-Date; $b = Find-Actualizaciones; Invoke-Empujon; $visto = @()
-for ($n = 0; $n -lt $Espera; $n += 15) { Start-Sleep 15; foreach ($s in $siServ) { $r = Get-Reg $s.n; if ($r -cnotlike '4/*') { $visto += "$($s.n) paso a $r" } } }
-Add-Dato 'solo servicios' ([ordered]@{ recien_puesto = $puesto; busqueda_pedida = $b; volvieron_solos = @($visto | Sort-Object -Unique); al_final = (Get-Estado); eventos = (Get-Eventos $desde); busqueda_al_final = (Find-Actualizaciones) })
+Add-Dato 'sin directivas' (Get-Vuelta)
 
 "== 5. Todo junto: servicios, tareas y directivas, $Espera s"
 foreach ($s in $siServ) { [void][Scm]::Inicio($s.n, 4) }; foreach ($t in $siT) { if ($t.si) { [void](Set-Habilitada $t.r $false) } }; foreach ($k in $variantes.Keys) { & $variantes[$k] }
@@ -79,12 +91,12 @@ foreach ($s in $siServ) { try { Stop-Service $s.n -Force -ErrorAction Stop -Warn
 $puesto = Get-Estado; $antesP = Get-FotoClave $pol; $desde = Get-Date; $b = Find-Actualizaciones; Invoke-Empujon; $visto = @()
 for ($n = 0; $n -lt $Espera; $n += 15) { Start-Sleep 15; foreach ($s in $siServ) { $r = Get-Reg $s.n; if ($r -cnotlike '4/*') { $visto += "$($s.n) paso a $r" } }; foreach ($t in $siT) { if ($t.si -and (Get-Tarea $t.r).Enabled) { $visto += "$($t.r) se habilito" } } }
 $ultima = Find-Actualizaciones
-Add-Dato 'todo junto' ([ordered]@{ recien_puesto = $puesto; busqueda_pedida = $b; volvieron_solos = @($visto | Sort-Object -Unique); al_final = (Get-Estado); directivas_siguen = -not @(Get-Cambios $antesP (Get-FotoClave $pol)).Count; eventos = (Get-Eventos $desde); busqueda_al_final = $ultima })
+Add-Dato 'todo junto' ([ordered]@{ recien_puesto = $puesto; busqueda_pedida = $b; volvieron_solos = @($visto | Sort-Object -Unique); al_final = (Get-Estado); directivas_siguen = -not @(Get-Cambios $antesP (Get-FotoClave $pol)).Count; eventos = (Get-Eventos $desde); quien_cambio_el_inicio = (Get-Quien $desde); busqueda_al_final = $ultima })
 Add-Caso 'con todo puesto no se puede buscar' 'True' ($ultima -like 'falla*')
 Add-Caso 'con todo puesto nada volvio solo' '' (@($visto | Sort-Object -Unique) -join ', ')
 
 '== 6. Revertir todo'
 foreach ($s in $siServ) { [void][Scm]::Inicio($s.n, $s.i) }; foreach ($t in $siT) { [void](Set-Habilitada $t.r $t.si) }; Clear-Politicas
 $dif = @(Get-Cambios $foto (Get-FotoTodo)); Add-Caso 'queda identico: servicios, directivas y tareas' '' ($dif -join ' ; ')
-Add-Dato 'arrancar de nuevo' @(Restart-Cliente); $b = Find-Actualizaciones; Add-Dato 'busqueda despues de revertir' $b; Add-Caso 'vuelve a buscar' 'True' ($b -like 'encuentra*')
+$b = @(Get-Vuelta); Add-Dato 'busqueda despues de revertir' $b; Add-Caso 'vuelve a buscar' 'True' ($b[-1] -like '*encuentra*')
 Save-Ensayo 6

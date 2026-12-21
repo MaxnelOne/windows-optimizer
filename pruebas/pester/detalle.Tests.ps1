@@ -26,18 +26,22 @@ function New-Microsoft([string]$Id, [string]$Respalda) { @{ clase = 'hecho'; cla
 Describe 'Detalle completo de una opción' {
     $app = Get-AppDe $catalogo $true
     It 'las opciones del catálogo muestran todos sus cambios y todas sus fuentes, y ningún renglón se pasa en la ventana más chica' {
-        $mal = @(); $n = 0; $fuentes = 0; $registro = $app.Sistema.Registro
-        # Sin registro: si el detalle lo leyera, fallaría
-        $app.Sistema.Registro = $null
+        $mal = @(); $n = 0; $fuentes = 0; $registro = $app.Sistema.Registro; $equipo = $app.Sistema.Equipo
+        # Sin registro ni equipo: si el detalle los leyera, fallaría
+        $app.Sistema.Registro = $null; $app.Sistema.Equipo = $null
         try {
             foreach ($c in $catalogo.Caracteristicas) {
                 $n++; $r = Get-Renglones $app $c.id; foreach ($x in $r) { if ($x.Length -gt 61) { $mal += "$($c.id) largo" } }
                 $cambia = Get-Junto (Get-Parte $r 'ui.detalle.cambia' 'ui.detalle.si_no'); $de = Get-Junto (Get-Parte $r 'ui.detalle.fuentes'); $exacto = $false; $ms = $false
                 foreach ($id in $c.atomos) {
-                    $a = $catalogo.PorId[$id]; $o = $a.objetivo; $p = Get-Captura $registro $a.accion (Resolve-Objetivo $a $Sid)
+                    $a = $catalogo.PorId[$id]; $o = $a.objetivo; $p = (Get-Lectura @{ Registro = $registro; Equipo = $equipo } $a (Get-ObjetivoResuelto $a $Sid)).captura
                     $ahora = $t['ui.valor.no_existe']; if ($p.valor_existia) { $ahora = "$($p.valor) ($($p.tipo_dato))" }
                     $queda = [string]$a.valor; if (-not $queda) { $queda = $t['ui.valor.vacio'] }
                     $espera = "Clave: $($o.colmena)\$($o.ruta) Nombre: $($o.nombre) Ahora: $ahora Queda: $queda ($($a.tipo_dato))" -replace '\s', ''
+                    if ($a.tipo -ceq 'servicio') {
+                        $espera = Get-Junto "Servicio: $($o.nombre)", $(if ($o.por_usuario) { $t['ui.detalle.por_usuario'] } elseif ($a.valor -ceq 'deshabilitado') { $t['ui.detalle.sigue'] }), "Ahora: $($t["ui.inicio.$($p.inicio)"]) Queda: $($t["ui.inicio.$($a.valor)"])"
+                    }
+                    if ($a.tipo -ceq 'tarea_programada') { $espera = Get-Junto "Tarea: $($o.carpeta)$($o.nombre) Ahora: $($t['ui.tarea.habilitada']) Queda: $($t['ui.tarea.deshabilitada'])" }
                     if (-not $cambia.Contains($espera)) { $mal += "$($c.id) $id cambio" }
                     foreach ($f in $a.procedencia) {
                         $fuentes++
@@ -51,12 +55,12 @@ Describe 'Detalle completo de una opción' {
                 if (-not $ms -and -not $de.Contains((Get-Junto $t['ui.fuente.sin_microsoft']))) { $mal += "$($c.id) falta" }
             }
         }
-        finally { $app.Sistema.Registro = $registro }
+        finally { $app.Sistema.Registro = $registro; $app.Sistema.Equipo = $equipo }
         ($mal | Select-Object -First 8) -join ', ' | Should BeExactly ''
-        "$n $fuentes" | Should BeExactly '221 1133'
+        "$n $fuentes" | Should BeExactly '228 1240'
     }
     It 'lo que guarda la lectura da el mismo estado que el motor' {
-        $s = $app.Sistema; $mal = @($catalogo.Atomos | Where-Object { $app.Detecciones[$_.id] -cne (Get-Lectura $s $_ (Resolve-Objetivo $_ $Sid)).deteccion -or -not $app.Lecturas[$_.id] }); $mal.Count | Should Be 0
+        $s = $app.Sistema; $mal = @($catalogo.Atomos | Where-Object { $app.Detecciones[$_.id] -cne (Get-Lectura $s $_ (Get-ObjetivoResuelto $_ $Sid)).deteccion -or -not $app.Lecturas[$_.id] }); $mal.Count | Should Be 0
     }
     It 'con D y las flechas se recorre entero en 61x20, y el panel dice cuántos cambios y fuentes hay' {
         $id = @($app.Arbol.Visibles | Sort-Object { - $app.PorCaracteristica[$_].atomos.Count }, { $_ })[0]; $r = Get-Renglones $app $id
@@ -98,7 +102,7 @@ Describe 'Detalle completo de una opción' {
         $iguales = 0
         foreach ($c in $catalogo.Caracteristicas) {
             $titulo = $t["caracteristica.$($c.id).titulo"]; if ($c.atomos.Count -ne 1 -or $t["atomo.$($c.atomos[0]).titulo"] -cne $titulo) { continue }
-            $iguales++; $r = Get-Parte (Get-Renglones $app $c.id 200) 'ui.detalle.cambia' 'ui.detalle.si_no'; "$($c.id) $($r[1])" | Should BeExactly "$($c.id)   $(Get-Texto $t 'ui.detalle.accion' @{ accion = $t['ui.accion.establecer_valor'] })"
+            $iguales++; $r = Get-Parte (Get-Renglones $app $c.id 200) 'ui.detalle.cambia' 'ui.detalle.si_no'; "$($c.id) $($r[1])" | Should BeExactly "$($c.id)   $(Get-Texto $t 'ui.detalle.accion' @{ accion = $t["ui.accion.$($catalogo.PorId[$c.atomos[0]].accion)"] })"
         }
         $iguales -gt 0 | Should Be $true
     }
