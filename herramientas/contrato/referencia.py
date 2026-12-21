@@ -2,7 +2,7 @@
 
 No es un motor: no toca Windows. Fija, sin ambigüedad, lo que los ADR 0004 a 0008, 0011 y 0012
 dicen en prosa, y comprueba los vectores de pruebas/vectores/contrato/ (ver su README). Cubre el núcleo
-y los tipos registro, servicio y tarea_programada (ADR 0019). Si un ADR y este archivo se contradicen, es un error del contrato: se
+y los tipos registro, servicio y tarea_programada (ADR 0019), appx, caracteristica_opcional, capacidad y comando (ADR 0021). Si un ADR y este archivo se contradicen, es un error del contrato: se
 corrige, no se elige.
 """
 import hashlib
@@ -16,7 +16,6 @@ else:
 MOTIVOS = ['MOTOR', 'EDICION', 'BUILD', 'ARQUITECTURA', 'USUARIO_DESTINO', 'IRREVERSIBLE', 'NO_APLICABLE', 'DEPENDENCIA']
 DE_VALOR = ('establecer_valor', 'eliminar_valor')
 m = canonico.minus_ascii
-cumple = semantica.cumple
 
 
 # ---------- registro en memoria ----------
@@ -29,10 +28,14 @@ class Registro:
     error ('no_conserva'). Para la lectura de otro proceso (ADR 0016): una clave en la que este proceso escribe
     en una copia privada ('privada'), o que esa lectura no puede comparar ('sin_independiente').
     equipo (ADR 0019): {servicios: {nombre: {inicio, retrasado, en_ejecucion, clase, falla}}, tareas: {ruta:
-    {habilitada, falla}}}. falla: 'ilegible', 'acceso_denegado' al escribir, o 'no_conserva'."""
+    {habilitada, falla}}}. falla: 'ilegible', 'acceso_denegado' al escribir, o 'no_conserva'.
+    ADR 0021: apps: {nombre: {instalado (para el usuario destino), aprovisionado}}; caracteristicas: {nombre: {estado}} y
+    capacidades: {nombre: {estado}}, con los estados de DISM y los pendientes (<estado>_pendiente); comandos: {interprete:
+    {actual, deja}}, una simulación del valor que el comando cambia: la captura lee actual, aplicar deja deja y revertir
+    repone el valor inicial. Un comando falla además con 'codigo_salida' (sale con otro código) o 'tiempo'."""
 
     def __init__(self, claves, fallas=None, equipo=None):
-        self.equipo = {k: {m(n): {'nombre': n, **({'retrasado': False} if k == 'servicios' else {}), **x} for n, x in (equipo or {}).get(k, {}).items()} for k in ('servicios', 'tareas')}
+        self.equipo = {k: {m(n): {'nombre': n, **({'retrasado': False} if k == 'servicios' else {}), **x} for n, x in (equipo or {}).get(k, {}).items()} for k in CLASES}
         self.claves = {}
         self.fallas = {m(k): v for k, v in (fallas or {}).items()}
         for ruta, valores in claves.items():
@@ -111,12 +114,29 @@ def raiz(resuelto):
 
 
 AUSENTE = {'existia': False}
+CLASES = ('servicios', 'tareas', 'apps', 'caracteristicas', 'capacidades', 'comandos')
+
+
+def clase(o):
+    """Qué clase de cosa del equipo nombra un objetivo que no es de registro."""
+    if 'carpeta' in o:
+        return 'tareas'
+    if 'por_usuario' in o:
+        return 'servicios'
+    if 'ambito' in o:
+        return 'apps'
+    if 'interprete' in o:
+        return 'comandos'
+    return 'capacidades' if '~' in o['nombre'] else 'caracteristicas'
 
 
 def en_equipo(o, reg):
-    """El servicio o la tarea de este objetivo, o None si no está o no es de los que el átomo puede tocar."""
-    if 'carpeta' in o:
+    """Lo que nombra este objetivo, o None si no está o no es de lo que el átomo puede tocar."""
+    c = clase(o)
+    if c == 'tareas':
         return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))
+    if c != 'servicios':
+        return reg.equipo[c].get(m(o['interprete'] if c == 'comandos' else o['nombre']))
     x = reg.equipo['servicios'].get(m(o['nombre']))
     return x if x and x.get('clase', 'servicio') == ('plantilla' if o['por_usuario'] else 'servicio') else None
 
@@ -127,52 +147,105 @@ def capturar_equipo(o, reg):
         return AUSENTE
     if x.get('falla') == 'ilegible':
         return None
-    if 'carpeta' in o:
+    c = clase(o)
+    if c == 'tareas':
         return {'existia': True, 'habilitada': x['habilitada']}
+    if c == 'apps':
+        if not x['instalado'] and not x['aprovisionado']:
+            return AUSENTE
+        return {'instalado': x['instalado'], 'aprovisionado': x['aprovisionado']}
+    if c in ('caracteristicas', 'capacidades'):
+        return {'estado': x['estado'].removesuffix('_pendiente')}  # un pendiente cuenta como el estado al que va (H-19)
+    if c == 'comandos':
+        return {'valor_inicial': x['actual'], 'aplicado': x['actual'] == x['deja']}
     if x['inicio'] == 'automatico':
         return {'existia': True, 'inicio': 'automatico_retrasado' if x.get('retrasado') else 'automatico', 'en_ejecucion': x['en_ejecucion']}
     return {'existia': True, 'inicio': x['inicio'], 'en_ejecucion': x['en_ejecucion'], **({'retrasado': True} if x.get('retrasado') else {})}
 
 
 def comparable(estado):
-    """en_ejecucion es informativo: que un servicio arranque o pare solo no es un cambio."""
-    return {k: v for k, v in estado.items() if k != 'en_ejecucion'}
+    """en_ejecucion es informativo: que un servicio arranque o pare solo no es un cambio. aplicado es la respuesta de la
+    consulta de un comando, que no se guarda."""
+    return {k: v for k, v in estado.items() if k not in ('en_ejecucion', 'aplicado')}
+
+
+def cumple(accion, deseado, actual):
+    """La de semantica; un comando lo contesta su consulta."""
+    return actual['aplicado'] if accion == 'ejecutar' else semantica.cumple(accion, deseado, actual)
+
+
+def sin_fuente(a, previo):
+    """True si el átomo no se podría revertir sin internet desde ese estado (ADR 0021): desinstalar, si el paquete no
+    queda aprovisionado, y habilitar, si la característica no tiene sus archivos."""
+    if a['tipo'] == 'appx' and a['accion'] == 'desinstalar' and a['estrategia'] != 'ninguna':
+        return previo['instalado'] and not previo['aprovisionado']
+    return a['tipo'] == 'caracteristica_opcional' and a['accion'] == 'habilitar' and previo['estado'] == 'deshabilitada_sin_carga'
+
+
+def como_entrada(atomo):
+    return {'tipo': atomo['tipo'], 'accion': atomo['accion'], 'estrategia': atomo['reversion']['estrategia']}
+
+
+FALLA_COMANDO = {'codigo_salida': 'COMANDO_FALLIDO', 'tiempo': 'TIEMPO_AGOTADO'}
 
 
 def dejar(o, estado, reg):
-    """Escribe un estado; False si el sistema lo rechaza. La marca de inicio diferido se toca solo si el estado es
-    automático o si hay que reponer una que no tenía efecto. Nunca detiene ni arranca nada."""
-    x = en_equipo(o, reg)
+    """Escribe un estado; devuelve el código de error si el sistema lo rechaza, o None. La marca de inicio diferido se
+    toca solo si el estado es automático o si hay que reponer una que no tenía efecto. Nunca detiene ni arranca nada.
+    Al revertir una aplicación solo se la vuelve a registrar: el aprovisionamiento no se toca."""
+    x, c = en_equipo(o, reg), clase(o)
     if x.get('falla') == 'acceso_denegado':
-        return False
+        return 'ACCESO_DENEGADO'
+    if x.get('falla') in FALLA_COMANDO:
+        return FALLA_COMANDO[x['falla']]
     if x.get('falla') == 'no_conserva':
-        return True
-    if 'carpeta' in o:
+        return None
+    if c == 'tareas':
         x['habilitada'] = estado['habilitada']
-        return True
+        return None
+    if c == 'apps':
+        x.update({k: estado[k] for k in ('instalado', 'aprovisionado') if k in estado and (k == 'instalado' or not estado[k])})
+        return None
+    if c in ('caracteristicas', 'capacidades'):
+        x['estado'] = estado['estado']
+        return None
+    if c == 'comandos':
+        x['actual'] = x['deja'] if estado.get('ejecutar') else estado['valor_inicial']
+        return None
     if estado['inicio'].startswith('automatico'):
         x['inicio'], x['retrasado'] = 'automatico', estado['inicio'] == 'automatico_retrasado'
     else:
         x['inicio'] = estado['inicio']
         if 'retrasado' in estado:
             x['retrasado'] = estado['retrasado']
-    return True
+    return None
 
 
 def que_deja(entrada):
-    return {'inicio': entrada['valor']} if entrada['tipo'] == 'servicio' else {'habilitada': entrada['accion'] == 'habilitar'}
+    t, accion = entrada['tipo'], entrada['accion']
+    if t == 'servicio':
+        return {'inicio': entrada['valor']}
+    if t == 'appx':
+        return {'instalado' if accion == 'desinstalar' else 'aprovisionado': False}
+    if t == 'caracteristica_opcional':
+        return {'estado': 'habilitada' if accion == 'habilitar' else 'deshabilitada'}
+    if t == 'capacidad':
+        return {'estado': 'no_presente'}
+    if t == 'comando':
+        return {'ejecutar': True}
+    return {'habilitada': accion == 'habilitar'}
 
 
 def cambiar_equipo(e, reg):
-    """La segunda fase para un servicio o una tarea. Los confirma el propio Windows, que es otro proceso (ADR 0016)."""
+    """La segunda fase para lo que no es registro. Lo confirma el propio Windows, que es otro proceso (ADR 0016)."""
     o = e['objetivo_resuelto']
     actual = capturar_equipo(o, reg)
     if actual is None or actual == AUSENTE:
         return omitir(e, 'CAPTURA_IMPOSIBLE' if actual is None else 'OBJETIVO_INEXISTENTE')
     if comparable(actual) != comparable(e['estado_previo']):
         return omitir(e, 'MODIFICADO_ANTES')
-    if not dejar(o, que_deja(e), reg):
-        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
+    if error := dejar(o, que_deja(e), reg):
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': error}}
     if not cumple(e['accion'], e, capturar_equipo(o, reg)):
         return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
     return {**e, 'resultado': 'aplicado'}
@@ -181,15 +254,18 @@ def cambiar_equipo(e, reg):
 def revertir_equipo(e, reg, confirma):
     o, previo = e['objetivo_resuelto'], comparable(e['estado_previo'])
     actual = capturar_equipo(o, reg)
-    if actual == AUSENTE:
-        return {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}
+    if actual == AUSENTE:  # una aplicación desinstalada que ya no está aprovisionada no tiene de dónde volver
+        return {'resultado': 'omitido', 'error': {'codigo': 'FUENTE_NO_DISPONIBLE' if e['tipo'] == 'appx' else 'OBJETIVO_INEXISTENTE'}}
     if actual is None:
         return {'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
     if comparable(actual) != previo:
         if not (confirma or cumple(e['accion'], e, actual)):
             return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}
-        if not dejar(o, {'retrasado': False, **previo}, reg):
-            return {'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
+        if e['tipo'] == 'appx' and not actual['aprovisionado'] or e['tipo'] == 'caracteristica_opcional' and \
+                previo['estado'] == 'habilitada' and actual['estado'] == 'deshabilitada_sin_carga':
+            return {'resultado': 'omitido', 'error': {'codigo': 'FUENTE_NO_DISPONIBLE'}}
+        if error := dejar(o, {'retrasado': False, **previo} if clase(o) == 'servicios' else previo, reg):
+            return {'resultado': 'fallido', 'error': {'codigo': error}}
         if comparable(capturar_equipo(o, reg)) != previo:
             return {'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
     return {'resultado': 'revertido'}
@@ -269,7 +345,7 @@ def detectar(atomo, reg, sid):
     actual = None if sin_colmena(o, reg) else capturar(atomo['accion'], o, reg)
     if actual is None:
         return 'desconocido'
-    if actual == AUSENTE:
+    if actual == AUSENTE or 'colmena' not in o and sin_fuente(como_entrada(atomo), actual):
         return 'no_aplicable'
     return 'aplicado' if cumple(atomo['accion'], atomo, actual) else 'no_aplicado'
 
@@ -299,8 +375,11 @@ def preparar(atomos, reg, sid):
             e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
         elif previo == AUSENTE:
             e = omitir(e, 'OBJETIVO_INEXISTENTE')
+        elif 'colmena' not in o and sin_fuente(e, previo):
+            e = omitir(e, 'FUENTE_NO_DISPONIBLE')
         else:
-            e.update(estado_previo=previo, resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
+            e.update(estado_previo=comparable(previo) if 'colmena' not in o else previo,
+                     resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
         hechas[a['id']] = e
     return list(hechas.values())
 
@@ -566,7 +645,7 @@ def motivo_propio(atomo, entorno, opciones, deteccion, esquemas):
         return 'ARQUITECTURA'
     if atomo['alcance'] == 'usuario':
         destino = entorno.get('usuario_destino')
-        if destino is None or (atomo['tipo'] == 'comando' and destino != entorno['proceso']):
+        if destino is None or (atomo['tipo'] in ('comando', 'appx') and destino != entorno['proceso']):
             return 'USUARIO_DESTINO'
     if atomo['reversion']['reversibilidad'] == 'irreversible' and not opciones.get('mostrar_irreversibles', False):
         return 'IRREVERSIBLE'
