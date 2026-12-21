@@ -357,7 +357,9 @@ Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las o
 - ¿`WaaSMedicSvc` vuelve a habilitar `wuauserv` o `UsoSvc`? ¿En cuánto tiempo?
 - ¿Un administrador puede deshabilitar las tareas de `UpdateOrchestrator`? Si puede, entran.
 - Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? ¿Y sin esa opción? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
-- Al revertir todo, ¿vuelve a buscar e instalar actualizaciones?
+- Al revertir todo y reiniciar, ¿vuelve a buscar e instalar actualizaciones? Sin reiniciar no vuelve: lo midió B con las directivas de la conexión.
+- B frenó la búsqueda con `127.0.0.1` en `WUServer` y `WUStatusServer`. Falta ver que con `" "`, que es lo que documenta Microsoft, la frene igual.
+- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa: medido por B. Coincide con lo que dicen las opciones.
 
 ## En conjunto
 
