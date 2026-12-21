@@ -39,7 +39,7 @@ Copy-Item $get, "$PSScriptRoot\..\teclado.ps1" $d; $utf8 = New-Object Text.UTF8E
 $icacls = & "$env:SystemRoot\System32\icacls.exe" $d /grant '*S-1-5-32-545:(OI)(CI)M' 2>&1
 $w2 = [Diagnostics.Stopwatch]::StartNew(); $tarea = Start-ComoCuenta $comun "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" "-NoProfile -ExecutionPolicy Bypass -File `"$d\teclado.ps1`" -Salida `"$d`""
 $cod = $null; try { $cod = Wait-ComoCuenta $tarea 600 } catch { $cod = "$_" }
-$pantalla = '; foreach ($n in 'pedido', 'fin') { if (Test-Path "$d\foto-$n.txt") { $pantalla += "[$n] " + (@([IO.File]::ReadAllText("$d\foto-$n.txt") -split "`n" | Where-Object { $_.Trim() }) -join ' / ') + ' ' } }
+$pantalla = ''; foreach ($n in 'pedido', 'fin') { if (Test-Path "$d\foto-$n.txt") { $pantalla += "[$n] " + (@([IO.File]::ReadAllText("$d\foto-$n.txt") -split "`n" | Where-Object { $_.Trim() }) -join ' / ') + ' ' } }
 $suyos = @(Get-ChildItem 'C:\Users' -Directory -Filter 'comun*' | ForEach-Object { Get-ChildItem "$($_.FullName)\AppData\Local\Temp" -Directory -Filter 'OptimizerRebuild-*' -ErrorAction SilentlyContinue }).Count
 "cuenta común: código $cod en $([int]$w2.Elapsed.TotalSeconds) s; $pantalla"
 Add-Caso 'sin permiso de administrador lo dice, vuelve a la consola y no deja su carpeta' ($pantalla -match 'FUGAS:0' -and $pantalla -match 'No diste permiso|sin permiso de administrador|No se cambió nada' -and $suyos -eq 0) "carpetas $suyos, $([int]$w2.Elapsed.TotalSeconds) s"
