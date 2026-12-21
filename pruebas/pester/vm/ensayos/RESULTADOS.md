@@ -67,7 +67,28 @@ Las 35 que se niegan:
 - `\Microsoft\Windows\WindowsUpdate\Refresh Group Policy Cache`
 - `\SoftLanding\<SID>\SoftLandingCreativeManagementTask`
 
-<!-- WU -->
+## Windows Update (1 corrida, con red)
+
+La Sandbox trae Windows Update apagado por directivas. El ensayo las quita, prende `UsoSvc` y comprueba que la VM pueda
+buscar actualizaciones: encuentra 5. Si no pudiera, corta y no da nada por probado.
+
+- `wuauserv`, `UsoSvc` y `BITS` se cambian por la API. `WaaSMedicSvc` y `DoSvc` responden 5 por la API y se cambian por el
+  registro. Todos vuelven idénticos.
+- La tarea `WindowsUpdate\Scheduled Start` se deja cambiar. `Refresh Group Policy Cache` y `WaaSMedic\PerformRemediation`
+  responden 0x80070005.
+- Las directivas de `WindowsUpdate` y `WindowsUpdate\AU` se dejan escribir y borrar.
+- **Solo los servicios en deshabilitado:** una búsqueda pedida igual encuentra actualizaciones. En 300 segundos Windows no
+  los vuelve a prender. `BITS` pasa solo de automático a manual (SYSTEM, evento 7040), como siempre. Las otras vueltas las
+  hizo el propio ensayo.
+- **Solo las directivas:** `NoAutoUpdate=1` y `DisableWindowsUpdateAccess=1` no impiden una búsqueda pedida por la API. Un
+  servidor propio en 127.0.0.1 (`WUServer`, `WUStatusServer`, `UseWUServer=1`) junto con
+  `DoNotConnectToWindowsUpdateInternetLocations=1` sí la frena: 0x80240438.
+- **Después de borrar esa última, el registro queda idéntico pero la búsqueda sigue fallando.** Se probó reiniciar los
+  servicios, `gpupdate /force`, correr las tareas y esperar 10 minutos. Sin reiniciar no vuelve. Lo que pasa al reiniciar
+  no se pudo medir.
+- Las tres tareas de `UpdateOrchestrator` que las fuentes dan por no modificables (`Schedule Scan`,
+  `Start Oobe Expedite Work`, `StartOobeAppsScanAfterUpdate`) existen en el Windows 11 Pro de la PC. Un usuario común no
+  puede ni leerlas, ni su clave de `TaskCache`: responde 0x80070005. Si un administrador puede cambiarlas no se midió.
 
 ## Lo que esta VM no permite medir
 
