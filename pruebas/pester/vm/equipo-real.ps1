@@ -36,7 +36,9 @@ function Get-Foto {
         if ($o.carpeta) { $k = Get-ScheduledTask -TaskPath $o.carpeta -TaskName $o.nombre -ErrorAction SilentlyContinue; "$($o.carpeta)$($o.nombre): $(if ($k) { (Export-ScheduledTask -TaskPath $o.carpeta -TaskName $o.nombre) -replace '\s+', ' ' } else { 'no está' })" }
         else { $f = "$env:TEMP\servicio.reg"; & "$env:SystemRoot\System32\cmd.exe" /c "reg.exe export `"HKLM\SYSTEM\CurrentControlSet\Services\$($o.nombre)`" `"$f`" /y >nul 2>&1"; "$($o.nombre): $(if ($LASTEXITCODE) { 'no está' } else { [IO.File]::ReadAllText($f) })" }
     }
-    [string]::Join("`n", @($l))
+    # Ir a automático retrasado crea DelayedAutostart, y al volver queda en 0: para Windows es lo mismo que no tenerlo
+    # (medido en los ensayos), y la API no lo puede borrar
+    [string]::Join("`n", @($l)) -replace '(?m)^"DelayedAutostart"=dword:00000000\r?\n', ''
 }
 $antes = Get-Foto; $s = New-Sistema $c $null; $app = New-App $c $s (Open-Sesion $s) @{}
 "== Lo que el programa detecta"; foreach ($x in $casos) { "$($x.a.objetivo.carpeta)$($x.a.objetivo.nombre): $($app.Detecciones[$x.a.id]) $($app.Motivos[$x.a.id])" }
@@ -49,7 +51,7 @@ Add-Caso 'Windows ve el servicio en automático retrasado y la tarea deshabilita
 Add-Caso 'lo que falló no cambió nada' (@(Compare-Object (Get-Foto).Split("`n") $antes.Split("`n") | Where-Object { $_.InputObject -match '^(DoSvc|Refresh Group|Tcpip)' }).Count -eq 0)
 $rev = Invoke-Revertir $s $app.Sesion @(@{ id = $res.respaldo.Doc.id })
 "== Al revertir"; foreach ($i in $rev.intentos) { "  $($i.entrada.objetivo_resuelto.nombre) $($i.intento.resultado) $($i.intento.error.codigo)" }
-$ahora = Get-Foto; Add-Caso 'revertir deja todo idéntico' ($ahora -ceq $antes) "$(@(Compare-Object $antes.Split("`n") $ahora.Split("`n") | Select-Object -First 4 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" }) -join ' | ')"
+$ahora = Get-Foto; Add-Caso 'revertir deja todo idéntico, salvo DelayedAutostart en 0' ($ahora -ceq $antes) "$(@(Compare-Object $antes.Split("`n") $ahora.Split("`n") | Select-Object -First 4 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" }) -join ' | ')"
 & "$env:SystemRoot\System32\sc.exe" delete EnsayoOpt | Out-Null; Unregister-ScheduledTask -TaskName 'EnsayoOpt' -Confirm:$false
 $m = @($r.casos | Where-Object { -not $_.bien }).Count; $r.resultado = $(if ($m) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject $r -Depth 4))
