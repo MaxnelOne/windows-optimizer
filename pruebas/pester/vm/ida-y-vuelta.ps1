@@ -1,4 +1,4 @@
-﻿# Aplica y revierte de verdad, dentro de la VM del laboratorio. ESCRIBE EN EL REGISTRO: fuera de la VM el
+﻿# Aplica y revierte de verdad, dentro de la VM del laboratorio. ESCRIBE EN EL REGISTRO, LOS SERVICIOS Y LAS TAREAS: fuera de la VM el
 # control termina el proceso. Se lanza desde la raíz del repo:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ida-y-vuelta.ps1 -Incluir src\powershell,catalogo,pruebas\pester
 # Con -PowerShell7 al final, lo mismo en PowerShell 7.
@@ -58,7 +58,21 @@ function Get-FotoMaquina {
     }
     [string]::Join("`n", @($l | Sort-Object))
 }
-function Get-Todas { (Get-Foto $sid) + "`n" + (Get-FotoMaquina) }
+# El inicio de los servicios y las tareas del catálogo, sin pasar por el motor: del registro y con CIM. @{} de clave -> texto
+function Get-Equipo {
+    $e = @{}
+    foreach ($a in $catalogo.Atomos) {
+        $o = $a.objetivo
+        if ($a.tipo -ceq 'servicio') {
+            $k = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("SYSTEM\CurrentControlSet\Services\$($o.nombre)"); if (-not $k) { $e[$a.id] = 'no está'; continue }
+            $e[$a.id] = "Start $($k.GetValue('Start')) DelayedAutostart $($k.GetValue('DelayedAutostart')) FailureActions $(@($k.GetValue('FailureActions')) -join ' ') Type $($k.GetValue('Type')) ImagePath $($k.GetValue('ImagePath'))"; $k.Dispose()
+        }
+        if ($a.tipo -ceq 'tarea_programada') { $x = Get-ScheduledTask -TaskPath $o.carpeta -TaskName $o.nombre -ErrorAction SilentlyContinue; $e[$a.id] = 'no está'; if ($x) { $e[$a.id] = "habilitada $($x.Settings.Enabled)" } }
+    }
+    $e
+}
+function Get-FotoEquipo { $e = Get-Equipo; [string]::Join("`n", @($e.Keys | Sort-Object | ForEach-Object { "$_ $($e[$_])" })) }
+function Get-Todas { (Get-Foto $sid) + "`n" + (Get-FotoMaquina) + "`n" + (Get-FotoEquipo) }
 function Get-Diferencia([string]$A, [string]$B) { @(Compare-Object $A.Split("`n") $B.Split("`n") | Select-Object -First 6 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject.Trim())" }) -join ' | ' }
 # Maneja el programa con teclas. El texto es el de todas sus fotos
 function Invoke-Programa([string[]]$Pasos) {
@@ -67,9 +81,12 @@ function Invoke-Programa([string[]]$Pasos) {
     @{ codigo = $x.codigo; texto = $t }
 }
 $catalogo = Open-Catalogo "$env:OPTLAB_REPO\catalogo"
-# Los átomos que están como pide el catálogo, leídos con .NET y no con el motor
+# Los átomos que están como pide el catálogo, leídos sin el motor
 function Get-Aplicados {
+    $equipo = Get-Equipo; $inicio = @{ deshabilitado = 4; manual = 3; automatico = 2; automatico_retrasado = 2 }
     foreach ($a in $catalogo.Atomos) {
+        if ($a.tipo -ceq 'servicio') { if ($equipo[$a.id].StartsWith("Start $($inicio[$a.valor]) ")) { $a.id }; continue }
+        if ($a.tipo -ceq 'tarea_programada') { if ($equipo[$a.id] -ceq "habilitada $($a.accion -ceq 'habilitar')") { $a.id }; continue }
         if ($a.objetivo.colmena -ceq 'HKCU') { $k = [Microsoft.Win32.Registry]::Users.OpenSubKey("$sid\$($a.objetivo.ruta)") } else { $k = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($a.objetivo.ruta) }
         if (-not $k) { continue }
         $v = $k.GetValue($a.objetivo.nombre); if ($null -ne $v -and "$($k.GetValueKind($a.objetivo.nombre)) $v" -ceq "$(@{ REG_DWORD = 'DWord'; REG_SZ = 'String' }[$a.tipo_dato]) $($a.valor)") { $a.id }
@@ -81,6 +98,7 @@ $sim = ConvertTo-Simulado (New-Sistema $catalogo $sid) $catalogo.Atomos; $app = 
 $r.ocultas = @($catalogo.Atomos | Where-Object { $app.Motivos[$_.id] } | ForEach-Object { "$($_.id) $($app.Motivos[$_.id])" })
 "edición $($app.Sistema.Entorno.edition_id) $($app.Sistema.Entorno.build); $($app.Arbol.Visibles.Count) opciones; ocultos: $(if ($r.ocultas) { $r.ocultas -join ', ' } else { 'ninguno' })"
 $plan = @((Get-PlanDe $app $todo.Marcadas).orden); $plan2 = @((Get-PlanDe $app $todo.Faltan).orden)
+$nuevos = @($plan | Where-Object { $catalogo.PorId[$_].tipo -cne 'registro' }); "servicios y tareas en el plan: $($nuevos.Count). Al empezar: "; Get-FotoEquipo
 $principal = 'espera Esc: salir'
 function Get-PasosAplicar($Ids, [int]$Cuantas) {
     @($principal) + @(ConvertTo-Pasos (Get-Recorrido $app $Ids)) + @("espera ($Cuantas en Sí", 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'foto resultado', 'tecla Enter', $principal, 'tecla Esc')
@@ -108,7 +126,7 @@ foreach ($vuelta in 'limpia', 'con datos raros') {
         # ¿Algo los cambia solo?
         Start-Sleep 20; $luego = @(Get-Aplicados); $solos = @($hay | Where-Object { $luego -cnotcontains $_ }); $r.cambiaron_solos += @($solos | ForEach-Object { "$n $_" }); if ($solos.Count) { "     cambiaron solos: $($solos -join ', ')" }
         $s2 = Invoke-Programa $revertir; $ahora = Get-Todas
-        Add-Caso "$($n): revertir deja el registro idéntico" ($s2.codigo -eq 0 -and $ahora -ceq $antes) "código $($s2.codigo) $(if ($s2.codigo) { $s2.texto }) $(Get-Diferencia $antes $ahora)"
+        Add-Caso "$($n): revertir deja todo idéntico" ($s2.codigo -eq 0 -and $ahora -ceq $antes) "código $($s2.codigo) $(if ($s2.codigo) { $s2.texto }) $(Get-Diferencia $antes $ahora)"
         Add-Caso "$($n): la cuenta que administra no cambia" ((Get-Foto $yo) -ceq $mio) (Get-Diferencia $mio (Get-Foto $yo))
     }
 }
@@ -125,8 +143,11 @@ Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$e
     $cambio = (Get-Todas) -cne $antes
     $s = Invoke-Programa $traslacorte; $ahora = Get-Todas
     Add-Caso "muere antes del átomo $($en): lo dice al abrir" ($p.ExitCode -ne 0 -and $cambio -eq ($en -gt 0) -and $s.texto -match 'se cerró mientras\s+aplicaba') "código $($s.codigo)"
-    Add-Caso "muere antes del átomo $($en): revertir deja el registro idéntico" ($ahora -ceq $antes) (Get-Diferencia $antes $ahora)
+    Add-Caso "muere antes del átomo $($en): revertir deja todo idéntico" ($ahora -ceq $antes) (Get-Diferencia $antes $ahora)
 }
+
+# Lo que es de Windows y no del registro se probó de verdad: hubo servicios y tareas en el plan
+Add-Caso 'el plan tenía servicios y tareas' (@($nuevos | Where-Object { $catalogo.PorId[$_].tipo -ceq 'servicio' }).Count -gt 0 -and @($nuevos | Where-Object { $catalogo.PorId[$_].tipo -ceq 'tarea_programada' }).Count -gt 0) "$($nuevos.Count)"
 
 # Los respaldos: válidos, sin restos y solo para SYSTEM y Administradores
 $raiz = "$env:ProgramData\OptimizerRebuild\respaldos"; $docs = @(Get-ChildItem $raiz -Directory)
@@ -163,7 +184,7 @@ Start-Sleep 10; $nuevo | Stop-Process -Force; Start-Sleep 1; Add-Caso 'aunque se
 
 Stop-ScheduledTask -TaskName $tarea
 $mal = @($r.casos | Where-Object { -not $_.bien }).Count
-$r.resultado = $(if ($mal -or $r.casos.Count -ne 24) { 'FALLA' } else { 'OK' })
+$r.resultado = $(if ($mal -or $r.casos.Count -ne 25) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject $r -Depth 4))
 "RESULTADO: $($r.resultado), $($r.casos.Count - $mal)/$($r.casos.Count)"
 if ($r.resultado -ceq 'OK') { exit 0 } else { exit 1 }
