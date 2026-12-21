@@ -8,13 +8,33 @@ Cada opción es una pregunta de Sí o No: *¿Quitar la aceleración del mouse?*,
 
 ## Descargar y usar
 
+### Con un comando
+
+Abrí PowerShell (no como administrador) y pegá:
+
+```powershell
+irm https://raw.githubusercontent.com/MaxnelOne/windows-optimizer/master/get.ps1 | iex
+```
+
+Baja la versión publicada, comprueba que el archivo sea exactamente ese (si no coincide, no abre nada) y abre el programa, que pide permiso de administrador. No instala nada ni cambia la configuración de PowerShell.
+
+Para probarlo sin cambiar nada:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/MaxnelOne/windows-optimizer/master/get.ps1))) -Simular
+```
+
+Si lo pegás en una PowerShell abierta como administrador, el programa no puede saber cuál es tu cuenta y no muestra las opciones que cambian solo tu usuario: te lo avisa.
+
+### Con el .zip
+
 1. Bajá `Optimizer-Rebuild-0.1.0.zip` desde [Releases](../../releases/latest).
 2. Descomprimilo entero en una carpeta. No lo abras desde adentro del `.zip`.
 3. Doble clic en `Optimizador.cmd` y aceptá el permiso de administrador.
 
 No se instala nada y no hace falta bajar nada más: usa el PowerShell que ya trae Windows.
 
-### Probarlo sin cambiar nada
+### Probarlo sin cambiar nada, desde el .zip
 
 Abrí una terminal en la carpeta y escribí:
 
