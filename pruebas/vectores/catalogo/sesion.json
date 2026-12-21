@@ -3141,66 +3141,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
-    "reg-346142e211d78705": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-346142e211d78705",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "NoAutoRebootWithLoggedOnUsers",
-        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 1
-    },
     "reg-3614294336d84c35": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -7722,66 +7662,6 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
-    "reg-800dae90bf05b8ee": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-800dae90bf05b8ee",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "AUOptions",
-        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 4
-    },
     "reg-8139a038ce59d497": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -9375,66 +9255,6 @@
       "tipo": "registro",
       "tipo_dato": "REG_SZ",
       "valor": "Deny"
-    },
-    "reg-989d1a942ed984ef": {
-      "accion": "establecer_valor",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": true,
-          "pisable_por": [
-            "gpo_dominio",
-            "mdm"
-          ]
-        },
-        "requiere": "reiniciar",
-        "riesgo": "medio"
-      },
-      "id": "reg-989d1a942ed984ef",
-      "objetivo": {
-        "colmena": "HKLM",
-        "nombre": "NoAutoUpdate",
-        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
-        "vista": "nativa"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "registro",
-      "tipo_dato": "REG_DWORD",
-      "valor": 0
     },
     "reg-98c3fb485416f369": {
       "accion": "establecer_valor",
@@ -16764,7 +16584,6 @@
         "reg-32eabbbf3dc8ae37",
         "reg-33a0217480f81b13",
         "reg-33a297871ee557d8",
-        "reg-346142e211d78705",
         "reg-3614294336d84c35",
         "reg-364266f0b307760d",
         "reg-36b122979379f2b4",
@@ -16842,7 +16661,6 @@
         "reg-79ec36af2a606158",
         "reg-7b16d9901565d668",
         "reg-7df780f6f82eb90f",
-        "reg-800dae90bf05b8ee",
         "reg-8139a038ce59d497",
         "reg-83a30c679523f67f",
         "reg-854b6c62227ca30e",
@@ -16870,7 +16688,6 @@
         "reg-9569e323b5f23296",
         "reg-95f9a7d5504107df",
         "reg-973780b34610d3e5",
-        "reg-989d1a942ed984ef",
         "reg-98c3fb485416f369",
         "reg-98f1a3a426c0078d",
         "reg-9aea14dce1eff7ba",
@@ -17859,19 +17676,6 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -18787,19 +18591,6 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -19151,19 +18942,6 @@
               },
               "tipo_dato": "REG_SZ",
               "valor": "Deny1",
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -21596,15 +21374,6 @@
           },
           {
             "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -22318,20 +22087,6 @@
             "DisableClickToDo": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
-            }
-          },
-          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
-            "AUOptions": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 4
-            },
-            "NoAutoRebootWithLoggedOnUsers": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 1
-            },
-            "NoAutoUpdate": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\WindowsNotepad": {
@@ -23632,20 +23387,6 @@
             "valor": 0
           }
         },
-        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
-          "AUOptions": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 0
-          },
-          "NoAutoRebootWithLoggedOnUsers": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 0
-          },
-          "NoAutoUpdate": {
-            "tipo_dato": "REG_DWORD",
-            "valor": 1
-          }
-        },
         "HKLM\\Software\\Policies\\WindowsNotepad": {
           "DisableAIFeatures": {
             "tipo_dato": "REG_DWORD",
@@ -24287,7 +24028,6 @@
         "reg-32eabbbf3dc8ae37",
         "reg-33a0217480f81b13",
         "reg-33a297871ee557d8",
-        "reg-346142e211d78705",
         "reg-3614294336d84c35",
         "reg-364266f0b307760d",
         "reg-36b122979379f2b4",
@@ -24365,7 +24105,6 @@
         "reg-79ec36af2a606158",
         "reg-7b16d9901565d668",
         "reg-7df780f6f82eb90f",
-        "reg-800dae90bf05b8ee",
         "reg-8139a038ce59d497",
         "reg-83a30c679523f67f",
         "reg-854b6c62227ca30e",
@@ -24393,7 +24132,6 @@
         "reg-9569e323b5f23296",
         "reg-95f9a7d5504107df",
         "reg-973780b34610d3e5",
-        "reg-989d1a942ed984ef",
         "reg-98c3fb485416f369",
         "reg-98f1a3a426c0078d",
         "reg-9aea14dce1eff7ba",
@@ -24598,30 +24336,6 @@
       },
       "espera": {
         "entradas": [
-          {
-            "estado_previo": {
-              "ancestro_existente": "",
-              "clave_existia": false,
-              "valor_existia": false
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "ancestro_existente": "",
-              "clave_existia": false,
-              "valor_existia": false
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "ancestro_existente": "",
-              "clave_existia": false,
-              "valor_existia": false
-            },
-            "resultado": "aplicado"
-          },
           {
             "estado_previo": {
               "ancestro_existente": "",
@@ -27789,15 +27503,6 @@
           },
           {
             "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
-          },
-          {
-            "resultado": "revertido"
           }
         ],
         "registro_aplicado": {
@@ -28511,20 +28216,6 @@
             "DisableClickToDo": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
-            }
-          },
-          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
-            "AUOptions": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 4
-            },
-            "NoAutoRebootWithLoggedOnUsers": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 1
-            },
-            "NoAutoUpdate": {
-              "tipo_dato": "REG_DWORD",
-              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\WindowsNotepad": {

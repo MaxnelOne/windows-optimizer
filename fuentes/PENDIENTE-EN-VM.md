@@ -216,7 +216,6 @@ Igual que la tanda 1. **Candidatos a salir** si en la 26300 no hacen nada, porqu
 
 Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candidatos a salir si no hacen nada. Dudas propias:
 - Edge: ¿las 22 directivas rigen en Pro sin dominio? Mirarlas en `edge://policy`: una que se ignora aparece con error.
-- `NoAutoRebootWithLoggedOnUsers` con `AUOptions` en 4: ¿espera de verdad? ¿Configuración sigue dejando buscar a mano?
 - `PreventDeviceMetadataFromNetwork`: Microsoft va a sacar esa función. ¿Sigue haciendo algo?
 - `NoActiveProbe`: ¿qué muestra el icono de red? ¿Qué aplicaciones creen que no hay internet?
 - `EnableRegistrars` y `DisableWcnUi`: ¿todavía hay un asistente de WPS en Windows 11?
@@ -324,9 +323,6 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-2c95f2e29a0cbcb0` | Bloquear el encendido por mantenimiento automático | `WakeUp` | reiniciar | sí |
 | `reg-2e635cf451e6b2dd` | Desactivar Conectar ahora de Windows | `EnableRegistrars` | reiniciar | sí |
 | `reg-77ee773b0e747be4` | Bloquear los asistentes de Conectar ahora | `DisableWcnUi` | reiniciar | sí |
-| `reg-800dae90bf05b8ee` | Usar la descarga automática con horario de instalación | `AUOptions` | reiniciar | sí |
-| `reg-346142e211d78705` | Bloquear el reinicio automático con la sesión abierta | `NoAutoRebootWithLoggedOnUsers` | reiniciar | sí |
-| `reg-989d1a942ed984ef` | Activar las actualizaciones automáticas | `NoAutoUpdate` | reiniciar | sí |
 | `reg-6531ccf65cf0042e` | Quitar la IA del Bloc de notas | `DisableAIFeatures` | nada | sí |
 | `reg-54594eff0a5b34ff` | Bloquear el inicio de sesión con huella o cara | `Enabled` | reiniciar | sí |
 | `reg-d54fe82e4a83d868` | Desactivar la huella y la cara en todo Windows | `Enabled` | reiniciar | sí |
