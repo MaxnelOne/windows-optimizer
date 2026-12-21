@@ -5,6 +5,7 @@
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\..\..\laboratorio\vm\control.psm1" -Force
 Assert-Laboratorio
+Import-Module "$PSScriptRoot\..\..\laboratorio\vm\cuentas.psm1" -Force
 Import-Module "$PSScriptRoot\..\teclado.psm1"
 Import-Module "$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
 . "$PSScriptRoot\..\recorrido.ps1"
@@ -18,7 +19,7 @@ $a = $catalogo.PorId[$app.PorCaracteristica[$id].atomos[0]]; "opción $id, $($a.
 function Get-Valor { $k = [Microsoft.Win32.Registry]::Users.OpenSubKey("$sid\$($a.objetivo.ruta)"); if (-not $k) { return 'sin clave' }; $v = $k.GetValue($a.objetivo.nombre); if ($null -eq $v) { 'sin valor' } else { "$($k.GetValueKind($a.objetivo.nombre)) $v" }; $k.Dispose() }
 function Get-Restos { @(@(Get-ChildItem ([IO.Path]::GetTempPath()) -Directory -Filter 'OptimizerRebuild-*') + @(Get-ChildItem "$env:SystemRoot\Temp" -Directory -Filter 'OptimizerRebuild-*')).Count }
 # Igual que "irm ... | iex", con el texto del repo. Al final dice si quedó algo suelto en la consola
-$get = "$env:OPTLAB_REPO\get.ps1"; $fin = "'FUGAS:' + @(Get-Variable huella, carpeta, zip, cmd -ErrorAction SilentlyContinue).Count + ' ' + `$ErrorActionPreference + ' ' + `$ProgressPreference"
+$get = "$env:OPTLAB_REPO\get.ps1"; $fin = "'FUGAS:' + @(Get-Variable Simular, Desde, huella, carpeta, zip, cmd -ErrorAction SilentlyContinue).Count + ' ' + `$ErrorActionPreference + ' ' + `$ProgressPreference"
 $iex = "[IO.File]::ReadAllText('$get') | Invoke-Expression; $fin"; $principal = 'espera Esc: salir'
 $restos0 = Get-Restos; $antes = Get-Valor; $teclas = @(Get-Recorrido $app $id); $hasta = [array]::IndexOf($teclas, 'Espacio')
 $x = Invoke-Teclas $iex (@('ventana 120 60', $principal) + @(ConvertTo-Pasos $teclas[0..($hasta - 1)]) + @('tecla Espacio', 'espera (1 en Sí)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'tecla Enter', $principal, 'tecla Esc', 'espera FUGAS:', 'foto fin')) 600
@@ -29,8 +30,21 @@ $x = Invoke-Teclas $iex @('ventana 120 60', $principal, 'letra r', 'espera Eleg�
 $final = Get-Valor; Add-Caso 'con | iex la revierte' ($final -ceq $antes) "$($x.fin) | $luego -> $final"
 $x = Invoke-Teclas "& ([scriptblock]::Create([IO.File]::ReadAllText('$get'))) -Simular; $fin" @('ventana 120 60', $principal, 'foto sim', 'tecla Esc', 'espera FUGAS:') 600
 Add-Caso 'con -Simular abre en simulación y no cambia nada' ("$($x.fotos.sim)" -match 'Simulación' -and (Get-Valor) -ceq $antes) "$($x.fin)"
+# Desde una cuenta común hay que pedir permiso, y acá no hay UAC que lo dé: lo que vea la persona tiene que decir que no
+# siguió, y get.ps1 tiene que volver a la consola sin dejar su carpeta
+$comun = New-CuentaLab 'comun'; $d = "$env:PUBLIC\get-comun"; [void][IO.Directory]::CreateDirectory($d)
+Copy-Item $get, "$PSScriptRoot\..\teclado.ps1" $d; $utf8 = New-Object Text.UTF8Encoding $false
+[IO.File]::WriteAllText("$d\programa.txt", "[IO.File]::ReadAllText('$d\get.ps1') | Invoke-Expression; $fin", $utf8)
+[IO.File]::WriteAllLines("$d\pasos.txt", [string[]]@('ventana 120 40', 'espera permiso de administrador', 'foto pedido', 'tecla Enter', 'espera FUGAS:', 'foto fin'), $utf8)
+$icacls = & "$env:SystemRoot\System32\icacls.exe" $d /grant '*S-1-5-32-545:(OI)(CI)M' 2>&1
+$w2 = [Diagnostics.Stopwatch]::StartNew(); $tarea = Start-ComoCuenta $comun "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" "-NoProfile -ExecutionPolicy Bypass -File `"$d\teclado.ps1`" -Salida `"$d`""
+$cod = $null; try { $cod = Wait-ComoCuenta $tarea 600 } catch { $cod = "$_" }
+$pantalla = '; foreach ($n in 'pedido', 'fin') { if (Test-Path "$d\foto-$n.txt") { $pantalla += "[$n] " + (@([IO.File]::ReadAllText("$d\foto-$n.txt") -split "`n" | Where-Object { $_.Trim() }) -join ' / ') + ' ' } }
+$suyos = @(Get-ChildItem 'C:\Users' -Directory -Filter 'comun*' | ForEach-Object { Get-ChildItem "$($_.FullName)\AppData\Local\Temp" -Directory -Filter 'OptimizerRebuild-*' -ErrorAction SilentlyContinue }).Count
+"cuenta común: código $cod en $([int]$w2.Elapsed.TotalSeconds) s; $pantalla"
+Add-Caso 'sin permiso de administrador lo dice, vuelve a la consola y no deja su carpeta' ($pantalla -match 'FUGAS:0' -and $pantalla -match 'No diste permiso|sin permiso de administrador|No se cambió nada' -and $suyos -eq 0) "carpetas $suyos, $([int]$w2.Elapsed.TotalSeconds) s"
 Add-Caso 'no deja carpetas temporales' ((Get-Restos) -eq $restos0) "antes $restos0, después $(Get-Restos)"
-$mal = @($casos | Where-Object { -not $_.bien }).Count; $como = $(if ($mal -or $casos.Count -ne 5) { 'FALLA' } else { 'OK' })
+$mal = @($casos | Where-Object { -not $_.bien }).Count; $como = $(if ($mal -or $casos.Count -ne 6) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject ([ordered]@{ resultado = $como; powershell = "$($PSVersionTable.PSVersion)"; opcion = $id; casos = $casos }) -Depth 4))
 "RESULTADO: $como, $($casos.Count - $mal)/$($casos.Count)"
 if ($como -ceq 'OK') { exit 0 } else { exit 1 }
