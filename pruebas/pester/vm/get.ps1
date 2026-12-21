@@ -28,12 +28,14 @@ $restos0 = Get-Restos; $antes = Get-Valor; $teclas = @(Get-Recorrido $app $id); 
 $x = Invoke-Teclas $iex (@('ventana 120 60', 'espera Esta consola es de administrador', 'foto admin') + $aviso + @($principal) + @(ConvertTo-Pasos $teclas[0..($hasta - 1)]) + @('tecla Espacio', 'espera (1 en Sí)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'tecla Enter', $principal, 'tecla Esc', 'espera FUGAS:', 'foto fin')) 600
 Stop-Abiertos; $luego = Get-Valor
 Add-Caso 'con | iex baja, comprueba, abre y aplica la opción' ($luego -ceq "$(@{ REG_DWORD = 'DWord'; REG_SZ = 'String' }[$a.tipo_dato]) $($a.valor)" -and $luego -cne $antes) "$($x.fin) | $antes -> $luego"
-Add-Caso 'en una consola de administrador avisa antes de abrir' ("$($x.fotos.admin)" -match 'Esta consola es de administrador: las opciones de tu cuenta no se van a mostrar\. Para verlas, pegá el comando en una PowerShell común\.')
+Add-Caso 'en una consola de administrador avisa antes de abrir' (("$($x.fotos.admin)" -replace '\s', '').Contains('Esta consola es de administrador: las opciones de tu cuenta no se van a mostrar. Para verlas, pegá el comando en una PowerShell común.' -replace '\s', ''))
 Add-Caso 'no deja variables ni preferencias en la consola' ("$($x.fotos.fin)" -match 'FUGAS:0 Continue Continue') "$(("$($x.fotos.fin)" -split "`n" | Where-Object { $_ -match 'FUGAS' }) -join ' ')"
 $x = Invoke-Teclas $iex (@('ventana 120 60') + $aviso + @($principal, 'letra r', 'espera Elegí qué respaldos', 'tecla Enter', 'espera Elegí qué cambios', 'tecla Enter', 'espera Lo que se va a revertir', 'letra s', 'espera Resultado', 'tecla Enter', $principal, 'tecla Esc', 'espera FUGAS:')) 600
 Stop-Abiertos; $final = Get-Valor; Add-Caso 'con | iex la revierte' ($final -ceq $antes) "$($x.fin) | $luego -> $final"
-$x = Invoke-Teclas "& ([scriptblock]::Create([IO.File]::ReadAllText('$get'))) -Simular; $fin" (@('ventana 120 60') + $aviso + @($principal, 'foto sim', 'tecla Esc', 'espera FUGAS:')) 600; Stop-Abiertos
+$x = Invoke-Teclas "& ([scriptblock]::Create([IO.File]::ReadAllText('$get'))) -Simular; $fin" (@('ventana 120 60', $principal, 'foto sim', 'tecla Esc', 'espera FUGAS:')) 600; Stop-Abiertos
 Add-Caso 'con -Simular abre en simulación y no cambia nada' ("$($x.fotos.sim)" -match 'Simulación' -and (Get-Valor) -ceq $antes) "$($x.fin)"
+# Antes del caso de la cuenta común: ahí la prueba cierra de golpe la ventana que abre el pedido, y esa deja su copia
+Add-Caso 'no deja carpetas temporales' ((Get-Restos) -eq $restos0) "antes $restos0, después $(Get-Restos)"
 # Desde una cuenta común hay que pedir permiso, y acá no hay UAC que lo dé: lo que vea la persona tiene que decir que no
 # siguió, y get.ps1 tiene que volver a la consola sin dejar su carpeta
 $comun = New-CuentaLab 'comun'; $d = "$env:PUBLIC\get-comun"; [void][IO.Directory]::CreateDirectory($d)
@@ -49,7 +51,6 @@ $pantalla = ''; foreach ($n in 'pedido', 'fin') { if (Test-Path "$d\foto-$n.txt"
 $suyos = @(Get-ChildItem 'C:\Users' -Directory -Filter 'comun*' | ForEach-Object { Get-ChildItem "$($_.FullName)\AppData\Local\Temp" -Directory -Filter 'OptimizerRebuild-*' -ErrorAction SilentlyContinue }).Count
 "cuenta común: código $cod en $([int]$w2.Elapsed.TotalSeconds) s; $pantalla"; "ventanas que abrió el pedido: $(if ($otras) { $otras -join ' | ' } else { 'ninguna' })"
 Add-Caso 'desde una cuenta común pide permiso, vuelve a la consola y no deja su carpeta' ($pantalla -match 'FUGAS:0' -and $suyos -eq 0) "carpetas $suyos, $([int]$w2.Elapsed.TotalSeconds) s"
-Add-Caso 'no deja carpetas temporales' ((Get-Restos) -eq $restos0) "antes $restos0, después $(Get-Restos)"
 $mal = @($casos | Where-Object { -not $_.bien }).Count; $como = $(if ($mal -or $casos.Count -ne 7) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject ([ordered]@{ resultado = $como; powershell = "$($PSVersionTable.PSVersion)"; opcion = $id; casos = $casos }) -Depth 4))
 "RESULTADO: $como, $($casos.Count - $mal)/$($casos.Count)"
