@@ -141,7 +141,7 @@ function Compare-Vista($Sistema, $Atomos) {
     $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
     $r = @{ difieren = @(); sin_comparar = @(); duda = $null }
     foreach ($a in $Atomos) {
-        if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
+        if (-not (Test-Soportado $a) -or -not $script:Tipos[$a.tipo].Afuera -or (Test-SinUsuario $a $sid)) { continue }
         $o = Get-ObjetivoResuelto $a $sid
         # Dos veces: algo pudo cambiar el valor justo entre una lectura y la otra
         for ($n = 0; $n -lt 2; $n++) {

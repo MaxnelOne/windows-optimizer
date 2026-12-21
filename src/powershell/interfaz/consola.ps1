@@ -208,7 +208,7 @@ function Show-Plan($App) {
             $por = @($atomos | Where-Object { $_.relaciones.depende_de -ccontains $e.id_atomo })[0]
             $l += New-Linea $App 'ui.plan.arrastrado' @{ titulo = (Format-Titulo $App $por.id) } 'Yellow' 4
         }
-        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $e.objetivo_resuelto) } 'DarkGray' 4 }
+        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray' 4 }
         if ($e.resultado -ceq 'ya_estaba_aplicado') { $l += New-Linea $App 'ui.plan.ya_estaba' @{} 'DarkGray' 4; continue }
         if ($e.resultado -ceq 'omitido') { $l += New-Linea $App 'ui.plan.no_se_aplica' @{ motivo = (Format-Error $App $e.error $e) } 'Yellow' 4; continue }
         $q = $e.estado_previo
@@ -216,6 +216,7 @@ function Show-Plan($App) {
             'establecer_valor' { $l += New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Valor $App $q $q.valor_existia); despues = (Format-Valor $App $a $true) } '' 4 }
             'eliminar_valor' { $l += New-Linea $App 'ui.plan.borra' @{ antes = (Format-Valor $App $q $true) } '' 4 }
             'crear_clave' { $l += New-Linea $App 'ui.plan.crea' @{} '' 4 }
+            default { $l += New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Equipo $App $q); despues = (Format-Equipo $App $a) } '' 4 }
         }
         # Los cambios de una misma opción suelen compartir el aviso: va una vez por opción
         foreach ($x in Get-AvisosCambio $App $a) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
@@ -295,8 +296,8 @@ function Show-Reversion($App, $Elegidos) {
             $e = $x.entrada; $p = $e.estado_previo; $id = "$($x.respaldo.Doc.id) $($e.secuencia)"; $porId[$id] = $x
             $f = @{ id = $id; titulo = (Format-Titulo $App $e.id_atomo); estado = ''; detalle = @(New-Linea $App 'ui.respaldo.del' @{ fecha = (Format-Fecha $x.respaldo.Doc.creado_utc) } 'DarkGray') }
             if (-not (Test-Soportado $e)) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
-            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $e.objetivo_resuelto) } 'DarkGray'
-            if ($p.ContainsKey('valor_existia')) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = (Format-Valor $App $p $p.valor_existia) } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
+            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray'
+            $antes = Format-Previo $App $p; if ($null -ne $antes) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = $antes } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
             $f
         })
     $estado = New-Estado @($filas | ForEach-Object { $_.id })
@@ -325,7 +326,8 @@ function Show-Reversion($App, $Elegidos) {
 function Get-LineasPisar($App, $Entrada) {
     New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $Entrada.id_atomo) }
     $p = $Entrada.estado_previo; $a = (Get-Lectura $App.Sistema $Entrada $Entrada.objetivo_resuelto).captura
-    if ($a -and $a.ContainsKey('valor_existia')) { New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Valor $App $a $a.valor_existia); despues = (Format-Valor $App $p $p.valor_existia) } '' 4 }
+    if (-not $a) { return }
+    $ahora = Format-Previo $App $a; if ($null -ne $ahora) { New-Linea $App 'ui.plan.cambio' @{ antes = $ahora; despues = (Format-Previo $App $p) } '' 4 }
 }
 # Revierte, muestra el resultado y devuelve los intentos
 function Invoke-ReversionVisible($App, $Orden, [bool]$Confirma) {

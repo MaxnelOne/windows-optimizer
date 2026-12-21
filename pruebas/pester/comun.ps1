@@ -24,18 +24,38 @@ function New-RegistroSimulado($Claves, $Fallas) {
     if ($Fallas) { foreach ($k in $Fallas.Keys) { $r.Fallar($k, $Fallas[$k]) } }
     $r
 }
+# equipo de los vectores: servicios y tareas (ADR 0019)
+function New-EquipoSimulado($De) {
+    $e = New-Object OptimizerRebuild.EquipoSimulado; if ($De) { Set-Equipamiento $e $De }
+    $e
+}
+# Pone lo que dice De sobre lo que hay: un campo que falta queda como estaba, y $null borra la cosa entera
+function Set-Equipamiento($Equipo, $De) {
+    foreach ($n in $De.servicios.Keys) {
+        $x = $De.servicios[$n]; if ($null -eq $x) { $Equipo.Arrancar($n); continue }
+        $s = $Equipo.Servicio($n); if ($x.ContainsKey('inicio')) { $s.Inicio = @{ automatico = 2; manual = 3; deshabilitado = 4 }[$x.inicio] }
+        if ($x.ContainsKey('retrasado')) { $s.Retrasado = $x.retrasado }; if ($x.ContainsKey('en_ejecucion')) { $s.Corre = $x.en_ejecucion }; if ($x.clase) { $s.Clase = $x.clase }
+        $Equipo.SembrarServicio($n, $s.Inicio, $s.Retrasado, $s.Corre, $s.Clase); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+    }
+    foreach ($n in $De.tareas.Keys) {
+        $x = $De.tareas[$n]; if ($null -eq $x) { $Equipo.Arrancar($n); continue }
+        if ($x.ContainsKey('habilitada')) { $Equipo.SembrarTarea($n, $x.habilitada) }; if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+    }
+}
+$EquipoBase = { New-EquipoSimulado } # el que lleva un sistema de prueba si no se le da otro
 $script:Serie = 0
-function New-SistemaPrueba($Registro, [string]$UsuarioSid = $Sid) {
+function New-SistemaPrueba($Registro, [string]$UsuarioSid = $Sid, $Equipo) {
     $d = New-Object OptimizerRebuild.DiscoSimulado
     $d.SembrarCarpeta('X:', $null); $d.SembrarCarpeta('X:\Datos', $null)
     # Un solo contador de pasos: el corte puede caer en el registro o en el disco
-    $Registro.Pasos = $d.Pasos
+    if (-not $Equipo) { $Equipo = & $EquipoBase }
+    $Registro.Pasos = $d.Pasos; $Equipo.Pasos = $d.Pasos; $destino = $null; if ($UsuarioSid) { $destino = @{ sid = $UsuarioSid; nombre = 'EQUIPO\usuario' } }
     $script:Serie = 0
-    @{ Registro = $Registro; Afuera = (New-LecturaDe $Registro); Disco = $d; Raiz = $RaizPrueba; Esquemas = $Esquemas; Simulado = $true
+    @{ Registro = $Registro; Equipo = $Equipo; Afuera = (New-LecturaDe $Registro); Disco = $d; Raiz = $RaizPrueba; Esquemas = $Esquemas; Simulado = $true
         Ahora = { $script:Serie++; ([DateTime]'2026-12-15T12:00:00Z').ToUniversalTime().AddSeconds($script:Serie) }
         NuevoId = { $script:Serie++; '00000000-0000-4000-8000-{0:d12}' -f $script:Serie }
         Entorno = @{ edition_id = 'Professional'; familia = 'Pro'; build = 26100; ubr = 2605; arquitectura = 'x64'; instalacion = 'Client'; administracion = @{ dominio = $false; mdm = $false } }
-        ProcesoSid = $SidProceso; UsuarioDestino = @{ sid = $UsuarioSid; nombre = 'EQUIPO\usuario' }
+        ProcesoSid = $SidProceso; UsuarioDestino = $destino
         Motor = @{ implementacion = 'powershell'; version = '0.1.0' }; Catalogo = @{ version_esquema = '1.0.0'; version_catalogo = '0.1.0'; sha256 = 'a' * 64 } }
 }
 # La lectura de otro proceso (ADR 0016): lo que se escriba desde ahora en una clave 'privada' no lo ve, y una
@@ -49,9 +69,11 @@ function New-LecturaConFallas($Registro, $Fallas) {
         Dato = { param($o, $tipo) $r = $o.ruta; if ($o.sid) { $r = "$($o.sid)\$r" }; & (& $cual $o $r).Dato $o $tipo }.GetNewClosure() }
 }
 function Get-Volcado($Claves) { (New-RegistroSimulado $Claves).Volcado() }
-function Set-PorFuera($Registro, $Cambios) {
+function Get-VolcadoEquipo($De) { (New-EquipoSimulado $De).Volcado() }
+function Set-PorFuera($Registro, $Cambios, $Equipo) {
     foreach ($x in @($Cambios)) {
         if (-not $x) { continue }
+        if ($x.equipo) { Set-Equipamiento $Equipo $x.equipo; continue }
         if ($x.borrar) { $Registro.Arrancar($x.ruta); continue }
         $Registro.Sembrar($x.ruta)
         if ($x.ContainsKey('nombre')) { $c = ConvertTo-Crudo $x.valor.tipo_dato $x.valor.valor; $Registro.SembrarValor($x.ruta, $x.nombre, $c.tipo, $c.datos) }
@@ -99,7 +121,7 @@ function Get-AlAvanzar($Sistema, $Caso) {
     $marca = $script:Marca; $porFuera = ${function:Set-PorFuera} # una clausura no ve las funciones de la prueba
     {
         param($evento, $datos)
-        if ($evento -ceq 'preparado') { & $porFuera $Sistema.Registro $Caso.cambios_entre_fases }
+        if ($evento -ceq 'preparado') { & $porFuera $Sistema.Registro $Caso.cambios_entre_fases $Sistema.Equipo }
         if ($evento -ceq 'entrada') {
             $marca.en = $datos.posicion
             if ($Caso.falla_respaldo -is [Collections.IDictionary] -and $Caso.falla_respaldo.en -eq $datos.posicion) {
@@ -115,19 +137,20 @@ function Test-VectorCodificacion($c, $at, $doc) {
     $o, $c.espera
 }
 function Test-VectorDeteccion($c, $at, $doc) {
-    $a = $at[$c.atomo]; (Get-Lectura @{ Registro = New-RegistroSimulado $c.registro $c.fallas } $a (Resolve-Objetivo $a $c.usuario_destino)).deteccion, $c.espera
+    $a = $at[$c.atomo]; (Get-Lectura @{ Registro = (New-RegistroSimulado $c.registro $c.fallas); Equipo = (New-EquipoSimulado $c.equipo) } $a (Get-ObjetivoResuelto $a $c.usuario_destino)).deteccion, $c.espera
 }
 function Test-VectorIdaYVuelta($c, $at, $doc) {
-    $reg = New-RegistroSimulado $c.registro $c.fallas; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
+    $reg = New-RegistroSimulado $c.registro $c.fallas; $eq = New-EquipoSimulado $c.equipo; $s = New-SistemaPrueba $reg $c.usuario_destino $eq; $sesion = Open-Sesion $s
     [void](Invoke-Aplicar $s $sesion @($at[$c.atomo]))
     $e = @(Get-RespaldoEnDisco $s)[0].entradas[0]
-    $obtenido = Get-EntradaVector $e $c.espera.ContainsKey('estado_previo'); $obtenido.registro_aplicado = $reg.Volcado()
+    $obtenido = Get-EntradaVector $e $c.espera.ContainsKey('estado_previo'); $obtenido.registro_aplicado = $reg.Volcado(); $obtenido.equipo_aplicado = $eq.Volcado()
     $esperado = Select-Campos $c.espera @('resultado', 'error', 'estado_previo', 'reversion')
     foreach ($k in 'registro_aplicado', 'registro_final') { $esperado[$k] = Get-Volcado $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.registro }) }
-    Set-PorFuera $reg $c.cambios_externos
+    foreach ($k in 'equipo_aplicado', 'equipo_final') { $esperado[$k] = Get-VolcadoEquipo $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.equipo }) }
+    Set-PorFuera $reg $c.cambios_externos $eq
     [void](Invoke-Revertir $s $sesion @(@{ id = $sesion.Respaldos[0].Doc.id }) ([bool]$c.confirma))
     $i = Get-Intento @(Get-RespaldoEnDisco $s)[0].entradas[0]; if ($i) { $obtenido.reversion = $i }
-    $obtenido.registro_final = $reg.Volcado(); $obtenido.mal = @(Get-MalEnGuardados $s); $esperado.mal = @()
+    $obtenido.registro_final = $reg.Volcado(); $obtenido.equipo_final = $eq.Volcado(); $obtenido.mal = @(Get-MalEnGuardados $s); $esperado.mal = @()
     $obtenido, $esperado
 }
 function Test-VectorReversionVarias($c, $at, $doc) {
@@ -157,7 +180,7 @@ function Test-VectorReversionVarias($c, $at, $doc) {
     @{ intentos = $c.espera; registro = (Get-Volcado $(if ($c.ContainsKey('registro_final')) { $c.registro_final } else { $c.registro })); mal = @() }
 }
 function Test-VectorSesion($c, $at, $doc) {
-    $reg = New-RegistroSimulado $c.registro $c.fallas; $s = New-SistemaPrueba $reg $c.usuario_destino; $sesion = Open-Sesion $s
+    $reg = New-RegistroSimulado $c.registro $c.fallas; $eq = New-EquipoSimulado $c.equipo; $s = New-SistemaPrueba $reg $c.usuario_destino $eq; $sesion = Open-Sesion $s
     $s.Afuera = New-LecturaConFallas $reg $c.fallas
     if ($c.falla_respaldo -is [string]) { $s.Disco.SinLugar = 1 }
     $marca = $script:Marca; $marca.en = 'preparar'
@@ -165,9 +188,10 @@ function Test-VectorSesion($c, $at, $doc) {
     [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }) (Get-AlAvanzar $s $c) $cancela)
     $d = @(Get-RespaldoEnDisco $s); $estado = $null; $entradas = @()
     if ($d.Count) { $estado = $d[0].estado; $entradas = @($d[0].entradas) }
-    $obtenido = @{ estado = $estado; entradas = @($entradas | ForEach-Object { Get-EntradaVector $_ }); registro_aplicado = $reg.Volcado() }
+    $obtenido = @{ estado = $estado; entradas = @($entradas | ForEach-Object { Get-EntradaVector $_ }); registro_aplicado = $reg.Volcado(); equipo_aplicado = $eq.Volcado() }
     $esperado = @{}; foreach ($k in $c.espera.Keys) { $esperado[$k] = $c.espera[$k] }
     foreach ($k in 'registro_aplicado', 'registro_final') { $esperado[$k] = Get-Volcado $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.registro }) }
+    foreach ($k in 'equipo_aplicado', 'equipo_final') { $esperado[$k] = Get-VolcadoEquipo $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.equipo }) }
     # Se vuelve a abrir, haya habido corte o no
     $s.Disco.SinLugar = 0; $sesion = Open-Sesion $s
     if ($estado -ceq 'en_curso') { $obtenido.al_reabrir = @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { $_.resultado }) }
@@ -177,7 +201,7 @@ function Test-VectorSesion($c, $at, $doc) {
         $entradas = @(@(Get-RespaldoEnDisco $s)[0].entradas); [array]::Reverse($entradas)
         foreach ($e in $entradas) { $obtenido.intentos += , (Get-Intento $e) }
     }
-    $obtenido.registro_final = $reg.Volcado(); $obtenido.mal = @(Get-MalEnGuardados $s); $esperado.mal = @()
+    $obtenido.registro_final = $reg.Volcado(); $obtenido.equipo_final = $eq.Volcado(); $obtenido.mal = @(Get-MalEnGuardados $s); $esperado.mal = @()
     $obtenido.reserva = @($s.Disco.Contenido() | Where-Object { $_ -notmatch '(\\|respaldo\.json)$' }); $esperado.reserva = @()
     $obtenido, $esperado
 }

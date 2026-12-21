@@ -38,7 +38,9 @@ function New-Entradas($Sistema, $Atomos) {
 }
 function New-Respaldo($Sistema, $Entradas) {
     $id = [string](& $Sistema.NuevoId); $en = $Sistema.Entorno
-    $d = @{ formato = 'respaldo'; version_esquema = '1.0.0'; id = $id; creado_utc = (Get-Momento $Sistema); estado = 'en_curso'
+    # Servicios y tareas son del contrato 1.2.0; uno que solo tiene registro lo sigue leyendo un motor 1.0.0
+    $version = '1.0.0'; if (@($Entradas | Where-Object { $_.tipo -cne 'registro' }).Count) { $version = '1.2.0' }
+    $d = @{ formato = 'respaldo'; version_esquema = $version; id = $id; creado_utc = (Get-Momento $Sistema); estado = 'en_curso'
         motor = $Sistema.Motor; proceso = @{ sid = $Sistema.ProcesoSid }; catalogo = $Sistema.Catalogo; entradas = @($Entradas)
         entorno = @{ edition_id = $en.edition_id; build = $en.build; ubr = $en.ubr; arquitectura = $en.arquitectura; instalacion = $en.instalacion; administracion = $en.administracion } }
     if ($en.familia) { $d.entorno.familia = $en.familia }

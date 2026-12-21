@@ -60,8 +60,15 @@ function Get-DetalleCambio($App, $Atomo, [int]$N, [int]$Total, [string]$De) {
     if ($Total -eq 1 -and $titulo -ceq $De) { $s = 0 }
     else { if ($Total -gt 1) { $titulo = Get-Texto $t 'ui.plan.linea' @{ n = $N; titulo = $titulo } }; New-Linea $App 'ui.detalle.cambio' @{ titulo = $titulo } '' $s }
     New-Linea $App 'ui.detalle.accion' @{ accion = (Get-Texto $t "ui.accion.$($Atomo.accion)") } '' ($s + 2)
-    New-Linea $App 'ui.detalle.clave' @{ clave = (Format-Objetivo @{ colmena = $o.colmena; ruta = $o.ruta }) } '' ($s + 2)
-    if ($Atomo.accion -ceq 'crear_clave') {
+    if ($o.colmena) { New-Linea $App 'ui.detalle.clave' @{ clave = (Format-Objetivo $App @{ colmena = $o.colmena; ruta = $o.ruta }) } '' ($s + 2) }
+    if (-not $o.colmena) {
+        if (Test-EsTarea $o) { New-Linea $App 'ui.detalle.tarea' @{ ruta = $o.carpeta + $o.nombre } '' ($s + 2) } else { New-Linea $App 'ui.detalle.servicio' @{ nombre = $o.nombre } '' ($s + 2) }
+        if ($o.por_usuario) { New-Linea $App 'ui.detalle.por_usuario' @{} '' ($s + 2) }
+        elseif ($hay.en_ejecucion -and $Atomo.valor -ceq 'deshabilitado') { New-Linea $App 'ui.detalle.sigue' @{} '' ($s + 2) }
+        $ahora = $ilegible; if ($hay) { $ahora = Format-Equipo $App $hay } elseif ($App.Detecciones[$Atomo.id] -ceq 'no_aplicable') { $ahora = Get-Texto $t 'ui.valor.no_existe' }
+        $queda = Format-Equipo $App $Atomo
+    }
+    elseif ($Atomo.accion -ceq 'crear_clave') {
         $ahora = $ilegible; if ($hay) { $ahora = Get-Texto $t 'ui.valor.no_existe'; if ($hay.clave_existia) { $ahora = Get-Texto $t 'ui.valor.clave_existe' } }
         $queda = Get-Texto $t 'ui.valor.clave_existe'
     }
@@ -81,8 +88,8 @@ function Get-DetalleCambio($App, $Atomo, [int]$N, [int]$Total, [string]$De) {
 function Get-DetalleReversion($App, $Atomos) {
     $t = $App.Catalogo.Textos; $total = @($Atomos).Count; $clave = @{ reversible = 'ui.detalle.vuelve'; irreversible = 'ui.opcion.irreversible' }; $color = @{ reversible = ''; irreversible = 'Red' }
     $grupos = New-Object Collections.Specialized.OrderedDictionary; $n = 0
-    foreach ($a in $Atomos) { $n++; $r = $a.reversion.reversibilidad; if (-not $clave[$r]) { $r = 'desconocida' } elseif ($r -ceq 'reversible' -and $a.accion -ceq 'crear_clave') { $r = 'clave' }; if (-not $grupos.Contains($r)) { $grupos[$r] = @() }; $grupos[$r] += $n }
-    $clave.clave = 'ui.revertir.clave'; $clave.desconocida = 'ui.opcion.reversion_desconocida'; $color.clave = ''; $color.desconocida = 'Yellow'
+    foreach ($a in $Atomos) { $n++; $r = $a.reversion.reversibilidad; if (-not $clave[$r]) { $r = 'desconocida' } elseif ($r -ceq 'reversible' -and $a.accion -ceq 'crear_clave') { $r = 'clave' } elseif ($r -ceq 'reversible' -and -not $a.objetivo.colmena) { $r = 'estado' }; if (-not $grupos.Contains($r)) { $grupos[$r] = @() }; $grupos[$r] += $n }
+    $clave.clave = 'ui.revertir.clave'; $clave.estado = 'ui.detalle.vuelve_estado'; $color.estado = ''; $clave.desconocida = 'ui.opcion.reversion_desconocida'; $color.clave = ''; $color.desconocida = 'Yellow'
     foreach ($r in $grupos.Keys) {
         $texto = Get-Texto $t $clave[$r]; if ($grupos.Count -gt 1) { $texto = Add-Cambios $App $texto $grupos[$r] $total }
         New-Linea $App 'ui.detalle.texto' @{ texto = $texto } $color[$r] 2

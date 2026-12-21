@@ -1,6 +1,7 @@
 ﻿# SPDX-License-Identifier: GPL-3.0-or-later
 # El equipo, detrás de una capa reemplazable. $Sistema es una tabla con:
 #   Registro, Disco          IRegistro e IDisco: los de Windows o los de memoria
+#   Equipo                   IEquipo: servicios y tareas programadas (ADR 0019)
 #   Afuera                   la lectura de otro proceso con la que se confirma cada cambio (lectura.ps1)
 #   Raiz                     carpeta de los respaldos
 #   Ahora, NuevoId           reloj e identificadores
@@ -52,7 +53,7 @@ function Get-UsuarioDestino([string]$Sid) {
 
 function New-Sistema($Catalogo, [string]$UsuarioDestinoSid) {
     $m = $Catalogo.Manifiesto
-    @{ Registro = New-Object OptimizerRebuild.RegistroWindows; Afuera = New-LecturaWindows; Disco = New-Object OptimizerRebuild.DiscoWindows
+    @{ Registro = New-Object OptimizerRebuild.RegistroWindows; Equipo = New-Object OptimizerRebuild.EquipoWindows; Afuera = New-LecturaWindows; Disco = New-Object OptimizerRebuild.DiscoWindows
         Raiz = [OptimizerRebuild.Equipo]::ProgramData() + '\OptimizerRebuild\respaldos'
         Ahora = { [DateTime]::UtcNow }; NuevoId = { [guid]::NewGuid().ToString() }
         Entorno = Get-Entorno $Catalogo.Familias; ProcesoSid = Get-SidProceso; UsuarioDestino = Get-UsuarioDestino $UsuarioDestinoSid
@@ -66,7 +67,7 @@ function ConvertTo-Simulado($Sistema, $Atomos) {
     $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
     $mem = New-Object OptimizerRebuild.RegistroSimulado; $disco = New-Object OptimizerRebuild.DiscoSimulado
     $disco.SembrarCarpeta([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($Sistema.Raiz)), $null)
-    $s = $Sistema.Clone(); $s.Registro = $mem; $s.Disco = $disco; $s.Simulado = $true; $s.Afuera = New-LecturaDe $mem
+    $s = $Sistema.Clone(); $s.Registro = $mem; $s.Equipo = New-Object OptimizerRebuild.EquipoSimulado; $s.Disco = $disco; $s.Simulado = $true; $s.Afuera = New-LecturaDe $mem
     foreach ($a in $Atomos) {
         if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
         $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $Sistema $a $o
