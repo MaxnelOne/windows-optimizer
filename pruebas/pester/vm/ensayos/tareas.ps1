@@ -54,10 +54,11 @@ Add-Caso 'las que se dejan cambian y vuelven' '' ($malos -join ' | '); Add-Caso 
 
 "== 4. Todas al reves durante $Espera s: algo las vuelve a poner?"
 # Las deshabilitadas no se habilitan: podrian correr
+Add-Dato 'cambiaron solas desde el censo' @($todas | Where-Object { [bool](Get-Tarea $_.r).Enabled -ne $_.si } | ForEach-Object { "$($_.r) $($_.si) -> $(-not $_.si)" })
 $hab = @($puede | Where-Object { $_.si }); foreach ($t in $hab) { [void](Set-Habilitada $t.r $false) }
 Start-Sleep $Espera
 Add-Dato 'volvieron solas' @($hab | Where-Object { try { (Get-Tarea $_.r).Enabled } catch { $true } } | ForEach-Object { $_.r })
 $ahora = @(Get-Todas '\' | ForEach-Object { $_.Path }); Add-Dato 'aparecieron o desaparecieron' @(Get-Cambios @($todas | ForEach-Object { $_.r }) $ahora)
 foreach ($t in $hab) { [void](Set-Habilitada $t.r $true) }
-Add-Caso 'al revertir todo, cada una queda como al principio' '' (@($todas | Where-Object { try { [bool](Get-Tarea $_.r).Enabled -ne $_.si } catch { $true } } | ForEach-Object { $_.r }) -join ' | ')
+Add-Caso 'al revertir todo, cada una queda como al principio' '' (@($todas | Where-Object { try { [bool](Get-Tarea $_.r).Enabled -ne $_.si } catch { $true } } | ForEach-Object { "$($_.r) $($_.si) -> $(-not $_.si)" }) -join ' | ')
 Save-Ensayo 3
