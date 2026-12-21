@@ -40,6 +40,8 @@ param([switch]$Simular, [string]$Desde = 'https://github.com/MaxnelOne/windows-o
         if ($Simular) { & $cmd -Simular; return }
         # Si esta consola ya es de administrador, el programa corrió acá mismo y ya terminó
         $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+        # Así el programa no sabe quién lo abrió (ADR 0005): no se le pasa ninguna cuenta adivinada
+        if ($admin) { Write-Host 'Esta consola es de administrador: las opciones de tu cuenta no se van a mostrar. Para verlas, pegá el comando en una PowerShell común.' -ForegroundColor Yellow }
         & $cmd
         if ($LASTEXITCODE -ne 0 -or $admin) { return }
         # La ventana de administrador copia el programa y después toma este bloqueo: recién ahí se puede borrar lo

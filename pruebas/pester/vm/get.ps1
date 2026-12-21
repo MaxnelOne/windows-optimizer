@@ -25,9 +25,10 @@ $iex = "[IO.File]::ReadAllText('$get') | Invoke-Expression; $fin"; $principal = 
 # Lo que quede abierto si una prueba se corta no tiene que mezclarse con la siguiente
 function Stop-Abiertos { Get-CimInstance Win32_Process -Filter "Name='powershell.exe' or Name='pwsh.exe'" | Where-Object { $_.CommandLine -match 'Optimizador|OptimizerRebuild|teclado' -and $_.ProcessId -ne $PID } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }
 $restos0 = Get-Restos; $antes = Get-Valor; $teclas = @(Get-Recorrido $app $id); $hasta = [array]::IndexOf($teclas, 'Espacio')
-$x = Invoke-Teclas $iex (@('ventana 120 60') + $aviso + @($principal) + @(ConvertTo-Pasos $teclas[0..($hasta - 1)]) + @('tecla Espacio', 'espera (1 en Sí)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'tecla Enter', $principal, 'tecla Esc', 'espera FUGAS:', 'foto fin')) 600
+$x = Invoke-Teclas $iex (@('ventana 120 60', 'espera Esta consola es de administrador', 'foto admin') + $aviso + @($principal) + @(ConvertTo-Pasos $teclas[0..($hasta - 1)]) + @('tecla Espacio', 'espera (1 en Sí)', 'letra a', 'espera Lo que se va a hacer', 'letra s', 'espera Para deshacer estos cambios', 'tecla Enter', $principal, 'tecla Esc', 'espera FUGAS:', 'foto fin')) 600
 Stop-Abiertos; $luego = Get-Valor
 Add-Caso 'con | iex baja, comprueba, abre y aplica la opción' ($luego -ceq "$(@{ REG_DWORD = 'DWord'; REG_SZ = 'String' }[$a.tipo_dato]) $($a.valor)" -and $luego -cne $antes) "$($x.fin) | $antes -> $luego"
+Add-Caso 'en una consola de administrador avisa antes de abrir' ("$($x.fotos.admin)" -match 'Esta consola es de administrador: las opciones de tu cuenta no se van a mostrar\. Para verlas, pegá el comando en una PowerShell común\.')
 Add-Caso 'no deja variables ni preferencias en la consola' ("$($x.fotos.fin)" -match 'FUGAS:0 Continue Continue') "$(("$($x.fotos.fin)" -split "`n" | Where-Object { $_ -match 'FUGAS' }) -join ' ')"
 $x = Invoke-Teclas $iex (@('ventana 120 60') + $aviso + @($principal, 'letra r', 'espera Elegí qué respaldos', 'tecla Enter', 'espera Elegí qué cambios', 'tecla Enter', 'espera Lo que se va a revertir', 'letra s', 'espera Resultado', 'tecla Enter', $principal, 'tecla Esc', 'espera FUGAS:')) 600
 Stop-Abiertos; $final = Get-Valor; Add-Caso 'con | iex la revierte' ($final -ceq $antes) "$($x.fin) | $luego -> $final"
@@ -49,7 +50,7 @@ $suyos = @(Get-ChildItem 'C:\Users' -Directory -Filter 'comun*' | ForEach-Object
 "cuenta común: código $cod en $([int]$w2.Elapsed.TotalSeconds) s; $pantalla"; "ventanas que abrió el pedido: $(if ($otras) { $otras -join ' | ' } else { 'ninguna' })"
 Add-Caso 'desde una cuenta común pide permiso, vuelve a la consola y no deja su carpeta' ($pantalla -match 'FUGAS:0' -and $suyos -eq 0) "carpetas $suyos, $([int]$w2.Elapsed.TotalSeconds) s"
 Add-Caso 'no deja carpetas temporales' ((Get-Restos) -eq $restos0) "antes $restos0, después $(Get-Restos)"
-$mal = @($casos | Where-Object { -not $_.bien }).Count; $como = $(if ($mal -or $casos.Count -ne 6) { 'FALLA' } else { 'OK' })
+$mal = @($casos | Where-Object { -not $_.bien }).Count; $como = $(if ($mal -or $casos.Count -ne 7) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject ([ordered]@{ resultado = $como; powershell = "$($PSVersionTable.PSVersion)"; opcion = $id; casos = $casos }) -Depth 4))
 "RESULTADO: $como, $($casos.Count - $mal)/$($casos.Count)"
 if ($como -ceq 'OK') { exit 0 } else { exit 1 }
