@@ -59,8 +59,10 @@ signos; el motor agrega `¿ ?` en la lista y lo usa tal cual en el plan.
 - Empieza con un verbo en infinitivo de una lista cerrada (`VERBOS`, en `semantica.py`), siempre con el mismo sentido:
   Desactivar, deja de funcionar; Bloquear, se impide; Ocultar, un elemento de la pantalla deja de verse; Quitar, un aviso,
   una sugerencia o un efecto deja de aparecer; Limitar, sigue con menos; Activar, Mostrar y otros, lo que dicen.
-- No lleva no, sin, ni, nunca, nada, nadie, ningún ni tampoco. Vale también para los átomos. Los nombres de tema y grupo
+- No lleva no, sin, ni, nunca, nada, nadie, ningún, tampoco, jamás, excepto ni salvo, con o sin tilde. Tampoco da vuelta el
+  sentido: ni «Quitar el bloqueo de…», ni «Mantener desactivada…», ni dos verbos. Un verbo solo no alcanza. Vale también para los átomos. Los nombres de tema y grupo
   tampoco niegan; llevan verbo solo si responder Sí a todo el grupo tiene un único sentido.
+- No hay dos opciones con el mismo título, ni dos temas, sin mirar mayúsculas ni tildes.
 - No promete más de lo que hace el cambio. La descripción cuenta el resultado de responder Sí.
 
 **Opciones que se incluyen**: si una hace también lo que hace otra, su descripción lo dice y nombra a la otra. Si hacen lo

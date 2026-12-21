@@ -125,6 +125,113 @@
       "textos": {
         "caracteristica.x.descripcion": "Windows no baja mapas."
       }
+    },
+    {
+      "caso": "ningun-sin-tilde",
+      "espera": [
+        "caracteristica.x.titulo: niega con «ningun»"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Mostrar ningun aviso"
+      }
+    },
+    {
+      "caso": "jamas",
+      "espera": [
+        "caracteristica.x.titulo: niega con «jamás»"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Bloquear que jamás se reinicie"
+      }
+    },
+    {
+      "caso": "excepto",
+      "espera": [
+        "caracteristica.x.titulo: niega con «excepto»"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Bloquear todo excepto Edge"
+      }
+    },
+    {
+      "caso": "verbo-solo",
+      "espera": [
+        "caracteristica.x.titulo: el verbo solo no dice qué cambia"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Buscar"
+      }
+    },
+    {
+      "caso": "quitar-el-bloqueo",
+      "espera": [
+        "caracteristica.x.titulo: responder Sí se puede entender al revés"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Quitar el bloqueo de la cámara"
+      }
+    },
+    {
+      "caso": "desactivar-el-bloqueo",
+      "espera": [
+        "caracteristica.x.titulo: responder Sí se puede entender al revés"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Desactivar el bloqueo de la cámara"
+      }
+    },
+    {
+      "caso": "mantener-desactivada",
+      "espera": [
+        "caracteristica.x.titulo: responder Sí se puede entender al revés"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Mantener desactivada la grabación"
+      }
+    },
+    {
+      "caso": "dos-verbos",
+      "espera": [
+        "caracteristica.x.titulo: responder Sí se puede entender al revés"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Mostrar u ocultar los avisos"
+      }
+    },
+    {
+      "caso": "correcto-pantalla-de-bloqueo",
+      "espera": [],
+      "textos": {
+        "caracteristica.x.titulo": "Quitar la pantalla de bloqueo"
+      }
+    },
+    {
+      "caso": "dos-opciones-iguales",
+      "espera": [
+        "caracteristica.y.titulo: tiene el mismo título que caracteristica.x.titulo"
+      ],
+      "textos": {
+        "caracteristica.x.titulo": "Mostrar el menú clásico",
+        "caracteristica.y.titulo": "Mostrar el Menu clasico"
+      }
+    },
+    {
+      "caso": "dos-temas-iguales",
+      "espera": [
+        "tema.y.titulo: tiene el mismo título que tema.x.titulo"
+      ],
+      "textos": {
+        "tema.x.titulo": "Energía",
+        "tema.y.titulo": "energia"
+      }
+    },
+    {
+      "caso": "correcto-opcion-igual-a-su-atomo",
+      "espera": [],
+      "textos": {
+        "atomo.x.titulo": "Desactivar Recall",
+        "caracteristica.x.titulo": "Desactivar Recall"
+      }
     }
   ],
   "formato": "titulos-de-prueba"

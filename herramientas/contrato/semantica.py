@@ -5,6 +5,7 @@ validador las cuenta igual que las reglas x-regla de los esquemas.
 Solo se corren sobre documentos que ya pasaron el esquema.
 """
 import re
+import unicodedata
 
 if __package__ in (None, ''):
     from contrato import canonico, crudo, idatomo
@@ -287,7 +288,15 @@ def validar_agrupacion(doc, ids_atomos, textos_base):
 # Con qué empieza el título de una opción o de un átomo, siempre con el mismo sentido (ADR 0017, RF-21).
 VERBOS = ('Abrir', 'Activar', 'Agregar', 'Alinear', 'Bloquear', 'Buscar', 'Cerrar', 'Dar', 'Desactivar', 'Guardar',
           'Limitar', 'Mantener', 'Mostrar', 'Ocultar', 'Pausar', 'Pedir', 'Permitir', 'Quitar', 'Registrar', 'Usar')
-NEGACIONES = {'no', 'sin', 'ni', 'nunca', 'nada', 'nadie', 'ningún', 'ninguno', 'ninguna', 'tampoco'}
+NEGACIONES = {'no', 'sin', 'ni', 'nunca', 'nada', 'nadie', 'ningun', 'ninguno', 'ninguna', 'tampoco', 'jamas', 'excepto', 'salvo'}
+# Lo que da vuelta el sentido del verbo: «Quitar el bloqueo de…», «Mantener desactivada…», «Mostrar u ocultar…».
+DOBLES = re.compile(r'^(?:(?:bloquear|desactivar|quitar|ocultar|pausar|limitar) (?:(?:el|la|los|las) )?(?:bloqueo|desactivacion|falta|prohibicion|limite|ausencia)s?'
+                    r'|mantener (?:desactivad|bloquead|ocult|apagad|quitad|prohibid)\w*)\b|\b[ou] (?:' + '|'.join(v.lower() for v in VERBOS) + r')\b')
+
+
+def sin_tildes(texto):
+    """En minúscula y sin tildes, para comparar textos en castellano. La ñ también pierde la suya."""
+    return ''.join(c for c in unicodedata.normalize('NFD', texto.lower()) if not unicodedata.combining(c))
 
 
 def titulos_confusos(textos):
@@ -298,13 +307,29 @@ def titulos_confusos(textos):
         if clase not in ('atomo', 'caracteristica', 'tema') or not resto.endswith('.titulo'):
             continue
         palabras = re.findall(r'\w+', texto)
-        niega = [p for p in palabras if p.lower() in NEGACIONES]
+        niega = [p for p in palabras if sin_tildes(p) in NEGACIONES]
         if niega:
             salida.append(f'{clave}: niega con «{niega[0]}»')
         if re.search(r'[¿?.]', texto):
             salida.append(f'{clave}: lleva signos')
         if clase != 'tema' and (not palabras or palabras[0] not in VERBOS):
             salida.append(f'{clave}: no empieza con un verbo de la lista')
+        elif clase != 'tema' and len(palabras) < 2:
+            salida.append(f'{clave}: el verbo solo no dice qué cambia')
+        elif DOBLES.search(sin_tildes(texto)):
+            salida.append(f'{clave}: responder Sí se puede entender al revés')
+    return salida + titulos_repetidos(textos)
+
+
+def titulos_repetidos(textos):
+    """Dos opciones, o dos temas, con el mismo título: en pantalla no se distinguen."""
+    vistos, salida = {}, []
+    for clave, texto in sorted(textos.items()):
+        clase = clave.partition('.')[0]
+        if clase in ('caracteristica', 'tema') and clave.endswith('.titulo'):
+            otra = vistos.setdefault((clase, ' '.join(re.findall(r'\w+', sin_tildes(texto)))), clave)
+            if otra != clave:
+                salida.append(f'{clave}: tiene el mismo título que {otra}')
     return salida
 
 
