@@ -86,6 +86,10 @@ Otros hechos medidos, que confirman las reglas:
 **Windows Update (P-39)**: las tareas de `UpdateOrchestrator` quedan afuera hasta medirlas en un Windows completo. `WaaSMedicSvc` y
 `DoSvc` rechazan el cambio, y el primero puede volver a habilitar a `wuauserv`: por eso la opción principal son las directivas.
 
+**Excepción a P-32**: `FallbackOrder` = `MMPC` no sale de ninguna fuente. Existe para compensar P-39: Defender baja sus definiciones
+directo de Microsoft, sin Windows Update ni WSUS. Está documentada para Pro desde Windows 10 1809. Por esa vía llegan menos seguido
+que por Windows Update, así que la opción avisa que sirve solo si está apagado.
+
 ## Alternativas
 - Detener el servicio al deshabilitarlo: arrastra a los que dependen de él, puede colgarse, y al revertir habría que arrancarlos en
   orden. Un reinicio logra lo mismo. Descartado.

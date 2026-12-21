@@ -10555,6 +10555,95 @@
     },
     {
       "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-514fadd0fa12d380",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "FallbackOrder",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "SignatureUpdate_FallbackOrder",
+          "referencia": "WindowsDefender.admx",
+          "respalda": "relacionado",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "Understand fallback order for protection update sources",
+          "referencia": "https://learn.microsoft.com/en-us/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus",
+          "respalda": "relacionado",
+          "version": "c3a952da8627492c800d5688ad91d6bbb7bcba54"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "Defender/SignatureUpdateFallbackOrder",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender",
+          "respalda": "cambio",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "MMPC"
+    },
+    {
+      "accion": "establecer_valor",
       "alcance": "usuario",
       "efectos": {
         "directiva": {

@@ -83,6 +83,15 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
+          "reg-514fadd0fa12d380"
+        ],
+        "id": "apagar-actualizaciones.defender",
+        "recomendacion": "opcional",
+        "tema": "apagar-actualizaciones"
+      },
+      {
+        "aplicacion": "todos_o_ninguno",
+        "atomos": [
           "reg-21ef687c5e221547"
         ],
         "id": "apagar-actualizaciones.manual",
@@ -7547,6 +7556,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-514fadd0fa12d380": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-514fadd0fa12d380",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "FallbackOrder",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "MMPC"
     },
     "reg-5178d161085e2c96": {
       "accion": "establecer_valor",
@@ -26340,6 +26409,41 @@
       ]
     },
     {
+      "caso": "sola-apagar-actualizaciones.defender",
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ],
+          "servicio": [
+            "establecer_inicio"
+          ],
+          "tarea_programada": [
+            "deshabilitar",
+            "habilitar"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-500",
+        "ubr": 1,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "arrastrados": [],
+        "orden": [
+          "reg-514fadd0fa12d380"
+        ]
+      },
+      "hallazgo": "T-007",
+      "seleccion": [
+        "apagar-actualizaciones.defender"
+      ]
+    },
+    {
       "caso": "sola-apagar-actualizaciones.manual",
       "entorno": {
         "arquitectura": "x64",
@@ -28212,6 +28316,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -28566,6 +28671,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -28813,6 +28919,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -29129,6 +29236,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -29234,6 +29342,7 @@
         "apagar-actualizaciones.tarea",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.controladores",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.automaticas",
@@ -29677,6 +29786,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -29924,6 +30034,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -30239,6 +30350,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -30486,6 +30598,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -30802,6 +30915,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -31049,6 +31163,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -31365,6 +31480,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -31470,6 +31586,7 @@
         "apagar-actualizaciones.tarea",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.manual",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.controladores",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.automaticas",
@@ -31913,6 +32030,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -32160,6 +32278,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -32475,6 +32594,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -32722,6 +32842,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -34027,6 +34148,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -34039,6 +34161,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",
@@ -34503,6 +34626,7 @@
           "reg-496221d4e6ef1576",
           "reg-a741663b4ba77bc6",
           "reg-dcc267cc83135182",
+          "reg-514fadd0fa12d380",
           "reg-21ef687c5e221547",
           "svc-38490bbbc4784a49",
           "svc-0d67156b11b92f72",
@@ -34735,6 +34859,7 @@
         "apagar-actualizaciones.automaticas",
         "apagar-actualizaciones.conexion",
         "apagar-actualizaciones.controladores",
+        "apagar-actualizaciones.defender",
         "apagar-actualizaciones.manual",
         "apagar-actualizaciones.servicios",
         "apagar-actualizaciones.tarea",

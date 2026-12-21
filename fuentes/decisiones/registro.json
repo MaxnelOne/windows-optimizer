@@ -8113,7 +8113,7 @@
       "riesgo": "alto",
       "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
       "textos": {
-        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: revisá que se sigan actualizando.",
+        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: respondé Sí también a «Usar la descarga directa de Microsoft para Defender».",
         "descripcion": "Es una de las seis partes de cortar la conexión con Windows Update. Sola no alcanza. Vale para todas las cuentas del equipo.",
         "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
         "titulo": "Bloquear los servidores de Windows Update en internet"
@@ -8145,7 +8145,7 @@
       "riesgo": "alto",
       "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
       "textos": {
-        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: revisá que se sigan actualizando.",
+        "advertencia": "Pueden dejar de andar la Tienda y la instalación de idiomas y otras funciones opcionales. Microsoft Defender recibe sus definiciones por acá: respondé Sí también a «Usar la descarga directa de Microsoft para Defender».",
         "descripcion": "Es una de las seis partes de cortar la conexión con Windows Update. También impide que se instalen controladores desde ahí. Vale para todas las cuentas del equipo.",
         "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
         "titulo": "Bloquear todas las funciones de Windows Update"
@@ -8280,6 +8280,7 @@
       "riesgo": "alto",
       "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
       "textos": {
+        "advertencia": "Microsoft Defender recibe sus definiciones por acá: respondé Sí también a «Usar la descarga directa de Microsoft para Defender».",
         "descripcion": "Windows no busca ni instala actualizaciones por su cuenta. Se pueden seguir buscando a mano en Configuración. Vale para todas las cuentas del equipo.",
         "riesgo": "El equipo deja de recibir los arreglos de seguridad de Windows. Usalo solo en equipos que tienen que quedar como están.",
         "titulo": "Desactivar las actualizaciones automáticas"
@@ -8382,6 +8383,44 @@
       },
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    {
+      "accion": "establecer_valor",
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "SignatureUpdate_FallbackOrder",
+          "referencia": "WindowsDefender.admx",
+          "respalda": "relacionado",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "Defender/SignatureUpdateFallbackOrder",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender",
+          "respalda": "cambio",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "documento": "learn",
+          "identificador": "Understand fallback order for protection update sources",
+          "referencia": "https://learn.microsoft.com/en-us/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus",
+          "respalda": "relacionado",
+          "version": "c3a952da8627492c800d5688ad91d6bbb7bcba54"
+        }
+      ],
+      "nombre": "FallbackOrder",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+      "textos": {
+        "advertencia": "Sirve si apagás Windows Update. Con Windows Update encendido conviene responder No: por ahí llegan más seguido.",
+        "descripcion": "Defender baja sus definiciones de virus del sitio de seguridad de Microsoft, en lugar de Windows Update. Vale para todas las cuentas del equipo.",
+        "titulo": "Usar la descarga directa de Microsoft para Defender"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "MMPC"
     }
   ],
   "regla_seguridad": [
