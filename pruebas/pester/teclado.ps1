@@ -70,12 +70,14 @@ $i.Arguments = '-NoProfile -ExecutionPolicy Bypass -EncodedCommand ' + [Convert]
 $p = [Diagnostics.Process]::Start($i); $fin = 'ERROR'
 try {
     $w = [Diagnostics.Stopwatch]::StartNew(); while (-not [Teclado]::Conectar($p.Id)) { if ($p.HasExited -or $w.Elapsed.TotalSeconds -gt 30) { throw 'no se pudo usar su consola' }; Start-Sleep -Milliseconds 100 }
-    function Wait-Texto([string]$Texto) {
+    # Cuánto se espera un texto; 'limite N' lo cambia para los pasos que siguen
+$script:Limite = 90
+function Wait-Texto([string]$Texto) {
         $w = [Diagnostics.Stopwatch]::StartNew()
         while ($true) {
             $t = ''; try { $t = [Teclado]::Pantalla() } catch { $null = $_ }
             if ($t.Contains($Texto)) { return }
-            if ($p.HasExited -or $w.Elapsed.TotalSeconds -gt 90 -or ($Texto -cne 'FIN-DEL-PROGRAMA' -and $t.Contains('FIN-DEL-PROGRAMA'))) { throw "no apareció '$Texto'. En pantalla:`n$t" }
+            if ($p.HasExited -or $w.Elapsed.TotalSeconds -gt $script:Limite -or ($Texto -cne 'FIN-DEL-PROGRAMA' -and $t.Contains('FIN-DEL-PROGRAMA'))) { throw "no apareció '$Texto'. En pantalla:`n$t" }
             Start-Sleep -Milliseconds 50
         }
     }
@@ -83,6 +85,7 @@ try {
         $que, $resto = $l.Split([char[]]' ', 2); $x = "$resto".Split(' ')
         switch ($que) {
             'espera' { Wait-Texto $resto }
+        'limite' { $script:Limite = [int]$resto }
             'foto' { Start-Sleep -Milliseconds 400; [IO.File]::WriteAllText("$Salida\foto-$resto.txt", [Teclado]::Pantalla(), $utf8) }
             'ventana' { [Teclado]::Ventana([int]$x[0], [int]$x[1]); Start-Sleep -Milliseconds 400 }
             default {
