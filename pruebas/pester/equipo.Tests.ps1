@@ -102,11 +102,13 @@ Describe 'Servicios y tareas' {
         # La persona abrió el programa con su cuenta: si no, las aplicaciones de la cuenta se ocultan (ADR 0021)
         $nuevos = 'appx', 'caracteristica_opcional', 'capacidad', 'comando'
         $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
-        $con = @($catalogo.Caracteristicas | Where-Object { $app.Arbol.Visibles -contains $_.id -and -not @($_.atomos | Where-Object { $nuevos -cnotcontains $catalogo.PorId[$_].tipo }).Count })
+        # Lo irreversible también se ve (P-46), pero acá se prueba la vuelta: queda afuera
+        $con = @($catalogo.Caracteristicas | Where-Object { $app.Arbol.Visibles -contains $_.id -and -not @($_.atomos | Where-Object { $nuevos -cnotcontains $catalogo.PorId[$_].tipo -or $catalogo.PorId[$_].reversion.reversibilidad -cne 'reversible' }).Count })
         @($con | ForEach-Object { $_.atomos } | ForEach-Object { $catalogo.PorId[$_].tipo } | Sort-Object -Unique) -join ',' | Should BeExactly 'appx,caracteristica_opcional,comando'
         $antes = $s.Equipo.Volcado(); $de = @(Get-Recorrido $app @($con | ForEach-Object { $_.id }))
-        $r = Invoke-Consola ($de + $aplicar) $s; $s.Equipo.Volcado() | Should Not BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
-        foreach ($k in 'ui.objetivo.app_usuario', 'ui.objetivo.caracteristica', 'ui.objetivo.comando') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        # Entre ellas van las que borran datos: se confirma escribiendo la palabra
+        $r = Invoke-Consola ($de + $aplicarPeligro) $s; $s.Equipo.Volcado() | Should Not BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
+        foreach ($k in 'ui.peligro.borra_datos', 'ui.objetivo.app_usuario', 'ui.objetivo.caracteristica', 'ui.objetivo.comando') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         $r = Invoke-Consola $revertir $s; $s.Equipo.Volcado() | Should BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
         foreach ($k in 'ui.revertir.vuelve', 'ui.app.estado', 'ui.comando.valor') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
     }
