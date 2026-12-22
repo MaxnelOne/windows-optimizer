@@ -4,7 +4,7 @@
 
 Cada opción es una pregunta de Sí o No: *¿Quitar la aceleración del mouse?*, *¿Desactivar Recall?*, *¿Mostrar las extensiones de los archivos?* Elegís, ves la lista completa de cambios y recién ahí confirmás.
 
-> **Versión 0.1.0.** Es la primera versión de un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
+> **Versión 0.2.0.** Es la primera versión de un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
 
 ## Descargar y usar
 
@@ -28,7 +28,7 @@ Si lo pegás en una PowerShell abierta como administrador, el programa no puede 
 
 ### Con el .zip
 
-1. Bajá `Optimizer-Rebuild-0.1.0.zip` desde [Releases](../../releases/latest).
+1. Bajá `Optimizer-Rebuild-0.2.0.zip` desde [Releases](../../releases/latest).
 2. Descomprimilo entero en una carpeta. No lo abras desde adentro del `.zip`.
 3. Doble clic en `Optimizador.cmd` y aceptá el permiso de administrador.
 
@@ -60,20 +60,24 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 
 **Sí** hace lo que dice la pregunta. **No** significa que el programa no toca ese ajuste; no deshace algo que ya aplicaste. Para eso está Revertir.
 
-## Qué trae la 0.1.0
+## Qué trae la 0.2.0
 
-**221 opciones, que hacen 265 cambios de registro.**
+**236 opciones, que hacen 299 cambios:** 277 de registro, 8 de servicios y 14 de tareas programadas.
 
 | Tema | Opciones | Por ejemplo |
-|---|--:|---|
-| Privacidad | 64 | Sugerencias y publicidad, telemetría, permisos de las aplicaciones, voz y escritura |
-| Escritorio | 61 | Barra de tareas, menú Inicio, Explorador, ventanas, modo oscuro, búsqueda, widgets |
-| Uso diario y rendimiento | 27 | Mouse, notificaciones, juegos, energía |
+|---|---|---|
+| Privacidad | 66 | Sugerencias y publicidad, telemetría, permisos de las aplicaciones, voz y escritura |
+| Escritorio | 62 | Barra de tareas, menú Inicio, Explorador, ventanas, modo oscuro, búsqueda, widgets |
+| Uso diario y rendimiento | 29 | Mouse, notificaciones, juegos, energía |
 | Microsoft Edge | 22 | IA, ofertas y privacidad del navegador |
-| Cuenta, nube y otros equipos | 21 | OneDrive, portapapeles, sincronización de ajustes |
+| Cuenta, nube y otros equipos | 22 | OneDrive, portapapeles, sincronización de ajustes |
+| Actualizaciones y controladores | 13 | Desactivar Windows Update, entrega entre equipos, programas de los fabricantes |
 | Seguridad | 13 | Reproducción automática, red y acceso remoto |
-| Inteligencia artificial | 8 | Recall, Click to Do, Bloc de notas, Paint |
-| Actualizaciones y controladores | 5 | Entrega entre equipos, programas de los fabricantes |
+| Inteligencia artificial | 9 | Recall, Click to Do, Bloc de notas, Paint |
+
+En la lista, al lado de cada Sí o No, una marca dice cómo está tu equipo: ✓ si la opción ya está aplicada, ◐ si lo está en parte. En la consola clásica de Windows se ven `+` y `~`.
+
+**Desactivar Windows Update** es un grupo pensado para equipos que tienen que quedar sin actualizaciones. Tiene riesgo alto: Windows deja de recibir parches de seguridad. Lo que más frena las búsquedas es bloquear la conexión con Windows Update; las demás opciones del grupo, solas, no alcanzan. Al revertir esa opción, Windows vuelve a buscar recién después de reiniciar.
 
 ## Cómo cuida tu equipo
 
@@ -89,7 +93,7 @@ Los respaldos quedan en `C:\ProgramData\OptimizerRebuild\respaldos`. Si los borr
 
 Los ajustes se tomaron como **hechos** (qué clave, qué valor) leyendo proyectos de código abierto, y se contrastaron con la documentación de Microsoft. No se copió código ni textos. Una opción entra si el cambio está en dos o más proyectos, o en uno solo y Microsoft lo documenta exactamente.
 
-De los 265 cambios, Microsoft documenta 161 de forma exacta. El detalle de cada opción (tecla D) dice qué respaldo tiene, con la dirección de Microsoft cuando la hay y el archivo y la línea de cada proyecto.
+De los 277 cambios de registro, Microsoft documenta 173 de forma exacta. El detalle de cada opción (tecla D) dice qué respaldo tiene, con la dirección de Microsoft cuando la hay y el archivo y la línea de cada proyecto.
 
 Proyectos con cambios en esta versión: [Atlas](https://github.com/Atlas-OS/Atlas), [BloatyNosy](https://github.com/builtbybel/Bloatynosy), [Debloat-Windows-10](https://github.com/W4RH4WK/Debloat-Windows-10), [Optimizer](https://github.com/hellzerg/optimizer), [privacy.sexy](https://github.com/undergroundwires/privacy.sexy), [ReviOS](https://github.com/meetrevision/playbook), [Sophia Script](https://github.com/farag2/Sophia-Script-for-Windows), [ThisIsWin11](https://github.com/builtbybel/ThisIsWin11), [tiny11builder](https://github.com/ntdevlabs/tiny11builder), [Win11Debloat](https://github.com/Raphire/Win11Debloat), [Windows10Debloater](https://github.com/Sycnex/Windows10Debloater), [WinUtil](https://github.com/ChrisTitusTech/winutil) y [xd-AntiSpy](https://github.com/builtbybel/xd-AntiSpy).
 
@@ -97,10 +101,11 @@ Este proyecto no está afiliado a ninguno de ellos ni a Microsoft.
 
 ## Qué se probó y qué no
 
-**Probado:** en una máquina virtual con Windows 11 Enterprise, el motor aplicó juntos todos los cambios reversibles compatibles entre sí, los revirtió y el registro quedó idéntico, también con cortes a mitad de camino. Una revisión aparte simuló 3.500 casos al azar sin perder ningún valor.
+**Probado:** en una máquina virtual con Windows 11 Enterprise, el motor aplicó juntos todos los cambios reversibles compatibles entre sí, incluidos servicios y tareas, los revirtió y todo quedó idéntico, también con cortes a mitad de camino. Una revisión aparte simuló miles de casos al azar, con cortes, sin perder ningún valor.
 
 **Falta probar:**
 - El uso prolongado en un Windows 11 Pro real.
+- Que Windows Update quede apagado después de reiniciar, y que vuelva a buscar después de revertir y reiniciar.
 - El efecto visible de cada opción. Está comprobado que el valor se escribe y se revierte, no que cada cambio se note. Las opciones que Microsoft no documenta pueden no tener efecto.
 
 La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
@@ -109,7 +114,6 @@ La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
 
 | Versión | Qué suma |
 |---|---|
-| 0.2 | Servicios y tareas programadas, y un grupo para apagar Windows Update |
 | 0.3 | Desinstalar aplicaciones preinstaladas (ahí va Copilot), características y comandos |
 | 0.4 | Correcciones y cierre para Windows 11 Pro |
 | 1.0.0 | Todas las ediciones de Windows 11, Windows 10 22H2 y Windows Server |
