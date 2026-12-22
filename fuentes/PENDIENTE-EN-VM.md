@@ -384,11 +384,18 @@ Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Medido por B2**
   `SmbDirect` y `WorkFolders-Client`, apagadas sin reiniciar, no se vuelven a encender hasta reiniciar (`0x80070032`, y la lectura
   ya dice `Disabled`): al revertir da `REINICIO_PENDIENTE` y sus opciones lo avisan. PowerShell 2 (`...V2` y `...V2Root`) no
   existe en 26300.
-- V-9: `App.StepsRecorder` queda `UninstallPending` y sin red no vuelve: se confirma irreversible.
+- V-9: `App.StepsRecorder` queda `UninstallPending` y sin red no vuelve: se confirma irreversible. Con red vuelve
+  (`Add-WindowsCapability`, unos 27 minutos; `20261222-125606-…-fa25`).
 - V-10: la VM no tiene hibernación; el comando da `desconocido` y queda oculto.
+- Copilot de la Tienda (`20261222-134012-hyperv-copilot-c0e4`, winget desde msstore, 1.25121.84.0): no queda aprovisionada, el
+  motor la ve `sin_copia_local` y la oculta salvo el interruptor. Quitada, sin red no vuelve; con red, winget la reinstala.
+- V-11: en Pro, `RemoveMicrosoftCopilotApp` = 1 y `gpupdate /force` quitaron esa Copilot, recién instalada y nunca abierta, en
+  1,7 minutos, sin esperar los 28 días. Medido en una máquina. Por eso la directiva depende de «Quitar Copilot»: si esa
+  opción está oculta (sin copia local y sin el interruptor) o se omite, la directiva tampoco va. En la 0.3 tampoco se ofrece si Copilot no está en la
+  cuenta (la opción de la app da `no_aplicable`); Revertir repone las dos aunque después queden ocultas.
 
 **Falta:** V-6 en las aplicaciones de la clase `windows` que no estaban en la VM; V-7 si la Tienda la vuelve a ofrecer; V-8 madre e
-hija en un Windows con PowerShell 2 (24H2); V-9 con red; V-10 en un equipo con hibernación; V-11 (Copilot de la Tienda, B2 lo corre).
+hija en un Windows con PowerShell 2 (24H2); V-10 en un equipo con hibernación; V-11 con la Copilot que trae la imagen.
 Que lo marcado en `rompe` rompa eso y nada más.
 
 ## En conjunto

@@ -148,7 +148,7 @@ def textos_agrupacion(doc):
             [f'tema.{t["id"]}.descripcion' for t in doc['temas']])
 
 
-def validar_atomos(atomos, textos_base, proyectos):
+def validar_atomos(atomos, textos_base, proyectos, externos=frozenset()):
     """atomos: lista de (nombre, atomo). Devuelve {nombre: [(regla, ruta, mensaje)]}."""
     salida = {n: [] for n, _ in atomos}
     por_id = {}
@@ -190,7 +190,7 @@ def validar_atomos(atomos, textos_base, proyectos):
         for ruta, x in refs:
             if x == aid:
                 err('R-REL-PROPIO', ruta, f'se referencia a sí mismo ({x})')
-            elif x not in por_id:
+            elif x not in por_id and x not in externos:  # externos: ids de los otros lotes del catálogo
                 err('R-REL-EXISTE', ruta, f'{x} no existe')
         for x in rel['conflictos']:
             if x in conf and x != aid and aid not in conf[x]:
@@ -245,7 +245,7 @@ def validar_atomos(atomos, textos_base, proyectos):
     return {n: sorted(set(v)) for n, v in salida.items()}
 
 
-def validar_lote(lote, textos_base, proyectos):
+def validar_lote(lote, textos_base, proyectos, externos=frozenset()):
     salida = []
     ids = [a['id'] for a in lote['atomos']]
     if not _ordenado(ids):
@@ -253,7 +253,7 @@ def validar_lote(lote, textos_base, proyectos):
     for i, a in enumerate(lote['atomos']):
         if a['tipo'] != lote['tipo']:
             salida.append(('R-LOTE-TIPO', f'/atomos/{i}/tipo', f'{a["tipo"]} en lote de {lote["tipo"]}'))
-    res = validar_atomos([(str(i), a) for i, a in enumerate(lote['atomos'])], textos_base, proyectos)
+    res = validar_atomos([(str(i), a) for i, a in enumerate(lote['atomos'])], textos_base, proyectos, externos)
     for i, errs in res.items():
         salida += [(r, f'/atomos/{i}{p}', m) for r, p, m in errs]
     return sorted(set(salida))
