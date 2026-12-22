@@ -11,7 +11,7 @@ se reinicia y el script corre otra vez con OPTLAB_FASE uno mas. No pide administ
 "Administradores de Hyper-V". Ver pruebas\laboratorio\hyperv\README.md.
 
 Codigos de salida: 0 bien - 1 el script termino con error - 2 se agoto el tiempo (o la salida crecio de
-mas) - 3 ya hay otra corrida - 4 error del laboratorio - 5 la VM no se pudo apagar
+mas) - 3 no hay VM libre (o memoria para prenderla) - 4 error del laboratorio - 5 la VM no se pudo apagar
 
 .EXAMPLE
 powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\correr.ps1 -Script pruebas\laboratorio\hyperv\pruebas\humo.ps1
@@ -34,6 +34,10 @@ param(
     [ValidateRange(0, 20)][int]$Reinicios = 0,
     # Corre el script con el PowerShell 7 portable de pruebas\laboratorio\paquetes
     [switch]$PowerShell7,
+    # Segundos que espera a que se libere una VM (y la memoria para prenderla) antes de rendirse con 3
+    [ValidateRange(0, 86400)][int]$Esperar = 0,
+    # Una VM en particular; sin esto, la primera libre de las anotadas en -Datos
+    [string]$Maquina = '',
     # Lo que dejo crear-vm.ps1: nombre de la VM, cuenta y clave. Fuera del repo
     [string]$Datos = 'D:\VMs\OptLab-W11\laboratorio.json'
 )
@@ -55,7 +59,7 @@ $informe = [ordered]@{
     red = [bool]$ConRed; reinicios = 0; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
     segundos = 0; segundos_restaurar = $null; segundos_script = $null; carpeta = $carpeta; resultado_sha256 = $null
 }
-$codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $sesion = $null; $trabajoSesion = $null; $borrarSalida = $false
+$codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $arranque = $null; $arranqueTomado = $false; $sesion = $null; $trabajoSesion = $null; $borrarSalida = $false
 
 # Copia una ruta del repo a la entrada, con su misma ruta relativa. No sigue enlaces.
 function Copy-DelRepo([string]$ruta) {
@@ -104,12 +108,39 @@ try {
     if (-not [IO.File]::Exists($Datos)) { throw "no existe $Datos. Crea la VM con hyperv\crear-vm.ps1" }
     $d = [IO.File]::ReadAllText($Datos) | ConvertFrom-Json
     if ($d.formato -cne 'optlab-hyperv 1') { throw "formato desconocido en $Datos" }
-    $vmNombre = $d.vm; $informe.vm = $vmNombre
     $cred = New-Object pscredential("$($d.equipo)\$($d.usuario)", (ConvertTo-SecureString $d.clave -AsPlainText -Force))
 
-    $mutex = New-Object Threading.Mutex($false, 'Local\OptLab-HyperV')
-    try { $tomado = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $tomado = $true }
-    if (-not $tomado) { $informe.estado = 'ocupado'; $codigo = 3; $informe.mensaje = 'Ya hay otra corrida en la VM de Hyper-V.'; return }
+    # Toma la primera VM libre: cada una tiene su propio bloqueo, y una corrida usa una sola. Ademas tiene que
+    # haber memoria para prenderla: con 16 GB en la PC, dos VM de 4 GB a la vez no siempre entran.
+    $candidatas = @($d.vm); if ($d.PSObject.Properties['vms']) { $candidatas = @($d.vms) }
+    if ($Maquina) { $candidatas = @($candidatas | Where-Object { $_ -ceq $Maquina }); if (-not $candidatas) { throw "la VM $Maquina no es del laboratorio" } }
+    # Un bloqueo comun desde mirar la memoria hasta prender la VM: si no, dos corridas ven la misma memoria libre
+    $arranque = New-Object Threading.Mutex($false, 'Local\OptLab-HyperV-Arranque')
+    $espera = [Diagnostics.Stopwatch]::StartNew(); $falta = $null
+    while ($true) {
+        try { $arranqueTomado = $arranque.WaitOne(180000) } catch [Threading.AbandonedMutexException] { $arranqueTomado = $true }
+        if (-not $arranqueTomado) { throw 'otra corrida tardo mas de 180 s en prender su VM' }
+        $falta = 'Todas las VM del laboratorio estan en uso'
+        foreach ($n in $candidatas) {
+            $m = New-Object Threading.Mutex($false, "Local\OptLab-HyperV-$n")
+            $libre = $false
+            try { $libre = $m.WaitOne(0) } catch [Threading.AbandonedMutexException] { $libre = $true }
+            if (-not $libre) { $m.Dispose(); continue }
+            $necesita = [long]((Get-VM -Name $n).MemoryStartup / 1MB) + 512
+            $hay = [long](Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).AvailableMBytes
+            if ((Get-VM -Name $n).State -eq 'Off' -and $hay -lt $necesita) {
+                $falta = "No hay memoria para prender otra VM: hacen falta $necesita MB y hay $hay MB libres"
+                $m.ReleaseMutex(); $m.Dispose(); continue
+            }
+            $mutex = $m; $tomado = $true; $vmNombre = $n; break
+        }
+        if ($tomado) { break }
+        $arranque.ReleaseMutex(); $arranqueTomado = $false
+        if ($espera.Elapsed.TotalSeconds -ge $Esperar) { break }
+        Start-Sleep -Seconds 15
+    }
+    if (-not $tomado) { $informe.estado = 'ocupado'; $codigo = 3; $informe.mensaje = "$falta ($($candidatas -join ', '))."; return }
+    $informe.vm = $vmNombre
     $vm = Get-VM -Name $vmNombre
     if ($vm.Notes -cne "OptLab-HyperV $($d.marca)") { throw "la VM $vmNombre no es la del laboratorio (sus notas no coinciden)" }
     if (-not (Get-VMSnapshot -VM $vm -Name $d.punto -ErrorAction SilentlyContinue)) { throw "la VM no tiene el punto de control $($d.punto)" }
@@ -144,8 +175,15 @@ try {
     # Al punto limpio. Tiene la memoria guardada: restaurar es reanudar, sin arrancar Windows
     $r = [Diagnostics.Stopwatch]::StartNew()
     if ($vm.State -ne 'Off') { Stop-VM -VM $vm -TurnOff -Force }
-    Restore-VMSnapshot -VMSnapshot (Get-VMSnapshot -VM $vm -Name $d.punto) -Confirm:$false
-    Start-VM -VM $vm
+    try {
+        Restore-VMSnapshot -VMSnapshot (Get-VMSnapshot -VM $vm -Name $d.punto) -Confirm:$false
+        Start-VM -VM $vm
+    }
+    catch {
+        if ("$_" -notmatch '800705AA') { throw }
+        $informe.estado = 'ocupado'; $codigo = 3; $informe.mensaje = "No hay memoria para prender $vmNombre (0x800705AA)."; return
+    }
+    finally { if ($arranqueTomado) { $arranque.ReleaseMutex(); $arranqueTomado = $false } }
     if ($ConRed) { Connect-VMNetworkAdapter -VMName $vmNombre -SwitchName $Conmutador }
     else { Disconnect-VMNetworkAdapter -VMName $vmNombre }
     $sesion = Open-Sesion 180
@@ -324,6 +362,7 @@ finally {
         $informe.vm_apagada = $apagada
         if (-not $apagada) { $informe.estado = 'vm_prendida'; $codigo = 5; $informe.mensaje = "No se pudo apagar la VM $vmNombre. $($informe.mensaje)" }
     }
+    if ($arranqueTomado) { $arranque.ReleaseMutex() }
     if ($tomado) { $mutex.ReleaseMutex() }
     if ([IO.Directory]::Exists($entrada)) { try { [IO.Directory]::Delete($entrada, $true) } catch { } }
     if ($borrarSalida) { try { [IO.Directory]::Delete($salida, $true) } catch { } }
