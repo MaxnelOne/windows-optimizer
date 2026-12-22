@@ -46,7 +46,7 @@ Toma una VM libre, la vuelve al punto limpio, copia la entrada por PowerShell Di
 | Parámetro | Qué hace |
 |---|---|
 | `-Script`, `-Incluir`, `-Argumentos`, `-PowerShell7` | igual que en `laboratorio.ps1` |
-| `-Cuenta` | `administrador` (por defecto): la cuenta local `optlab`, elevada y con su `HKU\<SID>` cargado. `sistema`: LocalSystem |
+| `-Cuenta` | `administrador` (por defecto): la cuenta local `optlab`, elevada y con su `HKU\<SID>` cargado. `sistema`: LocalSystem. `interactivo`: `optlab` iniciada en el escritorio (ver abajo) |
 | `-TiempoLimite` | segundos desde que la VM responde: copia, fases, reinicios y resultados. 900 por defecto |
 | `-ConRed` | conecta el adaptador a `-Conmutador` (`Default Switch`). Sin esto, el adaptador está desconectado |
 | `-Reinicios N` | cuántas veces se puede reiniciar la VM a mitad de la prueba. 0 por defecto |
@@ -100,6 +100,11 @@ también con `optlab`). Las de SYSTEM sí corren. Por eso:
 - `administrador`: `correr.ps1` abre una sesión de PowerShell Direct (`New-PSSession -VMName`) con la cuenta
   `optlab`, que ya viene elevada (nivel alto) y con su perfil cargado, y corre ahí el `.cmd` de la fase.
 - `sistema`: una tarea programada de LocalSystem corre el mismo `.cmd`.
+- `interactivo`: para lo que necesita a alguien en el escritorio, como la Tienda (`winget` con `msstore`
+  falla por PowerShell Direct con 0x80070520). Antes de la fase 1 se activa el inicio automático de `optlab`
+  (su clave de prueba queda en `Winlogon\DefaultPassword` de la VM) y se reinicia. Cada fase espera a que esté
+  su `explorer` y corre el `.cmd` con una tarea programada de tipo `Interactive`, elevada, en esa sesión: esas
+  tareas no quedan en cola. Suma un reinicio, unos 2 min; no cuenta en `-Reinicios`.
 
 Una segunda sesión vigila: el fin de la fase, el tamaño de la salida y la hora de arranque, que es como se
 nota un reinicio. Las tareas de usuario no se investigaron más: el arreglo sería instalar otra cosa en la VM.
@@ -117,6 +122,7 @@ lanzador y huella distinta de la PC se piden en los dos. `pruebas\tabla-control.
 |---|---|---|
 | `pruebas\vacia.ps1` | nada: mide lo que tarda el laboratorio | ok: 38 a 66 s en total, 9 a 22 s de restaurar |
 | `pruebas\humo.ps1` | build, edición, apps aprovisionadas, características, hibernación, TPM, arranque seguro, entrada de solo lectura | ok en las dos VM, mismo `resultado_sha256` |
+| `pruebas\interactiva.ps1` | con `-Cuenta interactivo`: corre elevada en la sesión del escritorio, junto a su `explorer` | ok: 3,5 min |
 | `pruebas\reinicio.ps1` | reinicio pedido con 3010, o hecho por el script (`-Argumentos -Solo`) | ok los dos: unos 2 min por reinicio |
 
 El humo encontró: Professional 26300.9457, es-MX, 48 apps aprovisionadas, 137 características opcionales

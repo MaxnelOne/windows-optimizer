@@ -25,8 +25,10 @@ param(
     [string]$Argumentos = '',
     # Segundos para todo despues de restaurar: copia, fases, reinicios y resultados
     [ValidateRange(30, 14400)][int]$TiempoLimite = 900,
-    # administrador: cuenta local elevada, con su HKU\<SID> cargado. sistema: LocalSystem
-    [ValidateSet('administrador', 'sistema')][string]$Cuenta = 'administrador',
+    # administrador: cuenta local elevada, con su HKU\<SID> cargado. sistema: LocalSystem. interactivo: la
+    # misma cuenta local, pero iniciada en el escritorio (inicio automatico y un reinicio antes de la fase 1),
+    # para lo que pide una sesion de verdad, como la Tienda
+    [ValidateSet('administrador', 'sistema', 'interactivo')][string]$Cuenta = 'administrador',
     # Con red solo si la prueba lo necesita: conecta el adaptador al conmutador
     [switch]$ConRed,
     [string]$Conmutador = 'Default Switch',
@@ -243,23 +245,56 @@ try {
     # Direct de la cuenta local, elevada y con su HKU\<SID> cargado. sistema: en una tarea de LocalSystem.
     # (En esta VM las tareas de una cuenta de usuario quedan en cola para siempre, con clave o sin ella:
     # por eso no se usa vm\arranque.ps1, que las necesita.)
+    # interactivo: Windows inicia sesion solo con la cuenta local y se reinicia para que lo haga. La clave
+    # queda en el registro de la VM (es de prueba, y la VM vuelve al punto limpio en la proxima corrida)
+    $escritorio = {
+        param($usuario)
+        $t = [Diagnostics.Stopwatch]::StartNew()
+        while ($t.Elapsed.TotalSeconds -lt 300) {
+            if (@(Get-Process explorer -IncludeUserName -ErrorAction SilentlyContinue | Where-Object { $_.UserName -like "*\$usuario" }).Count) { return $true }
+            Start-Sleep -Seconds 3
+        }
+        $false
+    }
+    if ($Cuenta -eq 'interactivo') {
+        $boot0 = Get-Arranque $sesion
+        Invoke-Command -Session $sesion -ArgumentList $d.usuario, $d.clave, $d.equipo -ScriptBlock {
+            param($u, $c, $e)
+            $k = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
+            Set-ItemProperty $k -Name AutoAdminLogon -Value '1'
+            Set-ItemProperty $k -Name DefaultUserName -Value $u
+            Set-ItemProperty $k -Name DefaultDomainName -Value $e
+            Set-ItemProperty $k -Name DefaultPassword -Value $c
+            # Sin la animacion del primer inicio de sesion
+            Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableFirstLogonAnimation -Value 0 -Type DWord
+            & shutdown.exe /r /t 0 /d p:0:0
+        } -ErrorAction SilentlyContinue
+        Remove-PSSession $sesion -ErrorAction SilentlyContinue
+        $sesion = Wait-Reinicio $boot0
+        if (-not $sesion) { throw 'la VM no volvio del reinicio para iniciar sesion' }
+    }
     $fase = 1; $trabajoSesion = $null; $job = $null
     $vigilarSalida = { (Get-ChildItem -LiteralPath 'C:\OptLab\salida' -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum }
     while ($true) {
         $t0 = [Diagnostics.Stopwatch]::StartNew()
         $boot = Get-Arranque $sesion
+        if ($Cuenta -eq 'interactivo' -and -not (Invoke-Command -Session $sesion -ScriptBlock $escritorio -ArgumentList $d.usuario)) {
+            throw "la cuenta $($d.usuario) no inicio sesion en el escritorio en 300 s (fase $fase)"
+        }
         $consola = 'consola.txt'; if ($fase -gt 1) { $consola = "consola-fase$fase.txt" }
         $lineas = @('@echo off', 'chcp 65001 >nul',
             'set OPTLAB_ENTRADA=C:\OptLab\entrada', 'set OPTLAB_SALIDA=C:\OptLab\salida', 'set OPTLAB_REPO=C:\OptLab\entrada\repo', "set OPTLAB_FASE=$fase",
             'cd /d C:\OptLab\local',
             "`"$exe`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"C:\OptLab\entrada\repo\$relScript`" $Argumentos >`"C:\OptLab\salida\$consola`" 2>&1",
             'exit /b %errorlevel%')
-        Invoke-Command -Session $sesion -ArgumentList ($lineas -join "`r`n"), $Cuenta -ScriptBlock {
-            param($cmd, $cuenta)
+        Invoke-Command -Session $sesion -ArgumentList ($lineas -join "`r`n"), $Cuenta, $d.usuario -ScriptBlock {
+            param($cmd, $cuenta, $usuario)
             [IO.File]::WriteAllText('C:\OptLab\local\correr.cmd', $cmd + "`r`n", [Text.Encoding]::ASCII)
-            if ($cuenta -eq 'sistema') {
+            if ($cuenta -ne 'administrador') {
                 $a = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\cmd.exe" -Argument '/d /c C:\OptLab\local\correr.cmd'
                 $p = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
+                # En la sesion del escritorio que ya esta abierta: no pide clave ni crea otra sesion
+                if ($cuenta -eq 'interactivo') { $p = New-ScheduledTaskPrincipal -UserId "$env:COMPUTERNAME\$usuario" -LogonType Interactive -RunLevel Highest }
                 $c = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
                 Unregister-ScheduledTask -TaskName 'OptLab-Prueba' -Confirm:$false -ErrorAction SilentlyContinue
                 [void](Register-ScheduledTask -TaskName 'OptLab-Prueba' -Action $a -Principal $p -Settings $c)
@@ -281,7 +316,7 @@ try {
                 $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida, $Cuenta -ErrorAction Stop -ScriptBlock {
                     param($vig, $cuenta)
                     $cod = $null
-                    if ($cuenta -eq 'sistema') {
+                    if ($cuenta -ne 'administrador') {
                         $i = Get-ScheduledTaskInfo -TaskName 'OptLab-Prueba'
                         if ((Get-ScheduledTask -TaskName 'OptLab-Prueba').State -ne 'Running' -and $i.LastTaskResult -notin 267009, 267011, 267045) {
                             $cod = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$i.LastTaskResult), 0)
@@ -292,7 +327,7 @@ try {
                 $errores = 0
                 if ($e.arranque -ne $boot) { $cortada = $true }
                 elseif ($e.tamano -gt $topeSalida) { $motivo = 'tamano'; break }
-                elseif ($Cuenta -eq 'sistema') { if ($null -ne $e.codigo) { $fin = [int]$e.codigo } }
+                elseif ($Cuenta -ne 'administrador') { if ($null -ne $e.codigo) { $fin = [int]$e.codigo } }
                 elseif ($job.State -eq 'Completed') {
                     $o = @(Receive-Job $job) | Where-Object { "$_" -match '^codigo=-?\d+$' } | Select-Object -Last 1
                     if (-not $o) { throw "la sesion de la prueba no devolvio el codigo de salida en la fase $fase" }
