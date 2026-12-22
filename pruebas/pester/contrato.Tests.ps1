@@ -8,20 +8,25 @@ $noCorresponden = @{
 }
 
 Describe 'Vectores del contrato y de los átomos reales' {
+    # Los casos se cuentan leyendo los archivos: correr.ps1 puede repartir estas pruebas entre varios procesos, y cada
+    # una comprueba que su archivo corre entero
     $total = @{ corridos = 0; aparte = 0 }
     foreach ($f in Get-ChildItem "$Repo\pruebas\vectores\*\*.json") {
+        $casos = @((Read-Json $f.FullName).casos).Count
         if ($noCorresponden[$f.Name]) {
+            $total.aparte += $casos
             It "$($f.Directory.Name)/$($f.Name): no corresponde, $($noCorresponden[$f.Name]) casos" {
-                $doc = Read-Json $f.FullName; $total.aparte += $doc.casos.Count
+                $doc = Read-Json $f.FullName
                 $doc.casos.Count | Should Be $noCorresponden[$f.Name]
                 foreach ($a in $doc.atomos.Values) { $a.accion | Should BeExactly 'eliminar_clave' }
             }
             continue
         }
+        $total.corridos += $casos
         It "$($f.Directory.Name)/$($f.Name)" {
-            $r = Invoke-Vectores $f.FullName; $total.corridos += $r.total
+            $r = Invoke-Vectores $f.FullName
             $r.mal -join "`n" | Should BeExactly ''
-            $r.total | Should BeGreaterThan 0
+            $r.total | Should Be $casos
         }
     }
     It 'corren todos los del contrato y los del catálogo, menos 6 que no corresponden' {
