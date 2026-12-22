@@ -355,8 +355,11 @@ def detectar(atomo, reg, sid):
     actual = None if sin_colmena(o, reg) else capturar(atomo['accion'], o, reg)
     if actual is None:
         return 'desconocido'
-    if actual == AUSENTE or 'colmena' not in o and sin_fuente(como_entrada(atomo), actual):
+    if actual == AUSENTE:
         return 'no_aplicable'
+    if 'colmena' not in o and sin_fuente(como_entrada(atomo), actual):
+        # una aplicación instalada sin copia en el equipo: se puede quitar, pero solo vuelve desde la Tienda (ADR 0021)
+        return 'sin_copia_local' if atomo['tipo'] == 'appx' else 'no_aplicable'
     return 'aplicado' if cumple(atomo['accion'], atomo, actual) else 'no_aplicado'
 
 
@@ -370,8 +373,9 @@ def corta(atomo, hechas):
     return any(hechas[d]['resultado'] in ('fallido', 'omitido') for d in atomo['relaciones']['depende_de'] if d in hechas)
 
 
-def preparar(atomos, reg, sid):
-    """Primera fase (P-17): las entradas de todo el plan con su estado previo, sin tocar nada."""
+def preparar(atomos, reg, sid, irreversibles=False):
+    """Primera fase (P-17): las entradas de todo el plan con su estado previo, sin tocar nada. irreversibles: la persona
+    activó el interruptor; solo así se quita una aplicación sin copia local, y su entrada queda sin reversión (ADR 0021)."""
     hechas = {}
     for a in atomos:
         o = resolver(a, sid)
@@ -385,9 +389,11 @@ def preparar(atomos, reg, sid):
             e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
         elif previo == AUSENTE:
             e = omitir(e, 'OBJETIVO_INEXISTENTE')
-        elif 'colmena' not in o and sin_fuente(e, previo):
+        elif 'colmena' not in o and sin_fuente(e, previo) and not (irreversibles and a['tipo'] == 'appx'):
             e = omitir(e, 'FUENTE_NO_DISPONIBLE')
         else:
+            if 'colmena' not in o and sin_fuente(e, previo):
+                e['estrategia'] = 'ninguna'
             e.update(estado_previo={k: v for k, v in previo.items() if k != 'aplicado'},
                      resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
         hechas[a['id']] = e
@@ -447,14 +453,14 @@ def cambiar(entrada, reg, creadas):
     return {**e, 'resultado': 'aplicado'}, False
 
 
-def aplicar_plan(atomos, reg, sid, falla=None, entre_fases=lambda: None, cancela=None):
+def aplicar_plan(atomos, reg, sid, falla=None, entre_fases=lambda: None, cancela=None, irreversibles=False):
     """(estado, entradas) que quedan en el disco; (None, []) si no se llegó a guardar el respaldo.
     atomos: en el orden del plan. falla (ADR 0007): 'preparar', si no se puede guardar el respaldo
     completo; {'en': i, 'reserva': bool}, si no se pudo anotar el resultado del átomo i. Con la reserva
     se anota y se cierra; sin ella, o con un corte de luz, queda lo último que se guardó. cancela: el
     átomo en curso cuando la persona canceló; se termina y se cierra. 'preparar': canceló antes del
-    primer cambio. Un plan vacío tampoco deja respaldo (ADR 0014)."""
-    disco = preparar(atomos, reg, sid)
+    primer cambio. Un plan vacío tampoco deja respaldo (ADR 0014). irreversibles: el interruptor (ADR 0021)."""
+    disco = preparar(atomos, reg, sid, irreversibles)
     if falla == 'preparar' or cancela == 'preparar' or not atomos:
         return None, []
     entre_fases()
@@ -659,6 +665,8 @@ def motivo_propio(atomo, entorno, opciones, deteccion, esquemas):
             return 'USUARIO_DESTINO'
     if atomo['reversion']['reversibilidad'] == 'irreversible' and not opciones.get('mostrar_irreversibles', False):
         return 'IRREVERSIBLE'
+    if deteccion == 'sin_copia_local' and not opciones.get('mostrar_irreversibles', False):
+        return 'IRREVERSIBLE'  # en este equipo no se podría revertir (ADR 0021)
     if deteccion == 'no_aplicable':
         return 'NO_APLICABLE'
     return None
@@ -808,7 +816,7 @@ def deshecho_por_fuera(id_atomo, objetivo, entradas, deteccion):
     def clave(o):
         return {k: m(v) if isinstance(v, str) else v for k, v in o.items()}
     sobre = [e for e in entradas if e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and clave(e['objetivo_resuelto']) == clave(objetivo)]
-    if not sobre or deteccion != 'no_aplicado':
+    if not sobre or deteccion not in ('no_aplicado', 'sin_copia_local'):
         return False
     u = sobre[-1]
     return u['resultado'] == 'aplicado' and u['id_atomo'] == id_atomo and 'revertido' not in u.get('reversiones', [])

@@ -30,7 +30,7 @@ Siguen provisionales: `appx` con ámbito `todos_usuarios`, `caracteristica_opcio
 | Estado previo | `instalado` y `aprovisionado`. Con `desinstalar`, `instalado` es para el usuario destino; con `desaprovisionar`, para alguna cuenta (`Get-AppxPackage -AllUsers`) |
 | Aplicado si | `desinstalar`: no está instalado para el usuario destino. `desaprovisionar`: no está aprovisionado |
 | No está ni instalado ni aprovisionado | `no_aplicable`: se oculta |
-| `desinstalar` reversible y el paquete no está aprovisionado | `no_aplicable`; si llega a aplicarse, `omitido` con `FUENTE_NO_DISPONIBLE`. Sin el paquete en el equipo no habría de dónde volver |
+| `desinstalar` reversible, instalado y sin copia local (no aprovisionado; por ejemplo, bajado de la Tienda) | detección `sin_copia_local`: en este equipo es irreversible. El filtro lo trata como `IRREVERSIBLE`: se ve solo con el interruptor, y la interfaz avisa que vuelve solo desde la Tienda, con internet (`ui.aviso.sin_copia_local`). La sesión recibe el interruptor: con él, la entrada se guarda con `estrategia` `ninguna` y se quita; sin él (si la copia desapareció entre la detección y el respaldo), `omitido` con `FUENTE_NO_DISPONIBLE`. Con copia local sigue reversible. La reversibilidad del catálogo es la que vale con copia; el equipo solo puede volverla irreversible, nunca al revés. Para el aviso de RF-10, `sin_copia_local` cuenta como `no_aplicado` |
 | `desinstalar` irreversible de un paquete sin aprovisionar | después de quitarlo ya no aparece: para la confirmación eso cuenta como quitado, no como `PROTEGIDO`. Un paquete que no está ni instalado ni aprovisionado es `OBJETIVO_INEXISTENTE` |
 | Escribir | `desinstalar`: `Remove-AppxPackage` del paquete del usuario destino. `desaprovisionar`: `Remove-AppxProvisionedPackage -Online`. Lo instalado en las cuentas no se toca |
 | Revertir `desinstalar` | registrar el paquete aprovisionado para el usuario destino (`Add-AppxPackage -Register -DisableDevelopmentMode` con su manifiesto). El aprovisionamiento no se toca. Si ya no está aprovisionado, `omitido` con `FUENTE_NO_DISPONIBLE` |
@@ -79,7 +79,7 @@ que no cambia nada (el de privacy-sexy borra registros de eventos, que no tiene 
 Vectores: `deteccion-aplicaciones-y-caracteristicas.json` (16 casos), `ida-y-vuelta-aplicaciones-y-caracteristicas.json` (14) y
 `filtro-aplicaciones-y-caracteristicas.json` (4). Revisados a mano contra este ADR, uno de cada cinco: detección
 `app-instalada-y-aprovisionada`, `aprovisionada`, `caracteristica-que-no-existe` y `comando-aplicado`; ida y vuelta
-`desaprovisionar-no-se-revierte` y `comando-guarda-el-valor-y-lo-repone`; filtro `irreversibles-ocultos`.
+`desaprovisionar-no-se-revierte` y `comando-guarda-el-valor-y-lo-repone`; filtro `irreversibles-ocultos`, `sin-paquete-de-donde-volver`, `sin-copia-local-con-el-interruptor` y `grupo-mezclado`; sesión `grupo-mezclado-con-el-interruptor` y `grupo-mezclado-sin-el-interruptor` (una aplicación con copia y otra sin copia en el mismo plan).
 
 ## Depende de los ensayos en la máquina virtual
 | # | Qué hay que comprobar | Si falla |
@@ -101,5 +101,6 @@ Vectores: `deteccion-aplicaciones-y-caracteristicas.json` (16 casos), `ida-y-vue
 
 ## Consecuencias
 - Un motor anterior a 1.3.0 oculta estos átomos con `MOTOR`.
+- La detección suma un valor, `sin_copia_local`, que solo da `appx / desinstalar` (tipo provisional): los tipos congelados no cambian. Las sesiones reciben `mostrar_irreversibles`.
 - Una actualización de Windows puede volver a aprovisionar o a instalar una aplicación. RF-10 lo detecta y avisa.
 - Las opciones irreversibles (aplicaciones de la Tienda, desaprovisionar, capacidades) solo se ven con el interruptor.
