@@ -66,10 +66,11 @@ function Get-Peligro($App, $Atomo) {
 }
 # Si una opción tiene algo que no se deshace o que borra datos, entre lo que se ve
 function Get-PeligroOpcion($App, [string]$Id) { [bool]@(Get-AtomosVisibles $App $App.PorCaracteristica[$Id] | Where-Object { Get-Peligro $App $_ }).Count }
-# Arriba de todo, aparte: lo que no se puede deshacer y lo que borra datos, con sus títulos (P-46)
-function Get-SeccionPeligro($App, $Atomos) {
+# Arriba de todo, aparte: lo que no se puede deshacer y lo que borra datos, con sus títulos (P-46). Fijos: ids que no se
+# pueden deshacer según lo que se acaba de leer, aunque la lista diga otra cosa
+function Get-SeccionPeligro($App, $Atomos, $Fijos = @()) {
     foreach ($k in 'irreversible', 'borra_datos') {
-        $estos = @($Atomos | Where-Object { (Get-Peligro $App $_) -ceq $k }); if (-not $estos.Count) { continue }
+        $estos = @($Atomos | Where-Object { $p = Get-Peligro $App $_; if ($Fijos -ccontains $_.id) { $p = 'irreversible' }; $p -ceq $k }); if (-not $estos.Count) { continue }
         New-Linea $App "ui.peligro.$k" @{} 'Red'
         $ya = @{}; foreach ($a in $estos) { $x = Format-Titulo $App $a.id; if (-not $ya[$x]) { $ya[$x] = 1; New-Linea $App 'ui.formato.elemento' @{ titulo = $x } 'Red' 2 } }
         @{ t = ''; s = 0 }
@@ -224,8 +225,10 @@ function Show-Plan($App) {
     $atomos = @($p.orden | ForEach-Object { $App.Catalogo.PorId[$_] })
     $previa = @(New-Entradas $App.Sistema $atomos $App.Opciones); $cambian = @($previa | Where-Object { $_.resultado -ceq 'pendiente' }); $l = @()
     # Lo que no se deshace o borra datos va primero, aparte, y pide escribir la confirmación (P-46)
-    $graves = @(for ($i = 0; $i -lt $atomos.Count; $i++) { if ($previa[$i].resultado -ceq 'pendiente' -and (Get-Peligro $App $atomos[$i])) { $atomos[$i] } })
-    $l += @(Get-SeccionPeligro $App $graves)
+    # La lista puede ser vieja: lo que al leer de nuevo quedó sin vuelta (estrategia ninguna) cuenta como irreversible
+    $fijos = @(for ($i = 0; $i -lt $atomos.Count; $i++) { if ($previa[$i].resultado -ceq 'pendiente' -and $previa[$i].estrategia -ceq 'ninguna') { $atomos[$i].id } })
+    $graves = @(for ($i = 0; $i -lt $atomos.Count; $i++) { if ($previa[$i].resultado -ceq 'pendiente' -and ((Get-Peligro $App $atomos[$i]) -or $fijos -ccontains $atomos[$i].id)) { $atomos[$i] } })
+    $l += @(Get-SeccionPeligro $App $graves $fijos)
     if ($App.Sistema.UsuarioDestino) { $l += New-Linea $App 'ui.plan.usuario' @{ usuario = $App.Sistema.UsuarioDestino.nombre } }
     if ($cambian.Count) { $l += Get-LineaRequiere $App @($cambian | ForEach-Object { , @('aplicado', $_.requiere) }) } else { $l += New-Linea $App 'ui.plan.nada' @{} 'Yellow' }
     # Agrupado como en la lista: un título cada vez que cambia el grupo
