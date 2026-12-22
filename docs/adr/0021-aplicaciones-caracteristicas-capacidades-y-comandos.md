@@ -108,7 +108,7 @@ Vectores: `deteccion-aplicaciones-y-caracteristicas.json` (16 casos), `ida-y-vue
 - Falta en el contrato el caso «el ajuste se revierte, su efecto no»: la directiva `RemoveMicrosoftCopilotApp` vuelve al revertir,
   pero lo que quitó en otras cuentas no. En la 0.3 se acepta porque el texto lo dice. `irreversible` no sirve: obliga a la
   estrategia `ninguna` y la directiva quedaría puesta para siempre.
-- Falta un campo que diga «borra datos de la persona». En la 0.3 (P-46) esos átomos llevan `riesgo` alto, y la interfaz los
+- Falta un campo que diga «borra datos de la persona». En la 0.3 (P-46) los seis que pierden contenido propio llevan `riesgo` alto, y la interfaz los
   distingue de los de riesgo alto por Windows Update porque son de tipo `appx` o `caracteristica_opcional`. Además, la
   descripción de `alto` en el esquema habla de romper actualizaciones, seguridad, arranque o la Tienda, no de borrar datos.
 
