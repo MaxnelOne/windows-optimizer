@@ -401,14 +401,15 @@ Que lo marcado en `rompe` rompa eso y nada más.
 ## Opciones reversibles que pueden borrar datos (búsqueda de R, T-017 parte 3)
 
 Regla de la 0.3 (P-46: nada se oculta): «reversible» quiere decir que el programa devuelve el componente. Todas las aplicaciones
-dicen que se borra lo que guardan en el equipo (B2 midió que vuelven vacías). Riesgo alto solo donde se pierde contenido propio de
-la persona: el componente de Recall (capturas), Notas rápidas sin sesión (Microsoft lo documenta) y, sin verificar, Reloj,
-Solitaire, el nuevo Outlook y Power Automate. Estos tres textos dicen que puede borrar lo guardado, sin asegurarlo; se miden en la
-0.4. **Falta medir:**
-- `AllowClipboardHistory` = 0: ¿borra el historial del portapapeles, también lo fijado, o solo lo oculta?
-- `Start_TrackDocs` = 0: ¿borra la lista de recientes o solo la oculta?
-- `DisableSearchBoxSuggestions`: ¿borra las búsquedas recientes del Explorador o solo las oculta?
-- Carpetas de trabajo: al apagarla y volver a encenderla, ¿se conserva la asociación con el servidor?
+dicen que se borra lo que guardan en el equipo (B2 midió que vuelven vacías). Donde se pierde contenido propio de la persona va
+`reversion.no_vuelve` `datos` (contrato 1.4.0, ADR 0022): el componente de Recall (capturas), Notas rápidas sin sesión (Microsoft
+lo documenta) y, sin verificar, Reloj, Solitaire, el nuevo Outlook y Power Automate.
+
+Medido por B2 (Hyper-V, W11 Pro 26300, resultados/20261222-165110-hyperv-datos-0.4-c998): `AllowClipboardHistory` = 0,
+`Start_TrackDocs` = 0 y `DisableSearchBoxSuggestions` no borraron nada: el historial, los recientes y las búsquedas siguieron con
+la directiva y al revertir. Los textos ya no dicen que puede borrarse. Lo fijado del portapapeles no se pudo crear por programa: no
+está medido. Carpetas de trabajo, sin servidor: sus marcas siguieron al apagarla, al reiniciar y al encenderla. Con servidor no
+está medido.
 
 ## En conjunto
 
