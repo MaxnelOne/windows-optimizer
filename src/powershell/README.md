@@ -28,14 +28,17 @@ Todo se maneja con teclas sueltas. Abajo de cada pantalla están las que valen a
 | Arriba, Abajo, RePág, AvPág, Inicio, Fin | mueven el cursor |
 | Derecha, Izquierda | despliega y pliega un grupo; Izquierda sobre una parte vuelve a su grupo |
 | Espacio | cambia entre Sí y No una opción, o un grupo entero (`[Parte]`: algunas en Sí). Con No, el programa no toca ese ajuste |
-| V | activa o desactiva las opciones avanzadas, que son las que no se pueden deshacer, si hay. Siempre arrancan desactivadas |
 | A | muestra lo que se va a hacer con lo que está en Sí. Todavía no cambia nada |
-| S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman |
+| S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman. Si hay algo que no se puede deshacer o que borra datos, en lugar de S se escribe SI |
 | D | muestra entero el detalle de la opción |
 | R | elige respaldos y cambios para revertir. Enter pasa a la pantalla siguiente |
 | T | pone todo en Sí o todo en No, al revertir |
 | O | muestra las opciones que no se pueden usar acá, si hay |
 | Esc | vuelve. En la lista principal, sale. Mientras trabaja, cancela |
+
+Lo que no se puede deshacer y lo reversible que borra datos (al revertir vuelve vacío) están siempre a la vista, con
+`!!` delante de su alerta. En el detalle y en la confirmación van aparte, arriba de todo. Poner un grupo entero en Sí no
+los marca: se marcan uno por uno. Nunca vienen en Sí.
 
 Necesita una ventana de al menos 61 columnas y 20 renglones. Con la entrada o la salida redirigida, o en ISE, lo
 avisa y sale con 1.

@@ -118,5 +118,7 @@ $colores = 'apariencia.oscuro-aplicaciones', 'apariencia.oscuro-windows', 'apari
 $orden = @((Get-AppDe).Arbol.Visibles); $todo = Get-Todo (Get-AppDe)
 $todas = @(Get-Marcar ($todo.Ids + $todo.Faltan)) # las que se excluyen, al final: sacan a la otra
 $aplicar = 'ui.tecla.aplicar', 'ui.tecla.confirmar', 'Enter'
+# Con algo que no se deshace o que borra datos se escribe la palabra (P-46)
+$aplicarPeligro = 'ui.tecla.aplicar', 'ui.tecla.confirmar_peligro', 'Enter'
 # El respaldo más nuevo y todos sus cambios ya vienen marcados
 $revertir = 'ui.tecla.revertir', 'Enter', 'Enter', 'ui.tecla.confirmar', 'Enter'
