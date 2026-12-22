@@ -377,6 +377,10 @@ def armar(lecturas, decisiones, lock, auditoria):
         textos.update({f'atomo.{a["id"]}.{k}': v for k, v in d['textos'].items()})
         if not microsoft:
             textos[f'atomo.{a["id"]}.descripcion'] += extraer.SIN_VERIFICAR
+    por_nombre = {(a['tipo'], a['accion'], a['objetivo'].get('nombre', '').lower()): a for x in lotes.values() for a in x}
+    for d in decisiones['incluir']:  # la madre depende de sus hijas: si una hija no se apaga, la madre no se aplica (ADR 0021)
+        if d.get('depende_de'):
+            por_nombre[(d['tipo'], d['accion'], d['nombre'].lower())]['relaciones']['depende_de'] = sorted(por_nombre[(d['tipo'], d['accion'], n.lower())]['id'] for n in d['depende_de'])
     return {t: sorted(x, key=lambda a: a['id']) for t, x in lotes.items()}, textos
 
 
