@@ -358,17 +358,20 @@ Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. **Medido 
 - «Bloquear la conexión» sola, con `" "`, frena la búsqueda (`0x80072ee6`). Con las ocho opciones, sigue frenada después de
   reiniciar.
 - Al revertir todo y reiniciar, vuelve a buscar (6 pendientes) y queda todo como al principio. Sin reiniciar no vuelve.
-- `wuauserv` volvió solo de deshabilitado a manual en menos de 600 s, con `WaaSMedicSvc` empujado a propósito por el ensayo.
-  Las opciones de servicios lo dicen y piden la de la conexión.
+- `wuauserv` no queda deshabilitado: en las 2 corridas Windows lo pasó a manual unos 5 minutos después de arrancar (evento
+  7040, SYSTEM), la segunda sin empujar `WaaSMedicSvc`. Con las directivas de la conexión puestas, igual no busca. `UsoSvc` y la
+  tarea `Scheduled Start` sí quedan deshabilitados. Las opciones de servicios lo dicen.
+- Defender con `FallbackOrder` = `MMPC` y Windows Update apagado baja definiciones, motor y plataforma con `Update-MpSignature`
+  (de 1.437.1.0 a 1.467.123.0; eventos 2000 y 2002; el comando termina con `0x80131500` porque Defender se reinicia al cambiar
+  de plataforma). Ensayo de B en `pruebas/pester/vm/ensayos/RESULTADOS.md` (`claude/t-018-apertura`, 9d70cdf).
+- Al revertir y reiniciar, los 15 objetivos quedan idénticos y busca al primer intento; el motor da 15 de 15 revertidos.
 - `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa.
 
 **Falta:**
-- Más de 10 minutos después de reiniciar: ¿la búsqueda sigue frenada? ¿Y después de que `wuauserv` volvió a manual?
-- ¿`WaaSMedicSvc` vuelve a habilitar `UsoSvc`? ¿Aplicadas por partes, cada una hace lo que dice?
+- Más de 10 minutos después de reiniciar, ¿la búsqueda sigue frenada? (A los 5, con `wuauserv` en manual, seguía.)
+- ¿Aplicadas por partes, cada una hace lo que dice?
 - ¿Un administrador puede deshabilitar las tareas de `UpdateOrchestrator`? Si puede, entran.
-- Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? El primer intento dio
-  error de RPC; B lo repite. El texto de Defender no cambia hasta tener ese resultado. ¿La Tienda abre e instala? ¿Se puede
-  agregar un idioma?
+- Defender: ¿baja definiciones solo, sin pedírselo? ¿Y sin `FallbackOrder`? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
 
 ## Aplicaciones y características (T-017)
 
