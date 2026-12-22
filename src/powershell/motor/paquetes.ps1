@@ -14,6 +14,8 @@ function Get-ObjetivoCuenta($Sistema, $Objetivo) {
 
 # Lo que se leyó de aplicaciones, características y capacidades deja de valer (el equipo guarda cada lista hasta que escribe)
 function Clear-LecturasPaquetes($Equipo) { if ($Equipo -is [OptimizerRebuild.IPaquetes]) { $Equipo.Olvidar() } }
+# Al aplicar y al revertir se relee solo el paquete en cuestión, sin las listas enteras ni lo guardado
+function Set-LecturaDirecta($Equipo, [bool]$Si) { if ($Equipo -is [OptimizerRebuild.IPaquetes]) { $Equipo.Olvidar(); $Equipo.Directo($Si) } }
 
 # Lo que se lee del equipo. @{ existia = $false } si no está, o $null si no se pudo leer. Un comando trae además
 # aplicado (de la consulta), que no se guarda: Get-PrevioPaquete lo saca
@@ -104,9 +106,12 @@ function Get-ErrorComando($Salida) {
 
 # Segunda fase, para una entrada pendiente: releer, comparar, escribir y confirmar. La misma forma que Invoke-Cambio
 function Invoke-CambioPaquete($Sistema, $Entrada, $Atomo) {
+    Set-LecturaDirecta $Sistema.Equipo $true
+    try { Invoke-CambioPaqueteDirecto $Sistema $Entrada $Atomo } finally { Set-LecturaDirecta $Sistema.Equipo $false }
+}
+function Invoke-CambioPaqueteDirecto($Sistema, $Entrada, $Atomo) {
     # Un comando reversible detecta con la copia de su entrada; uno irreversible no la tiene y usa el átomo de esta sesión
     if ($Entrada.deteccion) { $Atomo = $Entrada }
-    Clear-LecturasPaquetes $Sistema.Equipo
     $o = Get-ObjetivoCuenta $Sistema $Entrada.objetivo_resuelto; $accion = $Entrada.accion; $tipo = $Entrada.tipo
     $actual = Get-CapturaPaquete $Sistema.Equipo $tipo $o $Atomo
     if ($null -eq $actual) { return @{ resultado = 'omitido'; error = @{ codigo = 'CAPTURA_IMPOSIBLE' } } }
@@ -114,6 +119,8 @@ function Invoke-CambioPaquete($Sistema, $Entrada, $Atomo) {
     $no = Get-NoAplicaPaquete $accion $Entrada $actual; if ($no) { return @{ resultado = 'omitido'; error = @{ codigo = $no } } }
     if (-not (Test-MismoPaquete $actual $Entrada.estado_previo)) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_ANTES' } } }
     $e = Set-Paquete $Sistema.Equipo $tipo $accion $o $Entrada; if ($e) { return @{ resultado = (Get-ResultadoError $e); error = $e } }
+    # Un comando sin consulta no tiene cómo confirmarse: alcanza con que saliera con 0
+    if ($tipo -ceq 'comando' -and -not ($Atomo.deteccion -and $Atomo.deteccion.consulta)) { return @{ resultado = 'aplicado' } }
     $despues = Get-CapturaPaquete $Sistema.Equipo $tipo $o $Atomo
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
     if ($despues.existia -eq $false -and $accion -cne 'desinstalar' -and $accion -cne 'desaprovisionar') { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
@@ -125,8 +132,11 @@ function Invoke-CambioPaquete($Sistema, $Entrada, $Atomo) {
 # características y los comandos con código
 # Todo sale de la entrada: revertir no necesita el catálogo (ADR 0007)
 function Invoke-ReposicionPaquete($Sistema, $Entrada, [bool]$Confirma) {
+    Set-LecturaDirecta $Sistema.Equipo $true
+    try { Invoke-ReposicionPaqueteDirecta $Sistema $Entrada $Confirma } finally { Set-LecturaDirecta $Sistema.Equipo $false }
+}
+function Invoke-ReposicionPaqueteDirecta($Sistema, $Entrada, [bool]$Confirma) {
     $o = Get-ObjetivoCuenta $Sistema $Entrada.objetivo_resuelto; $previo = $Entrada.estado_previo; $tipo = $Entrada.tipo; $equipo = $Sistema.Equipo
-    Clear-LecturasPaquetes $equipo
     if ($tipo -ceq 'comando') { return Invoke-ReposicionComando $equipo $Entrada $Confirma }
     $actual = Get-CapturaPaquete $equipo $tipo $o $Entrada
     if ($null -eq $actual) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }

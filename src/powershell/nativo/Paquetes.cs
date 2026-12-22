@@ -36,6 +36,8 @@ namespace OptimizerRebuild
         Salida Comando(string clave, string interprete, string codigo, string papel, string valor);
         // Lo leído antes deja de valer: la próxima lectura vuelve a preguntarle a Windows
         void Olvidar();
+        // Directo: cada lectura pregunta solo por ese paquete, sin guardar nada (para releer al aplicar y al revertir)
+        void Directo(bool si);
     }
 
     // ------------------------------------------------------------------ proceso hijo
@@ -105,18 +107,31 @@ namespace OptimizerRebuild
         class Lista { public int Codigo; public Dictionary<string, string> Datos = new Dictionary<string, string>(StringComparer.Ordinal); }
         readonly Dictionary<string, Lista> listas = new Dictionary<string, Lista>(StringComparer.Ordinal);
         public void Olvidar() { listas.Clear(); }
-        // Renglones "nombre|dato". Un nombre repetido se queda con el primero
-        Lista Traer(string clave, string codigo, string sid)
+        bool directo;
+        public void Directo(bool si) { directo = si; }
+        // Renglones "nombre|dato". Un nombre repetido se queda con el primero. Directo y con una forma de pedir uno solo (uno, con
+        // el nombre en $n), pregunta por ese y no guarda nada; si esa forma falla, pide la lista entera, también sin guardarla
+        Lista Traer(string clave, string codigo, string sid, string uno, string nombre)
         {
-            Lista l; if (listas.TryGetValue(clave, out l)) return l;
-            l = new Lista(); Salida s = Pedir(codigo, "", sid);
-            if (s.Agotado || s.Codigo != 0) { l.Codigo = s.Agotado ? 1460 : s.Codigo; listas[clave] = l; return l; }
+            Lista l;
+            if (directo)
+            {
+                if (uno != null) { l = Leer(Pedir(uno, nombre, sid)); if (l.Codigo == 0) return l; }
+                return Leer(Pedir(codigo, "", sid));
+            }
+            if (listas.TryGetValue(clave, out l)) return l;
+            l = Leer(Pedir(codigo, "", sid)); listas[clave] = l; return l;
+        }
+        static Lista Leer(Salida s)
+        {
+            Lista l = new Lista();
+            if (s.Agotado || s.Codigo != 0) { l.Codigo = s.Agotado ? 1460 : s.Codigo; if (l.Codigo == 0) l.Codigo = 1; return l; }
             foreach (string r in Renglones(s))
             {
                 int i = r.IndexOf('|'); if (i <= 0) continue;
                 string n = r.Substring(0, i); if (!l.Datos.ContainsKey(n)) l.Datos[n] = r.Substring(i + 1).Trim();
             }
-            listas[clave] = l; return l;
+            return l;
         }
         static int Escrito(int e, Dictionary<string, Lista> listas) { listas.Clear(); return e; }
 
@@ -125,9 +140,12 @@ namespace OptimizerRebuild
         {
             Paquete r = new Paquete();
             if (sid != null && sid.Length == 0) { r.Estado = -1; r.Codigo = 87; return r; }
-            Lista i = Traer("instaladas " + (sid ?? "*"), "Get-AppxPackage " + (sid == null ? "-AllUsers" : "-User $u") + " | ForEach-Object { $_.Name + '|' }", sid);
+            string quien = sid == null ? "-AllUsers" : "-User $u";
+            Lista i = Traer("instaladas " + (sid ?? "*"), "Get-AppxPackage " + quien + " | ForEach-Object { $_.Name + '|' }", sid,
+                "Get-AppxPackage " + quien + " -Name $n | ForEach-Object { $_.Name + '|' }", nombre);
             if (i.Codigo != 0) { r.Estado = -1; r.Codigo = i.Codigo; return r; }
-            Lista p = Traer("aprovisionadas", "Get-AppxProvisionedPackage -Online | ForEach-Object { $_.DisplayName + '|' + $_.PackageName }", null);
+            // Las aprovisionadas no se pueden pedir de a una: siempre la lista
+            Lista p = Traer("aprovisionadas", "Get-AppxProvisionedPackage -Online | ForEach-Object { $_.DisplayName + '|' + $_.PackageName }", null, null, nombre);
             if (p.Codigo != 0) { r.Estado = -1; r.Codigo = p.Codigo; return r; }
             string completo; r.Instalado = i.Datos.ContainsKey(nombre); r.Aprovisionado = p.Datos.TryGetValue(nombre, out completo);
             if (r.Aprovisionado) r.NombreCompleto = completo;
@@ -144,17 +162,19 @@ namespace OptimizerRebuild
         public int RegistrarApp(string nombre, string sid)
         {
             if (string.IsNullOrEmpty(sid)) return 87;
+            // InstallLocation de una aprovisionada puede ser la carpeta o el propio AppxManifest.xml, y traer %SYSTEMDRIVE% sin expandir
             return Escrito(Escribir("$p = @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n }); if (-not $p.Count) { exit 2 }; " +
-                "Add-AppxPackage -Register -DisableDevelopmentMode -Path (Join-Path $p[0].InstallLocation 'AppxManifest.xml')", nombre, sid), listas);
+                "$m = [Environment]::ExpandEnvironmentVariables([string]$p[0].InstallLocation); if ($m -notmatch '\\.xml$') { $m = Join-Path $m 'AppxManifest.xml' }; " +
+                "if (-not (Test-Path -LiteralPath $m)) { exit 2 }; Add-AppxPackage -Register -DisableDevelopmentMode -Path $m", nombre, sid), listas);
         }
         public int Desaprovisionar(string nombre)
         {
             return Escrito(Escribir("Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n } | ForEach-Object { [void](Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName) }", nombre, null), listas);
         }
 
-        Opcional Leer(string clave, string codigo, string nombre, Dictionary<string, string> estados)
+        Opcional Leer(string clave, string codigo, string uno, string nombre, Dictionary<string, string> estados)
         {
-            Opcional r = new Opcional(); Lista l = Traer(clave, codigo, null);
+            Opcional r = new Opcional(); Lista l = Traer(clave, codigo, null, uno, nombre);
             if (l.Codigo != 0) { r.Estado = -1; r.Codigo = l.Codigo; return r; }
             string x; if (!l.Datos.TryGetValue(nombre, out x)) return r;
             string c; if (!estados.TryGetValue(x, out c)) { r.Estado = -1; r.Codigo = 13; return r; } // ERROR_INVALID_DATA
@@ -169,7 +189,8 @@ namespace OptimizerRebuild
         // Sin el nombre exacto no hay nada: DISM no devuelve otra
         public Opcional Caracteristica(string nombre)
         {
-            return Leer("caracteristicas", "Get-WindowsOptionalFeature -Online | ForEach-Object { $_.FeatureName + '|' + [string]$_.State }", nombre, EstadosOpcional);
+            return Leer("caracteristicas", "Get-WindowsOptionalFeature -Online | ForEach-Object { $_.FeatureName + '|' + [string]$_.State }",
+                "Get-WindowsOptionalFeature -Online -FeatureName $n | ForEach-Object { $_.FeatureName + '|' + [string]$_.State }", nombre, EstadosOpcional);
         }
         // Sin -All (no se encienden otras), sin -Remove (los archivos quedan) y sin bajar nada (-LimitAccess)
         public int PonerCaracteristica(string nombre, bool habilitar)
@@ -178,7 +199,8 @@ namespace OptimizerRebuild
         }
         public Opcional Capacidad(string nombre)
         {
-            return Leer("capacidades", "Get-WindowsCapability -Online | ForEach-Object { $_.Name + '|' + [string]$_.State }", nombre, EstadosCapacidad);
+            return Leer("capacidades", "Get-WindowsCapability -Online | ForEach-Object { $_.Name + '|' + [string]$_.State }",
+                "Get-WindowsCapability -Online -Name $n | ForEach-Object { $_.Name + '|' + [string]$_.State }", nombre, EstadosCapacidad);
         }
         public int QuitarCapacidad(string nombre) { return Escrito(Escribir("[void](Remove-WindowsCapability -Online -Name $n)", nombre, null), listas); }
 
@@ -216,6 +238,7 @@ namespace OptimizerRebuild
             if (actual != null) c.Actual = actual; if (deja != null) c.Deja = deja;
         }
         public void Olvidar() { }
+        public void Directo(bool si) { }
         public void ArrancarPaquete(string nombre) { apps.Remove(nombre); opcionales.Remove(nombre); capacidades.Remove(nombre); comandos.Remove(nombre); fallas.Remove(M(nombre)); }
         // Todo lo que no es servicio ni tarea, ordenado
         IEnumerable<string> VolcadoPaquetes()
