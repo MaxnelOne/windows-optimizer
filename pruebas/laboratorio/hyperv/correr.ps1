@@ -216,7 +216,7 @@ try {
             $job = Invoke-Command -Session $trabajoSesion -AsJob -ScriptBlock { & "$env:SystemRoot\System32\cmd.exe" /d /c C:\OptLab\local\correr.cmd; "codigo=$LASTEXITCODE" }
         }
         # Espera a que termine la fase; si las sesiones se cortan, es que la VM se reinicio
-        $fin = $null; $motivo = $null; $reiniciada = $false
+        $fin = $null; $motivo = $null; $reiniciada = $false; $errores = 0
         while ($null -eq $fin) {
             if ((Restante) -le 0) { $motivo = 'tiempo'; break }
             Start-Sleep -Seconds 2
@@ -233,6 +233,7 @@ try {
                     }
                     @{ codigo = $cod; tamano = [long](& ([scriptblock]::Create($vig))); arranque = [Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime) }
                 }
+                $errores = 0
                 if ($e.arranque -ne $boot) { $cortada = $true }
                 elseif ($e.tamano -gt $topeSalida) { $motivo = 'tamano'; break }
                 elseif ($Cuenta -eq 'sistema') { if ($null -ne $e.codigo) { $fin = [int]$e.codigo } }
@@ -250,7 +251,13 @@ try {
                 }
             }
             catch [Management.Automation.Remoting.PSRemotingTransportException] { $cortada = $true }
-            catch { if ((Get-PSSession -Id $sesion.Id -ErrorAction SilentlyContinue).State -eq 'Opened' -and "$_" -notmatch 'broken|roto|cerr') { throw }; $cortada = $true }
+            catch {
+                # Mientras Windows se apaga, WMI y el programador fallan un rato antes de que se corte la sesion:
+                # los errores sueltos se toleran; si la sesion sigue abierta y fallan cinco seguidos, es de verdad
+                if ("$_" -like 'la sesion de la prueba*') { throw }
+                if ((Get-PSSession -Id $sesion.Id -ErrorAction SilentlyContinue).State -ne 'Opened') { $cortada = $true }
+                elseif (++$errores -ge 5) { throw }
+            }
             if ($cortada) {
                 # La VM se reinicio sola (lo hizo el script, o Windows): se espera a que vuelva
                 Remove-PSSession $sesion -ErrorAction SilentlyContinue
