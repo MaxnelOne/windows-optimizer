@@ -4,7 +4,7 @@
 
 Cada opción es una pregunta de Sí o No: *¿Quitar la aceleración del mouse?*, *¿Desactivar Recall?*, *¿Mostrar las extensiones de los archivos?* Elegís, ves la lista completa de cambios y recién ahí confirmás.
 
-> **Versión 0.2.0.** Es la primera versión de un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
+> **Versión 0.3.0.** Es la primera versión de un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
 
 ## Descargar y usar
 
@@ -28,7 +28,7 @@ Si lo pegás en una PowerShell abierta como administrador, el programa no puede 
 
 ### Con el .zip
 
-1. Bajá `Optimizer-Rebuild-0.2.0.zip` desde [Releases](../../releases/latest).
+1. Bajá `Optimizer-Rebuild-0.3.0.zip` desde [Releases](../../releases/latest).
 2. Descomprimilo entero en una carpeta. No lo abras desde adentro del `.zip`.
 3. Doble clic en `Optimizador.cmd` y aceptá el permiso de administrador.
 
@@ -60,31 +60,44 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 
 **Sí** hace lo que dice la pregunta. **No** significa que el programa no toca ese ajuste; no deshace algo que ya aplicaste. Para eso está Revertir.
 
-## Qué trae la 0.2.0
+## Qué trae la 0.3.0
 
-**236 opciones, que hacen 299 cambios:** 277 de registro, 8 de servicios y 14 de tareas programadas.
+**299 opciones, que hacen 405 cambios:** 278 de registro, 96 de aplicaciones, 14 de tareas programadas, 8 de servicios, 8 de componentes de Windows y 1 comando.
 
 | Tema | Opciones | Por ejemplo |
 |---|---|---|
 | Privacidad | 66 | Sugerencias y publicidad, telemetría, permisos de las aplicaciones, voz y escritura |
 | Escritorio | 62 | Barra de tareas, menú Inicio, Explorador, ventanas, modo oscuro, búsqueda, widgets |
-| Uso diario y rendimiento | 29 | Mouse, notificaciones, juegos, energía |
+| Aplicaciones y componentes | 60 | Clipchamp, el nuevo Outlook, Xbox, Solitaire, widgets, SMB Direct |
+| Uso diario y rendimiento | 30 | Mouse, notificaciones, juegos, energía, hibernación |
 | Microsoft Edge | 22 | IA, ofertas y privacidad del navegador |
 | Cuenta, nube y otros equipos | 22 | OneDrive, portapapeles, sincronización de ajustes |
 | Actualizaciones y controladores | 13 | Desactivar Windows Update, entrega entre equipos, programas de los fabricantes |
 | Seguridad | 13 | Reproducción automática, red y acceso remoto |
-| Inteligencia artificial | 9 | Recall, Click to Do, Bloc de notas, Paint |
+| Inteligencia artificial | 11 | Copilot, Recall, Click to Do, Bloc de notas, Paint |
 
 En la lista, al lado de cada Sí o No, una marca dice cómo está tu equipo: ✓ si la opción ya está aplicada, ◐ si lo está en parte. En la consola clásica de Windows se ven `+` y `~`.
 
-**Desactivar Windows Update** es un grupo pensado para equipos que tienen que quedar sin actualizaciones. Tiene riesgo alto: Windows deja de recibir parches de seguridad. Lo que más frena las búsquedas es bloquear la conexión con Windows Update; las demás opciones del grupo, solas, no alcanzan. Al revertir esa opción, Windows vuelve a buscar recién después de reiniciar.
+### Aplicaciones
+
+Hay tres casos, y la lista los separa:
+
+- **Aplicaciones de Microsoft que vuelven sin internet.** Se quitan de tu cuenta. Al revertir vuelven desde la copia que guarda Windows.
+- **Aplicaciones que vuelven solo desde la Tienda.** Windows no guarda copia, así que el programa no las puede devolver. Están entre las opciones avanzadas (tecla V). Copilot suele ser una de ellas.
+- **Quitarlas para las cuentas nuevas.** Windows deja de instalarlas en las cuentas que se creen después. Borra la copia guardada, así que tampoco se puede deshacer y también está entre las avanzadas.
+
+Desactivar SMB Direct o Carpetas de trabajo se puede revertir, pero recién después de reiniciar: el programa te lo avisa.
+
+### Windows Update
+
+**Desactivar Windows Update** es un grupo pensado para equipos que tienen que quedar sin actualizaciones. Tiene riesgo alto: Windows deja de recibir parches de seguridad. Lo que frena las búsquedas es bloquear la conexión con Windows Update; las demás opciones del grupo, solas, no alcanzan. Windows vuelve a habilitar uno de sus servicios a los pocos minutos de arrancar, así que es normal ver esa opción sin la marca. Después de revertir hay que reiniciar para que vuelva a buscar.
 
 ## Cómo cuida tu equipo
 
 - **Primero respalda, después cambia.** Guarda el valor anterior de todo el plan antes de tocar nada. Si el respaldo falla, no cambia nada.
 - **Revertir deja el valor que había.** Si no existía, lo borra. Si otro programa lo cambió después, te pregunta antes de pisarlo.
 - **Se recupera de un corte.** Si se apaga la PC a mitad de camino, al volver a abrirlo te avisa y se puede revertir.
-- **Lo que no se puede deshacer está oculto** hasta que actives las opciones avanzadas. Hoy es una sola: desactivar Recall, que borra las capturas guardadas.
+- **Lo que no se puede deshacer está oculto** hasta que actives las opciones avanzadas. Son las aplicaciones que no guardan copia, quitarlas para las cuentas nuevas y lo que borra datos, como desactivar Recall.
 - **No hay opciones para apagar Defender ni el firewall.** Algunas opciones quitan funciones útiles, como Encontrar mi dispositivo o el ingreso con huella: el programa lo avisa.
 
 Los respaldos quedan en `C:\ProgramData\OptimizerRebuild\respaldos`. Si los borrás, el programa ya no puede deshacer esos cambios.
@@ -93,7 +106,7 @@ Los respaldos quedan en `C:\ProgramData\OptimizerRebuild\respaldos`. Si los borr
 
 Los ajustes se tomaron como **hechos** (qué clave, qué valor) leyendo proyectos de código abierto, y se contrastaron con la documentación de Microsoft. No se copió código ni textos. Una opción entra si el cambio está en dos o más proyectos, o en uno solo y Microsoft lo documenta exactamente.
 
-De los 277 cambios de registro, Microsoft documenta 173 de forma exacta. El detalle de cada opción (tecla D) dice qué respaldo tiene, con la dirección de Microsoft cuando la hay y el archivo y la línea de cada proyecto.
+De los 278 cambios de registro, Microsoft documenta 174 de forma exacta. Los nombres de las aplicaciones y los componentes salen de los proyectos. El detalle de cada opción (tecla D) dice qué respaldo tiene, con la dirección de Microsoft cuando la hay y el archivo y la línea de cada proyecto.
 
 Proyectos con cambios en esta versión: [Atlas](https://github.com/Atlas-OS/Atlas), [BloatyNosy](https://github.com/builtbybel/Bloatynosy), [Debloat-Windows-10](https://github.com/W4RH4WK/Debloat-Windows-10), [Optimizer](https://github.com/hellzerg/optimizer), [privacy.sexy](https://github.com/undergroundwires/privacy.sexy), [ReviOS](https://github.com/meetrevision/playbook), [Sophia Script](https://github.com/farag2/Sophia-Script-for-Windows), [ThisIsWin11](https://github.com/builtbybel/ThisIsWin11), [tiny11builder](https://github.com/ntdevlabs/tiny11builder), [Win11Debloat](https://github.com/Raphire/Win11Debloat), [Windows10Debloater](https://github.com/Sycnex/Windows10Debloater), [WinUtil](https://github.com/ChrisTitusTech/winutil) y [xd-AntiSpy](https://github.com/builtbybel/xd-AntiSpy).
 
@@ -101,11 +114,18 @@ Este proyecto no está afiliado a ninguno de ellos ni a Microsoft.
 
 ## Qué se probó y qué no
 
-**Probado:** en una máquina virtual con Windows 11 Enterprise, el motor aplicó juntos todos los cambios reversibles compatibles entre sí, incluidos servicios y tareas, los revirtió y todo quedó idéntico, también con cortes a mitad de camino. Una revisión aparte simuló miles de casos al azar, con cortes, sin perder ningún valor.
+**Probado en máquinas virtuales:**
+- **Aplicaciones y componentes,** en Windows 11 Pro: se quitaron 22 aplicaciones y 3 componentes y volvieron al revertir, también con cortes a mitad de camino. SMB Direct y Carpetas de trabajo volvieron después de reiniciar.
+- **Copilot,** en Windows 11 Pro: el programa lo quita. Volvió con internet; sin internet, no.
+- **Windows Update,** en Windows 11 Pro: con el grupo entero aplicado no pudo buscar actualizaciones, tampoco después de reiniciar. Al revertir y reiniciar volvió a buscar.
+- **Registro, servicios y tareas,** en Windows 11 Enterprise: se aplicaron juntos todos los cambios reversibles compatibles entre sí, se revirtieron y todo quedó idéntico.
 
 **Falta probar:**
 - El uso prolongado en un Windows 11 Pro real.
-- Que Windows Update quede apagado después de reiniciar, y que vuelva a buscar después de revertir y reiniciar.
+- Que Windows Update siga sin buscar durante días. La prueba miró los primeros minutos después de reiniciar.
+- Que Defender se actualice solo con Windows Update apagado. Pidiéndoselo a mano, funcionó.
+- Desactivar la hibernación: las máquinas virtuales no pueden hibernar.
+- Las aplicaciones que la versión probada de Windows no trae, como Películas y TV o Microsoft Family.
 - El efecto visible de cada opción. Está comprobado que el valor se escribe y se revierte, no que cada cambio se note. Las opciones que Microsoft no documenta pueden no tener efecto.
 
 La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
@@ -114,8 +134,7 @@ La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
 
 | Versión | Qué suma |
 |---|---|
-| 0.3 | Desinstalar aplicaciones preinstaladas (ahí va Copilot), características y comandos |
-| 0.4 | Correcciones y cierre para Windows 11 Pro |
+| 0.4 | Apertura más rápida, modo superadministrador, correcciones y cierre para Windows 11 Pro |
 | 1.0.0 | Todas las ediciones de Windows 11, Windows 10 22H2 y Windows Server |
 | Después | Interfaz gráfica en C# y otros idiomas |
 

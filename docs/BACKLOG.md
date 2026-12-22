@@ -40,7 +40,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-014 | Versión 0.1: prueba completa en la VM, revisión y paquete portable. Incluye que el programa elevado corra desde una carpeta que solo escriba un administrador (M2-02 de T-010, parte 2) | B, R | T-011, T-015 | hecha: integrada y publicada como v0.1.0 |
 | T-021 | Comando de una línea para la 0.1.0 (P-41) | B | T-014 | hecha: `get.ps1` publicado |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | hecha: 0.2.0 publicada |
-| T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | en curso: inventario (A) |
+| T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | hecha: 0.3.0 publicada |
 | T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | pendiente |
 
 ## Camino a la 1.0.0, todas las ediciones (P-35)
