@@ -14,7 +14,7 @@ param([switch]$Simular, [string]$Desde)
     param([bool]$Simular, [string]$Desde)
     $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
     # Lo único que cambia con cada versión publicada: su número y la huella SHA-256 de su .zip
-    $version = '0.1.0'; $huella = '312B25052363B96C6BC51AB29C91BA783F34C203CDB7D55AE20B4F335C50CE0A'
+    $version = '0.2.0'; $huella = 'FF3378C3D10BE0282AD37075637F06B048B3E685C127992099FE390B67140144'
     $nombre = "Optimizer-Rebuild-$version"
     if (-not $Desde) { $Desde = "https://github.com/MaxnelOne/windows-optimizer/releases/download/v$version/$nombre.zip" }
     function Write-Problema([string]$Texto) { Write-Host $Texto -ForegroundColor Red }
