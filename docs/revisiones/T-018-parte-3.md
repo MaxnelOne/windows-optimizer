@@ -85,3 +85,15 @@ contrato.
 ## Lo que no miré
 Los 4165 casos de vectores uno por uno. Los textos nuevos de `ui.json`. Las mutaciones de `motores_equivocados`. Nada en
 una VM.
+
+## Cierre: arreglos de A en `fd27ce5`
+Los tres hallazgos quedan cerrados. **El contrato 1.4.0 está listo para que B2 lo implemente.**
+- **M-01:** `capturar_equipo` mira primero si la lectura falló. Lo probé con la referencia de `fd27ce5`: una aplicación
+  ilegible da `None` (`CAPTURA_IMPOSIBLE`), con o sin `instalado` y `aprovisionado`. Una ausente da `aplicado`, y una con
+  `acceso_denegado` (que falla al escribir) se sigue leyendo bien. Hay vectores `app-ilegible` en detección y en sesión, y
+  una mutación nueva. [C]
+- **M-02:** el ADR 0022 trae las tres condiciones como enmienda, y el 0008 apunta a ellas desde la definición de MENOR. [L]
+- **B-01:** la `desinstalar` queda sin reversión solo si la `desaprovisionar` quedó `pendiente` en `preparar`. La
+  referencia lo resuelve preparando dos veces; el resultado es el mismo que hacerlo en un solo paso. Lo que no corre
+  después de `preparar` queda dicho en Consecuencias. Que no haya vector de la `desaprovisionar` omitida está bien: con el
+  mismo paquete, lo que la omite también omite la `desinstalar`. [L]
