@@ -34,7 +34,7 @@ Entre paréntesis, cuántas fuentes. Un nombre con `*` en la fuente se cuenta si
 
 Sin lista de aplicaciones: `bleachbit` (no toca aplicaciones); `optimizer` (elige las aplicaciones en pantalla, sin lista escrita); `sophia` (elige las aplicaciones en pantalla; solo trae listas de las que no marca); `thisiswin11` (elige las aplicaciones en pantalla, sin lista escrita).
 
-De las 117 aplicaciones en 2 o más fuentes: 40 vienen en la imagen y vuelven sin internet si solo se quitan para las cuentas (4 de ellas no están en la Tienda), 44 vuelven solo desde la Tienda, 33 no vuelven y 0 quedan sin clasificar. Rompen algo conocido y se descartan: 11.
+De las 117 aplicaciones en 2 o más fuentes: 40 vienen en la imagen y vuelven sin internet si solo se quitan para las cuentas (4 de ellas no están en la Tienda), 44 vuelven solo desde la Tienda, 33 no vuelven y 0 quedan sin clasificar. Rompen algo conocido y se descartan: 12.
 
 Cómo vuelve cada aplicación de 2 o más fuentes en Windows 11 24H2 y qué rompe. Es lo que se sabe hoy, sin medir: la Tienda cambia, así que se confirma en la VM antes de la rebanada (PENDIENTE-EN-VM).
 
@@ -56,7 +56,7 @@ Cómo vuelve cada aplicación de 2 o más fuentes en Windows 11 24H2 y qué romp
 | `Microsoft.WindowsAlarms` | 9 | quitar_todo (5: atlas, debloat-windows-10, revi-playbook, win11debloat, windows10debloater); quitar (3: privacy-sexy, winutil, xd-antispy); quitar_aprovisionado (1: tiny11builder) | Sin internet; sin aprovisionar, Tienda |  |
 | `Microsoft.WindowsMaps` | 9 | quitar_todo (5: atlas, debloat-windows-10, revi-playbook, win11debloat, windows10debloater); quitar (3: bloatynosy, privacy-sexy, xd-antispy); quitar_aprovisionado (1: tiny11builder) | No |  |
 | `Microsoft.WindowsSoundRecorder` | 9 | quitar_todo (5: atlas, debloat-windows-10, revi-playbook, win11debloat, windows10debloater); quitar (3: privacy-sexy, winutil, xd-antispy); quitar_aprovisionado (1: tiny11builder) | Sin internet; sin aprovisionar, Tienda |  |
-| `Microsoft.ZuneMusic` | 9 | quitar_todo (5: atlas, debloat-windows-10, revi-playbook, win11debloat, windows10debloater); quitar (3: privacy-sexy, winutil, xd-antispy); quitar_aprovisionado (1: tiny11builder) | Sin internet; sin aprovisionar, Tienda |  |
+| `Microsoft.ZuneMusic` | 9 | quitar_todo (5: atlas, debloat-windows-10, revi-playbook, win11debloat, windows10debloater); quitar (3: privacy-sexy, winutil, xd-antispy); quitar_aprovisionado (1: tiny11builder) | Sin internet; sin aprovisionar, Tienda | el Reproductor multimedia, que abre la música y los videos |
 | `Microsoft.ZuneVideo` | 9 | quitar_todo (5: atlas, debloat-windows-10, revi-playbook, win11debloat, windows10debloater); quitar (3: privacy-sexy, winutil, xd-antispy); quitar_aprovisionado (1: tiny11builder) | Sin internet; sin aprovisionar, Tienda |  |
 | `Microsoft.549981C3F5F10` | 8 | quitar_todo (4: atlas, debloat-windows-10, revi-playbook, win11debloat); quitar (3: bloatynosy, privacy-sexy, xd-antispy); quitar_aprovisionado (1: tiny11builder) | No |  |
 | `Microsoft.WindowsCamera` | 8 | quitar_todo (4: atlas, debloat-windows-10, revi-playbook, win11debloat); quitar (3: privacy-sexy, winutil, xd-antispy); quitar_aprovisionado (1: tiny11builder) | Sin internet; sin aprovisionar, Tienda |  |

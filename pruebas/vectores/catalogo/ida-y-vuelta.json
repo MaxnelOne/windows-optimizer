@@ -12462,6 +12462,72 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-cab370b7ecf69f9b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-cab370b7ecf69f9b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "RemoveMicrosoftCopilotApp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
+          },
+          "rangos": [
+            {
+              "minimo": 22000
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-cb4b0ccc6316644c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -49745,6 +49811,164 @@
           "System.IsPinnedToNameSpaceTree": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-otro-dato",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "00000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 0,
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+            "RemoveMicrosoftCopilotApp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-otro-tipo",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "31000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "1",
+          "valor_existia": true
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+            "RemoveMicrosoftCopilotApp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-valor-ausente",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+            "RemoveMicrosoftCopilotApp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-clave-ausente",
+      "espera": {
+        "estado_previo": {
+          "ancestro_existente": "",
+          "clave_existia": false,
+          "valor_existia": false
+        },
+        "registro_aplicado": {
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+            "RemoveMicrosoftCopilotApp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "resultado": "aplicado",
+        "reversion": {
+          "resultado": "revertido"
+        }
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-ya-aplicado",
+      "espera": {
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "tipo_dato": "REG_DWORD",
+          "valor": 1,
+          "valor_existia": true
+        },
+        "resultado": "ya_estaba_aplicado"
+      },
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
           }
         }
       },

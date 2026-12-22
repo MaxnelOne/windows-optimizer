@@ -327,12 +327,13 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-54594eff0a5b34ff` | Bloquear el inicio de sesión con huella o cara | `Enabled` | reiniciar | sí |
 | `reg-d54fe82e4a83d868` | Desactivar la huella y la cara en todo Windows | `Enabled` | reiniciar | sí |
 
-## Pendiente de T-017: Desactivar Copilot
+## Desactivar Copilot (T-017, `ia.copilot`)
 
-El grupo se arma en la 0.3, con la desinstalación de la aplicación. Hechos ya encontrados:
-- `TurnOffWindowsCopilot` está obsoleta y no rige para la aplicación actual.
-- `RemoveMicrosoftCopilotApp` no figura para Pro en la documentación de Microsoft.
-- `ShowCopilotButton` era del panel anterior, que ya no existe.
+- V-11: `RemoveMicrosoftCopilotApp` en Pro. La ADMX local dice que rige en Pro y la tabla del CSP dice que no. Con Copilot y
+  Microsoft 365 Copilot instalados, sin abrirlos en 28 días: ¿la directiva los quita? Si en Pro no hace nada, `reg-cab370b7ecf69f9b` se
+  oculta en Pro.
+- Después de quitar Copilot, ¿la tecla Copilot abre la búsqueda? Si abre otra cosa, hace falta `SetCopilotHardwareKey`, que hoy no tiene fuentes.
+- `TurnOffWindowsCopilot` está obsoleta y `ShowCopilotButton` era del panel anterior: no entran.
 
 ## Servicios y tareas programadas (T-016)
 
@@ -363,11 +364,17 @@ Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las o
 
 ## Aplicaciones y características (T-017)
 
-- Por cada clase de `decisiones/aplicaciones.json`, una aplicación: quitarla para la cuenta y volverla a registrar sin red; quitar el
-  aprovisionamiento y ver si la Tienda la ofrece. La clase se escribió sin medir y la Tienda cambia.
-- Que lo marcado en `rompe` rompa eso y nada más (Tienda, compras, Calculadora, Xbox, Bloc de notas, Terminal, Fotos, Paint, Recortes).
-- Apagar y volver a encender una característica sin red (`Recall`, `Printing-XPSServices-Features`); quitar y volver a agregar una
-  capacidad (`App.StepsRecorder`) con y sin red.
+Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Antes del paquete de la 0.3:**
+- V-6: la clase de reinstalación de `decisiones/aplicaciones.json` se escribió sin medir. Las 27 aplicaciones de la clase `windows` se
+  ofrecen como reversibles: por cada una, quitarla de la cuenta y volverla a registrar sin red desde la copia aprovisionada. La que no
+  vuelva pasa a la clase `tienda` (irreversible, oculta).
+- V-7: quitar el aprovisionamiento y ver si la Tienda la ofrece de nuevo.
+- Que lo marcado en `rompe` rompa eso y nada más (Tienda, compras, Calculadora, Xbox, Bloc de notas, Terminal, Fotos, Paint, Recortes,
+  Reproductor multimedia).
+- V-8: apagar y volver a encender sin red las 8 características (`Recall`, `Printing-XPSServices-Features`, `SmbDirect`,
+  `LegacyComponents`, PowerShell 2, `Printing-Foundation-InternetPrinting-Client`, `WorkFolders-Client`). ¿Existen todas en 24H2 y 25H2?
+- V-9: quitar `App.StepsRecorder` y volver a agregarla, con y sin red.
+- V-10: `powercfg /hibernate off`, reiniciar y revertir: ¿`HibernateEnabled` vuelve a 1 y vuelve el inicio rápido?
 
 ## En conjunto
 
