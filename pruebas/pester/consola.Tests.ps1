@@ -317,21 +317,23 @@ Describe 'Grupos' {
         $g = New-CatalogoGrupos; $id = ($g.Caracteristicas | Where-Object { $_.id -ceq 'g1.03' }).atomos[0]
         $x = [OptimizerRebuild.Json]::Copiar($catalogo.PorId['apx-f25e0b7d129a1008']); $x.id = $id; $g.PorId[$id] = $x; $g.Atomos = @($g.Atomos | ForEach-Object { if ($_.id -ceq $id) { $x } else { $_ } })
         $y = $g.PorId[($g.Caracteristicas | Where-Object { $_.id -ceq 'g2.03' }).atomos[0]]; $y.efectos.riesgo = 'alto'
-        $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software"); $a = New-App $g $s1 (Open-Sesion $s1) @{}
+        # Una aplicación se quita solo de la cuenta que abrió el programa
+        $nuevo = { $x = New-Object OptimizerRebuild.RegistroSimulado; $x.Sembrar("HKU\$SidProceso\Software"); New-SistemaPrueba $x $SidProceso }
+        $s1 = & $nuevo; $a = New-App $g $s1 (Open-Sesion $s1) @{}
         "$(Get-Peligro $a $y)|$((New-FilaOpcion $a 'g2.03').alerta)" | Should BeExactly "|$($g.Textos['ui.alerta.riesgo_alto'])"
         "$(Get-Peligro $a $x) $((New-FilaOpcion $a 'g1.03').alerta)" | Should BeExactly "borra_datos !! $($g.Textos['ui.alerta.borra_datos'])"
         $m = (Switch-Eleccion $a @() 'grupo' 'g1').Eleccion; $m -ccontains 'g1.03' -or $m -ccontains 'g1.04' | Should Be $false
         $d = @(Get-DetalleCompleto $a (New-FilaOpcion $a 'g1.03') | ForEach-Object { $_.t }); $d[1] | Should BeExactly $g.Textos['ui.peligro.borra_datos']
-        $r = Invoke-Consola (@(Get-Marcar 'g1.03' $g) + $aplicar + 'Esc' + 'Esc') $s1 $g
+        $r = Invoke-Consola (@(Get-Recorrido $a 'g1.03') + $aplicar + 'Esc' + 'Esc') $s1 $g
         "$(@(Get-RespaldoEnDisco $s1).Count) $(Test-Muestra $r.texto 'ui.peligro.borra_datos') $(Test-Muestra $r.texto 'ui.pregunta.aplicar_peligro')" | Should BeExactly '0 True True'
-        $r = Invoke-Consola (@(Get-Marcar 'g1.03' $g) + $aplicarPeligro + 'Esc') $s1 $g
+        $r = Invoke-Consola (@(Get-Recorrido $a 'g1.03') + $aplicarPeligro + 'Esc') $s1 $g
         @(Get-RespaldoEnDisco $s1)[0].entradas[0].resultado | Should BeExactly 'aplicado'
         # Lo de siempre sigue con la S
-        $s2 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s2.Registro.Sembrar("HKU\$Sid\Software")
-        $r = Invoke-Consola (@(Get-Marcar 'suelta' $g) + $aplicar + 'Esc') $s2 $g; "$(Test-Muestra $r.texto 'ui.peligro.borra_datos') $(@(Get-RespaldoEnDisco $s2).Count)" | Should BeExactly 'False 1'
+        $s2 = & $nuevo
+        $r = Invoke-Consola (@(Get-Recorrido $a 'suelta') + $aplicar + 'Esc') $s2 $g; "$(Test-Muestra $r.texto 'ui.peligro.borra_datos') $(@(Get-RespaldoEnDisco $s2).Count)" | Should BeExactly 'False 1'
     }
     It 'en el catálogo real, BORRA DATOS sale exactamente en seis: Recall, Notas rápidas, Reloj, Solitaire, nuevo Outlook y Power Automate (P-46)' {
-        $a = Get-AppDe; $seis = 'apx-624effdcc6876ed8', 'apx-84ce13dd781fdc42', 'apx-d7a48aaa4212d389', 'apx-f25e0b7d129a1008', 'apx-f3f199e09026d276', 'opt-a564e30697ca920f'
+        $s1 = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $a = New-App $catalogo $s1 (Open-Sesion $s1) @{}; $seis = 'apx-624effdcc6876ed8', 'apx-84ce13dd781fdc42', 'apx-d7a48aaa4212d389', 'apx-f25e0b7d129a1008', 'apx-f3f199e09026d276', 'opt-a564e30697ca920f'
         @($catalogo.Atomos | Where-Object { (Get-Peligro $a $_) -ceq 'borra_datos' } | ForEach-Object { $_.id } | Sort-Object) -join ' ' | Should BeExactly ($seis -join ' ')
         # Y se ven: cada una con su alerta en la lista
         $alerta = Get-TextoAlerta $a 'borra_datos'
