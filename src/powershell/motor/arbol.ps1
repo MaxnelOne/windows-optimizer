@@ -86,8 +86,9 @@ function Get-EstadoNodo($Arbol, $Nodo, $Marcadas) {
     if (-not $hay) { 'nada' } elseif (@(Get-SinElegir $Arbol $Nodo.partes $Marcadas).Count) { 'en_parte' } else { 'completo' }
 }
 # Marca o desmarca un nodo: @{ Marcadas; Desmarcadas; Elegir }. Desmarcadas: las que se excluyen con la nueva.
-# Elegir: las que se excluyen entre sí y hay que elegir a mano
-function Switch-Nodo($Arbol, [string]$Clase, [string]$Id, $Marcadas) {
+# Elegir: las que se excluyen entre sí y hay que elegir a mano. Sueltas: las que un grupo no marca nunca, se marcan
+# una por una (P-46); desmarcar el grupo sí las desmarca
+function Switch-Nodo($Arbol, [string]$Clase, [string]$Id, $Marcadas, $Sueltas = @()) {
     $m = New-Conjunto @($Marcadas | Where-Object { $Arbol.Ven.Contains($_) }); $r = @{ Desmarcadas = @(); Elegir = @() }
     if ($Clase -ceq 'opcion') {
         if ($Arbol.Ven.Contains($Id) -and -not $m.Remove($Id)) {
@@ -96,9 +97,9 @@ function Switch-Nodo($Arbol, [string]$Clase, [string]$Id, $Marcadas) {
     }
     elseif ($Arbol.Nodos["$($Clase):$Id"]) {
         $partes = $Arbol.Nodos["$($Clase):$Id"].partes; $mias = New-Conjunto $partes
-        $nuevas = @(Get-SinElegir $Arbol $partes $m | Where-Object { -not $mias.Overlaps([string[]]$Arbol.Excluye[$_]) })
+        $nuevas = @(Get-SinElegir $Arbol $partes $m | Where-Object { -not $mias.Overlaps([string[]]$Arbol.Excluye[$_]) -and $Sueltas -cnotcontains $_ })
         if (-not $nuevas.Count -and $m.Overlaps($mias)) { $m.ExceptWith($mias) }
-        else { foreach ($i in $nuevas) { [void]$m.Add($i) }; $r.Elegir = @(Get-SinElegir $Arbol $partes $m) }
+        else { foreach ($i in $nuevas) { [void]$m.Add($i) }; $r.Elegir = @(Get-SinElegir $Arbol $partes $m | Where-Object { $Sueltas -cnotcontains $_ }) }
     }
     $r.Marcadas = [OptimizerRebuild.Texto]::Ordenar([string[]]@($m)); $r
 }

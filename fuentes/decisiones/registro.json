@@ -76,11 +76,6 @@
       "valores": [
         {
           "colmena": "HKLM",
-          "nombre": "RemoveMicrosoftCopilotApp",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
-        },
-        {
-          "colmena": "HKLM",
           "nombre": "DisableSettingsAgent",
           "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
         },
@@ -3134,8 +3129,8 @@
       "riesgo": "medio",
       "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
       "textos": {
-        "descripcion": "El Explorador de archivos no guarda tus búsquedas ni las propone mientras escribís.",
-        "riesgo": "Perdés la lista de búsquedas recientes del Explorador.",
+        "descripcion": "El Explorador de archivos no guarda tus búsquedas ni las propone mientras escribís. Las que ya tenía guardadas pueden borrarse.",
+        "riesgo": "Deja de aparecer la lista de búsquedas recientes del Explorador.",
         "titulo": "Quitar las sugerencias al buscar en el Explorador"
       },
       "tipo_dato": "REG_DWORD",
@@ -4551,7 +4546,7 @@
       "riesgo": "medio",
       "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
       "textos": {
-        "descripcion": "Dejan de verse en el menú Inicio, en el Explorador y con el clic derecho sobre los iconos de la barra.",
+        "descripcion": "Dejan de verse en el menú Inicio, en el Explorador y con el clic derecho sobre los iconos de la barra. La lista que ya tenías puede borrarse.",
         "riesgo": "Perdés un acceso rápido a lo último que usaste.",
         "titulo": "Ocultar los archivos abiertos hace poco"
       },
@@ -4780,7 +4775,7 @@
       "riesgo": "bajo",
       "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
       "textos": {
-        "descripcion": "Windows + V no guarda lo que fuiste copiando.",
+        "descripcion": "Windows + V no guarda lo que fuiste copiando. Lo que ya estaba en el historial, también lo fijado, puede borrarse.",
         "titulo": "Desactivar el historial del portapapeles"
       },
       "tipo_dato": "REG_DWORD",
@@ -8422,6 +8417,64 @@
       },
       "tipo_dato": "REG_SZ",
       "valor": "MMPC"
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "policy_csp",
+          "nivel": "verificado",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+        },
+        "rangos": [
+          {
+            "minimo": 26100
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "ediciones": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "incluye": [
+          "Education",
+          "Enterprise",
+          "Pro"
+        ]
+      },
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "RemoveMicrosoftCopilotApp",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/RemoveMicrosoftCopilotApp",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "depende_de": [
+        "apx-4f883a80f4103481"
+      ],
+      "nombre": "RemoveMicrosoftCopilotApp",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "textos": {
+        "advertencia": "Al revertir, Windows deja de quitarla, pero en las otras cuentas donde ya la quitó no vuelve sola: hay que bajarla de la Tienda.",
+        "descripcion": "Windows quita la aplicación Copilot, no Microsoft 365 Copilot, en cada cuenta donde están instaladas las dos, Copilot no la instaló la persona y no se abrió en 28 días. En una prueba en Pro la quitó en menos de 2 minutos, recién bajada de la Tienda: puede no esperar esas condiciones. Lo que quita no vuelve al revertir: hay que bajarlo de la Tienda, con internet. Se aplica solo junto con «Quitar Copilot» de tu cuenta. Vale para todas las cuentas del equipo.",
+        "titulo": "Quitar Copilot con la directiva de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
   ],
   "regla_seguridad": [

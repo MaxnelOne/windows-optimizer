@@ -12462,6 +12462,77 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-cab370b7ecf69f9b": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-cab370b7ecf69f9b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "RemoveMicrosoftCopilotApp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "apx-4f883a80f4103481"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "policy_csp",
+            "nivel": "verificado",
+            "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+          },
+          "rangos": [
+            {
+              "minimo": 26100
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
+          },
+          "incluye": [
+            "Education",
+            "Enterprise",
+            "Pro"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-cb4b0ccc6316644c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -31407,6 +31478,71 @@
             "valor": 0
           }
         }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-aplicado",
+      "espera": "aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-otro-dato",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-otro-tipo",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "tipo_dato": "REG_SZ",
+            "valor": "1"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-valor-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "reg-cab370b7ecf69f9b",
+      "caso": "reg-cab370b7ecf69f9b-clave-ausente",
+      "espera": "no_aplicado",
+      "hallazgo": "T-007",
+      "registro": {
+        "HKLM": {}
       },
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
     },

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/atomo.schema.json",
-  "x-version": "1.2.0",
+  "x-version": "1.3.0",
   "x-estado": "congelado",
   "x-regla": "R-ATO-ESTRUCTURA",
   "$comment": "Campos obligatorios del átomo y prohibición de campos desconocidos.",
@@ -57,9 +57,8 @@
       "description": "A quién afecta el cambio: al usuario destino o a todo el sistema. No decide permisos (el programa siempre corre como administrador) ni dónde se escribe, que lo dice objetivo.colmena (ADR 0005)."
     },
     "deteccion": {
-      "x-estado": "provisional",
       "x-regla": "R-DET-ESTRUCTURA",
-      "$comment": "consulta lleva código; no_detectable no.",
+      "$comment": "consulta lleva código; no_detectable no. captura solo con consulta.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -77,7 +76,11 @@
         },
         "consulta": {
           "$ref": "comun.schema.json#/$defs/codigo",
-          "description": "Solo con modo consulta: código que responde si el cambio está aplicado. La forma de responder se cierra en la rebanada de comandos (H-18)."
+          "description": "Solo con modo consulta: código que responde si el cambio está aplicado con el código de salida: 0 aplicado, 1 no aplicado, otro desconocido (ADR 0021)."
+        },
+        "captura": {
+          "$ref": "comun.schema.json#/$defs/codigo",
+          "description": "Solo con modo consulta: código que escribe en la salida estándar una sola línea con el valor actual de lo que el comando cambia. El motor la guarda en estado_previo.valor_inicial antes de cambiar y se la pasa a la reversión (ADR 0021)."
         }
       },
       "if": {
@@ -97,8 +100,17 @@
       },
       "else": {
         "not": {
-          "required": [
-            "consulta"
+          "anyOf": [
+            {
+              "required": [
+                "consulta"
+              ]
+            },
+            {
+              "required": [
+                "captura"
+              ]
+            }
           ]
         }
       }
@@ -162,7 +174,6 @@
     },
     {
       "x-regla": "R-DET-COMANDO",
-      "x-estado": "provisional",
       "$comment": "deteccion está si y solo si tipo es comando; los demás tipos se detectan según la tabla del ADR 0004.",
       "if": {
         "required": [
@@ -217,8 +228,7 @@
     },
     {
       "x-regla": "R-REV-COMANDO",
-      "x-estado": "provisional",
-      "$comment": "Un comando se revierte con código o no se revierte. Se revisa en la rebanada de comandos: si sabe consultar y reponer el valor inicial es una opción reversible común (P-18).",
+      "$comment": "Un comando se revierte con código o no se revierte. Con código, guarda antes el valor inicial (R-CMD-CAPTURA, ADR 0021).",
       "if": {
         "required": [
           "tipo"
@@ -255,7 +265,9 @@
           "tipo": {
             "enum": [
               "servicio",
-              "tarea_programada"
+              "tarea_programada",
+              "caracteristica_opcional",
+              "capacidad"
             ]
           }
         }
@@ -279,8 +291,6 @@
         "properties": {
           "tipo": {
             "enum": [
-              "caracteristica_opcional",
-              "capacidad",
               "hosts",
               "firewall",
               "dns",
@@ -885,7 +895,6 @@
       ]
     },
     "objetivo_appx": {
-      "x-estado": "provisional",
       "x-regla": "R-APX-OBJETIVO",
       "$comment": "Objetivo de un átomo appx.",
       "description": "Paquete appx/msix.",
@@ -902,18 +911,25 @@
           "description": "Nombre del paquete (propiedad Name, sin versión, arquitectura ni comodines), p. ej. Microsoft.BingNews."
         },
         "ambito": {
-          "type": "string",
-          "enum": [
-            "usuario",
-            "todos_usuarios",
-            "imagen"
+          "anyOf": [
+            {
+              "enum": [
+                "usuario",
+                "imagen"
+              ]
+            },
+            {
+              "x-estado": "provisional",
+              "$comment": "Afuera de la versión 0.3 (ADR 0021).",
+              "const": "todos_usuarios"
+            }
           ],
-          "description": "usuario: paquete instalado para el usuario destino; todos_usuarios: instalado para todos los perfiles; imagen: paquete aprovisionado para cuentas nuevas."
+          "type": "string",
+          "description": "usuario: paquete instalado para el usuario destino; imagen: paquete aprovisionado para cuentas nuevas; todos_usuarios (provisional): instalado para todos los perfiles."
         }
       }
     },
     "reglas_appx": {
-      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo appx.",
       "allOf": [
@@ -1012,11 +1028,49 @@
               }
             }
           }
+        },
+        {
+          "x-regla": "R-APX-REVERSION",
+          "$comment": "desaprovisionar no se revierte. desinstalar se revierte solo si el paquete viene en la imagen y sigue aprovisionado; si no, es irreversible (ADR 0021, P-18).",
+          "if": {
+            "required": [
+              "accion"
+            ],
+            "properties": {
+              "accion": {
+                "const": "desaprovisionar"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reversion": {
+                "properties": {
+                  "motivo": {
+                    "const": "paquete_sin_fuente"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reversion": {
+                "properties": {
+                  "motivo": {
+                    "enum": [
+                      "estado_previo_capturable",
+                      "paquete_sin_fuente"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
     "objetivo_nombre": {
-      "x-estado": "provisional",
       "x-regla": "R-NOMBRE-OBJETIVO",
       "$comment": "Objetivo identificado solo por nombre.",
       "description": "Objetivo identificado por un nombre.",
@@ -1034,19 +1088,26 @@
       }
     },
     "reglas_caracteristica_opcional": {
-      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo caracteristica_opcional.",
       "allOf": [
         {
           "x-regla": "R-OPT-ACCION",
-          "$comment": "Acciones de característica opcional.",
+          "$comment": "Acciones de característica opcional. deshabilitar_quitando_carga no se ofrece (ADR 0021) y sigue provisional.",
           "properties": {
             "accion": {
-              "enum": [
-                "habilitar",
-                "deshabilitar",
-                "deshabilitar_quitando_carga"
+              "anyOf": [
+                {
+                  "enum": [
+                    "habilitar",
+                    "deshabilitar"
+                  ]
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Afuera de la versión 0.3 (ADR 0021).",
+                  "const": "deshabilitar_quitando_carga"
+                }
               ]
             }
           }
@@ -1060,22 +1121,83 @@
         },
         {
           "$ref": "#/$defs/sin_valor"
+        },
+        {
+          "x-regla": "R-OPT-REVERSION",
+          "$comment": "Habilitar o deshabilitar deja los archivos en el equipo: se revierte sin internet, con el estado previo (ADR 0021).",
+          "if": {
+            "required": [
+              "accion"
+            ],
+            "properties": {
+              "accion": {
+                "enum": [
+                  "habilitar",
+                  "deshabilitar"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reversion": {
+                "properties": {
+                  "motivo": {
+                    "const": "estado_previo_capturable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "x-regla": "R-OPT-REQUIERE",
+          "$comment": "Windows termina de habilitar o deshabilitar una característica al reiniciar (ADR 0021).",
+          "if": {
+            "required": [
+              "accion"
+            ],
+            "properties": {
+              "accion": {
+                "enum": [
+                  "habilitar",
+                  "deshabilitar"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "efectos": {
+                "properties": {
+                  "requiere": {
+                    "const": "reiniciar"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
     "reglas_capacidad": {
-      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo capacidad.",
       "allOf": [
         {
           "x-regla": "R-CAP-ACCION",
-          "$comment": "Acciones de capacidad.",
+          "$comment": "Acciones de capacidad. agregar no se ofrece (ADR 0021) y sigue provisional.",
           "properties": {
             "accion": {
-              "enum": [
-                "agregar",
-                "quitar"
+              "anyOf": [
+                {
+                  "const": "quitar"
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Afuera de la versión 0.3 (ADR 0021).",
+                  "const": "agregar"
+                }
               ]
             }
           }
@@ -1102,6 +1224,56 @@
         },
         {
           "$ref": "#/$defs/sin_valor"
+        },
+        {
+          "x-regla": "R-CAP-REVERSION",
+          "$comment": "Quitar una capacidad borra sus archivos: volver a agregarla pide Windows Update o un medio de instalación. Es irreversible (ADR 0021, P-18).",
+          "if": {
+            "required": [
+              "accion"
+            ],
+            "properties": {
+              "accion": {
+                "const": "quitar"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reversion": {
+                "properties": {
+                  "motivo": {
+                    "const": "carga_quitada_de_imagen"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "x-regla": "R-CAP-REQUIERE",
+          "$comment": "Windows termina de quitar una capacidad al reiniciar (ADR 0021).",
+          "if": {
+            "required": [
+              "accion"
+            ],
+            "properties": {
+              "accion": {
+                "const": "quitar"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "efectos": {
+                "properties": {
+                  "requiere": {
+                    "const": "reiniciar"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -1696,7 +1868,6 @@
       ]
     },
     "reglas_comando": {
-      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo comando.",
       "allOf": [
@@ -1742,6 +1913,39 @@
                 },
                 "required": [
                   "clase"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "x-regla": "R-CMD-CAPTURA",
+          "$comment": "Un comando que se revierte con código guarda antes el valor inicial: lleva consulta y captura (ADR 0021, P-18).",
+          "if": {
+            "required": [
+              "reversion"
+            ],
+            "properties": {
+              "reversion": {
+                "required": [
+                  "estrategia"
+                ],
+                "properties": {
+                  "estrategia": {
+                    "const": "codigo"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "deteccion"
+            ],
+            "properties": {
+              "deteccion": {
+                "required": [
+                  "captura"
                 ]
               }
             }
@@ -1795,9 +1999,8 @@
           "description": "restaurar_estado_previo: el motor vuelve a poner lo que guardó en el respaldo; codigo: ejecuta codigo (solo comando); ninguna: no hay forma."
         },
         "codigo": {
-          "x-estado": "provisional",
           "$ref": "comun.schema.json#/$defs/codigo",
-          "description": "Con estrategia codigo: código que deshace el cambio."
+          "description": "Con estrategia codigo: código que deshace el cambio. Recibe el valor inicial guardado en la variable de entorno OPTIMIZER_VALOR_INICIAL (ADR 0021)."
         }
       },
       "allOf": [
@@ -2693,7 +2896,6 @@
       }
     },
     "objetivo_comando": {
-      "x-estado": "provisional",
       "x-regla": "R-CMD-OBJETIVO",
       "$comment": "Objetivo de comando: solo el intérprete.",
       "description": "Intérprete del comando opaco.",

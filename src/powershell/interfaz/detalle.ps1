@@ -59,10 +59,13 @@ function Get-DetalleCambio($App, $Atomo, [int]$N, [int]$Total, [string]$De) {
     $titulo = Format-Titulo $App $Atomo.id
     if ($Total -eq 1 -and $titulo -ceq $De) { $s = 0 }
     else { if ($Total -gt 1) { $titulo = Get-Texto $t 'ui.plan.linea' @{ n = $N; titulo = $titulo } }; New-Linea $App 'ui.detalle.cambio' @{ titulo = $titulo } '' $s }
-    New-Linea $App 'ui.detalle.accion' @{ accion = (Get-Texto $t "ui.accion.$($Atomo.accion)") } '' ($s + 2)
+    # Las acciones de los tipos de la 0.3 se repiten entre tipos (deshabilitar): su texto va por tipo
+    $ka = "ui.accion.$($Atomo.accion)"; if ('appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $Atomo.tipo) { $ka = "ui.accion.$($Atomo.tipo).$($Atomo.accion)" }
+    New-Linea $App 'ui.detalle.accion' @{ accion = (Get-Texto $t $ka) } '' ($s + 2)
     if ($o.colmena) { New-Linea $App 'ui.detalle.clave' @{ clave = (Format-Objetivo $App @{ colmena = $o.colmena; ruta = $o.ruta }) } '' ($s + 2) }
     if (-not $o.colmena) {
-        if (Test-EsTarea $o) { New-Linea $App 'ui.detalle.tarea' @{ ruta = $o.carpeta + $o.nombre } '' ($s + 2) } else { New-Linea $App 'ui.detalle.servicio' @{ nombre = $o.nombre } '' ($s + 2) }
+        if ('servicio', 'tarea_programada' -cnotcontains $Atomo.tipo) { New-Linea $App 'ui.detalle.objetivo' @{ objetivo = (Format-Objetivo $App $o $Atomo.tipo) } '' ($s + 2) }
+        elseif (Test-EsTarea $o) { New-Linea $App 'ui.detalle.tarea' @{ ruta = $o.carpeta + $o.nombre } '' ($s + 2) } else { New-Linea $App 'ui.detalle.servicio' @{ nombre = $o.nombre } '' ($s + 2) }
         if ($o.por_usuario) { New-Linea $App 'ui.detalle.por_usuario' @{} '' ($s + 2) }
         elseif ($hay.en_ejecucion -and $Atomo.valor -ceq 'deshabilitado') { New-Linea $App 'ui.detalle.sigue' @{} '' ($s + 2) }
         $ahora = $ilegible; if ($hay) { $ahora = Format-Equipo $App $hay } elseif ($App.Detecciones[$Atomo.id] -ceq 'no_aplicable') { $ahora = Get-Texto $t 'ui.valor.no_existe' }

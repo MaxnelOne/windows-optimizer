@@ -5,11 +5,14 @@ Formato de los archivos: pruebas/vectores/contrato/README.md. Los motores leen l
 import copy
 import glob
 import os
+from concurrent.futures import ProcessPoolExecutor
 
 if __package__ in (None, ''):
     from contrato import canonico, crudo, idatomo, referencia as ref
+    from contrato.esquemas import Esquemas
 else:
     from . import canonico, crudo, idatomo, referencia as ref
+    from .esquemas import Esquemas
 
 Registro = ref.Registro
 
@@ -92,7 +95,8 @@ def _sesion(c, atomos, doc, esq):
     c = {'registro': {}, 'usuario_destino': None, **c}
     reg, lista = Registro(c['registro'], c.get('fallas'), c.get('equipo')), [atomos[n] for n in c['aplica']]
     estado, entradas = ref.aplicar_plan(lista, reg, c['usuario_destino'], c.get('falla_respaldo'),
-                                        lambda: _por_fuera(c.get('cambios_entre_fases', []), reg), c.get('cancela'))
+                                        lambda: _por_fuera(c.get('cambios_entre_fases', []), reg), c.get('cancela'),
+                                        c.get('opciones', {}).get('mostrar_irreversibles', False))
     esperado = dict(c['espera'])
     obtenido = {'estado': estado, 'entradas': [{k: e[k] for k in ('resultado', 'error', 'estado_previo') if k in e} for e in entradas],
                 'registro_aplicado': reg.volcado()}
@@ -205,9 +209,24 @@ TEMAS = {'arbol': _arbol, 'vista': _vista, 'carpeta': _carpeta, 'sesion': _sesio
          'filtro': _filtro, 'plan': _plan, 'interrupcion': _interrupcion, 'raiz': _raiz}
 
 
-def correr(directorio, esquemas):
-    """[(archivo, caso, hallazgo, obtenido, esperado)] y problemas de los archivos en sí."""
-    filas, problemas = [], []
+_PROCESO = {}  # en cada proceso de la tanda: los esquemas y los archivos ya leídos
+
+
+def _tanda(trabajo):
+    """Corre los casos [desde, hasta) de un archivo en un proceso aparte. Devuelve [(obtenido, esperado)]."""
+    f, desde, hasta = trabajo
+    if 'esquemas' not in _PROCESO:
+        _PROCESO['esquemas'] = Esquemas()
+    if f not in _PROCESO:
+        _PROCESO[f] = canonico.leer(f)[0]
+    doc = _PROCESO[f]
+    return [TEMAS[doc['tema']](c, doc.get('atomos', {}), doc, _PROCESO['esquemas']) for c in doc['casos'][desde:hasta]]
+
+
+def correr(directorio, esquemas, procesos=1):
+    """[(archivo, caso, hallazgo, obtenido, esperado)] y problemas de los archivos en sí.
+    procesos > 1 reparte los casos entre procesos; el resultado es el mismo y en el mismo orden."""
+    filas, problemas, docs = [], [], []
     for f in sorted(glob.glob(os.path.join(directorio, '*.json'))):
         doc, texto = canonico.leer(f)
         nombre = os.path.basename(f)
@@ -226,7 +245,16 @@ def correr(directorio, esquemas):
         casos = [c['caso'] for c in doc['casos']]
         if len(set(casos)) != len(casos):
             problemas.append(f'{nombre}: casos repetidos')
-        for c in doc['casos']:
-            obtenido, esperado = TEMAS[doc['tema']](c, atomos, doc, esquemas)
-            filas.append((nombre, c['caso'], c['hallazgo'], obtenido, esperado))
+        docs.append((f, nombre, doc))
+    if procesos <= 1:
+        resultados = [TEMAS[doc['tema']](c, doc.get('atomos', {}), doc, esquemas) for f, _, doc in docs for c in doc['casos']]
+    else:
+        total = sum(len(doc['casos']) for _, _, doc in docs)
+        paso = max(1, -(-total // (procesos * 8)))
+        trabajos = [(f, i, i + paso) for f, _, doc in docs for i in range(0, len(doc['casos']), paso)]
+        with ProcessPoolExecutor(procesos) as pool:
+            resultados = [r for parte in pool.map(_tanda, trabajos) for r in parte]
+    casos = [(nombre, c) for _, nombre, doc in docs for c in doc['casos']]
+    for (nombre, c), (obtenido, esperado) in zip(casos, resultados):
+        filas.append((nombre, c['caso'], c['hallazgo'], obtenido, esperado))
     return filas, problemas

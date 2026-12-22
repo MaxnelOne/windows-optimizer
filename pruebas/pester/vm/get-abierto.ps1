@@ -1,4 +1,4 @@
-# get.ps1 dentro de la VM del laboratorio, con el programa ya abierto (revisión T-016, B-03). Desde una cuenta común, get.ps1
+﻿# get.ps1 dentro de la VM del laboratorio, con el programa ya abierto (revisión T-016, B-03). Desde una cuenta común, get.ps1
 # pide permiso; acá no hay UAC que lo dé, así que vuelve enseguida. Con el bloqueo de la sesión tomado no tiene que borrar lo
 # temporal (la ventana nueva lo copiaría y diría que ya está abierto); sin él, sí. Get: el get.ps1 a probar, dentro del repo.
 # Necesita red:

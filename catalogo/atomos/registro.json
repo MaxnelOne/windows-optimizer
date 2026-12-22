@@ -26035,6 +26035,131 @@
             "mdm"
           ]
         },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-cab370b7ecf69f9b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "RemoveMicrosoftCopilotApp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "RemoveMicrosoftCopilotApp",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/RemoveMicrosoftCopilotApp",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/taskbar/disable-copilot.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9,
+            "hasta": 9
+          },
+          "opcion": "disable-copilot",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/General/Copilot.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "Copilot",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "apx-4f883a80f4103481"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "policy_csp",
+            "nivel": "verificado",
+            "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+          },
+          "rangos": [
+            {
+              "minimo": 26100
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
+          },
+          "incluye": [
+            "Education",
+            "Enterprise",
+            "Pro"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
         "requiere": "nada",
         "riesgo": "bajo"
       },
@@ -34310,5 +34435,5 @@
   ],
   "formato": "lote-atomos",
   "tipo": "registro",
-  "version_esquema": "1.2.0"
+  "version_esquema": "1.3.0"
 }

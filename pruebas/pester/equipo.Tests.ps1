@@ -91,17 +91,68 @@ Describe 'Servicios y tareas' {
         }
     }
     It 'la pantalla aplica y revierte servicios y tareas, y dice cómo están y cómo quedan' {
-        $con = @($catalogo.Caracteristicas | Where-Object { @($_.atomos | Where-Object { $catalogo.PorId[$_].tipo -cne 'registro' }).Count })
+        $con = @($catalogo.Caracteristicas | Where-Object { @($_.atomos | Where-Object { 'servicio', 'tarea_programada' -ccontains $catalogo.PorId[$_].tipo }).Count })
         $con.Count -gt 5 | Should Be $true; $s = New-SistemaPrueba (New-RegistroCatalogo); $antes = $s.Equipo.Volcado(); $de = @(Get-Marcar @($con | ForEach-Object { $_.id }))
         $r = Invoke-Consola ($de + $aplicar) $s; $s.Equipo.Volcado() | Should Not BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
         foreach ($k in 'ui.objetivo.servicio', 'ui.objetivo.tarea', 'ui.tarea.habilitada', 'ui.tarea.deshabilitada', 'ui.inicio.automatico', 'ui.inicio.deshabilitado') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         $r = Invoke-Consola $revertir $s; $s.Equipo.Volcado() | Should BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
         Test-Muestra $r.texto 'ui.revertir.vuelve' | Should Be $true
     }
+    It 'la pantalla aplica y revierte aplicaciones, características y el comando, y dice sobre qué y cómo quedan' {
+        # La persona abrió el programa con su cuenta: si no, las aplicaciones de la cuenta se ocultan (ADR 0021)
+        $nuevos = 'appx', 'caracteristica_opcional', 'capacidad', 'comando'
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        # Lo irreversible también se ve (P-46), pero acá se prueba la vuelta: queda afuera
+        $con = @($catalogo.Caracteristicas | Where-Object { $app.Arbol.Visibles -contains $_.id -and -not @($_.atomos | Where-Object { $nuevos -cnotcontains $catalogo.PorId[$_].tipo -or $catalogo.PorId[$_].reversion.reversibilidad -cne 'reversible' }).Count })
+        @($con | ForEach-Object { $_.atomos } | ForEach-Object { $catalogo.PorId[$_].tipo } | Sort-Object -Unique) -join ',' | Should BeExactly 'appx,caracteristica_opcional,comando'
+        $antes = $s.Equipo.Volcado(); $de = @(Get-Recorrido $app @($con | ForEach-Object { $_.id }))
+        # Entre ellas van las que borran datos: se confirma escribiendo la palabra
+        $r = Invoke-Consola ($de + $aplicarPeligro) $s; $s.Equipo.Volcado() | Should Not BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
+        foreach ($k in 'ui.peligro.borra_datos', 'ui.objetivo.app_usuario', 'ui.objetivo.caracteristica', 'ui.objetivo.comando') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        $r = Invoke-Consola $revertir $s; $s.Equipo.Volcado() | Should BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
+        foreach ($k in 'ui.revertir.vuelve', 'ui.app.estado', 'ui.comando.valor') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+    }
+    It 'lo irreversible de aplicaciones y capacidades se ve, pide escribir SI y se aplica en el equipo simulado (P-46)' {
+        $nuevos = 'appx', 'caracteristica_opcional', 'capacidad', 'comando'
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        $irr = @($catalogo.Caracteristicas | Where-Object { $app.Arbol.Visibles -contains $_.id -and @($_.atomos | Where-Object { $nuevos -ccontains $catalogo.PorId[$_].tipo -and $catalogo.PorId[$_].reversion.reversibilidad -ceq 'irreversible' }).Count })
+        @($irr | ForEach-Object { $_.atomos } | ForEach-Object { $catalogo.PorId[$_].tipo } | Sort-Object -Unique) -join ',' | Should BeExactly 'appx,capacidad'
+        $uno = @(@($irr | Where-Object { $catalogo.PorId[$_.atomos[0]].tipo -ceq 'appx' })[0], @($irr | Where-Object { $catalogo.PorId[$_.atomos[0]].tipo -ceq 'capacidad' })[0])
+        $de = @(Get-Recorrido $app @($uno | ForEach-Object { $_.id })); $antes = $s.Equipo.Volcado()
+        # Con la S de siempre no pasa nada
+        $r = Invoke-Consola ($de + $aplicar + 'Esc' + 'Esc') $s; "$($s.Equipo.Volcado() -ceq $antes) $(Test-Muestra $r.texto 'ui.peligro.irreversible')" | Should BeExactly 'True True'
+        $r = Invoke-Consola ($de + $aplicarPeligro + 'Esc') $s; $s.Equipo.Volcado() | Should Not BeExactly $antes
+        @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" } | Sort-Object -Unique) -join ',' | Should BeExactly 'aplicado ninguna'
+    }
     It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
-        $solo = @($catalogo.Caracteristicas | Where-Object { -not @($_.atomos | Where-Object { $catalogo.PorId[$_].tipo -ceq 'registro' }).Count }); $solo.Count -gt 0 | Should Be $true
+        # Un comando no es algo que pueda faltar: se queda afuera (en este equipo vacío no se puede leer)
+        $existe = { param($Id) 'registro', 'comando' -ccontains $catalogo.PorId[$Id].tipo }
+        $solo = @($catalogo.Caracteristicas | Where-Object { -not @($_.atomos | Where-Object { & $existe $_ }).Count }); $solo.Count -gt 0 | Should Be $true
         foreach ($c in $solo) { "$($c.id) $($app.Arbol.Visibles -contains $c.id)" | Should BeExactly "$($c.id) False" }
-        foreach ($a in $catalogo.Atomos) { if ($a.tipo -cne 'registro') { "$($a.id) $($app.Motivos[$a.id])" | Should BeExactly "$($a.id) NO_APLICABLE" } }
+        # Lo irreversible y las aplicaciones de otra cuenta se ocultan antes por eso; lo demás, porque no está
+        foreach ($a in $catalogo.Atomos) {
+            if (& $existe $a.id) { continue }
+            "$($a.id) $($app.Detecciones[$a.id])" | Should BeExactly "$($a.id) no_aplicable"
+            if ('IRREVERSIBLE', 'USUARIO_DESTINO' -cnotcontains $app.Motivos[$a.id]) { "$($a.id) $($app.Motivos[$a.id])" | Should BeExactly "$($a.id) NO_APLICABLE" }
+        }
+    }
+
+    It 'un comando sin consulta que sale con 0 queda aplicado (B-02 de T-017-parte-2)' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $s.Equipo.SembrarComando('cmd-sin-consulta', '1', '0')
+        $o = @{ interprete = 'powershell' }
+        $e = @{ tipo = 'comando'; accion = 'ejecutar'; id_atomo = 'cmd-sin-consulta'; valor = 'exit 0'; objetivo_resuelto = $o; estado_previo = @{} }
+        $r = Invoke-CambioPaquete $s $e @{ id = 'cmd-sin-consulta'; deteccion = @{} }
+        $r.resultado | Should Be 'aplicado'
+        $s.Equipo.Fallar('cmd-sin-consulta', 'codigo_salida')
+        $r = Invoke-CambioPaquete $s $e @{ id = 'cmd-sin-consulta'; deteccion = @{} }
+        "$($r.resultado) $($r.error.codigo)" | Should Be 'fallido COMANDO_FALLIDO'
+    }
+
+    It 'la imagen se lee sin cuenta: null y no "" (desaprovisionar, VM 20261222-120709)' {
+        $eq = New-Object OptimizerRebuild.EquipoSimulado; $eq.CuentaEstricta = $true; $eq.SembrarApp('Ejemplo.Imagen', $true, $true)
+        $c = Get-CapturaPaquete $eq 'appx' @{ nombre = 'Ejemplo.Imagen'; ambito = 'imagen' } $null
+        "$($c.instalado) $($c.aprovisionado)" | Should Be 'True True'
+        $null -eq (Get-CapturaPaquete $eq 'appx' @{ nombre = 'Ejemplo.Imagen'; ambito = 'usuario'; sid = '' } $null) | Should Be $true
     }
 }

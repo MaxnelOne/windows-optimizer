@@ -2145,6 +2145,139 @@
           "value": "usuario"
         }
       ]
+    },
+    {
+      "base": "validos/atomo/appx-desaprovisionar.json",
+      "caso": "appx-desaprovisionar-reversible",
+      "espera": [
+        "R-APX-REVERSION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion",
+          "value": {
+            "estrategia": "restaurar_estado_previo",
+            "motivo": "estado_previo_capturable",
+            "reversibilidad": "reversible"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/appx-desinstalar-usuario.json",
+      "caso": "appx-desinstalar-reversion-desconocida",
+      "espera": [
+        "R-APX-REVERSION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion",
+          "value": {
+            "estrategia": "ninguna",
+            "motivo": "depende_del_entorno",
+            "reversibilidad": "desconocida"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/caracteristica-deshabilitar.json",
+      "caso": "caracteristica-irreversible",
+      "espera": [
+        "R-OPT-REVERSION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion",
+          "value": {
+            "estrategia": "ninguna",
+            "motivo": "sin_analizar",
+            "reversibilidad": "desconocida"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/caracteristica-deshabilitar.json",
+      "caso": "caracteristica-sin-reinicio",
+      "espera": [
+        "R-OPT-REQUIERE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/requiere",
+          "value": "nada"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/capacidad-quitar.json",
+      "caso": "capacidad-reversible",
+      "espera": [
+        "R-CAP-REVERSION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/reversion",
+          "value": {
+            "estrategia": "restaurar_estado_previo",
+            "motivo": "estado_previo_capturable",
+            "reversibilidad": "reversible"
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/capacidad-quitar.json",
+      "caso": "capacidad-sin-reinicio",
+      "espera": [
+        "R-CAP-REQUIERE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/requiere",
+          "value": "nada"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-reversible-con-captura.json",
+      "caso": "comando-reversible-sin-captura",
+      "espera": [
+        "R-CMD-CAPTURA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/deteccion/captura"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/comando-reversible-con-captura.json",
+      "caso": "comando-captura-sin-consulta",
+      "espera": [
+        "R-DET-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/deteccion",
+          "value": {
+            "captura": {
+              "codigo": "1",
+              "interprete": "powershell"
+            },
+            "modo": "no_detectable"
+          }
+        }
+      ]
     }
   ],
   "clase": "atomo",

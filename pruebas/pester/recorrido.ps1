@@ -13,10 +13,11 @@ function Get-Recorrido($App, $Ids) {
         'Derecha'; for ($n = 0; $n -le [array]::IndexOf($filas[$i].partes, $x); $n++) { 'Abajo' }; 'Espacio'; 'Izquierda'; 'Izquierda'
     }
 }
-# Todo lo que se puede marcar a la vez: @{ Ids (para Get-Recorrido); Marcadas; Faltan }. Faltan: las que se excluyen con ellas
+# Todo lo que se puede marcar a la vez: @{ Ids (para Get-Recorrido); Marcadas; Faltan }. Faltan: las que se excluyen con ellas.
+# Como en la lista: un grupo no marca lo que no se deshace ni lo que borra datos, que se marca después una por una
 function Get-Todo($App) {
     $m = @(); $ids = @()
-    foreach ($n in Get-Nodos $App) { if ($n.clase -cne 'conjunto') { $ids += "$($n.clase):$($n.id)"; $m = @((Switch-Nodo $App.Arbol $n.clase $n.id $m).Marcadas) } }
+    foreach ($n in Get-Nodos $App) { if ($n.clase -cne 'conjunto') { $ids += "$($n.clase):$($n.id)"; $m = @((Switch-Eleccion $App $m $n.clase $n.id).Eleccion) } }
     foreach ($x in $App.Arbol.Visibles) { if (@(Get-SinElegir $App.Arbol @($x) (New-Conjunto $m)).Count) { $ids += $x; $m = @((Switch-Nodo $App.Arbol 'opcion' $x $m).Marcadas) } }
     @{ Ids = $ids; Marcadas = $m; Faltan = @($App.Arbol.Visibles | Where-Object { $m -cnotcontains $_ }) }
 }

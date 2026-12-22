@@ -83,6 +83,12 @@ function New-EquipoCatalogo {
     foreach ($a in $catalogo.Atomos) {
         if ($a.tipo -ceq 'servicio') { $clase = 'servicio'; if ($a.objetivo.por_usuario) { $clase = 'plantilla' }; $e.SembrarServicio($a.objetivo.nombre, 2, $false, $true, $clase) }
         if ($a.tipo -ceq 'tarea_programada') { $e.SembrarTarea($a.objetivo.carpeta + $a.objetivo.nombre, $a.accion -ceq 'deshabilitar') }
+        # Los de la 0.3, sin aplicar: la aplicación instalada y en la imagen, la característica al revés de lo que pide, la
+        # capacidad instalada y la hibernación encendida
+        if ($a.tipo -ceq 'appx') { $e.SembrarApp($a.objetivo.nombre, $true, $true) }
+        if ($a.tipo -ceq 'caracteristica_opcional') { $e.SembrarCaracteristica($a.objetivo.nombre, $(if ($a.accion -ceq 'habilitar') { 'deshabilitada' } else { 'habilitada' })) }
+        if ($a.tipo -ceq 'capacidad') { $e.SembrarCapacidad($a.objetivo.nombre, 'instalada') }
+        if ($a.tipo -ceq 'comando') { $e.SembrarComando($a.id, '1', '0') }
     }
     $e
 }
@@ -112,5 +118,7 @@ $colores = 'apariencia.oscuro-aplicaciones', 'apariencia.oscuro-windows', 'apari
 $orden = @((Get-AppDe).Arbol.Visibles); $todo = Get-Todo (Get-AppDe)
 $todas = @(Get-Marcar ($todo.Ids + $todo.Faltan)) # las que se excluyen, al final: sacan a la otra
 $aplicar = 'ui.tecla.aplicar', 'ui.tecla.confirmar', 'Enter'
+# Con algo que no se deshace o que borra datos se escribe la palabra (P-46)
+$aplicarPeligro = 'ui.tecla.aplicar', 'ui.tecla.confirmar_peligro', 'Enter'
 # El respaldo más nuevo y todos sus cambios ya vienen marcados
 $revertir = 'ui.tecla.revertir', 'Enter', 'Enter', 'ui.tecla.confirmar', 'Enter'

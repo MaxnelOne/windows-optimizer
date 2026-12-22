@@ -242,7 +242,8 @@ function Get-UltimosCambios($Entradas) {
     $u
 }
 function Test-Deshecho([string]$IdAtomo, $Objetivo, $Ultimos, [string]$Deteccion) {
-    if ($Deteccion -cne 'no_aplicado' -or -not $Ultimos.Count) { return $false }
+    # sin_copia_local cuenta como no_aplicado: la aplicación volvió (ADR 0021)
+    if ('no_aplicado', 'sin_copia_local' -cnotcontains $Deteccion -or -not $Ultimos.Count) { return $false }
     $u = $Ultimos[(Get-ClaveObjetivo $Objetivo)]
     if (-not $u -or $u.resultado -cne 'aplicado' -or $u.id_atomo -cne $IdAtomo) { return $false }
     $i = Get-UltimoIntento $u

@@ -327,12 +327,13 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 | `reg-54594eff0a5b34ff` | Bloquear el inicio de sesión con huella o cara | `Enabled` | reiniciar | sí |
 | `reg-d54fe82e4a83d868` | Desactivar la huella y la cara en todo Windows | `Enabled` | reiniciar | sí |
 
-## Pendiente de T-017: Desactivar Copilot
+## Desactivar Copilot (T-017, `ia.copilot`)
 
-El grupo se arma en la 0.3, con la desinstalación de la aplicación. Hechos ya encontrados:
-- `TurnOffWindowsCopilot` está obsoleta y no rige para la aplicación actual.
-- `RemoveMicrosoftCopilotApp` no figura para Pro en la documentación de Microsoft.
-- `ShowCopilotButton` era del panel anterior, que ya no existe.
+- V-11: `RemoveMicrosoftCopilotApp` en Pro, build 26100 o más nuevo. La ADMX local la da para Pro. Con Copilot y Microsoft 365
+  Copilot instalados, Copilot no instalado a mano y sin abrirlo en 28 días: ¿la directiva quita Copilot en otra cuenta? Al borrar el
+  valor, ¿vuelve sola? (La opción dice que no.) Si en Pro no hace nada, Pro sale de sus ediciones.
+- Después de quitar Copilot, ¿la tecla Copilot abre la búsqueda? Si abre otra cosa, hace falta `SetCopilotHardwareKey`, que hoy no tiene fuentes.
+- `TurnOffWindowsCopilot` está obsoleta y `ShowCopilotButton` era del panel anterior: no entran.
 
 ## Servicios y tareas programadas (T-016)
 
@@ -352,14 +353,62 @@ como antes y que una actualización de Windows no lo reponga. Con lo que salga s
 
 ## Desactivar Windows Update (P-39)
 
-Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las ocho opciones del grupo aplicadas y después de reiniciar:
-- ¿Configuración deja de encontrar actualizaciones? ¿Y con la de la conexión sola? ¿Aplicadas por partes, cada una hace lo que dice?
-- ¿`WaaSMedicSvc` vuelve a habilitar `wuauserv` o `UsoSvc`? ¿En cuánto tiempo?
+Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. **Medido por B** en Pro 26300, con reinicio
+(ensayo `20261222-114106-hyperv-actualizaciones-reinicio-c207`):
+- «Bloquear la conexión» sola, con `" "`, frena la búsqueda (`0x80072ee6`). Con las ocho opciones, sigue frenada después de
+  reiniciar.
+- Al revertir todo y reiniciar, vuelve a buscar (6 pendientes) y queda todo como al principio. Sin reiniciar no vuelve.
+- `wuauserv` no queda deshabilitado: en las 2 corridas Windows lo pasó a manual unos 5 minutos después de arrancar (evento
+  7040, SYSTEM), la segunda sin empujar `WaaSMedicSvc`. Con las directivas de la conexión puestas, igual no busca. `UsoSvc` y la
+  tarea `Scheduled Start` sí quedan deshabilitados. Las opciones de servicios lo dicen.
+- Defender con `FallbackOrder` = `MMPC` y Windows Update apagado baja definiciones, motor y plataforma con `Update-MpSignature`
+  (de 1.437.1.0 a 1.467.123.0; eventos 2000 y 2002; el comando termina con `0x80131500` porque Defender se reinicia al cambiar
+  de plataforma). Ensayo de B en `pruebas/pester/vm/ensayos/RESULTADOS.md` (`claude/t-018-apertura`, 9d70cdf).
+- Al revertir y reiniciar, los 15 objetivos quedan idénticos y busca al primer intento; el motor da 15 de 15 revertidos.
+- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa.
+
+**Falta:**
+- Más de 10 minutos después de reiniciar, ¿la búsqueda sigue frenada? (A los 5, con `wuauserv` en manual, seguía.)
+- ¿Aplicadas por partes, cada una hace lo que dice?
 - ¿Un administrador puede deshabilitar las tareas de `UpdateOrchestrator`? Si puede, entran.
-- Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? ¿Y sin esa opción? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
-- Al revertir todo y reiniciar, ¿vuelve a buscar e instalar actualizaciones? Sin reiniciar no vuelve: lo midió B con las directivas de la conexión.
-- B frenó la búsqueda con `127.0.0.1` en `WUServer` y `WUStatusServer`. Falta ver que con `" "`, que es lo que documenta Microsoft, la frene igual.
-- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa: medido por B. Coincide con lo que dicen las opciones.
+- Defender: ¿baja definiciones solo, sin pedírselo? ¿Y sin `FallbackOrder`? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
+
+## Aplicaciones y características (T-017)
+
+Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Medido por B2** en Hyper-V, Windows 11 Pro 26300.9457, sin red
+(`20261222-114758-…-1526` y `20261222-120805-…-0d3a`):
+- V-6: 22 de 22 aplicaciones vuelven sin red desde la copia aprovisionada. `InstallLocation` es el manifiesto, con `%SYSTEMDRIVE%`
+  sin expandir (M-02, arreglado en el motor). Una aplicación instalada sin copia local se muestra solo con el interruptor (cb1924b).
+- V-7: Clipchamp desaprovisionada no vuelve sin red: se confirma irreversible.
+- V-8: `Recall`, `Printing-XPSServices-Features` y `Printing-Foundation-InternetPrinting-Client` van y vuelven sin reiniciar.
+  `SmbDirect` y `WorkFolders-Client`, apagadas sin reiniciar, no se vuelven a encender hasta reiniciar (`0x80070032`, y la lectura
+  ya dice `Disabled`): al revertir da `REINICIO_PENDIENTE` y sus opciones lo avisan. PowerShell 2 (`...V2` y `...V2Root`) no
+  existe en 26300.
+- V-9: `App.StepsRecorder` queda `UninstallPending` y sin red no vuelve: se confirma irreversible. Con red vuelve
+  (`Add-WindowsCapability`, unos 27 minutos; `20261222-125606-…-fa25`).
+- V-10: la VM no tiene hibernación; el comando da `desconocido` y queda oculto.
+- Copilot de la Tienda (`20261222-134012-hyperv-copilot-c0e4`, winget desde msstore, 1.25121.84.0): no queda aprovisionada, el
+  motor la ve `sin_copia_local` y la oculta salvo el interruptor. Quitada, sin red no vuelve; con red, winget la reinstala.
+- V-11: en Pro, `RemoveMicrosoftCopilotApp` = 1 y `gpupdate /force` quitaron esa Copilot, recién instalada y nunca abierta, en
+  1,7 minutos, sin esperar los 28 días. Medido en una máquina. Por eso la directiva depende de «Quitar Copilot»: si esa
+  opción está oculta (sin copia local y sin el interruptor) o se omite, la directiva tampoco va. En la 0.3 tampoco se ofrece si Copilot no está en la
+  cuenta (la opción de la app da `no_aplicable`); Revertir repone las dos aunque después queden ocultas.
+
+**Falta:** V-6 en las aplicaciones de la clase `windows` que no estaban en la VM; V-7 si la Tienda la vuelve a ofrecer; V-8 madre e
+hija en un Windows con PowerShell 2 (24H2); V-10 en un equipo con hibernación; V-11 con la Copilot que trae la imagen.
+Que lo marcado en `rompe` rompa eso y nada más.
+
+## Opciones reversibles que pueden borrar datos (búsqueda de R, T-017 parte 3)
+
+Regla de la 0.3 (P-46: nada se oculta): «reversible» quiere decir que el programa devuelve el componente. Todas las aplicaciones
+dicen que se borra lo que guardan en el equipo (B2 midió que vuelven vacías). Riesgo alto solo donde se pierde contenido propio de
+la persona: el componente de Recall (capturas), Notas rápidas sin sesión (Microsoft lo documenta) y, sin verificar, Reloj,
+Solitaire, el nuevo Outlook y Power Automate. Estos tres textos dicen que puede borrar lo guardado, sin asegurarlo; se miden en la
+0.4. **Falta medir:**
+- `AllowClipboardHistory` = 0: ¿borra el historial del portapapeles, también lo fijado, o solo lo oculta?
+- `Start_TrackDocs` = 0: ¿borra la lista de recientes o solo la oculta?
+- `DisableSearchBoxSuggestions`: ¿borra las búsquedas recientes del Explorador o solo las oculta?
+- Carpetas de trabajo: al apagarla y volver a encenderla, ¿se conserva la asociación con el servidor?
 
 ## En conjunto
 
