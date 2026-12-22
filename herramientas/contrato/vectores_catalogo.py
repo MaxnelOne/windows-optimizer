@@ -105,7 +105,7 @@ def equipo(a, cambiado, corre=False):
     if a['tipo'] == 'capacidad':
         return {'capacidades': {n: {'estado': 'no_presente' if cambiado else 'instalada'}}}
     if a['tipo'] == 'comando':
-        return {'comandos': {'powershell': {'actual': '0' if cambiado else '1', 'deja': '0'}}}
+        return {'comandos': {a['id']: {'actual': '0' if cambiado else '1', 'deja': '0'}}}
     if a['tipo'] == 'tarea_programada':
         return {'tareas': {a['objetivo']['carpeta'] + a['objetivo']['nombre']: {'habilitada': not cambiado}}}
     return servicio(a, a['valor'] if cambiado else 'automatico', corre=corre)
@@ -280,11 +280,16 @@ def lo_permite(rangos, build, ubr):
     return False
 
 
+def edicion_sirve(a, familia):
+    incluye = a['requisitos']['ediciones']['incluye']
+    return incluye == ['*'] or familia in incluye
+
+
 def filtro(atomos):
     """Los dos lados de cada límite de build que usa el catálogo; todas las ediciones y arquitecturas; y alcance."""
     for a in atomos.values():
-        if a['requisitos']['ediciones']['incluye'] != ['*'] or a['requisitos']['arquitecturas']['incluye'] != ['*']:
-            raise SystemExit(f'{a["id"]}: pide edición o arquitectura: falta generar sus casos')
+        if a['requisitos']['arquitecturas']['incluye'] != ['*']:
+            raise SystemExit(f'{a["id"]}: pide arquitectura: falta generar sus casos')
     puntos = {(19045, 6000), (26100, 1)}
     for a in atomos.values():
         for r in a['requisitos']['build'].get('rangos', []):
@@ -299,7 +304,10 @@ def filtro(atomos):
         e = {k: v for k, v in {**ENTORNO, **cambios}.items() if v is not None}
 
         def con_interruptor(a):
-            return espera(a) or ('USUARIO_DESTINO' if otra_cuenta(a, e) else None) or ('IRREVERSIBLE' if irreversible(a) and not opciones else None)
+            r = espera(a)
+            if r != 'MOTOR' and not edicion_sirve(a, e.get('familia')):
+                return 'EDICION'  # después del motor y antes del build (ADR 0006)
+            return r or ('USUARIO_DESTINO' if otra_cuenta(a, e) else None) or ('IRREVERSIBLE' if irreversible(a) and not opciones else None)
         return {'caso': nombre, 'entorno': e, 'opciones': opciones or {}, 'detecciones': {}, 'espera': {i: con_interruptor(a) for i, a in atomos.items()}}
 
     def por_build(build, ubr):
@@ -336,6 +344,7 @@ def plan(atomos):
         orden = []
         for c in en_orden:
             sirven = [x for x in c['atomos'] if not irreversible(atomos[x]) and lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr)
+                      and edicion_sirve(atomos[x], entorno['familia'])
                       and (usuario or de_sistema(atomos[x])) and not otra_cuenta(atomos[x], entorno)]
             if c['id'] in elegidas and (c['aplicacion'] == 'los_compatibles' or sirven == c['atomos']):
                 orden += [x for x in sirven if x not in orden]

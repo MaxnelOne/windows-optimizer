@@ -50,6 +50,7 @@ imagen de Windows 11; irreversible si no (R-APX-REVERSION).
 | Escribir | `Disable-WindowsOptionalFeature -NoRestart` (nunca `-Remove`) o `Enable-WindowsOptionalFeature -NoRestart -LimitAccess`, sin `-All`: no se encienden otras |
 | Revertir | el estado previo, con las mismas órdenes. Si alguien le quitó la carga después, `FUENTE_NO_DISPONIBLE` |
 | `requiere` | siempre `reiniciar` (R-OPT-REQUIERE) |
+| Madre e hijas | DISM apaga las hijas al apagar la madre, y encenderla sin `-All` no las enciende. Un átomo sobre una madre se publica solo en la misma opción que átomos sobre todas sus hijas, cada hija antes que la madre: así cada hija guarda su estado previo, y la reversión, en orden inverso, enciende la madre y después la hija. Si una hija no se puede publicar, la madre tampoco (por eso `LegacyComponents`, madre de `DirectPlay`, queda afuera) |
 
 ### Capacidades
 `quitar` (`Remove-WindowsCapability -Online -Name <nombre completo con versión>`). Aplicado si no está presente; un pendiente cuenta
@@ -62,14 +63,15 @@ instalación (R-CAP-REVERSION). `requiere` es siempre `reiniciar` (R-CAP-REQUIER
 | Cuándo | último recurso: solo si ningún tipo estructurado lo expresa. Hoy, uno: apagar la hibernación |
 | Ejecutar | proceso hijo `powershell.exe` 5.1 de 64 bits, `-NoProfile -NonInteractive -ExecutionPolicy Bypass`, con el código por la entrada estándar. Tiempo límite: 120 s; si se pasa, se corta y es `fallido` con `TIEMPO_AGOTADO` |
 | Consulta (`deteccion.consulta`) | código de salida 0 aplicado, 1 no aplicado, otro desconocido |
-| Captura (`deteccion.captura`) | escribe una sola línea con el valor actual. Se guarda en `estado_previo.valor_inicial` antes de cambiar nada |
+| Captura (`deteccion.captura`) | escribe una sola línea con el valor actual. Se guarda en `estado_previo.valor_inicial` antes de cambiar nada. Si sale con un código distinto de 0 o no escribe ninguna línea, es `CAPTURA_IMPOSIBLE` y la entrada se omite: nunca se guarda un valor vacío |
 | Aplicar | sale con 0; otro código es `fallido` con `COMANDO_FALLIDO`. Después se vuelve a consultar: si no quedó, `PROTEGIDO` |
 | Revertir | el código de reversión recibe el valor inicial en la variable de entorno `OPTIMIZER_VALOR_INICIAL`. Si la captura da algo distinto de lo que dejó el comando y del valor inicial, `MODIFICADO_DESPUES`, salvo que se confirme. Después se vuelve a capturar: si no es el valor inicial, `PROTEGIDO` |
 | Reversible | solo con consulta y captura (R-CMD-CAPTURA). Sin ellas es irreversible y se oculta |
 | Respaldo | la entrada guarda `codigo_reversion` y `deteccion` (copia de la consulta y la captura del átomo): revertir no necesita el catálogo (ADR 0007). `objetivo_resuelto` es el objetivo del átomo tal cual, en los cuatro tipos; la cuenta sale de `usuario_destino` |
 
 La hibernación: aplica `powercfg.exe /hibernate off`, la captura lee `HibernateEnabled` de
-`HKLM\SYSTEM\CurrentControlSet\Control\Power`, y la reversión corre `powercfg.exe /hibernate on` solo si el valor inicial era 1.
+`HKLM\SYSTEM\CurrentControlSet\Control\Power`, y la reversión corre `powercfg.exe /hibernate on` solo si el valor inicial era 1 (`-eq '1'`). No guarda el tipo de archivo
+(`/type`): vuelve con el que Windows usa por omisión, y la opción lo dice.
 Microsoft documenta esa orden para apagar y volver a encender la hibernación. Las otras dos órdenes que salieron del inventario no
 son comandos: las variables de telemetría de `setx` son valores de registro, y el `wevtutil sl` de revi-playbook solo pasa `/q:false`,
 que no cambia nada (el de privacy-sexy borra registros de eventos, que no tiene vuelta).

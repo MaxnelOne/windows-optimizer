@@ -847,7 +847,7 @@
       "textos": {
         "descripcion": "Windows deja de instalar los juegos de cartas de Microsoft en las cuentas que se creen. Borra la copia que guarda Windows: si la quitaste de tu cuenta, ya no se puede devolver sin la Tienda.",
         "riesgo": "No se puede deshacer: para tenerla en una cuenta nueva hay que bajarla de la Tienda.",
-        "titulo": "Quitar Microsoft Solitaire Collection para las cuentas nuevas"
+        "titulo": "Quitar Solitaire Collection para las cuentas nuevas"
       },
       "tipo": "appx"
     },
@@ -1093,16 +1093,6 @@
     },
     {
       "accion": "deshabilitar",
-      "nombre": "LegacyComponents",
-      "riesgo": "bajo",
-      "textos": {
-        "descripcion": "Apaga DirectPlay y otros componentes viejos. Juegos de hace más de veinte años pueden dejar de andar. Al revertir vuelve sin internet.",
-        "titulo": "Desactivar los componentes heredados"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    {
-      "accion": "deshabilitar",
       "nombre": "MicrosoftWindowsPowerShellV2Root",
       "riesgo": "bajo",
       "textos": {
@@ -1182,12 +1172,12 @@
       "nombre": "powercfg",
       "requiere": "nada",
       "reversion": {
-        "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -ne '0') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
+        "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -eq '1') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
         "interprete": "powershell"
       },
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Borra el archivo de hibernación y libera tanto espacio como memoria tiene el equipo. Dejan de andar la hibernación, el inicio rápido y el sueño híbrido. Al revertir vuelve como estaba.",
+        "descripcion": "Borra el archivo de hibernación y libera tanto espacio como memoria tiene el equipo. Dejan de andar la hibernación, el inicio rápido y el sueño híbrido. Al revertir, si estaba encendida vuelve a encenderse, con el archivo del tamaño que Windows usa por omisión.",
         "titulo": "Desactivar la hibernación"
       },
       "tipo": "comando",

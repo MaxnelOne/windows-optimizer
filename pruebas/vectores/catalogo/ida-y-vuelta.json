@@ -12499,23 +12499,26 @@
         },
         "build": {
           "evidencia": {
-            "fuente": "admx_supportedOn",
+            "fuente": "policy_csp",
             "nivel": "verificado",
-            "referencia": "WindowsCopilot.admx"
+            "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
           },
           "rangos": [
             {
-              "minimo": 22000
+              "minimo": 26100
             }
           ]
         },
         "ediciones": {
           "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
           },
           "incluye": [
-            "*"
+            "Education",
+            "Enterprise",
+            "Pro"
           ]
         }
       },
