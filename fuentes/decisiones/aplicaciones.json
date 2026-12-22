@@ -113,9 +113,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.MicrosoftStickyNotes",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "textos": {
         "descripcion": "Saca la aplicación Notas rápidas de tu cuenta. Las notas que no estén sincronizadas con tu cuenta Microsoft se pierden. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "riesgo": "Las notas que estén solo en este equipo se pierden y no vuelven al revertir: la aplicación vuelve vacía.",
         "titulo": "Quitar Notas rápidas"
       },
       "tipo": "appx"
@@ -123,9 +124,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.OutlookForWindows",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "textos": {
         "descripcion": "Saca el nuevo Outlook para Windows de tu cuenta. El correo sigue en el servidor; lo que tengas solo en el equipo se pierde. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "riesgo": "Lo que tengas solo en este equipo se pierde y no vuelve al revertir.",
         "titulo": "Quitar el nuevo Outlook"
       },
       "tipo": "appx"
@@ -133,9 +135,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.PowerAutomateDesktop",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "textos": {
         "descripcion": "Saca la aplicación Power Automate de tu cuenta. Los flujos guardados en el equipo dejan de correr. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "riesgo": "Los flujos que estén solo en este equipo se pierden y no vuelven al revertir.",
         "titulo": "Quitar Power Automate"
       },
       "tipo": "appx"
@@ -153,9 +156,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.WindowsAlarms",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "textos": {
         "descripcion": "Saca la aplicación Reloj de tu cuenta. Dejan de sonar las alarmas y los temporizadores que hayas puesto. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "riesgo": "Las alarmas y los temporizadores que pusiste se pierden y no vuelven al revertir: la aplicación vuelve vacía.",
         "titulo": "Quitar Reloj"
       },
       "tipo": "appx"
@@ -1131,16 +1135,6 @@
       "textos": {
         "descripcion": "Apaga la sincronización de Carpetas de trabajo, que usan algunas empresas. Al revertir vuelve sin internet, pero antes hay que reiniciar el equipo.",
         "titulo": "Desactivar Carpetas de trabajo"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    {
-      "accion": "deshabilitar",
-      "nombre": "Recall",
-      "riesgo": "bajo",
-      "textos": {
-        "descripcion": "Apaga la característica Recall de Windows. Las capturas que haya guardado se borran. Al revertir vuelve sin internet.",
-        "titulo": "Desactivar el componente de Recall"
       },
       "tipo": "caracteristica_opcional"
     },

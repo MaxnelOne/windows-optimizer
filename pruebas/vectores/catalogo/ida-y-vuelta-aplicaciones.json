@@ -1777,7 +1777,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-624effdcc6876ed8",
       "objetivo": {
@@ -2557,7 +2557,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-84ce13dd781fdc42",
       "objetivo": {
@@ -4429,7 +4429,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-d7a48aaa4212d389",
       "objetivo": {
@@ -4689,7 +4689,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-f25e0b7d129a1008",
       "objetivo": {
@@ -5381,57 +5381,6 @@
       "id": "opt-a25d37e57a11eaa7",
       "objetivo": {
         "nombre": "WorkFolders-Client"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    "opt-a564e30697ca920f": {
-      "accion": "deshabilitar",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "bajo"
-      },
-      "id": "opt-a564e30697ca920f",
-      "objetivo": {
-        "nombre": "Recall"
       },
       "relaciones": {
         "conflictos": [],
@@ -11364,64 +11313,6 @@
     {
       "atomo": "opt-a25d37e57a11eaa7",
       "caso": "opt-a25d37e57a11eaa7-no-existe",
-      "equipo": {},
-      "espera": {
-        "error": {
-          "codigo": "OBJETIVO_INEXISTENTE"
-        },
-        "resultado": "omitido"
-      },
-      "hallazgo": "T-007"
-    },
-    {
-      "atomo": "opt-a564e30697ca920f",
-      "caso": "opt-a564e30697ca920f-de-fabrica",
-      "equipo": {
-        "caracteristicas": {
-          "Recall": {
-            "estado": "habilitada"
-          }
-        }
-      },
-      "espera": {
-        "equipo_aplicado": {
-          "caracteristicas": {
-            "Recall": {
-              "estado": "deshabilitada"
-            }
-          }
-        },
-        "estado_previo": {
-          "estado": "habilitada"
-        },
-        "resultado": "aplicado",
-        "reversion": {
-          "resultado": "revertido"
-        }
-      },
-      "hallazgo": "T-007"
-    },
-    {
-      "atomo": "opt-a564e30697ca920f",
-      "caso": "opt-a564e30697ca920f-ya-aplicado",
-      "equipo": {
-        "caracteristicas": {
-          "Recall": {
-            "estado": "deshabilitada"
-          }
-        }
-      },
-      "espera": {
-        "estado_previo": {
-          "estado": "deshabilitada"
-        },
-        "resultado": "ya_estaba_aplicado"
-      },
-      "hallazgo": "T-007"
-    },
-    {
-      "atomo": "opt-a564e30697ca920f",
-      "caso": "opt-a564e30697ca920f-no-existe",
       "equipo": {},
       "espera": {
         "error": {

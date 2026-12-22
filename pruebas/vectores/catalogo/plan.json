@@ -1787,15 +1787,6 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
-          "opt-a564e30697ca920f"
-        ],
-        "id": "ia.quitar-componente-recall",
-        "recomendacion": "opcional",
-        "tema": "inteligencia-artificial"
-      },
-      {
-        "aplicacion": "todos_o_ninguno",
-        "atomos": [
           "reg-4ef170d5a87eb506"
         ],
         "id": "ia.sin-click-to-do",
@@ -4746,7 +4737,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-624effdcc6876ed8",
       "objetivo": {
@@ -5526,7 +5517,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-84ce13dd781fdc42",
       "objetivo": {
@@ -7398,7 +7389,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-d7a48aaa4212d389",
       "objetivo": {
@@ -7658,7 +7649,7 @@
           "es_directiva": false
         },
         "requiere": "nada",
-        "riesgo": "bajo"
+        "riesgo": "medio"
       },
       "id": "apx-f25e0b7d129a1008",
       "objetivo": {
@@ -8350,57 +8341,6 @@
       "id": "opt-a25d37e57a11eaa7",
       "objetivo": {
         "nombre": "WorkFolders-Client"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    "opt-a564e30697ca920f": {
-      "accion": "deshabilitar",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "bajo"
-      },
-      "id": "opt-a564e30697ca920f",
-      "objetivo": {
-        "nombre": "Recall"
       },
       "relaciones": {
         "conflictos": [],
@@ -29283,55 +29223,6 @@
       ]
     },
     {
-      "caso": "sola-ia.quitar-componente-recall",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "appx": [
-            "desaprovisionar",
-            "desinstalar"
-          ],
-          "capacidad": [
-            "quitar"
-          ],
-          "caracteristica_opcional": [
-            "deshabilitar",
-            "habilitar"
-          ],
-          "comando": [
-            "ejecutar"
-          ],
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ],
-          "servicio": [
-            "establecer_inicio"
-          ],
-          "tarea_programada": [
-            "deshabilitar",
-            "habilitar"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "opt-a564e30697ca920f"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "ia.quitar-componente-recall"
-      ]
-    },
-    {
       "caso": "sola-ia.sin-click-to-do",
       "entorno": {
         "arquitectura": "x64",
@@ -40728,7 +40619,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -41157,7 +41047,6 @@
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
           "reg-cab370b7ecf69f9b",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -41459,7 +41348,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -41835,7 +41723,6 @@
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
           "reg-cab370b7ecf69f9b",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -42298,7 +42185,6 @@
         "ia.sin-servicio-al-arrancar",
         "ia.sin-recall",
         "ia.sin-click-to-do",
-        "ia.quitar-componente-recall",
         "ia.copilot",
         "ia.bloc-de-notas",
         "privacidad.voz",
@@ -42510,7 +42396,6 @@
           "reg-6531ccf65cf0042e",
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
-          "opt-a564e30697ca920f",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-dbcc0fea57730d3e",
@@ -42799,7 +42684,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -43174,7 +43058,6 @@
           "reg-6531ccf65cf0042e",
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -43475,7 +43358,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -43851,7 +43733,6 @@
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
           "reg-cab370b7ecf69f9b",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -44153,7 +44034,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -44529,7 +44409,6 @@
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
           "reg-cab370b7ecf69f9b",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -44992,7 +44871,6 @@
         "ia.sin-servicio-al-arrancar",
         "ia.sin-recall",
         "ia.sin-click-to-do",
-        "ia.quitar-componente-recall",
         "ia.copilot",
         "ia.bloc-de-notas",
         "privacidad.voz",
@@ -45204,7 +45082,6 @@
           "reg-6531ccf65cf0042e",
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
-          "opt-a564e30697ca920f",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
           "reg-dbcc0fea57730d3e",
@@ -45493,7 +45370,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -45868,7 +45744,6 @@
           "reg-6531ccf65cf0042e",
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -46169,7 +46044,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",
@@ -46846,7 +46720,6 @@
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
           "reg-cab370b7ecf69f9b",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27"
         ]
@@ -46855,7 +46728,6 @@
       "seleccion": [
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar"
@@ -48820,7 +48692,6 @@
           "reg-c16131829ef0a630",
           "reg-2a69c174a747bd9f",
           "reg-6531ccf65cf0042e",
-          "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
           "reg-47672954b2b6f174",
@@ -49035,7 +48906,6 @@
         "privacidad.voz",
         "ia.bloc-de-notas",
         "ia.copilot",
-        "ia.quitar-componente-recall",
         "ia.sin-click-to-do",
         "ia.sin-recall",
         "ia.sin-servicio-al-arrancar",

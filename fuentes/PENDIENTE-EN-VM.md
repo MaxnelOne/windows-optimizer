@@ -398,6 +398,16 @@ Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Medido por B2**
 hija en un Windows con PowerShell 2 (24H2); V-10 en un equipo con hibernación; V-11 con la Copilot que trae la imagen.
 Que lo marcado en `rompe` rompa eso y nada más.
 
+## Opciones reversibles que pueden borrar datos (búsqueda de R, T-017 parte 3)
+
+Regla de la 0.3: «reversible» quiere decir que vuelve el componente; lo que se pierde lo dice el texto, con riesgo medio cuando son
+datos de la persona (Notas rápidas, nuevo Outlook, Reloj, Power Automate). Recall salió de la 0.3: borra las capturas y el
+contrato obliga a que una característica opcional sea reversible. **Falta medir:**
+- `AllowClipboardHistory` = 0: ¿borra el historial del portapapeles, también lo fijado, o solo lo oculta?
+- `Start_TrackDocs` = 0: ¿borra la lista de recientes o solo la oculta?
+- `DisableSearchBoxSuggestions`: ¿borra las búsquedas recientes del Explorador o solo las oculta?
+- Carpetas de trabajo: al apagarla y volver a encenderla, ¿se conserva la asociación con el servidor?
+
 ## En conjunto
 
 - Todos los átomos que no chocan entre sí, en un solo plan: un solo pedido al final (`reiniciar`) y una sola reversión.
