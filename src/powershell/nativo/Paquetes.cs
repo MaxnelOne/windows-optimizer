@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 // Aplicaciones, características opcionales, capacidades y comandos (ADR 0021), detrás de una interfaz: los de Windows y los
 // de memoria. C# 5.
 //
@@ -33,6 +33,8 @@ namespace OptimizerRebuild
         int QuitarCapacidad(string nombre);
         // Papel: consulta, captura, aplicar o revertir. Valor: el inicial, para revertir; si no, null
         Salida Comando(string interprete, string codigo, string papel, string valor);
+        // Lo leído antes deja de valer: la próxima lectura vuelve a preguntarle a Windows
+        void Olvidar();
     }
 
     // ------------------------------------------------------------------ proceso hijo
@@ -96,20 +98,38 @@ namespace OptimizerRebuild
         }
         static string[] Renglones(Salida s) { return s.Texto.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries); }
 
-        // Por nombre exacto, nunca con comodines: se filtra con -ceq. Renglones: I (instalado), P (aprovisionado) <nombre completo>
+        // Cada lista se le pide a Windows una sola vez, entera, y vale hasta la próxima escritura o hasta Olvidar: un proceso hijo
+        // por paquete tardaba minutos en abrir la lista. Una que no se pudo leer también se guarda, con su error: sin administrador
+        // cada pedido tardaría lo mismo en fallar
+        class Lista { public int Codigo; public Dictionary<string, string> Datos = new Dictionary<string, string>(StringComparer.Ordinal); }
+        readonly Dictionary<string, Lista> listas = new Dictionary<string, Lista>(StringComparer.Ordinal);
+        public void Olvidar() { listas.Clear(); }
+        // Renglones "nombre|dato". Un nombre repetido se queda con el primero
+        Lista Traer(string clave, string codigo, string sid)
+        {
+            Lista l; if (listas.TryGetValue(clave, out l)) return l;
+            l = new Lista(); Salida s = Pedir(codigo, "", sid);
+            if (s.Agotado || s.Codigo != 0) { l.Codigo = s.Agotado ? 1460 : s.Codigo; listas[clave] = l; return l; }
+            foreach (string r in Renglones(s))
+            {
+                int i = r.IndexOf('|'); if (i <= 0) continue;
+                string n = r.Substring(0, i); if (!l.Datos.ContainsKey(n)) l.Datos[n] = r.Substring(i + 1).Trim();
+            }
+            listas[clave] = l; return l;
+        }
+        static int Escrito(int e, Dictionary<string, Lista> listas) { listas.Clear(); return e; }
+
+        // Por nombre exacto, nunca con comodines: se compara como clave ordinal
         public Paquete App(string nombre, string sid)
         {
             Paquete r = new Paquete();
             if (sid != null && sid.Length == 0) { r.Estado = -1; r.Codigo = 87; return r; }
-            string quien = sid == null ? "-AllUsers" : "-User $u";
-            Salida s = Pedir("if (@(Get-AppxPackage " + quien + " | Where-Object { $_.Name -ceq $n }).Count) { 'I' }; " +
-                "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n } | ForEach-Object { 'P ' + $_.PackageName }", nombre, sid);
-            if (s.Agotado || s.Codigo != 0) { r.Estado = -1; r.Codigo = s.Agotado ? 1460 : s.Codigo; return r; }
-            foreach (string l in Renglones(s))
-            {
-                if (l == "I") r.Instalado = true;
-                else if (l.StartsWith("P ", StringComparison.Ordinal)) { r.Aprovisionado = true; r.NombreCompleto = l.Substring(2).Trim(); }
-            }
+            Lista i = Traer("instaladas " + (sid ?? "*"), "Get-AppxPackage " + (sid == null ? "-AllUsers" : "-User $u") + " | ForEach-Object { $_.Name + '|' }", sid);
+            if (i.Codigo != 0) { r.Estado = -1; r.Codigo = i.Codigo; return r; }
+            Lista p = Traer("aprovisionadas", "Get-AppxProvisionedPackage -Online | ForEach-Object { $_.DisplayName + '|' + $_.PackageName }", null);
+            if (p.Codigo != 0) { r.Estado = -1; r.Codigo = p.Codigo; return r; }
+            string completo; r.Instalado = i.Datos.ContainsKey(nombre); r.Aprovisionado = p.Datos.TryGetValue(nombre, out completo);
+            if (r.Aprovisionado) r.NombreCompleto = completo;
             r.Estado = r.Instalado || r.Aprovisionado ? 1 : 0;
             return r;
         }
@@ -117,27 +137,26 @@ namespace OptimizerRebuild
         public int QuitarApp(string nombre, string sid)
         {
             if (string.IsNullOrEmpty(sid)) return 87; // ERROR_INVALID_PARAMETER
-            return Escribir("Get-AppxPackage -User $u | Where-Object { $_.Name -ceq $n } | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -User $u }", nombre, sid);
+            return Escrito(Escribir("Get-AppxPackage -User $u | Where-Object { $_.Name -ceq $n } | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -User $u }", nombre, sid), listas);
         }
         // Desde la cuenta de la persona (ADR 0021): el programa no lo ofrece si se elevó con otra
         public int RegistrarApp(string nombre, string sid)
         {
             if (string.IsNullOrEmpty(sid)) return 87;
-            return Escribir("$p = @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n }); if (-not $p.Count) { exit 2 }; " +
-                "Add-AppxPackage -Register -DisableDevelopmentMode -Path (Join-Path $p[0].InstallLocation 'AppxManifest.xml')", nombre, sid);
+            return Escrito(Escribir("$p = @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n }); if (-not $p.Count) { exit 2 }; " +
+                "Add-AppxPackage -Register -DisableDevelopmentMode -Path (Join-Path $p[0].InstallLocation 'AppxManifest.xml')", nombre, sid), listas);
         }
         public int Desaprovisionar(string nombre)
         {
-            return Escribir("Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n } | ForEach-Object { [void](Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName) }", nombre, null);
+            return Escrito(Escribir("Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $n } | ForEach-Object { [void](Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName) }", nombre, null), listas);
         }
 
-        static Opcional Leer(string codigo, string nombre, Dictionary<string, string> estados)
+        Opcional Leer(string clave, string codigo, string nombre, Dictionary<string, string> estados)
         {
-            Opcional r = new Opcional(); Salida s = Pedir(codigo, nombre, null);
-            if (s.Agotado || s.Codigo != 0) { r.Estado = -1; r.Codigo = s.Agotado ? 1460 : s.Codigo; return r; }
-            string[] l = Renglones(s);
-            if (l.Length == 0) return r;
-            string c; if (!estados.TryGetValue(l[0].Trim(), out c)) { r.Estado = -1; r.Codigo = 13; return r; } // ERROR_INVALID_DATA
+            Opcional r = new Opcional(); Lista l = Traer(clave, codigo, null);
+            if (l.Codigo != 0) { r.Estado = -1; r.Codigo = l.Codigo; return r; }
+            string x; if (!l.Datos.TryGetValue(nombre, out x)) return r;
+            string c; if (!estados.TryGetValue(x, out c)) { r.Estado = -1; r.Codigo = 13; return r; } // ERROR_INVALID_DATA
             r.Estado = 1; r.Como = c; return r;
         }
         static readonly Dictionary<string, string> EstadosOpcional = new Dictionary<string, string>(StringComparer.Ordinal) {
@@ -149,22 +168,23 @@ namespace OptimizerRebuild
         // Sin el nombre exacto no hay nada: DISM no devuelve otra
         public Opcional Caracteristica(string nombre)
         {
-            return Leer("Get-WindowsOptionalFeature -Online | Where-Object { $_.FeatureName -ceq $n } | ForEach-Object { [string]$_.State }", nombre, EstadosOpcional);
+            return Leer("caracteristicas", "Get-WindowsOptionalFeature -Online | ForEach-Object { $_.FeatureName + '|' + [string]$_.State }", nombre, EstadosOpcional);
         }
         // Sin -All (no se encienden otras), sin -Remove (los archivos quedan) y sin bajar nada (-LimitAccess)
         public int PonerCaracteristica(string nombre, bool habilitar)
         {
-            return Escribir(habilitar ? "[void](Enable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart -LimitAccess)" : "[void](Disable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart)", nombre, null);
+            return Escrito(Escribir(habilitar ? "[void](Enable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart -LimitAccess)" : "[void](Disable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart)", nombre, null), listas);
         }
         public Opcional Capacidad(string nombre)
         {
-            return Leer("Get-WindowsCapability -Online | Where-Object { $_.Name -ceq $n } | ForEach-Object { [string]$_.State }", nombre, EstadosCapacidad);
+            return Leer("capacidades", "Get-WindowsCapability -Online | ForEach-Object { $_.Name + '|' + [string]$_.State }", nombre, EstadosCapacidad);
         }
-        public int QuitarCapacidad(string nombre) { return Escribir("[void](Remove-WindowsCapability -Online -Name $n)", nombre, null); }
+        public int QuitarCapacidad(string nombre) { return Escrito(Escribir("[void](Remove-WindowsCapability -Online -Name $n)", nombre, null), listas); }
 
         public Salida Comando(string interprete, string codigo, string papel, string valor)
         {
             Dictionary<string, string> e = new Dictionary<string, string>(); if (valor != null) e["OPTIMIZER_VALOR_INICIAL"] = valor;
+            if (papel == "aplicar" || papel == "revertir") listas.Clear();
             return Hijo.Correr(codigo, e, Hijo.Segundos);
         }
     }
@@ -191,6 +211,7 @@ namespace OptimizerRebuild
             Comandado c; if (!comandos.TryGetValue(interprete, out c)) { c = new Comandado(); comandos[interprete] = c; }
             if (actual != null) c.Actual = actual; if (deja != null) c.Deja = deja;
         }
+        public void Olvidar() { }
         public void ArrancarPaquete(string nombre) { apps.Remove(nombre); opcionales.Remove(nombre); capacidades.Remove(nombre); comandos.Remove(nombre); fallas.Remove(M(nombre)); }
         // Todo lo que no es servicio ni tarea, ordenado
         IEnumerable<string> VolcadoPaquetes()

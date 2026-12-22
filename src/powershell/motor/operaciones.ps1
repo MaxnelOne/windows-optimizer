@@ -16,6 +16,7 @@ function Test-DependenciaCortada($Atomo, $Hechas) {
 # Fase 1: las entradas de todo el plan con su estado previo. No cambia nada
 function New-Entradas($Sistema, $Atomos) {
     $hechas = @{}; $n = 0; $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
+    Clear-LecturasPaquetes $Sistema.Equipo
     foreach ($a in $Atomos) {
         $n++
         $requiere = $a.efectos.requiere
@@ -23,7 +24,11 @@ function New-Entradas($Sistema, $Atomos) {
         $e = @{ secuencia = $n; id_atomo = $a.id; tipo = $a.tipo; accion = $a.accion; requiere = $requiere
             estrategia = $a.reversion.estrategia; momento_utc = (Get-Momento $Sistema); resultado = 'pendiente' }
         foreach ($k in 'valor', 'tipo_dato') { if ($a.ContainsKey($k)) { $e[$k] = $a[$k] } }
-        if ($a.reversion.estrategia -ceq 'codigo' -and $a.reversion.codigo) { $e.codigo_reversion = [OptimizerRebuild.Json]::Copiar($a.reversion.codigo) }
+        # Con código, la entrada lleva lo que hace falta para revertir sin el catálogo: el código y la detección (ADR 0021)
+        if ($a.reversion.estrategia -ceq 'codigo') {
+            $e.codigo_reversion = [OptimizerRebuild.Json]::Copiar($a.reversion.codigo); $e.deteccion = @{}
+            foreach ($k in 'consulta', 'captura') { if ($a.deteccion.$k) { $e.deteccion[$k] = [OptimizerRebuild.Json]::Copiar($a.deteccion.$k) } }
+        }
         if (-not $Sistema.Atomos) { $Sistema.Atomos = @{} }; $Sistema.Atomos[$a.id] = $a
         $hechas[$a.id] = $e
         if (-not (Test-Soportado $a)) { Set-Omitida $e 'NO_SOPORTADO_EN_MOTOR'; $e; continue }

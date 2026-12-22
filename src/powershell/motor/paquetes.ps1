@@ -9,8 +9,11 @@ function Get-SidApp($Objetivo) { if ($Objetivo.ambito -ceq 'imagen') { return $n
 # servicio (el esquema no lo define todavía para estos tipos)
 function Get-ObjetivoCuenta($Sistema, $Objetivo) {
     if ($Objetivo.ambito -cne 'usuario' -or -not $Sistema.UsuarioDestino) { return $Objetivo }
-    $o = $Objetivo.Clone(); $o.sid = $Sistema.UsuarioDestino.sid; $o
+    $o = [OptimizerRebuild.Json]::Copiar($Objetivo); $o.sid = $Sistema.UsuarioDestino.sid; $o
 }
+
+# Lo que se leyó de aplicaciones, características y capacidades deja de valer (el equipo guarda cada lista hasta que escribe)
+function Clear-LecturasPaquetes($Equipo) { if ($Equipo -is [OptimizerRebuild.IPaquetes]) { $Equipo.Olvidar() } }
 
 # Lo que se lee del equipo. @{ existia = $false } si no está, o $null si no se pudo leer. Un comando trae además
 # aplicado (de la consulta), que no se guarda: Get-PrevioPaquete lo saca
@@ -20,8 +23,8 @@ function Get-CapturaPaquete($Equipo, [string]$Tipo, $Objetivo, $Deseado) {
             $p = $Equipo.App($Objetivo.nombre, (Get-SidApp $Objetivo))
             if ($p.Estado -lt 0) { return $null }
             if (-not $p.Estado) { return @{ existia = $false } }
-            $c = @{ instalado = $p.Instalado; aprovisionado = $p.Aprovisionado }; if ($p.NombreCompleto) { $c.nombre_completo = $p.NombreCompleto }
-            return $c
+            # El nombre completo no se guarda: cambia con cada versión y se vuelve a buscar al escribir (pedido de A)
+            return @{ instalado = $p.Instalado; aprovisionado = $p.Aprovisionado }
         }
         'caracteristica_opcional' { $o = $Equipo.Caracteristica($Objetivo.nombre) }
         'capacidad' { $o = $Equipo.Capacidad($Objetivo.nombre) }
@@ -32,7 +35,8 @@ function Get-CapturaPaquete($Equipo, [string]$Tipo, $Objetivo, $Deseado) {
     if (-not $o.Estado) { return @{ existia = $false } }
     @{ estado = (Get-SinPendiente $o.Como) }
 }
-# Consulta: 0 aplicado, 1 no aplicado, otro no se sabe. Captura: un renglón, el valor inicial (ADR 0021)
+# Consulta: 0 aplicado, 1 no aplicado, otro no se sabe. Captura: un renglón, el valor inicial (ADR 0021). $Deseado: el átomo o
+# su entrada, que con estrategia codigo guarda una copia de la detección
 function Get-CapturaComando($Equipo, $Objetivo, $Deseado) {
     $d = $Deseado.deteccion; if (-not $d) { return @{ aplicado = $false } }
     $c = @{ aplicado = $false }
@@ -96,6 +100,9 @@ function Get-ErrorComando($Salida) {
 
 # Segunda fase, para una entrada pendiente: releer, comparar, escribir y confirmar. La misma forma que Invoke-Cambio
 function Invoke-CambioPaquete($Sistema, $Entrada, $Atomo) {
+    # Un comando reversible detecta con la copia de su entrada; uno irreversible no la tiene y usa el átomo de esta sesión
+    if ($Entrada.deteccion) { $Atomo = $Entrada }
+    Clear-LecturasPaquetes $Sistema.Equipo
     $o = Get-ObjetivoCuenta $Sistema $Entrada.objetivo_resuelto; $accion = $Entrada.accion; $tipo = $Entrada.tipo
     $actual = Get-CapturaPaquete $Sistema.Equipo $tipo $o $Atomo
     if ($null -eq $actual) { return @{ resultado = 'omitido'; error = @{ codigo = 'CAPTURA_IMPOSIBLE' } } }
@@ -112,10 +119,12 @@ function Invoke-CambioPaquete($Sistema, $Entrada, $Atomo) {
 
 # Un intento de revertir: la misma forma que Invoke-Reposicion. Solo para lo reversible: appx/desinstalar, las
 # características y los comandos con código
-function Invoke-ReposicionPaquete($Sistema, $Entrada, [bool]$Confirma, $Atomo) {
+# Todo sale de la entrada: revertir no necesita el catálogo (ADR 0007)
+function Invoke-ReposicionPaquete($Sistema, $Entrada, [bool]$Confirma) {
     $o = Get-ObjetivoCuenta $Sistema $Entrada.objetivo_resuelto; $previo = $Entrada.estado_previo; $tipo = $Entrada.tipo; $equipo = $Sistema.Equipo
-    if ($tipo -ceq 'comando') { return Invoke-ReposicionComando $equipo $Entrada $Confirma $Atomo }
-    $actual = Get-CapturaPaquete $equipo $tipo $o $Atomo
+    Clear-LecturasPaquetes $equipo
+    if ($tipo -ceq 'comando') { return Invoke-ReposicionComando $equipo $Entrada $Confirma }
+    $actual = Get-CapturaPaquete $equipo $tipo $o $Entrada
     if ($null -eq $actual) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
     # Una aplicación quitada y desaprovisionada ya no está en el equipo: no hay de dónde registrarla
     if ($tipo -ceq 'appx' -and ($actual.existia -eq $false -or -not $actual.aprovisionado)) {
@@ -130,29 +139,29 @@ function Invoke-ReposicionPaquete($Sistema, $Entrada, [bool]$Confirma, $Atomo) {
     if ($tipo -ceq 'appx') { $f = 'Add-AppxPackage'; $e = $equipo.RegistrarApp($o.nombre, (Get-SidApp $o)) }
     else { $f = 'Enable-WindowsOptionalFeature'; if ($previo.estado -cne 'habilitada') { $f = 'Disable-WindowsOptionalFeature' }; $e = $equipo.PonerCaracteristica($o.nombre, $previo.estado -ceq 'habilitada') }
     if ($e) { $x = New-ErrorEquipo $f $e; return @{ resultado = (Get-ResultadoError $x); error = $x } }
-    $despues = Get-CapturaPaquete $equipo $tipo $o $Atomo
+    $despues = Get-CapturaPaquete $equipo $tipo $o $Entrada
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
     if ($despues.existia -eq $false -or -not (Test-MismoPaquete $despues $previo)) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
     @{ resultado = 'revertido' }
 }
 # El código de reversión recibe el valor inicial en OPTIMIZER_VALOR_INICIAL. Si no está como lo dejó el comando ni como
 # estaba, alguien lo cambió: se repone solo si se confirma (ADR 0021)
-function Invoke-ReposicionComando($Equipo, $Entrada, [bool]$Confirma, $Atomo) {
+function Invoke-ReposicionComando($Equipo, $Entrada, [bool]$Confirma) {
     $o = $Entrada.objetivo_resuelto; $inicial = $Entrada.estado_previo.valor_inicial
-    $actual = Get-CapturaComando $Equipo $o $Atomo
+    $actual = Get-CapturaComando $Equipo $o $Entrada
     if ($null -eq $actual) { return @{ resultado = 'fallido'; error = @{ codigo = 'CAPTURA_IMPOSIBLE' } } }
     if ($actual.valor_inicial -ceq $inicial) { return @{ resultado = 'revertido' } }
     if (-not $Confirma -and -not $actual.aplicado) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_DESPUES' } } }
-    $r = $Atomo.reversion.codigo
+    $r = $Entrada.codigo_reversion
     $e = Get-ErrorComando ($Equipo.Comando($r.interprete, $r.codigo, 'revertir', $inicial)); if ($e) { return @{ resultado = 'fallido'; error = $e } }
-    $despues = Get-CapturaComando $Equipo $o $Atomo
+    $despues = Get-CapturaComando $Equipo $o $Entrada
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'CAPTURA_IMPOSIBLE' } } }
     if ($despues.valor_inicial -cne $inicial) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
     @{ resultado = 'revertido' }
 }
 
 # Deja en la copia en memoria lo que se leyó del equipo (simulación). Un comando se guarda por intérprete, como en los vectores
-function Set-PaqueteSembrado($Equipo, [string]$Tipo, $Objetivo, $Captura, $Atomo) {
+function Set-PaqueteSembrado($Equipo, [string]$Tipo, $Objetivo, $Captura) {
     $n = $Objetivo.nombre; if ($Tipo -ceq 'comando') { $n = $Objetivo.interprete }
     if (-not $Captura) { $Equipo.Fallar($n, 'ilegible'); return }
     if ($Captura.existia -eq $false) { return }

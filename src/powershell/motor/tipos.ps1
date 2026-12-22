@@ -44,8 +44,8 @@ $script:Tipos.servicio = @{
     Sembrar = { param($S, $O, $Captura) Set-EquipoSembrado $S.Equipo $O $Captura }
 }
 $script:Tipos.tarea_programada = $script:Tipos.servicio.Clone(); $script:Tipos.tarea_programada.Acciones = @('deshabilitar', 'habilitar')
-# Aplicaciones, características, capacidades y comandos (ADR 0021). El átomo, para la consulta y la captura de un comando, sale
-# de los que cargó esta sesión (provisional: pregunta a A)
+# Aplicaciones, características, capacidades y comandos (ADR 0021). Revertir sale solo de la entrada; aplicar un comando sin
+# copia de la detección en la entrada (irreversible) la toma del átomo de esta sesión
 foreach ($x in @(@('appx', @('desaprovisionar', 'desinstalar')), @('caracteristica_opcional', @('deshabilitar', 'habilitar')), @('capacidad', @('quitar')), @('comando', @('ejecutar')))) {
     $tipo = $x[0]
     $script:Tipos[$tipo] = @{
@@ -57,7 +57,7 @@ foreach ($x in @(@('appx', @('desaprovisionar', 'desinstalar')), @('caracteristi
         NoAplica = { param($Accion, $Deseado, $Actual) Get-NoAplicaPaquete $Accion $Deseado $Actual }
         Previo = { param($Captura) Get-PrevioPaquete $Captura }
         Cambiar = { param($S, $Entrada) Invoke-CambioPaquete $S $Entrada $S.Atomos[$Entrada.id_atomo] }
-        Reponer = { param($S, $Entrada, $Confirma) Invoke-ReposicionPaquete $S $Entrada $Confirma $S.Atomos[$Entrada.id_atomo] }
+        Reponer = { param($S, $Entrada, $Confirma) Invoke-ReposicionPaquete $S $Entrada $Confirma }
         Afuera = $null
         Largo = { 0 }
         Errores = { }

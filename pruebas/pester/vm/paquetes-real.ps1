@@ -1,0 +1,115 @@
+﻿# Aplicaciones, características y comandos de verdad (T-017, ADR 0021): aplicar, revertir y cortes a mitad de camino.
+# ESCRIBE EN WINDOWS: fuera de la VM el control termina el proceso. Sin red: lo reversible tiene que volver sin internet. Desde la
+# raíz del repo:
+#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\paquetes-real.ps1 -Incluir src\powershell,catalogo -TiempoLimite 3600
+# La persona que abrió el programa es la misma cuenta que lo corre: si no, las aplicaciones de la cuenta se ocultan (ADR 0021).
+param([string]$Solo = '')
+$ErrorActionPreference = 'Stop'
+Import-Module "$PSScriptRoot\..\..\laboratorio\vm\control.psm1" -Force
+Assert-Laboratorio
+Import-Module "$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
+$r = [ordered]@{ resultado = ''; powershell = "$($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"; casos = @(); plan = @(); ocultas = @(); entradas = @() }
+function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') { $r.casos += [ordered]@{ caso = $Nombre; bien = $Bien; nota = $Nota }; "$(if ($Bien) { 'bien' } else { 'MAL ' }) $Nombre $Nota" }
+$ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $tmp = "$env:TEMP\paquetes-real"; [void][IO.Directory]::CreateDirectory($tmp)
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$nuevos = 'appx', 'caracteristica_opcional', 'capacidad', 'comando'
+
+# Lo que dice Windows, sin el motor. Lo pendiente de reinicio cuenta como el estado al que va (H-19)
+function Get-Foto($Atomos) {
+    $prov = @(Get-AppxProvisionedPackage -Online | ForEach-Object { $_.DisplayName }); $mias = @(Get-AppxPackage -User $sid | ForEach-Object { $_.Name })
+    $opt = @{}; foreach ($x in Get-WindowsOptionalFeature -Online) { $opt[$x.FeatureName] = ([string]$x.State) -replace 'Pending$', '' -replace '^Enable$', 'Enabled' -replace '^Disable$', 'Disabled' }
+    $l = foreach ($a in $Atomos) {
+        $o = $a.objetivo
+        switch -CaseSensitive ($a.tipo) {
+            'appx' { "$($a.id) appx $($o.nombre) cuenta=$($mias -ccontains $o.nombre) imagen=$($prov -ccontains $o.nombre)" }
+            'caracteristica_opcional' { "$($a.id) opt $($o.nombre) $($opt[$o.nombre])" }
+            'comando' { "$($a.id) comando HibernateEnabled=$((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Power').HibernateEnabled)" }
+        }
+    }
+    [string]::Join("`n", @($l | Sort-Object))
+}
+function Get-Diferencia([string]$A, [string]$B) { @(Compare-Object $A.Split("`n") $B.Split("`n") | Select-Object -First 8 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject.Trim())" }) -join ' | ' }
+
+$catalogo = Open-Catalogo "$env:OPTLAB_REPO\catalogo"
+$s = New-Sistema $catalogo $sid; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+$todos = @($catalogo.Atomos | Where-Object { $nuevos -ccontains $_.tipo })
+"átomos de la 0.3 en el catálogo: $($todos.Count)"
+# Lo que se ofrece sin el interruptor y está por aplicar: los reversibles
+$plan = @($todos | Where-Object { -not $app.Motivos[$_.id] -and $app.Detecciones[$_.id] -ceq 'no_aplicado' -and $_.reversion.reversibilidad -ceq 'reversible' })
+if ($Solo) { $plan = @($plan | Where-Object { $_.tipo -ceq $Solo }) }
+# Los que chocan entre sí no van juntos: uno de cada objetivo
+$visto = @{}; $plan = @($plan | Where-Object { $k = "$($_.tipo) $($_.objetivo.nombre) $($_.objetivo.interprete)"; if ($visto[$k]) { $false } else { $visto[$k] = 1; $true } })
+$r.ocultas = @($todos | Where-Object { $plan -notcontains $_ } | ForEach-Object { "$($_.id) $($_.tipo)/$($_.accion) $($_.objetivo.nombre) $($app.Detecciones[$_.id]) $($app.Motivos[$_.id])" })
+$r.plan = @($plan | ForEach-Object { "$($_.id) $($_.tipo)/$($_.accion) $($_.objetivo.nombre)" })
+"en el plan: $($plan.Count)"; $r.plan | ForEach-Object { "  $_" }
+Add-Caso 'el plan tiene aplicaciones, características y el comando' ((@($plan | ForEach-Object { $_.tipo } | Sort-Object -Unique) -join ',') -ceq 'appx,caracteristica_opcional,comando') (@($plan | Group-Object tipo | ForEach-Object { "$($_.Name) $($_.Count)" }) -join ', ')
+$inicio = Get-Foto $plan; [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\foto-inicio.txt", $inicio)
+
+# 1. Ida y vuelta entera
+$reloj = [Diagnostics.Stopwatch]::StartNew()
+$res = Invoke-Aplicar $s $app.Sesion $plan; $tApl = [int]$reloj.Elapsed.TotalSeconds
+$doc = $res.respaldo.Doc; $r.entradas = @($doc.entradas | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.error.codigo) $(ConvertTo-Json -InputObject $_.estado_previo -Compress)" })
+$no = @($doc.entradas | Where-Object { $_.resultado -cne 'aplicado' })
+Add-Caso "aplica los $($plan.Count) en $tApl s" (-not $no.Count -and $doc.estado -ceq 'completo') (@($no | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.error.codigo) $($_.error.mensaje)" }) -join ' | ')
+$aplicado = Get-Foto $plan
+$s2 = New-Sistema $catalogo $sid; $app2 = New-App $catalogo $s2 (Open-Sesion $s2) @{}
+$sigue = @($plan | Where-Object { $app2.Detecciones[$_.id] -cne 'aplicado' })
+Add-Caso 'otra sesión los ve aplicados' (-not $sigue.Count) (@($sigue | ForEach-Object { "$($_.id) $($app2.Detecciones[$_.id])" }) -join ', ')
+Add-Caso 'el respaldo guarda la detección y el código del comando, y no el nombre completo' (@($doc.entradas | Where-Object { ($_.tipo -ceq 'comando' -and -not ($_.deteccion.captura -and $_.codigo_reversion)) -or $_.estado_previo.nombre_completo }).Count -eq 0)
+$reloj.Restart(); $rev = Invoke-Revertir $s2 $app2.Sesion @(@{ id = $doc.id }); $tRev = [int]$reloj.Elapsed.TotalSeconds
+$malr = @($rev.intentos | Where-Object { $_.intento.resultado -cne 'revertido' })
+Add-Caso "revierte los $($plan.Count) en $tRev s" (-not $rev.causa -and -not $malr.Count) "$($rev.causa) $(@($malr | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo) $($_.intento.error.mensaje)" }) -join ' | ')"
+$vuelta = Get-Foto $plan
+Add-Caso 'revertir deja todo como estaba' ($vuelta -ceq $inicio) (Get-Diferencia $inicio $vuelta)
+
+# 2. Revertir otra vez no hace nada, y revertir lo que alguien ya repuso cuenta como revertido
+$s3 = New-Sistema $catalogo $sid; $rev2 = Invoke-Revertir $s3 (Open-Sesion $s3) @(@{ id = $doc.id })
+Add-Caso 'revertir dos veces no encuentra nada' ($rev2.causa -ceq 'vacio') "$($rev2.causa)"
+
+# 3. El programa muere a mitad de la aplicación: al volver a abrir, revertir deja todo como estaba
+$ids = @($plan | ForEach-Object { $_.id })
+foreach ($en in 1, [int]($plan.Count / 2), ($plan.Count - 1)) {
+    $antes = Get-Foto $plan
+    [IO.File]::WriteAllText("$tmp\muere.ps1", @"
+Import-Module '$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1' -DisableNameChecking
+`$c = Open-Catalogo '$env:OPTLAB_REPO\catalogo'; `$s = New-Sistema `$c '$sid'
+`$atomos = @('$($ids -join "','")' | ForEach-Object { `$c.PorId[`$_] })
+Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$evento -ceq 'entrada' -and `$datos.posicion -eq $en) { [Diagnostics.Process]::GetCurrentProcess().Kill() } }
+"@)
+    $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\muere.ps1`"" -NoNewWindow -PassThru -Wait
+    $medio = Get-Foto $plan
+    $sx = New-Sistema $catalogo $sid; $sesion = Open-Sesion $sx
+    $ultimo = @($sesion.Respaldos | Sort-Object { $_.Doc.creado_utc } | Select-Object -Last 1)[0]
+    $hechas = @($ultimo.Doc.entradas | Where-Object { $_.resultado -ceq 'aplicado' }).Count
+    $rx = Invoke-Revertir $sx $sesion @(@{ id = $ultimo.Doc.id })
+    $ahora = Get-Foto $plan
+    Add-Caso "muere antes del cambio $($en): cambió $hechas y revertir deja todo como estaba" ($p.ExitCode -ne 0 -and $medio -cne $antes -and $ahora -ceq $antes -and @($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0) "estado $($ultimo.Doc.estado) $(Get-Diferencia $antes $ahora) $(@($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado } | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" }) -join ' | ')"
+}
+
+# 4. Muere a mitad de la reversión: la segunda vez termina lo que faltaba
+$ra = Invoke-Aplicar $s (Open-Sesion $s) $plan; $id = $ra.respaldo.Doc.id; $en = [int]($plan.Count / 2)
+[IO.File]::WriteAllText("$tmp\muere-rev.ps1", @"
+Import-Module '$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1' -DisableNameChecking
+`$c = Open-Catalogo '$env:OPTLAB_REPO\catalogo'; `$s = New-Sistema `$c '$sid'
+Invoke-Revertir `$s (Open-Sesion `$s) @(@{ id = '$id' }) `$false { param(`$evento, `$datos) if (`$evento -ceq 'entrada' -and `$datos.posicion -eq $en) { [Diagnostics.Process]::GetCurrentProcess().Kill() } }
+"@)
+$p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\muere-rev.ps1`"" -NoNewWindow -PassThru -Wait
+$sx = New-Sistema $catalogo $sid; $rx = Invoke-Revertir $sx (Open-Sesion $sx) @(@{ id = $id }); $ahora = Get-Foto $plan
+Add-Caso "muere a mitad de la reversión: la segunda termina ($(@($rx.intentos).Count) que faltaban)" ($p.ExitCode -ne 0 -and $ahora -ceq $inicio -and @($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0) (Get-Diferencia $inicio $ahora)
+
+# 5. Lo que ve la persona, con los textos de A
+$s4 = New-Sistema $catalogo $sid; $app4 = New-App $catalogo $s4 (Open-Sesion $s4) @{}
+$r5 = Invoke-Aplicar $s4 $app4.Sesion @($plan | Select-Object -First 3)
+"== Lo que ve la persona al aplicar"; foreach ($l in @(Get-Resultado $app4 $r5)) { "  $($l.t)" }
+$rv = Invoke-Revertir $s4 $app4.Sesion @(@{ id = $r5.respaldo.Doc.id })
+Add-Caso 'tres más, ida y vuelta, con lo que se ve' (@($rv.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0 -and (Get-Foto $plan) -ceq $inicio)
+
+# Los respaldos, todos válidos
+$raiz = "$env:ProgramData\OptimizerRebuild\respaldos"; $docs = @(Get-ChildItem $raiz -Directory)
+$validos = @($docs | Where-Object { (Read-Documento $catalogo.Esquemas ([IO.File]::ReadAllBytes("$($_.FullName)\respaldo.json"))).como -ceq 'entero' }).Count
+Add-Caso 'todos los respaldos son válidos' ($validos -eq $docs.Count) "$validos de $($docs.Count)"
+foreach ($d in $docs) { Copy-Item "$($d.FullName)\respaldo.json" "$env:OPTLAB_SALIDA\respaldo-$($d.Name).json" }
+
+$m = @($r.casos | Where-Object { -not $_.bien }).Count; $r.resultado = $(if ($m) { 'FALLA' } else { 'OK' })
+[IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject $r -Depth 4))
+"RESULTADO: $($r.resultado), $($r.casos.Count - $m)/$($r.casos.Count)"; if ($m) { exit 1 } else { exit 0 }
