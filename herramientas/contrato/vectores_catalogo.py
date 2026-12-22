@@ -308,7 +308,10 @@ def filtro(atomos):
             if r != 'MOTOR' and not edicion_sirve(a, e.get('familia')):
                 return 'EDICION'  # después del motor y antes del build (ADR 0006)
             return r or ('USUARIO_DESTINO' if otra_cuenta(a, e) else None) or ('IRREVERSIBLE' if irreversible(a) and not opciones else None)
-        return {'caso': nombre, 'entorno': e, 'opciones': opciones or {}, 'detecciones': {}, 'espera': {i: con_interruptor(a) for i, a in atomos.items()}}
+        motivos = {i: con_interruptor(a) for i, a in atomos.items()}
+        while any(motivos[i] is None and any(motivos[d] for d in a['relaciones']['depende_de']) for i, a in atomos.items()):
+            motivos = {i: 'DEPENDENCIA' if m is None and any(motivos[d] for d in atomos[i]['relaciones']['depende_de']) else m for i, m in motivos.items()}
+        return {'caso': nombre, 'entorno': e, 'opciones': opciones or {}, 'detecciones': {}, 'espera': motivos}
 
     def por_build(build, ubr):
         return lambda a: None if lo_permite(a['requisitos']['build'].get('rangos'), build, ubr) else 'BUILD'
@@ -329,8 +332,8 @@ def filtro(atomos):
 def plan(atomos):
     """De las características elegidas al plan, con la agrupación real (ADR 0011)."""
     doc = canonico.leer(AGRUPACION)[0]
-    if any(a['relaciones']['depende_de'] for a in atomos.values()):
-        raise SystemExit('hay dependencias: falta generar sus casos')
+    if any(atomos[d]['relaciones']['depende_de'] for a in atomos.values() for d in a['relaciones']['depende_de']):
+        raise SystemExit('hay dependencias encadenadas: falta generar sus casos')
     tema = {t['id']: (t['orden'], t['id']) for t in doc['temas']}
     en_orden = sorted(doc['caracteristicas'], key=lambda c: (tema[c['tema']], c['id']))
     todas = [c['id'] for c in en_orden]
@@ -341,13 +344,18 @@ def plan(atomos):
 
     def espera(elegidas, build, ubr, usuario=True):
         """Las características visibles, por tema e id; adentro, en su orden. Cada átomo, la primera vez."""
+        def visible(x):
+            return (not irreversible(atomos[x]) and lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr)
+                    and edicion_sirve(atomos[x], entorno['familia']) and (usuario or de_sistema(atomos[x])) and not otra_cuenta(atomos[x], entorno))
         orden = []
         for c in en_orden:
-            sirven = [x for x in c['atomos'] if not irreversible(atomos[x]) and lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr)
-                      and edicion_sirve(atomos[x], entorno['familia'])
-                      and (usuario or de_sistema(atomos[x])) and not otra_cuenta(atomos[x], entorno)]
+            sirven = [x for x in c['atomos'] if visible(x) and all(visible(d) for d in atomos[x]['relaciones']['depende_de'])]  # si no, DEPENDENCIA
             if c['id'] in elegidas and (c['aplicacion'] == 'los_compatibles' or sirven == c['atomos']):
-                orden += [x for x in sirven if x not in orden]
+                for x in sirven:
+                    if any(d not in orden for d in atomos[x]['relaciones']['depende_de']):
+                        raise SystemExit(f'{x}: depende de un átomo que no va antes en su opción: faltan los casos de arrastrados')
+                    if x not in orden:
+                        orden.append(x)
         pares = sorted({tuple(sorted((x, y))) for x in orden for y in atomos[x]['relaciones']['conflictos'] if y in orden})
         return {'conflictos': [list(p) for p in pares]} if pares else {'orden': orden, 'arrastrados': []}
 
