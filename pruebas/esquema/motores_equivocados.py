@@ -187,7 +187,7 @@ EQUIPO = [
     ('0019: no repone la marca de inicio diferido', "{'retrasado': False, **previo} if clase(o) == 'servicios' else previo", "{k: v for k, v in previo.items() if k != 'retrasado'}"),
     ('0019: toca un controlador', "x.get('clase', 'servicio') == ('plantilla' if o['por_usuario'] else 'servicio')", "x.get('clase', 'servicio') != ('servicio' if o['por_usuario'] else 'plantilla')"),
     ('0019: detecta mirando las instancias', "    x = reg.equipo['servicios'].get(m(o['nombre']))\n", "    x = reg.equipo['servicios'].get(m(o['nombre'])) if not o['por_usuario'] else next((dict(s, clase='plantilla') for n, s in reg.equipo['servicios'].items() if n.startswith(m(o['nombre']) + '_')), None)\n"),
-    ('0019: muestra lo que no existe', "sin_fuente(como_entrada(atomo), actual):\n        return 'no_aplicable'\n", "sin_fuente(como_entrada(atomo), actual):\n        return 'no_aplicado'\n"),
+    ('0019: muestra lo que no existe', "        return 'sin_copia_local' if atomo['tipo'] == 'appx' else 'no_aplicable'\n", "        return 'no_aplicado'\n"),
     ('0019: busca la tarea sin mirar la carpeta', "return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))", "return next((t for n, t in reg.equipo['tareas'].items() if n.endswith('\\\\' + m(o['nombre']))), None)"),
     ('0019: no relee después de escribir', "    if not (despues == AUSENTE and e['tipo'] == 'appx') and not cumple(e['accion'], e, despues):\n", "    if False:\n"),
     ('0019: toma el acceso denegado por aplicado', "    if x.get('falla') == 'acceso_denegado':\n        return 'ACCESO_DENEGADO'\n", ''),
