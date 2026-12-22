@@ -83,7 +83,7 @@ Hay tres casos, y la lista los separa:
 
 - **Aplicaciones de Microsoft que vuelven sin internet.** Se quitan de tu cuenta. Al revertir vuelven desde la copia que guarda Windows, pero **vacías**: lo que tenían guardado en el equipo se borra. Por ejemplo, las notas de Notas rápidas que no estén sincronizadas.
 - **Aplicaciones que vuelven solo desde la Tienda.** Windows no guarda copia, así que el programa no las puede devolver. Copilot suele ser una de ellas.
-- **Quitarlas para las cuentas nuevas.** Windows deja de instalarlas en las cuentas que se creen después. Borra la copia guardada, así que tampoco se puede deshacer.
+- **Quitarlas para las cuentas nuevas.** Windows deja de instalarlas en las cuentas que se creen después. Borra la copia guardada, así que no se puede deshacer. Si también quitás esa aplicación de tu cuenta, el programa ya no la puede devolver.
 
 Desactivar SMB Direct o Carpetas de trabajo se puede revertir, pero recién después de reiniciar: el programa te lo avisa.
 
