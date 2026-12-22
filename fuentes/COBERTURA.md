@@ -17,7 +17,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | Microsoft documenta el cambio exacto (RF-14) | 173 (62 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (32 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `26e33c21f63e8c13e277eb03b79ec0017c04a0217d4b82450043022a182e7698` |
+| SHA-256 de `catalogo/atomos/registro.json` | `8fe3d4ebc9aa6246267a7aec0e8757ffa0bbbaa9a86a71e24a426e90ab26cbab` |
 
 ## Por fuente (regla R14)
 
@@ -211,7 +211,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-45619c2b5f59eb14` | Bloquear la instalación de aplicaciones a distancia | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-2a69c174a747bd9f` | Bloquear la descarga de modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-88bf6bb65a71203b` | Desactivar el programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | bajo |
+| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | medio |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-8554cc3cfc1ad42d` | Bloquear los sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-589b0cfacb19dae7` | Desactivar la búsqueda de equipos por LLMNR | `HKLM\Software\Policies\Microsoft\Windows NT\DNSClient` → `EnableMulticast` | REG_DWORD `0` | 1 | cambio | medio |

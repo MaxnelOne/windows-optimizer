@@ -8412,11 +8412,12 @@
       ],
       "nombre": "FallbackOrder",
       "requiere": "reiniciar",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
       "textos": {
-        "advertencia": "Sirve si apagás Windows Update. Con Windows Update encendido conviene responder No: por ahí llegan más seguido.",
-        "descripcion": "Defender baja sus definiciones de virus del sitio de seguridad de Microsoft, en lugar de Windows Update. Vale para todas las cuentas del equipo.",
+        "advertencia": "Sirve si apagás Windows Update. Con Windows Update encendido respondé No.",
+        "descripcion": "Defender baja sus definiciones de virus solo del sitio de seguridad de Microsoft, sin pasar por Windows Update. Cubre las definiciones, no las versiones nuevas de Defender. Vale para todas las cuentas del equipo.",
+        "riesgo": "Microsoft recomienda esta fuente solo como último recurso. Con Windows Update encendido, Defender deja de recibir definiciones por ahí y queda menos protegido. Falta medir que las baje solo, según su horario.",
         "titulo": "Usar la descarga directa de Microsoft para Defender"
       },
       "tipo_dato": "REG_SZ",
