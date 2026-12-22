@@ -141,7 +141,7 @@ Describe 'Igual en 5.1 y en 7 (H7)' {
     }
     It 'punto 3: el texto y el tamaño de un respaldo no dependen de la versión' {
         $doc = Read-Json "$Repo\pruebas\esquema\validos\respaldo\ejemplo.json"; $b = $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($doc))
-        "$($b.Length) $([OptimizerRebuild.Texto]::Sha256($b))" | Should BeExactly '5541 5d69d866be4e87679fbdc4554ff76a7489d09c2b97bb29e04386b3efb51cf472'
+        "$($b.Length) $([OptimizerRebuild.Texto]::Sha256($b))" | Should BeExactly '5546 a24db61f685ab85a3efb807ab0cf0093c7c3f56789ee137e411beb3b5fb87d2c'
         $b.Length | Should Be ([IO.File]::ReadAllBytes("$Repo\pruebas\esquema\validos\respaldo\ejemplo.json")).Length
     }
     It 'el motor no usa lo que cambia entre versiones' {

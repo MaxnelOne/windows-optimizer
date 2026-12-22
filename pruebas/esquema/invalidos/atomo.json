@@ -2089,6 +2089,62 @@
           "path": "/procedencia/0"
         }
       ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "servicio-con-inicio-de-controlador",
+      "espera": [
+        "R-SVC-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/valor",
+          "value": "sistema"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "servicio-que-no-pide-reiniciar",
+      "espera": [
+        "R-SVC-REQUIERE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/requiere",
+          "value": "nada"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-plantilla-usuario.json",
+      "caso": "plantilla-que-pide-reiniciar",
+      "espera": [
+        "R-SVC-REQUIERE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/requiere",
+          "value": "reiniciar"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/servicio-deshabilitar.json",
+      "caso": "servicio-con-alcance-usuario",
+      "espera": [
+        "R-ALC-TIPO-SISTEMA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/alcance",
+          "value": "usuario"
+        }
+      ]
     }
   ],
   "clase": "atomo",

@@ -21,7 +21,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-ALC-ARCHIVO | esquema `atomo` | provisional | Rutas bajo el perfil del usuario (USERPROFILE, LOCALAPPDATA, APPDATA, TEMP): alcance usuario; cualquier otra: sistema. |
 | R-ALC-REG-HKCU | esquema `atomo` | congelado | Registro en HKCU: afecta al usuario destino, también bajo las ramas de directivas (H-02). |
 | R-ALC-REG-MAQUINA | esquema `atomo` | congelado | Registro en HKLM o en una ruta explícita de HKU: afecta al sistema. |
-| R-ALC-TIPO-SISTEMA | esquema `atomo` | provisional | Tipos que siempre tocan configuración de máquina. |
+| R-ALC-TIPO-SISTEMA | esquema `atomo` | congelado | Tipos que siempre tocan configuración de máquina. |
 | R-ALC-VALOR | esquema `atomo` | congelado | Solo dos alcances. |
 | R-APX-ACCION | esquema `atomo` | provisional | Acciones de appx. |
 | R-APX-AMBITO | esquema `atomo` | provisional | desaprovisionar actúa sobre la imagen; desinstalar sobre usuario o todos_usuarios. |
@@ -163,8 +163,8 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-PREVIO-HOSTS | esquema `respaldo` | provisional | Líneas previas del dominio. |
 | R-RSP-PREVIO-OPT | esquema `respaldo` | provisional | Estado DISM previo. |
 | R-RSP-PREVIO-REGISTRO | esquema `respaldo` | congelado | Estado previo de un valor o una clave de registro. |
-| R-RSP-PREVIO-SERVICIO | esquema `respaldo` | provisional | Inicio y ejecución previos; para eliminar, la clave del servicio. |
-| R-RSP-PREVIO-TAREA | esquema `respaldo` | provisional | Existencia, habilitación y XML para eliminar. |
+| R-RSP-PREVIO-SERVICIO | esquema `respaldo` | congelado | Inicio y ejecución previos. establecer_inicio lleva existia (siempre true), inicio y en_ejecucion; retrasado, solo si queda una marca de inicio diferido sin efecto. |
+| R-RSP-PREVIO-TAREA | esquema `respaldo` | congelado | deshabilitar y habilitar llevan existia (siempre true) y habilitada. |
 | R-RSP-REG-ACCION | esquema `respaldo` | congelado | Registro: acciones conocidas y estrategia que no es codigo. |
 | R-RSP-REG-NOMBRE | esquema `respaldo` | congelado | El objetivo resuelto lleva nombre en las acciones sobre valores y no lo lleva en las acciones sobre claves. |
 | R-RSP-REG-PREVIO | esquema `respaldo` | congelado | Cada acción captura lo suyo: las de valor, valor_existia; las de clave, no. arbol no va en las de valor ni en crear_clave. |
@@ -175,11 +175,12 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-SECUENCIA | semántica | congelado | Las entradas de un respaldo tienen secuencia 1, 2, 3... sin huecos. |
 | R-RSP-VALOR-CRUDO | esquema `respaldo` | congelado | Número de tipo de Windows y bytes en hexadecimal en minúscula. |
 | R-RSP-YA-ESTABA | semántica | congelado | En una entrada ya_estaba_aplicado, estado_previo es el estado que deja la acción. |
-| R-SVC-ACCION | esquema `atomo` | provisional | Acciones de servicio. |
-| R-SVC-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de servicio. |
-| R-SVC-VALOR | esquema `atomo` | provisional | establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor. |
-| R-TSK-ACCION | esquema `atomo` | provisional | Acciones de tarea programada. |
-| R-TSK-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo de tarea programada. |
+| R-SVC-ACCION | esquema `atomo` | congelado | Acciones de servicio. detener, iniciar y eliminar no se ofrecen (ADR 0019) y siguen provisionales. |
+| R-SVC-OBJETIVO | esquema `atomo` | congelado | Objetivo de un átomo de servicio. |
+| R-SVC-REQUIERE | semántica | congelado | establecer_inicio no detiene ni arranca nada: efectos.requiere es reiniciar o, en una plantilla por usuario, cerrar_sesion (ADR 0019). |
+| R-SVC-VALOR | esquema `atomo` | congelado | establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor. Los inicios de los controladores (arranque y sistema) no se ofrecen. |
+| R-TSK-ACCION | esquema `atomo` | congelado | Acciones de tarea programada. eliminar no se ofrece (ADR 0019) y sigue provisional. |
+| R-TSK-OBJETIVO | esquema `atomo` | congelado | Objetivo de un átomo de tarea programada. |
 | R-TXT-CLAVE | esquema `comun` | congelado | Los textos se guardan como claves de traducción, nunca como texto incrustado. |
 | R-VALOR-COHERENCIA | esquema `comun` | congelado | La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas no vacías; ninguna cadena lleva U+0000. Así cada valor tiene una sola codificación en bytes (ADR 0004). |
 | R-VALOR-PROHIBIDO | esquema `atomo` | congelado | La acción no lleva valor. |

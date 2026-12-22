@@ -1913,6 +1913,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-21ef687c5e221547": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-21ef687c5e221547",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SetDisableUXWUAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-223c6aeb937976d9": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -2316,6 +2376,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-288f6da39217a633": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-288f6da39217a633",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DoNotConnectToWindowsUpdateInternetLocations",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     },
     "reg-28a7f7bbf4c3e20f": {
       "accion": "establecer_valor",
@@ -3317,6 +3437,126 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-37280bc4fa321d1c": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-37280bc4fa321d1c",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWindowsUpdateAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-37d4c26805a836f4": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-37d4c26805a836f4",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoAutoUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-3aeaadff7652b61b": {
       "accion": "establecer_valor",
       "alcance": "usuario",
@@ -3963,6 +4203,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "reg-45f3c221e24a8406": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-45f3c221e24a8406",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUStatusServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
     "reg-461d671c04c48585": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -4229,6 +4529,66 @@
         "colmena": "HKLM",
         "nombre": "DisableGenerativeErase",
         "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "reg-496221d4e6ef1576": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-496221d4e6ef1576",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UseWUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
         "vista": "nativa"
       },
       "relaciones": {
@@ -4861,6 +5221,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 1
+    },
+    "reg-514fadd0fa12d380": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "reg-514fadd0fa12d380",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "FallbackOrder",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "MMPC"
     },
     "reg-5178d161085e2c96": {
       "accion": "establecer_valor",
@@ -9734,6 +10154,66 @@
       "tipo_dato": "REG_SZ",
       "valor": "0"
     },
+    "reg-a2a20d192f6f5b20": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-a2a20d192f6f5b20",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UpdateServiceUrlAlternate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
     "reg-a3720f5c1e8fb55c": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -10094,6 +10574,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-a741663b4ba77bc6": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-a741663b4ba77bc6",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ExcludeWUDriversInQualityUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
     "reg-a9c4ccdfec56a8d0": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -10269,6 +10809,66 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 0
+    },
+    "reg-ad3fe829067cef95": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-ad3fe829067cef95",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": " "
     },
     "reg-adbbb4c8ce7cddd6": {
       "accion": "establecer_valor",
@@ -13086,6 +13686,66 @@
       "tipo_dato": "REG_DWORD",
       "valor": 0
     },
+    "reg-dcc267cc83135182": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-dcc267cc83135182",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SearchOrderConfig",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
     "reg-dd58eba3ce10f029": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -15531,6 +16191,1218 @@
       "tipo": "registro",
       "tipo_dato": "REG_DWORD",
       "valor": 2
+    },
+    "reg-feea336961ab030a": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "reg-feea336961ab030a",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AutoDownload",
+        "ruta": "Software\\Policies\\Microsoft\\WindowsStore",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 2
+    },
+    "svc-0d67156b11b92f72": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-0d67156b11b92f72",
+      "objetivo": {
+        "nombre": "UsoSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-2953831ef56b0a27": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-2953831ef56b0a27",
+      "objetivo": {
+        "nombre": "WSAIFabricSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "manual"
+    },
+    "svc-38490bbbc4784a49": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "alto"
+      },
+      "id": "svc-38490bbbc4784a49",
+      "objetivo": {
+        "nombre": "wuauserv",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-57a3151d55535749": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-57a3151d55535749",
+      "objetivo": {
+        "nombre": "WSearch",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-b9ba1cb67d9fceb9": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-b9ba1cb67d9fceb9",
+      "objetivo": {
+        "nombre": "DiagTrack",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-c7983489600ebd1a": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-c7983489600ebd1a",
+      "objetivo": {
+        "nombre": "MapsBroker",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-fa86e70d890e5821": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "medio"
+      },
+      "id": "svc-fa86e70d890e5821",
+      "objetivo": {
+        "nombre": "PcaSvc",
+        "por_usuario": false
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "svc-fb7f0573b00a60b7": {
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "medio"
+      },
+      "id": "svc-fb7f0573b00a60b7",
+      "objetivo": {
+        "nombre": "OneSyncSvc",
+        "por_usuario": true
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "servicio",
+      "valor": "deshabilitado"
+    },
+    "tsk-1d252b1446cd0a3f": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-1d252b1446cd0a3f",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "nombre": "Consolidator"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-266523c7807b62a5": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-266523c7807b62a5",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "nombre": "UsbCeip"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-31ab8f1c2998409c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-31ab8f1c2998409c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-7642c60c4947bf0c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "alto"
+      },
+      "id": "tsk-7642c60c4947bf0c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-a9622f99b177df66": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-a9622f99b177df66",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Autochk\\",
+        "nombre": "Proxy"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-adfd70bf57a8e083": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-adfd70bf57a8e083",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "StartupAppTask"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-b02ce47d78efb6c7": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-b02ce47d78efb6c7",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+        "nombre": "DmClient"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-bb368c0cffafe6ce": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-bb368c0cffafe6ce",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser Exp"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-c3ab1ac1ed07bbc8": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-c3ab1ac1ed07bbc8",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Windows Error Reporting\\",
+        "nombre": "QueueReporting"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-c5546df4a3c6650d": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-c5546df4a3c6650d",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "PcaPatchDbTask"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-c5716090b8fb0b2c": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-c5716090b8fb0b2c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+        "nombre": "DmClientOnScenarioDownload"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-dcf30a3885827402": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-dcf30a3885827402",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\",
+        "nombre": "AnalyzeSystem"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-e45343d7f7b395c0": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-e45343d7f7b395c0",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "ProgramDataUpdater"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    "tsk-f20b94dd7c047d0d": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-f20b94dd7c047d0d",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+        "nombre": "Microsoft-Windows-DiskDiagnosticDataCollector"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
     }
   },
   "casos": [
@@ -15569,6 +17441,7 @@
         "reg-1dfe16aae3c86a30",
         "reg-2070d93bc4f731e0",
         "reg-2104225d2e3c8ebe",
+        "reg-21ef687c5e221547",
         "reg-223c6aeb937976d9",
         "reg-227104343ee67024",
         "reg-23cd5bc80a0c0065",
@@ -15576,6 +17449,7 @@
         "reg-270ec26e0244887c",
         "reg-272167f03d219251",
         "reg-273323ed2573af2a",
+        "reg-288f6da39217a633",
         "reg-28a7f7bbf4c3e20f",
         "reg-2a69c174a747bd9f",
         "reg-2c6a1d0adb473681",
@@ -15593,6 +17467,8 @@
         "reg-3614294336d84c35",
         "reg-364266f0b307760d",
         "reg-36b122979379f2b4",
+        "reg-37280bc4fa321d1c",
+        "reg-37d4c26805a836f4",
         "reg-3aeaadff7652b61b",
         "reg-3b90dca58b3c5d6f",
         "reg-3d40cc8d4f8f554e",
@@ -15604,11 +17480,13 @@
         "reg-449a738275c3a6a9",
         "reg-45619c2b5f59eb14",
         "reg-45d2d1b322dc6023",
+        "reg-45f3c221e24a8406",
         "reg-461d671c04c48585",
         "reg-467889c7c048b641",
         "reg-46c475ffa1901003",
         "reg-475f1874f8e875e4",
         "reg-47672954b2b6f174",
+        "reg-496221d4e6ef1576",
         "reg-49730132f473db26",
         "reg-4a0abfa70bfde74e",
         "reg-4c5e1c835e344623",
@@ -15619,6 +17497,7 @@
         "reg-4ea60cdaabb79f34",
         "reg-4ef170d5a87eb506",
         "reg-4ef52e42633d73d7",
+        "reg-514fadd0fa12d380",
         "reg-5178d161085e2c96",
         "reg-523c0a3ad1e610e9",
         "reg-529f85c03bff6292",
@@ -15702,15 +17581,18 @@
         "reg-9f0649ad21b19c42",
         "reg-9fef2e12c7664d2c",
         "reg-a0539871c23b629d",
+        "reg-a2a20d192f6f5b20",
         "reg-a3720f5c1e8fb55c",
         "reg-a3d5f68efd6fd78d",
         "reg-a588b26b125c5196",
         "reg-a5d43ce1f457b160",
         "reg-a60ad3dffc2c0a3e",
         "reg-a67cf2b0d587b621",
+        "reg-a741663b4ba77bc6",
         "reg-a9c4ccdfec56a8d0",
         "reg-aa58ea9d7b739878",
         "reg-acbac06574e0ebd5",
+        "reg-ad3fe829067cef95",
         "reg-adbbb4c8ce7cddd6",
         "reg-ae687143c0090ae4",
         "reg-b1777aade38b8879",
@@ -15758,6 +17640,7 @@
         "reg-dbc63bb141765ae0",
         "reg-dbcc0fea57730d3e",
         "reg-dcab27f06403901f",
+        "reg-dcc267cc83135182",
         "reg-dd58eba3ce10f029",
         "reg-deb96f1bedb3ff65",
         "reg-df6d25f7707a5d81",
@@ -15798,9 +17681,121 @@
         "reg-fd01e48487036fac",
         "reg-fd26b227c143059e",
         "reg-fdffca957f2a8d55",
-        "reg-fe95fd582fc9a96d"
+        "reg-fe95fd582fc9a96d",
+        "reg-feea336961ab030a",
+        "svc-0d67156b11b92f72",
+        "svc-2953831ef56b0a27",
+        "svc-38490bbbc4784a49",
+        "svc-57a3151d55535749",
+        "svc-b9ba1cb67d9fceb9",
+        "svc-c7983489600ebd1a",
+        "svc-fa86e70d890e5821",
+        "svc-fb7f0573b00a60b7",
+        "tsk-1d252b1446cd0a3f",
+        "tsk-266523c7807b62a5",
+        "tsk-31ab8f1c2998409c",
+        "tsk-7642c60c4947bf0c",
+        "tsk-a9622f99b177df66",
+        "tsk-adfd70bf57a8e083",
+        "tsk-b02ce47d78efb6c7",
+        "tsk-bb368c0cffafe6ce",
+        "tsk-c3ab1ac1ed07bbc8",
+        "tsk-c5546df4a3c6650d",
+        "tsk-c5716090b8fb0b2c",
+        "tsk-dcf30a3885827402",
+        "tsk-e45343d7f7b395c0",
+        "tsk-f20b94dd7c047d0d"
       ],
       "caso": "todo-el-catalogo-sobre-otros-valores",
+      "equipo": {
+        "servicios": {
+          "DiagTrack": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "MapsBroker": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "OneSyncSvc": {
+            "clase": "plantilla",
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "PcaSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "UsoSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "WSAIFabricSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "WSearch": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "wuauserv": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\StartupAppTask": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Autochk\\Proxy": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+            "habilitada": true
+          }
+        }
+      },
       "espera": {
         "entradas": [
           {
@@ -16249,141 +18244,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "00000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 0,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
-              "valor_existia": true
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
-              "clave_existia": true,
-              "crudo": {
-                "datos": "01000000",
-                "tipo": 4
-              },
-              "tipo_dato": "REG_DWORD",
-              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -16431,11 +18296,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
+                "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 0,
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -16509,11 +18374,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
+                "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 0,
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -16522,11 +18387,11 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
+                "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 0,
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -16535,11 +18400,37 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
-                "datos": "00000000",
+                "datos": "01000000",
                 "tipo": 4
               },
               "tipo_dato": "REG_DWORD",
-              "valor": 0,
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -16592,6 +18483,32 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -16756,6 +18673,162 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "200031000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": " 1",
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -16878,6 +18951,19 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "4d004d005000430031000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": "MMPC1",
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -17965,6 +20051,19 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "200031000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": " 1",
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "00000000",
                 "tipo": 4
               },
@@ -18056,6 +20155,19 @@
             "estado_previo": {
               "clave_existia": true,
               "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
                 "datos": "01000000",
                 "tipo": 4
               },
@@ -18074,6 +20186,19 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 1,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "200031000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": " 1",
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -18672,6 +20797,19 @@
               },
               "tipo_dato": "REG_DWORD",
               "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
               "valor_existia": true
             },
             "resultado": "aplicado"
@@ -19219,12 +21357,378 @@
               "tipo_dato": "REG_DWORD",
               "valor": 0,
               "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
             },
             "resultado": "aplicado"
           }
         ],
+        "equipo_aplicado": {
+          "servicios": {
+            "DiagTrack": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "MapsBroker": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "OneSyncSvc": {
+              "clase": "plantilla",
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "PcaSvc": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "UsoSvc": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "WSAIFabricSvc": {
+              "en_ejecucion": false,
+              "inicio": "manual",
+              "retrasado": false
+            },
+            "WSearch": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "wuauserv": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\StartupAppTask": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Autochk\\Proxy": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+              "habilitada": false
+            }
+          }
+        },
         "estado": "completo",
         "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
           {
             "resultado": "revertido"
           },
@@ -20333,6 +22837,10 @@
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "FallbackOrder": {
+              "tipo_dato": "REG_SZ",
+              "valor": "MMPC"
+            },
             "UpdateOnStartUp": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
@@ -20358,6 +22866,12 @@
             "DisableWebPnPDownload": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\WindowsStore": {
+            "AutoDownload": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppCompat": {
@@ -20442,6 +22956,12 @@
             "PreventDeviceMetadataFromNetwork": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\DriverSearching": {
+            "SearchOrderConfig": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\Explorer": {
@@ -20724,6 +23244,46 @@
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
             "DisableClickToDo": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate": {
+            "DisableWindowsUpdateAccess": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DoNotConnectToWindowsUpdateInternetLocations": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "ExcludeWUDriversInQualityUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "SetDisableUXWUAccess": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "UpdateServiceUrlAlternate": {
+              "tipo_dato": "REG_SZ",
+              "valor": " "
+            },
+            "WUServer": {
+              "tipo_dato": "REG_SZ",
+              "valor": " "
+            },
+            "WUStatusServer": {
+              "tipo_dato": "REG_SZ",
+              "valor": " "
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+            "NoAutoUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "UseWUServer": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
             }
@@ -21631,6 +24191,10 @@
           }
         },
         "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+          "FallbackOrder": {
+            "tipo_dato": "REG_SZ",
+            "valor": "MMPC1"
+          },
           "UpdateOnStartUp": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
@@ -21654,6 +24218,12 @@
             "valor": 0
           },
           "DisableWebPnPDownload": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        },
+        "HKLM\\Software\\Policies\\Microsoft\\WindowsStore": {
+          "AutoDownload": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
           }
@@ -21740,6 +24310,12 @@
           "PreventDeviceMetadataFromNetwork": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
+          }
+        },
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\DriverSearching": {
+          "SearchOrderConfig": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
           }
         },
         "HKLM\\Software\\Policies\\Microsoft\\Windows\\Explorer": {
@@ -22022,6 +24598,46 @@
         },
         "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
           "DisableClickToDo": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        },
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate": {
+          "DisableWindowsUpdateAccess": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "DoNotConnectToWindowsUpdateInternetLocations": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "ExcludeWUDriversInQualityUpdate": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "SetDisableUXWUAccess": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "UpdateServiceUrlAlternate": {
+            "tipo_dato": "REG_SZ",
+            "valor": " 1"
+          },
+          "WUServer": {
+            "tipo_dato": "REG_SZ",
+            "valor": " 1"
+          },
+          "WUStatusServer": {
+            "tipo_dato": "REG_SZ",
+            "valor": " 1"
+          }
+        },
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+          "NoAutoUpdate": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          "UseWUServer": {
             "tipo_dato": "REG_DWORD",
             "valor": 0
           }
@@ -22646,6 +25262,7 @@
         "reg-1dfe16aae3c86a30",
         "reg-2070d93bc4f731e0",
         "reg-2104225d2e3c8ebe",
+        "reg-21ef687c5e221547",
         "reg-223c6aeb937976d9",
         "reg-227104343ee67024",
         "reg-23cd5bc80a0c0065",
@@ -22653,6 +25270,7 @@
         "reg-270ec26e0244887c",
         "reg-272167f03d219251",
         "reg-273323ed2573af2a",
+        "reg-288f6da39217a633",
         "reg-28a7f7bbf4c3e20f",
         "reg-2a69c174a747bd9f",
         "reg-2c6a1d0adb473681",
@@ -22670,6 +25288,8 @@
         "reg-3614294336d84c35",
         "reg-364266f0b307760d",
         "reg-36b122979379f2b4",
+        "reg-37280bc4fa321d1c",
+        "reg-37d4c26805a836f4",
         "reg-3aeaadff7652b61b",
         "reg-3b90dca58b3c5d6f",
         "reg-3d40cc8d4f8f554e",
@@ -22681,11 +25301,13 @@
         "reg-449a738275c3a6a9",
         "reg-45619c2b5f59eb14",
         "reg-45d2d1b322dc6023",
+        "reg-45f3c221e24a8406",
         "reg-461d671c04c48585",
         "reg-467889c7c048b641",
         "reg-46c475ffa1901003",
         "reg-475f1874f8e875e4",
         "reg-47672954b2b6f174",
+        "reg-496221d4e6ef1576",
         "reg-49730132f473db26",
         "reg-4a0abfa70bfde74e",
         "reg-4c5e1c835e344623",
@@ -22696,6 +25318,7 @@
         "reg-4ea60cdaabb79f34",
         "reg-4ef170d5a87eb506",
         "reg-4ef52e42633d73d7",
+        "reg-514fadd0fa12d380",
         "reg-5178d161085e2c96",
         "reg-523c0a3ad1e610e9",
         "reg-529f85c03bff6292",
@@ -22779,15 +25402,18 @@
         "reg-9f0649ad21b19c42",
         "reg-9fef2e12c7664d2c",
         "reg-a0539871c23b629d",
+        "reg-a2a20d192f6f5b20",
         "reg-a3720f5c1e8fb55c",
         "reg-a3d5f68efd6fd78d",
         "reg-a588b26b125c5196",
         "reg-a5d43ce1f457b160",
         "reg-a60ad3dffc2c0a3e",
         "reg-a67cf2b0d587b621",
+        "reg-a741663b4ba77bc6",
         "reg-a9c4ccdfec56a8d0",
         "reg-aa58ea9d7b739878",
         "reg-acbac06574e0ebd5",
+        "reg-ad3fe829067cef95",
         "reg-adbbb4c8ce7cddd6",
         "reg-ae687143c0090ae4",
         "reg-b1777aade38b8879",
@@ -22835,6 +25461,7 @@
         "reg-dbc63bb141765ae0",
         "reg-dbcc0fea57730d3e",
         "reg-dcab27f06403901f",
+        "reg-dcc267cc83135182",
         "reg-dd58eba3ce10f029",
         "reg-deb96f1bedb3ff65",
         "reg-df6d25f7707a5d81",
@@ -22875,9 +25502,121 @@
         "reg-fd01e48487036fac",
         "reg-fd26b227c143059e",
         "reg-fdffca957f2a8d55",
-        "reg-fe95fd582fc9a96d"
+        "reg-fe95fd582fc9a96d",
+        "reg-feea336961ab030a",
+        "svc-0d67156b11b92f72",
+        "svc-2953831ef56b0a27",
+        "svc-38490bbbc4784a49",
+        "svc-57a3151d55535749",
+        "svc-b9ba1cb67d9fceb9",
+        "svc-c7983489600ebd1a",
+        "svc-fa86e70d890e5821",
+        "svc-fb7f0573b00a60b7",
+        "tsk-1d252b1446cd0a3f",
+        "tsk-266523c7807b62a5",
+        "tsk-31ab8f1c2998409c",
+        "tsk-7642c60c4947bf0c",
+        "tsk-a9622f99b177df66",
+        "tsk-adfd70bf57a8e083",
+        "tsk-b02ce47d78efb6c7",
+        "tsk-bb368c0cffafe6ce",
+        "tsk-c3ab1ac1ed07bbc8",
+        "tsk-c5546df4a3c6650d",
+        "tsk-c5716090b8fb0b2c",
+        "tsk-dcf30a3885827402",
+        "tsk-e45343d7f7b395c0",
+        "tsk-f20b94dd7c047d0d"
       ],
       "caso": "todo-el-catalogo-sobre-un-perfil-vacio",
+      "equipo": {
+        "servicios": {
+          "DiagTrack": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "MapsBroker": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "OneSyncSvc": {
+            "clase": "plantilla",
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "PcaSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "UsoSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "WSAIFabricSvc": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "WSearch": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          },
+          "wuauserv": {
+            "en_ejecucion": false,
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Application Experience\\StartupAppTask": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Autochk\\Proxy": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting": {
+            "habilitada": true
+          },
+          "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+            "habilitada": true
+          }
+        }
+      },
       "espera": {
         "entradas": [
           {
@@ -24983,10 +27722,459 @@
               "valor_existia": false
             },
             "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "resultado": "aplicado"
           }
         ],
+        "equipo_aplicado": {
+          "servicios": {
+            "DiagTrack": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "MapsBroker": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "OneSyncSvc": {
+              "clase": "plantilla",
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "PcaSvc": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "UsoSvc": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "WSAIFabricSvc": {
+              "en_ejecucion": false,
+              "inicio": "manual",
+              "retrasado": false
+            },
+            "WSearch": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            },
+            "wuauserv": {
+              "en_ejecucion": false,
+              "inicio": "deshabilitado",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Application Experience\\StartupAppTask": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Autochk\\Proxy": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting": {
+              "habilitada": false
+            },
+            "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start": {
+              "habilitada": false
+            }
+          }
+        },
         "estado": "completo",
         "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
           {
             "resultado": "revertido"
           },
@@ -26095,6 +29283,10 @@
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates": {
+            "FallbackOrder": {
+              "tipo_dato": "REG_SZ",
+              "valor": "MMPC"
+            },
             "UpdateOnStartUp": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
@@ -26120,6 +29312,12 @@
             "DisableWebPnPDownload": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\WindowsStore": {
+            "AutoDownload": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppCompat": {
@@ -26204,6 +29402,12 @@
             "PreventDeviceMetadataFromNetwork": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\DriverSearching": {
+            "SearchOrderConfig": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
             }
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\Explorer": {
@@ -26486,6 +29690,46 @@
           },
           "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
             "DisableClickToDo": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate": {
+            "DisableWindowsUpdateAccess": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "DoNotConnectToWindowsUpdateInternetLocations": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "ExcludeWUDriversInQualityUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "SetDisableUXWUAccess": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "UpdateServiceUrlAlternate": {
+              "tipo_dato": "REG_SZ",
+              "valor": " "
+            },
+            "WUServer": {
+              "tipo_dato": "REG_SZ",
+              "valor": " "
+            },
+            "WUStatusServer": {
+              "tipo_dato": "REG_SZ",
+              "valor": " "
+            }
+          },
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU": {
+            "NoAutoUpdate": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            "UseWUServer": {
               "tipo_dato": "REG_DWORD",
               "valor": 1
             }

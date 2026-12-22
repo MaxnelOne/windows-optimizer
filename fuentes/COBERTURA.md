@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 265 |
-| Sobre valores de registro distintos | 264 |
-| En HKCU / HKLM | 115 / 150 |
-| Respaldados por 2 o más proyectos | 211 |
-| Respaldados por 1 proyecto y Microsoft | 54 |
-| Respaldados solo por Microsoft | 0 |
-| Microsoft documenta el cambio exacto (RF-14) | 161 (60 %) |
+| Átomos | 277 |
+| Sobre valores de registro distintos | 276 |
+| En HKCU / HKLM | 115 / 162 |
+| Respaldados por 2 o más proyectos | 213 |
+| Respaldados por 1 proyecto y Microsoft | 55 |
+| Respaldados solo por Microsoft | 9 |
+| Microsoft documenta el cambio exacto (RF-14) | 173 (62 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
-| Sin documentación de Microsoft | 90 (33 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `6bf0f6a1a86cad1df943744c05e5a4da449abda0eb9b2e57d0100009b84f4d2d` |
+| Sin documentación de Microsoft | 90 (32 %) |
+| SHA-256 de `catalogo/atomos/registro.json` | `8fe3d4ebc9aa6246267a7aec0e8757ffa0bbbaa9a86a71e24a426e90ab26cbab` |
 
 ## Por fuente (regla R14)
 
@@ -26,15 +26,15 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
 | atlas | 416 | 128 | 128 |
-| bloatynosy | 176 | 91 | 92 |
-| debloat-windows-10 | 162 | 18 | 18 |
-| optimizer | 312 | 101 | 101 |
-| privacy-sexy | 590 | 96 | 96 |
+| bloatynosy | 176 | 92 | 93 |
+| debloat-windows-10 | 162 | 19 | 19 |
+| optimizer | 312 | 103 | 103 |
+| privacy-sexy | 590 | 98 | 98 |
 | revi-playbook | 552 | 112 | 112 |
 | sophia | 111 | 42 | 42 |
 | thisiswin11 | 61 | 36 | 36 |
 | tiny11builder | 55 | 21 | 21 |
-| win11debloat | 248 | 96 | 97 |
+| win11debloat | 248 | 97 | 98 |
 | windows10debloater | 35 | 10 | 10 |
 | winutil | 117 | 56 | 57 |
 | xd-antispy | 50 | 31 | 31 |
@@ -211,6 +211,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-45619c2b5f59eb14` | Bloquear la instalación de aplicaciones a distancia | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-2a69c174a747bd9f` | Bloquear la descarga de modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-88bf6bb65a71203b` | Desactivar el programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
+| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | medio |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-8554cc3cfc1ad42d` | Bloquear los sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-589b0cfacb19dae7` | Desactivar la búsqueda de equipos por LLMNR | `HKLM\Software\Policies\Microsoft\Windows NT\DNSClient` → `EnableMulticast` | REG_DWORD `0` | 1 | cambio | medio |
@@ -233,6 +234,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-8c16698dd82c23ec` | Limitar los volcados de memoria | `HKLM\Software\Policies\Microsoft\Windows\DataCollection` → `LimitDumpCollection` | REG_DWORD `1` | 2 | cambio | bajo |
 | `reg-8b45bb38bdf766e2` | Desactivar el intercambio de actualizaciones entre equipos | `HKLM\Software\Policies\Microsoft\Windows\DeliveryOptimization` → `DODownloadMode` | REG_DWORD `0` | 6 | cambio | medio |
 | `reg-98f1a3a426c0078d` | Bloquear la descarga de aplicaciones de los fabricantes | `HKLM\Software\Policies\Microsoft\Windows\Device Metadata` → `PreventDeviceMetadataFromNetwork` | REG_DWORD `1` | 3 | cambio | medio |
+| `reg-dcc267cc83135182` | Bloquear la búsqueda de controladores en Windows Update | `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `SearchOrderConfig` | REG_DWORD `0` | 0 | cambio | alto |
 | `reg-c37bf0b45e93b2e4` | Ocultar los archivos recientes de la nube en el Explorador | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `DisableGraphRecentItems` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-726eef72872d247f` | Ocultar la lista de aplicaciones nuevas del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecentlyAddedApps` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-461d671c04c48585` | Quitar los sitios web recomendados del menú Inicio | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `HideRecommendedPersonalizedSites` | REG_DWORD `1` | 2 | cambio | bajo |
@@ -295,6 +297,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-43820ae7fe04bca8` | Bloquear las búsquedas de otros equipos en este | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-e94692350529ed48` | Desactivar Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
 | `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-37280bc4fa321d1c` | Bloquear todas las funciones de Windows Update | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DisableWindowsUpdateAccess` | REG_DWORD `1` | 0 | cambio | alto |
+| `reg-288f6da39217a633` | Bloquear los servidores de Windows Update en internet | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DoNotConnectToWindowsUpdateInternetLocations` | REG_DWORD `1` | 0 | cambio | alto |
+| `reg-a741663b4ba77bc6` | Bloquear los controladores en las actualizaciones | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `ExcludeWUDriversInQualityUpdate` | REG_DWORD `1` | 4 | cambio | alto |
+| `reg-21ef687c5e221547` | Bloquear la búsqueda manual de actualizaciones | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `SetDisableUXWUAccess` | REG_DWORD `1` | 0 | cambio | alto |
+| `reg-a2a20d192f6f5b20` | Usar una dirección alternativa vacía para descargar | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `UpdateServiceUrlAlternate` | REG_SZ ` ` | 0 | cambio | alto |
+| `reg-ad3fe829067cef95` | Usar una dirección vacía para buscar actualizaciones | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `WUServer` | REG_SZ ` ` | 0 | cambio | alto |
+| `reg-45f3c221e24a8406` | Usar una dirección vacía para informar el estado | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `WUStatusServer` | REG_SZ ` ` | 0 | cambio | alto |
+| `reg-37d4c26805a836f4` | Desactivar las actualizaciones automáticas | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | REG_DWORD `1` | 1 | cambio | alto |
+| `reg-496221d4e6ef1576` | Usar el servidor propio en lugar del de Microsoft | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `UseWUServer` | REG_DWORD `1` | 0 | cambio | alto |
+| `reg-feea336961ab030a` | Desactivar la actualización automática de la Tienda | `HKLM\Software\Policies\Microsoft\WindowsStore` → `AutoDownload` | REG_DWORD `2` | 2 | cambio | alto |
 | `reg-6531ccf65cf0042e` | Quitar la IA del Bloc de notas | `HKLM\Software\Policies\WindowsNotepad` → `DisableAIFeatures` | REG_DWORD `1` | 5 | cambio | bajo |
 | `reg-0d0f1c76095f5230` | Guardar solo un archivo chico cuando Windows se cae | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `CrashDumpEnabled` | REG_DWORD `3` | 2 | cambio | medio |
 | `reg-f35bbf4d7a7bd9ac` | Ocultar la carita de la pantalla de error | `HKLM\SYSTEM\CurrentControlSet\Control\CrashControl` → `DisableEmoticon` | REG_DWORD `1` | 2 | sin respaldo | bajo |
@@ -319,16 +331,16 @@ catálogo o en esta sección.
 | Una sola fuente, sin el cambio exacto en Microsoft | 624 |
 | Toca una protección de Windows y no consta que la mejore (P-31) | 148 |
 | Windows 11 lo ignora | 67 |
-| Repetido | 45 |
-| Sin efecto propio | 38 |
+| Repetido | 50 |
+| Sin efecto propio | 39 |
 | Las fuentes se contradicen | 37 |
-| Debilita la seguridad (P-31) | 21 |
+| Debilita la seguridad (P-31) | 19 |
 | Otra edición de Windows | 17 |
-| Duda sobre la seguridad (P-31) | 13 |
 | No se sabe qué hace | 8 |
 | Solo con cuenta de trabajo o equipo administrado | 7 |
+| No se puede expresar como una opción | 6 |
 | Es de otro programa, no de Windows | 6 |
-| No se puede expresar como una opción | 5 |
+| Duda sobre la seguridad (P-31) | 4 |
 | Se decide en otra tanda | 2 |
 | Windows no deja escribirla | 1 |
 
@@ -654,18 +666,18 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start` → `HideRecommendedSection` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Stickers` → `EnableStickers` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\System` → `AllowExperimentation` | `REG_DWORD 0` (2) | Sin efecto propio: Es la copia interna de las directivas de administración, no el ajuste. |
-| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Update` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (2) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Update` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (2) | Repetido: Hace lo mismo que las dos directivas de controladores del grupo «Desactivar Windows Update» (P-39), que Microsoft documenta. |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR` → `value` | `REG_DWORD 0` (3); `REG_DWORD 1` (1) | Sin efecto propio: Es una copia interna de las directivas: la vía que documenta Microsoft es AllowGameDVR en Policies. |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\AllowBluetooth` → `value` | `REG_DWORD 2` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume` → `value` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowExperimentation` → `value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\System\AllowTelemetry` → `value` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (2) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (2) | Repetido: Hace lo mismo que las dos directivas de controladores del grupo «Desactivar Windows Update» (P-39), que Microsoft documenta. |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\ConfigureDeadlineForFeatureUpdates` → `value` | `REG_DWORD 30` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\ConfigureDeadlineForQualityUpdates` → `value` | `REG_DWORD 30` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\DeferFeatureUpdatesPeriodInDays` → `value` | `REG_DWORD 365` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\DeferQualityUpdatesPeriodInDays` → `value` | `REG_DWORD 30` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\ExcludeWUDriversInQualityUpdate` → `value` | `REG_DWORD 1` (2) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
+| `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\ExcludeWUDriversInQualityUpdate` → `value` | `REG_DWORD 1` (2) | Repetido: Hace lo mismo que las dos directivas de controladores del grupo «Desactivar Windows Update» (P-39), que Microsoft documenta. |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\Pause` → `value` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\PauseFeatureUpdates` → `value` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\PolicyManager\default\Update\PauseQualityUpdates` → `value` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -815,7 +827,7 @@ catálogo o en esta sección.
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\Device Metadata` → `PreventDeviceMetadataFromNetwork` | `REG_DWORD 1` (3) | Repetido: Hace lo mismo que otra opción que ya está en el catálogo. |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\EventTranscriptKey` → `EnableEventTranscript` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\DriverSearching` → `DriverUpdateWizardWuSearchEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\Software\Microsoft\Windows\CurrentVersion\DriverSearching` → `SearchOrderConfig` | `REG_DWORD 0` (3); `REG_DWORD 3` (1) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
+| `HKLM\Software\Microsoft\Windows\CurrentVersion\DriverSearching` → `SearchOrderConfig` | `REG_DWORD 0` (3); `REG_DWORD 3` (1) | Repetido: Hace lo mismo que las dos directivas de controladores del grupo «Desactivar Windows Update» (P-39), que Microsoft documenta. |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `AicEnabled` | `REG_SZ Anywhere` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer` → `DisableEdgeDesktopShortcutCreation` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer` → `HubMode` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -933,7 +945,7 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UpdatePolicy\Settings` → `PausedFeatureStatus` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UpdatePolicy\Settings` → `PausedQualityStatus` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` → `AllowMUUpdateService` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (2) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
+| `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (2) | Repetido: Hace lo mismo que las dos directivas de controladores del grupo «Desactivar Windows Update» (P-39), que Microsoft documenta. |
 | `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` → `FlightSettingsMaxPauseDays` | `REG_DWORD 36500` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` → `HideMCTLink` | `REG_DWORD 1` (2) | No se sabe qué hace: Microsoft no lo documenta y las fuentes no explican qué cambia. |
 | `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` → `IsExpedited` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -1179,10 +1191,9 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `HVCIMATRequired` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `HypervisorEnforcedCodeIntegrity` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard` → `RequirePlatformSecurityFeatures` | `REG_DWORD 0` (1) | Toca una protección de Windows y no consta que la mejore (P-31) |
-| `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `DontSearchWindowsUpdate` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
-| `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `DriverServerSelection` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
+| `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `DontSearchWindowsUpdate` | `REG_DWORD 1` (1) | Windows 11 lo ignora: La plantilla de Microsoft dice que solo rige en Windows Vista y anteriores. |
+| `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `DriverServerSelection` | `REG_DWORD 1` (1) | Sin efecto propio: Elige entre Windows Update y un servidor de empresa. Con la búsqueda de controladores bloqueada no cambia nada. |
 | `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `DriverUpdateWizardWuSearchEnabled` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\Software\Policies\Microsoft\Windows\DriverSearching` → `SearchOrderConfig` | `REG_DWORD 2` (1) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\EdgeUI` → `AllowEdgeSwipe` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\EdgeUI` → `DisableHelpSticker` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 8 y 8.1. |
 | `HKLM\Software\Policies\Microsoft\Windows\Explorer` → `ConfigureStartPins` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Necesita además la lista de aplicaciones a anclar, que depende de cada persona. |
@@ -1236,13 +1247,12 @@ catálogo o en esta sección.
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (4) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DeferFeatureUpdates` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Solo no hace nada: necesita además una cantidad de días o una versión de Windows. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `DeferFeatureUpdatesPeriodInDays` | `REG_DWORD 365` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DeferQualityUpdates` | `REG_DWORD 1` (1) | Debilita la seguridad (P-31): Atrasa los arreglos de seguridad, o deja sin actualizar las aplicaciones de la tienda. |
+| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DeferQualityUpdates` | `REG_DWORD 1` (1) | No se puede expresar como una opción: Sola no hace nada: necesita además una cantidad de días. Para cortar los arreglos está el grupo «Desactivar Windows Update» (P-39). |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `DeferQualityUpdatesPeriodInDays` | `REG_DWORD 30` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `DeferUpdate` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `DeferUpdatePeriod` | `REG_DWORD 4` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `DeferUpgrade` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `DeferUpgradePeriod` | `REG_DWORD 8` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
-| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `ExcludeWUDriversInQualityUpdate` | `REG_DWORD 1` (4) | Duda sobre la seguridad (P-31): Deja sin controladores de Windows Update, que también traen arreglos de seguridad. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `ManagePreviewBuilds` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `ManagePreviewBuildsPolicyValue` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` → `Pause` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -1259,7 +1269,6 @@ catálogo o en esta sección.
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUOptions` | `REG_DWORD 2` (3); `REG_DWORD 3` (1); `REG_DWORD 4` (1) | Windows 11 lo ignora: Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01). |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` → `AUPowerManagement` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoRebootWithLoggedOnUsers` | `REG_DWORD 1` (4) | Windows 11 lo ignora: Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01). |
-| `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU` → `NoAutoUpdate` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) | Windows 11 lo ignora: Microsoft dice que las directivas heredadas de reinicio no se aplican a Windows 11, y que bloquear el reinicio puede dejar los arreglos sin terminar (M3-01). |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` → `ScheduledInstallDay` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` → `ScheduledInstallTime` | `eliminar_valor` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\WinRM\Client` → `AllowBasic` | `REG_DWORD 0` (1) | Sin efecto propio: Es lo que Windows ya hace si nadie lo cambia. |
@@ -1270,7 +1279,6 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile` → `EnableFirewall` | `REG_DWORD 0` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\WindowsFirewall\StandardProfile` → `EnableFirewall` | `REG_DWORD 0` (1) | Debilita la seguridad (P-31): Apaga el firewall. |
 | `HKLM\Software\Policies\Microsoft\WindowsMediaPlayer` → `DisableAutoUpdate` | `REG_DWORD 1` (1) | Duda sobre la seguridad (P-31): Corta las actualizaciones del reproductor heredado. |
-| `HKLM\Software\Policies\Microsoft\WindowsStore` → `AutoDownload` | `REG_DWORD 2` (2); `REG_DWORD 4` (1) | Debilita la seguridad (P-31): Atrasa los arreglos de seguridad, o deja sin actualizar las aplicaciones de la tienda. |
 | `HKLM\Software\Policies\Microsoft\WindowsStore` → `DisableOSUpgrade` | `REG_DWORD 1` (1) | Windows 11 lo ignora: Las plantillas de Microsoft la limitan a Windows 10 1703 y anteriores, o a Windows 8. |
 | `HKLM\Software\Policies\Microsoft\WMDRM` → `DisableOnline` | `REG_DWORD 1` (2) | Windows 11 lo ignora: Es de asistentes, centros de ayuda o protecciones de Windows XP y Server 2003 que Windows 11 no tiene. |
 | `HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdateDev` → `AllowUninstall` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
@@ -1378,7 +1386,7 @@ Quedan 9 valores que aplicarían a Windows 11 Pro x64, en los grupos que faltan;
 
 ## Comparación del dato entre fuentes
 
-De los valores publicados, en 51 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
+De los valores publicados, en 53 las fuentes ponen más de un dato. Entre paréntesis, cuántas fuentes:
 
 | Valor | Datos |
 |---|---|
@@ -1429,6 +1437,8 @@ De los valores publicados, en 51 las fuentes ponen más de un dato. Entre parén
 | `HKLM\software\policies\microsoft\windows\system` → `disableacrylicbackgroundonlogon` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\system` → `enableactivityfeed` | `REG_DWORD 0` (4); `REG_DWORD 1` (1) |
 | `HKLM\software\policies\microsoft\windows\windows search` → `allowcloudsearch` | `REG_DWORD 0` (3); `REG_DWORD 2` (1) |
+| `HKLM\software\policies\microsoft\windows\windowsupdate\au` → `noautoupdate` | `REG_DWORD 0` (1); `REG_DWORD 1` (1) |
+| `HKLM\software\policies\microsoft\windowsstore` → `autodownload` | `REG_DWORD 2` (2); `REG_DWORD 4` (1) |
 | `HKLM\system\currentcontrolset\control\crashcontrol` → `disableemoticon` | `REG_DWORD 1` (2); `REG_DWORD 0` (1) |
 | `HKLM\system\currentcontrolset\control\crashcontrol` → `displayparameters` | `REG_DWORD 1` (4); `REG_DWORD 0` (1) |
 | `HKLM\system\currentcontrolset\control\filesystem` → `longpathsenabled` | `REG_DWORD 1` (5); `REG_DWORD 0` (1) |

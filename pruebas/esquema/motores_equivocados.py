@@ -175,6 +175,25 @@ GRUPOS = [
     ('0018: usa el orden también en el plan', "k = (0, temas[c['tema']], c['tema'], c['id'], i, x)", "k = (0, temas[c['tema']], c['tema'], f\"{c.get('orden', 10**6):09}\" + c['id'], i, x)"),
 ]
 
+EQUIPO = [
+    ('0019: compara también si el servicio está en ejecución', "return {k: v for k, v in estado.items() if k != 'en_ejecucion'}", 'return dict(estado)'),
+    ('0019: da por apagado un servicio detenido', "        return {'existia': True, 'inicio': 'automatico_retrasado' if", "        return {'existia': True, 'inicio': 'deshabilitado' if not x['en_ejecucion'] else 'automatico_retrasado' if"),
+    ('0019: detiene el servicio al apagarlo', "        x['inicio'] = estado['inicio']\n", "        x['inicio'], x['en_ejecucion'] = estado['inicio'], False\n"),
+    ('0019: confunde el inicio diferido con el automático', "'automatico_retrasado' if x.get('retrasado') else 'automatico'", "'automatico'"),
+    ('0019: borra la marca de inicio diferido al apagar', "    else:\n        x['inicio'] = estado['inicio']\n", "    else:\n        x['inicio'], x['retrasado'] = estado['inicio'], False\n"),
+    ('0019: no repone la marca de inicio diferido', "dejar(o, {'retrasado': False, **previo}, reg)", "dejar(o, {k: v for k, v in previo.items() if k != 'retrasado'}, reg)"),
+    ('0019: toca un controlador', "x.get('clase', 'servicio') == ('plantilla' if o['por_usuario'] else 'servicio')", "x.get('clase', 'servicio') != ('servicio' if o['por_usuario'] else 'plantilla')"),
+    ('0019: detecta mirando las instancias', "    x = reg.equipo['servicios'].get(m(o['nombre']))\n", "    x = reg.equipo['servicios'].get(m(o['nombre'])) if not o['por_usuario'] else next((dict(s, clase='plantilla') for n, s in reg.equipo['servicios'].items() if n.startswith(m(o['nombre']) + '_')), None)\n"),
+    ('0019: muestra lo que no existe', "    if actual == AUSENTE:\n        return 'no_aplicable'\n", "    if actual == AUSENTE:\n        return 'no_aplicado'\n"),
+    ('0019: busca la tarea sin mirar la carpeta', "return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))", "return next((t for n, t in reg.equipo['tareas'].items() if n.endswith('\\\\' + m(o['nombre']))), None)"),
+    ('0019: no relee después de escribir', "    if not cumple(e['accion'], e, capturar_equipo(o, reg)):\n", "    if False:\n"),
+    ('0019: toma el acceso denegado por aplicado', "    if x.get('falla') == 'acceso_denegado':\n        return False\n", ''),
+    ('0019: no relee antes de escribir', "    if comparable(actual) != comparable(e['estado_previo']):\n", "    if False:\n"),
+    ('0019: pisa sin avisar lo que se cambió después', "if not (confirma or cumple(e['accion'], e, actual)):\n            return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}\n        if not dejar", "if False:\n            return None\n        if not dejar"),
+    ('0019: da por revertido lo que ya no existe', "        return {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}\n", "        return {'resultado': 'revertido'}\n"),
+    ('0019: no relee después de volver', "        if comparable(capturar_equipo(o, reg)) != previo:\n", "        if False:\n"),
+]
+
 
 def detectan(fuente, esq):
     """Casos que un motor con esta fuente da mal."""
@@ -194,7 +213,7 @@ def main():
         fuente = f.read()
     esq = Esquemas()
     problemas = [f'la referencia sin cambios falla: {x}' for x in detectan(fuente, esq)]
-    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES), ('ADR 0016 a 0018', GRUPOS)):
+    for grupo, motores in (('los 16 de N-03', N03), ('otros', OTROS), ('aclaraciones de T-007, T-009a y T-010', ACLARACIONES), ('ADR 0016 a 0018', GRUPOS), ('servicios y tareas (ADR 0019)', EQUIPO)):
         bien = 0
         for nombre, antes, despues in motores:
             if fuente.count(antes) != 1:

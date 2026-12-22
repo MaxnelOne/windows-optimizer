@@ -1,0 +1,2040 @@
+{
+  "atomos": [
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-1d252b1446cd0a3f",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "nombre": "Consolidator"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "Task Scheduler: Consolidator",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-vdi-recommendations",
+          "respalda": "cambio",
+          "version": "284ad6a92699394fa7656074a9f882f9b9bea98f"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "disable-scheduled-tasks.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 36,
+            "hasta": 36
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 2,
+            "hasta": 2
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4317,
+            "hasta": 4317
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 38,
+            "hasta": 38
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 525,
+            "hasta": 525
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 19,
+            "hasta": 19
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Individual Scripts/Protect Privacy",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 110,
+            "hasta": 110
+          },
+          "opcion": "Protect Privacy",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Windows10Debloater.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 269,
+            "hasta": 269
+          },
+          "opcion": "Windows10Debloater.ps1",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-266523c7807b62a5",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+        "nombre": "UsbCeip"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "Task Scheduler: UsbCeip",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-vdi-recommendations",
+          "respalda": "cambio",
+          "version": "284ad6a92699394fa7656074a9f882f9b9bea98f"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 14,
+            "hasta": 14
+          },
+          "opcion": "disable-scheduled-tasks.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 38,
+            "hasta": 38
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 8,
+            "hasta": 8
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4246,
+            "hasta": 4246
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 39,
+            "hasta": 39
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 529,
+            "hasta": 529
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 20,
+            "hasta": 20
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Individual Scripts/Protect Privacy",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 111,
+            "hasta": 111
+          },
+          "opcion": "Protect Privacy",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Windows10Debloater.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 270,
+            "hasta": 270
+          },
+          "opcion": "Windows10Debloater.ps1",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-31ab8f1c2998409c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser"
+      },
+      "procedencia": [
+        {
+          "archivo": "scripts/block-telemetry.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 241,
+            "hasta": 241
+          },
+          "opcion": "block-telemetry.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 17,
+            "hasta": 17
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 12,
+            "hasta": 12
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4619,
+            "hasta": 4619
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 37,
+            "hasta": 37
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 517,
+            "hasta": 517
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 15,
+            "hasta": 15
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "alto"
+      },
+      "id": "tsk-7642c60c4947bf0c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
+      },
+      "procedencia": [
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 29048,
+            "hasta": 29048
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 33,
+            "hasta": 33
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 41,
+            "hasta": 41
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-a9622f99b177df66",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Autochk\\",
+        "nombre": "Proxy"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 18,
+            "hasta": 18
+          },
+          "opcion": "disable-scheduled-tasks.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 24,
+            "hasta": 24
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 30,
+            "hasta": 30
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4031,
+            "hasta": 4031
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 523,
+            "hasta": 523
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 22,
+            "hasta": 22
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-adfd70bf57a8e083",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "StartupAppTask"
+      },
+      "procedencia": [
+        {
+          "archivo": "scripts/block-telemetry.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 243,
+            "hasta": 243
+          },
+          "opcion": "block-telemetry.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 16,
+            "hasta": 16
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4775,
+            "hasta": 4775
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 521,
+            "hasta": 521
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 18,
+            "hasta": 18
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-b02ce47d78efb6c7",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+        "nombre": "DmClient"
+      },
+      "procedencia": [
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 49,
+            "hasta": 49
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 55,
+            "hasta": 55
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Individual Scripts/Protect Privacy",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 112,
+            "hasta": 112
+          },
+          "opcion": "Protect Privacy",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Windows10Debloater.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 271,
+            "hasta": 271
+          },
+          "opcion": "Windows10Debloater.ps1",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-bb368c0cffafe6ce",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "Microsoft Compatibility Appraiser Exp"
+      },
+      "procedencia": [
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 519,
+            "hasta": 519
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 16,
+            "hasta": 16
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-c3ab1ac1ed07bbc8",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Windows Error Reporting\\",
+        "nombre": "QueueReporting"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "Task Scheduler: QueueReporting",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-vdi-recommendations",
+          "respalda": "cambio",
+          "version": "284ad6a92699394fa7656074a9f882f9b9bea98f"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 120,
+            "hasta": 120
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 36,
+            "hasta": 36
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 5824,
+            "hasta": 5824
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 34,
+            "hasta": 34
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 286,
+            "hasta": 286
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "medio"
+      },
+      "id": "tsk-c5546df4a3c6650d",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "PcaPatchDbTask"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/privacy/disable-pca.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 22,
+            "hasta": 22
+          },
+          "opcion": "disable-pca.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "scripts/block-telemetry.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 244,
+            "hasta": 244
+          },
+          "opcion": "block-telemetry.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 59,
+            "hasta": 59
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4822,
+            "hasta": 4822
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-c5716090b8fb0b2c",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+        "nombre": "DmClientOnScenarioDownload"
+      },
+      "procedencia": [
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 57,
+            "hasta": 57
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Individual Scripts/Protect Privacy",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 113,
+            "hasta": 113
+          },
+          "opcion": "Protect Privacy",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Windows10Debloater.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "a48b4d8dc501680e0edc31f840791c966d89d309",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 272,
+            "hasta": 272
+          },
+          "opcion": "Windows10Debloater.ps1",
+          "proyecto": "windows10debloater",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-dcf30a3885827402",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\",
+        "nombre": "AnalyzeSystem"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "Task Scheduler: Analyze System",
+          "referencia": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-vdi-recommendations",
+          "respalda": "cambio",
+          "version": "284ad6a92699394fa7656074a9f882f9b9bea98f"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 6,
+            "hasta": 6
+          },
+          "opcion": "disable-sleep-study.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "SleepStudy.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 22,
+            "hasta": 22
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 30,
+            "hasta": 30
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-e45343d7f7b395c0",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\Application Experience\\",
+        "nombre": "ProgramDataUpdater"
+      },
+      "procedencia": [
+        {
+          "archivo": "scripts/block-telemetry.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 242,
+            "hasta": 242
+          },
+          "opcion": "block-telemetry.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 18,
+            "hasta": 18
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 14,
+            "hasta": 14
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4709,
+            "hasta": 4709
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 17,
+            "hasta": 17
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    },
+    {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "tsk-f20b94dd7c047d0d",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+        "nombre": "Microsoft-Windows-DiskDiagnosticDataCollector"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 11,
+            "hasta": 11
+          },
+          "opcion": "disable-scheduled-tasks.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "utils/disable-scheduled-tasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "73c226b9818b9cdc9d0b165f9c4603bf78268fc5",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 45,
+            "hasta": 45
+          },
+          "opcion": "disable-scheduled-tasks.ps1",
+          "proyecto": "debloat-windows-10",
+          "spdx": "Beerware"
+        },
+        {
+          "archivo": "Optimizer/Resources/Scripts/DisableTelemetryTasks.bat",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "061cb20b92e3fd688231886723d1e5ea80c2e7bb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 18,
+            "hasta": 18
+          },
+          "opcion": "DisableTelemetryTasks.bat",
+          "proyecto": "optimizer",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 4153,
+            "hasta": 4153
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/Executables/FINALIZE.cmd",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "c9cdbd1b7d92666d4bffe67326cf1c8631eedef3",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 36,
+            "hasta": 36
+          },
+          "opcion": "FINALIZE.cmd",
+          "proyecto": "revi-playbook",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "db34c48d56f66ea0fcbe0e3db0e0ff23467e1d37",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 531,
+            "hasta": 531
+          },
+          "opcion": "Sophia.psm1",
+          "proyecto": "sophia",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "Scripts/Features/Telemetry-ScheduledTasks.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "4e9da4c913cfa4e1f2bcbce96a9a28a05a58bb77",
+          "extractor": {
+            "nombre": "servicios",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 21,
+            "hasta": 21
+          },
+          "opcion": "Telemetry-ScheduledTasks.ps1",
+          "proyecto": "win11debloat",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "tarea_programada"
+    }
+  ],
+  "formato": "lote-atomos",
+  "tipo": "tarea_programada",
+  "version_esquema": "1.2.0"
+}

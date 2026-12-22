@@ -35,7 +35,9 @@ function New-Pantalla {
         for ($i = 0; $i -lt $m.Alto; $i++) { $h.Ui.WriteLine() }
         $h.Base = [Math]::Max(0, [Console]::CursorTop - $m.Alto + 1)
     }.GetNewClosure()
-    @{ EsConsola = {
+    # Windows Terminal y la terminal de VS Code buscan otra fuente si falta un signo; la consola clásica muestra un cuadrito
+    @{ Simbolos = [bool]($env:WT_SESSION -or $env:TERM_PROGRAM -ceq 'vscode')
+        EsConsola = {
             if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return $false }
             try { [void][Console]::KeyAvailable; [Console]::WindowWidth -gt 0 } catch { $false }
         }
@@ -100,7 +102,12 @@ function Format-Tamano($App, [long]$Bytes) { Get-Texto $App.Catalogo.Textos 'ui.
 function Format-Fecha([string]$Utc) {
     [DateTime]::Parse($Utc, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind).ToLocalTime().ToString('g', [Globalization.CultureInfo]::CurrentCulture)
 }
-function Format-Objetivo($Objetivo) {
+function Format-Objetivo($App, $Objetivo) {
+    if (-not $Objetivo.colmena) {
+        if (Test-EsTarea $Objetivo) { return Get-Texto $App.Catalogo.Textos 'ui.objetivo.tarea' @{ ruta = $Objetivo.carpeta + $Objetivo.nombre } }
+        $k = 'ui.objetivo.servicio'; if ($Objetivo.por_usuario) { $k = 'ui.objetivo.servicio_por_usuario' }
+        return Get-Texto $App.Catalogo.Textos $k @{ nombre = $Objetivo.nombre }
+    }
     $c = $Objetivo.colmena; if ($Objetivo.destino -ceq 'usuario') { $c = 'HKCU' }
     $t = $c + '\' + $Objetivo.ruta; if ($Objetivo.nombre) { $t += '\' + $Objetivo.nombre }
     $t
@@ -114,6 +121,17 @@ function Format-Valor($App, $De, [bool]$Existe) {
     if ([string]$v -ceq '') { return Get-Texto $App.Catalogo.Textos 'ui.valor.vacio' }
     [Convert]::ToString($v, [Globalization.CultureInfo]::InvariantCulture)
 }
+# Cómo está o cómo queda un servicio o una tarea: De es un estado previo, o un átomo o su entrada
+function Format-Equipo($App, $De) {
+    $k = "ui.inicio.$($De.inicio)"
+    if ($De.accion) { $k = "ui.inicio.$($De.valor)"; if ($De.accion -cne 'establecer_inicio') { $k = 'ui.tarea.deshabilitada'; if ($De.accion -ceq 'habilitar') { $k = 'ui.tarea.habilitada' } } }
+    elseif ($De.ContainsKey('habilitada')) { $k = 'ui.tarea.deshabilitada'; if ($De.habilitada) { $k = 'ui.tarea.habilitada' } }
+    Get-Texto $App.Catalogo.Textos $k
+}
+# Lo que había en un estado previo, o $null si solo decía si una clave existía
+function Format-Previo($App, $Previo) {
+    if ($Previo.ContainsKey('existia')) { Format-Equipo $App $Previo } elseif ($Previo.ContainsKey('valor_existia')) { Format-Valor $App $Previo $Previo.valor_existia }
+}
 function Format-Titulo($App, [string]$IdAtomo) {
     $k = "atomo.$IdAtomo.titulo"
     if (Test-Texto $App.Catalogo.Textos $k) { Get-Texto $App.Catalogo.Textos $k } else { Get-Texto $App.Catalogo.Textos 'ui.formato.sin_titulo' @{ id = $IdAtomo } }
@@ -123,7 +141,7 @@ function Format-Error($App, $Problema, $Entrada) {
     $mio = $App.Sistema.UsuarioDestino; $u = ''; if ($mio) { $u = $mio.nombre }
     $o = $Entrada.objetivo_resuelto; if ($o -and $o.sid -and (-not $mio -or $o.sid -cne $mio.sid)) { $u = $o.sid }
     $detalle = $Problema.codigo; if ($Problema.mensaje) { $detalle = $Problema.mensaje }
-    $objetivo = $Entrada.id_atomo; if ($o) { $objetivo = Format-Objetivo $o }
+    $objetivo = $Entrada.id_atomo; if ($o) { $objetivo = Format-Objetivo $App $o }
     Get-Texto $App.Catalogo.Textos ('error.' + $Problema.codigo.ToLowerInvariant()) @{ objetivo = $objetivo; usuario = $u; detalle = $detalle }
 }
 # Un bloqueo o un aviso del motor, como línea. Los tamaños llegan en bytes

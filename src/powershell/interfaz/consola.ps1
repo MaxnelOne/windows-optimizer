@@ -17,11 +17,10 @@ function Update-Estado($App) {
     $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
-        if (@($script:AccionesMotor[$a.tipo]) -cnotcontains $a.accion -or ($a.objetivo.colmena -ceq 'HKCU' -and -not $sid)) { continue }
-        $o = Resolve-Objetivo $a $sid
-        # Como Get-Deteccion, pero guarda lo leído para mostrarlo en el detalle. Sin lectura: no se pudo
-        $c = $null; if (-not (Test-SinColmena $s.Registro $o)) { $c = Get-Captura $s.Registro $a.accion $o }
-        if ($null -ne $c) { $App.Lecturas[$a.id] = $c; $App.Detecciones[$a.id] = 'no_aplicado'; if (Test-Cumple $a.accion $a $c) { $App.Detecciones[$a.id] = 'aplicado' } }
+        if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
+        # Lo leído se guarda para mostrarlo en el detalle. Sin lectura: no se pudo
+        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion
+        if (-not $l.codigo) { $App.Lecturas[$a.id] = $l.captura }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
     $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
@@ -78,9 +77,10 @@ function New-FilaOpcion($App, [string]$Id, [string]$Padre) {
     $t = $App.Catalogo.Textos; $f = $App.Filas[$Id]
     if (-not $f) {
         $atomos = @(Get-AtomosVisibles $App $App.PorCaracteristica[$Id]); $estado = Get-EstadoCaracteristica $App $App.PorCaracteristica[$Id]
+        $actual = @{ aplicado = 'aplicada'; parcial = 'parte' }[$estado]
         foreach ($a in $atomos) { if ($App.Deshechos[$a.id]) { $estado = 'deshecha' } }
         $n = Get-Gravedad $App $atomos; $alerta = $script:Alertas[$n]
-        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t 'ui.formato.pregunta' @{ titulo = (Get-Texto $t "caracteristica.$Id.titulo") }); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n }
+        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t 'ui.formato.pregunta' @{ titulo = (Get-Texto $t "caracteristica.$Id.titulo") }); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n; actual = [string]$actual }
         if ($alerta) { $f.alerta = Get-Texto $t "ui.alerta.$alerta" }
         $App.Filas[$Id] = $f
     }
@@ -94,7 +94,10 @@ function New-FilaNodo($App, $Nodo) {
     $t = $App.Catalogo.Textos; $id = "$($Nodo.clase):$($Nodo.id)"; $partes = @(foreach ($x in $Nodo.partes) { New-FilaOpcion $App $x $id })
     $max = 0; foreach ($p in $partes) { if ($p.gravedad -gt $max) { $max = $p.gravedad } }
     $alerta = $script:Alertas[$max]; $texto = ''; if ($alerta) { $texto = Get-Texto $t "ui.alerta.$alerta" }
-    @{ id = $id; nodo = $Nodo; partes = $partes; titulo = (Get-Texto $t "$(Get-ClaveNodo $Nodo).titulo"); alerta = $texto; color = $script:ColorAlerta[$alerta]; estado = (Get-Cuenta $App $Nodo $Nodo.partes.Count) }
+    # Aplicado entero si todas sus partes lo están; en parte si alguna lo está, aunque sea en parte
+    $hechas = @($partes | Where-Object { $_.actual -ceq 'aplicada' }).Count; $actual = ''
+    if ($partes.Count -and $hechas -eq $partes.Count) { $actual = 'aplicada' } elseif (@($partes | Where-Object { $_.actual }).Count) { $actual = 'parte' }
+    @{ actual = $actual; id = $id; nodo = $Nodo; partes = $partes; titulo = (Get-Texto $t "$(Get-ClaveNodo $Nodo).titulo"); alerta = $texto; color = $script:ColorAlerta[$alerta]; estado = (Get-Cuenta $App $Nodo $Nodo.partes.Count) }
 }
 # El panel de una fila. Los avisos van primero: si no alcanza el lugar, lo que se corta es lo demás
 function Get-DetalleFila($App, $Fila) {
@@ -141,10 +144,10 @@ function New-VistaPrincipal($App) {
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
     if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
-    $v = @{ Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
+    $v = @{ Actual = $true; Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) if ($Fila.nodo) { Switch-Eleccion $App $Eleccion $Fila.nodo.clase $Fila.nodo.id } else { Switch-Eleccion $App $Eleccion 'opcion' $Fila.opcion } }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
-        Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.no'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') })
+        Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.no'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') }), (New-Pie 'ui.pie.leyenda' (Get-MarcasActual $App))
             (New-Pie 'ui.pie.detalle' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') }), (New-Pie 'ui.pie.revertir' @{ tecla = (Get-Texto $t 'ui.tecla.revertir') })) }
     $ocultas = @($App.Catalogo.Caracteristicas).Count - $App.Visibles.Count
     if ($ocultas) { $v.Acciones['ui.tecla.ocultas'] = 'ocultas'; $v.Pie += New-Pie 'ui.pie.ocultas' @{ tecla = (Get-Texto $t 'ui.tecla.ocultas'); cantidad = $ocultas } }
@@ -209,7 +212,7 @@ function Show-Plan($App) {
             $por = @($atomos | Where-Object { $_.relaciones.depende_de -ccontains $e.id_atomo })[0]
             $l += New-Linea $App 'ui.plan.arrastrado' @{ titulo = (Format-Titulo $App $por.id) } 'Yellow' 4
         }
-        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $e.objetivo_resuelto) } 'DarkGray' 4 }
+        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray' 4 }
         if ($e.resultado -ceq 'ya_estaba_aplicado') { $l += New-Linea $App 'ui.plan.ya_estaba' @{} 'DarkGray' 4; continue }
         if ($e.resultado -ceq 'omitido') { $l += New-Linea $App 'ui.plan.no_se_aplica' @{ motivo = (Format-Error $App $e.error $e) } 'Yellow' 4; continue }
         $q = $e.estado_previo
@@ -217,6 +220,7 @@ function Show-Plan($App) {
             'establecer_valor' { $l += New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Valor $App $q $q.valor_existia); despues = (Format-Valor $App $a $true) } '' 4 }
             'eliminar_valor' { $l += New-Linea $App 'ui.plan.borra' @{ antes = (Format-Valor $App $q $true) } '' 4 }
             'crear_clave' { $l += New-Linea $App 'ui.plan.crea' @{} '' 4 }
+            default { $l += New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Equipo $App $q); despues = (Format-Equipo $App $a) } '' 4 }
         }
         # Los cambios de una misma opción suelen compartir el aviso: va una vez por opción
         foreach ($x in Get-AvisosCambio $App $a) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
@@ -295,9 +299,9 @@ function Show-Reversion($App, $Elegidos) {
     $porId = @{}; $filas = @(foreach ($x in $orden) {
             $e = $x.entrada; $p = $e.estado_previo; $id = "$($x.respaldo.Doc.id) $($e.secuencia)"; $porId[$id] = $x
             $f = @{ id = $id; titulo = (Format-Titulo $App $e.id_atomo); estado = ''; detalle = @(New-Linea $App 'ui.respaldo.del' @{ fecha = (Format-Fecha $x.respaldo.Doc.creado_utc) } 'DarkGray') }
-            if (@($script:AccionesMotor[$e.tipo]) -cnotcontains $e.accion) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
-            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $e.objetivo_resuelto) } 'DarkGray'
-            if ($p.ContainsKey('valor_existia')) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = (Format-Valor $App $p $p.valor_existia) } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
+            if (-not (Test-Soportado $e)) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
+            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray'
+            $antes = Format-Previo $App $p; if ($null -ne $antes) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = $antes } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
             $f
         })
     $estado = New-Estado @($filas | ForEach-Object { $_.id })
@@ -325,8 +329,9 @@ function Show-Reversion($App, $Elegidos) {
 # Un valor que cambió otro después: cuál se pierde y cuál vuelve
 function Get-LineasPisar($App, $Entrada) {
     New-Linea $App 'ui.formato.elemento' @{ titulo = (Format-Titulo $App $Entrada.id_atomo) }
-    $p = $Entrada.estado_previo; $a = Get-Captura $App.Sistema.Registro $Entrada.accion $Entrada.objetivo_resuelto
-    if ($a -and $a.ContainsKey('valor_existia')) { New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Valor $App $a $a.valor_existia); despues = (Format-Valor $App $p $p.valor_existia) } '' 4 }
+    $p = $Entrada.estado_previo; $a = (Get-Lectura $App.Sistema $Entrada $Entrada.objetivo_resuelto).captura
+    if (-not $a) { return }
+    $ahora = Format-Previo $App $a; if ($null -ne $ahora) { New-Linea $App 'ui.plan.cambio' @{ antes = $ahora; despues = (Format-Previo $App $p) } '' 4 }
 }
 # Revierte, muestra el resultado y devuelve los intentos
 function Invoke-ReversionVisible($App, $Orden, [bool]$Confirma) {

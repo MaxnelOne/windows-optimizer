@@ -1,8 +1,8 @@
 """Implementación de referencia del comportamiento del contrato, sobre un registro en memoria.
 
 No es un motor: no toca Windows. Fija, sin ambigüedad, lo que los ADR 0004 a 0008, 0011 y 0012
-dicen en prosa, y comprueba los vectores de pruebas/vectores/contrato/ (ver su README). Cubre solo el
-núcleo y el tipo registro. Si un ADR y este archivo se contradicen, es un error del contrato: se
+dicen en prosa, y comprueba los vectores de pruebas/vectores/contrato/ (ver su README). Cubre el núcleo
+y los tipos registro, servicio y tarea_programada (ADR 0019). Si un ADR y este archivo se contradicen, es un error del contrato: se
 corrige, no se elige.
 """
 import hashlib
@@ -27,9 +27,12 @@ class Registro:
     fallas: {ruta completa: falla} simula una clave que no se puede leer ('ilegible'), que deja de
     poder leerse después de escribirla ('ilegible_al_releer') o que descarta las escrituras sin dar
     error ('no_conserva'). Para la lectura de otro proceso (ADR 0016): una clave en la que este proceso escribe
-    en una copia privada ('privada'), o que esa lectura no puede comparar ('sin_independiente')."""
+    en una copia privada ('privada'), o que esa lectura no puede comparar ('sin_independiente').
+    equipo (ADR 0019): {servicios: {nombre: {inicio, retrasado, en_ejecucion, clase, falla}}, tareas: {ruta:
+    {habilitada, falla}}}. falla: 'ilegible', 'acceso_denegado' al escribir, o 'no_conserva'."""
 
-    def __init__(self, claves, fallas=None):
+    def __init__(self, claves, fallas=None, equipo=None):
+        self.equipo = {k: {m(n): {'nombre': n, **({'retrasado': False} if k == 'servicios' else {}), **x} for n, x in (equipo or {}).get(k, {}).items()} for k in ('servicios', 'tareas')}
         self.claves = {}
         self.fallas = {m(k): v for k, v in (fallas or {}).items()}
         for ruta, valores in claves.items():
@@ -94,6 +97,8 @@ class Registro:
 def resolver(atomo, sid):
     """objetivo_resuelto. La colmena dice dónde se escribe; alcance no interviene."""
     o = atomo['objetivo']
+    if atomo['tipo'] != 'registro':
+        return dict(o)
     r = {k: o[k] for k in ('ruta', 'vista', 'nombre') if k in o}
     if o['colmena'] == 'HKCU':
         return {'destino': 'usuario', 'colmena': 'HKU', 'sid': sid, **r}
@@ -105,8 +110,95 @@ def raiz(resuelto):
     return r + '\\' + resuelto['sid'] if 'sid' in resuelto else r
 
 
+AUSENTE = {'existia': False}
+
+
+def en_equipo(o, reg):
+    """El servicio o la tarea de este objetivo, o None si no está o no es de los que el átomo puede tocar."""
+    if 'carpeta' in o:
+        return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))
+    x = reg.equipo['servicios'].get(m(o['nombre']))
+    return x if x and x.get('clase', 'servicio') == ('plantilla' if o['por_usuario'] else 'servicio') else None
+
+
+def capturar_equipo(o, reg):
+    x = en_equipo(o, reg)
+    if x is None:
+        return AUSENTE
+    if x.get('falla') == 'ilegible':
+        return None
+    if 'carpeta' in o:
+        return {'existia': True, 'habilitada': x['habilitada']}
+    if x['inicio'] == 'automatico':
+        return {'existia': True, 'inicio': 'automatico_retrasado' if x.get('retrasado') else 'automatico', 'en_ejecucion': x['en_ejecucion']}
+    return {'existia': True, 'inicio': x['inicio'], 'en_ejecucion': x['en_ejecucion'], **({'retrasado': True} if x.get('retrasado') else {})}
+
+
+def comparable(estado):
+    """en_ejecucion es informativo: que un servicio arranque o pare solo no es un cambio."""
+    return {k: v for k, v in estado.items() if k != 'en_ejecucion'}
+
+
+def dejar(o, estado, reg):
+    """Escribe un estado; False si el sistema lo rechaza. La marca de inicio diferido se toca solo si el estado es
+    automático o si hay que reponer una que no tenía efecto. Nunca detiene ni arranca nada."""
+    x = en_equipo(o, reg)
+    if x.get('falla') == 'acceso_denegado':
+        return False
+    if x.get('falla') == 'no_conserva':
+        return True
+    if 'carpeta' in o:
+        x['habilitada'] = estado['habilitada']
+        return True
+    if estado['inicio'].startswith('automatico'):
+        x['inicio'], x['retrasado'] = 'automatico', estado['inicio'] == 'automatico_retrasado'
+    else:
+        x['inicio'] = estado['inicio']
+        if 'retrasado' in estado:
+            x['retrasado'] = estado['retrasado']
+    return True
+
+
+def que_deja(entrada):
+    return {'inicio': entrada['valor']} if entrada['tipo'] == 'servicio' else {'habilitada': entrada['accion'] == 'habilitar'}
+
+
+def cambiar_equipo(e, reg):
+    """La segunda fase para un servicio o una tarea. Los confirma el propio Windows, que es otro proceso (ADR 0016)."""
+    o = e['objetivo_resuelto']
+    actual = capturar_equipo(o, reg)
+    if actual is None or actual == AUSENTE:
+        return omitir(e, 'CAPTURA_IMPOSIBLE' if actual is None else 'OBJETIVO_INEXISTENTE')
+    if comparable(actual) != comparable(e['estado_previo']):
+        return omitir(e, 'MODIFICADO_ANTES')
+    if not dejar(o, que_deja(e), reg):
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
+    if not cumple(e['accion'], e, capturar_equipo(o, reg)):
+        return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
+    return {**e, 'resultado': 'aplicado'}
+
+
+def revertir_equipo(e, reg, confirma):
+    o, previo = e['objetivo_resuelto'], comparable(e['estado_previo'])
+    actual = capturar_equipo(o, reg)
+    if actual == AUSENTE:
+        return {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}
+    if actual is None:
+        return {'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
+    if comparable(actual) != previo:
+        if not (confirma or cumple(e['accion'], e, actual)):
+            return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}
+        if not dejar(o, {'retrasado': False, **previo}, reg):
+            return {'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
+        if comparable(capturar_equipo(o, reg)) != previo:
+            return {'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
+    return {'resultado': 'revertido'}
+
+
 def capturar(accion, resuelto, reg):
-    """estado_previo, o None si no se puede capturar completo."""
+    """estado_previo, o None si no se puede capturar completo. Lo que no está en el equipo da AUSENTE."""
+    if 'colmena' not in resuelto:
+        return capturar_equipo(resuelto, reg)
     base = raiz(resuelto)
     ruta = base + '\\' + resuelto['ruta']
     if reg.fallas.get(m(ruta)) == 'ilegible':
@@ -156,6 +248,8 @@ def comprobar_vista(atomos, reg, windows, sid, simulacion=False):
     difieren, sin_comparar = [], []
     for n, a in atomos.items():
         o = resolver(a, sid)
+        if 'colmena' not in o:
+            continue  # lo contesta Windows, que es otro proceso
         propia, otra = capturar(a['accion'], o, reg), capturar(a['accion'], o, windows)
         if propia is None:
             continue
@@ -175,6 +269,8 @@ def detectar(atomo, reg, sid):
     actual = None if sin_colmena(o, reg) else capturar(atomo['accion'], o, reg)
     if actual is None:
         return 'desconocido'
+    if actual == AUSENTE:
+        return 'no_aplicable'
     return 'aplicado' if cumple(atomo['accion'], atomo, actual) else 'no_aplicado'
 
 
@@ -201,6 +297,8 @@ def preparar(atomos, reg, sid):
             e = omitir(e, 'DEPENDENCIA_FALLIDA')
         elif previo is None:
             e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
+        elif previo == AUSENTE:
+            e = omitir(e, 'OBJETIVO_INEXISTENTE')
         else:
             e.update(estado_previo=previo, resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
         hechas[a['id']] = e
@@ -229,6 +327,8 @@ def cambiar(entrada, reg, creadas):
     confirmar, también con la lectura de otro proceso. Devuelve la entrada con su resultado y si hay que
     frenar todo (ADR 0016). creadas: claves que creó la sesión; se actualiza."""
     e, accion, o = entrada, entrada['accion'], entrada['objetivo_resuelto']
+    if 'colmena' not in o:
+        return cambiar_equipo(e, reg), False
     actual = None if sin_colmena(o, reg) else capturar(accion, o, reg)
     if actual is None:
         return omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE'), False
@@ -326,6 +426,8 @@ def revertir(entrada, reg, confirma=False):
     que frenar todo (ADR 0016); no se guarda."""
     if entrada['resultado'] not in ('pendiente', 'aplicado', 'fallido') or entrada['estrategia'] == 'ninguna':
         return None
+    if 'colmena' not in entrada['objetivo_resuelto']:
+        return revertir_equipo(entrada, reg, confirma)
     accion, o, previo = entrada['accion'], entrada['objetivo_resuelto'], entrada['estado_previo']
     base = raiz(o)
     ruta = base + '\\' + o['ruta']
@@ -615,7 +717,7 @@ def deshecho_por_fuera(id_atomo, objetivo, entradas, deteccion):
     """RF-10. entradas: las de todos los respaldos, de la más vieja a la más nueva. Se mira la última
     que tocó el mismo objetivo, sea de este átomo o de otro."""
     def clave(o):
-        return {k: m(v) for k, v in o.items()}
+        return {k: m(v) if isinstance(v, str) else v for k, v in o.items()}
     sobre = [e for e in entradas if e['resultado'] not in ('ya_estaba_aplicado', 'omitido') and clave(e['objetivo_resuelto']) == clave(objetivo)]
     if not sobre or deteccion != 'no_aplicado':
         return False

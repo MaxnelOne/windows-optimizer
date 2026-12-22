@@ -74,9 +74,19 @@ function New-CatalogoGrupos([int]$Grupos = 2, [int]$PorGrupo = 4) {
 # Solo lo que tienen los átomos del catálogo: sus claves, con un valor distinto del que escribe
 function New-RegistroCatalogo {
     $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $r.Sembrar('HKLM\SOFTWARE'); $n = 0
-    foreach ($a in $catalogo.Atomos) { $n++; if ($n % 2) { $o = Resolve-Objetivo $a $Sid; $r.SembrarValor("$(Get-RaizRegistro $o)\$($o.ruta)", $o.nombre, 4, '07000000') } }
+    foreach ($a in $catalogo.Atomos) { if ($a.tipo -cne 'registro') { continue }; $n++; if ($n % 2) { $o = Resolve-Objetivo $a $Sid; $r.SembrarValor("$(Get-RaizRegistro $o)\$($o.ruta)", $o.nombre, 4, '07000000') } }
     $r
 }
+# Y los servicios y las tareas, sin ninguno aplicado
+function New-EquipoCatalogo {
+    $e = New-Object OptimizerRebuild.EquipoSimulado
+    foreach ($a in $catalogo.Atomos) {
+        if ($a.tipo -ceq 'servicio') { $clase = 'servicio'; if ($a.objetivo.por_usuario) { $clase = 'plantilla' }; $e.SembrarServicio($a.objetivo.nombre, 2, $false, $true, $clase) }
+        if ($a.tipo -ceq 'tarea_programada') { $e.SembrarTarea($a.objetivo.carpeta + $a.objetivo.nombre, $a.accion -ceq 'deshabilitar') }
+    }
+    $e
+}
+$EquipoBase = { New-EquipoCatalogo }
 function Invoke-Consola($Teclas, $Sistema, $Catalogo1 = $catalogo, $Sesion) {
     $c = $Catalogo1.Clone(); $c.Textos = Get-Marcado $Catalogo1.Textos
     if (-not $Sesion) { $Sesion = Open-Sesion $Sistema }

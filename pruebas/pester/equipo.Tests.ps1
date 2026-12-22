@@ -1,0 +1,107 @@
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
+# Servicios y tareas programadas (ADR 0019), además de los vectores: cortes, simulación, la marca de inicio diferido y la
+# pantalla. Todo en memoria; lo real se prueba en la VM. Pester 3.4 ("Should Be", sin guion).
+. ([IO.Path]::Combine($PSScriptRoot, 'comun.ps1'))
+. ([IO.Path]::Combine($PSScriptRoot, 'comun-consola.ps1'))
+
+function New-Servicio([string]$Nombre, [string]$Valor, [bool]$PorUsuario = $false) {
+    $a = [OptimizerRebuild.Json]::Copiar(@($catalogo.Atomos | Where-Object { $_.tipo -ceq 'servicio' })[0])
+    $a.objetivo.nombre = $Nombre; $a.objetivo.por_usuario = $PorUsuario; $a.valor = $Valor; $a.relaciones.depende_de = @(); $a.relaciones.conflictos = @()
+    $a.id = 'svc-' + [OptimizerRebuild.Texto]::Sha256($Estricto.GetBytes("$Nombre$Valor$PorUsuario")).Substring(0, 16); $a
+}
+$tarea = @($catalogo.Atomos | Where-Object { $_.tipo -ceq 'tarea_programada' })[0]; $deRegistro = $catalogo.PorId['reg-5b2f19fafab8081a']
+# Uno de cada tipo. El servicio pasa a automático retrasado, que son dos escrituras
+$mezcla = @($deRegistro, (New-Servicio 'Medidor' 'automatico_retrasado'), (New-Servicio 'Copias' 'deshabilitado' $true), $tarea)
+function New-Mezcla {
+    $e = New-Object OptimizerRebuild.EquipoSimulado; $e.SembrarServicio('Medidor', 3, $false, $true, 'servicio'); $e.SembrarServicio('Copias', 2, $true, $false, 'plantilla')
+    $e.SembrarTarea($tarea.objetivo.carpeta + $tarea.objetivo.nombre, $true); New-SistemaPrueba (New-RegistroCatalogo) $Sid $e
+}
+function Get-Todo2($S) { $S.Registro.Volcado() + "`n--`n" + $S.Equipo.Volcado() }
+
+Describe 'Servicios y tareas' {
+    It 'si Windows acepta el inicio y rechaza la marca de inicio diferido, el servicio queda como estaba (B-01)' {
+        $s = New-Mezcla; $s.Equipo.Fallar('Medidor', 'sin_marca'); $antes = Get-Todo2 $s; $se = Open-Sesion $s; $a = $mezcla[1]
+        [void](Invoke-Aplicar $s $se @($a)); $e = @(@(Get-RespaldoEnDisco $s)[0].entradas | Where-Object { $_.id_atomo -ceq $a.id })[0]
+        "$($e.resultado) $($e.error.codigo) $((Get-Todo2 $s) -ceq $antes)" | Should BeExactly 'fallido ACCESO_DENEGADO True'
+        # Revertir sin confirmar no culpa a la persona: no hay nada que reponer
+        $r = Invoke-Revertir $s $se @(@{ id = $se.Respaldos[0].Doc.id }); @($r.intentos | Where-Object { $_.intento.error.codigo -ceq 'MODIFICADO_DESPUES' }).Count | Should Be 0
+        Get-Todo2 $s | Should BeExactly $antes
+    }
+    It 'si el servicio o la tarea dejan de existir justo antes de escribir, se omite con OBJETIVO_INEXISTENTE (B-02)' {
+        foreach ($x in @(@($mezcla[1], 'Medidor'), @($tarea, ($tarea.objetivo.carpeta + $tarea.objetivo.nombre)))) {
+            $s = New-Mezcla; $s.Equipo.Fallar($x[1], 'desaparece'); $se = Open-Sesion $s; [void](Invoke-Aplicar $s $se @($x[0]))
+            $e = @(@(Get-RespaldoEnDisco $s)[0].entradas | Where-Object { $_.id_atomo -ceq $x[0].id })[0]
+            # Se llegó a escribir: no lo frenó la relectura
+            "$($e.resultado) $($e.error.codigo) $($s.Equipo.Escrituras)" | Should BeExactly 'omitido OBJETIVO_INEXISTENTE 1'
+        }
+        foreach ($c in 2, 3, 1060) { (New-ErrorEquipo 'f' $c).codigo | Should BeExactly 'OBJETIVO_INEXISTENTE' }
+        (New-ErrorEquipo 'f' 5).codigo | Should BeExactly 'ACCESO_DENEGADO'
+    }
+    It 'un corte en cualquier paso de aplicar se puede revertir entero, y nunca se cambia nada sin respaldo' {
+        $s = New-Mezcla; $se = Open-Sesion $s; $s.Disco.Pasos.Revivir(); [void](Invoke-Aplicar $s $se $mezcla); $pasos = $s.Disco.Pasos.Cuenta; $mal = @()
+        @($s.Disco.Pasos.Nombres | Where-Object { $_ -ceq 'equipo:escrito' }).Count | Should Be 4
+        for ($n = 1; $n -le $pasos; $n++) {
+            $s = New-Mezcla; $se = Open-Sesion $s; $antes = Get-Todo2 $s; $s.Disco.Pasos.Revivir(); $s.Disco.Pasos.CortarEn = $n
+            try { [void](Invoke-Aplicar $s $se $mezcla) } catch { $null = $_ }
+            $s.Disco.Pasos.Revivir(); $cambio = (Get-Todo2 $s) -cne $antes; $se = Open-Sesion $s
+            if ($cambio -and -not $se.Respaldos.Count) { $mal += "$n sin respaldo"; continue }
+            if (-not $se.Respaldos.Count) { continue }
+            $sel = @(@{ id = $se.Respaldos[0].Doc.id }); $r = Invoke-Revertir $s $se $sel
+            # Cortado entre el inicio y la marca, el servicio no está ni como antes ni como quedó: hay que confirmarlo
+            if (@($r.intentos | Where-Object { $_.intento.error.codigo -ceq 'MODIFICADO_DESPUES' }).Count) { [void](Invoke-Revertir $s $se $sel $true) }
+            if ((Get-Todo2 $s) -cne $antes) { $mal += "$n no vuelve" }
+            $mal += @(Get-MalEnGuardados $s)
+        }
+        $mal -join ', ' | Should BeExactly ''; $pasos -gt 15 | Should Be $true
+    }
+    It 'un corte en cualquier paso de revertir se termina al repetirlo' {
+        $s = New-Mezcla; $inicial = Get-Todo2 $s; $se = Open-Sesion $s; [void](Invoke-Aplicar $s $se $mezcla); $s.Disco.Pasos.Revivir(); [void](Invoke-Revertir $s $se @(@{ id = $se.Respaldos[0].Doc.id })); $pasos = $s.Disco.Pasos.Cuenta; $mal = @()
+        Get-Todo2 $s | Should BeExactly $inicial
+        for ($n = 1; $n -le $pasos; $n++) {
+            $s = New-Mezcla; $se = Open-Sesion $s; [void](Invoke-Aplicar $s $se $mezcla); $sel = @(@{ id = $se.Respaldos[0].Doc.id }); $s.Disco.Pasos.Revivir(); $s.Disco.Pasos.CortarEn = $n
+            try { [void](Invoke-Revertir $s $se $sel) } catch { $null = $_ }
+            $s.Disco.Pasos.Revivir(); $se = Open-Sesion $s; [void](Invoke-Revertir $s $se $sel $true)
+            if ((Get-Todo2 $s) -cne $inicial) { $mal += "$n" }
+        }
+        $mal -join ', ' | Should BeExactly ''
+    }
+    It 'el respaldo lleva la versión 1.2.0 solo si tiene servicios o tareas' {
+        foreach ($x in @(@($deRegistro), '1.0.0'), @(@($tarea), '1.2.0'), @($mezcla, '1.2.0')) {
+            $s = New-Mezcla; $se = Open-Sesion $s; [void](Invoke-Aplicar $s $se $x[0]); @(Get-RespaldoEnDisco $s)[0].version_esquema | Should BeExactly $x[1]
+        }
+    }
+    It 'la marca de inicio diferido no se escribe si ya está como debe' {
+        foreach ($x in @('automatico', 3, $false, 1), @('automatico', 3, $true, 2), @('automatico_retrasado', 4, $true, 1), @('manual', 2, $true, 1), @('deshabilitado', 2, $false, 1)) {
+            $s = New-Mezcla; $s.Equipo.SembrarServicio('Medidor', $x[1], $x[2], $false, 'servicio'); $antes = $s.Equipo.Volcado(); $se = Open-Sesion $s
+            [void](Invoke-Aplicar $s $se @(New-Servicio 'Medidor' $x[0])); "$x $($s.Equipo.Escrituras)" | Should BeExactly "$x $($x[3])"
+            [void](Invoke-Revertir $s $se @(@{ id = $se.Respaldos[0].Doc.id })); $s.Equipo.Volcado() | Should BeExactly $antes
+        }
+    }
+    It 'la simulación copia lo que hay y no escribe en el equipo' {
+        $real = New-Mezcla; $real.Equipo.SembrarServicio('Ajeno', 3, $false, $false, 'controlador'); $real.Equipo.Fallar('Copias', 'ilegible'); $antes = $real.Equipo.Volcado()
+        $de = $mezcla + @((New-Servicio 'NoEsta' 'manual'), (New-Servicio 'Ajeno' 'deshabilitado')); $s = ConvertTo-Simulado $real $de
+        foreach ($a in $de) { $o = Get-ObjetivoResuelto $a $Sid; "$($a.id) $((Get-Lectura $s $a $o).deteccion)" | Should BeExactly "$($a.id) $((Get-Lectura $real $a $o).deteccion)" }
+        [void](Invoke-Aplicar $s (Open-Sesion $s) $de); $s.Equipo.Escrituras | Should Be 3; $real.Equipo.Escrituras | Should Be 0; $real.Equipo.Volcado() | Should BeExactly $antes
+    }
+    It 'una plantilla que no llegó al registro de Windows no se da por hecha' {
+        $a = New-Servicio 'Copias' 'deshabilitado' $true; $k = 'HKLM\SYSTEM\CurrentControlSet\Services\Copias'
+        foreach ($x in @('04000000', 'aplicado', ''), @('02000000', 'fallido', 'PROTEGIDO')) {
+            $s = New-Mezcla; $se = Open-Sesion $s; $s.Simulado = $false; $s.Registro.SembrarValor($k, 'Start', 4, '04000000'); $w = $s.Registro.Copiar(); $w.SembrarValor($k, 'Start', 4, $x[0]); $s.Afuera = New-LecturaDe $w
+            $r = Invoke-Aplicar $s $se @($a); $e = $r.respaldo.Doc.entradas[0]; "$($e.resultado) $($e.error.codigo) $([bool]$r.sin_confirmar)" | Should BeExactly "$($x[1]) $($x[2]) $($x[1] -ceq 'fallido')"
+        }
+    }
+    It 'la pantalla aplica y revierte servicios y tareas, y dice cómo están y cómo quedan' {
+        $con = @($catalogo.Caracteristicas | Where-Object { @($_.atomos | Where-Object { $catalogo.PorId[$_].tipo -cne 'registro' }).Count })
+        $con.Count -gt 5 | Should Be $true; $s = New-SistemaPrueba (New-RegistroCatalogo); $antes = $s.Equipo.Volcado(); $de = @(Get-Marcar @($con | ForEach-Object { $_.id }))
+        $r = Invoke-Consola ($de + $aplicar) $s; $s.Equipo.Volcado() | Should Not BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
+        foreach ($k in 'ui.objetivo.servicio', 'ui.objetivo.tarea', 'ui.tarea.habilitada', 'ui.tarea.deshabilitada', 'ui.inicio.automatico', 'ui.inicio.deshabilitado') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        $r = Invoke-Consola $revertir $s; $s.Equipo.Volcado() | Should BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
+        Test-Muestra $r.texto 'ui.revertir.vuelve' | Should Be $true
+    }
+    It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        $solo = @($catalogo.Caracteristicas | Where-Object { -not @($_.atomos | Where-Object { $catalogo.PorId[$_].tipo -ceq 'registro' }).Count }); $solo.Count -gt 0 | Should Be $true
+        foreach ($c in $solo) { "$($c.id) $($app.Arbol.Visibles -contains $c.id)" | Should BeExactly "$($c.id) False" }
+        foreach ($a in $catalogo.Atomos) { if ($a.tipo -cne 'registro') { "$($a.id) $($app.Motivos[$a.id])" | Should BeExactly "$($a.id) NO_APLICABLE" } }
+    }
+}

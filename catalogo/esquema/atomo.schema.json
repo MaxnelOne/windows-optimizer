@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/atomo.schema.json",
-  "x-version": "1.1.0",
+  "x-version": "1.2.0",
   "x-estado": "congelado",
   "x-regla": "R-ATO-ESTRUCTURA",
   "$comment": "Campos obligatorios del átomo y prohibición de campos desconocidos.",
@@ -245,7 +245,6 @@
       }
     },
     {
-      "x-estado": "provisional",
       "x-regla": "R-ALC-TIPO-SISTEMA",
       "$comment": "Tipos que siempre tocan configuración de máquina.",
       "if": {
@@ -256,7 +255,30 @@
           "tipo": {
             "enum": [
               "servicio",
-              "tarea_programada",
+              "tarea_programada"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "alcance": {
+            "const": "sistema"
+          }
+        }
+      }
+    },
+    {
+      "x-estado": "provisional",
+      "x-regla": "R-ALC-TIPO-SISTEMA",
+      "$comment": "Tipos que siempre tocan configuración de máquina.",
+      "if": {
+        "required": [
+          "tipo"
+        ],
+        "properties": {
+          "tipo": {
+            "enum": [
               "caracteristica_opcional",
               "capacidad",
               "hosts",
@@ -707,7 +729,6 @@
       ]
     },
     "objetivo_servicio": {
-      "x-estado": "provisional",
       "x-regla": "R-SVC-OBJETIVO",
       "$comment": "Objetivo de un átomo de servicio.",
       "description": "Servicio de Windows.",
@@ -721,29 +742,42 @@
         "nombre": {
           "type": "string",
           "pattern": "^[^\\\\/]+$",
-          "description": "Nombre corto del servicio (no el nombre para mostrar)."
+          "description": "Nombre corto del servicio (no el nombre para mostrar ni el de una instancia <nombre>_<sufijo>)."
         },
         "por_usuario": {
           "type": "boolean",
-          "description": "true si es una plantilla de servicio por usuario (p. ej. CDPUserSvc): el motor actúa sobre la plantilla y sobre las instancias <nombre>_<sufijo>."
+          "description": "true si es una plantilla de servicio por usuario (p. ej. OneSyncSvc): se cambia solo la plantilla, y Windows crea con ella las instancias <nombre>_<sufijo> cuando cada persona inicia sesión (ADR 0019)."
         }
       }
     },
     "reglas_servicio": {
-      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo servicio.",
       "allOf": [
         {
           "x-regla": "R-SVC-ACCION",
-          "$comment": "Acciones de servicio.",
+          "$comment": "Acciones de servicio. detener, iniciar y eliminar no se ofrecen (ADR 0019) y siguen provisionales.",
           "properties": {
             "accion": {
-              "enum": [
-                "establecer_inicio",
-                "detener",
-                "iniciar",
-                "eliminar"
+              "anyOf": [
+                {
+                  "const": "establecer_inicio"
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Afuera de la versión 0.2 (ADR 0019).",
+                  "const": "detener"
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Afuera de la versión 0.2 (ADR 0019).",
+                  "const": "iniciar"
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Afuera de la versión 0.2 (ADR 0019).",
+                  "const": "eliminar"
+                }
               ]
             }
           }
@@ -757,7 +791,7 @@
         },
         {
           "x-regla": "R-SVC-VALOR",
-          "$comment": "establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor.",
+          "$comment": "establecer_inicio lleva un tipo de inicio; las demás acciones no llevan valor. Los inicios de los controladores (arranque y sistema) no se ofrecen.",
           "if": {
             "required": [
               "accion"
@@ -776,8 +810,6 @@
               "valor": {
                 "type": "string",
                 "enum": [
-                  "arranque",
-                  "sistema",
                   "automatico",
                   "automatico_retrasado",
                   "manual",
@@ -793,7 +825,6 @@
       ]
     },
     "objetivo_tarea_programada": {
-      "x-estado": "provisional",
       "x-regla": "R-TSK-OBJETIVO",
       "$comment": "Objetivo de un átomo de tarea programada.",
       "description": "Tarea del Programador de tareas.",
@@ -817,19 +848,26 @@
       }
     },
     "reglas_tarea_programada": {
-      "x-estado": "provisional",
       "$comment": "Agrupa las reglas del tipo; sin x-regla propia porque no afirma nada por sí mismo.",
       "description": "Reglas del tipo tarea_programada.",
       "allOf": [
         {
           "x-regla": "R-TSK-ACCION",
-          "$comment": "Acciones de tarea programada.",
+          "$comment": "Acciones de tarea programada. eliminar no se ofrece (ADR 0019) y sigue provisional.",
           "properties": {
             "accion": {
-              "enum": [
-                "deshabilitar",
-                "habilitar",
-                "eliminar"
+              "anyOf": [
+                {
+                  "enum": [
+                    "deshabilitar",
+                    "habilitar"
+                  ]
+                },
+                {
+                  "x-estado": "provisional",
+                  "$comment": "Afuera de la versión 0.2 (ADR 0019).",
+                  "const": "eliminar"
+                }
               ]
             }
           }

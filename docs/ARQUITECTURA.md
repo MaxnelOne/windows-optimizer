@@ -73,7 +73,7 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `FUENTE_NO_DISPONIBLE` | restaurar necesita una fuente (Tienda, Windows Update, medio) que no hay |
 | `MODIFICADO_DESPUES` | al revertir, alguien lo había cambiado y no se confirmó pisarlo (ADR 0011) |
 | `NO_SOPORTADO_EN_MOTOR` | el motor no conoce algo del átomo o de la entrada (ADR 0008) |
-| `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar |
+| `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar, o ya no está al revertir (ADR 0019) |
 | `PROTEGIDO` | la escritura no quedó (Tamper Protection, TrustedInstaller, clave protegida) |
 | `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar o leer: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Al empezar solo se avisa; en una entrada, el plan se frenó antes de llegar a ella |
 | `MODIFICADO_ANTES` | el objetivo cambió por fuera entre la captura y la escritura: no se tocó (ADR 0007) |
@@ -182,10 +182,12 @@ nunca se commitean).
 - [0016](adr/0016-lectura-independiente-del-registro.md) Lectura independiente del registro
 - [0017](adr/0017-arbol-de-grupos.md) Árbol de grupos, opciones y conjuntos
 - [0018](adr/0018-orden-de-las-opciones.md) Orden de las opciones en pantalla (contrato 1.1.0)
+- [0019](adr/0019-servicios-y-tareas.md) Servicios y tareas programadas (contrato 1.2.0)
 
 ## Fases de la sesión A
-- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.1.0
-  (núcleo y `registro`); los otros 13 tipos y `eliminar_clave`, provisionales (ADR 0008).
+- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.2.0
+  (núcleo, `registro`, `servicio` y `tarea_programada`); los otros 11 tipos y las acciones que eliminan, detienen o
+  arrancan, provisionales (ADR 0008 y 0019).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado
   exacto, y extractores **por fuente** que emiten átomos de cualquier tipo, con un filtro de salida
   `--fuente <id>... --tipo <tipo>...` (la primera rebanada, T-006, es `--tipo registro` con colmena

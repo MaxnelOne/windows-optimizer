@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/comun.schema.json",
-  "x-version": "1.1.0",
+  "x-version": "1.2.0",
   "x-estado": "congelado",
   "title": "Definiciones comunes",
   "description": "Tipos compartidos por los esquemas de átomo, agrupación, respaldo, ediciones y textos. No valida documentos por sí mismo: solo se referencia con $ref.",
@@ -75,7 +75,7 @@
     "tipo_atomo": {
       "x-regla": "R-ATO-TIPO",
       "$comment": "Lista cerrada de tipos de átomo; agregar uno es un cambio MENOR del esquema (ADR 0004).",
-      "description": "Tipo de cambio del sistema. Está congelado el que no tiene x-estado provisional en atomo.schema.json#/$defs/reglas_<tipo>; hoy, solo registro (D-05).",
+      "description": "Tipo de cambio del sistema. Está congelado el que no tiene x-estado provisional en atomo.schema.json#/$defs/reglas_<tipo>; hoy, registro (D-05), servicio y tarea_programada (ADR 0019).",
       "type": "string",
       "enum": [
         "registro",

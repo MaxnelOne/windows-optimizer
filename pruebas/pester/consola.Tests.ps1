@@ -54,6 +54,21 @@ Describe 'Consola' {
         $e = @(Get-RespaldoEnDisco $s)[0].entradas
         "$($e.Count) $(@($e | Where-Object { Test-Revertible $_ }).Count) $($r.quedan) $(Test-Muestra $r.texto 'ui.aviso.nada_marcado')" | Should BeExactly '3 2 0 True'
     }
+    It 'marca lo que ya está aplicado, entero o en parte, y lo recalcula después de aplicar' {
+        $t = Get-Marcado $catalogo.Textos; $grupo = $catalogo.Textos['tema.modo-oscuro.titulo']
+        $fila = { param($cuadro, $titulo) @($cuadro | Where-Object { $_.Contains($titulo) -and $_.Contains($t['ui.marca.no']) })[0] }
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores) + $aplicar + 'Esc') $s; $c = $r.app.Pantalla.Cuadros
+        $sola = $catalogo.Textos["caracteristica.$($colores[2]).titulo"]
+        $ya = $t['ui.marca.aplicada_ascii']; $antes = $c[0]; $despues = $c[$c.Count - 1]
+        "$((& $fila $antes $sola).Contains($ya)) $((& $fila $antes $grupo).Contains($ya)) $((& $fila $despues $sola).Contains($ya)) $((& $fila $despues $grupo).Contains($ya))" | Should BeExactly 'False False True True'
+        # En una consola que tiene los símbolos; aplicada una sola parte del grupo
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $c1 = $catalogo.Clone(); $c1.Textos = $t
+        $p = New-PantallaPrueba (@(Get-Marcar $colores[0]) + $aplicar + 'Esc') $t; $p.Simbolos = $true
+        [void](Start-Consola (New-App $c1 $s (Open-Sesion $s) $p)); $ultimo = $p.Cuadros[$p.Cuadros.Count - 1]
+        "$((& $fila $ultimo $grupo).Contains($t['ui.marca.aplicada_parte'])) $((& $fila $ultimo $sola).Contains($t['ui.marca.aplicada']))" | Should BeExactly 'True False'
+        Test-Muestra ($p.Salida -join "`n") 'ui.pie.leyenda' | Should Be $true
+        ($p.Salida -join "`n").Contains($t['ui.marca.aplicada_ascii']) | Should Be $false
+    }
     It 'Esc vuelve un paso por vez sin revertir nada' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); [void](Invoke-Consola (@(Get-Marcar $colores) + $aplicar) $s); $antes = $s.Registro.Volcado()
         $r = Invoke-Consola @('ui.tecla.revertir', 'Enter', 'Enter', 'Esc', 'Esc', 'Esc', 'Esc', 'Abajo') $s
@@ -85,7 +100,8 @@ Describe 'Consola' {
     It 'sin usuario destino no se ofrece ningún cambio de usuario, y se dice por qué' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $s.UsuarioDestino = $null
         $r = Invoke-Consola @('Enter', 'ui.tecla.ocultas', 'Enter', 'Abajo', 'Espacio', 'ui.tecla.aplicar') $s
-        $deUsuario = @($r.app.PorCaracteristica[[string[]]$r.app.Arbol.Visibles] | Where-Object { @($_.atomos | Where-Object { $catalogo.PorId[$_].objetivo.colmena -ceq 'HKCU' }).Count }).Count
+        # Una opción puede seguir a la vista por sus cambios de equipo; los de usuario, ninguno
+        $deUsuario = @($catalogo.Atomos | Where-Object { $_.objetivo.colmena -ceq 'HKCU' -and -not $r.app.Motivos[$_.id] }).Count
         "$deUsuario $(Test-Muestra $r.texto 'ui.inicio.sin_usuario') $(Test-Muestra $r.texto 'ui.filtro.usuario_destino')" | Should BeExactly '0 True True'
         Get-Suelto $r.texto | Should BeExactly ''
     }
@@ -243,7 +259,7 @@ Describe 'Grupos' {
     }
     It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
         $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
-        $g | Should Match '▼ \[Parte\] Grupo 2 +riesgo medio +1 de 3 en Sí, 0 aplicadas'
+        $g | Should Match '▼ \[Parte\] +Grupo 2 +riesgo medio +1 de 3 en Sí, 0 aplicadas'
         $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*2 de 3 en Sí'
         @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 3 en Sí'
     }
@@ -254,7 +270,7 @@ Describe 'Grupos' {
     }
     It 'una opción de un conjunto se ve marcada en los dos lugares y entra una sola vez en el plan' {
         $e = Invoke-Pasos 'Abajo', 'Espacio', 'Derecha'; $f = @(Get-Filas $e)
-        $f[1] | Should Match '\[Sí\] +Conjunto'; $f[2] | Should Match '\[Sí\] +¿Opción g1.03\?'; $f[4] | Should Match '\[Parte\] Grupo 1'; $f[5] | Should Match '\[Parte\] Grupo 2'
+        $f[1] | Should Match '\[Sí\] +Conjunto'; $f[2] | Should Match '\[Sí\] +¿Opción g1.03\?'; $f[4] | Should Match '\[Parte\] +Grupo 1'; $f[5] | Should Match '\[Parte\] +Grupo 2'
         @((Get-PlanDe $app $e.Eleccion).orden).Count | Should Be 2
     }
     It 'dice cuántas partes están ocultas, en el tema y en el grupo' {
@@ -328,7 +344,7 @@ Describe 'Simulación' {
         $real = New-SistemaPrueba (New-RegistroCatalogo); $antes = $real.Registro.Volcado(); $s = ConvertTo-Simulado $real $catalogo.Atomos
         [object]::ReferenceEquals($s.Registro, $real.Registro) -or [object]::ReferenceEquals($s.Disco, $real.Disco) | Should Be $false
         $real.Registro.Pasos.CortarEn = 1 # cualquier escritura en el "verdadero" cortaría el programa
-        foreach ($a in $catalogo.Atomos) { $o = Resolve-Objetivo $a $Sid; "$($a.id) $(Get-Deteccion $s.Registro $a $o)" | Should BeExactly "$($a.id) $(Get-Deteccion $real.Registro $a $o)" }
+        foreach ($a in $catalogo.Atomos) { $o = Get-ObjetivoResuelto $a $Sid; "$($a.id) $((Get-Lectura $s $a $o).deteccion)" | Should BeExactly "$($a.id) $((Get-Lectura $real $a $o).deteccion)" }
         $r = Invoke-Consola ($todas + $aplicar + $revertir + 'Esc') $s
         Test-Muestra $r.texto 'ui.resultado.revertido' | Should Be $true
         "$($real.Registro.Escrituras) $($real.Registro.Pasos.Cuenta)" | Should BeExactly '0 0'

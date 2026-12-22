@@ -151,11 +151,18 @@ function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, 
     }
     elseif ($Marcadas.Contains($id)) { $marca = $Marcas.si; $c = 'Green' }
     if ($Vista.Arbol) { $signo = '  '; if ($Fila.partes) { $signo = $Marcas.plegado; if ($Estado.Abiertos -ccontains $Fila.id) { $signo = $Marcas.desplegado }; $signo += ' ' } elseif ($Fila.padre) { $signo = '    ' } }
+    if ($Vista.Actual) { $ya = ' ' * $Marcas.ya.aplicada.Length; if ($Fila.actual) { $ya = $Marcas.ya[$Fila.actual] }; $marca += ' ' + $ya }
     $cursor = $Marcas.cursor; if (-not $aca) { $cursor = ' ' * $cursor.Length }
     $largo = $Anchos.titulo; if ($Fila.padre) { $largo -= 2 }
     $t = $cursor + ' ' + $signo + $marca + ' ' + (Get-Recortado $Fila.titulo $largo $Recorte).PadRight($largo)
     if ($Anchos.alerta) { $t += '  ' + (Get-Recortado ([string]$Fila.alerta) $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
     @{ t = ($t + '  ' + (Get-Recortado ([string]$dice) $Anchos.estado $Recorte)).TrimEnd(); c = $c; i = $aca }
+}
+# Las marcas de lo que ya está aplicado, del mismo ancho. Sin una fuente que tenga ✓ y ◐, las de ASCII
+function Get-MarcasActual($App) {
+    $t = $App.Catalogo.Textos; $fin = '_ascii'; if ($App.Pantalla.Simbolos) { $fin = '' }
+    $a = Get-Texto $t "ui.marca.aplicada$fin"; $p = Get-Texto $t "ui.marca.aplicada_parte$fin"; $n = [Math]::Max($a.Length, $p.Length)
+    @{ aplicada = $a.PadRight($n); parte = $p.PadRight($n) }
 }
 # Cuántas partes de un grupo están marcadas y cuántas aplicadas
 function Get-Cuenta($App, $Nodo, [int]$Marcadas) { Get-Texto $App.Catalogo.Textos 'ui.grupo.cuenta' @{ marcadas = $Marcadas; n = $Nodo.partes.Count; aplicadas = $Nodo.aplicadas } }
@@ -207,6 +214,7 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
         foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k]) { $marcas[$k] = $marcas[$k].PadRight($mayor) } }
         $fijo = $marcas.cursor.Length + $marcas.si.Length + 4
         if ($Vista.Arbol) { $fijo += 2 }
+        if ($Vista.Actual) { $marcas.ya = Get-MarcasActual $App; $fijo += $marcas.ya.aplicada.Length + 1 }
         $w = @{ todo = $Ancho; alerta = $lista.alerta; estado = $lista.estado }; $libre = $Ancho - $fijo - $w.estado; if ($w.alerta) { $libre -= $w.alerta + 2 }
         # En una ventana angosta se achica todo, no solo el título
         foreach ($k in 'alerta', 'estado') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - 9)); $w[$k] -= $quita; $libre += $quita }

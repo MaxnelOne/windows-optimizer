@@ -53,6 +53,93 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "reg-37d4c26805a836f4"
+      ],
+      "id": "apagar-actualizaciones.automaticas",
+      "orden": 20,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-288f6da39217a633",
+        "reg-37280bc4fa321d1c",
+        "reg-ad3fe829067cef95",
+        "reg-45f3c221e24a8406",
+        "reg-a2a20d192f6f5b20",
+        "reg-496221d4e6ef1576"
+      ],
+      "id": "apagar-actualizaciones.conexion",
+      "orden": 10,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-a741663b4ba77bc6",
+        "reg-dcc267cc83135182"
+      ],
+      "id": "apagar-actualizaciones.controladores",
+      "orden": 60,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-514fadd0fa12d380"
+      ],
+      "id": "apagar-actualizaciones.defender",
+      "orden": 80,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-21ef687c5e221547"
+      ],
+      "id": "apagar-actualizaciones.manual",
+      "orden": 30,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "svc-38490bbbc4784a49",
+        "svc-0d67156b11b92f72"
+      ],
+      "id": "apagar-actualizaciones.servicios",
+      "orden": 40,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "tsk-7642c60c4947bf0c"
+      ],
+      "id": "apagar-actualizaciones.tarea",
+      "orden": 50,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "reg-feea336961ab030a"
+      ],
+      "id": "apagar-actualizaciones.tienda",
+      "orden": 70,
+      "recomendacion": "opcional",
+      "tema": "apagar-actualizaciones"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-5b2f19fafab8081a"
       ],
       "id": "apariencia.oscuro-aplicaciones",
@@ -246,6 +333,16 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "tsk-adfd70bf57a8e083"
+      ],
+      "id": "avisos.sin-aviso-de-arranque",
+      "orden": 50,
+      "recomendacion": "opcional",
+      "tema": "avisos"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-15396be2d7bd3776"
       ],
       "id": "avisos.sin-centro",
@@ -429,7 +526,7 @@
         "reg-43820ae7fe04bca8"
       ],
       "id": "busqueda.sin-consultas-de-red",
-      "orden": 60,
+      "orden": 70,
       "recomendacion": "opcional",
       "tema": "busqueda"
     },
@@ -440,6 +537,16 @@
       ],
       "id": "busqueda.sin-destacados",
       "orden": 30,
+      "recomendacion": "opcional",
+      "tema": "busqueda"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "svc-57a3151d55535749"
+      ],
+      "id": "busqueda.sin-indice",
+      "orden": 60,
       "recomendacion": "opcional",
       "tema": "busqueda"
     },
@@ -509,7 +616,7 @@
         "reg-706228b8b7951b72"
       ],
       "id": "cuenta.sin-encontrar-dispositivo",
-      "orden": 60,
+      "orden": 70,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -539,7 +646,7 @@
         "reg-45619c2b5f59eb14"
       ],
       "id": "cuenta.sin-instalar-a-distancia",
-      "orden": 110,
+      "orden": 120,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -559,7 +666,7 @@
         "reg-60aeceefe1504eb9"
       ],
       "id": "cuenta.sin-otros-dispositivos",
-      "orden": 90,
+      "orden": 100,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -569,7 +676,17 @@
         "reg-7041c8d262aa55e4"
       ],
       "id": "cuenta.sin-reanudar",
-      "orden": 80,
+      "orden": 90,
+      "recomendacion": "opcional",
+      "tema": "cuenta"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "svc-fb7f0573b00a60b7"
+      ],
+      "id": "cuenta.sin-sincronizar-correo",
+      "orden": 60,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -579,7 +696,7 @@
         "reg-ce574e8d359af375"
       ],
       "id": "cuenta.sin-uso-en-proximidad",
-      "orden": 100,
+      "orden": 110,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -589,7 +706,7 @@
         "reg-05e3d6f8e19039f5"
       ],
       "id": "cuenta.sin-vincular-telefono",
-      "orden": 70,
+      "orden": 80,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -599,7 +716,7 @@
         "reg-ae687143c0090ae4"
       ],
       "id": "diagnostico.informes-sin-extras",
-      "orden": 80,
+      "orden": 90,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -610,7 +727,7 @@
         "reg-8c16698dd82c23ec"
       ],
       "id": "diagnostico.menos-registros",
-      "orden": 20,
+      "orden": 30,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -625,12 +742,14 @@
       "tema": "diagnostico"
     },
     {
-      "aplicacion": "todos_o_ninguno",
+      "aplicacion": "los_compatibles",
       "atomos": [
-        "reg-3614294336d84c35"
+        "reg-3614294336d84c35",
+        "svc-fa86e70d890e5821",
+        "tsk-c5546df4a3c6650d"
       ],
       "id": "diagnostico.sin-asistente-de-compatibilidad",
-      "orden": 120,
+      "orden": 130,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -640,7 +759,7 @@
         "reg-1dfe16aae3c86a30"
       ],
       "id": "diagnostico.sin-aviso-de-cambios",
-      "orden": 30,
+      "orden": 40,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -650,7 +769,7 @@
         "reg-160e4d3c227de64e"
       ],
       "id": "diagnostico.sin-copia-de-mensajes",
-      "orden": 120,
+      "orden": 130,
       "recomendacion": "opcional",
       "tema": "cuenta"
     },
@@ -660,7 +779,7 @@
         "reg-646322d25cd58191"
       ],
       "id": "diagnostico.sin-grabador-de-pasos",
-      "orden": 110,
+      "orden": 120,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -672,28 +791,32 @@
         "reg-2d1db6f8357b0c4a"
       ],
       "id": "diagnostico.sin-historial-de-actividad",
-      "orden": 100,
+      "orden": 110,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
     {
-      "aplicacion": "todos_o_ninguno",
+      "aplicacion": "los_compatibles",
       "atomos": [
-        "reg-f74956629eda4d99"
+        "reg-f74956629eda4d99",
+        "tsk-c3ab1ac1ed07bbc8"
       ],
       "id": "diagnostico.sin-informes-de-errores",
-      "orden": 70,
+      "orden": 80,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
     {
-      "aplicacion": "todos_o_ninguno",
+      "aplicacion": "los_compatibles",
       "atomos": [
         "reg-88d0f4b0c42f4201",
-        "reg-4e9bc879df247085"
+        "reg-4e9bc879df247085",
+        "tsk-31ab8f1c2998409c",
+        "tsk-bb368c0cffafe6ce",
+        "tsk-e45343d7f7b395c0"
       ],
       "id": "diagnostico.sin-inventario",
-      "orden": 60,
+      "orden": 70,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -709,12 +832,16 @@
       "tema": "escritura"
     },
     {
-      "aplicacion": "todos_o_ninguno",
+      "aplicacion": "los_compatibles",
       "atomos": [
-        "reg-88bf6bb65a71203b"
+        "reg-88bf6bb65a71203b",
+        "tsk-1d252b1446cd0a3f",
+        "tsk-266523c7807b62a5",
+        "tsk-f20b94dd7c047d0d",
+        "tsk-a9622f99b177df66"
       ],
       "id": "diagnostico.sin-programa-de-mejora",
-      "orden": 50,
+      "orden": 60,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -724,7 +851,7 @@
         "reg-942bcd37488e7347"
       ],
       "id": "diagnostico.sin-proxy",
-      "orden": 40,
+      "orden": 50,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -734,7 +861,7 @@
         "reg-ee74a035540129e1"
       ],
       "id": "diagnostico.sin-registro-de-directivas",
-      "orden": 150,
+      "orden": 160,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -744,7 +871,17 @@
         "reg-8bca7ac3bcefc54b"
       ],
       "id": "diagnostico.sin-revision-programada",
-      "orden": 130,
+      "orden": 140,
+      "recomendacion": "opcional",
+      "tema": "diagnostico"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "svc-b9ba1cb67d9fceb9"
+      ],
+      "id": "diagnostico.sin-servicio-de-telemetria",
+      "orden": 20,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -754,7 +891,7 @@
         "reg-70a6407bea176fe5"
       ],
       "id": "diagnostico.visor-sin-enlaces",
-      "orden": 140,
+      "orden": 150,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -764,7 +901,7 @@
         "reg-0d0f1c76095f5230"
       ],
       "id": "diagnostico.volcado-chico",
-      "orden": 90,
+      "orden": 100,
       "recomendacion": "opcional",
       "tema": "diagnostico"
     },
@@ -1001,6 +1138,16 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "tsk-dcf30a3885827402"
+      ],
+      "id": "energia.sin-analisis-de-consumo",
+      "orden": 80,
+      "recomendacion": "opcional",
+      "tema": "energia"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-2c95f2e29a0cbcb0"
       ],
       "id": "energia.sin-despertar-por-mantenimiento",
@@ -1179,6 +1326,16 @@
       ],
       "id": "ia.sin-recall",
       "orden": 10,
+      "recomendacion": "opcional",
+      "tema": "inteligencia-artificial"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
+        "svc-2953831ef56b0a27"
+      ],
+      "id": "ia.sin-servicio-al-arrancar",
+      "orden": 40,
       "recomendacion": "opcional",
       "tema": "inteligencia-artificial"
     },
@@ -1557,10 +1714,12 @@
       "tema": "escritura"
     },
     {
-      "aplicacion": "todos_o_ninguno",
+      "aplicacion": "los_compatibles",
       "atomos": [
         "reg-5af8eee3a21639b0",
-        "reg-2c6a1d0adb473681"
+        "reg-2c6a1d0adb473681",
+        "tsk-b02ce47d78efb6c7",
+        "tsk-c5716090b8fb0b2c"
       ],
       "id": "privacidad.opinion",
       "orden": 50,
@@ -1585,7 +1744,7 @@
         "reg-170d3a95c64831c2"
       ],
       "id": "privacidad.reproductor-sin-internet",
-      "orden": 70,
+      "orden": 80,
       "recomendacion": "opcional",
       "tema": "privacidad"
     },
@@ -1613,11 +1772,21 @@
     {
       "aplicacion": "todos_o_ninguno",
       "atomos": [
+        "svc-c7983489600ebd1a"
+      ],
+      "id": "privacidad.sin-mapas-descargados",
+      "orden": 70,
+      "recomendacion": "opcional",
+      "tema": "privacidad"
+    },
+    {
+      "aplicacion": "todos_o_ninguno",
+      "atomos": [
         "reg-71ecb06b98de45bd",
         "reg-8dd70fe37086784f"
       ],
       "id": "privacidad.sin-prueba-de-conexion",
-      "orden": 80,
+      "orden": 90,
       "recomendacion": "opcional",
       "tema": "privacidad"
     },
@@ -2365,6 +2534,11 @@
     {
       "id": "actualizaciones",
       "orden": 290
+    },
+    {
+      "id": "apagar-actualizaciones",
+      "orden": 295,
+      "padre": "actualizaciones"
     },
     {
       "id": "uso",
