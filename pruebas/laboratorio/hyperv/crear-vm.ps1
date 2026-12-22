@@ -72,6 +72,17 @@ try {
             if (-not $Reemplazar) { $codigo = 6; throw "ya existe la VM $Nombre o la carpeta $Carpeta. Usa -Reemplazar para crearla de nuevo." }
             if ($previa) {
                 if ($previa.Notes -notmatch '^OptLab-HyperV ') { throw "la VM $Nombre no es del laboratorio: no se toca" }
+            # Primero las copias de clonar-vm.ps1: dependen del disco base de esta
+            foreach ($c in @(Get-VM | Where-Object { $_.Notes -ceq $previa.Notes -and $_.Name -cne $Nombre })) {
+                if ($c.State -ne 'Off') { Stop-VM -VM $c -TurnOff -Force }
+                $dir = [IO.Path]::Combine([IO.Path]::GetDirectoryName($Carpeta), $c.Name)
+                Get-VMSnapshot -VM $c | Remove-VMSnapshot
+                Remove-VM -VM $c -Force
+                if ([IO.File]::Exists([IO.Path]::Combine($dir, 'disco.vhdx'))) { [IO.Directory]::Delete($dir, $true) }
+                Write-Paso "borrada la copia $($c.Name)"
+            }
+            $disco = [IO.Path]::Combine($Carpeta, 'disco.vhdx')
+            if ([IO.File]::Exists($disco)) { [IO.File]::SetAttributes($disco, [IO.File]::GetAttributes($disco) -band -bnot [IO.FileAttributes]::ReadOnly) }
                 if ($previa.State -ne 'Off') { Stop-VM -VM $previa -TurnOff -Force }
                 Get-VMSnapshot -VM $previa | Remove-VMSnapshot
                 Remove-VM -VM $previa -Force
