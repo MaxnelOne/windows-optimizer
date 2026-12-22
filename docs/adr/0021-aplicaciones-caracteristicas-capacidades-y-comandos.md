@@ -31,6 +31,7 @@ Siguen provisionales: `appx` con ámbito `todos_usuarios`, `caracteristica_opcio
 | Aplicado si | `desinstalar`: no está instalado para el usuario destino. `desaprovisionar`: no está aprovisionado |
 | No está ni instalado ni aprovisionado | `no_aplicable`: se oculta |
 | `desinstalar` reversible y el paquete no está aprovisionado | `no_aplicable`; si llega a aplicarse, `omitido` con `FUENTE_NO_DISPONIBLE`. Sin el paquete en el equipo no habría de dónde volver |
+| `desinstalar` irreversible de un paquete sin aprovisionar | después de quitarlo ya no aparece: para la confirmación eso cuenta como quitado, no como `PROTEGIDO`. Un paquete que no está ni instalado ni aprovisionado es `OBJETIVO_INEXISTENTE` |
 | Escribir | `desinstalar`: `Remove-AppxPackage` del paquete del usuario destino. `desaprovisionar`: `Remove-AppxProvisionedPackage -Online`. Lo instalado en las cuentas no se toca |
 | Revertir `desinstalar` | registrar el paquete aprovisionado para el usuario destino (`Add-AppxPackage -Register -DisableDevelopmentMode` con su manifiesto). El aprovisionamiento no se toca. Si ya no está aprovisionado, `omitido` con `FUENTE_NO_DISPONIBLE` |
 | Usuario destino | el registro solo se puede hacer desde la cuenta de esa persona. Si el programa se elevó con otra cuenta, las opciones de `appx` para el usuario se ocultan con `USUARIO_DESTINO` (igual que `comando`) |

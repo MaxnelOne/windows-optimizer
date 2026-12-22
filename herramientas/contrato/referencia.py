@@ -246,7 +246,9 @@ def cambiar_equipo(e, reg):
         return omitir(e, 'MODIFICADO_ANTES')
     if error := dejar(o, que_deja(e), reg):
         return {**e, 'resultado': 'fallido', 'error': {'codigo': error}}
-    if not cumple(e['accion'], e, capturar_equipo(o, reg)):
+    despues = capturar_equipo(o, reg)
+    # una aplicación de la Tienda quitada, sin copia aprovisionada, ya no aparece: eso es haberla quitado
+    if not (despues == AUSENTE and e['tipo'] == 'appx') and not cumple(e['accion'], e, despues):
         return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
     return {**e, 'resultado': 'aplicado'}
 
