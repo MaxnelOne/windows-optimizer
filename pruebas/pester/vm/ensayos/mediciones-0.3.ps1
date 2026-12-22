@@ -92,7 +92,8 @@ if ($Parte -ceq 'V-8R') {
         })
         [IO.File]::WriteAllText($estado, (ConvertTo-Json -InputObject @($f1) -Depth 3)); exit 3010
     }
-    $f1 = @(Get-Content $estado -Raw -Encoding UTF8 | ConvertFrom-Json)
+    # En 5.1 ConvertFrom-Json da la lista como un solo objeto: ForEach-Object la desarma
+    $f1 = @(Get-Content $estado -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
     $r['V-8R'] = @(foreach ($x in $f1) {
         $n = $x.caracteristica; $y = [ordered]@{ caracteristica = $n; fase1 = $x; tras_reiniciar = [string](Get-WindowsOptionalFeature -Online -FeatureName $n).State }
         try { $o = Enable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart -LimitAccess; $y.encender = 'bien'; $y.pide_reinicio = [bool]$o.RestartNeeded; $y.despues = [string](Get-WindowsOptionalFeature -Online -FeatureName $n).State }
