@@ -62,6 +62,7 @@ function Open-Catalogo([string]$Carpeta, [string[]]$Idiomas = @()) {
 function Test-Texto($Textos, [string]$Clave) { $Textos.ContainsKey($Clave) }
 
 # Texto de una clave con sus marcadores reemplazados. Una clave que no está se ve tal cual, nunca vacía.
+$script:Marcador = New-Object regex '\{\{|\}\}|\{([a-z_][a-z0-9_]*)\}'
 function Get-Texto($Textos, [string]$Clave, $Datos = @{}) {
     if (-not $Textos.ContainsKey($Clave)) { return $Clave }
     $t = $Textos[$Clave]
@@ -71,14 +72,16 @@ function Get-Texto($Textos, [string]$Clave, $Datos = @{}) {
         $t = $t.formas[$forma]
     }
     if ($t.IndexOf('{') -lt 0 -and $t.IndexOf('}') -lt 0) { return $t } # casi todos
-    [regex]::Replace($t, '\{\{|\}\}|\{([a-z_][a-z0-9_]*)\}', {
-            param($m)
-            if ($m.Value -ceq '{{') { return '{' }
-            if ($m.Value -ceq '}}') { return '}' }
-            $v = $Datos[$m.Groups[1].Value]
-            if ($null -eq $v) { return $m.Value }
-            [Convert]::ToString($v, [Globalization.CultureInfo]::CurrentCulture)
-        })
+    # Recorriendo las coincidencias y no con un evaluador: en 5.1 llamar un bloque desde .NET por cada una es lento
+    $b = New-Object Text.StringBuilder; $desde = 0
+    foreach ($m in $script:Marcador.Matches($t)) {
+        [void]$b.Append($t, $desde, $m.Index - $desde); $desde = $m.Index + $m.Length
+        if ($m.Value -ceq '{{') { [void]$b.Append('{'); continue }
+        if ($m.Value -ceq '}}') { [void]$b.Append('}'); continue }
+        $v = $Datos[$m.Groups[1].Value]
+        if ($null -eq $v) { [void]$b.Append($m.Value) } else { [void]$b.Append([Convert]::ToString($v, [Globalization.CultureInfo]::CurrentCulture)) }
+    }
+    [void]$b.Append($t, $desde, $t.Length - $desde); $b.ToString()
 }
 
 # ---------- compatibilidad y filtro ----------
@@ -138,7 +141,8 @@ function Get-Motivos($Esquemas, $Atomos, $Entorno, $Opciones, $Detecciones, $Ent
     $m
 }
 function Test-CaracteristicaVisible($Caracteristica, $Motivos) {
-    $visibles = @($Caracteristica.atomos | Where-Object { $Motivos.ContainsKey($_) -and -not $Motivos[$_] }).Count
+    # Con un bucle y no con Where-Object: se llama cientos de veces al abrir, y en 5.1 la tubería es lo más lento
+    $visibles = 0; foreach ($x in $Caracteristica.atomos) { if ($Motivos.ContainsKey($x) -and -not $Motivos[$x]) { $visibles++ } }
     switch -CaseSensitive ($Caracteristica.aplicacion) {
         'los_compatibles' { return $visibles -gt 0 }
         'todos_o_ninguno' { return $visibles -gt 0 -and $visibles -eq @($Caracteristica.atomos).Count }

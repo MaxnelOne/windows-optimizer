@@ -9,11 +9,12 @@
 #         Nodos      "clase:id" -> nodo
 # Nodo    clase (opcion, grupo o conjunto), id, partes (visibles), aplicadas, ocultas
 
-function New-Conjunto($Ids = @()) { , (New-Object 'Collections.Generic.HashSet[string]' ([string[]]@($Ids | Where-Object { $_ })), ([StringComparer]::Ordinal)) }
-function Sort-Por($Ids, $Claves) { $k = [string[]]@($Ids | ForEach-Object { $Claves[$_] + [char]1 + $_ }); if ($k.Count) { foreach ($x in [OptimizerRebuild.Texto]::Ordenar($k)) { $x.Substring($x.LastIndexOf([char]1) + 1) } } }
+# Sin New-Object ni tuberías: al abrir se llaman cientos de veces, y en 5.1 son lo más lento
+function New-Conjunto($Ids = @()) { $c = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal); foreach ($x in $Ids) { if ($x) { [void]$c.Add($x) } }; , $c }
+function Sort-Por($Ids, $Claves) { $k = [string[]]@(foreach ($x in $Ids) { $Claves[$x] + [char]1 + $x }); if ($k.Count) { foreach ($x in [OptimizerRebuild.Texto]::Ordenar($k)) { $x.Substring($x.LastIndexOf([char]1) + 1) } } }
 
 function New-Arbol($Temas, $Caracteristicas, $PorId, $Motivos, $Detecciones) {
-    $a = @{ Temas = @(); Visibles = @(); Ven = (New-Conjunto); Excluye = @{}; Nodos = @{} }
+    $a = @{ Temas = @(); Visibles = (New-Object Collections.Generic.List[string]); Ven = (New-Conjunto); Excluye = @{}; Nodos = @{} }
     $orden = @{}; $porTema = @{}; foreach ($t in $Temas) { $orden[$t.id] = ([long]$t.orden).ToString('d12') + [char]1 + $t.id }
     $por = @{}; $usan = @{}
     foreach ($c in $Caracteristicas) {
@@ -32,17 +33,17 @@ function New-Arbol($Temas, $Caracteristicas, $PorId, $Motivos, $Detecciones) {
                 $hay[$j] = $mios.IsSupersetOf([string[]]$por[$j].atomos); if ($hay[$j]) { foreach ($y in $por[$j].atomos) { $cubre[$y] = 1 } }
             }
         }
-        if ($cubre.Count -eq $c.atomos.Count) { $partes[$c.id] = @($hay.Keys | Where-Object { $hay[$_] }) }
+        if ($cubre.Count -eq $c.atomos.Count) { $partes[$c.id] = @(foreach ($j in $hay.Keys) { if ($hay[$j]) { $j } }) }
     }
     # Por tema y por orden; las que no lo traen, al final (ADR 0018). El plan no mira este campo
     $clave = @{}; foreach ($c in $Caracteristicas) { $n = '1'; if ($null -ne $c.orden) { $n = '0' + ([long]$c.orden).ToString('d12') }; $clave[$c.id] = $orden[$c.tema] + [char]1 + $n }
-    $opciones = @(Sort-Por @($Caracteristicas | ForEach-Object { $_.id } | Where-Object { -not $partes.ContainsKey($_) }) $clave)
+    $opciones = @(Sort-Por @(foreach ($c in $Caracteristicas) { if (-not $partes.ContainsKey($c.id)) { $c.id } }) $clave)
     $oculta = @{}; $aplicada = @{}; $duenio = @{}
     foreach ($i in $opciones) {
         $c = $por[$i]; if (-not $porTema[$c.tema]) { $porTema[$c.tema] = New-Object Collections.ArrayList }; [void]$porTema[$c.tema].Add($i)
         foreach ($x in $c.atomos) { if (-not $duenio[$x]) { $duenio[$x] = @() }; $duenio[$x] += $i }
         if (Test-CaracteristicaVisible $c $Motivos) {
-            $a.Visibles += $i; [void]$a.Ven.Add($i); $aplicada[$i] = $true
+            $a.Visibles.Add($i); [void]$a.Ven.Add($i); $aplicada[$i] = $true
             foreach ($x in $c.atomos) { if (-not $Motivos[$x] -and $Detecciones[$x] -cne 'aplicado') { $aplicada[$i] = $false } }
             continue
         }
@@ -55,22 +56,23 @@ function New-Arbol($Temas, $Caracteristicas, $PorId, $Motivos, $Detecciones) {
     }
     $nodo = {
         param($clase, $id, $todas)
-        $n = @{ clase = $clase; id = $id; partes = @($todas | Where-Object { $a.Ven.Contains($_) }); aplicadas = 0; ocultas = 0 }
-        foreach ($j in $todas) { if ($aplicada[$j]) { $n.aplicadas++ }; if ($oculta[$j]) { $n.ocultas++ } }
+        $n = @{ clase = $clase; id = $id; partes = $null; aplicadas = 0; ocultas = 0 }; $ven = New-Object Collections.Generic.List[string]
+        foreach ($j in $todas) { if ($a.Ven.Contains($j)) { $ven.Add($j) }; if ($aplicada[$j]) { $n.aplicadas++ }; if ($oculta[$j]) { $n.ocultas++ } }
+        $n.partes = [string[]]$ven.ToArray()
         $n
     }
-    $ids = @(Sort-Por @($Temas | ForEach-Object { $_.id }) $orden); $padre = @{}; foreach ($t in $Temas) { $padre[$t.id] = $t.padre }
+    $ids = @(Sort-Por @(foreach ($t in $Temas) { $t.id }) $orden); $padre = @{}; foreach ($t in $Temas) { $padre[$t.id] = $t.padre }
     foreach ($t in $ids) {
         if ($padre[$t]) { continue }
-        $grupos = @($ids | Where-Object { $padre[$_] -ceq $t } | ForEach-Object { & $nodo 'grupo' $_ @($porTema[$_] | Where-Object { $_ }) })
-        $propias = @($porTema[$t] | Where-Object { $_ }); $n = @{ id = $t; ocultas = 0; nodos = @() }
+        $grupos = @(foreach ($g in $ids) { if ($padre[$g] -ceq $t) { & $nodo 'grupo' $g @(foreach ($i in $porTema[$g]) { if ($i) { $i } }) } })
+        $propias = @(foreach ($i in $porTema[$t]) { if ($i) { $i } }); $n = @{ id = $t; ocultas = 0; nodos = @() }
         foreach ($i in $propias) { if ($a.Ven.Contains($i)) { $n.nodos += & $nodo 'opcion' $i @($i) }; if ($oculta[$i]) { $n.ocultas++ } }
-        foreach ($i in Sort-Por @($partes.Keys | Where-Object { $por[$_].tema -ceq $t }) $clave) { $x = & $nodo 'conjunto' $i @(Sort-Por $partes[$i] $clave); if ($x.partes.Count) { $n.nodos += $x } }
+        foreach ($i in Sort-Por @(foreach ($j in $partes.Keys) { if ($por[$j].tema -ceq $t) { $j } }) $clave) { $x = & $nodo 'conjunto' $i @(Sort-Por $partes[$i] $clave); if ($x.partes.Count) { $n.nodos += $x } }
         foreach ($g in $grupos) { $n.ocultas += $g.ocultas; if ($g.partes.Count) { $n.nodos += $g } }
         foreach ($x in $n.nodos) { $a.Nodos["$($x.clase):$($x.id)"] = $x }
         if ($n.nodos.Count -or $n.ocultas) { $a.Temas += $n }
     }
-    $a
+    $a.Visibles = [string[]]$a.Visibles.ToArray(); $a
 }
 # De estas partes, las que no están marcadas y todavía se pueden marcar sin sacar otra. Marcadas: New-Conjunto
 function Get-SinElegir($Arbol, $Partes, $Marcadas) {
