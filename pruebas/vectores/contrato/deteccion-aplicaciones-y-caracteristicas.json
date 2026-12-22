@@ -1,0 +1,646 @@
+{
+  "adr": "0021",
+  "atomos": {
+    "apagar-caracteristica": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "opt-cbd555126a59cb2c",
+      "objetivo": {
+        "nombre": "Ejemplo-Servicios"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "apagar-caracteristica"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "caracteristica_opcional"
+    },
+    "desaprovisionar": {
+      "accion": "desaprovisionar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-b3b6c926eb7efadd",
+      "objetivo": {
+        "ambito": "imagen",
+        "nombre": "Ejemplo.Noticias"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "desaprovisionar"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "paquete_sin_fuente",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "appx"
+    },
+    "encender-caracteristica": {
+      "accion": "habilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "opt-40abc6309ee7befe",
+      "objetivo": {
+        "nombre": "Ejemplo-Juegos"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "encender-caracteristica"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "caracteristica_opcional"
+    },
+    "hibernacion": {
+      "accion": "ejecutar",
+      "alcance": "sistema",
+      "deteccion": {
+        "captura": {
+          "codigo": "Write-Output '1'",
+          "interprete": "powershell"
+        },
+        "consulta": {
+          "codigo": "exit 1",
+          "interprete": "powershell"
+        },
+        "modo": "consulta"
+      },
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "cmd-89a6e8169d798817",
+      "objetivo": {
+        "interprete": "powershell"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/comando.json",
+          "clase": "codigo_propio",
+          "clase_fuente": "manual",
+          "opcion": "hibernacion"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "codigo": {
+          "codigo": "powercfg.exe /hibernate on",
+          "interprete": "powershell"
+        },
+        "estrategia": "codigo",
+        "motivo": "codigo_reversion_provisto",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "comando",
+      "valor": "powercfg.exe /hibernate off"
+    },
+    "quitar-app": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-272f50bd5ba250d3",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.Noticias"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "quitar-app"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    },
+    "quitar-app-de-la-tienda": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-cdb9582fecba80e4",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.Juego"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "quitar-app-de-la-tienda"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "paquete_sin_fuente",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "appx"
+    },
+    "quitar-capacidad": {
+      "accion": "quitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "cap-f25689d27779acd9",
+      "objetivo": {
+        "nombre": "Ejemplo.Grabador~~~~0.0.1.0"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "quitar-capacidad"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "carga_quitada_de_imagen",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "capacidad"
+    }
+  },
+  "casos": [
+    {
+      "atomo": "quitar-app",
+      "caso": "app-instalada-y-aprovisionada",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": true
+          }
+        }
+      },
+      "espera": "no_aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "quitar-app",
+      "caso": "app-quitada-que-sigue-aprovisionada",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": false
+          }
+        }
+      },
+      "espera": "aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "quitar-app",
+      "caso": "app-sin-aprovisionar-no-volveria",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": "sin_copia_local",
+      "hallazgo": "app instalada sin copia local (B2, V-6)"
+    },
+    {
+      "atomo": "quitar-app-de-la-tienda",
+      "caso": "app-de-la-tienda-sin-aprovisionar",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Juego": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": "no_aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "quitar-app",
+      "caso": "app-que-no-esta",
+      "equipo": {},
+      "espera": "no_aplicable",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "desaprovisionar",
+      "caso": "aprovisionada",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": true
+          }
+        }
+      },
+      "espera": "no_aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "desaprovisionar",
+      "caso": "sin-aprovisionar-pero-instalada",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": "aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "apagar-caracteristica",
+      "caso": "caracteristica-habilitada",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Servicios": {
+            "estado": "habilitada"
+          }
+        }
+      },
+      "espera": "no_aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "apagar-caracteristica",
+      "caso": "caracteristica-pendiente-de-apagar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Servicios": {
+            "estado": "deshabilitada_pendiente"
+          }
+        }
+      },
+      "espera": "aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "apagar-caracteristica",
+      "caso": "caracteristica-sin-carga",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Servicios": {
+            "estado": "deshabilitada_sin_carga"
+          }
+        }
+      },
+      "espera": "aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "apagar-caracteristica",
+      "caso": "caracteristica-que-no-existe",
+      "equipo": {},
+      "espera": "no_aplicable",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "encender-caracteristica",
+      "caso": "habilitar-sin-carga-no-se-puede",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Juegos": {
+            "estado": "deshabilitada_sin_carga"
+          }
+        }
+      },
+      "espera": "no_aplicable",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "quitar-capacidad",
+      "caso": "capacidad-instalada",
+      "equipo": {
+        "capacidades": {
+          "Ejemplo.Grabador~~~~0.0.1.0": {
+            "estado": "instalada"
+          }
+        }
+      },
+      "espera": "no_aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "quitar-capacidad",
+      "caso": "capacidad-pendiente-de-quitar",
+      "equipo": {
+        "capacidades": {
+          "Ejemplo.Grabador~~~~0.0.1.0": {
+            "estado": "no_presente_pendiente"
+          }
+        }
+      },
+      "espera": "aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "hibernacion",
+      "caso": "comando-sin-aplicar",
+      "equipo": {
+        "comandos": {
+          "cmd-89a6e8169d798817": {
+            "actual": "1",
+            "deja": "0"
+          }
+        }
+      },
+      "espera": "no_aplicado",
+      "hallazgo": "T-017"
+    },
+    {
+      "atomo": "hibernacion",
+      "caso": "comando-aplicado",
+      "equipo": {
+        "comandos": {
+          "cmd-89a6e8169d798817": {
+            "actual": "0",
+            "deja": "0"
+          }
+        }
+      },
+      "espera": "aplicado",
+      "hallazgo": "T-017"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "deteccion",
+  "version_esquema": "1.3.0"
+}

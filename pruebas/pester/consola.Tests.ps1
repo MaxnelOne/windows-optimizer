@@ -126,7 +126,7 @@ Describe 'Consola' {
         foreach ($k in @($catalogo.Textos.Keys | Where-Object { $_ -clike 'error.*' })) { $n++; & $p.Escribir (Format-Error $app @{ codigo = $k.Substring(6).ToUpperInvariant(); mensaje = 'x' } $e) }
         foreach ($k in 'ui.bloqueo.espacio', 'ui.bloqueo.espacio_revertir') { & $p.Escribir (Get-LineaAviso $app @{ clave = $k; datos = @{ unidad = 'X:\'; libre = 1; necesario = 99MB } }).t }
         & $p.Escribir (Get-LineaAviso $app @{ clave = 'ui.bloqueo.carpeta'; datos = @{ ruta = 'X:\' } }).t
-        $n | Should Be 17
+        $n | Should Be 18
         $t = $p.Salida -join "`n"; Get-Suelto $t | Should BeExactly ''
         $t -match '\{[a-z_]+\}' | Should Be $false
     }

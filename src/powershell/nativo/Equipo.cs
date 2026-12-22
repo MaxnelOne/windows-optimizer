@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Servicios y tareas programadas (ADR 0019), detrás de una interfaz: los de Windows y los de memoria. C# 5.
 //
 // Los métodos que escriben devuelven el código de error de Windows (0 = bien). Ninguno detiene ni arranca nada.
@@ -29,7 +29,7 @@ namespace OptimizerRebuild
     }
 
     // ------------------------------------------------------------------ Windows
-    public class EquipoWindows : IEquipo
+    public partial class EquipoWindows : IEquipo
     {
         const string A = "advapi32.dll";
         [DllImport(A, CharSet = CharSet.Unicode, SetLastError = true)] static extern IntPtr OpenSCManagerW(string m, string d, uint a);
@@ -139,7 +139,7 @@ namespace OptimizerRebuild
     }
 
     // ------------------------------------------------------------------ en memoria
-    public class EquipoSimulado : IEquipo
+    public partial class EquipoSimulado : IEquipo
     {
         readonly SortedDictionary<string, Servicio> servicios = new SortedDictionary<string, Servicio>(StringComparer.Ordinal);
         readonly SortedDictionary<string, bool> tareas = new SortedDictionary<string, bool>(StringComparer.Ordinal);
@@ -165,6 +165,7 @@ namespace OptimizerRebuild
             List<string> l = new List<string>();
             foreach (KeyValuePair<string, Servicio> s in servicios) l.Add(s.Key + "=" + s.Value.Clase + ":" + s.Value.Inicio + (s.Value.Retrasado ? ":retrasado" : "") + (s.Value.Corre ? ":corre" : ""));
             foreach (KeyValuePair<string, bool> t in tareas) l.Add(t.Key + "=" + (t.Value ? "habilitada" : "deshabilitada"));
+            l.AddRange(VolcadoPaquetes());
             foreach (KeyValuePair<string, string> f in fallas) l.Add(f.Key + "!" + f.Value);
             return string.Join("\n", l.ToArray());
         }

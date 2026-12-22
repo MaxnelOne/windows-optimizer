@@ -1,7 +1,10 @@
 # Motor PowerShell
 
 Lee el catálogo, muestra las opciones compatibles, las aplica con respaldo y las revierte. Anda en Windows
-PowerShell 5.1 y en PowerShell 7. Por ahora solo conoce el tipo `registro`, sin `eliminar_clave`.
+PowerShell 5.1 y en PowerShell 7. Conoce los tipos `registro` (sin `eliminar_clave`), `servicio` y `tarea_programada`
+(ADR 0019), y `appx`, `caracteristica_opcional`, `capacidad` y `comando` (ADR 0021). Aplicaciones, características y
+capacidades las maneja un proceso hijo de Windows PowerShell 5.1 de 64 bits (Appx y DISM): cada lista se le pide a
+Windows una vez y vale hasta el próximo cambio.
 
 ## Abrirlo
 

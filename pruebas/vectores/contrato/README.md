@@ -22,7 +22,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `deteccion-registro.json` | deteccion | átomo, registro, usuario destino | estado de detección |
 | `ida-y-vuelta-registro.json` | ida_y_vuelta | átomo, registro; opcional `cambios_externos` entre aplicar y revertir (`borrar` borra la clave), y `confirma` | ver abajo |
 | `reversion-varias.json` | reversion_varias | átomos que se aplican en orden y posiciones que se revierten; opcionales `falla_respaldo` y `cancela` (posición de la entrada en curso) | los intentos que quedaron guardados |
-| `sesion.json` | sesion | átomos en el orden del plan; opcionales `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso, o `preparar` si fue antes del primer cambio) | ver abajo |
+| `sesion.json` | sesion | átomos en el orden del plan; opcionales `opciones` (`mostrar_irreversibles`: el interruptor, ADR 0021), `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso, o `preparar` si fue antes del primer cambio) | ver abajo |
 | `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres. Con `operacion: aplicar`, lo que se pide para aplicar (D-15), con `otros` = bytes de los demás respaldos con `claves_restantes`; sin ese campo, la cuenta de una sola operación, que es la de revertir | los bytes necesarios y si alcanza |
 | `reversion-entrada.json` | reversion_entrada | una entrada de respaldo entera, `motor_acciones` y el registro | el intento; `null` si la entrada no se revierte |
 | `deshecho-por-fuera.json` | deshecho | átomo, su `deteccion` y las entradas de todos los respaldos, de la más vieja a la más nueva; `usuario_destino` de una entrada, si es otro | `true` si hay que avisar (RF-10) |
@@ -37,6 +37,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `arbol-orden.json` | arbol | igual que `arbol.json`, con `orden` en algunas opciones y conjuntos (ADR 0018, contrato 1.1.0) | igual; el `plan` sigue por id |
 | `raiz-respaldos.json` | raiz | propiedades de la carpeta encontrada | `crear`, `usar` o `rechazar` |
 | `*-servicios-y-tareas.json` | deteccion, ida_y_vuelta, sesion y filtro | igual que los de registro, con `equipo` (contrato 1.2.0, ADR 0019) | igual, con `equipo_aplicado` y `equipo_final` |
+| `*-aplicaciones-y-caracteristicas.json` | deteccion, ida_y_vuelta, sesion y filtro | igual, con `equipo` de aplicaciones, características, capacidades y comandos (contrato 1.3.0, ADR 0021) | igual |
 
 **Leerlos desde PowerShell.** El nombre `""` es el valor predeterminado de una clave, y `ConvertFrom-Json` no
 admite una propiedad sin nombre. Hay que leerlos como diccionario: `-AsHashtable` en PowerShell 7 y
@@ -61,6 +62,16 @@ falta, `plantilla`, `instancia` o `controlador`); una tarea, `habilitada`. `fall
 escribir, o `no_conserva` lo escrito sin dar error. En `cambios_externos` y `cambios_entre_fases`, un elemento con `equipo`
 cambia esos campos, y `null` borra el servicio o la tarea. Si falta `equipo_aplicado` o `equipo_final`, quedó **igual que
 al empezar**. Los casos sin `registro` ni `usuario_destino` no los usan.
+
+## Aplicaciones, características, capacidades y comandos simulados (ADR 0021)
+En el mismo `equipo`: `apps: {nombre: {instalado, aprovisionado}}`; `caracteristicas` y `capacidades: {nombre: {estado}}`, con los
+estados de DISM y los pendientes (`<estado>_pendiente`). Una característica madre trae `hijas: [nombres]`: apagarla apaga las hijas y
+encenderla no las enciende. Con `reinicio_para_encender: true`, apagarla deja `apagada_sin_reiniciar: true` y encenderla da
+`REINICIO_PENDIENTE` hasta reiniciar (el caso puede traer la marca puesta). `comandos` va **por id del átomo**, no por intérprete: `{id: {actual, deja}}`. Es una simulación del
+valor que cambia el comando: la captura lee `actual`, aplicar deja `deja` y revertir repone el valor inicial. El código del átomo
+(su consulta, su captura, su reversión) **no se ejecuta**: el estado lo dice el `equipo` del caso, aunque la consulta del átomo
+de ejemplo sea `exit 1`. Un motor de verdad prueba esos casos con un comando simulado, no corriendo el código del vector. `falla`
+suma `codigo_salida` y `tiempo` para los comandos.
 
 ## Respaldo y sesión
 `falla_respaldo` dice cuándo no se puede guardar el respaldo (P-17, D-10): `preparar` (en `sesion`) o

@@ -128,9 +128,11 @@ Describe 'Lectura independiente' {
 
 Describe 'Revisión T-010, parte 2' {
     It 'M2-03: la confirmación muestra el riesgo y la advertencia de cada cambio, y se puede desplazar' {
-        $s = New-SistemaPrueba (New-RegistroCatalogo); $con = @($catalogo.Atomos | Where-Object { $catalogo.Textos.ContainsKey("atomo.$($_.id).riesgo") -or $catalogo.Textos.ContainsKey("atomo.$($_.id).advertencia") })
-        $con.Count -ge 5 | Should Be $true
+        $s = New-SistemaPrueba (New-RegistroCatalogo)
         $p = New-PantallaPrueba @('Esc', 'Esc') $catalogo.Textos 3000 3000; $app = New-App $catalogo $s (Open-Sesion $s) $p; $app.Opciones.mostrar_irreversibles = $true; Update-Estado $app
+        # Los que se pueden elegir: las aplicaciones de la cuenta se ocultan si el programa se abrió con otra (ADR 0021)
+        $con = @($catalogo.Atomos | Where-Object { -not $app.Motivos[$_.id] -and ($catalogo.Textos.ContainsKey("atomo.$($_.id).riesgo") -or $catalogo.Textos.ContainsKey("atomo.$($_.id).advertencia")) })
+        $con.Count -ge 5 | Should Be $true
         $todo = Get-Todo $app; foreach ($ids in $todo.Marcadas, $todo.Faltan) { $app.Eleccion = $ids; Show-Plan $app }
         $t = $p.Cuadros[0] + $p.Cuadros[1] -join "`n"
         foreach ($a in $con) { foreach ($k in 'riesgo', 'advertencia') { $c = "atomo.$($a.id).$k"; if ($catalogo.Textos.ContainsKey($c)) { "$c $($t.Contains($catalogo.Textos[$c]))" | Should BeExactly "$c True" } } }
@@ -162,7 +164,7 @@ Describe 'Revisión T-010, parte 2' {
         $s = New-SistemaPrueba (New-RegistroVacio); $se = Open-Sesion $s; $k = "HKU\$Sid\$($tres[0].objetivo.ruta)"
         [void](Invoke-Aplicar $s $se @($tres[0])); $viejo = $se.Respaldos[0]
         $s.Registro.SembrarValor($k, 'ajeno', 4, '01000000'); [void](Invoke-Revertir $s $se @(@{ id = $viejo.Doc.id }))
-        $otra = @($catalogo.Atomos | Where-Object { $_.objetivo.ruta -cne $tres[0].objetivo.ruta })[0]; [void](Invoke-Aplicar $s $se @($otra)); $nuevo = $se.Respaldos[0].Doc.id
+        $otra = @($catalogo.Atomos | Where-Object { $_.tipo -ceq 'registro' -and $_.objetivo.ruta -cne $tres[0].objetivo.ruta })[0]; [void](Invoke-Aplicar $s $se @($otra)); $nuevo = $se.Respaldos[0].Doc.id
         $s.Disco.SembrarArchivo("$($viejo.Carpeta)\respaldo.json", $Estricto.GetBytes('{"de":"otro"}')); [void]$s.Registro.QuitarValor($k, 'ajeno')
         $r = Invoke-Revertir $s $se @(@{ id = $nuevo })
         "$($r.intentos[0].intento.resultado) $($r.avisos[0].clave) $($se.Respaldos.Count)" | Should BeExactly 'revertido ui.respaldo.ilegible 1'

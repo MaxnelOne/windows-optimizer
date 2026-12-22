@@ -8,16 +8,16 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Métrica | Resultado |
 |---|--:|
-| Átomos | 277 |
-| Sobre valores de registro distintos | 276 |
-| En HKCU / HKLM | 115 / 162 |
+| Átomos | 278 |
+| Sobre valores de registro distintos | 277 |
+| En HKCU / HKLM | 115 / 163 |
 | Respaldados por 2 o más proyectos | 213 |
-| Respaldados por 1 proyecto y Microsoft | 55 |
+| Respaldados por 1 proyecto y Microsoft | 56 |
 | Respaldados solo por Microsoft | 9 |
-| Microsoft documenta el cambio exacto (RF-14) | 173 (62 %) |
+| Microsoft documenta el cambio exacto (RF-14) | 174 (62 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (32 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `8fe3d4ebc9aa6246267a7aec0e8757ffa0bbbaa9a86a71e24a426e90ab26cbab` |
+| SHA-256 de `catalogo/atomos/registro.json` | `92ebb28c9a0e5b5bb65891bd382b98fa442811b84a2b9a8f1a8f14edf636044f` |
 
 ## Por fuente (regla R14)
 
@@ -25,7 +25,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 
 | Fuente | Valores | En el catálogo | Átomos en los que figura |
 |---|--:|--:|--:|
-| atlas | 416 | 128 | 128 |
+| atlas | 416 | 129 | 129 |
 | bloatynosy | 176 | 92 | 93 |
 | debloat-windows-10 | 162 | 19 | 19 |
 | optimizer | 312 | 103 | 103 |
@@ -211,7 +211,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-45619c2b5f59eb14` | Bloquear la instalación de aplicaciones a distancia | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-2a69c174a747bd9f` | Bloquear la descarga de modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-88bf6bb65a71203b` | Desactivar el programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | medio |
+| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | bajo |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-8554cc3cfc1ad42d` | Bloquear los sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-589b0cfacb19dae7` | Desactivar la búsqueda de equipos por LLMNR | `HKLM\Software\Policies\Microsoft\Windows NT\DNSClient` → `EnableMulticast` | REG_DWORD `0` | 1 | cambio | medio |
@@ -297,6 +297,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-43820ae7fe04bca8` | Bloquear las búsquedas de otros equipos en este | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-e94692350529ed48` | Desactivar Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
 | `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
+| `reg-cab370b7ecf69f9b` | Quitar Copilot con la directiva de Microsoft | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `RemoveMicrosoftCopilotApp` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-37280bc4fa321d1c` | Bloquear todas las funciones de Windows Update | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DisableWindowsUpdateAccess` | REG_DWORD `1` | 0 | cambio | alto |
 | `reg-288f6da39217a633` | Bloquear los servidores de Windows Update en internet | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DoNotConnectToWindowsUpdateInternetLocations` | REG_DWORD `1` | 0 | cambio | alto |
 | `reg-a741663b4ba77bc6` | Bloquear los controladores en las actualizaciones | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `ExcludeWUDriversInQualityUpdate` | REG_DWORD `1` | 4 | cambio | alto |
@@ -335,7 +336,7 @@ catálogo o en esta sección.
 | Sin efecto propio | 39 |
 | Las fuentes se contradicen | 37 |
 | Debilita la seguridad (P-31) | 19 |
-| Otra edición de Windows | 17 |
+| Otra edición de Windows | 16 |
 | No se sabe qué hace | 8 |
 | Solo con cuenta de trabajo o equipo administrado | 7 |
 | No se puede expresar como una opción | 6 |
@@ -1241,7 +1242,6 @@ catálogo o en esta sección.
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search` → `PreventUnwantedAddIns` | `REG_SZ  ` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `AllowRecallEnablement` | `REG_DWORD 0` (3) | Repetido: Es la misma función que apaga DisableAIDataAnalysis en todo el equipo; AllowRecallEnablement además desinstala el componente. |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableSettingsAgent` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
-| `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `RemoveMicrosoftCopilotApp` | `REG_DWORD 1` (1) | Otra edición de Windows: Microsoft indica en su CSP que no rige en Pro. |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI` → `TurnOffSavingSnapshots` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot` → `DisableAIDataAnalysis` | `REG_DWORD 1` (1) | Una sola fuente, sin el cambio exacto en Microsoft |
 | `HKLM\Software\Policies\Microsoft\Windows\WindowsCopilot` → `TurnOffWindowsCopilot` | `REG_DWORD 1` (4) | Windows 11 lo ignora: Era para el panel Copilot. Microsoft la marca obsoleta y dice que no rige para la aplicación Copilot actual (policy-csp-windowsai). |

@@ -75,6 +75,7 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `NO_SOPORTADO_EN_MOTOR` | el motor no conoce algo del átomo o de la entrada (ADR 0008) |
 | `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar, o ya no está al revertir (ADR 0019) |
 | `PROTEGIDO` | la escritura no quedó (Tamper Protection, TrustedInstaller, clave protegida) |
+| `REINICIO_PENDIENTE` | al revertir, Windows no deja volver a encender una característica opcional hasta reiniciar (DISM da `0x80070032`). El intento queda `omitido` y la entrada sigue para revertir después de reiniciar (ADR 0021, contrato 1.3.0) |
 | `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar o leer: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Al empezar solo se avisa; en una entrada, el plan se frenó antes de llegar a ella |
 | `MODIFICADO_ANTES` | el objetivo cambió por fuera entre la captura y la escritura: no se tocó (ADR 0007) |
 | `CANCELADO` | la persona canceló antes de llegar a ese átomo |
@@ -183,11 +184,12 @@ nunca se commitean).
 - [0017](adr/0017-arbol-de-grupos.md) Árbol de grupos, opciones y conjuntos
 - [0018](adr/0018-orden-de-las-opciones.md) Orden de las opciones en pantalla (contrato 1.1.0)
 - [0019](adr/0019-servicios-y-tareas.md) Servicios y tareas programadas (contrato 1.2.0)
+- [0021](adr/0021-aplicaciones-caracteristicas-capacidades-y-comandos.md) Aplicaciones, características, capacidades y comandos (contrato 1.3.0)
 
 ## Fases de la sesión A
-- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.2.0
-  (núcleo, `registro`, `servicio` y `tarea_programada`); los otros 11 tipos y las acciones que eliminan, detienen o
-  arrancan, provisionales (ADR 0008 y 0019).
+- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.3.0
+  (núcleo, `registro`, `servicio`, `tarea_programada`, `appx`, `caracteristica_opcional`, `capacidad` y `comando`); los otros 7
+  tipos y las acciones que eliminan, detienen o arrancan, provisionales (ADR 0008, 0019 y 0021).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado
   exacto, y extractores **por fuente** que emiten átomos de cualquier tipo, con un filtro de salida
   `--fuente <id>... --tipo <tipo>...` (la primera rebanada, T-006, es `--tipo registro` con colmena

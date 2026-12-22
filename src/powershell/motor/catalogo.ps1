@@ -113,9 +113,12 @@ function Get-MotivoPropio($Esquemas, $Atomo, $Entorno, $Opciones, $Deteccion, $E
     if ($r.arquitecturas.incluye -cnotcontains '*' -and $r.arquitecturas.incluye -cnotcontains $Entorno.arquitectura) { return 'ARQUITECTURA' }
     if ($Atomo.alcance -ceq 'usuario') {
         if (-not $Entorno.usuario_destino) { return 'USUARIO_DESTINO' }
-        if ($Atomo.tipo -ceq 'comando' -and $Entorno.usuario_destino -cne $Entorno.proceso) { return 'USUARIO_DESTINO' }
+        # Un comando o una aplicación para la cuenta solo se pueden hacer desde esa cuenta (ADR 0021)
+        if ('comando', 'appx' -ccontains $Atomo.tipo -and $Entorno.usuario_destino -cne $Entorno.proceso) { return 'USUARIO_DESTINO' }
     }
     if ($Atomo.reversion.reversibilidad -ceq 'irreversible' -and -not $Opciones.mostrar_irreversibles) { return 'IRREVERSIBLE' }
+    # Una aplicación sin copia local no se podría revertir en este equipo (ADR 0021)
+    if ($Deteccion -ceq 'sin_copia_local' -and -not $Opciones.mostrar_irreversibles) { return 'IRREVERSIBLE' }
     if ($Deteccion -ceq 'no_aplicable') { return 'NO_APLICABLE' }
     $null
 }

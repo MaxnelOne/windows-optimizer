@@ -14,13 +14,14 @@ function Update-Estado($App) {
     $s = $App.Sistema; $sid = ''; if ($s.UsuarioDestino) { $sid = $s.UsuarioDestino.sid }
     $e = $s.Entorno.Clone(); $e.motor_acciones = $script:AccionesMotor; $e.usuario_destino = $sid; $e.proceso = $s.ProcesoSid
     $entradas = @(); $r = @($App.Sesion.Respaldos); for ($i = $r.Count - 1; $i -ge 0; $i--) { $entradas += $r[$i].Doc.entradas }
+    Clear-LecturasPaquetes $s.Equipo
     $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
         if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
         # Lo leído se guarda para mostrarlo en el detalle. Sin lectura: no se pudo
         $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion
-        if (-not $l.codigo) { $App.Lecturas[$a.id] = $l.captura }
+        if (-not $l.codigo -or $l.deteccion -ceq 'sin_copia_local') { $App.Lecturas[$a.id] = $l.captura }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
     $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
@@ -53,6 +54,8 @@ filter Add-Gravedad([int]$N) { $_.n = $N; $_ }
 function Get-AvisosCambio($App, $Atomo) {
     $t = $App.Catalogo.Textos; $k = "atomo.$($Atomo.id)"
     if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad 6 }
+    # En este equipo no tiene de dónde volver: vuelve solo desde la Tienda (ADR 0021)
+    elseif ($App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { New-Linea $App 'ui.aviso.sin_copia_local' @{ titulo = (Format-Titulo $App $Atomo.id) } 'Red' 4 | Add-Gravedad 6 }
     if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 | Add-Gravedad 5 }
     if (Test-Texto $t "$k.riesgo") { $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; New-Linea $App "ui.riesgo.$r" @{ texto = (Get-Texto $t "$k.riesgo") } $c 4 | Add-Gravedad ([array]::IndexOf($script:Alertas, "riesgo_$r")) }
     if (Test-Texto $t "$k.advertencia") { New-Linea $App 'ui.opcion.advertencia' @{ texto = (Get-Texto $t "$k.advertencia") } 'Yellow' 4 | Add-Gravedad 1 }
@@ -65,7 +68,7 @@ function Get-Gravedad($App, $Atomos) {
     $t = $App.Catalogo.Textos; $max = 0
     foreach ($a in $Atomos) {
         $n = 0; $k = "atomo.$($a.id)"
-        if ($a.reversion.reversibilidad -ceq 'irreversible') { $n = 6 } elseif ($a.reversion.reversibilidad -ceq 'desconocida') { $n = 5 }
+        if ($a.reversion.reversibilidad -ceq 'irreversible' -or $App.Detecciones[$a.id] -ceq 'sin_copia_local') { $n = 6 } elseif ($a.reversion.reversibilidad -ceq 'desconocida') { $n = 5 }
         elseif (Test-Texto $t "$k.riesgo") { $n = [array]::IndexOf($script:Alertas, "riesgo_$(Get-Riesgo $a)") }
         elseif (Test-Texto $t "$k.advertencia") { $n = 1 }
         if ($n -gt $max) { $max = $n }
@@ -186,7 +189,7 @@ function Show-Plan($App) {
         return
     }
     $atomos = @($p.orden | ForEach-Object { $App.Catalogo.PorId[$_] })
-    $previa = @(New-Entradas $App.Sistema $atomos); $cambian = @($previa | Where-Object { $_.resultado -ceq 'pendiente' }); $l = @()
+    $previa = @(New-Entradas $App.Sistema $atomos $App.Opciones); $cambian = @($previa | Where-Object { $_.resultado -ceq 'pendiente' }); $l = @()
     if ($App.Sistema.UsuarioDestino) { $l += New-Linea $App 'ui.plan.usuario' @{ usuario = $App.Sistema.UsuarioDestino.nombre } }
     if ($cambian.Count) { $l += Get-LineaRequiere $App @($cambian | ForEach-Object { , @('aplicado', $_.requiere) }) } else { $l += New-Linea $App 'ui.plan.nada' @{} 'Yellow' }
     # Agrupado como en la lista: un título cada vez que cambia el grupo
@@ -212,7 +215,7 @@ function Show-Plan($App) {
             $por = @($atomos | Where-Object { $_.relaciones.depende_de -ccontains $e.id_atomo })[0]
             $l += New-Linea $App 'ui.plan.arrastrado' @{ titulo = (Format-Titulo $App $por.id) } 'Yellow' 4
         }
-        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray' 4 }
+        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto $e.tipo) } 'DarkGray' 4 }
         if ($e.resultado -ceq 'ya_estaba_aplicado') { $l += New-Linea $App 'ui.plan.ya_estaba' @{} 'DarkGray' 4; continue }
         if ($e.resultado -ceq 'omitido') { $l += New-Linea $App 'ui.plan.no_se_aplica' @{ motivo = (Format-Error $App $e.error $e) } 'Yellow' 4; continue }
         $q = $e.estado_previo
@@ -229,7 +232,7 @@ function Show-Plan($App) {
     if (-not (Show-Pagina $App 'ui.titulo.plan' $l (New-Pie 'ui.pregunta.aplicar' @{ n = $cambian.Count }))) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
 
     $avanza = { param($evento, $datos) if ($evento -ceq 'entrada') { Show-Avance $App $datos } }
-    $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo
+    $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo $App.Opciones
     if ($r.causa -ceq 'bloqueo') { [void](Show-Pagina $App 'ui.titulo.resultado' @(Get-LineaAviso $App $r.datos 'Red')); return }
     if ($r.causa) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
     if ($r.sin_confirmar -and -not $App.Sesion.Bloqueo) { $App.Sesion.Bloqueo = Get-BloqueoLectura $r.sin_confirmar }
@@ -300,7 +303,7 @@ function Show-Reversion($App, $Elegidos) {
             $e = $x.entrada; $p = $e.estado_previo; $id = "$($x.respaldo.Doc.id) $($e.secuencia)"; $porId[$id] = $x
             $f = @{ id = $id; titulo = (Format-Titulo $App $e.id_atomo); estado = ''; detalle = @(New-Linea $App 'ui.respaldo.del' @{ fecha = (Format-Fecha $x.respaldo.Doc.creado_utc) } 'DarkGray') }
             if (-not (Test-Soportado $e)) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
-            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray'
+            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto $e.tipo) } 'DarkGray'
             $antes = Format-Previo $App $p; if ($null -ne $antes) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = $antes } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
             $f
         })

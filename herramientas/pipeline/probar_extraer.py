@@ -1,4 +1,4 @@
-"""Pruebas del extractor de registro (T-006) y del inventario de servicios y tareas (T-016), sin red y sin los clones.
+"""Pruebas del extractor de registro (T-006) y de los inventarios de servicios (T-016) y aplicaciones (T-017), sin red ni clones.
 
     python -I herramientas/pipeline/probar_extraer.py
 """
@@ -11,7 +11,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from contrato import canonico  # noqa: E402
-from pipeline import extraer as X, lectores as L, lectores_texto as T, servicios as S  # noqa: E402
+from pipeline import aplicaciones as A, extraer as X, lectores as L, lectores_texto as T, servicios as S  # noqa: E402
 
 RUTA = 'Software\\Prueba'
 
@@ -252,6 +252,35 @@ class Servicios(unittest.TestCase):
     def test_completa_la_carpeta_solo_si_hay_una(self):
         tareas = [S._lectura('a', 'x', 1, 'tarea', n, 'deshabilitada') for n in ('\\A\\B', 'b', '\\A\\C', '\\D\\C', 'C')]
         self.assertEqual([x['nombre'] for x in S.completar_rutas(tareas)], ['\\A\\B', '\\A\\B', '\\A\\C', '\\D\\C', 'C'])
+
+
+class Aplicaciones(unittest.TestCase):
+    def test_listas_de_aplicaciones(self):
+        for texto, forma, espera in [
+                ('$apps = @(\n "Microsoft.Uno" # nota\n #"Microsoft.Dos"\n \'Tres.Cuatro\'\n "sinpunto"\n)', 'bloque', ['Microsoft.Uno', 'Tres.Cuatro']),
+                ("[pscustomobject]@{ Name = 'Microsoft.Uno*'; Option = $null }", 'atlas', ['Microsoft.Uno']),
+                ('[A]\nSafety=Protected\nPackage=Microsoft.Tienda\n[B]\nSafety=Safe\nPackage=Microsoft.Uno\nPackage=*_sufijo', 'ini', ['Microsoft.Uno']),
+                ('Get-AppxPackage -AllUsers "*Copilot*" | Remove-AppxPackage -AllUsers\nGet-AppxPackage $x | Remove-AppxPackage', 'orden', []),
+                ('Get-AppxPackage Microsoft.Uno | Remove-AppxPackage', 'orden', ['Microsoft.Uno'])]:
+            with self.subTest(texto):
+                self.assertEqual([x['nombre'] for x in A.apps('a', 'x.ps1', texto, forma, 'quitar')], espera)
+
+    def test_caracteristicas_capacidades_y_comandos(self):
+        for texto, espera in [
+                ('Disable-WindowsOptionalFeature -Online -FeatureName "Uno" -NoRestart', [('caracteristica', 'Uno', 'apagar')]),
+                ('dism /online /enable-feature /featurename:Uno /all', [('caracteristica', 'Uno', 'encender')]),
+                ('$c = @("A.B", "C.D")\nforeach ($x in $c) { Remove-WindowsCapability -Online -Name $x }', [('capacidad', 'A.B', 'quitar'), ('capacidad', 'C.D', 'quitar')]),
+                ('Get-WindowsOptionalFeature -Online -FeatureName Uno', []),
+                ('powercfg /hibernate off', [('comando', 'powercfg', '/hibernate')]),
+                ('powercfg -h off', [('comando', 'powercfg', '/h')]),
+                ('Write-Host "netsh failed"\n# fsutil behavior set x 1', []),
+                ('Start-Process cleanmgr -ArgumentList "/sagerun:1"', [])]:
+            with self.subTest(texto):
+                self.assertEqual([(x['tipo'], x['nombre'], x['accion']) for x in A.ordenes('a', 'x.ps1', texto)], espera)
+
+    def test_clasificacion_sin_repetidos(self):
+        with self.assertRaises(L.ErrorLectura):
+            A.clasificacion({'reinstalar': [{'valor': 'no', 'nombres': ['A.B']}, {'valor': 'tienda', 'nombres': ['a.b']}]})
 
 
 if __name__ == '__main__':

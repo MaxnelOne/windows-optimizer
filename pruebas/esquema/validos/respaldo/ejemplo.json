@@ -144,6 +144,16 @@
         "codigo": "Set-WinCultureFromLanguageListOptOut -OptOut $false",
         "interprete": "powershell"
       },
+      "deteccion": {
+        "captura": {
+          "codigo": "[string](Get-WinCultureFromLanguageListOptOut)",
+          "interprete": "powershell"
+        },
+        "consulta": {
+          "codigo": "if (Get-WinCultureFromLanguageListOptOut) { exit 0 }\nexit 1",
+          "interprete": "powershell"
+        }
+      },
       "estado_previo": {},
       "estrategia": "codigo",
       "id_atomo": "cmd-655ff1f14454d45c",

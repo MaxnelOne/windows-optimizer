@@ -3,6 +3,8 @@
 . ([IO.Path]::Combine((Split-Path $MyInvocation.MyCommand.Path), 'comun-consola.ps1'))
 $t = $catalogo.Textos
 # En la ventana más chica, y sin espacios: así se ve si al partir en renglones se perdió una letra
+# El texto de la acción: los tipos de la 0.3 lo tienen por tipo, porque repiten acciones (deshabilitar)
+function Get-TextoAccion($A) { if ('appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $A.tipo) { return $t["ui.accion.$($A.tipo).$($A.accion)"] }; $t["ui.accion.$($A.accion)"] }
 function Get-Junto([string[]]$Lineas) { [string]::Join('', $Lineas) -replace '\s', '' }
 function Get-Renglones($App, [string]$Id, [int]$Ancho = 61) { @(Split-Lineas @(Get-DetalleCompleto $App (New-FilaOpcion $App $Id)) $Ancho | ForEach-Object { $_.t }) }
 function Get-Parte([string[]]$Renglones, [string]$Desde, [string]$Hasta) {
@@ -42,10 +44,17 @@ Describe 'Detalle completo de una opción' {
                         $espera = Get-Junto "Servicio: $($o.nombre)", $(if ($o.por_usuario) { $t['ui.detalle.por_usuario'] } elseif ($a.valor -ceq 'deshabilitado') { $t['ui.detalle.sigue'] }), "Ahora: $($t["ui.inicio.$($p.inicio)"]) Queda: $($t["ui.inicio.$($a.valor)"])"
                     }
                     if ($a.tipo -ceq 'tarea_programada') { $espera = Get-Junto "Tarea: $($o.carpeta)$($o.nombre) Ahora: $($t['ui.tarea.habilitada']) Queda: $($t['ui.tarea.deshabilitada'])" }
+                    # Los de la 0.3: sobre qué actúa y cómo queda; lo de ahora depende de la VM de prueba
+                    if ('appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $a.tipo) {
+                        $sobre = switch -CaseSensitive ($a.tipo) { 'appx' { $t["ui.objetivo.app_$($o.ambito)"] -replace '\{nombre\}', $o.nombre } 'caracteristica_opcional' { $t['ui.objetivo.caracteristica'] -replace '\{nombre\}', $o.nombre } 'capacidad' { $t['ui.objetivo.capacidad'] -replace '\{nombre\}', $o.nombre } 'comando' { $t['ui.objetivo.comando'] -replace '\{interprete\}', $o.interprete } }
+                        $espera = Get-Junto ($t['ui.detalle.objetivo'] -replace '\{objetivo\}', $sobre)
+                        if (-not $cambia.Contains((Get-Junto ($t['ui.detalle.queda'] -replace '\{valor\}', $t["ui.queda.$($a.tipo).$($a.accion)"])))) { $mal += "$($c.id) $id queda" }
+                    }
                     if (-not $cambia.Contains($espera)) { $mal += "$($c.id) $id cambio" }
                     foreach ($f in $a.procedencia) {
                         $fuentes++
                         if ($f.clase_fuente -ceq 'microsoft') { $ms = $true; if ($f.respalda -ceq 'cambio') { $exacto = $true }; $busca = @($f.identificador, $f.referencia) }
+                        elseif ($f.clase_fuente -ceq 'manual') { $busca = @($f.archivo) }
                         else { $busca = @($catalogo.Proyectos[$f.proyecto], $f.archivo, [string]$f.linea.desde, [string]$f.linea.hasta) }
                         foreach ($b in $busca) { if (-not $b -or -not $de.Contains(($b -replace '\s', ''))) { $mal += "$($c.id) $id $b" } }
                     }
@@ -57,7 +66,7 @@ Describe 'Detalle completo de una opción' {
         }
         finally { $app.Sistema.Registro = $registro; $app.Sistema.Equipo = $equipo }
         ($mal | Select-Object -First 8) -join ', ' | Should BeExactly ''
-        "$n $fuentes" | Should BeExactly '236 1279'
+        "$n $fuentes" | Should BeExactly '299 1716'
     }
     It 'lo que guarda la lectura da el mismo estado que el motor' {
         $s = $app.Sistema; $mal = @($catalogo.Atomos | Where-Object { $app.Detecciones[$_.id] -cne (Get-Lectura $s $_ (Get-ObjetivoResuelto $_ $Sid)).deteccion -or -not $app.Lecturas[$_.id] }); $mal.Count | Should Be 0
@@ -102,7 +111,7 @@ Describe 'Detalle completo de una opción' {
         $iguales = 0
         foreach ($c in $catalogo.Caracteristicas) {
             $titulo = $t["caracteristica.$($c.id).titulo"]; if ($c.atomos.Count -ne 1 -or $t["atomo.$($c.atomos[0]).titulo"] -cne $titulo) { continue }
-            $iguales++; $r = Get-Parte (Get-Renglones $app $c.id 200) 'ui.detalle.cambia' 'ui.detalle.si_no'; "$($c.id) $($r[1])" | Should BeExactly "$($c.id)   $(Get-Texto $t 'ui.detalle.accion' @{ accion = $t["ui.accion.$($catalogo.PorId[$c.atomos[0]].accion)"] })"
+            $iguales++; $r = Get-Parte (Get-Renglones $app $c.id 200) 'ui.detalle.cambia' 'ui.detalle.si_no'; "$($c.id) $($r[1])" | Should BeExactly "$($c.id)   $(Get-Texto $t 'ui.detalle.accion' @{ accion = (Get-TextoAccion $catalogo.PorId[$c.atomos[0]]) })"
         }
         $iguales -gt 0 | Should Be $true
     }

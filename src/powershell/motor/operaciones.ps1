@@ -14,8 +14,10 @@ function Test-DependenciaCortada($Atomo, $Hechas) {
     $false
 }
 # Fase 1: las entradas de todo el plan con su estado previo. No cambia nada
-function New-Entradas($Sistema, $Atomos) {
+# Opciones: las de la persona; mostrar_irreversibles deja quitar sin reversión una aplicación sin copia local (ADR 0021)
+function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
     $hechas = @{}; $n = 0; $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
+    Clear-LecturasPaquetes $Sistema.Equipo
     foreach ($a in $Atomos) {
         $n++
         $requiere = $a.efectos.requiere
@@ -23,6 +25,12 @@ function New-Entradas($Sistema, $Atomos) {
         $e = @{ secuencia = $n; id_atomo = $a.id; tipo = $a.tipo; accion = $a.accion; requiere = $requiere
             estrategia = $a.reversion.estrategia; momento_utc = (Get-Momento $Sistema); resultado = 'pendiente' }
         foreach ($k in 'valor', 'tipo_dato') { if ($a.ContainsKey($k)) { $e[$k] = $a[$k] } }
+        # Con código, la entrada lleva lo que hace falta para revertir sin el catálogo: el código y la detección (ADR 0021)
+        if ($a.reversion.estrategia -ceq 'codigo') {
+            $e.codigo_reversion = [OptimizerRebuild.Json]::Copiar($a.reversion.codigo); $e.deteccion = @{}
+            foreach ($k in 'consulta', 'captura') { if ($a.deteccion.$k) { $e.deteccion[$k] = [OptimizerRebuild.Json]::Copiar($a.deteccion.$k) } }
+        }
+        if (-not $Sistema.Atomos) { $Sistema.Atomos = @{} }; $Sistema.Atomos[$a.id] = $a
         $hechas[$a.id] = $e
         if (-not (Test-Soportado $a)) { Set-Omitida $e 'NO_SOPORTADO_EN_MOTOR'; $e; continue }
         if (Test-SinUsuario $a $sid) { Set-Omitida $e 'USUARIO_DESTINO_DESCONOCIDO'; $e; continue }
@@ -30,8 +38,9 @@ function New-Entradas($Sistema, $Atomos) {
         # La dependencia gana a cualquier otro motivo
         if (Test-DependenciaCortada $a $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA'; $e; continue }
         $p = Get-Lectura $Sistema $a $e.objetivo_resuelto
-        if ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
-        $e.estado_previo = $p.captura
+        if ($p.deteccion -ceq 'sin_copia_local' -and $Opciones.mostrar_irreversibles) { $e.estrategia = 'ninguna' }
+        elseif ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
+        $e.estado_previo = $p.captura; $t = $script:Tipos[$a.tipo]; if ($t.Previo) { $e.estado_previo = & $t.Previo $p.captura }
         if ($p.deteccion -ceq 'aplicado') { $e.resultado = 'ya_estaba_aplicado' }
         $e
     }
@@ -40,6 +49,7 @@ function New-Respaldo($Sistema, $Entradas) {
     $id = [string](& $Sistema.NuevoId); $en = $Sistema.Entorno
     # Servicios y tareas son del contrato 1.2.0; uno que solo tiene registro lo sigue leyendo un motor 1.0.0
     $version = '1.0.0'; if (@($Entradas | Where-Object { $_.tipo -cne 'registro' }).Count) { $version = '1.2.0' }
+    if (@($Entradas | Where-Object { 'appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $_.tipo }).Count) { $version = '1.3.0' }
     $d = @{ formato = 'respaldo'; version_esquema = $version; id = $id; creado_utc = (Get-Momento $Sistema); estado = 'en_curso'
         motor = $Sistema.Motor; proceso = @{ sid = $Sistema.ProcesoSid }; catalogo = $Sistema.Catalogo; entradas = @($Entradas)
         entorno = @{ edition_id = $en.edition_id; build = $en.build; ubr = $en.ubr; arquitectura = $en.arquitectura; instalacion = $en.instalacion; administracion = $en.administracion } }
@@ -52,11 +62,11 @@ function New-Respaldo($Sistema, $Entradas) {
 # Devuelve @{ causa; datos; respaldo; frenado; sin_confirmar }. frenado: no se pudo guardar; sin_confirmar: un
 # cambio no llegó a Windows o no se pudo comprobar (ADR 0016). causa: $null si se aplicó; si no, por qué no se tocó nada:
 #   vacio, bloqueo (datos: @{ clave; datos }), o cancelado
-function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
+function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }, $Opciones = @{}) {
     $atomos = @($Atomos)
     if (-not $atomos.Count) { return @{ causa = 'vacio' } }
     if ($Sesion.Bloqueo) { return @{ causa = 'bloqueo'; datos = $Sesion.Bloqueo } }
-    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos)
+    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos $Opciones)
     $entradas = $r.Doc.entradas
     $noDisponible = { param($detalle) @{ causa = 'bloqueo'; datos = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $detalle } } } }
     if ($Sistema.Esquemas.Validar('respaldo.schema.json', $r.Doc).Length) { return & $noDisponible 'R-RSP-ESTRUCTURA' }

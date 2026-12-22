@@ -137,7 +137,7 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
         cat = catalogo_atomos if catalogo_atomos is not None else [(nombre, doc)]
         sem += semantica.validar_atomos(cat, textos_base, ctx.proyectos).get(nombre, [])
     elif clase == 'lote':
-        sem += semantica.validar_lote(doc, textos_base, ctx.proyectos)
+        sem += semantica.validar_lote(doc, textos_base, ctx.proyectos, ctx.ids_reales() if nombre.startswith('catalogo/') else frozenset())
     elif clase == 'agrupacion':
         sem += semantica.validar_agrupacion(doc, ctx.ids_reales() if nombre.startswith('catalogo/') else ctx.ids_validos(), textos_base)
     elif clase == 'respaldo':

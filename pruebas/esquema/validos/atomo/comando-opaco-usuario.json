@@ -2,6 +2,10 @@
   "accion": "ejecutar",
   "alcance": "usuario",
   "deteccion": {
+    "captura": {
+      "codigo": "[string](Get-WinCultureFromLanguageListOptOut)",
+      "interprete": "powershell"
+    },
     "consulta": {
       "codigo": "Get-WinCultureFromLanguageListOptOut",
       "interprete": "powershell"
@@ -68,7 +72,7 @@
   },
   "reversion": {
     "codigo": {
-      "codigo": "Set-WinCultureFromLanguageListOptOut -OptOut $false",
+      "codigo": "Set-WinCultureFromLanguageListOptOut -OptOut ([bool]::Parse($env:OPTIMIZER_VALOR_INICIAL))",
       "interprete": "powershell"
     },
     "estrategia": "codigo",
