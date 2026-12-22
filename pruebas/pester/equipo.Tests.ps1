@@ -112,6 +112,18 @@ Describe 'Servicios y tareas' {
         $r = Invoke-Consola $revertir $s; $s.Equipo.Volcado() | Should BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
         foreach ($k in 'ui.revertir.vuelve', 'ui.app.estado', 'ui.comando.valor') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
     }
+    It 'lo irreversible de aplicaciones y capacidades se ve, pide escribir SI y se aplica en el equipo simulado (P-46)' {
+        $nuevos = 'appx', 'caracteristica_opcional', 'capacidad', 'comando'
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        $irr = @($catalogo.Caracteristicas | Where-Object { $app.Arbol.Visibles -contains $_.id -and @($_.atomos | Where-Object { $nuevos -ccontains $catalogo.PorId[$_].tipo -and $catalogo.PorId[$_].reversion.reversibilidad -ceq 'irreversible' }).Count })
+        @($irr | ForEach-Object { $_.atomos } | ForEach-Object { $catalogo.PorId[$_].tipo } | Sort-Object -Unique) -join ',' | Should BeExactly 'appx,capacidad'
+        $uno = @(@($irr | Where-Object { $catalogo.PorId[$_.atomos[0]].tipo -ceq 'appx' })[0], @($irr | Where-Object { $catalogo.PorId[$_.atomos[0]].tipo -ceq 'capacidad' })[0])
+        $de = @(Get-Recorrido $app @($uno | ForEach-Object { $_.id })); $antes = $s.Equipo.Volcado()
+        # Con la S de siempre no pasa nada
+        $r = Invoke-Consola ($de + $aplicar + 'Esc' + 'Esc') $s; "$($s.Equipo.Volcado() -ceq $antes) $(Test-Muestra $r.texto 'ui.peligro.irreversible')" | Should BeExactly 'True True'
+        $r = Invoke-Consola ($de + $aplicarPeligro + 'Esc') $s; $s.Equipo.Volcado() | Should Not BeExactly $antes
+        @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" } | Sort-Object -Unique) -join ',' | Should BeExactly 'aplicado ninguna'
+    }
     It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
         # Un comando no es algo que pueda faltar: se queda afuera (en este equipo vacío no se puede leer)
