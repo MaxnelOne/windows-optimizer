@@ -27,7 +27,14 @@ function Find-Actualizaciones {
 # Lo que lee el motor de cada objetivo, independiente de la lectura de detección: la foto para comparar al final
 function Get-Foto([string[]]$Ids) { $s = New-Sistema $cat $sid; [string]::Join("`n", @(foreach ($i in $Ids) { $a = $cat.PorId[$i]; "$i $(ConvertTo-Json -InputObject (Get-Lectura $s $a (Get-ObjetivoResuelto $a $sid)).captura -Compress -Depth 6)" })) }
 function Get-Inicio([string]$N) { $k = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("SYSTEM\CurrentControlSet\Services\$N"); if (-not $k) { return "$N no existe" }; try { "$N $($k.GetValue('Start'))" } finally { $k.Dispose() } }
-function Get-Defender { $m = Get-MpComputerStatus; "firmas $($m.AntivirusSignatureVersion), motor $($m.AMEngineVersion), plataforma $($m.AMProductVersion), firmas del $($m.AntivirusSignatureLastUpdated.ToString('s'))" }
+# Al cambiar de plataforma Defender se reinicia y por un rato su proveedor no contesta (0x80041013): se reintenta
+function Get-Defender {
+    for ($i = 1; $i -le 10; $i++) {
+        try { $m = Get-MpComputerStatus -ErrorAction Stop; return "firmas $($m.AntivirusSignatureVersion), motor $($m.AMEngineVersion), plataforma $($m.AMProductVersion), firmas del $($m.AntivirusSignatureLastUpdated.ToString('s'))$(if ($i -gt 1) { " (contestó al intento $i)" })" }
+        catch { $e = '0x{0:x8}' -f $_.Exception.HResult; Start-Sleep 30 }
+    }
+    "Defender no contesta en 5 minutos: $e"
+}
 function Get-Quien([DateTime]$Desde) { try { @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 7040; StartTime = $Desde } -ErrorAction Stop | ForEach-Object { "$($_.TimeCreated.ToString('HH:mm')) $($_.Properties[0].Value): $($_.Properties[1].Value) -> $($_.Properties[2].Value) por $($_.UserId)" }) } catch { @() } }
 
 switch ($fase) {
