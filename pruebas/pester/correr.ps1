@@ -1,11 +1,13 @@
 ﻿# Corre las pruebas del motor en Windows PowerShell 5.1 y en PowerShell 7, con el Pester 3.4 de Windows.
-#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\pester\correr.ps1 [-Archivos consola,cortes] [-Paralelo 4]
+#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\pester\correr.ps1 [-Archivos consola,cortes] [-Paralelo 4] [-RevisionCompleta]
 # Un proceso por archivo (o por bloque Describe en los que se parten) y por versión, hasta -Paralelo a la vez. En 6
 # núcleos con 12 hilos, 4 terminó antes que 6: los procesos de más se frenan entre sí. Los que
 # no aguantan compañía van al final, de a uno. Nada escribe en el registro ni en el sistema. Termina con 0 si todo pasó
 # en las dos; un proceso que muere, se pasa del tiempo o no informa cuenta como falla.
 [CmdletBinding(PositionalBinding = $false)]
-param([string[]]$Archivos, [ValidateRange(1, 64)][int]$Paralelo = 4, [int]$TiempoLimite = 1800,
+# -RevisionCompleta: cada respaldo guardado se revisa entero, sin recordar entradas (comun.ps1). Va en la tanda final
+# de cada versión
+param([string[]]$Archivos, [ValidateRange(1, 64)][int]$Paralelo = 4, [int]$TiempoLimite = 1800, [switch]$RevisionCompleta,
     # Para uso interno: un solo archivo, y si se da, un solo bloque Describe. Con -Partes, solo una parte de sus It: la 0,
     # -Aparte trae expresiones separadas por tabulaciones: la parte j corre el It que se llama como la j-ésima, y las
     # que siguen, el resto repartido en orden
@@ -93,6 +95,8 @@ $cola = New-Object Collections.Generic.List[object]
 foreach ($t in @($trabajos | Where-Object { -not $_.Solo } | Sort-Object Peso, Nombre, Exe, Parte)) { $cola.Add($t) }
 foreach ($t in @($trabajos | Where-Object { $_.Solo } | Sort-Object Nombre, Exe)) { $cola.Add($t) }
 
+# Lo heredan los procesos de las pruebas
+if ($RevisionCompleta) { $env:OPTIMIZER_REVISION_COMPLETA = '1' } else { $env:OPTIMIZER_REVISION_COMPLETA = $null }
 $carpeta = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'optimizer-pester-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($carpeta)
 $reloj = [Diagnostics.Stopwatch]::StartNew()
@@ -160,7 +164,7 @@ foreach ($exe in $exes) {
     $nombre = if ($v) { "PowerShell $($v[0].Version)" } else { $exe }
     $resumen += "$($nombre): $pasadas de $total en $($d.Count) procesos ($([int]$suma) s sumados)"
 }
-$resumen += "Tiempo total: $([int]$reloj.Elapsed.TotalSeconds) s, hasta $Paralelo a la vez"
+$resumen += "Tiempo total: $([int]$reloj.Elapsed.TotalSeconds) s, hasta $Paralelo a la vez$(if ($RevisionCompleta) { ', con la revisión completa de los respaldos' })"
 $resumen | ForEach-Object { Write-Host $_ }
 Write-Host $(if ($mal) { 'RESULTADO: FALLA' } else { 'RESULTADO: OK' })
 exit $mal
