@@ -312,7 +312,7 @@ Describe 'Grupos' {
         $r = Invoke-Consola @('ui.tecla.revertir', 'Esc') $s1 $c
         "$([bool]$r.app.Opciones.mostrar_irreversibles) $(Test-Muestra $r.texto 'ui.respaldo.solo_irreversible')" | Should BeExactly 'True False'
     }
-    It 'lo reversible que borra datos (riesgo alto en una aplicación) tiene su aviso, no se marca con el grupo y pide la palabra (P-46)' {
+    It 'lo reversible que borra datos (no_vuelve datos) tiene su aviso, no se marca con el grupo y pide la palabra (P-46, ADR 0022)' {
         # g1.03 pasa a ser Notas rápidas, con el mismo id; g2.03, un registro con riesgo alto, no borra datos
         $g = New-CatalogoGrupos; $id = ($g.Caracteristicas | Where-Object { $_.id -ceq 'g1.03' }).atomos[0]
         $x = [OptimizerRebuild.Json]::Copiar($catalogo.PorId['apx-f25e0b7d129a1008']); $x.id = $id; $g.PorId[$id] = $x; $g.Atomos = @($g.Atomos | ForEach-Object { if ($_.id -ceq $id) { $x } else { $_ } })
@@ -331,6 +331,21 @@ Describe 'Grupos' {
         # Lo de siempre sigue con la S
         $s2 = & $nuevo
         $r = Invoke-Consola (@(Get-Recorrido $a 'suelta') + $aplicar + 'Esc') $s2 $g; "$(Test-Muestra $r.texto 'ui.peligro.borra_datos') $(@(Get-RespaldoEnDisco $s2).Count)" | Should BeExactly 'False 1'
+    }
+    It 'una aplicación con riesgo alto y sin no_vuelve ya no cuenta como que borra datos (ADR 0022)' {
+        $x = [OptimizerRebuild.Json]::Copiar($catalogo.PorId['apx-f25e0b7d129a1008']); [void]$x.reversion.Remove('no_vuelve'); $x.efectos.riesgo = 'alto'
+        $s1 = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $a = New-App $catalogo $s1 (Open-Sesion $s1) @{}
+        "[$(Get-Peligro $a $x)] $(Get-Gravedad $a @($x))" | Should BeExactly '[] 4' # riesgo_alto
+    }
+    It 'la directiva de Copilot (no_vuelve efecto) lleva su aviso en la lista, el detalle y la confirmación, y pide SI (ADR 0022)' {
+        $s1 = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $a = New-App $catalogo $s1 (Open-Sesion $s1) @{}
+        @($catalogo.Atomos | Where-Object { (Get-Peligro $a $_) -ceq 'efecto_no_vuelve' } | ForEach-Object { $_.id }) -join ' ' | Should BeExactly 'reg-cab370b7ecf69f9b'
+        $c = @($catalogo.Caracteristicas | Where-Object { $_.atomos -ccontains 'reg-cab370b7ecf69f9b' })[0]
+        $f = New-FilaOpcion $a $c.id; $f.alerta | Should BeExactly (Get-TextoAlerta $a 'efecto_no_vuelve')
+        $f.alerta.StartsWith($catalogo.Textos['ui.marca.peligro']) | Should Be $true
+        $d = @(Get-DetalleCompleto $a $f | ForEach-Object { $_.t }); $d -ccontains $catalogo.Textos['ui.peligro.efecto_no_vuelve'] | Should Be $true
+        $r = Invoke-Consola (@(Get-Recorrido $a @($c.id)) + $aplicar + 'Esc' + 'Esc') $s1
+        "$(@(Get-RespaldoEnDisco $s1).Count) $(Test-Muestra $r.texto 'ui.peligro.efecto_no_vuelve') $(Test-Muestra $r.texto 'ui.pregunta.aplicar_peligro')" | Should BeExactly '0 True True'
     }
     It 'en el catálogo real, BORRA DATOS sale exactamente en seis: Recall, Notas rápidas, Reloj, Solitaire, nuevo Outlook y Power Automate (P-46)' {
         $s1 = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $a = New-App $catalogo $s1 (Open-Sesion $s1) @{}; $seis = 'apx-624effdcc6876ed8', 'apx-84ce13dd781fdc42', 'apx-d7a48aaa4212d389', 'apx-f25e0b7d129a1008', 'apx-f3f199e09026d276', 'opt-a564e30697ca920f'

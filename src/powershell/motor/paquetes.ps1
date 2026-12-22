@@ -26,7 +26,8 @@ function Get-CapturaPaquete($Equipo, [string]$Tipo, $Objetivo, $Deseado) {
             $sid = Get-SidApp $Objetivo; if ($null -eq $sid) { $sid = [NullString]::Value }
             $p = $Equipo.App($Objetivo.nombre, $sid)
             if ($p.Estado -lt 0) { return $null }
-            if (-not $p.Estado) { return @{ existia = $false } }
+            # Ni instalada ni aprovisionada: está como la deja quitarla, aplicado (ADR 0022)
+            if (-not $p.Estado) { return @{ instalado = $false; aprovisionado = $false } }
             # El nombre completo no se guarda: cambia con cada versión y se vuelve a buscar al escribir (pedido de A)
             return @{ instalado = $p.Instalado; aprovisionado = $p.Aprovisionado }
         }
@@ -119,8 +120,14 @@ function Invoke-CambioPaqueteDirecto($Sistema, $Entrada, $Atomo) {
     if ($null -eq $actual) { return @{ resultado = 'omitido'; error = @{ codigo = 'CAPTURA_IMPOSIBLE' } } }
     if ($actual.existia -eq $false) { return @{ resultado = 'omitido'; error = @{ codigo = 'OBJETIVO_INEXISTENTE' } } }
     $no = Get-NoAplicaPaquete $accion $Entrada $actual; if ($no) { return @{ resultado = 'omitido'; error = @{ codigo = $no } } }
-    if (-not (Test-MismoPaquete $actual $Entrada.estado_previo)) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_ANTES' } } }
-    $e = Set-Paquete $Sistema.Equipo $tipo $accion $o $Entrada; if ($e) { return @{ resultado = (Get-ResultadoError $e); error = $e } }
+    # Una aplicación sin vuelta solo mira lo que toca: en el mismo plan, quitarla de la cuenta cambia lo otro (ADR 0022)
+    $igual = Test-MismoPaquete $actual $Entrada.estado_previo
+    if ($tipo -ceq 'appx' -and $Entrada.estrategia -ceq 'ninguna') { $k = 'aprovisionado'; if ($accion -ceq 'desinstalar') { $k = 'instalado' }; $igual = $actual[$k] -eq $Entrada.estado_previo[$k] }
+    if (-not $igual) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_ANTES' } } }
+    $e = Set-Paquete $Sistema.Equipo $tipo $accion $o $Entrada
+    # Encender lo que se apagó sin reiniciar: DISM da 0x80070032 y no se tocó nada (ADR 0022, B-02 de R)
+    if ($e -and $tipo -ceq 'caracteristica_opcional' -and $accion -ceq 'habilitar' -and $e.mensaje -match '=50$') { return @{ resultado = 'omitido'; error = @{ codigo = 'REINICIO_PENDIENTE' } } }
+    if ($e) { return @{ resultado = (Get-ResultadoError $e); error = $e } }
     # Un comando sin consulta no tiene cómo confirmarse: alcanza con que saliera con 0
     if ($tipo -ceq 'comando' -and -not ($Atomo.deteccion -and $Atomo.deteccion.consulta)) { return @{ resultado = 'aplicado' } }
     $despues = Get-CapturaPaquete $Sistema.Equipo $tipo $o $Atomo

@@ -44,6 +44,12 @@ function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
             $e.estrategia = 'ninguna'
         }
         elseif ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
+        # Quitarla de la cuenta y de la imagen en el mismo plan: la de la cuenta se queda sin la copia de la que vuelve (ADR 0022)
+        if ($a.tipo -ceq 'appx' -and $a.accion -ceq 'desinstalar' -and $e.estrategia -cne 'ninguna' -and $p.captura.instalado -and @($Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' -and $_.objetivo.nombre -ceq $a.objetivo.nombre }).Count) {
+            if (-not $Opciones.mostrar_irreversibles) { Set-Omitida $e 'FUENTE_NO_DISPONIBLE'; $e; continue }
+            if ($Opciones.ContainsKey('confirmados') -and @($Opciones.confirmados) -cnotcontains $a.id) { Set-Omitida $e 'MODIFICADO_ANTES'; $e; continue }
+            $e.estrategia = 'ninguna'
+        }
         $e.estado_previo = $p.captura; $t = $script:Tipos[$a.tipo]; if ($t.Previo) { $e.estado_previo = & $t.Previo $p.captura }
         if ($p.deteccion -ceq 'aplicado') { $e.resultado = 'ya_estaba_aplicado' }
         $e

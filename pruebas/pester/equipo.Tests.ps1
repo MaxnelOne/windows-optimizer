@@ -143,10 +143,28 @@ Describe 'Servicios y tareas' {
         $e = @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.error.codigo)" }) -join ','
         "$e $($s.Equipo.App($x.objetivo.nombre, $SidProceso).Instalado)" | Should BeExactly 'omitido MODIFICADO_ANTES True'
     }
+    It 'quitar Noticias de la cuenta y para las cuentas nuevas en el mismo plan: las dos arriba como que no se deshacen, y quedan sin reversión (ADR 0022, medido en la VM)' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        $ids = 'apx-b3ba00f9595ae829', 'apx-1101c01e46e0aae3'; $cs = @($catalogo.Caracteristicas | Where-Object { $_.atomos -ccontains $ids[0] -or $_.atomos -ccontains $ids[1] } | ForEach-Object { $_.id })
+        $r = Invoke-Consola (@(Get-Recorrido $app $cs) + 'ui.tecla.aplicar' + 'Esc' + 'Esc') $s
+        # La sección de arriba, hasta el renglón vacío: las dos adentro
+        $i = $r.texto.LastIndexOf($catalogo.Textos['ui.peligro.irreversible']); $i -ge 0 | Should Be $true
+        $sec = ($r.texto.Substring($i) -split '\r?\n\s*\r?\n')[0]
+        foreach ($q in @($ids | ForEach-Object { Format-Titulo $app $_ })) { $sec | Should Match ([regex]::Escape($q)) }
+        $r = Invoke-Consola (@(Get-Recorrido $app $cs) + $aplicarPeligro + 'Esc') $s
+        @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ',' | Should BeExactly 'aplicado ninguna,aplicado ninguna'
+        $e = $s.Equipo.App('Microsoft.BingNews', $SidProceso); "$($e.Instalado) $($e.Aprovisionado)" | Should BeExactly 'False False'
+    }
+    It 'una aplicación que no está ni instalada ni aprovisionada sale aplicada, y la directiva de Copilot se ofrece igual (ADR 0022)' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $s.Equipo.SembrarApp('Microsoft.BingNews', $false, $false); $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        "$($app.Detecciones['apx-b3ba00f9595ae829']) $($app.Detecciones['apx-1101c01e46e0aae3'])" | Should BeExactly 'aplicado aplicado'
+        $c = @($catalogo.Caracteristicas | Where-Object { $_.atomos -ccontains 'reg-cab370b7ecf69f9b' })[0]; $app.Arbol.Ven.Contains($c.id) | Should Be $true
+    }
     It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
         # Un comando no es algo que pueda faltar: se queda afuera (en este equipo vacío no se puede leer)
-        $existe = { param($Id) 'registro', 'comando' -ccontains $catalogo.PorId[$Id].tipo }
+        # Una aplicación que no está tampoco: es aplicado (ADR 0022)
+        $existe = { param($Id) 'registro', 'comando', 'appx' -ccontains $catalogo.PorId[$Id].tipo }
         $solo = @($catalogo.Caracteristicas | Where-Object { -not @($_.atomos | Where-Object { & $existe $_ }).Count }); $solo.Count -gt 0 | Should Be $true
         foreach ($c in $solo) { "$($c.id) $($app.Arbol.Visibles -contains $c.id)" | Should BeExactly "$($c.id) False" }
         # Lo irreversible y las aplicaciones de otra cuenta se ocultan antes por eso; lo demás, porque no está

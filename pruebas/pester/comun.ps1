@@ -211,6 +211,11 @@ function Test-VectorSesion($c, $at, $doc) {
     if ($d.Count) { $estado = $d[0].estado; $entradas = @($d[0].entradas) }
     $obtenido = @{ estado = $estado; entradas = @($entradas | ForEach-Object { Get-EntradaVector $_ }); registro_aplicado = $reg.Volcado(); equipo_aplicado = $eq.Volcado() }
     $esperado = @{}; foreach ($k in $c.espera.Keys) { $esperado[$k] = $c.espera[$k] }
+    # Los átomos que el respaldo guardó sin reversión, por su nombre en el vector y en orden (ADR 0022)
+    if ($c.espera.ContainsKey('irreversibles')) {
+        $nom = @{}; foreach ($n in $at.Keys) { $nom[$at[$n].id] = $n }
+        $obtenido.irreversibles = @([OptimizerRebuild.Texto]::Ordenar([string[]]@($entradas | Where-Object { $_.estrategia -ceq 'ninguna' } | ForEach-Object { $nom[$_.id_atomo] })))
+    }
     foreach ($k in 'registro_aplicado', 'registro_final') { $esperado[$k] = Get-Volcado $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.registro }) }
     foreach ($k in 'equipo_aplicado', 'equipo_final') { $esperado[$k] = Get-VolcadoEquipo $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.equipo }) }
     # Se vuelve a abrir, haya habido corte o no

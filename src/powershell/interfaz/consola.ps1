@@ -57,11 +57,14 @@ function Switch-Eleccion($App, $Eleccion, [string]$Clase, [string]$Id) {
 # ---------- lista principal ----------# Uno que no se conoce vale como alto (ADR 0008)
 function Get-Riesgo($Atomo) { $r = $Atomo.efectos.riesgo; if ('bajo', 'medio' -ccontains $r) { $r } else { 'alto' } }
 filter Add-Gravedad([int]$N) { $_.n = $N; $_ }
-# irreversible, borra_datos o nada (P-46). Borra datos: se revierte, pero lo guardado no vuelve. En la 0.3 se reconoce
-# por riesgo alto en una aplicación o una característica reversible; el contrato 0.4 le da un campo propio (ADR 0021)
+# irreversible, borra_datos, efecto_no_vuelve o nada (P-46). Los dos últimos se revierten, pero algo no vuelve: lo que la
+# persona guardó, o lo que el ajuste hizo mientras estuvo puesto (reversion.no_vuelve, ADR 0022)
 function Get-Peligro($App, $Atomo) {
     if ($Atomo.reversion.reversibilidad -ceq 'irreversible' -or $App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { return 'irreversible' }
-    if ($Atomo.reversion.reversibilidad -ceq 'reversible' -and $Atomo.efectos.riesgo -ceq 'alto' -and 'appx', 'caracteristica_opcional' -ccontains $Atomo.tipo) { return 'borra_datos' }
+    if ($Atomo.reversion.reversibilidad -ceq 'reversible') {
+        if ($Atomo.reversion.no_vuelve -ceq 'datos') { return 'borra_datos' }
+        if ($Atomo.reversion.no_vuelve -ceq 'efecto') { return 'efecto_no_vuelve' }
+    }
     ''
 }
 # Si una opción tiene algo que no se deshace o que borra datos, entre lo que se ve
@@ -69,7 +72,7 @@ function Get-PeligroOpcion($App, [string]$Id) { [bool]@(Get-AtomosVisibles $App 
 # Arriba de todo, aparte: lo que no se puede deshacer y lo que borra datos, con sus títulos (P-46). Fijos: ids que no se
 # pueden deshacer según lo que se acaba de leer, aunque la lista diga otra cosa
 function Get-SeccionPeligro($App, $Atomos, $Fijos = @()) {
-    foreach ($k in 'irreversible', 'borra_datos') {
+    foreach ($k in 'irreversible', 'borra_datos', 'efecto_no_vuelve') {
         $estos = @($Atomos | Where-Object { $p = Get-Peligro $App $_; if ($Fijos -ccontains $_.id) { $p = 'irreversible' }; $p -ceq $k }); if (-not $estos.Count) { continue }
         New-Linea $App "ui.peligro.$k" @{} 'Red'
         $ya = @{}; foreach ($a in $estos) { $x = Format-Titulo $App $a.id; if (-not $ya[$x]) { $ya[$x] = 1; New-Linea $App 'ui.formato.elemento' @{ titulo = $x } 'Red' 2 } }
@@ -79,24 +82,25 @@ function Get-SeccionPeligro($App, $Atomos, $Fijos = @()) {
 # Lo que hay que tener a la vista al confirmar un cambio: si se puede deshacer, el riesgo y la advertencia
 function Get-AvisosCambio($App, $Atomo) {
     $t = $App.Catalogo.Textos; $k = "atomo.$($Atomo.id)"
-    if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad 7 }
+    $irr = [array]::IndexOf($script:Alertas, 'irreversible')
+    if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad $irr }
     # En este equipo no tiene de dónde volver: vuelve solo desde la Tienda (ADR 0021)
-    elseif ($App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { New-Linea $App 'ui.aviso.sin_copia_local' @{ titulo = (Format-Titulo $App $Atomo.id) } 'Red' 4 | Add-Gravedad 7 }
-    if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 | Add-Gravedad 6 }
+    elseif ($App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { New-Linea $App 'ui.aviso.sin_copia_local' @{ titulo = (Format-Titulo $App $Atomo.id) } 'Red' 4 | Add-Gravedad $irr }
+    if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 | Add-Gravedad ([array]::IndexOf($script:Alertas, 'reversion_desconocida')) }
     if (Test-Texto $t "$k.riesgo") {
-        $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; $n = [array]::IndexOf($script:Alertas, "riesgo_$r"); if ((Get-Peligro $App $Atomo) -ceq 'borra_datos') { $n = 5 }
+        $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; $n = [array]::IndexOf($script:Alertas, "riesgo_$r"); $p = Get-Peligro $App $Atomo; if ($p -and $p -cne 'irreversible') { $c = 'Red'; $n = [array]::IndexOf($script:Alertas, $p) }
         New-Linea $App "ui.riesgo.$r" @{ texto = (Get-Texto $t "$k.riesgo") } $c 4 | Add-Gravedad $n
     }
     if (Test-Texto $t "$k.advertencia") { New-Linea $App 'ui.opcion.advertencia' @{ texto = (Get-Texto $t "$k.advertencia") } 'Yellow' 4 | Add-Gravedad 1 }
 }
 # De lo menos a lo más grave
-$script:Alertas = '', 'advertencia', 'riesgo_bajo', 'riesgo_medio', 'riesgo_alto', 'borra_datos', 'reversion_desconocida', 'irreversible'
-$script:ColorAlerta = @{ riesgo_bajo = 'Yellow'; riesgo_medio = 'Yellow'; riesgo_alto = 'Red'; borra_datos = 'Red'; reversion_desconocida = 'Yellow'; irreversible = 'Red' }
+$script:Alertas = '', 'advertencia', 'riesgo_bajo', 'riesgo_medio', 'riesgo_alto', 'efecto_no_vuelve', 'borra_datos', 'reversion_desconocida', 'irreversible'
+$script:ColorAlerta = @{ riesgo_bajo = 'Yellow'; riesgo_medio = 'Yellow'; riesgo_alto = 'Red'; efecto_no_vuelve = 'Red'; borra_datos = 'Red'; reversion_desconocida = 'Yellow'; irreversible = 'Red' }
 # Lo que no se deshace o borra datos lleva una marca delante, no solo el color: en la consola clásica se ve igual, y
 # queda aunque la columna se recorte (P-46)
 function Get-TextoAlerta($App, [string]$Alerta) {
     $x = Get-Texto $App.Catalogo.Textos "ui.alerta.$Alerta"
-    if ('irreversible', 'borra_datos' -ccontains $Alerta) { $x = (Get-Texto $App.Catalogo.Textos 'ui.marca.peligro') + ' ' + $x }
+    if ('irreversible', 'borra_datos', 'efecto_no_vuelve' -ccontains $Alerta) { $x = (Get-Texto $App.Catalogo.Textos 'ui.marca.peligro') + ' ' + $x }
     $x
 }
 # La alerta más grave de unos átomos, como posición en la lista de arriba
@@ -105,7 +109,7 @@ function Get-Gravedad($App, $Atomos) {
     foreach ($a in $Atomos) {
         $n = 0; $k = "atomo.$($a.id)"
         $p = Get-Peligro $App $a
-        if ($p -ceq 'irreversible') { $n = 7 } elseif ($a.reversion.reversibilidad -ceq 'desconocida') { $n = 6 } elseif ($p) { $n = 5 }
+        if ($p -ceq 'irreversible') { $n = [array]::IndexOf($script:Alertas, 'irreversible') } elseif ($a.reversion.reversibilidad -ceq 'desconocida') { $n = [array]::IndexOf($script:Alertas, 'reversion_desconocida') } elseif ($p) { $n = [array]::IndexOf($script:Alertas, $p) }
         elseif (Test-Texto $t "$k.riesgo") { $n = [array]::IndexOf($script:Alertas, "riesgo_$(Get-Riesgo $a)") }
         elseif (Test-Texto $t "$k.advertencia") { $n = 1 }
         if ($n -gt $max) { $max = $n }
@@ -159,7 +163,7 @@ function Get-DetalleOpcion($App, $Fila) {
     @{ t = $Fila.titulo; c = 'Cyan'; s = 0 }
     Get-SeccionPeligro $App $atomos
     # Lo más grave primero, sin repetir
-    foreach ($n in 7..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
+    foreach ($n in ($script:Alertas.Count - 1)..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
     $ya = @{}; foreach ($l in $avisos) { if (-not $ya[$l.t]) { $ya[$l.t] = 1; $l } }
     if (@($atomos | Where-Object { $App.Deshechos[$_.id] }).Count) { New-Linea $App 'ui.opcion.deshecha' @{} 'Yellow' }
     if ((Get-EstadoCaracteristica $App $App.PorCaracteristica[$Fila.opcion]) -ceq 'aplicado') { New-Linea $App 'ui.opcion.ya_aplicada' @{} 'DarkGray' }
