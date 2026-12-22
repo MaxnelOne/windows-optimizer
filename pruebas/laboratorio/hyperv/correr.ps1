@@ -126,9 +126,12 @@ try {
             $libre = $false
             try { $libre = $m.WaitOne(0) } catch [Threading.AbandonedMutexException] { $libre = $true }
             if (-not $libre) { $m.Dispose(); continue }
-            $necesita = [long]((Get-VM -Name $n).MemoryStartup / 1MB) + 512
+            # Con memoria dinamica la VM vuelve con lo que tenia en el punto limpio, cerca del minimo
+            $v = Get-VM -Name $n
+            $necesita = [long]($v.MemoryStartup / 1MB) + 512
+            if ($v.DynamicMemoryEnabled) { $necesita = [long]($v.MemoryMinimum / 1MB) + 512 }
             $hay = [long](Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).AvailableMBytes
-            if ((Get-VM -Name $n).State -eq 'Off' -and $hay -lt $necesita) {
+            if ($v.State -eq 'Off' -and $hay -lt $necesita) {
                 $falta = "No hay memoria para prender otra VM: hacen falta $necesita MB y hay $hay MB libres"
                 $m.ReleaseMutex(); $m.Dispose(); continue
             }
