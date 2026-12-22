@@ -35,7 +35,9 @@ function New-Pantalla {
         for ($i = 0; $i -lt $m.Alto; $i++) { $h.Ui.WriteLine() }
         $h.Base = [Math]::Max(0, [Console]::CursorTop - $m.Alto + 1)
     }.GetNewClosure()
-    @{ EsConsola = {
+    # Windows Terminal y la terminal de VS Code buscan otra fuente si falta un signo; la consola clásica muestra un cuadrito
+    @{ Simbolos = [bool]($env:WT_SESSION -or $env:TERM_PROGRAM -ceq 'vscode')
+        EsConsola = {
             if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return $false }
             try { [void][Console]::KeyAvailable; [Console]::WindowWidth -gt 0 } catch { $false }
         }
