@@ -30,6 +30,14 @@ function Get-SenalesLaboratorio {
         if ($n -match '^S-1-5-21-\d+-\d+-\d+-504$') { $s.perfil_sandbox = $true }
     }
 
+    # 4b. En la VM de Hyper-V (hyperv\crear-vm.ps1): la marca que dejo nuestra instalacion y el nombre de la
+    # VM que Hyper-V le pasa al invitado por el servicio de intercambio de datos.
+    $s.marca_hyperv = $null; $s.vm_hyperv = $null
+    $k = $vista.OpenSubKey('SOFTWARE\OptLabHyperV')
+    if ($k) { $s.marca_hyperv = $k.GetValue('Id') }
+    $k = $vista.OpenSubKey('SOFTWARE\Microsoft\Virtual Machine\Guest\Parameters')
+    if ($k) { $s.vm_hyperv = $k.GetValue('VirtualMachineName') }
+
     # 5. El lanzador dejo una sesion vigente, escrita para esta corrida.
     $s.sesion_id = $null; $s.sesion_vigente = $false; $s.pc_anfitriona = $null
     $archivo = "$entrada\sesion.txt"
@@ -60,10 +68,16 @@ function Get-HuellaEquipo([string]$guid) {
 # Devuelve los motivos del rechazo; una lista vacia quiere decir que es el laboratorio.
 function Get-MotivosRechazo($s) {
     if ($s -isnot [hashtable]) { return 'no se pudieron leer las senales' }
-    if (-not ($s.tipo_contenedor -is [int] -and $s.tipo_contenedor -eq 4)) { 'Windows no dice ser un contenedor de Sandbox' }
+    # Hay dos laboratorios: Windows Sandbox o la VM de Hyper-V. Alcanza con que uno cumpla todas las suyas
+    $sandbox = @(
+        if (-not ($s.tipo_contenedor -is [int] -and $s.tipo_contenedor -eq 4)) { 'Windows no dice ser un contenedor de Sandbox' }
+        if (-not ($s.agente -is [bool] -and $s.agente)) { 'el agente de Sandbox no esta corriendo' }
+        if (-not ($s.perfil_sandbox -is [bool] -and $s.perfil_sandbox)) { 'falta la cuenta propia de Sandbox' })
+    $hyperv = @(
+        if ("$($s.marca_hyperv)" -cnotmatch '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { 'falta la marca de la VM de Hyper-V del laboratorio' }
+        if (-not ($s.vm_hyperv -is [string] -and $s.vm_hyperv -cmatch '^OptLab-[A-Za-z0-9-]+$')) { 'Hyper-V no dice que esta VM sea del laboratorio' })
+    if ($sandbox.Count -and $hyperv.Count) { $sandbox; $hyperv }
     if (-not ($s.fabricante -ceq 'Microsoft Corporation' -and $s.modelo -ceq 'Virtual Machine')) { 'el firmware no es el de una maquina virtual' }
-    if (-not ($s.agente -is [bool] -and $s.agente)) { 'el agente de Sandbox no esta corriendo' }
-    if (-not ($s.perfil_sandbox -is [bool] -and $s.perfil_sandbox)) { 'falta la cuenta propia de Sandbox' }
     if ("$($s.sesion_id)" -cnotmatch '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { 'no hay una sesion del lanzador' }
     if (-not ($s.sesion_vigente -is [bool] -and $s.sesion_vigente)) { 'la sesion del lanzador no esta vigente' }
     if ("$($s.este_equipo)" -cnotmatch '^[0-9a-f]{64}$' -or "$($s.pc_anfitriona)" -cnotmatch '^[0-9a-f]{64}$') { 'no se pudo distinguir este equipo de la PC anfitriona' }

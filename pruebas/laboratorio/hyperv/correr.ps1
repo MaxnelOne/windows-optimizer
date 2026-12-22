@@ -1,0 +1,280 @@
+<#
+.SYNOPSIS
+Corre un script en la VM de Hyper-V del laboratorio, desde el punto limpio, y trae su resultado.
+
+.DESCRIPTION
+La misma idea que pruebas\laboratorio\laboratorio.ps1, pero con Windows 11 Pro en Hyper-V: vuelve al punto
+de control "limpio", copia lo pedido por PowerShell Direct, corre el script con vm\arranque.ps1 (misma
+cuenta, mismas variables), trae los resultados a pruebas\laboratorio\resultados\ y deja la VM apagada.
+Si el script termina con 3010 (el codigo de Windows para "hace falta reiniciar") y quedan -Reinicios, la VM
+se reinicia y el script corre otra vez con OPTLAB_FASE uno mas. No pide administrador en la PC: alcanza con
+"Administradores de Hyper-V". Ver pruebas\laboratorio\hyperv\README.md.
+
+Codigos de salida: 0 bien - 1 el script termino con error - 2 se agoto el tiempo (o la salida crecio de
+mas) - 3 ya hay otra corrida - 4 error del laboratorio - 5 la VM no se pudo apagar
+
+.EXAMPLE
+powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\correr.ps1 -Script pruebas\laboratorio\hyperv\pruebas\humo.ps1
+#>
+param(
+    # .ps1 a correr, dentro del repo
+    [Parameter(Mandatory, Position = 0)][string]$Script,
+    # Otras rutas del repo que el script necesita. Se copian con su misma ruta relativa
+    [string[]]$Incluir = @(),
+    # Argumentos para el script, tal cual. Sin % ni caracteres de cmd (& | < > ^)
+    [string]$Argumentos = '',
+    # Segundos para todo despues de restaurar: copia, fases, reinicios y resultados
+    [ValidateRange(30, 14400)][int]$TiempoLimite = 900,
+    # administrador: cuenta local elevada, con su HKU\<SID> cargado. sistema: LocalSystem
+    [ValidateSet('administrador', 'sistema')][string]$Cuenta = 'administrador',
+    # Con red solo si la prueba lo necesita: conecta el adaptador al conmutador
+    [switch]$ConRed,
+    [string]$Conmutador = 'Default Switch',
+    # Cuantas veces puede pedir reiniciar el script (saliendo con 3010) o reiniciar la VM el mismo
+    [ValidateRange(0, 20)][int]$Reinicios = 0,
+    # Corre el script con el PowerShell 7 portable de pruebas\laboratorio\paquetes
+    [switch]$PowerShell7,
+    # Lo que dejo crear-vm.ps1: nombre de la VM, cuenta y clave. Fuera del repo
+    [string]$Datos = 'D:\VMs\OptLab-W11\laboratorio.json'
+)
+$ErrorActionPreference = 'Stop'
+$reloj = [Diagnostics.Stopwatch]::StartNew()
+$lab = [IO.Path]::GetFullPath([IO.Path]::Combine($PSScriptRoot, '..'))
+$repo = [IO.Path]::GetFullPath([IO.Path]::Combine($lab, '..', '..'))
+$resultados = [IO.Path]::Combine($lab, 'resultados')
+$topeSalida = 512MB
+$utf8 = New-Object Text.UTF8Encoding($false)
+[void][IO.Directory]::CreateDirectory($resultados)
+
+$id = [guid]::NewGuid().ToString()
+$nombre = '{0}-hyperv-{1}-{2}' -f [DateTime]::Now.ToString('yyyyMMdd-HHmmss'), [IO.Path]::GetFileNameWithoutExtension($Script), $id.Substring(0, 4)
+$carpeta = [IO.Path]::Combine($resultados, $nombre)
+$entrada = [IO.Path]::Combine($carpeta, 'entrada'); $salida = [IO.Path]::Combine($carpeta, 'salida')
+$informe = [ordered]@{
+    laboratorio = 'hyperv'; estado = 'error_laboratorio'; codigo_script = $null; mensaje = $null; script = $Script; cuenta = $Cuenta
+    red = [bool]$ConRed; reinicios = 0; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
+    segundos = 0; segundos_restaurar = $null; segundos_script = $null; carpeta = $carpeta; resultado_sha256 = $null
+}
+$codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $sesion = $null; $borrarSalida = $false
+
+# Copia una ruta del repo a la entrada, con su misma ruta relativa. No sigue enlaces.
+function Copy-DelRepo([string]$ruta) {
+    $o = [IO.Path]::GetFullPath([IO.Path]::Combine($repo, $ruta))
+    if (-not $o.StartsWith($repo.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "fuera del repo: $ruta" }
+    $rel = $o.Substring($repo.TrimEnd('\').Length + 1)
+    if ($rel -match '^(\.git|\.claude)(\\|$)' -or $resultados.StartsWith($o, [StringComparison]::OrdinalIgnoreCase)) { throw "no se copia a la VM: $rel" }
+    $d = [IO.Path]::Combine($entrada, 'repo', $rel)
+    if ([IO.File]::Exists($o)) {
+        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($d)); [IO.File]::Copy($o, $d, $true)
+    }
+    elseif ([IO.Directory]::Exists($o)) {
+        & "$env:SystemRoot\System32\robocopy.exe" $o $d /E /XJ /XD .git __pycache__ /NFL /NDL /NJH /NJS /NP | Out-Null
+        if ($LASTEXITCODE -ge 8) { throw "no se pudo copiar $rel (robocopy $LASTEXITCODE)" }
+    }
+    else { throw "no existe: $ruta" }
+    $rel
+}
+function Restante { [int]($TiempoLimite - $script:relojScript.Elapsed.TotalSeconds) }
+# Abre una sesion de PowerShell Direct; reintenta mientras la VM arranca. Nulo si se acabo el plazo.
+function Open-Sesion([int]$segundos) {
+    $r = [Diagnostics.Stopwatch]::StartNew()
+    while ($r.Elapsed.TotalSeconds -lt $segundos) {
+        try { return New-PSSession -VMName $vmNombre -Credential $cred -ErrorAction Stop } catch { Start-Sleep -Seconds 2 }
+    }
+    $null
+}
+function Get-Arranque([object]$s) {
+    Invoke-Command -Session $s -ScriptBlock { ([Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime)) }
+}
+# Espera a que la VM vuelva de un reinicio: otra hora de arranque y PowerShell Direct respondiendo
+function Wait-Reinicio([string]$antes) {
+    while ((Restante) -gt 0) {
+        $s = Open-Sesion ([Math]::Min(30, [Math]::Max(1, (Restante))))
+        if ($s) {
+            try { if ((Get-Arranque $s) -ne $antes) { return $s } } catch { }
+            Remove-PSSession $s
+        }
+        Start-Sleep -Seconds 3
+    }
+    $null
+}
+
+try {
+    if ($Argumentos -match '[&|<>^%\r\n]') { throw 'Argumentos tiene caracteres que cmd interpreta' }
+    if (-not [IO.File]::Exists($Datos)) { throw "no existe $Datos. Crea la VM con hyperv\crear-vm.ps1" }
+    $d = [IO.File]::ReadAllText($Datos) | ConvertFrom-Json
+    if ($d.formato -cne 'optlab-hyperv 1') { throw "formato desconocido en $Datos" }
+    $vmNombre = $d.vm; $informe.vm = $vmNombre
+    $cred = New-Object pscredential("$($d.equipo)\$($d.usuario)", (ConvertTo-SecureString $d.clave -AsPlainText -Force))
+
+    $mutex = New-Object Threading.Mutex($false, 'Local\OptLab-HyperV')
+    try { $tomado = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $tomado = $true }
+    if (-not $tomado) { $informe.estado = 'ocupado'; $codigo = 3; $informe.mensaje = 'Ya hay otra corrida en la VM de Hyper-V.'; return }
+    $vm = Get-VM -Name $vmNombre
+    if ($vm.Notes -cne "OptLab-HyperV $($d.marca)") { throw "la VM $vmNombre no es la del laboratorio (sus notas no coinciden)" }
+    if (-not (Get-VMSnapshot -VM $vm -Name $d.punto -ErrorAction SilentlyContinue)) { throw "la VM no tiene el punto de control $($d.punto)" }
+
+    # La entrada, armada en la PC antes de tocar la VM
+    [void][IO.Directory]::CreateDirectory($salida); [void][IO.Directory]::CreateDirectory($entrada)
+    $relScript = Copy-DelRepo $Script
+    if ($relScript -notmatch '^[\w .\-\\]+\.ps1$') { throw "el script tiene que ser un .ps1 de nombre simple: $relScript" }
+    [void](Copy-DelRepo 'pruebas\laboratorio\vm')
+    foreach ($i in @($Incluir -split ',' | Where-Object { $_.Trim() } | ForEach-Object { $_.Trim() })) { [void](Copy-DelRepo $i) }
+    $paquete = $null
+    if ($PowerShell7) {
+        $z = @(Get-ChildItem -LiteralPath ([IO.Path]::Combine($lab, 'paquetes')) -Filter 'PowerShell-7*-win-x64.zip')
+        if ($z.Count -ne 1) { throw 'falta el paquete portable de PowerShell 7 (ver paquetes\LEEME.md)' }
+        $paquete = $z[0].Name
+        $hash = (Get-FileHash -LiteralPath $z[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        $esperado = ([IO.File]::ReadAllText([IO.Path]::Combine($lab, 'paquetes.json')) | ConvertFrom-Json).sha256.$paquete
+        if (-not $esperado -or $esperado -cne $hash) { throw "$paquete no tiene el SHA-256 anotado en paquetes.json (tiene $hash)" }
+        [void][IO.Directory]::CreateDirectory([IO.Path]::Combine($entrada, 'paquetes'))
+        [IO.File]::Copy($z[0].FullName, [IO.Path]::Combine($entrada, 'paquetes', $paquete))
+    }
+    $trabajo = [ordered]@{ script = $relScript; argumentos = $Argumentos; cuenta = $Cuenta; paquete_pwsh7 = $paquete }
+    [IO.File]::WriteAllText([IO.Path]::Combine($entrada, 'trabajo.json'), ($trabajo | ConvertTo-Json), $utf8)
+    . ([IO.Path]::Combine($lab, 'vm', 'senales.ps1'))
+    $k = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry64').OpenSubKey('SOFTWARE\Microsoft\Cryptography')
+    $huella = Get-HuellaEquipo $k.GetValue('MachineGuid')
+    if (-not $huella) { throw 'no se pudo leer la identidad de esta PC' }
+    $vence = [DateTime]::UtcNow.AddSeconds($TiempoLimite + 3600).Ticks
+    [IO.File]::WriteAllLines([IO.Path]::Combine($entrada, 'sesion.txt'),
+        [string[]]@('laboratorio-optimizer-rebuild 1', $id, [DateTime]::UtcNow.AddHours(-1).Ticks, $vence, $huella), $utf8)
+
+    # Al punto limpio. Tiene la memoria guardada: restaurar es reanudar, sin arrancar Windows
+    $r = [Diagnostics.Stopwatch]::StartNew()
+    if ($vm.State -ne 'Off') { Stop-VM -VM $vm -TurnOff -Force }
+    Restore-VMSnapshot -VMSnapshot (Get-VMSnapshot -VM $vm -Name $d.punto) -Confirm:$false
+    Start-VM -VM $vm
+    if ($ConRed) { Connect-VMNetworkAdapter -VMName $vmNombre -SwitchName $Conmutador }
+    else { Disconnect-VMNetworkAdapter -VMName $vmNombre }
+    $sesion = Open-Sesion 180
+    if (-not $sesion) { throw 'la VM restaurada no respondio por PowerShell Direct en 180 s' }
+    $informe.segundos_restaurar = [Math]::Round($r.Elapsed.TotalSeconds, 1)
+    $script:relojScript = [Diagnostics.Stopwatch]::StartNew()
+
+    # La entrada queda de solo lectura para todos, como en Sandbox
+    Invoke-Command -Session $sesion -ScriptBlock {
+        if ([IO.Directory]::Exists('C:\OptLab')) { [IO.Directory]::Delete('C:\OptLab', $true) }
+        [void][IO.Directory]::CreateDirectory('C:\OptLab\salida')
+        # El reloj quedo en la hora del punto limpio: se pone en hora con el del anfitrion
+        w32tm.exe /resync /force | Out-Null
+    }
+    Copy-Item -ToSession $sesion -LiteralPath $entrada -Destination 'C:\OptLab\entrada' -Recurse
+    Invoke-Command -Session $sesion -ScriptBlock {
+        & icacls.exe 'C:\OptLab\entrada' /deny '*S-1-1-0:(OI)(CI)(W)' /T /Q | Out-Null
+        if ($LASTEXITCODE) { throw "icacls $LASTEXITCODE" }
+    }
+
+    $fase = 1; $vigilarSalida = { (Get-ChildItem -LiteralPath 'C:\OptLab\salida' -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum }
+    while ($true) {
+        $t0 = [Diagnostics.Stopwatch]::StartNew()
+        $boot = Get-Arranque $sesion
+        Invoke-Command -Session $sesion -ArgumentList $fase -ScriptBlock {
+            param($fase)
+            [IO.File]::WriteAllText('C:\OptLab\fase.txt', "$fase")
+            Remove-Item 'C:\OptLab\salida\arranque.json' -ErrorAction SilentlyContinue
+            $txt = 'arranque.txt'; if ($fase -gt 1) { $txt = "arranque-fase$fase.txt" }
+            $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+            $a = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\cmd.exe" -Argument "/d /c `"$ps`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\OptLab\entrada\repo\pruebas\laboratorio\vm\arranque.ps1 > C:\OptLab\salida\$txt 2>&1"
+            $p = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
+            $c = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+            Unregister-ScheduledTask -TaskName 'OptLab-Arranque' -Confirm:$false -ErrorAction SilentlyContinue
+            [void](Register-ScheduledTask -TaskName 'OptLab-Arranque' -Action $a -Principal $p -Settings $c)
+            Start-ScheduledTask -TaskName 'OptLab-Arranque'
+        }
+        # Espera a que termine la fase; si la sesion se corta, es que la VM se reinicio
+        $fin = $null; $motivo = $null; $reiniciada = $false
+        while (-not $fin) {
+            if ((Restante) -le 0) { $motivo = 'tiempo'; break }
+            Start-Sleep -Seconds 2
+            try {
+                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida -ErrorAction Stop -ScriptBlock {
+                    param($vig)
+                    $i = Get-ScheduledTaskInfo -TaskName 'OptLab-Arranque'
+                    $j = $null; $f = [IO.FileInfo]'C:\OptLab\salida\arranque.json'
+                    if ((Get-ScheduledTask -TaskName 'OptLab-Arranque').State -ne 'Running' -and $i.LastTaskResult -notin 267009, 267011, 267045) {
+                        if ($f.Exists -and $f.Length -le 64KB) { $j = [IO.File]::ReadAllText($f.FullName) } else { $j = '' }
+                    }
+                    @{ json = $j; tamano = [long](& ([scriptblock]::Create($vig))) }
+                }
+                if ($e.tamano -gt $topeSalida) { $motivo = 'tamano'; break }
+                if ($null -ne $e.json) { $fin = $e.json }
+            }
+            catch {
+                # Se corto la sesion: o la VM se reinicio sola (lo pidio el script) o se colgo
+                Remove-PSSession $sesion -ErrorAction SilentlyContinue
+                $sesion = Wait-Reinicio $boot
+                if (-not $sesion) { $motivo = 'tiempo'; break }
+                $reiniciada = $true; break
+            }
+        }
+        $registro = [ordered]@{ fase = $fase; codigo = $null; reinicio = $null; segundos = 0 }
+        if ($motivo) {
+            $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
+            $informe.estado = 'cortado'; $codigo = 2; $borrarSalida = $motivo -eq 'tamano'
+            $informe.mensaje = if ($motivo -eq 'tiempo') { "Se agoto el tiempo limite de $TiempoLimite s en la fase $fase" } else { "La salida paso los $($topeSalida / 1MB) MB" }
+            break
+        }
+        if ($reiniciada) {
+            $registro.reinicio = 'la VM'; $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
+            if ($informe.reinicios -ge $Reinicios) { throw "la VM se reinicio en la fase $fase y no se admitian mas reinicios (-Reinicios $Reinicios)" }
+            $informe.reinicios++; $fase++; continue
+        }
+        # Lo que vuelve de la VM son datos: se lee con tope de tamano y nunca se ejecuta
+        if (-not $fin) { throw "la VM no dejo arranque.json en la fase $fase" }
+        $f = $fin | ConvertFrom-Json
+        $informe.powershell = $f.powershell; $informe.windows = $f.windows; $informe.codigo_script = $f.codigo_salida
+        $registro.codigo = $f.codigo_salida
+        if ($f.error) { throw "dentro de la VM, fase ${fase}: $($f.error)" }
+        if ($f.codigo_salida -eq 3010 -and $informe.reinicios -lt $Reinicios) {
+            # El script pidio reiniciar: reinicio ordenado, para que Windows termine lo pendiente
+            $registro.reinicio = 'pedido'
+            Invoke-Command -Session $sesion -ScriptBlock { & shutdown.exe /r /t 0 /d p:0:0 } -ErrorAction SilentlyContinue
+            Remove-PSSession $sesion -ErrorAction SilentlyContinue
+            $sesion = Wait-Reinicio $boot
+            $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
+            if (-not $sesion) { $informe.estado = 'cortado'; $codigo = 2; $informe.mensaje = "La VM no volvio del reinicio de la fase $fase a tiempo"; break }
+            $informe.reinicios++; $fase++; continue
+        }
+        $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
+        if ($f.codigo_salida -eq 0) { $informe.estado = 'ok'; $codigo = 0 } else { $informe.estado = 'script_fallo'; $codigo = 1 }
+        break
+    }
+    $informe.segundos_script = [Math]::Round($script:relojScript.Elapsed.TotalSeconds, 1)
+
+    # Los resultados, salvo que hayan crecido de mas
+    if ($sesion -and -not $borrarSalida) {
+        try {
+            $m = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida -ScriptBlock { param($vig) [long](& ([scriptblock]::Create($vig))) }
+            if ($m -le $topeSalida) { Copy-Item -FromSession $sesion -Path 'C:\OptLab\salida\*' -Destination $salida -Recurse -Force }
+        }
+        catch { if ($codigo -eq 0) { throw "no se pudieron traer los resultados: $($_.Exception.Message)" } }
+    }
+    $res = [IO.Path]::Combine($salida, 'resultado.json')
+    if ([IO.File]::Exists($res)) { $informe.resultado_sha256 = (Get-FileHash -LiteralPath $res -Algorithm SHA256).Hash.ToLowerInvariant() }
+}
+catch { $informe.mensaje = "$($_.Exception.Message)"; $codigo = 4; $informe.estado = 'error_laboratorio' }
+finally {
+    if ($sesion) { Remove-PSSession $sesion -ErrorAction SilentlyContinue }
+    if ($tomado -and $vmNombre) {
+        $apagada = $false
+        try {
+            $v = Get-VM -Name $vmNombre
+            if ($v.State -ne 'Off') { Stop-VM -VM $v -TurnOff -Force }
+            Disconnect-VMNetworkAdapter -VMName $vmNombre
+            $apagada = (Get-VM -Name $vmNombre).State -eq 'Off'
+        }
+        catch { }
+        $informe.vm_apagada = $apagada
+        if (-not $apagada) { $informe.estado = 'vm_prendida'; $codigo = 5; $informe.mensaje = "No se pudo apagar la VM $vmNombre. $($informe.mensaje)" }
+    }
+    if ($tomado) { $mutex.ReleaseMutex() }
+    if ([IO.Directory]::Exists($entrada)) { try { [IO.Directory]::Delete($entrada, $true) } catch { } }
+    if ($borrarSalida) { try { [IO.Directory]::Delete($salida, $true) } catch { } }
+    $informe.segundos = [Math]::Round($reloj.Elapsed.TotalSeconds, 1)
+    $json = $informe | ConvertTo-Json -Depth 4
+    if ([IO.Directory]::Exists($carpeta)) { [IO.File]::WriteAllText([IO.Path]::Combine($carpeta, 'laboratorio.json'), $json, $utf8) }
+    $json
+    exit $codigo
+}
