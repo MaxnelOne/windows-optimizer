@@ -75,6 +75,7 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `NO_SOPORTADO_EN_MOTOR` | el motor no conoce algo del átomo o de la entrada (ADR 0008) |
 | `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar, o ya no está al revertir (ADR 0019) |
 | `PROTEGIDO` | la escritura no quedó (Tamper Protection, TrustedInstaller, clave protegida) |
+| `REINICIO_PENDIENTE` | al revertir, Windows no deja volver a encender una característica opcional hasta reiniciar (DISM da `0x80070032`). El intento queda `omitido` y la entrada sigue para revertir después de reiniciar (ADR 0021, contrato 1.3.0) |
 | `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar o leer: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Al empezar solo se avisa; en una entrada, el plan se frenó antes de llegar a ella |
 | `MODIFICADO_ANTES` | el objetivo cambió por fuera entre la captura y la escritura: no se tocó (ADR 0007) |
 | `CANCELADO` | la persona canceló antes de llegar a ese átomo |

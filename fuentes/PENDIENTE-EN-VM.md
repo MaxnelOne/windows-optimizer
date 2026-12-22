@@ -353,30 +353,40 @@ como antes y que una actualización de Windows no lo reponga. Con lo que salga s
 
 ## Desactivar Windows Update (P-39)
 
-Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las ocho opciones del grupo aplicadas y después de reiniciar:
-- ¿Configuración deja de encontrar actualizaciones? ¿Y con la de la conexión sola? ¿Aplicadas por partes, cada una hace lo que dice?
-- ¿`WaaSMedicSvc` vuelve a habilitar `wuauserv` o `UsoSvc`? ¿En cuánto tiempo?
+Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. **Medido por B** en Pro 26300, con reinicio
+(ensayo `20261222-114106-hyperv-actualizaciones-reinicio-c207`):
+- «Bloquear la conexión» sola, con `" "`, frena la búsqueda (`0x80072ee6`). Con las ocho opciones, sigue frenada después de
+  reiniciar.
+- Al revertir todo y reiniciar, vuelve a buscar (6 pendientes) y queda todo como al principio. Sin reiniciar no vuelve.
+- `wuauserv` volvió solo de deshabilitado a manual en menos de 600 s, con `WaaSMedicSvc` empujado a propósito por el ensayo.
+  Las opciones de servicios lo dicen y piden la de la conexión.
+- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa.
+
+**Falta:**
+- Más de 10 minutos después de reiniciar: ¿la búsqueda sigue frenada? ¿Y después de que `wuauserv` volvió a manual?
+- ¿`WaaSMedicSvc` vuelve a habilitar `UsoSvc`? ¿Aplicadas por partes, cada una hace lo que dice?
 - ¿Un administrador puede deshabilitar las tareas de `UpdateOrchestrator`? Si puede, entran.
-- Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? ¿Y sin esa opción? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
-- Al revertir todo y reiniciar, ¿vuelve a buscar e instalar actualizaciones? Sin reiniciar no vuelve: lo midió B con las directivas de la conexión.
-- B frenó la búsqueda con `127.0.0.1` en `WUServer` y `WUStatusServer`. Falta ver que con `" "`, que es lo que documenta Microsoft, la frene igual.
-- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa: medido por B. Coincide con lo que dicen las opciones.
+- Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? El primer intento dio
+  error de RPC; B lo repite. El texto de Defender no cambia hasta tener ese resultado. ¿La Tienda abre e instala? ¿Se puede
+  agregar un idioma?
 
 ## Aplicaciones y características (T-017)
 
-Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Antes del paquete de la 0.3:**
-- V-6: la clase de reinstalación de `decisiones/aplicaciones.json` se escribió sin medir. Las 27 aplicaciones de la clase `windows` se
-  ofrecen como reversibles: por cada una, quitarla de la cuenta y volverla a registrar sin red desde la copia aprovisionada. La que no
-  vuelva pasa a la clase `tienda` (irreversible, oculta).
-- V-7: quitar el aprovisionamiento y ver si la Tienda la ofrece de nuevo.
-- Que lo marcado en `rompe` rompa eso y nada más (Tienda, compras, Calculadora, Xbox, Bloc de notas, Terminal, Fotos, Paint, Recortes,
-  Reproductor multimedia).
-- V-8: apagar y volver a encender sin red las 7 características (`Recall`, `Printing-XPSServices-Features`, `SmbDirect`, PowerShell 2
-  en sus dos partes, `Printing-Foundation-InternetPrinting-Client`, `WorkFolders-Client`). ¿Existen todas en 24H2 y 25H2? Madre e
-  hija: con `MicrosoftWindowsPowerShellV2` (hija) antes que `...V2Root` (madre), ¿revertir deja las dos como estaban? Y apagando solo
-  `LegacyComponents`, ¿se apaga `DirectPlay` y al encender la madre sin `-All` queda apagado? (Por eso quedó afuera.)
-- V-9: quitar `App.StepsRecorder` y volver a agregarla, con y sin red.
-- V-10: `powercfg /hibernate off`, reiniciar y revertir: ¿`HibernateEnabled` vuelve a 1 y vuelve el inicio rápido?
+Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Medido por B2** en Hyper-V, Windows 11 Pro 26300.9457, sin red
+(`20261222-114758-…-1526` y `20261222-120805-…-0d3a`):
+- V-6: 22 de 22 aplicaciones vuelven sin red desde la copia aprovisionada. `InstallLocation` es el manifiesto, con `%SYSTEMDRIVE%`
+  sin expandir (M-02, arreglado en el motor). Una aplicación instalada sin copia local se muestra solo con el interruptor (cb1924b).
+- V-7: Clipchamp desaprovisionada no vuelve sin red: se confirma irreversible.
+- V-8: `Recall`, `Printing-XPSServices-Features` y `Printing-Foundation-InternetPrinting-Client` van y vuelven sin reiniciar.
+  `SmbDirect` y `WorkFolders-Client`, apagadas sin reiniciar, no se vuelven a encender hasta reiniciar (`0x80070032`, y la lectura
+  ya dice `Disabled`): al revertir da `REINICIO_PENDIENTE` y sus opciones lo avisan. PowerShell 2 (`...V2` y `...V2Root`) no
+  existe en 26300.
+- V-9: `App.StepsRecorder` queda `UninstallPending` y sin red no vuelve: se confirma irreversible.
+- V-10: la VM no tiene hibernación; el comando da `desconocido` y queda oculto.
+
+**Falta:** V-6 en las aplicaciones de la clase `windows` que no estaban en la VM; V-7 si la Tienda la vuelve a ofrecer; V-8 madre e
+hija en un Windows con PowerShell 2 (24H2); V-9 con red; V-10 en un equipo con hibernación; V-11 (Copilot de la Tienda, B2 lo corre).
+Que lo marcado en `rompe` rompa eso y nada más.
 
 ## En conjunto
 

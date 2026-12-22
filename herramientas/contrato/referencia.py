@@ -211,6 +211,10 @@ def dejar(o, estado, reg):
         x.update({k: estado[k] for k in ('instalado', 'aprovisionado') if k in estado and (k == 'instalado' or not estado[k])})
         return None
     if c in ('caracteristicas', 'capacidades'):
+        if estado['estado'] == 'habilitada' and x.get('apagada_sin_reiniciar'):
+            return 'REINICIO_PENDIENTE'  # DISM da 0x80070032 hasta reiniciar (V-8R de B2, ADR 0021)
+        if estado['estado'].startswith('deshabilitada') and x.get('reinicio_para_encender'):
+            x['apagada_sin_reiniciar'] = True
         x['estado'] = estado['estado']
         for h in x.get('hijas', []) if x['estado'].startswith('deshabilitada') else []:  # DISM apaga las hijas con la madre
             hija = reg.equipo['caracteristicas'].get(m(h))
@@ -275,7 +279,7 @@ def revertir_equipo(e, reg, confirma):
                 previo['estado'] == 'habilitada' and actual['estado'] == 'deshabilitada_sin_carga':
             return {'resultado': 'omitido', 'error': {'codigo': 'FUENTE_NO_DISPONIBLE'}}
         if error := dejar(o, {'retrasado': False, **previo} if clase(o) == 'servicios' else previo, reg):
-            return {'resultado': 'fallido', 'error': {'codigo': error}}
+            return {'resultado': 'omitido' if error == 'REINICIO_PENDIENTE' else 'fallido', 'error': {'codigo': error}}
         if comparable(capturar_equipo(o, reg)) != previo:
             return {'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
     return {'resultado': 'revertido'}

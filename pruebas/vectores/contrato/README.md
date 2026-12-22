@@ -66,7 +66,8 @@ al empezar**. Los casos sin `registro` ni `usuario_destino` no los usan.
 ## Aplicaciones, características, capacidades y comandos simulados (ADR 0021)
 En el mismo `equipo`: `apps: {nombre: {instalado, aprovisionado}}`; `caracteristicas` y `capacidades: {nombre: {estado}}`, con los
 estados de DISM y los pendientes (`<estado>_pendiente`). Una característica madre trae `hijas: [nombres]`: apagarla apaga las hijas y
-encenderla no las enciende. `comandos` va **por id del átomo**, no por intérprete: `{id: {actual, deja}}`. Es una simulación del
+encenderla no las enciende. Con `reinicio_para_encender: true`, apagarla deja `apagada_sin_reiniciar: true` y encenderla da
+`REINICIO_PENDIENTE` hasta reiniciar (el caso puede traer la marca puesta). `comandos` va **por id del átomo**, no por intérprete: `{id: {actual, deja}}`. Es una simulación del
 valor que cambia el comando: la captura lee `actual`, aplicar deja `deja` y revertir repone el valor inicial. El código del átomo
 (su consulta, su captura, su reversión) **no se ejecuta**: el estado lo dice el `equipo` del caso, aunque la consulta del átomo
 de ejemplo sea `exit 1`. Un motor de verdad prueba esos casos con un comando simulado, no corriendo el código del vector. `falla`

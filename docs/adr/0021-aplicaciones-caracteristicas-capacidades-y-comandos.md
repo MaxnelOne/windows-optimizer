@@ -48,7 +48,7 @@ imagen de Windows 11; irreversible si no (R-APX-REVERSION).
 | No existe en este Windows | `no_aplicable` |
 | `habilitar` sin carga | `no_aplicable`: habría que bajar los archivos. Si llega a aplicarse, `FUENTE_NO_DISPONIBLE` |
 | Escribir | `Disable-WindowsOptionalFeature -NoRestart` (nunca `-Remove`) o `Enable-WindowsOptionalFeature -NoRestart -LimitAccess`, sin `-All`: no se encienden otras |
-| Revertir | el estado previo, con las mismas órdenes. Si alguien le quitó la carga después, `FUENTE_NO_DISPONIBLE` |
+| Revertir | el estado previo, con las mismas órdenes. Si alguien le quitó la carga después, `FUENTE_NO_DISPONIBLE`. Si Windows no deja volver a encenderla hasta reiniciar (`Enable-WindowsOptionalFeature` da `0x80070032`; medido en `SmbDirect` y `WorkFolders-Client`, que ya leen `Disabled` y no `DisablePending`), el intento es `omitido` con `REINICIO_PENDIENTE` y la entrada sigue para revertir: después de reiniciar, vuelve. Es el único modo de enterarse: la lectura no muestra el pendiente |
 | `requiere` | siempre `reiniciar` (R-OPT-REQUIERE) |
 | Madre e hijas | DISM apaga las hijas al apagar la madre, y encenderla sin `-All` no las enciende. Un átomo sobre una madre se publica solo en la misma opción que átomos sobre todas sus hijas, cada hija antes que la madre y la madre con `depende_de` sobre cada hija (si una hija termina `fallido` u `omitido`, la madre queda `omitido DEPENDENCIA_FALLIDA` y no se lleva el estado de la hija): así cada hija guarda su estado previo, y la reversión, en orden inverso, enciende la madre y después la hija. Si una hija no se puede publicar, la madre tampoco (por eso `LegacyComponents`, madre de `DirectPlay`, queda afuera) |
 

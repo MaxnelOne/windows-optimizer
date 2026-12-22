@@ -708,6 +708,58 @@
         ]
       },
       "hallazgo": "app instalada sin copia local (B2, V-6)"
+    },
+    {
+      "aplica": [
+        "hija"
+      ],
+      "caso": "encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "habilitada",
+            "reinicio_para_encender": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada",
+              "reinicio_para_encender": true
+            }
+          }
+        },
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada",
+              "reinicio_para_encender": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "resultado": "omitido"
+          }
+        ]
+      },
+      "hallazgo": "V-8R de B2: 0x80070032 al encender sin reiniciar"
     }
   ],
   "formato": "vectores-contrato",
