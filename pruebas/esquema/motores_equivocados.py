@@ -189,7 +189,7 @@ EQUIPO = [
     ('0019: detecta mirando las instancias', "    x = reg.equipo['servicios'].get(m(o['nombre']))\n", "    x = reg.equipo['servicios'].get(m(o['nombre'])) if not o['por_usuario'] else next((dict(s, clase='plantilla') for n, s in reg.equipo['servicios'].items() if n.startswith(m(o['nombre']) + '_')), None)\n"),
     ('0019: muestra lo que no existe', "sin_fuente(como_entrada(atomo), actual):\n        return 'no_aplicable'\n", "sin_fuente(como_entrada(atomo), actual):\n        return 'no_aplicado'\n"),
     ('0019: busca la tarea sin mirar la carpeta', "return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))", "return next((t for n, t in reg.equipo['tareas'].items() if n.endswith('\\\\' + m(o['nombre']))), None)"),
-    ('0019: no relee después de escribir', "    if not cumple(e['accion'], e, capturar_equipo(o, reg)):\n", "    if False:\n"),
+    ('0019: no relee después de escribir', "    if not (despues == AUSENTE and e['tipo'] == 'appx') and not cumple(e['accion'], e, despues):\n", "    if False:\n"),
     ('0019: toma el acceso denegado por aplicado', "    if x.get('falla') == 'acceso_denegado':\n        return 'ACCESO_DENEGADO'\n", ''),
     ('0019: no relee antes de escribir', "    if comparable(actual) != comparable(e['estado_previo']):\n", "    if False:\n"),
     ('0019: pisa sin avisar lo que se cambió después', "if not (confirma or cumple(e['accion'], e, actual)):\n            return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}\n", "if False:\n            return None\n"),

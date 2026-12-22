@@ -76,11 +76,6 @@
       "valores": [
         {
           "colmena": "HKLM",
-          "nombre": "RemoveMicrosoftCopilotApp",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
-        },
-        {
-          "colmena": "HKLM",
           "nombre": "DisableSettingsAgent",
           "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
         },
@@ -8421,6 +8416,49 @@
       },
       "tipo_dato": "REG_SZ",
       "valor": "MMPC"
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "rangos": [
+          {
+            "minimo": 22000
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "RemoveMicrosoftCopilotApp",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/RemoveMicrosoftCopilotApp",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "nombre": "RemoveMicrosoftCopilotApp",
+      "requiere": "reiniciar",
+      "riesgo": "bajo",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "textos": {
+        "advertencia": "Microsoft se contradice sobre si rige en Windows Pro. Falta medirlo: si no hace efecto en Pro, la opción se va a ocultar.",
+        "descripcion": "Windows saca la aplicación Copilot si no la instalaste vos, no la abriste en 28 días y también está Microsoft 365 Copilot. Vale para todas las cuentas del equipo.",
+        "titulo": "Quitar Copilot con la directiva de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
   ],
   "regla_seguridad": [

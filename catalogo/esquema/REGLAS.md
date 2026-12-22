@@ -149,7 +149,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-CRUDO | semántica | congelado | En estado_previo, tipo_dato y valor son la forma legible exacta de crudo: están si y solo si codificarlos (ADR 0004) da los mismos tipo y bytes. |
 | R-RSP-ENTRADA | esquema `respaldo` | congelado | Una entrada del respaldo. |
 | R-RSP-ERROR | esquema `respaldo` | congelado | error si y solo si resultado es fallido u omitido. |
-| R-RSP-ESTRATEGIA | esquema `respaldo` | provisional | codigo_reversion si y solo si la estrategia es codigo. |
+| R-RSP-ESTRATEGIA | esquema `respaldo` | congelado | codigo_reversion y deteccion si y solo si la estrategia es codigo. |
 | R-RSP-ESTRUCTURA | esquema `respaldo` | congelado | Documento respaldo.json de una sesión de aplicación. |
 | R-RSP-HKU-SID | semántica | congelado | Un objetivo_resuelto de registro con destino usuario lleva el sid de usuario_destino; sin usuario_destino no hay entradas con ese destino. |
 | R-RSP-ID | esquema `respaldo` | congelado | UUID en minúscula. |

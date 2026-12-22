@@ -1,0 +1,176 @@
+{
+  "atomos": [
+    {
+      "accion": "ejecutar",
+      "alcance": "sistema",
+      "deteccion": {
+        "captura": {
+          "codigo": "[string](Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power' -Name HibernateEnabled -ErrorAction Stop).HibernateEnabled",
+          "interprete": "powershell"
+        },
+        "consulta": {
+          "codigo": "if ((Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power' -Name HibernateEnabled -ErrorAction Stop).HibernateEnabled -eq 0) { exit 0 }\nexit 1",
+          "interprete": "powershell"
+        },
+        "modo": "consulta"
+      },
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "cmd-2983678550a621c2",
+      "objetivo": {
+        "interprete": "powershell"
+      },
+      "procedencia": [
+        {
+          "archivo": "fuentes/decisiones/aplicaciones.json",
+          "clase": "codigo_propio",
+          "clase_fuente": "manual",
+          "opcion": "powercfg"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "learn",
+          "identificador": "powercfg.exe /hibernate off",
+          "referencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation",
+          "respalda": "cambio",
+          "version": "2026-09-21"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/General/Hibernation.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 3,
+            "hasta": 3
+          },
+          "opcion": "Hibernation.psd1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 30219,
+            "hasta": 30219
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "src/application/collections/windows.yaml",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7b956f3d8c8b80bbb2b5d0f77912431bf98fdafb",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 30220,
+            "hasta": 30220
+          },
+          "opcion": "windows.yaml",
+          "proyecto": "privacy-sexy",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 54,
+            "hasta": 54
+          },
+          "opcion": "tweaks.json",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        },
+        {
+          "archivo": "config/tweaks.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 57,
+            "hasta": 57
+          },
+          "opcion": "tweaks.json",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "codigo": {
+          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -ne '0') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
+          "interprete": "powershell"
+        },
+        "estrategia": "codigo",
+        "motivo": "codigo_reversion_provisto",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "comando",
+      "valor": "powercfg.exe /hibernate off\nexit $LASTEXITCODE"
+    }
+  ],
+  "formato": "lote-atomos",
+  "tipo": "comando",
+  "version_esquema": "1.3.0"
+}

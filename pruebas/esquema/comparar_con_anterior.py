@@ -89,6 +89,9 @@ def sigue_valiendo(esq):
     eran = {k.removeprefix('reglas_') for k, v in defs.items() if k.startswith('reglas_') and v.get('x-estado') == 'provisional'}
     docs = [(r.split('/')[3], json.loads(git('show', f'{CONGELADO}:{r}'))) for r in archivos('pruebas/esquema/validos') if '/provisional-' not in r]
     docs = [(c, d) for c, d in docs if not (c == 'atomo' and d.get('tipo') in eran)]
+    for c, d in docs:
+        if c == 'respaldo':  # tampoco las entradas de esos tipos
+            d['entradas'] = [e for e in d['entradas'] if e.get('tipo') not in eran]
     with tempfile.TemporaryDirectory() as tmp:
         for r in archivos('pruebas/vectores/contrato'):
             if '/provisional-' not in r:
