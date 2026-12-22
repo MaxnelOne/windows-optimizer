@@ -24,7 +24,9 @@ param(
     # Minutos de calma despues del primer arranque, antes de tomar el punto limpio
     [ValidateRange(0, 60)][int]$Calma = 5,
     # Borra la VM del laboratorio que ya exista (solo la nuestra) y su carpeta
-    [switch]$Reemplazar
+    [switch]$Reemplazar,
+    # Retoma una creacion cortada: no instala, espera a la VM que ya esta instalandose y sigue
+    [switch]$Continuar
 )
 $ErrorActionPreference = 'Stop'
 . ([IO.Path]::Combine($PSScriptRoot, 'respuesta.ps1'))
@@ -45,96 +47,114 @@ function Wait-Directo([string]$vm, [pscredential]$cred, [int]$minutos) {
     $r = [Diagnostics.Stopwatch]::StartNew()
     while (-not (Test-Directo $vm $cred)) {
         if ($r.Elapsed.TotalMinutes -gt $minutos) { throw "la VM no respondio por PowerShell Direct en $minutos min" }
-        if ((Get-VM -Name $vm).State -ne 'Running') { throw "la VM se apago sola ($((Get-VM -Name $vm).State))" }
+        # Un reinicio del invitado se ve un instante como Stopping o Starting: solo cuenta quedar apagada
+        if ((Get-VM -Name $vm).State -eq 'Off') { throw 'la VM se apago sola' }
         Start-Sleep -Seconds 20
     }
 }
 
 $codigo = 4
 try {
-    if (-not [IO.File]::Exists($Iso)) { throw "no existe la ISO: $Iso" }
-    $previa = Get-VM -Name $Nombre -ErrorAction SilentlyContinue
-    if ($previa -or [IO.Directory]::Exists($Carpeta)) {
-        if (-not $Reemplazar) { $codigo = 6; throw "ya existe la VM $Nombre o la carpeta $Carpeta. Usa -Reemplazar para crearla de nuevo." }
-        if ($previa) {
-            if ($previa.Notes -notmatch '^OptLab-HyperV ') { throw "la VM $Nombre no es del laboratorio: no se toca" }
-            if ($previa.State -ne 'Off') { Stop-VM -VM $previa -TurnOff -Force }
-            Get-VMSnapshot -VM $previa | Remove-VMSnapshot
-            Remove-VM -VM $previa -Force
-        }
-        if ([IO.Directory]::Exists($Carpeta)) {
-            if (-not [IO.File]::Exists([IO.Path]::Combine($Carpeta, 'laboratorio.json'))) { throw "la carpeta $Carpeta no es del laboratorio: no se toca" }
-            [IO.Directory]::Delete($Carpeta, $true)
-        }
-        Write-Paso 'borrada la VM anterior'
-    }
-    [void][IO.Directory]::CreateDirectory($Carpeta)
-
-    # Que edicion es Pro, leido de la propia ISO
-    $m = Mount-DiskImage -ImagePath $Iso -PassThru
-    try {
-        $letra = ($m | Get-Volume).DriveLetter
-        $wim = "${letra}:\sources\install.wim"
-        $imagen = @(Get-ImagenesWim $wim | Where-Object Edicion -ceq $Edicion)
-    }
-    finally { [void](Dismount-DiskImage -ImagePath $Iso) }
-    if ($imagen.Count -ne 1) { throw "la ISO no tiene una sola imagen de la edicion $Edicion" }
-    $imagen = $imagen[0]
-    Write-Paso "imagen $($imagen.Indice): $($imagen.Nombre), build $($imagen.Build), $($imagen.Idioma)"
-
-    # Cuenta de prueba: clave al azar, solo letras, numeros y guiones (cabe en XML sin escapar)
-    $alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
-    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
-    $bytes = New-Object byte[] 24; $rng.GetBytes($bytes)
-    $clave = 'Ol1-' + (-join ($bytes | ForEach-Object { $alfabeto[$_ % $alfabeto.Length] }))
-    $marca = [guid]::NewGuid().ToString()
-    $usuario = 'optlab'; $equipo = 'OPTLAB-W11'
-    $datos = [ordered]@{
-        formato = 'optlab-hyperv 1'; vm = $Nombre; marca = $marca; equipo = $equipo; usuario = $usuario; clave = $clave
-        iso = $Iso; indice = $imagen.Indice; edicion = $imagen.Edicion; build = $imagen.Build; punto = 'limpio'
-        creada = [DateTime]::UtcNow.ToString('o')
-    }
-    [IO.File]::WriteAllText([IO.Path]::Combine($Carpeta, 'laboratorio.json'), ($datos | ConvertTo-Json), $utf8)
-
-    # La ISO con la respuesta
-    $tmp = [IO.Path]::Combine($Carpeta, 'respuesta')
-    [void][IO.Directory]::CreateDirectory($tmp)
-    [IO.File]::WriteAllText([IO.Path]::Combine($tmp, 'autounattend.xml'),
-        (New-Respuesta -Indice $imagen.Indice -Usuario $usuario -Clave $clave -Equipo $equipo -Marca $marca), $utf8)
     $isoRespuesta = [IO.Path]::Combine($Carpeta, 'respuesta.iso')
-    New-IsoDeCarpeta $tmp $isoRespuesta 'OPTLAB'
-    [IO.Directory]::Delete($tmp, $true)
-    Write-Paso 'ISO de respuesta lista'
+    if ($Continuar) {
+        $d = [IO.File]::ReadAllText([IO.Path]::Combine($Carpeta, 'laboratorio.json')) | ConvertFrom-Json
+        $vm = Get-VM -Name $d.vm
+        if ($vm.Notes -cne "OptLab-HyperV $($d.marca)") { throw "la VM $($d.vm) no es la de $Carpeta" }
+        if (Get-VMSnapshot -VM $vm) { throw 'la VM ya tiene puntos de control: ya se creo' }
+        if ($vm.State -eq 'Off') { Start-VM -VM $vm }
+        $Nombre = $d.vm; $equipo = $d.equipo; $usuario = $d.usuario; $clave = $d.clave
+        Write-Paso 'retomando la VM que se estaba instalando'
+    }
+    else {
+        if (-not [IO.File]::Exists($Iso)) { throw "no existe la ISO: $Iso" }
+        $previa = Get-VM -Name $Nombre -ErrorAction SilentlyContinue
+        if ($previa -or [IO.Directory]::Exists($Carpeta)) {
+            if (-not $Reemplazar) { $codigo = 6; throw "ya existe la VM $Nombre o la carpeta $Carpeta. Usa -Reemplazar para crearla de nuevo." }
+            if ($previa) {
+                if ($previa.Notes -notmatch '^OptLab-HyperV ') { throw "la VM $Nombre no es del laboratorio: no se toca" }
+                if ($previa.State -ne 'Off') { Stop-VM -VM $previa -TurnOff -Force }
+                Get-VMSnapshot -VM $previa | Remove-VMSnapshot
+                Remove-VM -VM $previa -Force
+            }
+            if ([IO.Directory]::Exists($Carpeta)) {
+                if (-not [IO.File]::Exists([IO.Path]::Combine($Carpeta, 'laboratorio.json'))) { throw "la carpeta $Carpeta no es del laboratorio: no se toca" }
+                [IO.Directory]::Delete($Carpeta, $true)
+            }
+            Write-Paso 'borrada la VM anterior'
+        }
+        [void][IO.Directory]::CreateDirectory($Carpeta)
 
-    # La VM. Sin -SwitchName el adaptador queda sin conectar: nada de red durante la instalacion
-    $vhd = [IO.Path]::Combine($Carpeta, 'disco.vhdx')
-    $vm = New-VM -Name $Nombre -Generation 2 -MemoryStartupBytes 4GB -NewVHDPath $vhd -NewVHDSizeBytes 64GB -Path $Carpeta
-    Set-VM -VM $vm -ProcessorCount 4 -StaticMemory -CheckpointType Standard -AutomaticCheckpointsEnabled $false `
-        -AutomaticStartAction Nothing -AutomaticStopAction TurnOff -Notes "OptLab-HyperV $marca"
-    Set-VMFirmware -VM $vm -EnableSecureBoot On -SecureBootTemplate MicrosoftWindows
-    Set-VMKeyProtector -VM $vm -NewLocalKeyProtector
-    Enable-VMTPM -VM $vm
-    $dvd = Add-VMDvdDrive -VM $vm -Path $Iso -Passthru
-    [void](Add-VMDvdDrive -VM $vm -Path $isoRespuesta -Passthru)
-    Set-VMFirmware -VM $vm -FirstBootDevice $dvd
-    Write-Paso "VM creada: $Nombre"
+        # Que edicion es Pro, leido de la propia ISO
+        $m = Mount-DiskImage -ImagePath $Iso -PassThru
+        try {
+            $letra = ($m | Get-Volume).DriveLetter
+            $wim = "${letra}:\sources\install.wim"
+            $imagen = @(Get-ImagenesWim $wim | Where-Object Edicion -ceq $Edicion)
+        }
+        finally { [void](Dismount-DiskImage -ImagePath $Iso) }
+        if ($imagen.Count -ne 1) { throw "la ISO no tiene una sola imagen de la edicion $Edicion" }
+        $imagen = $imagen[0]
+        Write-Paso "imagen $($imagen.Indice): $($imagen.Nombre), build $($imagen.Build), $($imagen.Idioma)"
 
-    Start-VM -VM $vm
-    # El aviso de "una tecla" dura unos segundos: se aprieta Enter un rato y despues nunca mas, para que
-    # los reinicios de la instalacion sigan desde el disco
-    $t = [Diagnostics.Stopwatch]::StartNew()
-    while ($t.Elapsed.TotalSeconds -lt 25) { try { Send-Enter $Nombre } catch { }; Start-Sleep -Milliseconds 700 }
-    Write-Paso 'instalando'
+        # Cuenta de prueba: clave al azar, solo letras, numeros y guiones (cabe en XML sin escapar)
+        $alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
+        $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+        $bytes = New-Object byte[] 24; $rng.GetBytes($bytes)
+        $clave = 'Ol1-' + (-join ($bytes | ForEach-Object { $alfabeto[$_ % $alfabeto.Length] }))
+        $marca = [guid]::NewGuid().ToString()
+        $usuario = 'optlab'; $equipo = 'OPTLAB-W11'
+        $datos = [ordered]@{
+            formato = 'optlab-hyperv 1'; vm = $Nombre; marca = $marca; equipo = $equipo; usuario = $usuario; clave = $clave
+            iso = $Iso; indice = $imagen.Indice; edicion = $imagen.Edicion; build = $imagen.Build; punto = 'limpio'
+            creada = [DateTime]::UtcNow.ToString('o')
+        }
+        [IO.File]::WriteAllText([IO.Path]::Combine($Carpeta, 'laboratorio.json'), ($datos | ConvertTo-Json), $utf8)
+
+        # La ISO con la respuesta
+        $tmp = [IO.Path]::Combine($Carpeta, 'respuesta')
+        [void][IO.Directory]::CreateDirectory($tmp)
+        [IO.File]::WriteAllText([IO.Path]::Combine($tmp, 'autounattend.xml'),
+            (New-Respuesta -Indice $imagen.Indice -Usuario $usuario -Clave $clave -Equipo $equipo -Marca $marca), $utf8)
+        New-IsoDeCarpeta $tmp $isoRespuesta 'OPTLAB'
+        [IO.Directory]::Delete($tmp, $true)
+        Write-Paso 'ISO de respuesta lista'
+
+        # La VM. Sin -SwitchName el adaptador queda sin conectar: nada de red durante la instalacion
+        $vhd = [IO.Path]::Combine($Carpeta, 'disco.vhdx')
+        $vm = New-VM -Name $Nombre -Generation 2 -MemoryStartupBytes 4GB -NewVHDPath $vhd -NewVHDSizeBytes 64GB -Path $Carpeta
+        Set-VM -VM $vm -ProcessorCount 4 -StaticMemory -CheckpointType Standard -AutomaticCheckpointsEnabled $false `
+            -AutomaticStartAction Nothing -AutomaticStopAction TurnOff -Notes "OptLab-HyperV $marca"
+        Set-VMFirmware -VM $vm -EnableSecureBoot On -SecureBootTemplate MicrosoftWindows
+        Set-VMKeyProtector -VM $vm -NewLocalKeyProtector
+        Enable-VMTPM -VM $vm
+        $dvd = Add-VMDvdDrive -VM $vm -Path $Iso -Passthru
+        [void](Add-VMDvdDrive -VM $vm -Path $isoRespuesta -Passthru)
+        Set-VMFirmware -VM $vm -FirstBootDevice $dvd
+        Write-Paso "VM creada: $Nombre"
+
+        Start-VM -VM $vm
+        # El aviso de "una tecla" dura unos segundos: se aprieta Enter un rato y despues nunca mas, para que
+        # los reinicios de la instalacion sigan desde el disco
+        $t = [Diagnostics.Stopwatch]::StartNew()
+        while ($t.Elapsed.TotalSeconds -lt 25) { try { Send-Enter $Nombre } catch { }; Start-Sleep -Milliseconds 700 }
+        Write-Paso 'instalando'
+    }
 
     $cred = New-Object pscredential("$equipo\$usuario", (ConvertTo-SecureString $clave -AsPlainText -Force))
     Wait-Directo $Nombre $cred $TiempoLimite
     Write-Paso 'instalado: responde PowerShell Direct'
 
     # Fuera los DVD y a arrancar desde el disco
-    Stop-VM -VM $vm -Force
+    # Apagado ordenado desde adentro: recien instalada, el servicio de apagado de Hyper-V a veces no responde
+    Invoke-Command -VMName $Nombre -Credential $cred -ScriptBlock { & shutdown.exe /s /t 0 /d p:0:0 } -ErrorAction SilentlyContinue
+    $t = [Diagnostics.Stopwatch]::StartNew()
+    while ((Get-VM -Name $Nombre).State -ne 'Off') {
+        if ($t.Elapsed.TotalMinutes -gt 10) { throw 'la VM no se apago en 10 min' }
+        Start-Sleep -Seconds 5
+    }
     Get-VMDvdDrive -VM $vm | Remove-VMDvdDrive
     Set-VMFirmware -VM $vm -FirstBootDevice (Get-VMHardDiskDrive -VM $vm)
-    Remove-Item -LiteralPath $isoRespuesta
+    if ([IO.File]::Exists($isoRespuesta)) { Remove-Item -LiteralPath $isoRespuesta }
     Start-VM -VM $vm
     Wait-Directo $Nombre $cred 15
     $info = Invoke-Command -VMName $Nombre -Credential $cred -ScriptBlock {
