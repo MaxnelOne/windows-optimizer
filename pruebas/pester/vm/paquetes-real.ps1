@@ -1,13 +1,18 @@
 ﻿# Aplicaciones, características y comandos de verdad (T-017, ADR 0021): aplicar, revertir y cortes a mitad de camino.
-# ESCRIBE EN WINDOWS: fuera de la VM el control termina el proceso. Sin red: lo reversible tiene que volver sin internet. Desde la
-# raíz del repo:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\paquetes-real.ps1 -Incluir src\powershell,catalogo -TiempoLimite 3600
-# La persona que abrió el programa es la misma cuenta que lo corre: si no, las aplicaciones de la cuenta se ocultan (ADR 0021).
-param([string]$Solo = '')
+# ESCRIBE EN WINDOWS: solo corre en una máquina virtual descartable y con -EnLaVM. No depende del laboratorio:
+#   powershell -NoProfile -ExecutionPolicy Bypass -File paquetes-real.ps1 -EnLaVM -Paquete C:\prueba\OptimizerRebuild -Salida C:\prueba\resultado.json
+# -Paquete: la carpeta con OptimizerRebuild.psm1 (el paquete descomprimido, o src\powershell del repo); el catálogo, -Catalogo o
+# <Paquete>\catalogo. -Salida: el JSON del resultado; al lado quedan la foto inicial y una copia de cada respaldo. Sin red: lo
+# reversible tiene que volver sin internet. La persona que abrió el programa es la misma cuenta que lo corre: si no, las
+# aplicaciones de la cuenta se ocultan (ADR 0021). Termina con 0 si todo salió como se espera, 1 si no y 2 si no se pudo correr.
+param([Parameter(Mandatory)][string]$Paquete, [string]$Catalogo, [Parameter(Mandatory)][string]$Salida, [switch]$EnLaVM, [string]$Solo = '')
 $ErrorActionPreference = 'Stop'
-Import-Module "$PSScriptRoot\..\..\laboratorio\vm\control.psm1" -Force
-Assert-Laboratorio
-Import-Module "$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
+# Una PC de verdad nunca: hace falta pedirlo y que Windows diga que es una máquina virtual
+$cs = Get-CimInstance Win32_ComputerSystem
+if (-not $EnLaVM -or "$($cs.Manufacturer) $($cs.Model)" -notmatch 'Virtual|VMware|QEMU|VirtualBox|Xen') { [Console]::Error.WriteLine("Solo en una máquina virtual, con -EnLaVM. Esta es: $($cs.Manufacturer) $($cs.Model)"); exit 2 }
+$Paquete = (Resolve-Path $Paquete).Path; if (-not $Catalogo) { $Catalogo = Join-Path $Paquete 'catalogo' }; $Catalogo = (Resolve-Path $Catalogo).Path
+$Salida = [IO.Path]::GetFullPath($Salida); $carpeta = [IO.Path]::GetDirectoryName($Salida); [void][IO.Directory]::CreateDirectory($carpeta)
+Import-Module "$Paquete\OptimizerRebuild.psm1" -DisableNameChecking
 $r = [ordered]@{ resultado = ''; powershell = "$($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"; casos = @(); plan = @(); ocultas = @(); entradas = @() }
 function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') { $r.casos += [ordered]@{ caso = $Nombre; bien = $Bien; nota = $Nota }; "$(if ($Bien) { 'bien' } else { 'MAL ' }) $Nombre $Nota" }
 $ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $tmp = "$env:TEMP\paquetes-real"; [void][IO.Directory]::CreateDirectory($tmp)
@@ -30,7 +35,7 @@ function Get-Foto($Atomos) {
 }
 function Get-Diferencia([string]$A, [string]$B) { @(Compare-Object $A.Split("`n") $B.Split("`n") | Select-Object -First 8 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject.Trim())" }) -join ' | ' }
 
-$catalogo = Open-Catalogo "$env:OPTLAB_REPO\catalogo"
+$catalogo = Open-Catalogo $Catalogo
 $s = New-Sistema $catalogo $sid; $app = New-App $catalogo $s (Open-Sesion $s) @{}
 $todos = @($catalogo.Atomos | Where-Object { $nuevos -ccontains $_.tipo })
 "átomos de la 0.3 en el catálogo: $($todos.Count)"
@@ -39,11 +44,14 @@ $plan = @($todos | Where-Object { -not $app.Motivos[$_.id] -and $app.Detecciones
 if ($Solo) { $plan = @($plan | Where-Object { $_.tipo -ceq $Solo }) }
 # Los que chocan entre sí no van juntos: uno de cada objetivo
 $visto = @{}; $plan = @($plan | Where-Object { $k = "$($_.tipo) $($_.objetivo.nombre) $($_.objetivo.interprete)"; if ($visto[$k]) { $false } else { $visto[$k] = 1; $true } })
+# En el orden de sus opciones: una característica hija va antes que su madre (ADR 0021, M-03)
+$orden = @{}; $i = 0; foreach ($c in $catalogo.Caracteristicas) { foreach ($x in $c.atomos) { if (-not $orden.ContainsKey($x)) { $orden[$x] = $i++ } } }
+$plan = @($plan | Sort-Object { $orden[$_.id] })
 $r.ocultas = @($todos | Where-Object { $plan -notcontains $_ } | ForEach-Object { "$($_.id) $($_.tipo)/$($_.accion) $($_.objetivo.nombre) $($app.Detecciones[$_.id]) $($app.Motivos[$_.id])" })
 $r.plan = @($plan | ForEach-Object { "$($_.id) $($_.tipo)/$($_.accion) $($_.objetivo.nombre)" })
 "en el plan: $($plan.Count)"; $r.plan | ForEach-Object { "  $_" }
 Add-Caso 'el plan tiene aplicaciones, características y el comando' ((@($plan | ForEach-Object { $_.tipo } | Sort-Object -Unique) -join ',') -ceq 'appx,caracteristica_opcional,comando') (@($plan | Group-Object tipo | ForEach-Object { "$($_.Name) $($_.Count)" }) -join ', ')
-$inicio = Get-Foto $plan; [IO.File]::WriteAllText("$env:OPTLAB_SALIDA\foto-inicio.txt", $inicio)
+$inicio = Get-Foto $plan; [IO.File]::WriteAllText("$carpeta\foto-inicio.txt", $inicio)
 
 # 1. Ida y vuelta entera
 $reloj = [Diagnostics.Stopwatch]::StartNew()
@@ -71,8 +79,8 @@ $ids = @($plan | ForEach-Object { $_.id })
 foreach ($en in 1, [int]($plan.Count / 2), ($plan.Count - 1)) {
     $antes = Get-Foto $plan
     [IO.File]::WriteAllText("$tmp\muere.ps1", @"
-Import-Module '$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1' -DisableNameChecking
-`$c = Open-Catalogo '$env:OPTLAB_REPO\catalogo'; `$s = New-Sistema `$c '$sid'
+Import-Module '$Paquete\OptimizerRebuild.psm1' -DisableNameChecking
+`$c = Open-Catalogo '$Catalogo'; `$s = New-Sistema `$c '$sid'
 `$atomos = @('$($ids -join "','")' | ForEach-Object { `$c.PorId[`$_] })
 Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$evento -ceq 'entrada' -and `$datos.posicion -eq $en) { [Diagnostics.Process]::GetCurrentProcess().Kill() } }
 "@)
@@ -89,8 +97,8 @@ Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$e
 # 4. Muere a mitad de la reversión: la segunda vez termina lo que faltaba
 $ra = Invoke-Aplicar $s (Open-Sesion $s) $plan; $id = $ra.respaldo.Doc.id; $en = [int]($plan.Count / 2)
 [IO.File]::WriteAllText("$tmp\muere-rev.ps1", @"
-Import-Module '$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1' -DisableNameChecking
-`$c = Open-Catalogo '$env:OPTLAB_REPO\catalogo'; `$s = New-Sistema `$c '$sid'
+Import-Module '$Paquete\OptimizerRebuild.psm1' -DisableNameChecking
+`$c = Open-Catalogo '$Catalogo'; `$s = New-Sistema `$c '$sid'
 Invoke-Revertir `$s (Open-Sesion `$s) @(@{ id = '$id' }) `$false { param(`$evento, `$datos) if (`$evento -ceq 'entrada' -and `$datos.posicion -eq $en) { [Diagnostics.Process]::GetCurrentProcess().Kill() } }
 "@)
 $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\muere-rev.ps1`"" -NoNewWindow -PassThru -Wait
@@ -108,8 +116,8 @@ Add-Caso 'tres más, ida y vuelta, con lo que se ve' (@($rv.intentos | Where-Obj
 $raiz = "$env:ProgramData\OptimizerRebuild\respaldos"; $docs = @(Get-ChildItem $raiz -Directory)
 $validos = @($docs | Where-Object { (Read-Documento $catalogo.Esquemas ([IO.File]::ReadAllBytes("$($_.FullName)\respaldo.json"))).como -ceq 'entero' }).Count
 Add-Caso 'todos los respaldos son válidos' ($validos -eq $docs.Count) "$validos de $($docs.Count)"
-foreach ($d in $docs) { Copy-Item "$($d.FullName)\respaldo.json" "$env:OPTLAB_SALIDA\respaldo-$($d.Name).json" }
+foreach ($d in $docs) { Copy-Item "$($d.FullName)\respaldo.json" "$carpeta\respaldo-$($d.Name).json" }
 
 $m = @($r.casos | Where-Object { -not $_.bien }).Count; $r.resultado = $(if ($m) { 'FALLA' } else { 'OK' })
-[IO.File]::WriteAllText("$env:OPTLAB_SALIDA\resultado.json", (ConvertTo-Json -InputObject $r -Depth 4))
+[IO.File]::WriteAllText($Salida, (ConvertTo-Json -InputObject $r -Depth 4))
 "RESULTADO: $($r.resultado), $($r.casos.Count - $m)/$($r.casos.Count)"; if ($m) { exit 1 } else { exit 0 }

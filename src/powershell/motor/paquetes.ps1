@@ -39,21 +39,25 @@ function Get-CapturaPaquete($Equipo, [string]$Tipo, $Objetivo, $Deseado) {
 # su entrada, que con estrategia codigo guarda una copia de la detección
 function Get-CapturaComando($Equipo, $Objetivo, $Deseado) {
     $d = $Deseado.deteccion; if (-not $d) { return @{ aplicado = $false } }
+    $id = Get-IdComando $Deseado
     $c = @{ aplicado = $false }
     if ($d.consulta) {
-        $s = $Equipo.Comando($d.consulta.interprete, $d.consulta.codigo, 'consulta', $null)
+        $s = $Equipo.Comando($id, $d.consulta.interprete, $d.consulta.codigo, 'consulta', $null)
         if ($s.Agotado -or (0, 1 -notcontains $s.Codigo)) { return $null }
         $c.aplicado = $s.Codigo -eq 0
     }
     if ($d.captura) {
-        $s = $Equipo.Comando($d.captura.interprete, $d.captura.codigo, 'captura', $null)
+        $s = $Equipo.Comando($id, $d.captura.interprete, $d.captura.codigo, 'captura', $null)
         if ($s.Agotado -or $s.Codigo) { return $null }
+        # Una sola línea: sin ninguna o con más, no se sabe qué guardar (nunca se guarda un valor vacío)
         $l = @($s.Texto -split "`r?`n" | Where-Object { $_ -ne '' })
-        if ($l.Count -gt 1) { return $null }
-        $c.valor_inicial = [string]($l | Select-Object -First 1)
+        if ($l.Count -ne 1) { return $null }
+        $c.valor_inicial = [string]$l[0]
     }
     $c
 }
+# El átomo de un comando, si se le pasa el átomo o su entrada
+function Get-IdComando($De) { if ($De.id_atomo) { return [string]$De.id_atomo }; [string]$De.id }
 # El estado_previo que se guarda: sin lo que solo sirve para detectar
 function Get-PrevioPaquete($Captura) { $p = @{}; foreach ($k in $Captura.Keys) { if ('aplicado', 'existia' -cnotcontains $k) { $p[$k] = $Captura[$k] } }; $p }
 
@@ -88,7 +92,7 @@ function Set-Paquete($Equipo, [string]$Tipo, [string]$Accion, $Objetivo, $Entrad
         'caracteristica_opcional/deshabilitar' { $f = 'Disable-WindowsOptionalFeature'; $e = $Equipo.PonerCaracteristica($Objetivo.nombre, $false) }
         'caracteristica_opcional/habilitar' { $f = 'Enable-WindowsOptionalFeature'; $e = $Equipo.PonerCaracteristica($Objetivo.nombre, $true) }
         'capacidad/quitar' { $f = 'Remove-WindowsCapability'; $e = $Equipo.QuitarCapacidad($Objetivo.nombre) }
-        'comando/ejecutar' { return Get-ErrorComando ($Equipo.Comando($Objetivo.interprete, $Entrada.valor, 'aplicar', $null)) }
+        'comando/ejecutar' { return Get-ErrorComando ($Equipo.Comando($Entrada.id_atomo, $Objetivo.interprete, $Entrada.valor, 'aplicar', $null)) }
         default { throw "$Tipo/$Accion" }
     }
     if ($e) { New-ErrorEquipo $f $e }
@@ -153,16 +157,16 @@ function Invoke-ReposicionComando($Equipo, $Entrada, [bool]$Confirma) {
     if ($actual.valor_inicial -ceq $inicial) { return @{ resultado = 'revertido' } }
     if (-not $Confirma -and -not $actual.aplicado) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_DESPUES' } } }
     $r = $Entrada.codigo_reversion
-    $e = Get-ErrorComando ($Equipo.Comando($r.interprete, $r.codigo, 'revertir', $inicial)); if ($e) { return @{ resultado = 'fallido'; error = $e } }
+    $e = Get-ErrorComando ($Equipo.Comando($Entrada.id_atomo, $r.interprete, $r.codigo, 'revertir', $inicial)); if ($e) { return @{ resultado = 'fallido'; error = $e } }
     $despues = Get-CapturaComando $Equipo $o $Entrada
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'CAPTURA_IMPOSIBLE' } } }
     if ($despues.valor_inicial -cne $inicial) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
     @{ resultado = 'revertido' }
 }
 
-# Deja en la copia en memoria lo que se leyó del equipo (simulación). Un comando se guarda por intérprete, como en los vectores
-function Set-PaqueteSembrado($Equipo, [string]$Tipo, $Objetivo, $Captura) {
-    $n = $Objetivo.nombre; if ($Tipo -ceq 'comando') { $n = $Objetivo.interprete }
+# Deja en la copia en memoria lo que se leyó del equipo (simulación). Un comando se guarda por id del átomo, como en los vectores
+function Set-PaqueteSembrado($Equipo, [string]$Tipo, $Objetivo, $Captura, $Atomo) {
+    $n = $Objetivo.nombre; if ($Tipo -ceq 'comando') { $n = $Atomo.id }
     if (-not $Captura) { $Equipo.Fallar($n, 'ilegible'); return }
     if ($Captura.existia -eq $false) { return }
     switch -CaseSensitive ($Tipo) {

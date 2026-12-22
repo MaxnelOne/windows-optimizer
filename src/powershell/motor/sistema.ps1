@@ -71,7 +71,7 @@ function ConvertTo-Simulado($Sistema, $Atomos) {
     foreach ($a in $Atomos) {
         if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
         $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $Sistema $a $o
-        if (-not $l.codigo -or $l.codigo -ceq 'CAPTURA_IMPOSIBLE') { & $script:Tipos[$a.tipo].Sembrar $s $o $l.captura }
+        if (-not $l.codigo -or $l.codigo -ceq 'CAPTURA_IMPOSIBLE') { & $script:Tipos[$a.tipo].Sembrar $s $o $l.captura $a }
     }
     $s.Dudoso = Get-LecturaInicial $Sistema $Atomos
     $s

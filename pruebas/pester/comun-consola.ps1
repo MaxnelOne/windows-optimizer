@@ -88,7 +88,7 @@ function New-EquipoCatalogo {
         if ($a.tipo -ceq 'appx') { $e.SembrarApp($a.objetivo.nombre, $true, $true) }
         if ($a.tipo -ceq 'caracteristica_opcional') { $e.SembrarCaracteristica($a.objetivo.nombre, $(if ($a.accion -ceq 'habilitar') { 'deshabilitada' } else { 'habilitada' })) }
         if ($a.tipo -ceq 'capacidad') { $e.SembrarCapacidad($a.objetivo.nombre, 'instalada') }
-        if ($a.tipo -ceq 'comando') { $e.SembrarComando($a.objetivo.interprete, '1', '0') }
+        if ($a.tipo -ceq 'comando') { $e.SembrarComando($a.id, '1', '0') }
     }
     $e
 }

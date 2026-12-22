@@ -13,7 +13,7 @@
 #   Afuera     {S, O, Captura} -> lo que difiere de la lectura de otro proceso al abrir (ADR 0016), o nada. $null: no se compara
 #   Largo      {Entrada} -> letras que puede sumarle al respaldo un intento de revertir, además de lo fijo
 #   Errores    {Entrada, Sid} -> reglas que no cumple una entrada guardada
-#   Sembrar    {S, O, Captura} -> deja en la copia en memoria lo que se leyó del equipo; sin captura, que no se puede leer
+#   Sembrar    {S, O, Captura, Atomo} -> deja en la copia en memoria lo que se leyó del equipo; sin captura, que no se puede leer
 $script:Tipos = @{
     registro = @{
         Acciones = @('crear_clave', 'eliminar_valor', 'establecer_valor')
@@ -61,7 +61,7 @@ foreach ($x in @(@('appx', @('desaprovisionar', 'desinstalar')), @('caracteristi
         Afuera = $null
         Largo = { 0 }
         Errores = { }
-        Sembrar = (& { param($t) { param($S, $O, $Captura) Set-PaqueteSembrado $S.Equipo $t $O $Captura }.GetNewClosure() } $tipo)
+        Sembrar = (& { param($t) { param($S, $O, $Captura, $Atomo) Set-PaqueteSembrado $S.Equipo $t $O $Captura $Atomo }.GetNewClosure() } $tipo)
     }
 }
 # tipo -> acciones que este motor sabe aplicar. Lo demás se informa con MOTOR o NO_SOPORTADO_EN_MOTOR

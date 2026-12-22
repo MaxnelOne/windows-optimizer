@@ -31,8 +31,9 @@ namespace OptimizerRebuild
         int PonerCaracteristica(string nombre, bool habilitar);
         Opcional Capacidad(string nombre);
         int QuitarCapacidad(string nombre);
-        // Papel: consulta, captura, aplicar o revertir. Valor: el inicial, para revertir; si no, null
-        Salida Comando(string interprete, string codigo, string papel, string valor);
+        // Clave: el id del átomo (la simulación lleva un valor por átomo). Papel: consulta, captura, aplicar o revertir. Valor: el
+        // inicial, para revertir; si no, null
+        Salida Comando(string clave, string interprete, string codigo, string papel, string valor);
         // Lo leído antes deja de valer: la próxima lectura vuelve a preguntarle a Windows
         void Olvidar();
     }
@@ -181,7 +182,7 @@ namespace OptimizerRebuild
         }
         public int QuitarCapacidad(string nombre) { return Escrito(Escribir("[void](Remove-WindowsCapability -Online -Name $n)", nombre, null), listas); }
 
-        public Salida Comando(string interprete, string codigo, string papel, string valor)
+        public Salida Comando(string clave, string interprete, string codigo, string papel, string valor)
         {
             Dictionary<string, string> e = new Dictionary<string, string>(); if (valor != null) e["OPTIMIZER_VALOR_INICIAL"] = valor;
             if (papel == "aplicar" || papel == "revertir") listas.Clear();
@@ -206,9 +207,12 @@ namespace OptimizerRebuild
         }
         public void SembrarCaracteristica(string nombre, string como) { opcionales[nombre] = como; }
         public void SembrarCapacidad(string nombre, string como) { capacidades[nombre] = como; }
-        public void SembrarComando(string interprete, string actual, string deja)
+        // Una característica madre: apagarla apaga las hijas, y encenderla no las enciende (ADR 0021)
+        readonly SortedDictionary<string, string[]> hijas = new SortedDictionary<string, string[]>(StringComparer.Ordinal);
+        public void SembrarHijas(string madre, string[] de) { hijas[madre] = de; }
+        public void SembrarComando(string clave, string actual, string deja)
         {
-            Comandado c; if (!comandos.TryGetValue(interprete, out c)) { c = new Comandado(); comandos[interprete] = c; }
+            Comandado c; if (!comandos.TryGetValue(clave, out c)) { c = new Comandado(); comandos[clave] = c; }
             if (actual != null) c.Actual = actual; if (deja != null) c.Deja = deja;
         }
         public void Olvidar() { }
@@ -249,17 +253,20 @@ namespace OptimizerRebuild
         public int PonerCaracteristica(string nombre, bool habilitar)
         {
             string c; if (habilitar && opcionales.TryGetValue(nombre, out c) && c == "deshabilitada_sin_carga") { Pasos.Paso("equipo:antes-de-escribir"); Escrituras++; return unchecked((int)0x800F0906); } // CBS_E_SOURCE_MISSING
-            return Escribir(nombre, opcionales.ContainsKey(nombre), delegate { opcionales[nombre] = habilitar ? "habilitada" : "deshabilitada"; }, 2, false);
+            return Escribir(nombre, opcionales.ContainsKey(nombre), delegate {
+                opcionales[nombre] = habilitar ? "habilitada" : "deshabilitada";
+                string[] h; if (!habilitar && hijas.TryGetValue(nombre, out h)) foreach (string x in h) if (opcionales.ContainsKey(x)) opcionales[x] = "deshabilitada";
+            }, 2, false);
         }
         public Opcional Capacidad(string nombre) { return LeerDe(capacidades, nombre); }
         public int QuitarCapacidad(string nombre) { return Escribir(nombre, capacidades.ContainsKey(nombre), delegate { capacidades[nombre] = "no_presente"; }, 2, false); }
 
         // falla del intérprete: codigo_salida (aplicar y revertir salen con 1) o tiempo (se pasan del límite)
-        public Salida Comando(string interprete, string codigo, string papel, string valor)
+        public Salida Comando(string clave, string interprete, string codigo, string papel, string valor)
         {
             Pasos.Vivo(); Salida s = new Salida(); Comandado c;
-            if (!comandos.TryGetValue(interprete, out c)) { s.Codigo = 1; return s; }
-            string f = Falla(interprete); bool escribe = papel == "aplicar" || papel == "revertir";
+            if (!comandos.TryGetValue(clave, out c)) { s.Codigo = 1; return s; }
+            string f = Falla(clave); bool escribe = papel == "aplicar" || papel == "revertir";
             if (escribe) { Pasos.Paso("equipo:antes-de-escribir"); Escrituras++; }
             if (escribe && f == "tiempo") { s.Agotado = true; return s; }
             if (escribe && f == "codigo_salida") { s.Codigo = 1; return s; }

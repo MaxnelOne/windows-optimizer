@@ -51,6 +51,7 @@ function Set-Equipamiento($Equipo, $De) {
         foreach ($n in $De[$k].Keys) {
             $x = $De[$k][$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
             if ($x.estado) { if ($k -ceq 'capacidades') { $Equipo.SembrarCapacidad($n, $x.estado) } else { $Equipo.SembrarCaracteristica($n, $x.estado) } }
+            if ($x.hijas) { $Equipo.SembrarHijas($n, [string[]]@($x.hijas)) }
             if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
         }
     }
