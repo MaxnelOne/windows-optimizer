@@ -147,12 +147,12 @@ def en_equipo(o, reg):
 
 def capturar_equipo(o, reg):
     x = en_equipo(o, reg)
+    if x is not None and x.get('falla') == 'ilegible':
+        return None
     if clase(o) == 'apps' and (x is None or not x['instalado'] and not x['aprovisionado']):
         return {'instalado': False, 'aprovisionado': False}  # ausente: lo que la quita ya está hecho (ADR 0022)
     if x is None:
         return AUSENTE
-    if x.get('falla') == 'ilegible':
-        return None
     c = clase(o)
     if c == 'tareas':
         return {'existia': True, 'habilitada': x['habilitada']}
@@ -387,12 +387,16 @@ def corta(atomo, hechas):
     return any(hechas[d]['resultado'] in ('fallido', 'omitido') for d in atomo['relaciones']['depende_de'] if d in hechas)
 
 
-def preparar(atomos, reg, sid, irreversibles=False):
+def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
     """Primera fase (P-17): las entradas de todo el plan con su estado previo, sin tocar nada. irreversibles: la persona
     activó el interruptor; solo así se quita una aplicación sin copia local, y su entrada queda sin reversión (ADR 0021)."""
+    if sin_copia is None:
+        # una aplicación que el mismo plan también saca de la imagen se queda sin la copia de la que vuelve: cuenta solo la
+        # desaprovisionar que quedó pendiente, no la omitida ni la que ya estaba hecha (ADR 0022, B-01 de R)
+        primera = preparar(atomos, reg, sid, irreversibles, set())
+        sin_copia = {m(e['objetivo_resuelto']['nombre']) for e in primera
+                     if e['tipo'] == 'appx' and e['accion'] == 'desaprovisionar' and e['resultado'] == 'pendiente'}
     hechas = {}
-    # una aplicación que el mismo plan también saca de la imagen se queda sin la copia de la que vuelve (ADR 0022)
-    sin_copia = {m(a['objetivo']['nombre']) for a in atomos if a['tipo'] == 'appx' and a['accion'] == 'desaprovisionar'}
     for a in atomos:
         o = resolver(a, sid)
         e = {'id_atomo': idatomo.derivar_id(a), 'tipo': a['tipo'], 'accion': a['accion'], 'objetivo_resuelto': o,

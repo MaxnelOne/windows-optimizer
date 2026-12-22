@@ -200,6 +200,7 @@ EQUIPO = [
     ('0021: muestra las apps con otra cuenta', "atomo['tipo'] in ('comando', 'appx') and", "atomo['tipo'] == 'comando' and"),
     ('0021: no apaga las hijas con la madre', "if x['estado'].startswith('deshabilitada') else []:", "if False else []:"),
     ('0021: distingue los comandos por intérprete', "m(o['id_atomo'] if c == 'comandos' else o['nombre'])", "m(o['interprete'] if c == 'comandos' else o['nombre'])"),
+    ('0022: da por quitada una aplicación que no se puede leer', "    if x is not None and x.get('falla') == 'ilegible':\n        return None\n", ""),
     ('0022: da por inexistente una aplicación que no está', "        return {'instalado': False, 'aprovisionado': False}  # ausente", "        return AUSENTE  # ausente"),
     ('0022: deja reversible la que el plan saca de la imagen', "and m(e['objetivo_resuelto']['nombre']) in sin_copia", "and False"),
     ('0022: compara todo en una aplicación sin reversión', "que_deja(e).keys() if e['tipo'] == 'appx' and e['estrategia'] == 'ninguna' else", ""),
