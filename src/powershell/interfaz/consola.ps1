@@ -272,7 +272,9 @@ function Show-Plan($App) {
     if (-not (Show-Pagina $App 'ui.titulo.plan' $l $pregunta)) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
 
     $avanza = { param($evento, $datos) if ($evento -ceq 'entrada') { Show-Avance $App $datos } }
-    $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo $App.Opciones
+    # Lo que se confirmó como irreversible; otro que quede sin vuelta mientras se leía la confirmación no se aplica (B-01 de T-018-parte-1)
+    $op = $App.Opciones.Clone(); $op.confirmados = @($graves | ForEach-Object { $_.id })
+    $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo $op
     if ($r.causa -ceq 'bloqueo') { [void](Show-Pagina $App 'ui.titulo.resultado' @(Get-LineaAviso $App $r.datos 'Red')); return }
     if ($r.causa) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
     if ($r.sin_confirmar -and -not $App.Sesion.Bloqueo) { $App.Sesion.Bloqueo = Get-BloqueoLectura $r.sin_confirmar }

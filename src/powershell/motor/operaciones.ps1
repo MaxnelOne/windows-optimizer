@@ -38,7 +38,11 @@ function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
         # La dependencia gana a cualquier otro motivo
         if (Test-DependenciaCortada $a $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA'; $e; continue }
         $p = Get-Lectura $Sistema $a $e.objetivo_resuelto
-        if ($p.deteccion -ceq 'sin_copia_local' -and $Opciones.mostrar_irreversibles) { $e.estrategia = 'ninguna' }
+        if ($p.deteccion -ceq 'sin_copia_local' -and $Opciones.mostrar_irreversibles) {
+            # Opciones.confirmados: lo que la persona confirmó sabiendo que no vuelve. Si la copia se fue después, no se aplica
+            if ($Opciones.ContainsKey('confirmados') -and @($Opciones.confirmados) -cnotcontains $a.id) { Set-Omitida $e 'MODIFICADO_ANTES'; $e; continue }
+            $e.estrategia = 'ninguna'
+        }
         elseif ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
         $e.estado_previo = $p.captura; $t = $script:Tipos[$a.tipo]; if ($t.Previo) { $e.estado_previo = & $t.Previo $p.captura }
         if ($p.deteccion -ceq 'aplicado') { $e.resultado = 'ya_estaba_aplicado' }

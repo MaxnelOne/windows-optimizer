@@ -135,6 +135,14 @@ Describe 'Servicios y tareas' {
         $r = Invoke-Consola ($de + $aplicarPeligro + 'Esc') $s
         @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ',' | Should BeExactly 'aplicado ninguna'
     }
+    It 'si la copia desaparece mientras se lee la confirmación, con la S no se quita: MODIFICADO_ANTES (B-01 de T-018-parte-1)' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        $x = $catalogo.PorId['apx-b3ba00f9595ae829']; $c = @($catalogo.Caracteristicas | Where-Object { $_.atomos -ccontains $x.id })[0]
+        $quita = { $s.Equipo.SembrarApp($x.objetivo.nombre, $true, $false) }.GetNewClosure()
+        $r = Invoke-Consola (@(Get-Recorrido $app @($c.id)) + 'ui.tecla.aplicar' + $quita + 'ui.tecla.confirmar' + 'Enter' + 'Esc') $s
+        $e = @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.error.codigo)" }) -join ','
+        "$e $($s.Equipo.App($x.objetivo.nombre, $SidProceso).Instalado)" | Should BeExactly 'omitido MODIFICADO_ANTES True'
+    }
     It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
         # Un comando no es algo que pueda faltar: se queda afuera (en este equipo vacío no se puede leer)
