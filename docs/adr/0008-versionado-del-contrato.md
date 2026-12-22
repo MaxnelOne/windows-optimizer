@@ -19,7 +19,8 @@ esquemas suben juntos.
 `provisional`, que se hereda hacia abajo.
 - Se congela el **núcleo** y el tipo **`registro`** con `establecer_valor`, `eliminar_valor` y
   `crear_clave`. Los otros 13 tipos (D-05) y la acción `eliminar_clave` (D-09) son provisionales. En 1.2.0 se
-  cerraron `servicio` y `tarea_programada`, sin `detener`, `iniciar` ni `eliminar` (ADR 0019).
+  cerraron `servicio` y `tarea_programada`, sin `detener`, `iniciar` ni `eliminar` (ADR 0019). En 1.3.0, `appx`,
+  `caracteristica_opcional`, `capacidad` y `comando`, sin `todos_usuarios`, `deshabilitar_quitando_carga`, `agregar` ni `cmd` (ADR 0021).
 - Una acción provisional se marca en su valor del enum, en lo que solo ella usa y en los archivos de
   ejemplos y vectores, que empiezan con `provisional-`.
 - Una parte provisional puede cambiar **sin** subir MAYOR, hasta que se cierra su rebanada. Cerrarla es

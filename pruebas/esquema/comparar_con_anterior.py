@@ -84,7 +84,11 @@ def sigue_valiendo(esq):
     """Lo publicado en 1.0.0, con el contrato de hoy: [(qué, bien, total)] y si los esquemas son los mismos."""
     def archivos(carpeta):
         return [r for r in git('ls-tree', '-r', '--name-only', CONGELADO, carpeta).decode('utf-8').split() if r.endswith('.json')]
+    # un tipo que era provisional en CONGELADO podía cambiar (ADR 0008): sus ejemplos no son promesa
+    defs = json.loads(git('show', f'{CONGELADO}:catalogo/esquema/atomo.schema.json'))['$defs']
+    eran = {k.removeprefix('reglas_') for k, v in defs.items() if k.startswith('reglas_') and v.get('x-estado') == 'provisional'}
     docs = [(r.split('/')[3], json.loads(git('show', f'{CONGELADO}:{r}'))) for r in archivos('pruebas/esquema/validos') if '/provisional-' not in r]
+    docs = [(c, d) for c, d in docs if not (c == 'atomo' and d.get('tipo') in eran)]
     with tempfile.TemporaryDirectory() as tmp:
         for r in archivos('pruebas/vectores/contrato'):
             if '/provisional-' not in r:

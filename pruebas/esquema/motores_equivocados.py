@@ -20,7 +20,10 @@ from contrato.esquemas import Esquemas  # noqa: E402
 REF = os.path.join(RAIZ, 'herramientas', 'contrato', 'referencia.py')
 VECTORES = os.path.join(RAIZ, 'pruebas', 'vectores', 'contrato')
 
-_CUMPLE = 'cumple = semantica.cumple\n'
+_CUMPLE = '''def cumple(accion, deseado, actual):
+    """La de semantica; un comando lo contesta su consulta."""
+    return actual['aplicado'] if accion == 'ejecutar' else semantica.cumple(accion, deseado, actual)
+'''
 _COMPARAR = '''def cumple(accion, deseado, actual):
     if accion != 'establecer_valor' or not actual['valor_existia']:
         return semantica.cumple(accion, deseado, actual)
@@ -176,21 +179,25 @@ GRUPOS = [
 ]
 
 EQUIPO = [
-    ('0019: compara también si el servicio está en ejecución', "return {k: v for k, v in estado.items() if k != 'en_ejecucion'}", 'return dict(estado)'),
+    ('0019: compara también si el servicio está en ejecución', "if k not in ('en_ejecucion', 'aplicado')}", "if k != 'aplicado'}"),
     ('0019: da por apagado un servicio detenido', "        return {'existia': True, 'inicio': 'automatico_retrasado' if", "        return {'existia': True, 'inicio': 'deshabilitado' if not x['en_ejecucion'] else 'automatico_retrasado' if"),
     ('0019: detiene el servicio al apagarlo', "        x['inicio'] = estado['inicio']\n", "        x['inicio'], x['en_ejecucion'] = estado['inicio'], False\n"),
     ('0019: confunde el inicio diferido con el automático', "'automatico_retrasado' if x.get('retrasado') else 'automatico'", "'automatico'"),
     ('0019: borra la marca de inicio diferido al apagar', "    else:\n        x['inicio'] = estado['inicio']\n", "    else:\n        x['inicio'], x['retrasado'] = estado['inicio'], False\n"),
-    ('0019: no repone la marca de inicio diferido', "dejar(o, {'retrasado': False, **previo}, reg)", "dejar(o, {k: v for k, v in previo.items() if k != 'retrasado'}, reg)"),
+    ('0019: no repone la marca de inicio diferido', "{'retrasado': False, **previo} if clase(o) == 'servicios' else previo", "{k: v for k, v in previo.items() if k != 'retrasado'}"),
     ('0019: toca un controlador', "x.get('clase', 'servicio') == ('plantilla' if o['por_usuario'] else 'servicio')", "x.get('clase', 'servicio') != ('servicio' if o['por_usuario'] else 'plantilla')"),
     ('0019: detecta mirando las instancias', "    x = reg.equipo['servicios'].get(m(o['nombre']))\n", "    x = reg.equipo['servicios'].get(m(o['nombre'])) if not o['por_usuario'] else next((dict(s, clase='plantilla') for n, s in reg.equipo['servicios'].items() if n.startswith(m(o['nombre']) + '_')), None)\n"),
-    ('0019: muestra lo que no existe', "    if actual == AUSENTE:\n        return 'no_aplicable'\n", "    if actual == AUSENTE:\n        return 'no_aplicado'\n"),
+    ('0019: muestra lo que no existe', "sin_fuente(como_entrada(atomo), actual):\n        return 'no_aplicable'\n", "sin_fuente(como_entrada(atomo), actual):\n        return 'no_aplicado'\n"),
     ('0019: busca la tarea sin mirar la carpeta', "return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))", "return next((t for n, t in reg.equipo['tareas'].items() if n.endswith('\\\\' + m(o['nombre']))), None)"),
     ('0019: no relee después de escribir', "    if not cumple(e['accion'], e, capturar_equipo(o, reg)):\n", "    if False:\n"),
-    ('0019: toma el acceso denegado por aplicado', "    if x.get('falla') == 'acceso_denegado':\n        return False\n", ''),
+    ('0019: toma el acceso denegado por aplicado', "    if x.get('falla') == 'acceso_denegado':\n        return 'ACCESO_DENEGADO'\n", ''),
     ('0019: no relee antes de escribir', "    if comparable(actual) != comparable(e['estado_previo']):\n", "    if False:\n"),
-    ('0019: pisa sin avisar lo que se cambió después', "if not (confirma or cumple(e['accion'], e, actual)):\n            return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}\n        if not dejar", "if False:\n            return None\n        if not dejar"),
-    ('0019: da por revertido lo que ya no existe', "        return {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}\n", "        return {'resultado': 'revertido'}\n"),
+    ('0019: pisa sin avisar lo que se cambió después', "if not (confirma or cumple(e['accion'], e, actual)):\n            return {'resultado': 'omitido', 'error': {'codigo': 'MODIFICADO_DESPUES'}}\n", "if False:\n            return None\n"),
+    ('0019: da por revertido lo que ya no existe', "        return {'resultado': 'omitido', 'error': {'codigo': 'FUENTE_NO_DISPONIBLE' if e['tipo'] == 'appx' else 'OBJETIVO_INEXISTENTE'}}\n", "        return {'resultado': 'revertido'}\n"),
+    ('0021: quita una app que no tiene de dónde volver', "    if a['tipo'] == 'appx' and a['accion'] == 'desinstalar' and a['estrategia'] != 'ninguna':\n        return previo['instalado'] and not previo['aprovisionado']\n", "    if a['tipo'] == 'appx':\n        return False\n"),
+    ('0021: no cuenta el pendiente de reinicio', "x['estado'].removesuffix('_pendiente')", "x['estado']"),
+    ('0021: repone el comando sin mirar si lo cambiaron', "'aplicado': x['actual'] == x['deja']}", "'aplicado': True}"),
+    ('0021: muestra las apps con otra cuenta', "atomo['tipo'] in ('comando', 'appx') and", "atomo['tipo'] == 'comando' and"),
     ('0019: no relee después de volver', "        if comparable(capturar_equipo(o, reg)) != previo:\n", "        if False:\n"),
 ]
 

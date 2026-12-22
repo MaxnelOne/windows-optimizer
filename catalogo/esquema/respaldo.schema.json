@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://optimizer-rebuild.invalid/esquema/respaldo.schema.json",
-  "x-version": "1.2.0",
+  "x-version": "1.3.0",
   "x-estado": "congelado",
   "x-regla": "R-RSP-ESTRUCTURA",
   "$comment": "Documento respaldo.json de una sesión de aplicación.",
@@ -792,7 +792,6 @@
           }
         },
         {
-          "x-estado": "provisional",
           "if": {
             "required": [
               "tipo"
@@ -804,7 +803,11 @@
             }
           },
           "then": {
+            "$ref": "atomo.schema.json#/$defs/reglas_appx",
             "properties": {
+              "objetivo_resuelto": {
+                "$ref": "atomo.schema.json#/$defs/objetivo_appx"
+              },
               "estado_previo": {
                 "$ref": "#/$defs/previo_appx"
               }
@@ -812,7 +815,6 @@
           }
         },
         {
-          "x-estado": "provisional",
           "if": {
             "required": [
               "tipo"
@@ -824,7 +826,11 @@
             }
           },
           "then": {
+            "$ref": "atomo.schema.json#/$defs/reglas_caracteristica_opcional",
             "properties": {
+              "objetivo_resuelto": {
+                "$ref": "atomo.schema.json#/$defs/objetivo_nombre"
+              },
               "estado_previo": {
                 "$ref": "#/$defs/previo_caracteristica_opcional"
               }
@@ -832,7 +838,6 @@
           }
         },
         {
-          "x-estado": "provisional",
           "if": {
             "required": [
               "tipo"
@@ -844,7 +849,11 @@
             }
           },
           "then": {
+            "$ref": "atomo.schema.json#/$defs/reglas_capacidad",
             "properties": {
+              "objetivo_resuelto": {
+                "$ref": "atomo.schema.json#/$defs/objetivo_nombre"
+              },
               "estado_previo": {
                 "$ref": "#/$defs/previo_capacidad"
               }
@@ -972,7 +981,6 @@
           }
         },
         {
-          "x-estado": "provisional",
           "if": {
             "required": [
               "tipo"
@@ -984,7 +992,11 @@
             }
           },
           "then": {
+            "$ref": "atomo.schema.json#/$defs/reglas_comando",
             "properties": {
+              "objetivo_resuelto": {
+                "$ref": "atomo.schema.json#/$defs/objetivo_comando"
+              },
               "estado_previo": {
                 "$ref": "#/$defs/previo_comando"
               }
@@ -1433,7 +1445,6 @@
       }
     },
     "previo_appx": {
-      "x-estado": "provisional",
       "x-regla": "R-RSP-PREVIO-APPX",
       "$comment": "Instalación y aprovisionamiento previos.",
       "description": "Estado previo de un paquete appx.",
@@ -1446,7 +1457,7 @@
       "properties": {
         "instalado": {
           "type": "boolean",
-          "description": "Si estaba instalado en el ámbito del átomo."
+          "description": "Si estaba instalado para el usuario destino (desinstalar) o para alguna cuenta (desaprovisionar)."
         },
         "aprovisionado": {
           "type": "boolean",
@@ -1454,12 +1465,11 @@
         },
         "nombre_completo": {
           "type": "string",
-          "description": "PackageFullName previo, para reinstalar si hay fuente."
+          "description": "PackageFullName del paquete aprovisionado, para registrarlo de nuevo al revertir."
         }
       }
     },
     "previo_caracteristica_opcional": {
-      "x-estado": "provisional",
       "x-regla": "R-RSP-PREVIO-OPT",
       "$comment": "Estado DISM previo.",
       "description": "Estado previo de una característica opcional.",
@@ -1474,15 +1484,13 @@
           "enum": [
             "habilitada",
             "deshabilitada",
-            "deshabilitada_sin_carga",
-            "no_existe"
+            "deshabilitada_sin_carga"
           ],
-          "description": "Estado DISM previo."
+          "description": "Estado DISM previo. Uno pendiente de reinicio cuenta como el estado al que va (ADR 0021)."
         }
       }
     },
     "previo_capacidad": {
-      "x-estado": "provisional",
       "x-regla": "R-RSP-PREVIO-CAP",
       "$comment": "Estado previo de la capacidad.",
       "description": "Estado previo de una capacidad.",
@@ -1496,10 +1504,9 @@
           "type": "string",
           "enum": [
             "instalada",
-            "no_presente",
-            "no_existe"
+            "no_presente"
           ],
-          "description": "Estado previo."
+          "description": "Estado DISM previo. Uno pendiente de reinicio cuenta como el estado al que va (ADR 0021)."
         }
       }
     },
@@ -1662,13 +1669,17 @@
       }
     },
     "previo_comando": {
-      "x-estado": "provisional",
       "x-regla": "R-RSP-PREVIO-COMANDO",
-      "$comment": "Un comando opaco no captura estado.",
-      "description": "Vacío: la reversión de un opaco usa codigo_reversion.",
+      "$comment": "Lo que escribió la captura antes de cambiar; sin captura, vacío.",
+      "description": "Valor inicial del comando (ADR 0021).",
       "type": "object",
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "valor_inicial": {
+          "type": "string",
+          "description": "La línea que escribió deteccion.captura antes de aplicar, sin el fin de línea. La reversión la recibe en OPTIMIZER_VALOR_INICIAL."
+        }
+      }
     },
     "motor": {
       "type": "object",

@@ -396,6 +396,9 @@ def padre_de(doc, tema):
     return next((t.get('padre') for t in doc['temas'] if t['id'] == tema), None)
 
 
+CON_ESTADO = ('establecer_inicio', 'deshabilitar', 'habilitar', 'desinstalar', 'desaprovisionar', 'quitar')
+
+
 def cumple(accion, deseado, actual):
     """True si el estado capturado (estado_previo) es el que deja la acción. Los valores se
     comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""
@@ -403,8 +406,14 @@ def cumple(accion, deseado, actual):
         return actual['valor_existia'] and actual['crudo'] == crudo.codificar(deseado['tipo_dato'], deseado['valor'])
     if accion == 'establecer_inicio':
         return actual['inicio'] == deseado['valor']
+    if accion in ('deshabilitar', 'habilitar') and 'estado' in actual:
+        return actual['estado'].startswith('deshabilitada') if accion == 'deshabilitar' else actual['estado'] == 'habilitada'
     if accion in ('deshabilitar', 'habilitar'):
         return actual['habilitada'] == (accion == 'habilitar')
+    if accion in ('desinstalar', 'desaprovisionar'):
+        return not actual['instalado' if accion == 'desinstalar' else 'aprovisionado']
+    if accion == 'quitar':
+        return actual['estado'] == 'no_presente'
     if accion == 'eliminar_valor':
         return not actual['valor_existia']
     return actual['clave_existia'] == (accion == 'crear_clave')
@@ -425,7 +434,7 @@ def validar_respaldo(doc):
             err('R-RSP-REVERSIONES', '/reversiones', 'la entrada no se revierte')
         if 'revertido' in intentos[:-1]:
             err('R-RSP-REVERSIONES', '/reversiones', 'hay intentos después de revertido')
-        if e['tipo'] in ('servicio', 'tarea_programada') and e['accion'] in ('establecer_inicio', 'deshabilitar', 'habilitar'):
+        if e['tipo'] in ('servicio', 'tarea_programada', 'appx', 'caracteristica_opcional', 'capacidad') and e['accion'] in CON_ESTADO:
             if e['resultado'] == 'ya_estaba_aplicado' and not cumple(e['accion'], e, e['estado_previo']):
                 err('R-RSP-YA-ESTABA', '/estado_previo', 'no es el estado que deja la acción')
         if e['tipo'] != 'registro':
