@@ -143,7 +143,7 @@ def armar(normalizados, decisiones, lock, auditoria):
             'alcance': 'sistema' if d['colmena'] == 'HKLM' else 'usuario',
             'efectos': {'directiva': {'es_directiva': True, 'pisable_por': ['gpo_dominio', 'mdm']} if directiva else {'es_directiva': False},
                         'requiere': d['requiere'], 'riesgo': d['riesgo']},
-            'relaciones': {'conflictos': [], 'depende_de': []},
+            'relaciones': {'conflictos': [], 'depende_de': sorted(d.get('depende_de', []))},
             'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']},
                            'build': d.get('build', {'evidencia': desconocida}),
                            'ediciones': d.get('ediciones', {'evidencia': desconocida, 'incluye': ['*']})},

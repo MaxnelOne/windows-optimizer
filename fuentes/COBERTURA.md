@@ -17,7 +17,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | Microsoft documenta el cambio exacto (RF-14) | 174 (62 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (32 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `35d4bb0c61c541d86ee347bd5cf8b5a2226598934eeee843bbe376e74286e051` |
+| SHA-256 de `catalogo/atomos/registro.json` | `92ebb28c9a0e5b5bb65891bd382b98fa442811b84a2b9a8f1a8f14edf636044f` |
 
 ## Por fuente (regla R14)
 

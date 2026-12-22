@@ -48,7 +48,7 @@ imagen de Windows 11; irreversible si no (R-APX-REVERSION).
 | No existe en este Windows | `no_aplicable` |
 | `habilitar` sin carga | `no_aplicable`: habría que bajar los archivos. Si llega a aplicarse, `FUENTE_NO_DISPONIBLE` |
 | Escribir | `Disable-WindowsOptionalFeature -NoRestart` (nunca `-Remove`) o `Enable-WindowsOptionalFeature -NoRestart -LimitAccess`, sin `-All`: no se encienden otras |
-| Revertir | el estado previo, con las mismas órdenes. Si alguien le quitó la carga después, `FUENTE_NO_DISPONIBLE`. Si Windows no deja volver a encenderla hasta reiniciar (`Enable-WindowsOptionalFeature` da `0x80070032`; medido en `SmbDirect` y `WorkFolders-Client`, que ya leen `Disabled` y no `DisablePending`), el intento es `omitido` con `REINICIO_PENDIENTE` y la entrada sigue para revertir: después de reiniciar, vuelve. Es el único modo de enterarse: la lectura no muestra el pendiente |
+| Revertir | el estado previo, con las mismas órdenes. Si alguien le quitó la carga después, `FUENTE_NO_DISPONIBLE`. Si Windows no deja volver a encenderla hasta reiniciar (`Enable-WindowsOptionalFeature` da `0x80070032`; medido en `SmbDirect` y `WorkFolders-Client`, que ya leen `Disabled` y no `DisablePending`), el intento es `omitido` con `REINICIO_PENDIENTE` y la entrada sigue para revertir: después de reiniciar, vuelve. Es el único modo de enterarse: la lectura no muestra el pendiente. **Después de la 0.3** (hoy no hay átomos `habilitar`, así que no pasa con el catálogo): aplicar un `habilitar` sobre algo apagado sin reiniciar daría `omitido` con `REINICIO_PENDIENTE` (B-02 a de R); con varios respaldos, las entradas más viejas del mismo objetivo también esperan (B-02 b de R), y si Windows arrancó después del intento anterior y vuelve a dar `0x80070032`, se informa el error de Windows en lugar de pedir otro reinicio (B-03 de R) |
 | `requiere` | siempre `reiniciar` (R-OPT-REQUIERE) |
 | Madre e hijas | DISM apaga las hijas al apagar la madre, y encenderla sin `-All` no las enciende. Un átomo sobre una madre se publica solo en la misma opción que átomos sobre todas sus hijas, cada hija antes que la madre y la madre con `depende_de` sobre cada hija (si una hija termina `fallido` u `omitido`, la madre queda `omitido DEPENDENCIA_FALLIDA` y no se lleva el estado de la hija): así cada hija guarda su estado previo, y la reversión, en orden inverso, enciende la madre y después la hija. Si una hija no se puede publicar, la madre tampoco (por eso `LegacyComponents`, madre de `DirectPlay`, queda afuera) |
 
@@ -98,6 +98,16 @@ Vectores: `deteccion-aplicaciones-y-caracteristicas.json` (16 casos), `ida-y-vue
   irreversible.
 - Deshabilitar una característica quitando la carga (`-Remove`): libera espacio pero no vuelve sin internet. Queda provisional.
 - Ejecutar comandos con `cmd`: una sola forma de ejecutar alcanza; queda provisional.
+
+## Pendiente para la 0.4
+- B-02 y B-03 de R (`REINICIO_PENDIENTE` al aplicar un `habilitar`, entradas viejas del mismo objetivo y el `0x80070032` que no
+  viene de un reinicio): ver la fila Revertir de las características.
+- Propuesta: para `appx`, «ni instalada ni aprovisionada» es `aplicado` (regla H-05 del ADR 0004 para lo que elimina), con
+  `ya_estaba_aplicado` en la sesión. Hoy es `no_aplicable`, y por eso en la 0.3 la directiva de «Desactivar Copilot», que
+  depende de «Quitar Copilot», no se ofrece si Copilot no está en la cuenta.
+- Falta en el contrato el caso «el ajuste se revierte, su efecto no»: la directiva `RemoveMicrosoftCopilotApp` vuelve al revertir,
+  pero lo que quitó en otras cuentas no. En la 0.3 se acepta porque el texto lo dice. `irreversible` no sirve: obliga a la
+  estrategia `ninguna` y la directiva quedaría puesta para siempre.
 
 ## Consecuencias
 - Un motor anterior a 1.3.0 oculta estos átomos con `MOTOR`.
