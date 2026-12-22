@@ -124,6 +124,17 @@ Describe 'Servicios y tareas' {
         $r = Invoke-Consola ($de + $aplicarPeligro + 'Esc') $s; $s.Equipo.Volcado() | Should Not BeExactly $antes
         @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" } | Sort-Object -Unique) -join ',' | Should BeExactly 'aplicado ninguna'
     }
+    It 'una app que pierde su copia después de armar la lista se confirma como irreversible, escribiendo SI (M-01 del cierre de la 0.3)' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
+        $x = $catalogo.PorId['apx-b3ba00f9595ae829']; $c = @($catalogo.Caracteristicas | Where-Object { $_.atomos -ccontains $x.id })[0]
+        "$(Get-Peligro $app $x)|$($app.Arbol.Visibles -contains $c.id)" | Should BeExactly '|True'
+        # La copia de la imagen desaparece con la lista ya armada, antes de apretar A
+        $quita = { $s.Equipo.SembrarApp($x.objetivo.nombre, $true, $false) }.GetNewClosure(); $de = @(Get-Recorrido $app @($c.id))
+        $r = Invoke-Consola ($de + $quita + $aplicar + 'Esc' + 'Esc') $s
+        "$(@(Get-RespaldoEnDisco $s).Count) $(Test-Muestra $r.texto 'ui.peligro.irreversible') $(Test-Muestra $r.texto 'ui.pregunta.aplicar_peligro')" | Should BeExactly '0 True True'
+        $r = Invoke-Consola ($de + $aplicarPeligro + 'Esc') $s
+        @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ',' | Should BeExactly 'aplicado ninguna'
+    }
     It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
         # Un comando no es algo que pueda faltar: se queda afuera (en este equipo vacío no se puede leer)
