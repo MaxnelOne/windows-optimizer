@@ -72,9 +72,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.GamingApp",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "textos": {
         "descripcion": "Saca la aplicación Xbox de tu cuenta. Dejás de ver tu biblioteca de juegos de PC Game Pass desde ella. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "riesgo": "Dejan de andar la biblioteca de PC Game Pass y la instalación de sus juegos desde la aplicación. Los juegos ya instalados siguen abriendo desde el menú Inicio.",
         "titulo": "Quitar la aplicación Xbox"
       },
       "tipo": "appx"
@@ -164,6 +165,7 @@
       "nombre": "Microsoft.WindowsCamera",
       "riesgo": "bajo",
       "textos": {
+        "advertencia": "Solo se va la aplicación Cámara de Windows: la cámara sigue andando en las videollamadas y en las demás aplicaciones.",
         "descripcion": "Saca la aplicación Cámara de tu cuenta. Las aplicaciones de videollamada siguen usando la cámara. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
         "titulo": "Quitar Cámara"
       },
@@ -272,9 +274,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.XboxGamingOverlay",
-      "riesgo": "bajo",
+      "riesgo": "medio",
       "textos": {
         "descripcion": "Saca la Game Bar de tu cuenta. Win+G deja de abrirla y no vas a poder grabar ni sacar capturas de juegos con ella. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "riesgo": "Win+G deja de abrir la Game Bar y no vas a poder grabar ni sacar capturas de juegos con ella. Los juegos siguen andando.",
         "titulo": "Quitar la Game Bar"
       },
       "tipo": "appx"
