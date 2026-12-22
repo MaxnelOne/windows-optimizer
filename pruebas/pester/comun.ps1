@@ -323,10 +323,12 @@ $script:Temas = @{ codificacion = 'Test-VectorCodificacion'; deteccion = 'Test-V
     vista = 'Test-VectorVista'; arbol = 'Test-VectorArbol'; requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
 
 # Corre un archivo entero: @{ total; mal = textos }
-function Invoke-Vectores([string]$Ruta) {
+# Con Caso, solo ese caso del archivo
+function Invoke-Vectores([string]$Ruta, [string]$Caso) {
     $doc = Read-Json $Ruta; $at = @{}; if ($doc.atomos) { $at = $doc.atomos }
     $r = @{ total = 0; mal = @() }
     foreach ($c in $doc.casos) {
+        if ($Caso -and $c.caso -cne $Caso) { continue }
         $r.total++
         try { $par = & $Temas[$doc.tema] $c $at $doc; $o = [OptimizerRebuild.Json]::Compacto($par[0]); $e = [OptimizerRebuild.Json]::Compacto($par[1]) }
         catch { $o = "error: $_ $($_.ScriptStackTrace)"; $e = '' }

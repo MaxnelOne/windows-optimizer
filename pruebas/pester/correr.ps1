@@ -7,8 +7,9 @@
 [CmdletBinding(PositionalBinding = $false)]
 param([string[]]$Archivos, [ValidateRange(1, 64)][int]$Paralelo = 4, [int]$TiempoLimite = 1800,
     # Para uso interno: un solo archivo, y si se da, un solo bloque Describe. Con -Partes, solo una parte de sus It: la 0,
-    # los que se llaman como -Aparte; las demás, el resto repartido en orden
-    [string]$Uno, [string]$Bloque, [int]$Parte = 0, [int]$Partes = 1, [string]$Aparte = '^$')
+    # -Aparte trae expresiones separadas por tabulaciones: la parte j corre el It que se llama como la j-ésima, y las
+    # que siguen, el resto repartido en orden
+    [string]$Uno, [string]$Bloque, [int]$Parte = 0, [int]$Partes = 1, [string]$Aparte = '')
 $ErrorActionPreference = 'Stop'
 
 if ($Uno) {
@@ -16,14 +17,16 @@ if ($Uno) {
     if (-not $m) { Import-Module "$env:ProgramFiles\WindowsPowerShell\Modules\Pester\3.4.0\Pester.psd1" } else { Import-Module $m.Path }
     if ($Partes -gt 1) {
         # Los It de las otras partes ni se declaran: cada proceso informa solo los suyos y la suma da el total
-        $global:OptimizerParte = @{ Parte = $Parte; Partes = $Partes; Aparte = $Aparte; Resto = 0 }
+        $global:OptimizerParte = @{ Parte = $Parte; Partes = $Partes; Aparte = @($Aparte.Split("`t") | Where-Object { $_ }); Resto = 0 }
         function global:It {
             [CmdletBinding(DefaultParameterSetName = 'Normal')]
             param([Parameter(Mandatory = $true, Position = 0)][string]$Name, [Parameter(Position = 1)][scriptblock]$Test = {},
                 [Collections.IDictionary[]]$TestCases, [Parameter(ParameterSetName = 'Pending')][switch]$Pending,
                 [Parameter(ParameterSetName = 'Skip')][switch]$Skip)
             $p = $global:OptimizerParte
-            if ($Name -match $p.Aparte) { $mia = $p.Parte -eq 0 } else { $mia = ($p.Resto % ($p.Partes - 1)) + 1 -eq $p.Parte; $p.Resto++ }
+            $j = -1; for ($i = 0; $i -lt $p.Aparte.Count -and $j -lt 0; $i++) { if ($Name -match $p.Aparte[$i]) { $j = $i } }
+            if ($j -ge 0) { $mia = $p.Parte -eq $j }
+            else { $m = $p.Aparte.Count; $mia = ($p.Resto % ($p.Partes - $m)) + $m -eq $p.Parte; $p.Resto++ }
             if ($mia) { Pester\It @PSBoundParameters }
         }
     }
@@ -37,10 +40,10 @@ if ($Uno) {
 # Los que van solos al final: abren consolas de verdad o lanzan el programa y miden lo que tarda en responder
 $solos = 'consola-real', 'lanzador'
 # Los que mandan el tiempo se parten por bloque Describe, y los bloques más largos, en partes: la 0 con los It que se
-# llaman como Aparte (uno muy largo), y el resto repartido entre las demás
+# llaman como Aparte (uno muy largo, una parte cada uno), y el resto repartido entre las demás
 $partir = @{
-    contrato = @{ 'Vectores del contrato y de los átomos reales' = @{ Partes = 4; Aparte = 'sesion\.json' } }
-    consola  = @{ 'Consola' = @{ Partes = 3; Aparte = '^recorre todo' } }
+    contrato = @{ 'Vectores del contrato y de los átomos reales' = @{ Partes = 4; Aparte = 'sesion\.json: todo-el-catalogo-sobre-otros-valores$', 'sesion\.json: todo-el-catalogo-sobre-un-perfil-vacio$' } }
+    consola  = @{ 'Consola' = @{ Partes = 3; Aparte = @('^recorre todo') } }
 }
 # Los más largos primero, así el último en terminar no es uno grande
 $orden = 'cortes', 'contrato', 'consola', 'detalle', 'lectura', 'equipo'
@@ -79,8 +82,8 @@ foreach ($f in $todos) {
         $partes = if ($pp) { $pp.Partes } else { 1 }
         for ($k = 0; $k -lt $partes; $k++) { foreach ($exe in $exes) {
             # Los It largos que van aparte arrancan primero
-            $w = $peso; if ($pp -and $k -eq 0) { $w = -1 }
-            $trabajos.Add([pscustomobject]@{ Exe = $exe; Archivo = $f.FullName; Nombre = $n; Bloque = $b; Parte = $k; Partes = $partes; Aparte = $(if ($pp) { $pp.Aparte } else { '^$' })
+            $w = $peso; if ($pp -and $k -lt @($pp.Aparte).Count) { $w = -1 }
+            $trabajos.Add([pscustomobject]@{ Exe = $exe; Archivo = $f.FullName; Nombre = $n; Bloque = $b; Parte = $k; Partes = $partes; Aparte = $(if ($pp) { @($pp.Aparte) -join "`t" } else { '' })
                     Solo = $solos -ccontains $n; Peso = $w
                     Proceso = $null; Salida = $null; Error = $null; Inicio = $null; Segundos = 0; Version = $null; Pasadas = 0; Total = 0; Fallas = ''; Problema = $null })
         } }
