@@ -5,7 +5,7 @@
 # -Datos: una carpeta con catalogo\ y fuentes\decisiones\ del repo. V-11 deja la directiva puesta unos minutos y la saca al final.
 # -Omitir: las que no se miden, separadas por comas (V-10 en Hyper-V, que no tiene hibernación). El JSON se reescribe después de
 # cada medida, y el avance queda en registro.txt al lado, por si se corta.
-param([Parameter(Mandatory)][string]$Datos, [Parameter(Mandatory)][string]$Salida, [switch]$EnLaVM, [ValidateSet('todo', 'V-6', 'V-7', 'V-8', 'V-9', 'V-10', 'V-11')][string]$Parte = 'todo', [string]$Omitir = '')
+param([Parameter(Mandatory)][string]$Datos, [Parameter(Mandatory)][string]$Salida, [switch]$EnLaVM, [ValidateSet('todo', 'V-6', 'V-7', 'V-8', 'V-8R', 'V-9', 'V-10', 'V-11')][string]$Parte = 'todo', [string]$Omitir = '')
 $ErrorActionPreference = 'Stop'
 $cs = Get-CimInstance Win32_ComputerSystem
 if (-not $EnLaVM -or "$($cs.Manufacturer) $($cs.Model)" -notmatch 'Virtual|VMware|QEMU|VirtualBox|Xen') { [Console]::Error.WriteLine("Solo en una máquina virtual, con -EnLaVM. Esta es: $($cs.Manufacturer) $($cs.Model)"); exit 2 }
@@ -13,7 +13,7 @@ $Datos = (Resolve-Path $Datos).Path; $Salida = [IO.Path]::GetFullPath($Salida); 
 $r = [ordered]@{ equipo = ''; red = [bool](Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object { $_.Status -ceq 'Up' }) }
 $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; $r.equipo = "$($cv.EditionID) $($cv.CurrentBuild).$($cv.UBR) $($cv.DisplayVersion)"
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$registro = Join-Path ([IO.Path]::GetDirectoryName($Salida)) 'registro.txt'; [IO.File]::WriteAllText($registro, '')
+$registro = Join-Path ([IO.Path]::GetDirectoryName($Salida)) 'registro.txt'; if ($env:OPTLAB_FASE -ne '2') { [IO.File]::WriteAllText($registro, '') }
 function Write-Avance([string]$Texto) { [IO.File]::AppendAllText($registro, "$Texto`n"); $Texto }
 $omitidas = @($Omitir -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 function Invoke-Medida([string]$Nombre, [scriptblock]$Hacer) {
@@ -39,6 +39,8 @@ Invoke-Medida 'V-6' {
         $n = $a.objetivo.nombre; $p = Get-Imagen $n
         # M-02: cómo viene InstallLocation y si el manifiesto armado como el motor existe
         $x = [ordered]@{ app = $n; clase = $clase[$n]; mia = [bool](Get-Mia $n); imagen = [bool]$p; install_location = $(if ($p) { [string]$p.InstallLocation }); manifiesto_existe = $(if ($p) { Test-Path -LiteralPath (Get-Manifiesto $p) }); vuelve = $null; error = '' }
+        # Una cuenta que nunca entró al escritorio no la tiene: primero se registra desde la imagen
+        if (-not $x.mia -and $x.imagen) { try { Register-Imagen $n; $x.registrada_antes = [bool](Get-Mia $n); $x.mia = $x.registrada_antes } catch { $x.error = "registrar antes: $($_.Exception.Message)" } }
         if ($x.mia -and $x.imagen) {
             try { Get-Mia $n | Remove-AppxPackage -User $sid; $x.quitada = -not (Get-Mia $n); Register-Imagen $n; $m = Get-Mia $n; $x.vuelve = [bool]$m; if ($m) { $x.estado = [string]$m.Status } }
             catch { $x.error = $_.Exception.Message }
@@ -71,6 +73,33 @@ Invoke-Medida 'V-8' {
         }
         [pscustomobject]$x
     }
+}
+# V-8R (solo con -Parte V-8R y -Reinicios 1 en el laboratorio): las que el catálogo deshabilita, apagadas, un reinicio, y
+# encendidas sin red. Dice si volver a encenderlas necesita el reinicio en el medio (Enable da 0x80070032 con el pendiente)
+if ($Parte -ceq 'V-8R') {
+    $estado = Join-Path ([IO.Path]::GetDirectoryName($Salida)) 'v8r-fase1.json'
+    if ($env:OPTLAB_FASE -ne '2') {
+        $atomos = (Get-Content "$Datos\catalogo\atomos\caracteristica_opcional.json" -Raw -Encoding UTF8 | ConvertFrom-Json).atomos
+        $f1 = @(foreach ($n in @($atomos | Where-Object { $_.accion -ceq 'deshabilitar' } | ForEach-Object { $_.objetivo.nombre } | Sort-Object -Unique)) {
+            $f = Get-WindowsOptionalFeature -Online -FeatureName $n -ErrorAction SilentlyContinue
+            if (-not $f -or [string]$f.State -cne 'Enabled') { continue }
+            $x = [ordered]@{ caracteristica = $n }
+            try { $o = Disable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart; $x.pide_reinicio = [bool]$o.RestartNeeded; $x.tras_apagar = [string](Get-WindowsOptionalFeature -Online -FeatureName $n).State } catch { $x.error_apagar = $_.Exception.Message }
+            try { [void](Enable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart -LimitAccess); $x.encender_sin_reiniciar = 'bien' } catch { $x.encender_sin_reiniciar = "0x$('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" }
+            # Para la segunda fase queda apagada otra vez si se llegó a encender
+            if ($x.encender_sin_reiniciar -ceq 'bien') { try { [void](Disable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart) } catch { } }
+            [void](Write-Avance ($x | ConvertTo-Json -Compress)); [pscustomobject]$x
+        })
+        [IO.File]::WriteAllText($estado, (ConvertTo-Json -InputObject @($f1) -Depth 3)); exit 3010
+    }
+    $f1 = @(Get-Content $estado -Raw -Encoding UTF8 | ConvertFrom-Json)
+    $r['V-8R'] = @(foreach ($x in $f1) {
+        $n = $x.caracteristica; $y = [ordered]@{ caracteristica = $n; fase1 = $x; tras_reiniciar = [string](Get-WindowsOptionalFeature -Online -FeatureName $n).State }
+        try { $o = Enable-WindowsOptionalFeature -Online -FeatureName $n -NoRestart -LimitAccess; $y.encender = 'bien'; $y.pide_reinicio = [bool]$o.RestartNeeded; $y.despues = [string](Get-WindowsOptionalFeature -Online -FeatureName $n).State }
+        catch { $y.encender = "0x$('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" }
+        [void](Write-Avance ($y | ConvertTo-Json -Compress -Depth 3)); [pscustomobject]$y
+    })
+    [IO.File]::WriteAllText($Salida, (ConvertTo-Json -InputObject $r -Depth 5)); exit 0
 }
 # V-9: quitar App.StepsRecorder y volver a agregarla. Sin red tiene que fallar; con -ConRed, ver si vuelve
 Invoke-Medida 'V-9' {

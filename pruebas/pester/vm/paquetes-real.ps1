@@ -50,6 +50,21 @@ if (-not $cat) {
     $mal = @($man.archivos | Where-Object { $f = "$Catalogo\$($_.ruta -replace '/', '\')"; -not (Test-Path -LiteralPath $f) -or [OptimizerRebuild.Texto]::Sha256([IO.File]::ReadAllBytes($f)) -cne $_.sha256 } | ForEach-Object { $_.ruta })
     throw "el catálogo no se puede usar: esquema $($man.version_esquema), $($man.archivos.Count) archivos, no coinciden: $($mal -join ', ')"
 }
+# Una cuenta que nunca entró al escritorio no tiene las aplicaciones de la imagen: se registran las que el catálogo ofrece,
+# como lo hace el motor al revertir (M-02 de T-017-parte-2). Cuántas vuelven ya dice si registrar desde la imagen anda
+$e0 = New-Object OptimizerRebuild.EquipoWindows; $reg = @(); $noReg = @()
+foreach ($a in @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desinstalar' -and $_.reversion.reversibilidad -ceq 'reversible' })) {
+    $x = $e0.App($a.objetivo.nombre, $sid)
+    if ($x.Estado -eq 1 -and $x.Aprovisionado -and -not $x.Instalado) {
+        $c = $e0.RegistrarApp($a.objetivo.nombre, $sid); $y = $e0.App($a.objetivo.nombre, $sid)
+        if ($c -eq 0 -and $y.Instalado) { $reg += $a.objetivo.nombre } else { $noReg += "$($a.objetivo.nombre)=$c" }
+    }
+}
+$r.registradas = $reg; $r.no_registradas = $noReg
+Add-Caso "registra desde la imagen las que faltan en la cuenta: $($reg.Count) de $($reg.Count + $noReg.Count)" (-not $noReg.Count) ($noReg -join ', ')
+# Lo que lee el equipo para desaprovisionar (la imagen) y para la cuenta, con su código si falla
+$e0.Olvidar(); $r.lecturas = @(foreach ($q in @($null, $sid)) { $x = $e0.App('Microsoft.GetHelp', $q); "sid=$q estado=$($x.Estado) codigo=$($x.Codigo) instalado=$($x.Instalado) aprovisionado=$($x.Aprovisionado)" })
+$r.lecturas | ForEach-Object { Write-Avance "lectura: $_" }
 $s = New-Sistema $cat $sid; $app = New-App $cat $s (Open-Sesion $s) @{}
 $todos = @($cat.Atomos | Where-Object { $nuevos -ccontains $_.tipo })
 Write-Avance "átomos de la 0.3 en el catálogo: $($todos.Count)"
