@@ -54,7 +54,6 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 | D | Detalle: el cambio exacto y sus fuentes |
 | A | Ver la lista de cambios y aplicar |
 | R | Revertir |
-| V | Mostrar las opciones avanzadas, que no se pueden deshacer |
 | O | Ver las opciones que no están disponibles en tu equipo |
 | Esc | Volver o salir |
 
@@ -82,9 +81,9 @@ En la lista, al lado de cada Sí o No, una marca dice cómo está tu equipo: ✓
 
 Hay tres casos, y la lista los separa:
 
-- **Aplicaciones de Microsoft que vuelven sin internet.** Se quitan de tu cuenta. Al revertir vuelven desde la copia que guarda Windows.
-- **Aplicaciones que vuelven solo desde la Tienda.** Windows no guarda copia, así que el programa no las puede devolver. Están entre las opciones avanzadas (tecla V). Copilot suele ser una de ellas.
-- **Quitarlas para las cuentas nuevas.** Windows deja de instalarlas en las cuentas que se creen después. Borra la copia guardada, así que tampoco se puede deshacer y también está entre las avanzadas.
+- **Aplicaciones de Microsoft que vuelven sin internet.** Se quitan de tu cuenta. Al revertir vuelven desde la copia que guarda Windows, pero **vacías**: lo que tenían guardado en el equipo se borra. Por ejemplo, las notas de Notas rápidas que no estén sincronizadas.
+- **Aplicaciones que vuelven solo desde la Tienda.** Windows no guarda copia, así que el programa no las puede devolver. Copilot suele ser una de ellas.
+- **Quitarlas para las cuentas nuevas.** Windows deja de instalarlas en las cuentas que se creen después. Borra la copia guardada, así que tampoco se puede deshacer.
 
 Desactivar SMB Direct o Carpetas de trabajo se puede revertir, pero recién después de reiniciar: el programa te lo avisa.
 
@@ -97,7 +96,7 @@ Desactivar SMB Direct o Carpetas de trabajo se puede revertir, pero recién desp
 - **Primero respalda, después cambia.** Guarda el valor anterior de todo el plan antes de tocar nada. Si el respaldo falla, no cambia nada.
 - **Revertir deja el valor que había.** Si no existía, lo borra. Si otro programa lo cambió después, te pregunta antes de pisarlo.
 - **Se recupera de un corte.** Si se apaga la PC a mitad de camino, al volver a abrirlo te avisa y se puede revertir.
-- **Lo que no se puede deshacer está oculto** hasta que actives las opciones avanzadas. Son las aplicaciones que no guardan copia, quitarlas para las cuentas nuevas y lo que borra datos, como desactivar Recall.
+- **Lo que no se puede deshacer o borra datos está muy resaltado,** en la lista, en el detalle y antes de confirmar. Poner un grupo entero en Sí no incluye esas opciones: se eligen una por una.
 - **No hay opciones para apagar Defender ni el firewall.** Algunas opciones quitan funciones útiles, como Encontrar mi dispositivo o el ingreso con huella: el programa lo avisa.
 
 Los respaldos quedan en `C:\ProgramData\OptimizerRebuild\respaldos`. Si los borrás, el programa ya no puede deshacer esos cambios.
