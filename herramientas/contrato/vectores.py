@@ -92,7 +92,8 @@ def _sesion(c, atomos, doc, esq):
     c = {'registro': {}, 'usuario_destino': None, **c}
     reg, lista = Registro(c['registro'], c.get('fallas'), c.get('equipo')), [atomos[n] for n in c['aplica']]
     estado, entradas = ref.aplicar_plan(lista, reg, c['usuario_destino'], c.get('falla_respaldo'),
-                                        lambda: _por_fuera(c.get('cambios_entre_fases', []), reg), c.get('cancela'))
+                                        lambda: _por_fuera(c.get('cambios_entre_fases', []), reg), c.get('cancela'),
+                                        c.get('opciones', {}).get('mostrar_irreversibles', False))
     esperado = dict(c['espera'])
     obtenido = {'estado': estado, 'entradas': [{k: e[k] for k in ('resultado', 'error', 'estado_previo') if k in e} for e in entradas],
                 'registro_aplicado': reg.volcado()}

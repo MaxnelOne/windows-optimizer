@@ -128,7 +128,7 @@ def filas_nuevas(a):
                 ('solo-aprovisionada', app(n, False, True), 'no_aplicado'), ('no-existe', {}, 'no_aplicable')]
     if a['tipo'] == 'appx' and vuelve(a):
         return [('aplicado', app(n, False, True), 'aplicado'), ('sin-aplicar', app(n, True, True), 'no_aplicado'),
-                ('sin-aprovisionar-no-volveria', app(n, True, False), 'no_aplicable'), ('no-existe', {}, 'no_aplicable')]
+                ('sin-copia-local', app(n, True, False), 'sin_copia_local'), ('no-existe', {}, 'no_aplicable')]
     if a['tipo'] == 'appx':
         return [('quitada-y-aprovisionada', app(n, False, True), 'aplicado'), ('sin-aplicar', app(n, True, False), 'no_aplicado'),
                 ('aprovisionada', app(n, True, True), 'no_aplicado'), ('no-existe', {}, 'no_aplicable')]

@@ -1,6 +1,126 @@
 {
   "adr": "0021",
   "atomos": {
+    "app-con-copia": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-bd4aca0c73790aa5",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.ConCopia"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "app-con-copia"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    },
+    "app-sin-copia": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-a53ffca7e7372502",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.SinCopia"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "app-sin-copia"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    },
     "comando-1": {
       "accion": "ejecutar",
       "alcance": "sistema",
@@ -448,6 +568,146 @@
         ]
       },
       "hallazgo": "B-01 de T-017"
+    },
+    {
+      "aplica": [
+        "app-con-copia",
+        "app-sin-copia"
+      ],
+      "caso": "grupo-mezclado-con-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": true
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "aprovisionado": false,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": false
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "app instalada sin copia local (B2, V-6)",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "aplica": [
+        "app-con-copia",
+        "app-sin-copia"
+      ],
+      "caso": "grupo-mezclado-sin-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": true
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "FUENTE_NO_DISPONIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": false
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": true
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "app instalada sin copia local (B2, V-6)"
     }
   ],
   "formato": "vectores-contrato",

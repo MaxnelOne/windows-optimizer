@@ -573,7 +573,7 @@
       "caso": "sin-paquete-de-donde-volver",
       "detecciones": {
         "encender-caracteristica": "no_aplicable",
-        "quitar-app": "no_aplicable"
+        "quitar-app": "sin_copia_local"
       },
       "entorno": {
         "arquitectura": "x64",
@@ -606,9 +606,95 @@
       },
       "espera": {
         "encender-caracteristica": "NO_APLICABLE",
-        "quitar-app": "NO_APLICABLE"
+        "quitar-app": "IRREVERSIBLE"
       },
-      "hallazgo": "T-017",
+      "hallazgo": "app instalada sin copia local (B2, V-6)",
+      "opciones": {}
+    },
+    {
+      "caso": "sin-copia-local-con-el-interruptor",
+      "detecciones": {
+        "encender-caracteristica": "no_aplicable",
+        "quitar-app": "sin_copia_local"
+      },
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "appx": [
+            "desaprovisionar",
+            "desinstalar"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "caracteristica_opcional": [
+            "deshabilitar",
+            "habilitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "encender-caracteristica": "NO_APLICABLE",
+        "quitar-app": null
+      },
+      "hallazgo": "app instalada sin copia local (B2, V-6)",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "caso": "grupo-mezclado",
+      "detecciones": {
+        "apagar-caracteristica": "no_aplicado",
+        "quitar-app": "sin_copia_local"
+      },
+      "entorno": {
+        "arquitectura": "x64",
+        "build": 26100,
+        "familia": "Pro",
+        "motor_acciones": {
+          "appx": [
+            "desaprovisionar",
+            "desinstalar"
+          ],
+          "capacidad": [
+            "quitar"
+          ],
+          "caracteristica_opcional": [
+            "deshabilitar",
+            "habilitar"
+          ],
+          "comando": [
+            "ejecutar"
+          ],
+          "registro": [
+            "crear_clave",
+            "eliminar_valor",
+            "establecer_valor"
+          ]
+        },
+        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+        "ubr": 2605,
+        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+      },
+      "espera": {
+        "apagar-caracteristica": null,
+        "quitar-app": "IRREVERSIBLE"
+      },
+      "hallazgo": "app instalada sin copia local (B2, V-6)",
       "opciones": {}
     }
   ],
