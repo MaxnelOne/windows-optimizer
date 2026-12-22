@@ -148,7 +148,8 @@ def armar(normalizados, decisiones, lock, auditoria):
                            'build': d.get('build', {'evidencia': desconocida}),
                            'ediciones': d.get('ediciones', {'evidencia': desconocida, 'incluye': ['*']})},
             'reversion': {'estrategia': 'ninguna', 'motivo': 'datos_eliminados', 'reversibilidad': 'irreversible'} if d.get('irreversible') else
-                         {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'},
+                         {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible',
+                          **({'no_vuelve': d['no_vuelve']} if 'no_vuelve' in d else {})},
             'procedencia': procedencia(registros, d['microsoft'], lock, auditoria)})
         atomos.append(atomo)
         textos.update({f'atomo.{atomo["id"]}.{k}': v for k, v in d['textos'].items()})

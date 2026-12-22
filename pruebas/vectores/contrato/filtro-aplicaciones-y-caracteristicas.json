@@ -913,7 +913,7 @@
     {
       "caso": "directiva-sin-copilot-en-la-cuenta",
       "detecciones": {
-        "quitar-copilot": "no_aplicable"
+        "quitar-copilot": "aplicado"
       },
       "entorno": {
         "arquitectura": "x64",
@@ -945,14 +945,14 @@
         "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
       },
       "espera": {
-        "directiva-copilot": "DEPENDENCIA",
-        "quitar-copilot": "NO_APLICABLE"
+        "directiva-copilot": null,
+        "quitar-copilot": null
       },
-      "hallazgo": "Desactivar Copilot en la 0.3: sin Copilot en la cuenta la directiva no se ofrece",
+      "hallazgo": "ADR 0022: sin Copilot en la cuenta, quitarla ya está hecho y la directiva se ofrece",
       "opciones": {}
     }
   ],
   "formato": "vectores-contrato",
   "tema": "filtro",
-  "version_esquema": "1.3.0"
+  "version_esquema": "1.4.0"
 }

@@ -29,7 +29,7 @@ Siguen provisionales: `appx` con ámbito `todos_usuarios`, `caracteristica_opcio
 | Leer | `Get-AppxPackage -User <SID>` (o `PackageManager.FindPackagesForUser`) por `Name`, y `Get-AppxProvisionedPackage -Online` por `DisplayName`. Nunca con comodines |
 | Estado previo | `instalado` y `aprovisionado`. Con `desinstalar`, `instalado` es para el usuario destino; con `desaprovisionar`, para alguna cuenta (`Get-AppxPackage -AllUsers`) |
 | Aplicado si | `desinstalar`: no está instalado para el usuario destino. `desaprovisionar`: no está aprovisionado |
-| No está ni instalado ni aprovisionado | `no_aplicable`: se oculta |
+| No está ni instalado ni aprovisionado | `no_aplicable`: se oculta. Desde 1.4.0, `aplicado` (ADR 0022) |
 | `desinstalar` reversible, instalado y sin copia local (no aprovisionado; por ejemplo, bajado de la Tienda) | detección `sin_copia_local`: en este equipo es irreversible. El filtro lo trata como `IRREVERSIBLE`: se ve solo con el interruptor, y la interfaz avisa que vuelve solo desde la Tienda, con internet (`ui.aviso.sin_copia_local`). La sesión recibe el interruptor: con él, la entrada se guarda con `estrategia` `ninguna` y se quita; sin él (si la copia desapareció entre la detección y el respaldo), `omitido` con `FUENTE_NO_DISPONIBLE`. Con copia local sigue reversible. La reversibilidad del catálogo es la que vale con copia; el equipo solo puede volverla irreversible, nunca al revés. Para el aviso de RF-10, `sin_copia_local` cuenta como `no_aplicado` |
 | `desinstalar` irreversible de un paquete sin aprovisionar | después de quitarlo ya no aparece: para la confirmación eso cuenta como quitado, no como `PROTEGIDO`. Un paquete que no está ni instalado ni aprovisionado es `OBJETIVO_INEXISTENTE` |
 | Escribir | `desinstalar`: `Remove-AppxPackage` del paquete del usuario destino. `desaprovisionar`: `Remove-AppxProvisionedPackage -Online`. Lo instalado en las cuentas no se toca |
@@ -100,20 +100,12 @@ Vectores: `deteccion-aplicaciones-y-caracteristicas.json` (16 casos), `ida-y-vue
 - Ejecutar comandos con `cmd`: una sola forma de ejecutar alcanza; queda provisional.
 
 ## Pendiente para la 0.4
-- B-02 y B-03 de R (`REINICIO_PENDIENTE` al aplicar un `habilitar`, entradas viejas del mismo objetivo y el `0x80070032` que no
-  viene de un reinicio): ver la fila Revertir de las características.
-- Propuesta: para `appx`, «ni instalada ni aprovisionada» es `aplicado` (regla H-05 del ADR 0004 para lo que elimina), con
-  `ya_estaba_aplicado` en la sesión. Hoy es `no_aplicable`, y por eso en la 0.3 la directiva de «Desactivar Copilot», que
-  depende de «Quitar Copilot», no se ofrece si Copilot no está en la cuenta.
-- Falta en el contrato el caso «el ajuste se revierte, su efecto no»: la directiva `RemoveMicrosoftCopilotApp` vuelve al revertir,
-  pero lo que quitó en otras cuentas no. En la 0.3 se acepta porque el texto lo dice. `irreversible` no sirve: obliga a la
-  estrategia `ninguna` y la directiva quedaría puesta para siempre.
-- Falta un campo que diga «borra datos de la persona». En la 0.3 (P-46) los seis que pierden contenido propio llevan `riesgo` alto, y la interfaz los
-  distingue de los de riesgo alto por Windows Update porque son de tipo `appx` o `caracteristica_opcional`. Además, la
-  descripción de `alto` en el esquema habla de romper actualizaciones, seguridad, arranque o la Tienda, no de borrar datos.
+Resuelto en el ADR 0022 (contrato 1.4.0): `reversion.no_vuelve`, la aplicación ausente como `aplicado`, B-02 de R y el plan
+que quita una aplicación de la cuenta y de la imagen. B-03 quedó afuera.
 
 ## Consecuencias
 - Un motor anterior a 1.3.0 oculta estos átomos con `MOTOR`.
 - La detección suma un valor, `sin_copia_local`, que solo da `appx / desinstalar` (tipo provisional): los tipos congelados no cambian. Las sesiones reciben `mostrar_irreversibles`.
 - Una actualización de Windows puede volver a aprovisionar o a instalar una aplicación. RF-10 lo detecta y avisa.
-- Las opciones irreversibles (aplicaciones de la Tienda, desaprovisionar, capacidades) solo se ven con el interruptor.
+- Las opciones irreversibles (aplicaciones de la Tienda, desaprovisionar, capacidades) solo se veían con el interruptor. Desde P-46
+  se ven siempre, con un aviso resaltado: la interfaz corre el filtro con el interruptor activado.

@@ -17,7 +17,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | Microsoft documenta el cambio exacto (RF-14) | 174 (62 %) |
 | Microsoft documenta la función, no este cambio exacto | 14 (5 %) |
 | Sin documentación de Microsoft | 90 (32 %) |
-| SHA-256 de `catalogo/atomos/registro.json` | `92ebb28c9a0e5b5bb65891bd382b98fa442811b84a2b9a8f1a8f14edf636044f` |
+| SHA-256 de `catalogo/atomos/registro.json` | `c38f3d0c2319761ec4ac8de2380a2b77c8d5817a81cf7cefc1e48ec0e7ee813c` |
 
 ## Por fuente (regla R14)
 
@@ -211,7 +211,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-45619c2b5f59eb14` | Bloquear la instalación de aplicaciones a distancia | `HKLM\Software\Policies\Microsoft\PushToInstall` → `DisablePushToInstall` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-2a69c174a747bd9f` | Bloquear la descarga de modelos de voz nuevos | `HKLM\Software\Policies\Microsoft\Speech` → `AllowSpeechModelUpdate` | REG_DWORD `0` | 2 | cambio | medio |
 | `reg-88bf6bb65a71203b` | Desactivar el programa de mejora de la experiencia | `HKLM\Software\Policies\Microsoft\SQMClient\Windows` → `CEIPEnable` | REG_DWORD `0` | 4 | cambio | bajo |
-| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | bajo |
+| `reg-514fadd0fa12d380` | Usar la descarga directa de Microsoft para Defender | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `FallbackOrder` | REG_SZ `MMPC` | 0 | cambio | medio |
 | `reg-3b90dca58b3c5d6f` | Buscar definiciones de virus al arrancar | `HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates` → `UpdateOnStartUp` | REG_DWORD `1` | 1 | cambio | bajo |
 | `reg-8554cc3cfc1ad42d` | Bloquear los sitios peligrosos en todos los programas | `HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection` → `EnableNetworkProtection` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-589b0cfacb19dae7` | Desactivar la búsqueda de equipos por LLMNR | `HKLM\Software\Policies\Microsoft\Windows NT\DNSClient` → `EnableMulticast` | REG_DWORD `0` | 1 | cambio | medio |
@@ -297,7 +297,7 @@ ve frases iguales en el mismo idioma: no detecta traducciones. `bleachbit` no fi
 | `reg-43820ae7fe04bca8` | Bloquear las búsquedas de otros equipos en este | `HKLM\Software\Policies\Microsoft\Windows\Windows Search` → `PreventRemoteQueries` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-e94692350529ed48` | Desactivar Recall | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableAIDataAnalysis` | REG_DWORD `1` | 6 | cambio | alto |
 | `reg-4ef170d5a87eb506` | Desactivar Click to Do | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `DisableClickToDo` | REG_DWORD `1` | 3 | cambio | bajo |
-| `reg-cab370b7ecf69f9b` | Quitar Copilot con la directiva de Microsoft | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `RemoveMicrosoftCopilotApp` | REG_DWORD `1` | 1 | cambio | bajo |
+| `reg-cab370b7ecf69f9b` | Quitar Copilot con la directiva de Microsoft | `HKLM\Software\Policies\Microsoft\Windows\WindowsAI` → `RemoveMicrosoftCopilotApp` | REG_DWORD `1` | 1 | cambio | medio |
 | `reg-37280bc4fa321d1c` | Bloquear todas las funciones de Windows Update | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DisableWindowsUpdateAccess` | REG_DWORD `1` | 0 | cambio | alto |
 | `reg-288f6da39217a633` | Bloquear los servidores de Windows Update en internet | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `DoNotConnectToWindowsUpdateInternetLocations` | REG_DWORD `1` | 0 | cambio | alto |
 | `reg-a741663b4ba77bc6` | Bloquear los controladores en las actualizaciones | `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate` → `ExcludeWUDriversInQualityUpdate` | REG_DWORD `1` | 4 | cambio | alto |

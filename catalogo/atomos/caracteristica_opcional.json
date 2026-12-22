@@ -566,7 +566,7 @@
           "es_directiva": false
         },
         "requiere": "reiniciar",
-        "riesgo": "alto"
+        "riesgo": "medio"
       },
       "id": "opt-a564e30697ca920f",
       "objetivo": {
@@ -658,6 +658,7 @@
       "reversion": {
         "estrategia": "restaurar_estado_previo",
         "motivo": "estado_previo_capturable",
+        "no_vuelve": "datos",
         "reversibilidad": "reversible"
       },
       "tipo": "caracteristica_opcional"
@@ -665,5 +666,5 @@
   ],
   "formato": "lote-atomos",
   "tipo": "caracteristica_opcional",
-  "version_esquema": "1.3.0"
+  "version_esquema": "1.4.0"
 }

@@ -142,6 +142,8 @@ puede cambiar sin subir la versión MAYOR.
 | R-REV-ESTRATEGIA | esquema `atomo` | congelado | El motivo coincide con la estrategia, y codigo está si y solo si la estrategia es codigo. |
 | R-REV-ESTRUCTURA | esquema `atomo` | congelado | Estructura de la reversión. |
 | R-REV-MOTIVO | esquema `atomo` | congelado | Cada reversibilidad tiene su conjunto de motivos y de estrategias. |
+| R-REV-NO-VUELVE | esquema `atomo` | congelado | no_vuelve solo tiene sentido si el cambio se revierte. |
+| R-REV-NO-VUELVE-RIESGO | semántica | congelado | Un átomo con reversion.no_vuelve tiene riesgo medio o alto, así lleva el texto atomo.<id>.riesgo que dice qué se pierde (ADR 0022). |
 | R-REV-TIPO | esquema `atomo` | congelado | Los tipos que no son comando no llevan código de reversión. |
 | R-RSP-ANCESTRO | semántica | congelado | ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. Cada una de claves_restantes es la ruta o una parte inicial suya, más larga que ancestro_existente; si la clave existía, no hay claves_restantes. |
 | R-RSP-CAPTURA | esquema `respaldo` | congelado | Si no se pudo capturar, no se aplica: omitido nunca lleva estado_previo; todo otro resultado lo lleva, junto con objetivo_resuelto. |

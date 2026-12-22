@@ -108,6 +108,9 @@ def _sesion(c, atomos, doc, esq):
         cerradas = ref.cerrar_interrumpida([(e['resultado'], d) for e, d in zip(entradas, detectados)])
         entradas = [{**e, 'resultado': r} for e, r in zip(entradas, cerradas)]
         obtenido['al_reabrir'] = cerradas
+    if 'irreversibles' in esperado:  # las que quedan sin reversión en el respaldo y en la confirmación (ADR 0022)
+        nombres = {idatomo.derivar_id(a): n for n, a in atomos.items()}
+        obtenido['irreversibles'] = sorted(nombres[e['id_atomo']] for e in entradas if e.get('estrategia') == 'ninguna' and e['resultado'] != 'omitido')
     obtenido['intentos'] = ref.revertir_varias(entradas, list(range(len(entradas)))[::-1], reg)
     obtenido['registro_final'] = reg.volcado()
     if 'equipo' in c:

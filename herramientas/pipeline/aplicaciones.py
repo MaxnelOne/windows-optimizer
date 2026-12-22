@@ -372,7 +372,8 @@ def armar(lecturas, decisiones, lock, auditoria):
                   'relaciones': {'conflictos': [], 'depende_de': []},
                   'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']}, 'build': {'evidencia': desconocida},
                                  'ediciones': {'evidencia': desconocida, 'incluye': ['*']}},
-                  'reversion': reversion(d, clases), 'procedencia': procedencia})
+                  'reversion': {**reversion(d, clases), **({'no_vuelve': d['no_vuelve']} if 'no_vuelve' in d else {})},
+                  'procedencia': procedencia})
         lotes[d['tipo']].append(a)
         textos.update({f'atomo.{a["id"]}.{k}': v for k, v in d['textos'].items()})
         if not microsoft:
