@@ -1,6 +1,6 @@
 # Medicion: con Windows Update apagado y Defender apuntado a MMPC (atomos de main 0722b54), Defender baja
 # definiciones por su cuenta, sin que nadie se lo pida? Nunca se llama Update-MpSignature ni MpCmdRun.
-# Correr con: -Cuenta sistema -ConRed -Reinicios 1 -TiempoLimite <mas que el plazo>. Solo ASCII.
+# Correr con: -Cuenta sistema -ConRed -Reinicios 3 -TiempoLimite 172800 (los reinicios de mas cubren una suspension de la PC). Solo ASCII.
 # Fase 1: estado inicial, aplica los atomos y pide reinicio (3010): los atomos piden reiniciar.
 # Fase 2: define el plazo con lo que configura Windows (Get-MpPreference) y cada -Cada minutos mira la version de
 # las definiciones, los eventos de Defender y si hay salida a internet. Termina cuando cambian o vence el plazo.
@@ -54,42 +54,58 @@ if ($fase -le 1) {
     exit 3010
 }
 
-$r = Get-Content "$local\defender-r.json" -Raw | ConvertFrom-Json
-$r | Add-Member arranque_fase2 (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s')
-$arranque = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
-$pref = Get-Preferencias
-$r | Add-Member preferencias_despues $pref
-$r | Add-Member politica_signature_updates ((Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates' -ErrorAction SilentlyContinue | Select-Object FallbackOrder, UpdateOnStartUp | Out-String).Trim())
-
-# Plazo por lo que configura Windows: si hay intervalo (1..24 h), dos intervalos; si no (0), el de puesta al dia
-# (SignatureUpdateCatchupInterval, en dias) mas una hora: las firmas del punto limpio ya tienen mas de un dia.
-$int = [int]$pref.SignatureUpdateInterval
-if ($int -ge 1 -and $int -le 24) { $plazoMin = 2 * $int * 60; $regla = "2 x SignatureUpdateInterval ($int h)" }
-else { $d = [int]$pref.SignatureUpdateCatchupInterval; if ($d -lt 1) { $d = 1 }; $plazoMin = $d * 24 * 60 + 60; $regla = "SignatureUpdateInterval=${int}: SignatureUpdateCatchupInterval ($d d) + 1 h" }
-if ($plazoMin -gt $TopeHoras * 60) { $plazoMin = $TopeHoras * 60; $regla += " (tope $TopeHoras h)" }
-$r | Add-Member plazo_minutos $plazoMin; $r | Add-Member plazo_regla $regla
-$r | Add-Member contado_desde $arranque.ToString('s')
-
+# Fase 2 en adelante. Si el laboratorio cree que hubo un reinicio (por ejemplo tras una suspension de la PC), vuelve
+# a entrar aca y sigue con lo guardado. El plazo se cuenta en minutos encendidos: la suma de lo que avanzo
+# GetTickCount64 entre muestras del mismo arranque, no la hora de reloj.
+Add-Type -Namespace OptLab -Name Tick -MemberDefinition '[DllImport("kernel32.dll")] public static extern ulong GetTickCount64();'
+function Get-Muestra { [ordered]@{ hora = (Get-Date).ToString('s'); hora_utc = (Get-Date).ToUniversalTime().ToString('s'); tick_ms = [int64][OptLab.Tick]::GetTickCount64(); arranque = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s') } }
+$estado = "$local\defender-r.json"
+$r = Get-Content $estado -Raw | ConvertFrom-Json
+if (-not $r.PSObject.Properties['plazo_minutos']) {
+    $r | Add-Member arranque_fase2 (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s')
+    $pref = Get-Preferencias
+    $r | Add-Member preferencias_despues $pref
+    $r | Add-Member politica_signature_updates ((Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Signature Updates' -ErrorAction SilentlyContinue | Select-Object FallbackOrder, UpdateOnStartUp | Out-String).Trim())
+    # Plazo por lo que configura Windows: si hay intervalo (1..24 h), dos intervalos; si no (0), el de puesta al dia
+    # (SignatureUpdateCatchupInterval, en dias) mas una hora: las firmas del punto limpio ya tienen mas de un dia.
+    $int = [int]$pref.SignatureUpdateInterval
+    if ($int -ge 1 -and $int -le 24) { $plazoMin = 2 * $int * 60; $regla = "2 x SignatureUpdateInterval ($int h)" }
+    else { $d = [int]$pref.SignatureUpdateCatchupInterval; if ($d -lt 1) { $d = 1 }; $plazoMin = $d * 24 * 60 + 60; $regla = "SignatureUpdateInterval=${int}: SignatureUpdateCatchupInterval ($d d) + 1 h" }
+    if ($plazoMin -gt $TopeHoras * 60) { $plazoMin = $TopeHoras * 60; $regla += " (tope $TopeHoras h)" }
+    $r | Add-Member plazo_minutos $plazoMin; $r | Add-Member plazo_regla $regla
+    $r | Add-Member minutos_encendidos 0.0
+    $r | Add-Member rondas @()
+    $r | Add-Member entradas_fase2 @()
+}
+$r.entradas_fase2 = @($r.entradas_fase2) + @([ordered]@{ fase = $fase; muestra = (Get-Muestra) })
+$plazoMin = [int]$r.plazo_minutos
+$desde = [datetime]$r.arranque_fase2
 $inicial = "$($r.firmas_inicio.version)"
 $rondas = New-Object System.Collections.ArrayList
-$r | Add-Member rondas $rondas
+foreach ($x in @($r.rondas)) { [void]$rondas.Add($x) }
+$previa = if ($rondas.Count) { $rondas[$rondas.Count - 1].muestra } else { $null }
 $cambio = $null
 while ($true) {
-    $min = [int]((Get-Date) - $arranque).TotalMinutes
+    $m = Get-Muestra
+    if ($previa -and $previa.arranque -eq $m.arranque -and $m.tick_ms -gt $previa.tick_ms) { $r.minutos_encendidos = [double]$r.minutos_encendidos + ($m.tick_ms - $previa.tick_ms) / 60000.0 }
     $f = Get-Firmas
-    $ev = Get-Eventos $arranque
-    [void]$rondas.Add([ordered]@{ minuto = $min; firmas = $f.version; actualizadas = $f.actualizadas; salida = (Test-Salida); eventos = $ev.Count })
-    if ($f.version -ne $inicial -and -not $cambio) { $cambio = [ordered]@{ minuto = $min; firmas = $f } }
+    $ev = Get-Eventos $desde
+    $enc = [Math]::Round([double]$r.minutos_encendidos, 1)
+    [void]$rondas.Add([ordered]@{ encendidos = $enc; muestra = $m; firmas = $f.version; actualizadas = $f.actualizadas; salida = (Test-Salida); eventos = $ev.Count })
+    if ($f.version -ne $inicial -and -not $cambio) { $cambio = [ordered]@{ encendidos = $enc; hora = $m.hora; firmas = $f } }
+    $r.rondas = $rondas.ToArray()
     $r.PSObject.Properties.Remove('eventos_fase2'); $r | Add-Member eventos_fase2 $ev
+    [IO.File]::WriteAllText($estado, ($r | ConvertTo-Json -Depth 8))
     Save-Resultado $r
-    if ($cambio -or $min -ge $plazoMin) { break }
+    if ($cambio -or $enc -ge $plazoMin) { break }
+    $previa = $m
     Start-Sleep ($Cada * 60)
 }
-$r | Add-Member bajo_solo ([bool]$cambio)
-$r | Add-Member cambio $cambio
-$r | Add-Member firmas_fin (Get-Firmas)
-$r | Add-Member fin (Get-Date).ToString('s')
-$r | Add-Member servicios ((@('wuauserv', 'UsoSvc', 'WaaSMedicSvc', 'WinDefend') | ForEach-Object { $s = Get-CimInstance Win32_Service -Filter "Name='$_'"; "$_ $($s.State) $($s.StartMode)" }) -join '; ')
+$r | Add-Member bajo_solo ([bool]$cambio) -Force
+$r | Add-Member cambio $cambio -Force
+$r | Add-Member firmas_fin (Get-Firmas) -Force
+$r | Add-Member fin (Get-Date).ToString('s') -Force
+$r | Add-Member servicios ((@('wuauserv', 'UsoSvc', 'WaaSMedicSvc', 'WinDefend') | ForEach-Object { $s = Get-CimInstance Win32_Service -Filter "Name='$_'"; "$_ $($s.State) $($s.StartMode)" }) -join '; ') -Force
 Save-Resultado $r
-"bajo_solo=$([bool]$cambio) plazo=$plazoMin min ($regla) firmas $inicial -> $($r.firmas_fin.version)"
+"bajo_solo=$([bool]$cambio) encendidos=$([Math]::Round([double]$r.minutos_encendidos,1)) de $plazoMin min ($($r.plazo_regla)) firmas $inicial -> $($r.firmas_fin.version)"
 exit 0
