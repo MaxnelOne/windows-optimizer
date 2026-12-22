@@ -34,8 +34,8 @@ function Update-Estado($App) {
 function Get-AtomosVisibles($App, $Caracteristica) { foreach ($x in $Caracteristica.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $App.Catalogo.PorId[$x] } } }
 # aplicado, no_aplicado, parcial o desconocido
 function Get-EstadoCaracteristica($App, $Caracteristica) {
-    $d = @(Get-AtomosVisibles $App $Caracteristica | ForEach-Object { $App.Detecciones[$_.id] } | Select-Object -Unique)
-    if ($d -ccontains 'desconocido') { 'desconocido' } elseif ($d.Count -eq 1) { $d[0] } else { 'parcial' }
+    $d = @{}; foreach ($x in $Caracteristica.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $d[[string]$App.Detecciones[$x]] = 1 } }
+    if ($d.ContainsKey('desconocido')) { 'desconocido' } elseif ($d.Count -eq 1) { @($d.Keys)[0] } else { 'parcial' }
 }
 function Get-PlanDe($App, $Ids) { Get-Plan $Ids $App.Catalogo.Temas $App.Catalogo.Caracteristicas $App.Catalogo.PorId $App.Motivos }
 
@@ -138,10 +138,10 @@ function New-FilaNodo($App, $Nodo) {
     $t = $App.Catalogo.Textos; $id = "$($Nodo.clase):$($Nodo.id)"; $partes = @(foreach ($x in $Nodo.partes) { New-FilaOpcion $App $x $id })
     $max = 0; foreach ($p in $partes) { if ($p.gravedad -gt $max) { $max = $p.gravedad } }
     $alerta = $script:Alertas[$max]; $texto = ''; if ($alerta) { $texto = Get-TextoAlerta $App $alerta }
-    $peligro = [bool]@($partes | Where-Object { $_.peligro }).Count
     # Aplicado entero si todas sus partes lo están; en parte si alguna lo está, aunque sea en parte
-    $hechas = @($partes | Where-Object { $_.actual -ceq 'aplicada' }).Count; $actual = ''
-    if ($partes.Count -and $hechas -eq $partes.Count) { $actual = 'aplicada' } elseif (@($partes | Where-Object { $_.actual }).Count) { $actual = 'parte' }
+    $hechas = 0; $alguna = $false; $peligro = $false
+    foreach ($p in $partes) { if ($p.actual -ceq 'aplicada') { $hechas++ }; if ($p.actual) { $alguna = $true }; if ($p.peligro) { $peligro = $true } }
+    $actual = ''; if ($partes.Count -and $hechas -eq $partes.Count) { $actual = 'aplicada' } elseif ($alguna) { $actual = 'parte' }
     @{ actual = $actual; id = $id; nodo = $Nodo; partes = $partes; titulo = (Get-Texto $t "$(Get-ClaveNodo $Nodo).titulo"); alerta = $texto; color = $script:ColorAlerta[$alerta]; estado = (Get-Cuenta $App $Nodo $Nodo.partes.Count); peligro = $peligro }
 }
 # El panel de una fila. Los avisos van primero: si no alcanza el lugar, lo que se corta es lo demás
@@ -179,17 +179,17 @@ function Get-DetalleOpcion($App, $Fila) {
     Get-ResumenOpcion $App @(foreach ($x in $App.PorCaracteristica[$Fila.opcion].atomos) { $App.Catalogo.PorId[$x] })
 }
 function New-VistaPrincipal($App) {
-    $t = $App.Catalogo.Textos; $s = $App.Sistema; $e = $s.Entorno; $filas = @()
+    $t = $App.Catalogo.Textos; $s = $App.Sistema; $e = $s.Entorno; $filas = New-Object Collections.Generic.List[object]
     foreach ($x in $App.Arbol.Temas) {
         $k = "tema.$($x.id).descripcion"; $titulo = Get-Texto $t "tema.$($x.id).titulo"
         if (Test-Texto $t $k) { $titulo = Get-Texto $t 'ui.formato.tema' @{ titulo = $titulo; descripcion = (Get-Texto $t $k) } }
-        $filas += @{ titulo = $titulo }; foreach ($n in $x.nodos) { $filas += New-FilaNodo $App $n }
+        $filas.Add(@{ titulo = $titulo }); foreach ($n in $x.nodos) { $filas.Add((New-FilaNodo $App $n)) }
     }
     $equipo = @{ edicion = $e.edition_id; build = $e.build; ubr = $e.ubr; arquitectura = $e.arquitectura; usuario = $s.UsuarioDestino.nombre }
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
     if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
-    $v = @{ Actual = $true; Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
+    $v = @{ Actual = $true; Cabecera = $cabecera; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) if ($Fila.nodo) { Switch-Eleccion $App $Eleccion $Fila.nodo.clase $Fila.nodo.id } else { Switch-Eleccion $App $Eleccion 'opcion' $Fila.opcion } }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
         Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.no'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') }), (New-Pie 'ui.pie.leyenda' (Get-MarcasActual $App))

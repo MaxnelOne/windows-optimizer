@@ -117,7 +117,31 @@ function Get-MalEnRespaldo($Doc) {
         if ($Doc.estado -ceq 'en_curso' -and $e.reversiones) { 'en_curso con reversiones' }
     }
 }
-function Get-MalEnGuardados($Sistema) { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) } }
+# Cada versión guardada del respaldo se revisa entera: esquema, reglas del documento y reglas de cada entrada. Las de
+# cada entrada (Tipos.*.Errores) dependen solo de la entrada y del SID, y entre una versión y la siguiente casi todas las
+# entradas quedan iguales: se recuerdan por SID y entrada (JSON compacto) y solo se calculan las que cambiaron. Con
+# Completa, o con OPTIMIZER_REVISION_COMPLETA (correr.ps1 -RevisionCompleta, en la tanda final), se calculan todas
+$RevisionCompleta = [bool]$env:OPTIMIZER_REVISION_COMPLETA
+function Get-MalEnGuardados($Sistema, [bool]$Completa = $RevisionCompleta) {
+    if ($Completa) { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) }; return }
+    $m = Get-Module OptimizerRebuild
+    $originales = & $m {
+        param($memo)
+        $o = @{}
+        foreach ($t in @($script:Tipos.Keys)) {
+            $x = $script:Tipos[$t].Errores; $o[$t] = $x; if ($x -isnot [scriptblock]) { continue }
+            $script:Tipos[$t].Errores = {
+                param($Entrada, $Sid)
+                $k = "$Sid`n" + [OptimizerRebuild.Json]::Compacto($Entrada)
+                if (-not $memo.ContainsKey($k)) { $memo[$k] = @(& $x $Entrada $Sid) }
+                $memo[$k]
+            }.GetNewClosure()
+        }
+        $o
+    } (New-Object Collections.Hashtable ([StringComparer]::Ordinal))
+    try { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) } }
+    finally { & $m { param($o) foreach ($t in $o.Keys) { $script:Tipos[$t].Errores = $o[$t] } } $originales }
+}
 
 # ---------- vectores ----------
 # Cada tema devuelve @(obtenido, esperado). Son las mismas comparaciones que hace vectores.py
@@ -328,10 +352,12 @@ $script:Temas = @{ codificacion = 'Test-VectorCodificacion'; deteccion = 'Test-V
     vista = 'Test-VectorVista'; arbol = 'Test-VectorArbol'; requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
 
 # Corre un archivo entero: @{ total; mal = textos }
-function Invoke-Vectores([string]$Ruta) {
+# Con Caso, solo ese caso del archivo
+function Invoke-Vectores([string]$Ruta, [string]$Caso) {
     $doc = Read-Json $Ruta; $at = @{}; if ($doc.atomos) { $at = $doc.atomos }
     $r = @{ total = 0; mal = @() }
     foreach ($c in $doc.casos) {
+        if ($Caso -and $c.caso -cne $Caso) { continue }
         $r.total++
         try { $par = & $Temas[$doc.tema] $c $at $doc; $o = [OptimizerRebuild.Json]::Compacto($par[0]); $e = [OptimizerRebuild.Json]::Compacto($par[1]) }
         catch { $o = "error: $_ $($_.ScriptStackTrace)"; $e = '' }

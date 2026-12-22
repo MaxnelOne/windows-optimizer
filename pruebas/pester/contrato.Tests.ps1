@@ -11,8 +11,10 @@ Describe 'Vectores del contrato y de los átomos reales' {
     # Los casos se cuentan leyendo los archivos: correr.ps1 puede repartir estas pruebas entre varios procesos, y cada
     # una comprueba que su archivo corre entero
     $total = @{ corridos = 0; aparte = 0 }
+    # Los que tardan minutos por caso: un It por caso, así correr.ps1 los reparte
+    $porCaso = @('catalogo/sesion.json')
     foreach ($f in Get-ChildItem "$Repo\pruebas\vectores\*\*.json") {
-        $casos = @((Read-Json $f.FullName).casos).Count
+        $doc = Read-Json $f.FullName; $casos = @($doc.casos).Count
         if ($noCorresponden[$f.Name]) {
             $total.aparte += $casos
             It "$($f.Directory.Name)/$($f.Name): no corresponde, $($noCorresponden[$f.Name]) casos" {
@@ -23,6 +25,17 @@ Describe 'Vectores del contrato y de los átomos reales' {
             continue
         }
         $total.corridos += $casos
+        if ($porCaso -ccontains "$($f.Directory.Name)/$($f.Name)") {
+            foreach ($c in $doc.casos) {
+                $caso = $c.caso
+                It "$($f.Directory.Name)/$($f.Name): $caso" {
+                    $r = Invoke-Vectores $f.FullName $caso
+                    $r.mal -join "`n" | Should BeExactly ''
+                    $r.total | Should Be 1
+                }
+            }
+            continue
+        }
         It "$($f.Directory.Name)/$($f.Name)" {
             $r = Invoke-Vectores $f.FullName
             $r.mal -join "`n" | Should BeExactly ''
