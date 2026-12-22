@@ -271,6 +271,66 @@
       "tipo": "comando",
       "valor": "powercfg.exe /hibernate off\n# segundo"
     },
+    "desaprovisionar": {
+      "accion": "desaprovisionar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-b3b6c926eb7efadd",
+      "objetivo": {
+        "ambito": "imagen",
+        "nombre": "Ejemplo.Noticias"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "desaprovisionar"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "paquete_sin_fuente",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "appx"
+    },
     "directiva-copilot": {
       "accion": "establecer_valor",
       "alcance": "sistema",
@@ -396,6 +456,65 @@
       "tipo_dato": "REG_DWORD",
       "valor": 1
     },
+    "encender-caracteristica": {
+      "accion": "habilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "opt-40abc6309ee7befe",
+      "objetivo": {
+        "nombre": "Ejemplo-Juegos"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "encender-caracteristica"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "caracteristica_opcional"
+    },
     "hija": {
       "accion": "deshabilitar",
       "alcance": "sistema",
@@ -513,6 +632,66 @@
         "reversibilidad": "reversible"
       },
       "tipo": "caracteristica_opcional"
+    },
+    "quitar-app": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-272f50bd5ba250d3",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.Noticias"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "quitar-app"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
     },
     "quitar-copilot": {
       "accion": "desinstalar",
@@ -1050,9 +1229,116 @@
       },
       "hallazgo": "Revertir no pasa por el filtro: repone las dos aunque ahora estén ocultas",
       "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "quitar-app",
+        "desaprovisionar"
+      ],
+      "caso": "quitar-de-la-cuenta-y-de-la-imagen",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          null
+        ],
+        "irreversibles": [
+          "desaprovisionar",
+          "quitar-app"
+        ]
+      },
+      "hallazgo": "ADR 0022: sacarla de la imagen en el mismo plan deja sin copia la que se quitó de la cuenta: las dos quedan sin reversión",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "aplica": [
+        "encender-caracteristica"
+      ],
+      "caso": "aplicar-encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Juegos": {
+            "apagada_sin_reiniciar": true,
+            "estado": "deshabilitada"
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "caracteristicas": {
+            "Ejemplo-Juegos": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada"
+            }
+          }
+        },
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Juegos": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada"
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "B-02 a de R (ADR 0022): encender lo que se apagó sin reiniciar no toca nada y se puede volver a intentar"
     }
   ],
   "formato": "vectores-contrato",
   "tema": "sesion",
-  "version_esquema": "1.3.0"
+  "version_esquema": "1.4.0"
 }

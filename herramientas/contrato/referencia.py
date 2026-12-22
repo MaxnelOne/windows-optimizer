@@ -147,6 +147,8 @@ def en_equipo(o, reg):
 
 def capturar_equipo(o, reg):
     x = en_equipo(o, reg)
+    if clase(o) == 'apps' and (x is None or not x['instalado'] and not x['aprovisionado']):
+        return {'instalado': False, 'aprovisionado': False}  # ausente: lo que la quita ya está hecho (ADR 0022)
     if x is None:
         return AUSENTE
     if x.get('falla') == 'ilegible':
@@ -155,8 +157,6 @@ def capturar_equipo(o, reg):
     if c == 'tareas':
         return {'existia': True, 'habilitada': x['habilitada']}
     if c == 'apps':
-        if not x['instalado'] and not x['aprovisionado']:
-            return AUSENTE
         return {'instalado': x['instalado'], 'aprovisionado': x['aprovisionado']}
     if c in ('caracteristicas', 'capacidades'):
         return {'estado': x['estado'].removesuffix('_pendiente')}  # un pendiente cuenta como el estado al que va (H-19)
@@ -184,6 +184,12 @@ def sin_fuente(a, previo):
     if a['tipo'] == 'appx' and a['accion'] == 'desinstalar' and a['estrategia'] != 'ninguna':
         return previo['instalado'] and not previo['aprovisionado']
     return a['tipo'] == 'caracteristica_opcional' and a['accion'] == 'habilitar' and previo['estado'] == 'deshabilitada_sin_carga'
+
+
+def queda_sin_fuente(e, previo, sin_copia):
+    """sin_fuente, o una aplicación instalada que el mismo plan también desaprovisiona (ADR 0022)."""
+    return sin_fuente(e, previo) or e['tipo'] == 'appx' and e['accion'] == 'desinstalar' and e['estrategia'] != 'ninguna' \
+        and previo['instalado'] and m(e['objetivo_resuelto']['nombre']) in sin_copia
 
 
 def como_entrada(atomo):
@@ -254,13 +260,17 @@ def cambiar_equipo(e, reg):
     actual = capturar_equipo(o, reg)
     if actual is None or actual == AUSENTE:
         return omitir(e, 'CAPTURA_IMPOSIBLE' if actual is None else 'OBJETIVO_INEXISTENTE')
-    if comparable(actual) != comparable(e['estado_previo']):
+    # una aplicación que no se va a revertir solo se compara en lo que toca: si el mismo plan la quitó de la cuenta, eso no
+    # frena sacarla de la imagen (ADR 0022)
+    mira = que_deja(e).keys() if e['tipo'] == 'appx' and e['estrategia'] == 'ninguna' else comparable(actual).keys() | e['estado_previo'].keys()
+    if any(comparable(actual).get(k) != comparable(e['estado_previo']).get(k) for k in mira):
         return omitir(e, 'MODIFICADO_ANTES')
     if error := dejar(o, que_deja(e), reg):
+        if error == 'REINICIO_PENDIENTE':  # no se tocó nada: se puede volver a intentar después de reiniciar (ADR 0022)
+            return omitir(e, error)
         return {**e, 'resultado': 'fallido', 'error': {'codigo': error}}
     despues = capturar_equipo(o, reg)
-    # una aplicación de la Tienda quitada, sin copia aprovisionada, ya no aparece: eso es haberla quitado
-    if not (despues == AUSENTE and e['tipo'] == 'appx') and not cumple(e['accion'], e, despues):
+    if not cumple(e['accion'], e, despues):
         return {**e, 'resultado': 'fallido', 'error': {'codigo': 'PROTEGIDO'}}
     return {**e, 'resultado': 'aplicado'}
 
@@ -268,8 +278,8 @@ def cambiar_equipo(e, reg):
 def revertir_equipo(e, reg, confirma):
     o, previo = e['objetivo_resuelto'], comparable(e['estado_previo'])
     actual = capturar_equipo(o, reg)
-    if actual == AUSENTE:  # una aplicación desinstalada que ya no está aprovisionada no tiene de dónde volver
-        return {'resultado': 'omitido', 'error': {'codigo': 'FUENTE_NO_DISPONIBLE' if e['tipo'] == 'appx' else 'OBJETIVO_INEXISTENTE'}}
+    if actual == AUSENTE:
+        return {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}
     if actual is None:
         return {'resultado': 'fallido', 'error': {'codigo': 'ACCESO_DENEGADO'}}
     if comparable(actual) != previo:
@@ -381,6 +391,8 @@ def preparar(atomos, reg, sid, irreversibles=False):
     """Primera fase (P-17): las entradas de todo el plan con su estado previo, sin tocar nada. irreversibles: la persona
     activó el interruptor; solo así se quita una aplicación sin copia local, y su entrada queda sin reversión (ADR 0021)."""
     hechas = {}
+    # una aplicación que el mismo plan también saca de la imagen se queda sin la copia de la que vuelve (ADR 0022)
+    sin_copia = {m(a['objetivo']['nombre']) for a in atomos if a['tipo'] == 'appx' and a['accion'] == 'desaprovisionar'}
     for a in atomos:
         o = resolver(a, sid)
         e = {'id_atomo': idatomo.derivar_id(a), 'tipo': a['tipo'], 'accion': a['accion'], 'objetivo_resuelto': o,
@@ -393,10 +405,10 @@ def preparar(atomos, reg, sid, irreversibles=False):
             e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
         elif previo == AUSENTE:
             e = omitir(e, 'OBJETIVO_INEXISTENTE')
-        elif 'colmena' not in o and sin_fuente(e, previo) and not (irreversibles and a['tipo'] == 'appx'):
+        elif 'colmena' not in o and queda_sin_fuente(e, previo, sin_copia) and not (irreversibles and a['tipo'] == 'appx'):
             e = omitir(e, 'FUENTE_NO_DISPONIBLE')
         else:
-            if 'colmena' not in o and sin_fuente(e, previo):
+            if 'colmena' not in o and queda_sin_fuente(e, previo, sin_copia):
                 e['estrategia'] = 'ninguna'
             e.update(estado_previo={k: v for k, v in previo.items() if k != 'aplicado'},
                      resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')

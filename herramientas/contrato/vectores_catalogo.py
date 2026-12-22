@@ -125,13 +125,13 @@ def filas_nuevas(a):
     n = a['objetivo'].get('nombre')
     if a['tipo'] == 'appx' and a['accion'] == 'desaprovisionar':
         return [('aplicado', app(n, True, False), 'aplicado'), ('sin-aplicar', app(n, True, True), 'no_aplicado'),
-                ('solo-aprovisionada', app(n, False, True), 'no_aplicado'), ('no-existe', {}, 'no_aplicable')]
+                ('solo-aprovisionada', app(n, False, True), 'no_aplicado'), ('no-existe', {}, 'aplicado')]
     if a['tipo'] == 'appx' and vuelve(a):
         return [('aplicado', app(n, False, True), 'aplicado'), ('sin-aplicar', app(n, True, True), 'no_aplicado'),
-                ('sin-copia-local', app(n, True, False), 'sin_copia_local'), ('no-existe', {}, 'no_aplicable')]
+                ('sin-copia-local', app(n, True, False), 'sin_copia_local'), ('no-existe', {}, 'aplicado')]
     if a['tipo'] == 'appx':
         return [('quitada-y-aprovisionada', app(n, False, True), 'aplicado'), ('sin-aplicar', app(n, True, False), 'no_aplicado'),
-                ('aprovisionada', app(n, True, True), 'no_aplicado'), ('no-existe', {}, 'no_aplicable')]
+                ('aprovisionada', app(n, True, True), 'no_aplicado'), ('no-existe', {}, 'aplicado')]
     if a['tipo'] == 'caracteristica_opcional':
         e = [('habilitada', 'no_aplicado'), ('habilitada_pendiente', 'no_aplicado'), ('deshabilitada', 'aplicado'),
              ('deshabilitada_pendiente', 'aplicado'), ('deshabilitada_sin_carga', 'aplicado')]
@@ -144,7 +144,7 @@ def filas_nuevas(a):
 
 def deteccion_nuevos(atomos):
     casos = [{'caso': f'{i}-{n}', 'atomo': i, 'equipo': e, 'espera': r} for i, a in atomos.items() for n, e, r in filas_nuevas(a)]
-    return documento('deteccion', '0021', atomos, casos, version_esquema='1.3.0')
+    return documento('deteccion', '0021', atomos, casos, version_esquema='1.4.0')
 
 
 def previo_nuevo(a, cambiado=False):
@@ -164,9 +164,11 @@ def ida_y_vuelta_nuevos(atomos):
         if not (a['tipo'] == 'appx' and a['accion'] == 'desinstalar' and not vuelve(a)):  # quitada y sin aprovisionar ya no está
             casos.append({'caso': f'{i}-ya-aplicado', 'atomo': i, 'equipo': despues,
                           'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': previo_nuevo(a, True)}})
-        if a['tipo'] != 'comando':
+        if a['tipo'] == 'appx':  # ausente: ya está hecho (ADR 0022)
+            casos.append({'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': {'aprovisionado': False, 'instalado': False}}})
+        elif a['tipo'] != 'comando':
             casos.append({'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}})
-    return documento('ida_y_vuelta', '0021', atomos, casos, version_esquema='1.3.0')
+    return documento('ida_y_vuelta', '0021', atomos, casos, version_esquema='1.4.0')
 
 
 def deteccion_equipo(atomos):
@@ -265,7 +267,7 @@ def sesion(atomos):
         for donde in (c['equipo'], c['espera']['equipo_aplicado']):
             for k in [k for k, v in donde.items() if not v]:
                 del donde[k]
-    return documento('sesion', '0007', atomos, casos, version_esquema='1.3.0')
+    return documento('sesion', '0007', atomos, casos, version_esquema='1.4.0')
 
 
 def lo_permite(rangos, build, ubr):
@@ -326,7 +328,7 @@ def filtro(atomos):
               caso('sin-usuario-destino-y-build-viejo', lambda a: por_build(19045, 6000)(a) or (None if de_sistema(a) else 'USUARIO_DESTINO'), usuario_destino=None, build=19045, ubr=6000),
               caso('motor-sin-establecer-valor', lambda a: 'MOTOR', motor_acciones={'registro': ['crear_clave', 'eliminar_valor']}),
               caso('motor-de-la-0.1', lambda a: None if es_registro(a) else 'MOTOR', motor_acciones={'registro': ENTORNO['motor_acciones']['registro']})]
-    return documento('filtro', '0006', atomos, casos, version_esquema='1.3.0')
+    return documento('filtro', '0006', atomos, casos, version_esquema='1.4.0')
 
 
 def plan(atomos):
@@ -384,7 +386,7 @@ def plan(atomos):
             caso(f'tema-{t}' + (f'-sin-{x}' if x else ''), [c for c in del_tema if c != x])
     casos.append({'caso': 'sin-usuario-destino', 'seleccion': [c for c in todas if c not in {x for x, _ in choques}], 'entorno': {k: v for k, v in entorno.items() if k != 'usuario_destino'},
                   'espera': espera([c for c in todas if c not in {x for x, _ in choques}], 26100, 1, False)})
-    return documento('plan', '0011', atomos, casos, version_esquema='1.3.0', agrupacion={'temas': doc['temas'],
+    return documento('plan', '0011', atomos, casos, version_esquema='1.4.0', agrupacion={'temas': doc['temas'],
                      'caracteristicas': [{k: v for k, v in c.items() if k != 'orden'} for c in doc['caracteristicas']]})  # no cambia el plan (ADR 0018)
 
 

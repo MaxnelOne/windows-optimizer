@@ -2278,6 +2278,34 @@
           }
         }
       ]
+    },
+    {
+      "base": "validos/atomo/capacidad-quitar.json",
+      "caso": "no-vuelve-en-un-irreversible",
+      "espera": [
+        "R-REV-NO-VUELVE"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/reversion/no_vuelve",
+          "value": "datos"
+        }
+      ]
+    },
+    {
+      "base": "validos/atomo/appx-desinstalar-usuario.json",
+      "caso": "no-vuelve-con-riesgo-bajo",
+      "espera": [
+        "R-REV-NO-VUELVE-RIESGO"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/efectos/riesgo",
+          "value": "bajo"
+        }
+      ]
     }
   ],
   "clase": "atomo",

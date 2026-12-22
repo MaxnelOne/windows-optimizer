@@ -25,6 +25,7 @@ REGLAS = {
     'R-I18N-FALTA': 'El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema.',
     'R-PROC-PROYECTO': 'procedencia.proyecto está en catalogo/datos/proyectos.json, que solo admite fuentes con estado solo_hechos (HoneCtrl está excluido, también como fuente secundaria).',
     'R-PROC-LINEAS': 'En procedencia.linea, desde <= hasta.',
+    'R-REV-NO-VUELVE-RIESGO': 'Un átomo con reversion.no_vuelve tiene riesgo medio o alto, así lleva el texto atomo.<id>.riesgo que dice qué se pierde (ADR 0022).',
     'R-REQ-BUILD-RANGO': 'En cada rango de requisitos.build, minimo <= maximo cuando hay maximo.',
     'R-ORDEN': 'Los arreglos que son conjuntos están ordenados (relaciones, incluye, rangos y sus familias, pisable_por, procedencia, filas de tablas, átomos de un lote, características).',
     'R-FORMATO': 'Los archivos del catálogo están en forma canónica (canonico.archivo): mismo contenido, mismos bytes.',
@@ -200,6 +201,8 @@ def validar_atomos(atomos, textos_base, proyectos, externos=frozenset()):
                 err('R-REL-DEP-CONFLICTO', '/relaciones', f'depende de y choca con {x}')
         for otro in sorted(chocan[aid] - {aid} - set(rel['conflictos'])):
             err('R-REL-MISMO-OBJETIVO', '/relaciones/conflictos', f'{otro} actúa sobre lo mismo y no figura en conflictos')
+        if 'no_vuelve' in a['reversion'] and a['efectos']['riesgo'] == 'bajo':
+            err('R-REV-NO-VUELVE-RIESGO', '/efectos/riesgo', 'con no_vuelve el riesgo es medio o alto')
         if a['tipo'] == 'servicio' and a['accion'] == 'establecer_inicio':
             hace_falta = 'cerrar_sesion' if a['objetivo']['por_usuario'] else 'reiniciar'
             if a['efectos']['requiere'] != hace_falta:

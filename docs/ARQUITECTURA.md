@@ -40,7 +40,7 @@ salida, byte a byte.
        ▼
  ┌─────────────┐   INTERFAZ: temas y características (capa de agrupación), textos traducidos,
  │  INTERFAZ   │   avisos de riesgo, directiva, reinicio, compatibilidad sin verificar,
- └─────────────┘   interruptor de irreversibles (apagado).
+ └─────────────┘   aviso resaltado de lo que no se deshace o borra datos (P-46: nada se oculta).
 ```
 
 ## Qué es contrato compartido y qué es de cada motor
@@ -75,7 +75,7 @@ Lista cerrada en `comun.schema.json` (R-ERR-CODIGO); cada uno tiene su texto
 | `NO_SOPORTADO_EN_MOTOR` | el motor no conoce algo del átomo o de la entrada (ADR 0008) |
 | `OBJETIVO_INEXISTENTE` | el objetivo desapareció entre detectar y aplicar, o ya no está al revertir (ADR 0019) |
 | `PROTEGIDO` | la escritura no quedó (Tamper Protection, TrustedInstaller, clave protegida) |
-| `REINICIO_PENDIENTE` | al revertir, Windows no deja volver a encender una característica opcional hasta reiniciar (DISM da `0x80070032`). El intento queda `omitido` y la entrada sigue para revertir después de reiniciar (ADR 0021, contrato 1.3.0) |
+| `REINICIO_PENDIENTE` | al aplicar o al revertir, Windows no deja volver a encender una característica opcional hasta reiniciar (DISM da `0x80070032`). El intento queda `omitido` y la entrada sigue para revertir después de reiniciar (ADR 0021, contrato 1.3.0). Al aplicar, la entrada queda `omitido` (ADR 0022, contrato 1.4.0) |
 | `RESPALDO_NO_DISPONIBLE` | el respaldo no se puede guardar o leer: no se aplica ni se revierte nada hasta resolverlo (ADR 0007). Al empezar solo se avisa; en una entrada, el plan se frenó antes de llegar a ella |
 | `MODIFICADO_ANTES` | el objetivo cambió por fuera entre la captura y la escritura: no se tocó (ADR 0007) |
 | `CANCELADO` | la persona canceló antes de llegar a ese átomo |
@@ -185,9 +185,10 @@ nunca se commitean).
 - [0018](adr/0018-orden-de-las-opciones.md) Orden de las opciones en pantalla (contrato 1.1.0)
 - [0019](adr/0019-servicios-y-tareas.md) Servicios y tareas programadas (contrato 1.2.0)
 - [0021](adr/0021-aplicaciones-caracteristicas-capacidades-y-comandos.md) Aplicaciones, características, capacidades y comandos (contrato 1.3.0)
+- [0022](adr/0022-lo-que-no-vuelve-y-correcciones-de-la-0-4.md) Lo que no vuelve al revertir, y correcciones de la 0.4 (contrato 1.4.0)
 
 ## Fases de la sesión A
-- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.3.0
+- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.4.0
   (núcleo, `registro`, `servicio`, `tarea_programada`, `appx`, `caracteristica_opcional`, `capacidad` y `comando`); los otros 7
   tipos y las acciones que eliminan, detienen o arrancan, provisionales (ADR 0008, 0019 y 0021).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado

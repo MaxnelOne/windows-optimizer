@@ -22,7 +22,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `deteccion-registro.json` | deteccion | átomo, registro, usuario destino | estado de detección |
 | `ida-y-vuelta-registro.json` | ida_y_vuelta | átomo, registro; opcional `cambios_externos` entre aplicar y revertir (`borrar` borra la clave), y `confirma` | ver abajo |
 | `reversion-varias.json` | reversion_varias | átomos que se aplican en orden y posiciones que se revierten; opcionales `falla_respaldo` y `cancela` (posición de la entrada en curso) | los intentos que quedaron guardados |
-| `sesion.json` | sesion | átomos en el orden del plan; opcionales `opciones` (`mostrar_irreversibles`: el interruptor, ADR 0021), `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso, o `preparar` si fue antes del primer cambio) | ver abajo |
+| `sesion.json` | sesion | átomos en el orden del plan; opcionales `opciones` (`mostrar_irreversibles`: el interruptor, ADR 0021; con P-46 la interfaz siempre lo activa), `cambios_entre_fases` (lo que otro programa tocó entre la captura y la escritura), `falla_respaldo` y `cancela` (posición del átomo en curso, o `preparar` si fue antes del primer cambio) | ver abajo |
 | `espacio.json` | espacio | `tamano` del respaldo listo para guardar, largo de las claves creadas por entrada y bytes libres. Con `operacion: aplicar`, lo que se pide para aplicar (D-15), con `otros` = bytes de los demás respaldos con `claves_restantes`; sin ese campo, la cuenta de una sola operación, que es la de revertir | los bytes necesarios y si alcanza |
 | `reversion-entrada.json` | reversion_entrada | una entrada de respaldo entera, `motor_acciones` y el registro | el intento; `null` si la entrada no se revierte |
 | `deshecho-por-fuera.json` | deshecho | átomo, su `deteccion` y las entradas de todos los respaldos, de la más vieja a la más nueva; `usuario_destino` de una entrada, si es otro | `true` si hay que avisar (RF-10) |
@@ -81,7 +81,8 @@ resultado o ese intento. Sin reserva es también lo que deja un corte de luz.
 En `sesion` se aplica el plan; si el respaldo quedó `en_curso` se cierra como al volver a abrir
 (`al_reabrir`); y se revierte todo en orden inverso. `espera` lleva `estado` y `entradas`, como quedaron en
 el disco (`null` si no se llegó a guardar), `intentos` y los dos registros, con la misma regla que
-`ida_y_vuelta`.
+`ida_y_vuelta`. Opcional `irreversibles`: los átomos que el respaldo guardó sin reversión (`estrategia` `ninguna`), que la
+confirmación cuenta entre los que no se deshacen (ADR 0022).
 
 En `ida_y_vuelta`, `espera` lleva `resultado`, `error`, `estado_previo`, `registro_aplicado`,
 `reversion` y `registro_final`. Si falta `registro_aplicado` o `registro_final`, el registro quedó
