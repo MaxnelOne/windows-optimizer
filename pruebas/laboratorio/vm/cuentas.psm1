@@ -5,16 +5,9 @@ Import-Module "$PSScriptRoot\control.psm1" -Force
 Assert-Laboratorio
 
 # Crea una cuenta local con una clave al azar, que muere con la VM. { Nombre, Sid, Credencial }
-# Con -Reusar y la cuenta ya creada (una fase despues de reiniciar), solo le cambia la clave.
-function New-CuentaLab([Parameter(Mandatory)][string]$Nombre, [switch]$Administrador, [bool]$Reusar = $false) {
+function New-CuentaLab([Parameter(Mandatory)][string]$Nombre, [switch]$Administrador) {
     Assert-Laboratorio
     $clave = ConvertTo-SecureString ('Ol1!' + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
-    $u = $null
-    if ($Reusar) { $u = Get-LocalUser -Name $Nombre -ErrorAction SilentlyContinue }
-    if ($u) {
-        Set-LocalUser -Name $Nombre -Password $clave
-        return [pscustomobject]@{ Nombre = $Nombre; Sid = $u.SID.Value; Credencial = New-Object pscredential("$env:COMPUTERNAME\$Nombre", $clave) }
-    }
     $u = New-LocalUser -Name $Nombre -Password $clave -PasswordNeverExpires
     if ($Administrador) { Add-LocalGroupMember -SID 'S-1-5-32-544' -Member $Nombre }
     else {

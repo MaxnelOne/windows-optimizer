@@ -4,8 +4,8 @@ Corre un script en la VM de Hyper-V del laboratorio, desde el punto limpio, y tr
 
 .DESCRIPTION
 La misma idea que pruebas\laboratorio\laboratorio.ps1, pero con Windows 11 Pro en Hyper-V: vuelve al punto
-de control "limpio", copia lo pedido por PowerShell Direct, corre el script con vm\arranque.ps1 (misma
-cuenta, mismas variables), trae los resultados a pruebas\laboratorio\resultados\ y deja la VM apagada.
+de control "limpio", copia lo pedido por PowerShell Direct, corre el script con las mismas variables que
+en Sandbox, trae los resultados a pruebas\laboratorio\resultados\ y deja la VM apagada.
 Si el script termina con 3010 (el codigo de Windows para "hace falta reiniciar") y quedan -Reinicios, la VM
 se reinicia y el script corre otra vez con OPTLAB_FASE uno mas. No pide administrador en la PC: alcanza con
 "Administradores de Hyper-V". Ver pruebas\laboratorio\hyperv\README.md.
@@ -55,7 +55,7 @@ $informe = [ordered]@{
     red = [bool]$ConRed; reinicios = 0; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
     segundos = 0; segundos_restaurar = $null; segundos_script = $null; carpeta = $carpeta; resultado_sha256 = $null
 }
-$codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $sesion = $null; $borrarSalida = $false
+$codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $sesion = $null; $trabajoSesion = $null; $borrarSalida = $false
 
 # Copia una ruta del repo a la entrada, con su misma ruta relativa. No sigue enlaces.
 function Copy-DelRepo([string]$ruta) {
@@ -162,54 +162,106 @@ try {
     }
     Copy-Item -ToSession $sesion -LiteralPath $entrada -Destination 'C:\OptLab\entrada' -Recurse
     Invoke-Command -Session $sesion -ScriptBlock {
-        & icacls.exe 'C:\OptLab\entrada' /deny '*S-1-1-0:(OI)(CI)(W)' /T /Q | Out-Null
+        # Solo lectura y ejecucion para SYSTEM, administradores y usuarios, sin herencia. Los hijos la heredan
+        & icacls.exe 'C:\OptLab\entrada' /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)RX' '*S-1-5-32-544:(OI)(CI)RX' '*S-1-5-32-545:(OI)(CI)RX' /Q | Out-Null
         if ($LASTEXITCODE) { throw "icacls $LASTEXITCODE" }
     }
 
-    $fase = 1; $vigilarSalida = { (Get-ChildItem -LiteralPath 'C:\OptLab\salida' -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum }
+    # Lo que no cambia entre fases: el motor y la version de Windows
+    $exe = Invoke-Command -Session $sesion -ArgumentList $paquete -ScriptBlock {
+        param($paquete)
+        [void][IO.Directory]::CreateDirectory('C:\OptLab\local')
+        $exe = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+        if ($paquete) {
+            Expand-Archive -LiteralPath "C:\OptLab\entrada\paquetes\$paquete" -DestinationPath 'C:\OptLab\local\pwsh7'
+            $exe = 'C:\OptLab\local\pwsh7\pwsh.exe'
+        }
+        $exe
+    }
+    $informe.powershell = "$(Invoke-Command -Session $sesion -ArgumentList $exe -ScriptBlock { param($e) & $e -NoProfile -Command '$PSVersionTable.PSVersion.ToString()' })"
+    $informe.windows = "$(Invoke-Command -Session $sesion -ScriptBlock {
+        $so = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; "$($so.EditionID) $($so.CurrentBuild).$($so.UBR)"
+    })"
+
+    # Cada fase: un .cmd con las variables y el script. administrador: corre en una sesion de PowerShell
+    # Direct de la cuenta local, elevada y con su HKU\<SID> cargado. sistema: en una tarea de LocalSystem.
+    # (En esta VM las tareas de una cuenta de usuario quedan en cola para siempre, con clave o sin ella:
+    # por eso no se usa vm\arranque.ps1, que las necesita.)
+    $fase = 1; $trabajoSesion = $null; $job = $null
+    $vigilarSalida = { (Get-ChildItem -LiteralPath 'C:\OptLab\salida' -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum }
     while ($true) {
         $t0 = [Diagnostics.Stopwatch]::StartNew()
         $boot = Get-Arranque $sesion
-        Invoke-Command -Session $sesion -ArgumentList $fase -ScriptBlock {
-            param($fase)
-            [IO.File]::WriteAllText('C:\OptLab\fase.txt', "$fase")
-            Remove-Item 'C:\OptLab\salida\arranque.json' -ErrorAction SilentlyContinue
-            $txt = 'arranque.txt'; if ($fase -gt 1) { $txt = "arranque-fase$fase.txt" }
-            $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-            $a = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\cmd.exe" -Argument "/d /c `"$ps`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\OptLab\entrada\repo\pruebas\laboratorio\vm\arranque.ps1 > C:\OptLab\salida\$txt 2>&1"
-            $p = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
-            $c = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
-            Unregister-ScheduledTask -TaskName 'OptLab-Arranque' -Confirm:$false -ErrorAction SilentlyContinue
-            [void](Register-ScheduledTask -TaskName 'OptLab-Arranque' -Action $a -Principal $p -Settings $c)
-            Start-ScheduledTask -TaskName 'OptLab-Arranque'
+        $consola = 'consola.txt'; if ($fase -gt 1) { $consola = "consola-fase$fase.txt" }
+        $lineas = @('@echo off', 'chcp 65001 >nul',
+            'set OPTLAB_ENTRADA=C:\OptLab\entrada', 'set OPTLAB_SALIDA=C:\OptLab\salida', 'set OPTLAB_REPO=C:\OptLab\entrada\repo', "set OPTLAB_FASE=$fase",
+            'cd /d C:\OptLab\local',
+            "`"$exe`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"C:\OptLab\entrada\repo\$relScript`" $Argumentos >`"C:\OptLab\salida\$consola`" 2>&1",
+            'exit /b %errorlevel%')
+        Invoke-Command -Session $sesion -ArgumentList ($lineas -join "`r`n"), $Cuenta -ScriptBlock {
+            param($cmd, $cuenta)
+            [IO.File]::WriteAllText('C:\OptLab\local\correr.cmd', $cmd + "`r`n", [Text.Encoding]::ASCII)
+            if ($cuenta -eq 'sistema') {
+                $a = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\cmd.exe" -Argument '/d /c C:\OptLab\local\correr.cmd'
+                $p = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
+                $c = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+                Unregister-ScheduledTask -TaskName 'OptLab-Prueba' -Confirm:$false -ErrorAction SilentlyContinue
+                [void](Register-ScheduledTask -TaskName 'OptLab-Prueba' -Action $a -Principal $p -Settings $c)
+                Start-ScheduledTask -TaskName 'OptLab-Prueba'
+            }
         }
-        # Espera a que termine la fase; si la sesion se corta, es que la VM se reinicio
+        if ($Cuenta -eq 'administrador') {
+            $trabajoSesion = Open-Sesion 60
+            if (-not $trabajoSesion) { throw 'no se pudo abrir la sesion de la prueba' }
+            $job = Invoke-Command -Session $trabajoSesion -AsJob -ScriptBlock { & "$env:SystemRoot\System32\cmd.exe" /d /c C:\OptLab\local\correr.cmd; "codigo=$LASTEXITCODE" }
+        }
+        # Espera a que termine la fase; si las sesiones se cortan, es que la VM se reinicio
         $fin = $null; $motivo = $null; $reiniciada = $false
-        while (-not $fin) {
+        while ($null -eq $fin) {
             if ((Restante) -le 0) { $motivo = 'tiempo'; break }
             Start-Sleep -Seconds 2
+            $cortada = $false
             try {
-                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida -ErrorAction Stop -ScriptBlock {
-                    param($vig)
-                    $i = Get-ScheduledTaskInfo -TaskName 'OptLab-Arranque'
-                    $j = $null; $f = [IO.FileInfo]'C:\OptLab\salida\arranque.json'
-                    if ((Get-ScheduledTask -TaskName 'OptLab-Arranque').State -ne 'Running' -and $i.LastTaskResult -notin 267009, 267011, 267045) {
-                        if ($f.Exists -and $f.Length -le 64KB) { $j = [IO.File]::ReadAllText($f.FullName) } else { $j = '' }
+                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida, $Cuenta -ErrorAction Stop -ScriptBlock {
+                    param($vig, $cuenta)
+                    $cod = $null
+                    if ($cuenta -eq 'sistema') {
+                        $i = Get-ScheduledTaskInfo -TaskName 'OptLab-Prueba'
+                        if ((Get-ScheduledTask -TaskName 'OptLab-Prueba').State -ne 'Running' -and $i.LastTaskResult -notin 267009, 267011, 267045) {
+                            $cod = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$i.LastTaskResult), 0)
+                        }
                     }
-                    @{ json = $j; tamano = [long](& ([scriptblock]::Create($vig))) }
+                    @{ codigo = $cod; tamano = [long](& ([scriptblock]::Create($vig))); arranque = [Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime) }
                 }
-                if ($e.tamano -gt $topeSalida) { $motivo = 'tamano'; break }
-                if ($null -ne $e.json) { $fin = $e.json }
+                if ($e.arranque -ne $boot) { $cortada = $true }
+                elseif ($e.tamano -gt $topeSalida) { $motivo = 'tamano'; break }
+                elseif ($Cuenta -eq 'sistema') { if ($null -ne $e.codigo) { $fin = [int]$e.codigo } }
+                elseif ($job.State -eq 'Completed') {
+                    $o = @(Receive-Job $job) | Where-Object { "$_" -match '^codigo=-?\d+$' } | Select-Object -Last 1
+                    if (-not $o) { throw "la sesion de la prueba no devolvio el codigo de salida en la fase $fase" }
+                    $fin = [int]("$o".Substring(7))
+                }
+                elseif ($job.State -in 'Failed', 'Stopped', 'Disconnected') {
+                    # La sesion de la prueba se corto: si la VM se esta apagando, la proxima vuelta lo ve
+                    Start-Sleep -Seconds 5
+                    $null = Invoke-Command -Session $sesion -ErrorAction Stop -ScriptBlock { 1 }
+                    $razon = "$($job.ChildJobs[0].JobStateInfo.Reason)"
+                    throw "la sesion de la prueba fallo en la fase ${fase}: $razon"
+                }
             }
-            catch {
-                # Se corto la sesion: o la VM se reinicio sola (lo pidio el script) o se colgo
+            catch [Management.Automation.Remoting.PSRemotingTransportException] { $cortada = $true }
+            catch { if ((Get-PSSession -Id $sesion.Id -ErrorAction SilentlyContinue).State -eq 'Opened' -and "$_" -notmatch 'broken|roto|cerr') { throw }; $cortada = $true }
+            if ($cortada) {
+                # La VM se reinicio sola (lo hizo el script, o Windows): se espera a que vuelva
                 Remove-PSSession $sesion -ErrorAction SilentlyContinue
+                if ($trabajoSesion) { Remove-PSSession $trabajoSesion -ErrorAction SilentlyContinue; $trabajoSesion = $null }
                 $sesion = Wait-Reinicio $boot
                 if (-not $sesion) { $motivo = 'tiempo'; break }
                 $reiniciada = $true; break
             }
         }
-        $registro = [ordered]@{ fase = $fase; codigo = $null; reinicio = $null; segundos = 0 }
+        if ($trabajoSesion) { Remove-PSSession $trabajoSesion -ErrorAction SilentlyContinue; $trabajoSesion = $null }
+        $registro = [ordered]@{ fase = $fase; codigo = $fin; reinicio = $null; segundos = 0 }
         if ($motivo) {
             $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
             $informe.estado = 'cortado'; $codigo = 2; $borrarSalida = $motivo -eq 'tamano'
@@ -221,13 +273,8 @@ try {
             if ($informe.reinicios -ge $Reinicios) { throw "la VM se reinicio en la fase $fase y no se admitian mas reinicios (-Reinicios $Reinicios)" }
             $informe.reinicios++; $fase++; continue
         }
-        # Lo que vuelve de la VM son datos: se lee con tope de tamano y nunca se ejecuta
-        if (-not $fin) { throw "la VM no dejo arranque.json en la fase $fase" }
-        $f = $fin | ConvertFrom-Json
-        $informe.powershell = $f.powershell; $informe.windows = $f.windows; $informe.codigo_script = $f.codigo_salida
-        $registro.codigo = $f.codigo_salida
-        if ($f.error) { throw "dentro de la VM, fase ${fase}: $($f.error)" }
-        if ($f.codigo_salida -eq 3010 -and $informe.reinicios -lt $Reinicios) {
+        $informe.codigo_script = $fin
+        if ($fin -eq 3010 -and $informe.reinicios -lt $Reinicios) {
             # El script pidio reiniciar: reinicio ordenado, para que Windows termine lo pendiente
             $registro.reinicio = 'pedido'
             Invoke-Command -Session $sesion -ScriptBlock { & shutdown.exe /r /t 0 /d p:0:0 } -ErrorAction SilentlyContinue
@@ -238,7 +285,7 @@ try {
             $informe.reinicios++; $fase++; continue
         }
         $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
-        if ($f.codigo_salida -eq 0) { $informe.estado = 'ok'; $codigo = 0 } else { $informe.estado = 'script_fallo'; $codigo = 1 }
+        if ($fin -eq 0) { $informe.estado = 'ok'; $codigo = 0 } else { $informe.estado = 'script_fallo'; $codigo = 1 }
         break
     }
     $informe.segundos_script = [Math]::Round($script:relojScript.Elapsed.TotalSeconds, 1)
@@ -256,6 +303,7 @@ try {
 }
 catch { $informe.mensaje = "$($_.Exception.Message)"; $codigo = 4; $informe.estado = 'error_laboratorio' }
 finally {
+    if ($trabajoSesion) { Remove-PSSession $trabajoSesion -ErrorAction SilentlyContinue }
     if ($sesion) { Remove-PSSession $sesion -ErrorAction SilentlyContinue }
     if ($tomado -and $vmNombre) {
         $apagada = $false
