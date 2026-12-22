@@ -61,11 +61,13 @@ Set-Paso 'motor_instalada' (Get-VistaMotor)
 
 # Quitarla y ver si vuelve sin red: sin copia en la imagen, registrar no tiene de dónde
 $n = @(Get-AppxPackage -User $sid | Where-Object { $_.Name -like '*Copilot*' })[0]
-Remove-AppxPackage -Package $n.PackageFullName -User $sid
-$q = [ordered]@{ nombre = $n.Name; quitada = -not (Get-Copilot).Count }
+# Lo que hace falta después, leído antes: quitado el paquete, sus propiedades vienen vacías
+$nombre = [string]$n.Name; $completo = [string]$n.PackageFullName; $lugar = [string]$n.InstallLocation
+Remove-AppxPackage -Package $completo -User $sid
+$q = [ordered]@{ nombre = $nombre; lugar = $lugar; quitada = -not (Get-Copilot).Count }
 Set-Red $false; $q.red = Test-Red
-$q.carpeta_queda = Test-Path -LiteralPath $n.InstallLocation
-try { Add-AppxPackage -Register -DisableDevelopmentMode -Path (Join-Path $n.InstallLocation 'AppxManifest.xml'); $q.registrar_sin_red = 'bien' } catch { $q.registrar_sin_red = "0x$('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" }
+$q.carpeta_queda = [bool]$lugar -and (Test-Path -LiteralPath $lugar)
+try { if (-not $q.carpeta_queda) { throw 'la carpeta del paquete ya no está' }; Add-AppxPackage -Register -DisableDevelopmentMode -Path (Join-Path $lugar 'AppxManifest.xml'); $q.registrar_sin_red = 'bien' } catch { $q.registrar_sin_red = "0x$('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" }
 $q.cuenta_tras_registrar = Get-Copilot
 if (-not $q.cuenta_tras_registrar.Count) { $w = Invoke-Winget $instalar; $q.winget_sin_red = $w; $q.cuenta_tras_winget_sin_red = Get-Copilot }
 Set-Paso 'quitar_y_volver_sin_red' $q
