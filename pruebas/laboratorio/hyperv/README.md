@@ -19,7 +19,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\c
 |---|---|
 | ISO | lee la lista de imágenes del `install.wim` sin DISM y elige la edición `Professional` |
 | Respuesta | escribe un `autounattend.xml` propio (`respuesta.ps1`) y lo mete en una ISO chica armada con IMAPI2FS, que trae Windows |
-| VM | generación 2, arranque seguro, vTPM, 4 GB fijos, 4 procesadores, VHDX dinámico de 64 GB en `D:\VMs\OptLab-W11\` |
+| VM | generación 2, arranque seguro, vTPM, 4 procesadores, VHDX dinámico de 64 GB en `D:\VMs\OptLab-W11\`. 4 GB fijos para instalar (Windows los exige) y después memoria dinámica: inicio 3 GB, mínimo 2, máximo 4 |
 | Instalación | sin red (el adaptador no está conectado), es-MX, cuenta local `optlab` con clave al azar, sin cuenta Microsoft. Unos 20 min |
 | Punto limpio | arranca desde el disco, espera 5 min de calma y toma el punto `limpio` **con la VM prendida** |
 
@@ -46,7 +46,7 @@ Toma una VM libre, la vuelve al punto limpio, copia la entrada por PowerShell Di
 | Parámetro | Qué hace |
 |---|---|
 | `-Script`, `-Incluir`, `-Argumentos`, `-PowerShell7` | igual que en `laboratorio.ps1` |
-| `-Cuenta` | `administrador` (por defecto): la cuenta local `optlab`, elevada y con su `HKU\<SID>` cargado. `sistema`: LocalSystem |
+| `-Cuenta` | `administrador` (por defecto): la cuenta local `optlab`, elevada y con su `HKU\<SID>` cargado. `sistema`: LocalSystem. `interactivo`: `optlab` iniciada en el escritorio (ver abajo) |
 | `-TiempoLimite` | segundos desde que la VM responde: copia, fases, reinicios y resultados. 900 por defecto |
 | `-ConRed` | conecta el adaptador a `-Conmutador` (`Default Switch`). Sin esto, el adaptador está desconectado |
 | `-Reinicios N` | cuántas veces se puede reiniciar la VM a mitad de la prueba. 0 por defecto |
@@ -72,10 +72,16 @@ Suma `vm`, `fases`, `reinicios`, `segundos_restaurar` y `segundos_script`.
 
 ### Dos pruebas a la vez
 
-Cada VM tiene su bloqueo, y una corrida toma la primera libre. Pero la PC tiene 16 GB: con el uso normal
-quedan unos 7 GB, y dos VM de 4 GB no entran. Antes de prender una VM, `correr.ps1` mira la memoria libre con
-un bloqueo común, para que dos corridas no vean la misma. Con `-Esperar` la segunda espera a que termine la
-primera; sin `-Esperar`, sale con 3. Si se libera memoria, las dos corren juntas.
+Cada VM tiene su bloqueo, y una corrida toma la primera libre. Las dos tienen memoria dinámica (2 a 4 GB):
+el punto limpio se tomó con unos 2 GB asignados, así que prender una pide unos 2,5 GB y no 4. Antes de
+prender, `correr.ps1` mira la memoria libre con un bloqueo común, para que dos corridas no vean la misma. Si
+igual falta (Hyper-V falla con 0x800705AA), apaga la VM a medio prender y, con `-Esperar`, reintenta cada
+30 s; sin `-Esperar`, sale con 3.
+
+`memoria-dinamica.ps1 -Maquina <vm>` pasó a memoria dinámica las VM que se habían creado con 4 GB fijos: vuelve
+al disco del punto limpio sin su memoria guardada, arranca Windows con memoria dinámica y toma un punto
+`limpio` nuevo. El viejo queda como `estatica`, padre del nuevo. **No lo borres**: en `OptLab-W11` combinaría
+el disco base del que dependen las copias.
 
 ### Reiniciar a mitad de la prueba
 
@@ -94,6 +100,11 @@ también con `optlab`). Las de SYSTEM sí corren. Por eso:
 - `administrador`: `correr.ps1` abre una sesión de PowerShell Direct (`New-PSSession -VMName`) con la cuenta
   `optlab`, que ya viene elevada (nivel alto) y con su perfil cargado, y corre ahí el `.cmd` de la fase.
 - `sistema`: una tarea programada de LocalSystem corre el mismo `.cmd`.
+- `interactivo`: para lo que necesita a alguien en el escritorio, como la Tienda (`winget` con `msstore`
+  falla por PowerShell Direct con 0x80070520). Antes de la fase 1 se activa el inicio automático de `optlab`
+  (su clave de prueba queda en `Winlogon\DefaultPassword` de la VM) y se reinicia. Cada fase espera a que esté
+  su `explorer` y corre el `.cmd` con una tarea programada de tipo `Interactive`, elevada, en esa sesión: esas
+  tareas no quedan en cola. Suma un reinicio, unos 2 min; no cuenta en `-Reinicios`.
 
 Una segunda sesión vigila: el fin de la fase, el tamaño de la salida y la hora de arranque, que es como se
 nota un reinicio. Las tareas de usuario no se investigaron más: el arreglo sería instalar otra cosa en la VM.
@@ -109,8 +120,9 @@ lanzador y huella distinta de la PC se piden en los dos. `pruebas\tabla-control.
 
 | Prueba | Qué mira | Resultado (22/12/2026) |
 |---|---|---|
-| `pruebas\vacia.ps1` | nada: mide lo que tarda el laboratorio | ok: 38 a 66 s en total, 9 a 20 s de restaurar |
+| `pruebas\vacia.ps1` | nada: mide lo que tarda el laboratorio | ok: 38 a 66 s en total, 9 a 22 s de restaurar |
 | `pruebas\humo.ps1` | build, edición, apps aprovisionadas, características, hibernación, TPM, arranque seguro, entrada de solo lectura | ok en las dos VM, mismo `resultado_sha256` |
+| `pruebas\interactiva.ps1` | con `-Cuenta interactivo`: corre elevada en la sesión del escritorio, junto a su `explorer` | ok: 3,5 min |
 | `pruebas\reinicio.ps1` | reinicio pedido con 3010, o hecho por el script (`-Argumentos -Solo`) | ok los dos: unos 2 min por reinicio |
 
 El humo encontró: Professional 26300.9457, es-MX, 48 apps aprovisionadas, 137 características opcionales

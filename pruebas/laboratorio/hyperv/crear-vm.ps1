@@ -4,7 +4,8 @@ Crea desde cero la VM de Hyper-V del laboratorio, instala Windows 11 Pro sin int
 de control "limpio".
 
 .DESCRIPTION
-Generacion 2, arranque seguro, vTPM, 4 GB fijos, 4 procesadores y un VHDX dinamico de 64 GB. La instalacion
+Generacion 2, arranque seguro, vTPM, 4 procesadores, 4 GB fijos para instalar y despues memoria
+dinamica (inicio 3 GB, minimo 2, maximo 4) y un VHDX dinamico de 64 GB. La instalacion
 corre sin red, con un autounattend.xml propio en una segunda ISO chica. La cuenta local de administrador y
 su clave al azar quedan en <Carpeta>\laboratorio.json, fuera del repo. No pide administrador: alcanza con
 estar en "Administradores de Hyper-V". Ver pruebas\laboratorio\hyperv\README.md.
@@ -165,6 +166,8 @@ try {
     }
     Get-VMDvdDrive -VM $vm | Remove-VMDvdDrive
     Set-VMFirmware -VM $vm -FirstBootDevice (Get-VMHardDiskDrive -VM $vm)
+    # La instalacion pide 4 GB fijos; despues, memoria dinamica para que entren dos VM a la vez
+    Set-VMMemory -VMName $Nombre -DynamicMemoryEnabled $true -StartupBytes 3GB -MinimumBytes 2GB -MaximumBytes 4GB
     if ([IO.File]::Exists($isoRespuesta)) { Remove-Item -LiteralPath $isoRespuesta }
     Start-VM -VM $vm
     Wait-Directo $Nombre $cred 15

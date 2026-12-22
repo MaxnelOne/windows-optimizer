@@ -48,8 +48,9 @@ try {
     [void][IO.Directory]::CreateDirectory($carpeta)
     $vhd = [IO.Path]::Combine($carpeta, 'disco.vhdx')
     [void](New-VHD -Path $vhd -ParentPath $padre -Differencing)
-    $vm = New-VM -Name $Nombre -Generation 2 -MemoryStartupBytes 4GB -VHDPath $vhd -Path $carpeta
-    Set-VM -VM $vm -ProcessorCount 4 -StaticMemory -CheckpointType Standard -AutomaticCheckpointsEnabled $false `
+    $vm = New-VM -Name $Nombre -Generation 2 -MemoryStartupBytes 3GB -VHDPath $vhd -Path $carpeta
+    Set-VMMemory -VM $vm -DynamicMemoryEnabled $true -StartupBytes 3GB -MinimumBytes 2GB -MaximumBytes 4GB
+    Set-VM -VM $vm -ProcessorCount 4 -CheckpointType Standard -AutomaticCheckpointsEnabled $false `
         -AutomaticStartAction Nothing -AutomaticStopAction TurnOff -Notes "OptLab-HyperV $($d.marca)"
     Set-VMFirmware -VM $vm -EnableSecureBoot On -SecureBootTemplate MicrosoftWindows -FirstBootDevice (Get-VMHardDiskDrive -VM $vm)
     Set-VMKeyProtector -VM $vm -NewLocalKeyProtector
