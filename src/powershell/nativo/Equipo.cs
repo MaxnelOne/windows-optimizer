@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 // Servicios y tareas programadas (ADR 0019), detrás de una interfaz: los de Windows y los de memoria. C# 5.
 //
 // Los métodos que escriben devuelven el código de error de Windows (0 = bien). Ninguno detiene ni arranca nada.
@@ -156,7 +156,8 @@ namespace OptimizerRebuild
             Servicio s = new Servicio(); s.Estado = 1; s.Inicio = inicio; s.Retrasado = retrasado; s.Corre = corre; s.Clase = clase; servicios[M(nombre)] = s;
         }
         public void SembrarTarea(string ruta, bool habilitada) { tareas[M(ruta)] = habilitada; }
-        // falla: ilegible, acceso_denegado (al escribir), no_conserva o null
+        // falla: ilegible, acceso_denegado (al escribir), no_conserva, sin_marca (rechaza solo la marca de inicio diferido),
+        // desaparece (deja de existir justo antes de escribir) o null
         public void Fallar(string que, string falla) { if (falla == null) fallas.Remove(M(que)); else fallas[M(que)] = falla; }
         public void Arrancar(string que) { servicios.Remove(M(que)); tareas.Remove(M(que)); fallas.Remove(M(que)); }
         public string Volcado()
@@ -181,17 +182,18 @@ namespace OptimizerRebuild
             else if (tareas.TryGetValue(M(ruta), out si)) { t.Estado = 1; t.Habilitada = si; }
             return t;
         }
-        int Escribir(string que, bool esta, Action hacer)
+        int Escribir(string que, bool esta, Action hacer, int falta, bool marca)
         {
             Pasos.Paso("equipo:antes-de-escribir"); Escrituras++;
             string f = Falla(que);
-            if (f == "acceso_denegado") return 5;
-            if (!esta) return 2;
+            if (f == "acceso_denegado" || (marca && f == "sin_marca")) return 5;
+            if (f == "desaparece") { servicios.Remove(M(que)); tareas.Remove(M(que)); fallas.Remove(M(que)); return falta; }
+            if (!esta) return falta;
             if (f != "no_conserva") hacer();
             Pasos.Paso("equipo:escrito"); return 0;
         }
-        public int PonerInicio(string nombre, bool plantilla, int inicio) { return Escribir(nombre, servicios.ContainsKey(M(nombre)), delegate { servicios[M(nombre)].Inicio = inicio; }); }
-        public int PonerRetraso(string nombre, bool plantilla, bool si) { return Escribir(nombre, servicios.ContainsKey(M(nombre)), delegate { servicios[M(nombre)].Retrasado = si; }); }
-        public int Habilitar(string ruta, bool si) { return Escribir(ruta, tareas.ContainsKey(M(ruta)), delegate { tareas[M(ruta)] = si; }); }
+        public int PonerInicio(string nombre, bool plantilla, int inicio) { return Escribir(nombre, servicios.ContainsKey(M(nombre)), delegate { servicios[M(nombre)].Inicio = inicio; }, 1060, false); }
+        public int PonerRetraso(string nombre, bool plantilla, bool si) { return Escribir(nombre, servicios.ContainsKey(M(nombre)), delegate { servicios[M(nombre)].Retrasado = si; }, 1060, true); }
+        public int Habilitar(string ruta, bool si) { return Escribir(ruta, tareas.ContainsKey(M(ruta)), delegate { tareas[M(ruta)] = si; }, 2, false); }
     }
 }

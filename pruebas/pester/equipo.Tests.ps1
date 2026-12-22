@@ -19,6 +19,24 @@ function New-Mezcla {
 function Get-Todo2($S) { $S.Registro.Volcado() + "`n--`n" + $S.Equipo.Volcado() }
 
 Describe 'Servicios y tareas' {
+    It 'si Windows acepta el inicio y rechaza la marca de inicio diferido, el servicio queda como estaba (B-01)' {
+        $s = New-Mezcla; $s.Equipo.Fallar('Medidor', 'sin_marca'); $antes = Get-Todo2 $s; $se = Open-Sesion $s; $a = $mezcla[1]
+        [void](Invoke-Aplicar $s $se @($a)); $e = @(@(Get-RespaldoEnDisco $s)[0].entradas | Where-Object { $_.id_atomo -ceq $a.id })[0]
+        "$($e.resultado) $($e.error.codigo) $((Get-Todo2 $s) -ceq $antes)" | Should BeExactly 'fallido ACCESO_DENEGADO True'
+        # Revertir sin confirmar no culpa a la persona: no hay nada que reponer
+        $r = Invoke-Revertir $s $se @(@{ id = $se.Respaldos[0].Doc.id }); @($r.intentos | Where-Object { $_.intento.error.codigo -ceq 'MODIFICADO_DESPUES' }).Count | Should Be 0
+        Get-Todo2 $s | Should BeExactly $antes
+    }
+    It 'si el servicio o la tarea dejan de existir justo antes de escribir, se omite con OBJETIVO_INEXISTENTE (B-02)' {
+        foreach ($x in @(@($mezcla[1], 'Medidor'), @($tarea, ($tarea.objetivo.carpeta + $tarea.objetivo.nombre)))) {
+            $s = New-Mezcla; $s.Equipo.Fallar($x[1], 'desaparece'); $se = Open-Sesion $s; [void](Invoke-Aplicar $s $se @($x[0]))
+            $e = @(@(Get-RespaldoEnDisco $s)[0].entradas | Where-Object { $_.id_atomo -ceq $x[0].id })[0]
+            # Se llegó a escribir: no lo frenó la relectura
+            "$($e.resultado) $($e.error.codigo) $($s.Equipo.Escrituras)" | Should BeExactly 'omitido OBJETIVO_INEXISTENTE 1'
+        }
+        foreach ($c in 2, 3, 1060) { (New-ErrorEquipo 'f' $c).codigo | Should BeExactly 'OBJETIVO_INEXISTENTE' }
+        (New-ErrorEquipo 'f' 5).codigo | Should BeExactly 'ACCESO_DENEGADO'
+    }
     It 'un corte en cualquier paso de aplicar se puede revertir entero, y nunca se cambia nada sin respaldo' {
         $s = New-Mezcla; $se = Open-Sesion $s; $s.Disco.Pasos.Revivir(); [void](Invoke-Aplicar $s $se $mezcla); $pasos = $s.Disco.Pasos.Cuenta; $mal = @()
         @($s.Disco.Pasos.Nombres | Where-Object { $_ -ceq 'equipo:escrito' }).Count | Should Be 4

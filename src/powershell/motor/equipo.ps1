@@ -44,16 +44,27 @@ function Test-MismoEquipo($A, $B) { $A.inicio -ceq $B.inicio -and [bool]$A.retra
 function Set-Equipo($Equipo, $Objetivo, $Estado) {
     if (Test-EsTarea $Objetivo) {
         $e = $Equipo.Habilitar($Objetivo.carpeta + $Objetivo.nombre, $Estado.habilitada)
-        if ($e) { New-ErrorDeWindows 'IRegisteredTask.Enabled' $e }; return
+        if ($e) { New-ErrorEquipo 'IRegisteredTask.Enabled' $e }; return
     }
     $n = $Objetivo.nombre; $de = [bool]$Objetivo.por_usuario; $f = 'ChangeServiceConfigW', 'ChangeServiceConfig2W'; if ($de) { $f = 'RegSetValueExW', 'RegSetValueExW' }
-    $e = $Equipo.PonerInicio($n, $de, $script:NumeroInicio[$Estado.inicio]); if ($e) { return New-ErrorDeWindows $f[0] $e }
+    $antes = $Equipo.Servicio($n).Inicio
+    $e = $Equipo.PonerInicio($n, $de, $script:NumeroInicio[$Estado.inicio]); if ($e) { return New-ErrorEquipo $f[0] $e }
     $automatico = $script:NumeroInicio[$Estado.inicio] -eq 2
     if (-not $automatico -and -not $Estado.ContainsKey('retrasado')) { return }
     $marca = $Estado.inicio -ceq 'automatico_retrasado'; if (-not $automatico) { $marca = [bool]$Estado.retrasado }
     if ($Equipo.Servicio($n).Retrasado -eq $marca) { return }
-    $e = $Equipo.PonerRetraso($n, $de, $marca); if ($e) { New-ErrorDeWindows $f[1] $e }
+    $e = $Equipo.PonerRetraso($n, $de, $marca); if (-not $e) { return }
+    # Sin la marca, el inicio vuelve a como estaba: el servicio no queda a medias (revisión T-016, B-01)
+    if ($antes -ne $script:NumeroInicio[$Estado.inicio]) { [void]$Equipo.PonerInicio($n, $de, $antes) }
+    New-ErrorEquipo $f[1] $e
 }
+# Que el servicio o la tarea ya no estén al escribir no es un error interno (ADR 0019): 2 y 3 (archivo o ruta), 1060 (servicio)
+function New-ErrorEquipo([string]$Funcion, [int]$Codigo) {
+    if (2, 3, 1060 -contains $Codigo) { return @{ codigo = 'OBJETIVO_INEXISTENTE'; mensaje = "$Funcion=$Codigo" } }
+    New-ErrorDeWindows $Funcion $Codigo
+}
+# Lo que no llegó a escribirse porque el objetivo ya no está se omite, como si no estuviera al releer
+function Get-ResultadoError($Error1) { if ($Error1.codigo -ceq 'OBJETIVO_INEXISTENTE') { 'omitido' } else { 'fallido' } }
 # Un servicio común y una tarea los escribe otro proceso de Windows, y releerlos alcanza. Una plantilla se escribe en el
 # registro: ahí hace falta la lectura independiente (ADR 0016). En memoria no hay registro que comparar
 function Test-AfueraEquipo($Sistema, $Objetivo) {
@@ -73,7 +84,7 @@ function Invoke-CambioEquipo($Sistema, $Entrada) {
     if (-not $actual.existia) { return @{ resultado = 'omitido'; error = @{ codigo = 'OBJETIVO_INEXISTENTE' } } }
     if (-not (Test-MismoEquipo $actual $Entrada.estado_previo)) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_ANTES' } } }
     $deja = @{ habilitada = $accion -ceq 'habilitar' }; if ($accion -ceq 'establecer_inicio') { $deja = @{ inicio = $Entrada.valor } }
-    $e = Set-Equipo $Sistema.Equipo $o $deja; if ($e) { return @{ resultado = 'fallido'; error = $e } }
+    $e = Set-Equipo $Sistema.Equipo $o $deja; if ($e) { return @{ resultado = (Get-ResultadoError $e); error = $e } }
     $despues = Get-CapturaEquipo $Sistema.Equipo $o
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
     if (-not $despues.existia -or -not (Test-CumpleEquipo $accion $Entrada $despues)) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
@@ -88,7 +99,7 @@ function Invoke-ReposicionEquipo($Sistema, $Entrada, [bool]$Confirma) {
     if (-not (Test-MismoEquipo $actual $previo)) {
         if (-not $Confirma -and -not (Test-CumpleEquipo $Entrada.accion $Entrada $actual)) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_DESPUES' } } }
         $deja = @{ habilitada = $previo.habilitada }; if (-not (Test-EsTarea $o)) { $deja = @{ inicio = $previo.inicio; retrasado = [bool]$previo.retrasado } }
-        $e = Set-Equipo $Sistema.Equipo $o $deja; if ($e) { return @{ resultado = 'fallido'; error = $e } }
+        $e = Set-Equipo $Sistema.Equipo $o $deja; if ($e) { return @{ resultado = (Get-ResultadoError $e); error = $e } }
         $despues = Get-CapturaEquipo $Sistema.Equipo $o
         if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }
         if (-not $despues.existia -or -not (Test-MismoEquipo $despues $previo)) { return @{ resultado = 'fallido'; error = @{ codigo = 'PROTEGIDO' } } }
