@@ -853,17 +853,8 @@
       {
         "aplicacion": "todos_o_ninguno",
         "atomos": [
-          "opt-ea3d977a68bec435"
-        ],
-        "id": "componentes.legacycomponents",
-        "recomendacion": "opcional",
-        "tema": "componentes"
-      },
-      {
-        "aplicacion": "todos_o_ninguno",
-        "atomos": [
-          "opt-259b32a602a52b75",
-          "opt-05cf2290508d4f74"
+          "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75"
         ],
         "id": "componentes.powershell-2",
         "recomendacion": "opcional",
@@ -8079,7 +8070,7 @@
       },
       "reversion": {
         "codigo": {
-          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -ne '0') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
+          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -eq '1') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
           "interprete": "powershell"
         },
         "estrategia": "codigo",
@@ -8408,57 +8399,6 @@
       "id": "opt-a564e30697ca920f",
       "objetivo": {
         "nombre": "Recall"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    "opt-ea3d977a68bec435": {
-      "accion": "deshabilitar",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "bajo"
-      },
-      "id": "opt-ea3d977a68bec435",
-      "objetivo": {
-        "nombre": "LegacyComponents"
       },
       "relaciones": {
         "conflictos": [],
@@ -20995,23 +20935,26 @@
         },
         "build": {
           "evidencia": {
-            "fuente": "admx_supportedOn",
+            "fuente": "policy_csp",
             "nivel": "verificado",
-            "referencia": "WindowsCopilot.admx"
+            "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
           },
           "rangos": [
             {
-              "minimo": 22000
+              "minimo": 26100
             }
           ]
         },
         "ediciones": {
           "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
           },
           "incluye": [
-            "*"
+            "Education",
+            "Enterprise",
+            "Pro"
           ]
         }
       },
@@ -37616,55 +37559,6 @@
       ]
     },
     {
-      "caso": "sola-componentes.legacycomponents",
-      "entorno": {
-        "arquitectura": "x64",
-        "build": 26100,
-        "familia": "Pro",
-        "motor_acciones": {
-          "appx": [
-            "desaprovisionar",
-            "desinstalar"
-          ],
-          "capacidad": [
-            "quitar"
-          ],
-          "caracteristica_opcional": [
-            "deshabilitar",
-            "habilitar"
-          ],
-          "comando": [
-            "ejecutar"
-          ],
-          "registro": [
-            "crear_clave",
-            "eliminar_valor",
-            "establecer_valor"
-          ],
-          "servicio": [
-            "establecer_inicio"
-          ],
-          "tarea_programada": [
-            "deshabilitar",
-            "habilitar"
-          ]
-        },
-        "proceso": "S-1-5-21-1111111111-2222222222-3333333333-1001",
-        "ubr": 1,
-        "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
-      },
-      "espera": {
-        "arrastrados": [],
-        "orden": [
-          "opt-ea3d977a68bec435"
-        ]
-      },
-      "hallazgo": "T-007",
-      "seleccion": [
-        "componentes.legacycomponents"
-      ]
-    },
-    {
       "caso": "sola-componentes.powershell-2",
       "entorno": {
         "arquitectura": "x64",
@@ -37705,8 +37599,8 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "opt-259b32a602a52b75",
-          "opt-05cf2290508d4f74"
+          "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75"
         ]
       },
       "hallazgo": "T-007",
@@ -41000,7 +40894,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -41413,9 +41306,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -41732,7 +41624,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -42093,9 +41984,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -42236,7 +42126,6 @@
         "componentes.printing-xpsservices-features",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.powershell-2",
-        "componentes.legacycomponents",
         "componentes.grabacion-de-acciones",
         "cuentas-nuevas.zunevideo",
         "cuentas-nuevas.yourphone",
@@ -42757,9 +42646,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -43076,7 +42964,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -43283,7 +43170,6 @@
           "reg-6531ccf65cf0042e",
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
-          "reg-cab370b7ecf69f9b",
           "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
@@ -43436,9 +43322,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -43755,7 +43640,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -44116,9 +44000,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -44435,7 +44318,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -44796,9 +44678,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -44939,7 +44820,6 @@
         "componentes.printing-xpsservices-features",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.powershell-2",
-        "componentes.legacycomponents",
         "componentes.grabacion-de-acciones",
         "cuentas-nuevas.zunevideo",
         "cuentas-nuevas.yourphone",
@@ -45460,9 +45340,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -45779,7 +45658,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -45986,7 +45864,6 @@
           "reg-6531ccf65cf0042e",
           "apx-4f883a80f4103481",
           "apx-f10b89069418a316",
-          "reg-cab370b7ecf69f9b",
           "opt-a564e30697ca920f",
           "reg-4ef170d5a87eb506",
           "svc-2953831ef56b0a27",
@@ -46139,9 +46016,8 @@
           "apx-bf7bedbb55977a96",
           "apx-925297e7ba366c02",
           "apx-88401c704c9ec452",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -46458,7 +46334,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -48332,9 +48207,8 @@
       "espera": {
         "arrastrados": [],
         "orden": [
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -48344,7 +48218,6 @@
       "hallazgo": "T-007",
       "seleccion": [
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",
@@ -49025,9 +48898,8 @@
           "reg-fac48c8a410b200c",
           "reg-dbc63bb141765ae0",
           "reg-0b3ad5a862f68b8d",
-          "opt-ea3d977a68bec435",
-          "opt-259b32a602a52b75",
           "opt-05cf2290508d4f74",
+          "opt-259b32a602a52b75",
           "opt-199adb769a6bfcf5",
           "opt-73b5c64b1f4fe1fa",
           "opt-938be0466838bf8f",
@@ -49329,7 +49201,6 @@
         "cuentas-nuevas.yourphone",
         "cuentas-nuevas.zunevideo",
         "componentes.grabacion-de-acciones",
-        "componentes.legacycomponents",
         "componentes.powershell-2",
         "componentes.printing-foundation-internetprinting-client",
         "componentes.printing-xpsservices-features",

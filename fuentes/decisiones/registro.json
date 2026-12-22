@@ -8421,17 +8421,29 @@
       "accion": "establecer_valor",
       "build": {
         "evidencia": {
-          "fuente": "admx_supportedOn",
+          "fuente": "policy_csp",
           "nivel": "verificado",
-          "referencia": "WindowsCopilot.admx"
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
         },
         "rangos": [
           {
-            "minimo": 22000
+            "minimo": 26100
           }
         ]
       },
       "colmena": "HKLM",
+      "ediciones": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "incluye": [
+          "Education",
+          "Enterprise",
+          "Pro"
+        ]
+      },
       "microsoft": [
         {
           "documento": "admx",
@@ -8453,8 +8465,8 @@
       "riesgo": "bajo",
       "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
       "textos": {
-        "advertencia": "Microsoft se contradice sobre si rige en Windows Pro. Falta medirlo: si no hace efecto en Pro, la opción se va a ocultar.",
-        "descripcion": "Windows saca la aplicación Copilot si no la instalaste vos, no la abriste en 28 días y también está Microsoft 365 Copilot. Vale para todas las cuentas del equipo.",
+        "advertencia": "Al revertir, Windows deja de quitarla, pero en las otras cuentas donde ya la quitó no vuelve sola: hay que bajarla de la Tienda.",
+        "descripcion": "Windows quita la aplicación Copilot, no Microsoft 365 Copilot, en cada cuenta donde están instaladas las dos, Copilot no la instaló la persona y no se abrió en 28 días. Vale para todas las cuentas del equipo.",
         "titulo": "Quitar Copilot con la directiva de Microsoft"
       },
       "tipo_dato": "REG_DWORD",

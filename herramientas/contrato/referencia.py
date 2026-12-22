@@ -30,9 +30,11 @@ class Registro:
     equipo (ADR 0019): {servicios: {nombre: {inicio, retrasado, en_ejecucion, clase, falla}}, tareas: {ruta:
     {habilitada, falla}}}. falla: 'ilegible', 'acceso_denegado' al escribir, o 'no_conserva'.
     ADR 0021: apps: {nombre: {instalado (para el usuario destino), aprovisionado}}; caracteristicas: {nombre: {estado}} y
-    capacidades: {nombre: {estado}}, con los estados de DISM y los pendientes (<estado>_pendiente); comandos: {interprete:
+    capacidades: {nombre: {estado}}, con los estados de DISM y los pendientes (<estado>_pendiente). Una característica
+    madre lleva hijas: [nombres]; apagarla apaga las hijas, encenderla no las enciende. comandos: {id del átomo:
     {actual, deja}}, una simulación del valor que el comando cambia: la captura lee actual, aplicar deja deja y revertir
-    repone el valor inicial. Un comando falla además con 'codigo_salida' (sale con otro código) o 'tiempo'."""
+    repone el valor inicial; el código del átomo no se ejecuta. Un comando falla además con 'codigo_salida' (sale con otro
+    código) o 'tiempo'."""
 
     def __init__(self, claves, fallas=None, equipo=None):
         self.equipo = {k: {m(n): {'nombre': n, **({'retrasado': False} if k == 'servicios' else {}), **x} for n, x in (equipo or {}).get(k, {}).items()} for k in CLASES}
@@ -100,6 +102,8 @@ class Registro:
 def resolver(atomo, sid):
     """objetivo_resuelto. La colmena dice dónde se escribe; alcance no interviene."""
     o = atomo['objetivo']
+    if atomo['tipo'] == 'comando':  # el id lo usa solo la simulación para distinguir dos comandos del mismo intérprete
+        return {**o, 'id_atomo': idatomo.derivar_id(atomo)}
     if atomo['tipo'] != 'registro':
         return dict(o)
     r = {k: o[k] for k in ('ruta', 'vista', 'nombre') if k in o}
@@ -136,7 +140,7 @@ def en_equipo(o, reg):
     if c == 'tareas':
         return reg.equipo['tareas'].get(m(o['carpeta'] + o['nombre']))
     if c != 'servicios':
-        return reg.equipo[c].get(m(o['interprete'] if c == 'comandos' else o['nombre']))
+        return reg.equipo[c].get(m(o['id_atomo'] if c == 'comandos' else o['nombre']))
     x = reg.equipo['servicios'].get(m(o['nombre']))
     return x if x and x.get('clase', 'servicio') == ('plantilla' if o['por_usuario'] else 'servicio') else None
 
@@ -208,6 +212,10 @@ def dejar(o, estado, reg):
         return None
     if c in ('caracteristicas', 'capacidades'):
         x['estado'] = estado['estado']
+        for h in x.get('hijas', []) if x['estado'].startswith('deshabilitada') else []:  # DISM apaga las hijas con la madre
+            hija = reg.equipo['caracteristicas'].get(m(h))
+            if hija and not hija['estado'].startswith('deshabilitada'):
+                hija['estado'] = 'deshabilitada'
         return None
     if c == 'comandos':
         x['actual'] = x['deja'] if estado.get('ejecutar') else estado['valor_inicial']

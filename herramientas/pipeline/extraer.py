@@ -146,7 +146,7 @@ def armar(normalizados, decisiones, lock, auditoria):
             'relaciones': {'conflictos': [], 'depende_de': []},
             'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']},
                            'build': d.get('build', {'evidencia': desconocida}),
-                           'ediciones': {'evidencia': desconocida, 'incluye': ['*']}},
+                           'ediciones': d.get('ediciones', {'evidencia': desconocida, 'incluye': ['*']})},
             'reversion': {'estrategia': 'ninguna', 'motivo': 'datos_eliminados', 'reversibilidad': 'irreversible'} if d.get('irreversible') else
                          {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'},
             'procedencia': procedencia(registros, d['microsoft'], lock, auditoria)})

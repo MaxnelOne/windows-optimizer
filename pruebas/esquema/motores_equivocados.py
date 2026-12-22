@@ -198,6 +198,8 @@ EQUIPO = [
     ('0021: no cuenta el pendiente de reinicio', "x['estado'].removesuffix('_pendiente')", "x['estado']"),
     ('0021: repone el comando sin mirar si lo cambiaron', "'aplicado': x['actual'] == x['deja']}", "'aplicado': True}"),
     ('0021: muestra las apps con otra cuenta', "atomo['tipo'] in ('comando', 'appx') and", "atomo['tipo'] == 'comando' and"),
+    ('0021: no apaga las hijas con la madre', "if x['estado'].startswith('deshabilitada') else []:", "if False else []:"),
+    ('0021: distingue los comandos por intérprete', "m(o['id_atomo'] if c == 'comandos' else o['nombre'])", "m(o['interprete'] if c == 'comandos' else o['nombre'])"),
     ('0019: no relee después de volver', "        if comparable(capturar_equipo(o, reg)) != previo:\n", "        if False:\n"),
 ]
 

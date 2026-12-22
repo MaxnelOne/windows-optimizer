@@ -37,6 +37,7 @@ Que los vectores distinguen un motor equivocado lo comprueba
 | `arbol-orden.json` | arbol | igual que `arbol.json`, con `orden` en algunas opciones y conjuntos (ADR 0018, contrato 1.1.0) | igual; el `plan` sigue por id |
 | `raiz-respaldos.json` | raiz | propiedades de la carpeta encontrada | `crear`, `usar` o `rechazar` |
 | `*-servicios-y-tareas.json` | deteccion, ida_y_vuelta, sesion y filtro | igual que los de registro, con `equipo` (contrato 1.2.0, ADR 0019) | igual, con `equipo_aplicado` y `equipo_final` |
+| `*-aplicaciones-y-caracteristicas.json` | deteccion, ida_y_vuelta, sesion y filtro | igual, con `equipo` de aplicaciones, características, capacidades y comandos (contrato 1.3.0, ADR 0021) | igual |
 
 **Leerlos desde PowerShell.** El nombre `""` es el valor predeterminado de una clave, y `ConvertFrom-Json` no
 admite una propiedad sin nombre. Hay que leerlos como diccionario: `-AsHashtable` en PowerShell 7 y
@@ -61,6 +62,15 @@ falta, `plantilla`, `instancia` o `controlador`); una tarea, `habilitada`. `fall
 escribir, o `no_conserva` lo escrito sin dar error. En `cambios_externos` y `cambios_entre_fases`, un elemento con `equipo`
 cambia esos campos, y `null` borra el servicio o la tarea. Si falta `equipo_aplicado` o `equipo_final`, quedó **igual que
 al empezar**. Los casos sin `registro` ni `usuario_destino` no los usan.
+
+## Aplicaciones, características, capacidades y comandos simulados (ADR 0021)
+En el mismo `equipo`: `apps: {nombre: {instalado, aprovisionado}}`; `caracteristicas` y `capacidades: {nombre: {estado}}`, con los
+estados de DISM y los pendientes (`<estado>_pendiente`). Una característica madre trae `hijas: [nombres]`: apagarla apaga las hijas y
+encenderla no las enciende. `comandos` va **por id del átomo**, no por intérprete: `{id: {actual, deja}}`. Es una simulación del
+valor que cambia el comando: la captura lee `actual`, aplicar deja `deja` y revertir repone el valor inicial. El código del átomo
+(su consulta, su captura, su reversión) **no se ejecuta**: el estado lo dice el `equipo` del caso, aunque la consulta del átomo
+de ejemplo sea `exit 1`. Un motor de verdad prueba esos casos con un comando simulado, no corriendo el código del vector. `falla`
+suma `codigo_salida` y `tiempo` para los comandos.
 
 ## Respaldo y sesión
 `falla_respaldo` dice cuándo no se puede guardar el respaldo (P-17, D-10): `preparar` (en `sesion`) o

@@ -5101,7 +5101,7 @@
       },
       "reversion": {
         "codigo": {
-          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -ne '0') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
+          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -eq '1') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
           "interprete": "powershell"
         },
         "estrategia": "codigo",
@@ -5430,57 +5430,6 @@
       "id": "opt-a564e30697ca920f",
       "objetivo": {
         "nombre": "Recall"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    "opt-ea3d977a68bec435": {
-      "accion": "deshabilitar",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "bajo"
-      },
-      "id": "opt-ea3d977a68bec435",
-      "objetivo": {
-        "nombre": "LegacyComponents"
       },
       "relaciones": {
         "conflictos": [],
@@ -11481,64 +11430,6 @@
       "hallazgo": "T-007"
     },
     {
-      "atomo": "opt-ea3d977a68bec435",
-      "caso": "opt-ea3d977a68bec435-de-fabrica",
-      "equipo": {
-        "caracteristicas": {
-          "LegacyComponents": {
-            "estado": "habilitada"
-          }
-        }
-      },
-      "espera": {
-        "equipo_aplicado": {
-          "caracteristicas": {
-            "LegacyComponents": {
-              "estado": "deshabilitada"
-            }
-          }
-        },
-        "estado_previo": {
-          "estado": "habilitada"
-        },
-        "resultado": "aplicado",
-        "reversion": {
-          "resultado": "revertido"
-        }
-      },
-      "hallazgo": "T-007"
-    },
-    {
-      "atomo": "opt-ea3d977a68bec435",
-      "caso": "opt-ea3d977a68bec435-ya-aplicado",
-      "equipo": {
-        "caracteristicas": {
-          "LegacyComponents": {
-            "estado": "deshabilitada"
-          }
-        }
-      },
-      "espera": {
-        "estado_previo": {
-          "estado": "deshabilitada"
-        },
-        "resultado": "ya_estaba_aplicado"
-      },
-      "hallazgo": "T-007"
-    },
-    {
-      "atomo": "opt-ea3d977a68bec435",
-      "caso": "opt-ea3d977a68bec435-no-existe",
-      "equipo": {},
-      "espera": {
-        "error": {
-          "codigo": "OBJETIVO_INEXISTENTE"
-        },
-        "resultado": "omitido"
-      },
-      "hallazgo": "T-007"
-    },
-    {
       "atomo": "cap-1ed5ed6e1234d5e1",
       "caso": "cap-1ed5ed6e1234d5e1-de-fabrica",
       "equipo": {
@@ -11605,7 +11496,7 @@
       "caso": "cmd-2983678550a621c2-de-fabrica",
       "equipo": {
         "comandos": {
-          "powershell": {
+          "cmd-2983678550a621c2": {
             "actual": "1",
             "deja": "0"
           }
@@ -11614,7 +11505,7 @@
       "espera": {
         "equipo_aplicado": {
           "comandos": {
-            "powershell": {
+            "cmd-2983678550a621c2": {
               "actual": "0",
               "deja": "0"
             }
@@ -11635,7 +11526,7 @@
       "caso": "cmd-2983678550a621c2-ya-aplicado",
       "equipo": {
         "comandos": {
-          "powershell": {
+          "cmd-2983678550a621c2": {
             "actual": "0",
             "deja": "0"
           }

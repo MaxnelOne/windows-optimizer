@@ -159,7 +159,7 @@
       },
       "reversion": {
         "codigo": {
-          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -ne '0') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
+          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -eq '1') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
           "interprete": "powershell"
         },
         "estrategia": "codigo",

@@ -5101,7 +5101,7 @@
       },
       "reversion": {
         "codigo": {
-          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -ne '0') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
+          "codigo": "if ($env:OPTIMIZER_VALOR_INICIAL -eq '1') {\n    powercfg.exe /hibernate on\n    exit $LASTEXITCODE\n}",
           "interprete": "powershell"
         },
         "estrategia": "codigo",
@@ -5430,57 +5430,6 @@
       "id": "opt-a564e30697ca920f",
       "objetivo": {
         "nombre": "Recall"
-      },
-      "relaciones": {
-        "conflictos": [],
-        "depende_de": []
-      },
-      "requisitos": {
-        "arquitecturas": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        },
-        "build": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          }
-        },
-        "ediciones": {
-          "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
-          },
-          "incluye": [
-            "*"
-          ]
-        }
-      },
-      "reversion": {
-        "estrategia": "restaurar_estado_previo",
-        "motivo": "estado_previo_capturable",
-        "reversibilidad": "reversible"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    "opt-ea3d977a68bec435": {
-      "accion": "deshabilitar",
-      "alcance": "sistema",
-      "efectos": {
-        "directiva": {
-          "es_directiva": false
-        },
-        "requiere": "reiniciar",
-        "riesgo": "bajo"
-      },
-      "id": "opt-ea3d977a68bec435",
-      "objetivo": {
-        "nombre": "LegacyComponents"
       },
       "relaciones": {
         "conflictos": [],
@@ -18017,23 +17966,26 @@
         },
         "build": {
           "evidencia": {
-            "fuente": "admx_supportedOn",
+            "fuente": "policy_csp",
             "nivel": "verificado",
-            "referencia": "WindowsCopilot.admx"
+            "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
           },
           "rangos": [
             {
-              "minimo": 22000
+              "minimo": 26100
             }
           ]
         },
         "ediciones": {
           "evidencia": {
-            "fuente": "ninguna",
-            "nivel": "desconocido"
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
           },
           "incluye": [
-            "*"
+            "Education",
+            "Enterprise",
+            "Pro"
           ]
         }
       },
@@ -23324,7 +23276,6 @@
         "opt-938be0466838bf8f",
         "opt-a25d37e57a11eaa7",
         "opt-a564e30697ca920f",
-        "opt-ea3d977a68bec435",
         "cmd-2983678550a621c2"
       ],
       "caso": "todo-el-catalogo-sobre-otros-valores",
@@ -23440,9 +23391,6 @@
           }
         },
         "caracteristicas": {
-          "LegacyComponents": {
-            "estado": "habilitada"
-          },
           "MicrosoftWindowsPowerShellV2": {
             "estado": "habilitada"
           },
@@ -23466,7 +23414,7 @@
           }
         },
         "comandos": {
-          "powershell": {
+          "cmd-2983678550a621c2": {
             "actual": "1",
             "deja": "0"
           }
@@ -27544,12 +27492,6 @@
           },
           {
             "estado_previo": {
-              "estado": "habilitada"
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
               "valor_inicial": "1"
             },
             "resultado": "aplicado"
@@ -27667,9 +27609,6 @@
             }
           },
           "caracteristicas": {
-            "LegacyComponents": {
-              "estado": "deshabilitada"
-            },
             "MicrosoftWindowsPowerShellV2": {
               "estado": "deshabilitada"
             },
@@ -27693,7 +27632,7 @@
             }
           },
           "comandos": {
-            "powershell": {
+            "cmd-2983678550a621c2": {
               "actual": "0",
               "deja": "0"
             }
@@ -27788,9 +27727,6 @@
         },
         "estado": "completo",
         "intentos": [
-          {
-            "resultado": "revertido"
-          },
           {
             "resultado": "revertido"
           },
@@ -31841,7 +31777,6 @@
         "opt-938be0466838bf8f",
         "opt-a25d37e57a11eaa7",
         "opt-a564e30697ca920f",
-        "opt-ea3d977a68bec435",
         "cmd-2983678550a621c2"
       ],
       "caso": "todo-el-catalogo-sobre-un-perfil-vacio",
@@ -31957,9 +31892,6 @@
           }
         },
         "caracteristicas": {
-          "LegacyComponents": {
-            "estado": "habilitada"
-          },
           "MicrosoftWindowsPowerShellV2": {
             "estado": "habilitada"
           },
@@ -31983,7 +31915,7 @@
           }
         },
         "comandos": {
-          "powershell": {
+          "cmd-2983678550a621c2": {
             "actual": "1",
             "deja": "0"
           }
@@ -34681,12 +34613,6 @@
           },
           {
             "estado_previo": {
-              "estado": "habilitada"
-            },
-            "resultado": "aplicado"
-          },
-          {
-            "estado_previo": {
               "valor_inicial": "1"
             },
             "resultado": "aplicado"
@@ -34804,9 +34730,6 @@
             }
           },
           "caracteristicas": {
-            "LegacyComponents": {
-              "estado": "deshabilitada"
-            },
             "MicrosoftWindowsPowerShellV2": {
               "estado": "deshabilitada"
             },
@@ -34830,7 +34753,7 @@
             }
           },
           "comandos": {
-            "powershell": {
+            "cmd-2983678550a621c2": {
               "actual": "0",
               "deja": "0"
             }
@@ -34925,9 +34848,6 @@
         },
         "estado": "completo",
         "intentos": [
-          {
-            "resultado": "revertido"
-          },
           {
             "resultado": "revertido"
           },

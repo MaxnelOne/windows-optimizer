@@ -329,9 +329,9 @@ Vale lo mismo que en la tanda 2: los de la tabla con "no" son los primeros candi
 
 ## Desactivar Copilot (T-017, `ia.copilot`)
 
-- V-11: `RemoveMicrosoftCopilotApp` en Pro. La ADMX local dice que rige en Pro y la tabla del CSP dice que no. Con Copilot y
-  Microsoft 365 Copilot instalados, sin abrirlos en 28 días: ¿la directiva los quita? Si en Pro no hace nada, `reg-cab370b7ecf69f9b` se
-  oculta en Pro.
+- V-11: `RemoveMicrosoftCopilotApp` en Pro, build 26100 o más nuevo. La ADMX local la da para Pro. Con Copilot y Microsoft 365
+  Copilot instalados, Copilot no instalado a mano y sin abrirlo en 28 días: ¿la directiva quita Copilot en otra cuenta? Al borrar el
+  valor, ¿vuelve sola? (La opción dice que no.) Si en Pro no hace nada, Pro sale de sus ediciones.
 - Después de quitar Copilot, ¿la tecla Copilot abre la búsqueda? Si abre otra cosa, hace falta `SetCopilotHardwareKey`, que hoy no tiene fuentes.
 - `TurnOffWindowsCopilot` está obsoleta y `ShowCopilotButton` era del panel anterior: no entran.
 
@@ -371,8 +371,10 @@ Las preguntas del contrato (V-6 a V-10) están en el ADR 0021. **Antes del paque
 - V-7: quitar el aprovisionamiento y ver si la Tienda la ofrece de nuevo.
 - Que lo marcado en `rompe` rompa eso y nada más (Tienda, compras, Calculadora, Xbox, Bloc de notas, Terminal, Fotos, Paint, Recortes,
   Reproductor multimedia).
-- V-8: apagar y volver a encender sin red las 8 características (`Recall`, `Printing-XPSServices-Features`, `SmbDirect`,
-  `LegacyComponents`, PowerShell 2, `Printing-Foundation-InternetPrinting-Client`, `WorkFolders-Client`). ¿Existen todas en 24H2 y 25H2?
+- V-8: apagar y volver a encender sin red las 7 características (`Recall`, `Printing-XPSServices-Features`, `SmbDirect`, PowerShell 2
+  en sus dos partes, `Printing-Foundation-InternetPrinting-Client`, `WorkFolders-Client`). ¿Existen todas en 24H2 y 25H2? Madre e
+  hija: con `MicrosoftWindowsPowerShellV2` (hija) antes que `...V2Root` (madre), ¿revertir deja las dos como estaban? Y apagando solo
+  `LegacyComponents`, ¿se apaga `DirectPlay` y al encender la madre sin `-All` queda apagado? (Por eso quedó afuera.)
 - V-9: quitar `App.StepsRecorder` y volver a agregarla, con y sin red.
 - V-10: `powercfg /hibernate off`, reiniciar y revertir: ¿`HibernateEnabled` vuelve a 1 y vuelve el inicio rápido?
 
