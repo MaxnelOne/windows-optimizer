@@ -146,11 +146,13 @@ function Invoke-ReversionEntrada($Sistema, $Acciones, $Entrada, [bool]$Confirma)
     & $script:Tipos[$Entrada.tipo].Reponer $Sistema $Entrada $Confirma
 }
 # Solo registro: es el único tipo que deja claves_restantes. Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron. Si un
-# borrado no llegó a Windows la lista queda como estaba, y se anota en Salida.sin_confirmar
+# borrado no llegó a Windows la lista queda como estaba, y se anota en Salida.sin_confirmar. Con Restantes (posiciones de
+# las entradas que pueden tener claves, de Invoke-Revertir) recorre solo esas, en el mismo orden; sin él, todas
 function Update-Restantes($Sistema, $Respaldos, $Menos, $Salida) {
     foreach ($r in $Respaldos) {
         $cambio = $false
-        foreach ($e in $r.Doc.entradas) {
+        $lista = $r.Doc.entradas; if ($null -ne $r.Restantes) { $lista = @(foreach ($j in $r.Restantes) { $r.Doc.entradas[$j] }) }
+        foreach ($e in $lista) {
             $i = Get-UltimoIntento $e
             if (-not $i -or -not $i.claves_restantes -or [object]::ReferenceEquals($e, $Menos)) { continue }
             # Sin la colmena cargada no se sabe si siguen estando: la lista no se toca
@@ -195,6 +197,12 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
         else { $avisos += @{ clave = 'ui.respaldo.ilegible'; datos = @{ ruta = $r.Carpeta } } }
     }
     $orden = @(Get-OrdenReversion $leidos $Seleccion)
+    # Las entradas que todavía tienen claves por borrar: con 333 entradas, recorrerlas todas en cada paso era lo que más
+    # tardaba al revertir
+    foreach ($r in $leidos) {
+        $r.Restantes = New-Object 'Collections.Generic.SortedSet[int]'
+        for ($j = 0; $j -lt $r.Doc.entradas.Count; $j++) { $u = Get-UltimoIntento $r.Doc.entradas[$j]; if ($u -and $u.claves_restantes) { [void]$r.Restantes.Add($j) } }
+    }
     if (-not $orden.Count) { return @{ causa = 'vacio' } }
 
     # Espacio de todos los que se van a actualizar, y una sola reserva en la carpeta del primero
@@ -224,6 +232,7 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
         if ($i.sin_confirmar) { $salida.sin_confirmar = $i.sin_confirmar; $i.Remove('sin_confirmar') }
         $i.momento_utc = Get-Momento $Sistema; $i.motor = $Sistema.Motor; $i.proceso = @{ sid = $Sistema.ProcesoSid }
         $e['reversiones'] = [object[]](@($e.reversiones | Where-Object { $_ }) + @([OptimizerRebuild.Json]::Copiar($i)))
+        if ($i.claves_restantes) { [void]$r.Restantes.Add([int]$e.secuencia - 1) }
         $cambiados = @($r)
         if (-not $salida.sin_confirmar) { $cambiados += @(Update-Restantes $Sistema $leidos $e $salida | Where-Object { -not [object]::ReferenceEquals($_, $r) }) }
         $falto = $null
