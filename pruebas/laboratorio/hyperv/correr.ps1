@@ -176,12 +176,27 @@ try {
     $r = [Diagnostics.Stopwatch]::StartNew()
     if ($vm.State -ne 'Off') { Stop-VM -VM $vm -TurnOff -Force }
     try {
-        Restore-VMSnapshot -VMSnapshot (Get-VMSnapshot -VM $vm -Name $d.punto) -Confirm:$false
-        Start-VM -VM $vm
-    }
-    catch {
-        if ("$_" -notmatch '800705AA') { throw }
-        $informe.estado = 'ocupado'; $codigo = 3; $informe.mensaje = "No hay memoria para prender $vmNombre (0x800705AA)."; return
+        # Sin memoria, Hyper-V falla con 0x800705AA aunque el contador diga que alcanzaba: con -Esperar se
+        # apaga la VM a medio prender y se reintenta hasta que se acabe la espera
+        while ($true) {
+            try {
+                Restore-VMSnapshot -VMSnapshot (Get-VMSnapshot -VM $vm -Name $d.punto) -Confirm:$false
+                Start-VM -VM $vm
+                break
+            }
+            catch {
+                $texto = "$($_.Exception.Message) $($_.Exception.InnerException) $_"
+                if ($texto -notmatch '800705AA') { throw }
+                for ($i = 0; $i -lt 30 -and (Get-VM -Name $vmNombre).State -ne 'Off'; $i++) {
+                    try { Stop-VM -VM $vm -TurnOff -Force -ErrorAction Stop } catch { Start-Sleep -Seconds 2 }
+                }
+                if ($espera.Elapsed.TotalSeconds -ge $Esperar) {
+                    $informe.estado = 'ocupado'; $codigo = 3
+                    $informe.mensaje = "No hay memoria para prender $vmNombre (0x800705AA). Usa -Esperar para que espere."; return
+                }
+                Start-Sleep -Seconds 30
+            }
+        }
     }
     finally { if ($arranqueTomado) { $arranque.ReleaseMutex(); $arranqueTomado = $false } }
     if ($ConRed) { Connect-VMNetworkAdapter -VMName $vmNombre -SwitchName $Conmutador }
