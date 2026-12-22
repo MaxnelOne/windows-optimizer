@@ -44,7 +44,7 @@
       "nombre": "Clipchamp.Clipchamp",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca el editor de video Clipchamp de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca el editor de video Clipchamp de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Clipchamp"
       },
       "tipo": "appx"
@@ -54,7 +54,7 @@
       "nombre": "Microsoft.BingNews",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Noticias de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Noticias de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Noticias"
       },
       "tipo": "appx"
@@ -64,7 +64,7 @@
       "nombre": "Microsoft.BingWeather",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación El Tiempo de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación El Tiempo de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar El Tiempo"
       },
       "tipo": "appx"
@@ -74,7 +74,7 @@
       "nombre": "Microsoft.GamingApp",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca la aplicación Xbox de tu cuenta. Dejás de ver tu biblioteca de juegos de PC Game Pass desde ella. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Xbox de tu cuenta. Dejás de ver tu biblioteca de juegos de PC Game Pass desde ella. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "riesgo": "Dejan de andar la biblioteca de PC Game Pass y la instalación de sus juegos desde la aplicación. Los juegos ya instalados siguen abriendo desde el menú Inicio.",
         "titulo": "Quitar la aplicación Xbox"
       },
@@ -85,7 +85,7 @@
       "nombre": "Microsoft.GetHelp",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Obtener ayuda de tu cuenta. Algunos solucionadores de problemas de Configuración la usan y pueden pedir reinstalarla. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Obtener ayuda de tu cuenta. Algunos solucionadores de problemas de Configuración la usan y pueden pedir reinstalarla. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Obtener ayuda"
       },
       "tipo": "appx"
@@ -95,7 +95,7 @@
       "nombre": "Microsoft.Getstarted",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Consejos de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Consejos de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Consejos"
       },
       "tipo": "appx"
@@ -103,9 +103,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.MicrosoftSolitaireCollection",
-      "riesgo": "bajo",
+      "riesgo": "alto",
       "textos": {
-        "descripcion": "Saca los juegos de cartas de Microsoft de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca los juegos de cartas de Microsoft de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
+        "riesgo": "El progreso de las partidas que esté solo en este equipo puede perderse y no volver al revertir.",
         "titulo": "Quitar Microsoft Solitaire Collection"
       },
       "tipo": "appx"
@@ -113,9 +114,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.MicrosoftStickyNotes",
-      "riesgo": "bajo",
+      "riesgo": "alto",
       "textos": {
-        "descripcion": "Saca la aplicación Notas rápidas de tu cuenta. Las notas que no estén sincronizadas con tu cuenta Microsoft se pierden. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Notas rápidas de tu cuenta. Las notas que no estén sincronizadas con tu cuenta Microsoft se pierden. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
+        "riesgo": "Las notas que estén solo en este equipo se pierden y no vuelven al revertir: la aplicación vuelve vacía.",
         "titulo": "Quitar Notas rápidas"
       },
       "tipo": "appx"
@@ -123,9 +125,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.OutlookForWindows",
-      "riesgo": "bajo",
+      "riesgo": "alto",
       "textos": {
-        "descripcion": "Saca el nuevo Outlook para Windows de tu cuenta. El correo sigue en el servidor; lo que tengas solo en el equipo se pierde. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca el nuevo Outlook para Windows de tu cuenta. El correo sigue en el servidor; lo que tengas solo en el equipo puede perderse. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
+        "riesgo": "Lo que tengas solo en este equipo puede perderse y no volver al revertir.",
         "titulo": "Quitar el nuevo Outlook"
       },
       "tipo": "appx"
@@ -133,9 +136,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.PowerAutomateDesktop",
-      "riesgo": "bajo",
+      "riesgo": "alto",
       "textos": {
-        "descripcion": "Saca la aplicación Power Automate de tu cuenta. Los flujos guardados en el equipo dejan de correr. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Power Automate de tu cuenta. Los flujos guardados en el equipo dejan de correr. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
+        "riesgo": "Los flujos que estén solo en este equipo pueden perderse y no volver al revertir.",
         "titulo": "Quitar Power Automate"
       },
       "tipo": "appx"
@@ -145,7 +149,7 @@
       "nombre": "Microsoft.Todos",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación de tareas To Do de tu cuenta. Las listas siguen en tu cuenta Microsoft. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación de tareas To Do de tu cuenta. Las listas siguen en tu cuenta Microsoft. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Microsoft To Do"
       },
       "tipo": "appx"
@@ -153,9 +157,10 @@
     {
       "accion": "desinstalar",
       "nombre": "Microsoft.WindowsAlarms",
-      "riesgo": "bajo",
+      "riesgo": "alto",
       "textos": {
-        "descripcion": "Saca la aplicación Reloj de tu cuenta. Dejan de sonar las alarmas y los temporizadores que hayas puesto. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Reloj de tu cuenta. Dejan de sonar las alarmas y los temporizadores que hayas puesto. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
+        "riesgo": "Las alarmas y los temporizadores que pusiste pueden perderse y no volver al revertir.",
         "titulo": "Quitar Reloj"
       },
       "tipo": "appx"
@@ -166,7 +171,7 @@
       "riesgo": "bajo",
       "textos": {
         "advertencia": "Solo se va la aplicación Cámara de Windows: la cámara sigue andando en las videollamadas y en las demás aplicaciones.",
-        "descripcion": "Saca la aplicación Cámara de tu cuenta. Las aplicaciones de videollamada siguen usando la cámara. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Cámara de tu cuenta. Las aplicaciones de videollamada siguen usando la cámara. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Cámara"
       },
       "tipo": "appx"
@@ -176,7 +181,7 @@
       "nombre": "Microsoft.WindowsFeedbackHub",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca el Centro de opiniones de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca el Centro de opiniones de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar el Centro de opiniones"
       },
       "tipo": "appx"
@@ -186,7 +191,7 @@
       "nombre": "Microsoft.WindowsSoundRecorder",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la Grabadora de sonido de tu cuenta. Las grabaciones que ya hiciste quedan en tu carpeta Documentos. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la Grabadora de sonido de tu cuenta. Las grabaciones que ya hiciste quedan en tu carpeta Documentos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar la Grabadora de sonido"
       },
       "tipo": "appx"
@@ -196,7 +201,7 @@
       "nombre": "Microsoft.ZuneVideo",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Películas y TV de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Películas y TV de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Películas y TV"
       },
       "tipo": "appx"
@@ -206,7 +211,7 @@
       "nombre": "MicrosoftCorporationII.MicrosoftFamily",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Microsoft Family de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Microsoft Family de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Microsoft Family"
       },
       "tipo": "appx"
@@ -216,7 +221,7 @@
       "nombre": "MicrosoftCorporationII.QuickAssist",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Asistencia rápida de tu cuenta. No vas a poder dar ni recibir ayuda remota con ella. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Asistencia rápida de tu cuenta. No vas a poder dar ni recibir ayuda remota con ella. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Asistencia rápida"
       },
       "tipo": "appx"
@@ -226,7 +231,7 @@
       "nombre": "Microsoft.Windows.DevHome",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Dev Home de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Dev Home de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Dev Home"
       },
       "tipo": "appx"
@@ -236,7 +241,7 @@
       "nombre": "Microsoft.Copilot",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Copilot de tu cuenta. La tecla Copilot pasa a abrir la búsqueda de Windows. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada. Si la bajaste de la Tienda no hay copia: vuelve solo desde la Tienda, con internet.",
+        "descripcion": "Saca la aplicación Copilot de tu cuenta. La tecla Copilot pasa a abrir la búsqueda de Windows. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows. Si la bajaste de la Tienda no hay copia: vuelve solo desde la Tienda, con internet.",
         "titulo": "Quitar Copilot"
       },
       "tipo": "appx"
@@ -246,7 +251,7 @@
       "nombre": "Microsoft.MicrosoftOfficeHub",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la aplicación Microsoft 365 Copilot de tu cuenta. Las aplicaciones de Office instaladas aparte siguen andando. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la aplicación Microsoft 365 Copilot de tu cuenta. Las aplicaciones de Office instaladas aparte siguen andando. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Microsoft 365 Copilot"
       },
       "tipo": "appx"
@@ -256,7 +261,7 @@
       "nombre": "Microsoft.YourPhone",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca Enlace móvil, que conecta tu teléfono con el equipo de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca Enlace móvil, que conecta tu teléfono con el equipo de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar Enlace móvil"
       },
       "tipo": "appx"
@@ -266,7 +271,7 @@
       "nombre": "MicrosoftWindows.CrossDevice",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la pieza que conecta el teléfono con el menú Inicio de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la pieza que conecta el teléfono con el menú Inicio de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar el servicio de Enlace móvil"
       },
       "tipo": "appx"
@@ -276,7 +281,7 @@
       "nombre": "Microsoft.XboxGamingOverlay",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca la Game Bar de tu cuenta. Win+G deja de abrirla y no vas a poder grabar ni sacar capturas de juegos con ella. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la Game Bar de tu cuenta. Win+G deja de abrirla y no vas a poder grabar ni sacar capturas de juegos con ella. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "riesgo": "Win+G deja de abrir la Game Bar y no vas a poder grabar ni sacar capturas de juegos con ella. Los juegos siguen andando.",
         "titulo": "Quitar la Game Bar"
       },
@@ -287,7 +292,7 @@
       "nombre": "Microsoft.XboxSpeechToTextOverlay",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca el dictado por voz de la Game Bar de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca el dictado por voz de la Game Bar de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar el dictado de la Game Bar"
       },
       "tipo": "appx"
@@ -297,7 +302,7 @@
       "nombre": "MicrosoftWindows.Client.WebExperience",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca el panel de widgets de tu cuenta. El botón y el atajo Win+W dejan de abrirlo. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca el panel de widgets de tu cuenta. El botón y el atajo Win+W dejan de abrirlo. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar el panel de widgets"
       },
       "tipo": "appx"
@@ -307,7 +312,7 @@
       "nombre": "Microsoft.WidgetsPlatformRuntime",
       "riesgo": "bajo",
       "textos": {
-        "descripcion": "Saca la plataforma que usan los widgets de tu cuenta. Se borran sus datos y ajustes en tu cuenta. Al revertir vuelve sin internet, desde la copia que guarda Windows, como recién instalada.",
+        "descripcion": "Saca la plataforma que usan los widgets de tu cuenta. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. La aplicación vuelve sin internet, desde la copia que guarda Windows.",
         "titulo": "Quitar la plataforma de widgets"
       },
       "tipo": "appx"
@@ -317,7 +322,7 @@
       "nombre": "king.com.CandyCrushSaga",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Candy Crush Saga de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Candy Crush Saga de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Candy Crush Saga"
       },
@@ -328,7 +333,7 @@
       "nombre": "king.com.CandyCrushSodaSaga",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Candy Crush Soda Saga de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Candy Crush Soda Saga de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Candy Crush Soda Saga"
       },
@@ -339,7 +344,7 @@
       "nombre": "king.com.BubbleWitch3Saga",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Bubble Witch 3 Saga de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Bubble Witch 3 Saga de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Bubble Witch 3 Saga"
       },
@@ -350,7 +355,7 @@
       "nombre": "GAMELOFTSA.Asphalt8Airborne",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Asphalt 8 de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Asphalt 8 de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Asphalt 8"
       },
@@ -361,7 +366,7 @@
       "nombre": "flaregamesGmbH.RoyalRevolt2",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Royal Revolt 2 de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Royal Revolt 2 de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Royal Revolt 2"
       },
@@ -372,7 +377,7 @@
       "nombre": "A278AB0D.MarchofEmpires",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca March of Empires de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca March of Empires de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar March of Empires"
       },
@@ -383,7 +388,7 @@
       "nombre": "A278AB0D.DisneyMagicKingdoms",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Disney Magic Kingdoms de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Disney Magic Kingdoms de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Disney Magic Kingdoms"
       },
@@ -394,7 +399,7 @@
       "nombre": "D52A8D61.FarmVille2CountryEscape",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca FarmVille 2 de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca FarmVille 2 de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar FarmVille 2"
       },
@@ -405,7 +410,7 @@
       "nombre": "NORDCURRENT.COOKINGFEVER",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Cooking Fever de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Cooking Fever de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Cooking Fever"
       },
@@ -416,7 +421,7 @@
       "nombre": "Playtika.CaesarsSlotsFreeCasino",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Caesars Slots de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Caesars Slots de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Caesars Slots"
       },
@@ -427,7 +432,7 @@
       "nombre": "2FE3CB00.PicsArt-PhotoStudio",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca PicsArt de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca PicsArt de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar PicsArt"
       },
@@ -438,7 +443,7 @@
       "nombre": "46928bounde.EclipseManager",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Eclipse Manager de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Eclipse Manager de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Eclipse Manager"
       },
@@ -449,7 +454,7 @@
       "nombre": "4DF9E0F8.Netflix",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Netflix de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Netflix de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Netflix"
       },
@@ -460,7 +465,7 @@
       "nombre": "613EBCEA.PolarrPhotoEditorAcademicEdition",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Polarr de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Polarr de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Polarr"
       },
@@ -471,7 +476,7 @@
       "nombre": "7EE7776C.LinkedInforWindows",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca LinkedIn de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca LinkedIn de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar LinkedIn"
       },
@@ -482,7 +487,7 @@
       "nombre": "9E2F88E3.Twitter",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Twitter de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Twitter de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Twitter"
       },
@@ -493,7 +498,7 @@
       "nombre": "ActiproSoftwareLLC.562882FEEB491",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Code Writer de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Code Writer de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Code Writer"
       },
@@ -504,7 +509,7 @@
       "nombre": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Photoshop Express de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Photoshop Express de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Photoshop Express"
       },
@@ -515,7 +520,7 @@
       "nombre": "AmazonVideo.PrimeVideo",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Prime Video de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Prime Video de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Prime Video"
       },
@@ -526,7 +531,7 @@
       "nombre": "BytedancePte.Ltd.TikTok",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca TikTok de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca TikTok de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar TikTok"
       },
@@ -537,7 +542,7 @@
       "nombre": "CAF9E577.Plex",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Plex de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Plex de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Plex"
       },
@@ -548,7 +553,7 @@
       "nombre": "ClearChannelRadioDigital.iHeartRadio",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca iHeartRadio de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca iHeartRadio de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar iHeartRadio"
       },
@@ -559,7 +564,7 @@
       "nombre": "D5EA27B7.Duolingo-LearnLanguagesforFree",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Duolingo de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Duolingo de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Duolingo"
       },
@@ -570,7 +575,7 @@
       "nombre": "DB6EA5DB.CyberLinkMediaSuiteEssentials",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca CyberLink Media Suite de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca CyberLink Media Suite de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar CyberLink Media Suite"
       },
@@ -581,7 +586,7 @@
       "nombre": "Disney.37853FC22B2CE",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Disney+ de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Disney+ de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Disney+"
       },
@@ -592,7 +597,7 @@
       "nombre": "DolbyLaboratories.DolbyAccess",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Dolby Access de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Dolby Access de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Dolby Access"
       },
@@ -603,7 +608,7 @@
       "nombre": "Drawboard.DrawboardPDF",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Drawboard PDF de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Drawboard PDF de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Drawboard PDF"
       },
@@ -614,7 +619,7 @@
       "nombre": "Flipboard.Flipboard",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Flipboard de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Flipboard de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Flipboard"
       },
@@ -625,7 +630,7 @@
       "nombre": "KeeperSecurityInc.Keeper",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Keeper de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Keeper de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Keeper"
       },
@@ -636,7 +641,7 @@
       "nombre": "PandoraMediaInc.29680B314EFC2",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Pandora de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Pandora de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Pandora"
       },
@@ -647,7 +652,7 @@
       "nombre": "SlingTVLLC.SlingTV",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Sling TV de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Sling TV de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Sling TV"
       },
@@ -658,7 +663,7 @@
       "nombre": "SpotifyAB.SpotifyMusic",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Spotify de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Spotify de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Spotify"
       },
@@ -669,7 +674,7 @@
       "nombre": "ThumbmunkeysLtd.PhototasticCollage",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Phototastic Collage de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Phototastic Collage de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Phototastic Collage"
       },
@@ -680,7 +685,7 @@
       "nombre": "TuneIn.TuneInRadio",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca TuneIn Radio de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca TuneIn Radio de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar TuneIn Radio"
       },
@@ -691,7 +696,7 @@
       "nombre": "WinZipComputing.WinZipUniversal",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca WinZip de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca WinZip de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar WinZip"
       },
@@ -702,7 +707,7 @@
       "nombre": "XINGAG.XING",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca XING de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca XING de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar XING"
       },
@@ -713,7 +718,7 @@
       "nombre": "Microsoft.Office.OneNote",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca OneNote para Windows 10 de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca OneNote para Windows 10 de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar OneNote para Windows 10"
       },
@@ -724,7 +729,7 @@
       "nombre": "Microsoft.Office.Sway",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Sway de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Sway de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Sway"
       },
@@ -735,7 +740,7 @@
       "nombre": "Microsoft.Whiteboard",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Microsoft Whiteboard de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Microsoft Whiteboard de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Microsoft Whiteboard"
       },
@@ -746,7 +751,7 @@
       "nombre": "Microsoft.NetworkSpeedTest",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Network Speed Test de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Network Speed Test de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Network Speed Test"
       },
@@ -757,7 +762,7 @@
       "nombre": "Microsoft.BingTranslator",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Traductor de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Traductor de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Traductor"
       },
@@ -768,7 +773,7 @@
       "nombre": "Microsoft.Teams",
       "riesgo": "medio",
       "textos": {
-        "descripcion": "Saca Microsoft Teams de tu cuenta, también si la instalaste vos. Se borran sus datos en tu cuenta. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
+        "descripcion": "Saca Microsoft Teams de tu cuenta, también si la instalaste vos. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. El programa no puede devolverla: hay que bajarla de nuevo de la Tienda.",
         "riesgo": "El programa no puede devolverla: para tenerla otra vez hay que bajarla de la Tienda.",
         "titulo": "Quitar Microsoft Teams"
       },
@@ -1135,16 +1140,6 @@
       "tipo": "caracteristica_opcional"
     },
     {
-      "accion": "deshabilitar",
-      "nombre": "Recall",
-      "riesgo": "bajo",
-      "textos": {
-        "descripcion": "Apaga la característica Recall de Windows. Las capturas que haya guardado se borran. Al revertir vuelve sin internet.",
-        "titulo": "Desactivar el componente de Recall"
-      },
-      "tipo": "caracteristica_opcional"
-    },
-    {
       "accion": "quitar",
       "nombre": "App.StepsRecorder~~~~0.0.1.0",
       "riesgo": "medio",
@@ -1185,6 +1180,17 @@
       },
       "tipo": "comando",
       "valor": "powercfg.exe /hibernate off\nexit $LASTEXITCODE"
+    },
+    {
+      "accion": "deshabilitar",
+      "nombre": "Recall",
+      "riesgo": "alto",
+      "textos": {
+        "descripcion": "Apaga la característica Recall de Windows. Se borra lo que guarda en el equipo; al revertir, eso no vuelve. También se borran las capturas que haya guardado. La característica vuelve sin internet.",
+        "riesgo": "Las capturas que Recall haya guardado se borran y no vuelven al revertir.",
+        "titulo": "Desactivar el componente de Recall"
+      },
+      "tipo": "caracteristica_opcional"
     }
   ],
   "nota": "Cómo vuelve cada aplicación de 2 o más fuentes en Windows 11 24H2 y qué rompe. Es lo que se sabe hoy, sin medir: la Tienda cambia, así que se confirma en la VM antes de la rebanada (PENDIENTE-EN-VM).",

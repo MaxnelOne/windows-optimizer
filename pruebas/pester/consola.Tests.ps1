@@ -6,11 +6,15 @@
 Describe 'Consola' {
     It 'recorre todo con 0 textos sueltos: elegir, plan, aplicar y revertir' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $inicial = $s.Registro.Volcado()
-        $r = Invoke-Consola ($todas + 'ui.tecla.detalle' + 'Esc' + $aplicar + $revertir + 'ui.tecla.revertir' + 'Enter' + '7' + 'Otra' + 'Esc') $s
+        $r = Invoke-Consola ($todas + 'ui.tecla.detalle' + 'Esc' + $aplicarPeligro + $revertir + 'ui.tecla.revertir' + 'Enter' + '7' + 'Otra' + 'Esc') $s
         Get-Suelto $r.texto | Should BeExactly ''
         $r.quedan | Should Be 0
-        foreach ($k in 'ui.resultado.aplicado', 'ui.resultado.revertido', 'ui.plan.cambio', 'ui.revertir.vuelve', 'ui.aviso.choque', 'ui.simulacion.aviso', 'ui.aviso.tecla', 'ui.titulo.detalle', 'ui.aviso.nada_para_revertir') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
-        $s.Registro.Volcado() | Should BeExactly $inicial
+        foreach ($k in 'ui.resultado.aplicado', 'ui.resultado.revertido', 'ui.plan.cambio', 'ui.revertir.vuelve', 'ui.aviso.choque', 'ui.simulacion.aviso', 'ui.aviso.tecla', 'ui.titulo.detalle', 'ui.respaldo.solo_irreversible') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        # Revertido todo, queda solo lo que no se deshace: lo mismo que aplicar únicamente eso (P-46: está a la vista)
+        $b = New-SistemaPrueba (New-RegistroCatalogo); $irr = @($catalogo.Atomos | Where-Object { $_.tipo -ceq 'registro' -and $_.reversion.reversibilidad -ceq 'irreversible' })
+        $b.Registro.Volcado() | Should BeExactly $inicial
+        if ($irr.Count) { [void](Invoke-Aplicar $b (Open-Sesion $b) $irr) }
+        $s.Registro.Volcado() | Should BeExactly $b.Registro.Volcado()
         @(Get-MalEnGuardados $s).Count | Should Be 0
         @(Get-RespaldoEnDisco $s)[0].entradas.Count | Should Be (Get-PlanDe (Get-AppDe) $todo.Marcadas).orden.Count
     }
@@ -105,7 +109,7 @@ Describe 'Consola' {
         "$deUsuario $(Test-Muestra $r.texto 'ui.inicio.sin_usuario') $(Test-Muestra $r.texto 'ui.filtro.usuario_destino')" | Should BeExactly '0 True True'
         Get-Suelto $r.texto | Should BeExactly ''
     }
-    It 'lo irreversible y lo que no se conoce: oculto, con motivo, y el interruptor funciona' {
+    It 'lo irreversible está a la vista sin tecla para ocultarlo, y lo que no se conoce se oculta con motivo (P-46)' {
         $c = $catalogo.Clone(); $c.PorId = @{}
         $c.Atomos = @($catalogo.Atomos | ForEach-Object { $x = [OptimizerRebuild.Json]::Copiar($_); $c.PorId[$x.id] = $x; $x })
         $x = $c.PorId['reg-5b2f19fafab8081a']; $x.reversion.reversibilidad = 'irreversible'; $x.reversion.motivo = 'efecto_fuera_del_equipo'; $x.reversion.estrategia = 'ninguna'; $x.efectos.riesgo = 'uno-nuevo' # se muestra como alto
@@ -114,9 +118,9 @@ Describe 'Consola' {
         $x.efectos.directiva = @{ es_directiva = $true; pisable_por = @('mdm') }
         $c.PorId['reg-85dc7e1b8cc9d506'].accion = 'eliminar_clave'
         $s = New-SistemaPrueba (New-RegistroCatalogo); $s.Entorno.administracion.mdm = $true
-        $r = Invoke-Consola (@('Enter', 'ui.tecla.ocultas', 'Enter', 'ui.tecla.avanzadas') + @(Get-Marcar 'apariencia.oscuro-aplicaciones' $c $true) + 'ui.tecla.avanzadas') $s $c
-        "$($r.app.Motivos[$x.id]) $($r.app.Eleccion.Count)" | Should BeExactly 'IRREVERSIBLE 0' # al ocultarla se desmarca
-        foreach ($k in 'ui.pie.avanzadas_si', 'ui.pie.avanzadas_no', 'ui.filtro.motor', 'ui.alerta.irreversible', 'ui.opcion.irreversible', 'ui.opcion.pisable', 'ui.riesgo.alto') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        $r = Invoke-Consola (@('Enter', 'ui.tecla.ocultas', 'Enter', 'V') + @(Get-Marcar 'apariencia.oscuro-aplicaciones' $c)) $s $c
+        "$($r.app.Motivos[$x.id]) $($r.app.Eleccion.Count)" | Should BeExactly ' 1' # V ya no hace nada: sigue a la vista y marcada
+        foreach ($k in 'ui.aviso.tecla', 'ui.filtro.motor', 'ui.alerta.irreversible', 'ui.marca.peligro', 'ui.opcion.irreversible', 'ui.opcion.pisable', 'ui.riesgo.alto') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         Get-Suelto $r.texto | Should BeExactly ''
     }
     It 'cada código de error, aviso y bloqueo se muestra completo' {
@@ -126,7 +130,7 @@ Describe 'Consola' {
         foreach ($k in @($catalogo.Textos.Keys | Where-Object { $_ -clike 'error.*' })) { $n++; & $p.Escribir (Format-Error $app @{ codigo = $k.Substring(6).ToUpperInvariant(); mensaje = 'x' } $e) }
         foreach ($k in 'ui.bloqueo.espacio', 'ui.bloqueo.espacio_revertir') { & $p.Escribir (Get-LineaAviso $app @{ clave = $k; datos = @{ unidad = 'X:\'; libre = 1; necesario = 99MB } }).t }
         & $p.Escribir (Get-LineaAviso $app @{ clave = 'ui.bloqueo.carpeta'; datos = @{ ruta = 'X:\' } }).t
-        $n | Should Be 18
+        $n | Should Be 19
         $t = $p.Salida -join "`n"; Get-Suelto $t | Should BeExactly ''
         $t -match '\{[a-z_]+\}' | Should Be $false
     }
@@ -251,7 +255,7 @@ Describe 'Grupos' {
     function Get-Filas($Estado, $A = $app, $De = $v) { @((Get-Cuadro $A $De $Estado 110 40).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '\[(Sí|No|Parte)\]' }) }
     It 'empiezan plegados; derecha despliega, izquierda vuelve al grupo y pliega' {
         @(Get-Filas (New-Estado)).Count | Should Be 4
-        $e = Invoke-Pasos 'Fin', 'Derecha'; "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 7'
+        $e = Invoke-Pasos 'Fin', 'Derecha'; "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 8'
         $e = Invoke-Pasos 'Derecha', 'Abajo', 'Abajo' $e; $e.Cursor | Should BeExactly 'grupo:g2/g2.02'
         $e = Invoke-Pasos 'Derecha', 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count)" | Should BeExactly 'grupo:g2 1'
         $e = Invoke-Pasos 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count)" | Should BeExactly 'grupo:g2 0'
@@ -259,13 +263,14 @@ Describe 'Grupos' {
     }
     It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
         $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
-        $g | Should Match '▼ \[Parte\] +Grupo 2 +riesgo medio +1 de 3 en Sí, 0 aplicadas'
-        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*2 de 3 en Sí'
-        @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 3 en Sí'
+        $g | Should Match '▼ \[Parte\] +Grupo 2 +!! NO SE DESHACE +1 de 4 en Sí, 0 aplicadas'
+        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*3 de 4 en Sí'
+        @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 4 en Sí'
     }
     It 'el grupo entero no elige entre las que se excluyen, y lo avisa con sus nombres' {
         $e = Invoke-Pasos 'Fin', 'Espacio'
         "$($e.Eleccion -join ' ') $($e.Avisos[0].clave) $($e.Avisos[0].datos.opciones)" | Should BeExactly 'g2.03 ui.aviso.elegir Opción g2.01 | Opción g2.02'
+        "$($e.Avisos[1].clave) $($e.Avisos[1].datos.n)" | Should BeExactly 'ui.aviso.sueltas 1' # la irreversible tampoco
         (Invoke-Pasos 'Espacio' $e).Eleccion.Count | Should Be 0
     }
     It 'una opción de un conjunto se ve marcada en los dos lugares y entra una sola vez en el plan' {
@@ -273,25 +278,67 @@ Describe 'Grupos' {
         $f[1] | Should Match '\[Sí\] +Conjunto'; $f[2] | Should Match '\[Sí\] +¿Opción g1.03\?'; $f[4] | Should Match '\[Parte\] +Grupo 1'; $f[5] | Should Match '\[Parte\] +Grupo 2'
         @((Get-PlanDe $app $e.Eleccion).orden).Count | Should Be 2
     }
-    It 'dice cuántas partes están ocultas, en el tema y en el grupo' {
-        $t = (Get-Cuadro $app $v (Invoke-Pasos 'Fin') 110 40).Lineas.t -join "`n"
-        $t.Contains('Tema (ocultas: 2)') | Should Be $true; $t.Contains('Hay 1 parte oculta porque no se puede deshacer. Con V la ves.') | Should Be $true
+    It 'lo irreversible se ve en la lista con marca y no solo color, también en la consola clásica (P-46)' {
+        $f = @(Get-Filas (Invoke-Pasos 'Fin', 'Derecha'))
+        $f[3] | Should Match '► |▼ '; @($f | Where-Object { $_ -match 'Opción g2\.04\? +!! NO SE DESHACE' }).Count | Should Be 1
+        @($f | Where-Object { $_ -match 'Opción g2\.03\? +riesgo medio' }).Count | Should Be 1
+        $t = (Get-Cuadro $app $v (New-Estado) 110 40).Lineas.t -join "`n"; $t.Contains('ocultas') | Should Be $false
+        $app.Pantalla.Simbolos | Should Not Be $true # sin símbolos: la marca es de ASCII
     }
-    It 'con las opciones avanzadas aparece lo irreversible, y al apagarlas se desmarca y se dice' {
-        $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
-        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'grupo:g1' $c $true) + 'ui.tecla.avanzadas') $s1 $c
-        $r.app.Eleccion -join ' ' | Should BeExactly 'g1.03'
-        foreach ($k in 'ui.aviso.avanzadas_si', 'ui.aviso.avanzadas_no', 'ui.aviso.avanzadas_desmarcadas') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
-        (Get-Suelto $r.texto) -replace '[|\s]', '' | Should BeExactly ''
+    It 'poner un grupo en Sí no marca lo irreversible: se marca solo, y el grupo lo dice (P-46)' {
+        $e = Invoke-Pasos 'Fin', 'Espacio'; $e.Eleccion -ccontains 'g2.04' | Should Be $false
+        $e = Invoke-Pasos 'Derecha', 'Abajo', 'Abajo', 'Abajo', 'Abajo', 'Espacio' $e; $e.Eleccion -ccontains 'g2.04' | Should Be $true
+        # Otra vez el grupo: lo desmarca todo, también la irreversible
+        (Invoke-Pasos 'Izquierda', 'Espacio' $e).Eleccion.Count | Should Be 0
+        $d = @(Get-DetalleFila $app (New-FilaNodo $app @($app.Arbol.Temas[0].nodos)[-1]) | ForEach-Object { $_.t }) -join "`n"
+        $d.Contains($c.Textos['ui.grupo.sueltas']) | Should Be $true
+        $app.Eleccion.Count | Should Be 0 # nada viene en Sí de fábrica
     }
-    It 'lo irreversible aplicado se ve en el resultado y en los respaldos con las opciones avanzadas apagadas' {
+    It 'lo irreversible va arriba de todo, aparte, en el detalle y en la confirmación, y se confirma escribiendo la palabra (P-46)' {
         $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software")
-        $r = Invoke-Consola (@('ui.tecla.avanzadas') + @(Get-Marcar 'g1.04' $c $true) + $aplicar + 'ui.tecla.avanzadas' + @(Get-Marcar 'suelta' $c) + $aplicar) $s1 $c
-        Test-Muestra $r.texto 'ui.resultado.irreversible' | Should Be $true
-        # Un programa nuevo arranca con el interruptor apagado
+        $d = @(Get-DetalleCompleto $app (New-FilaOpcion $app 'g1.04') | ForEach-Object { $_.t })
+        "$($d[1]) | $($d[2].Trim())" | Should BeExactly "$($c.Textos['ui.peligro.irreversible']) | $($c.Textos['ui.formato.elemento'] -replace '\{titulo\}', 'Cambio g1.04')"
+        # La S de siempre no alcanza: ni escribe ni guarda respaldo
+        $r = Invoke-Consola (@(Get-Marcar 'g1.04', 'suelta' $c) + 'ui.tecla.aplicar' + 'ui.tecla.confirmar' + 'Esc' + 'Esc') $s1 $c
+        "$($s1.Registro.Escrituras) $(@(Get-RespaldoEnDisco $s1).Count) $(Test-Muestra $r.texto 'ui.pregunta.aplicar_peligro') $(Test-Muestra $r.texto 'ui.aviso.tecla')" | Should BeExactly '0 0 True True'
+        $plan = @($r.app.Pantalla.Cuadros | Where-Object { $_[0].Contains($c.Textos['ui.titulo.plan']) })[0]
+        $i = [array]::IndexOf($plan, (@($plan | Where-Object { $_.Contains($c.Textos['ui.peligro.irreversible']) })[0])); $i | Should BeLessThan 5 # arriba de todo
+        # Escribiéndola, letra por letra y sin importar mayúsculas, se aplica
+        $s1 = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s1.Registro.Sembrar("HKU\$Sid\Software"); $p = New-PantallaPrueba (@(Get-Marcar 'g1.04', 'suelta' $c) + 'ui.tecla.aplicar' + 's' + 'X' + 's' + 'i' + 'Enter' + 'Esc') $c.Textos
+        $a = New-App $c $s1 (Open-Sesion $s1) $p; [void](Start-Consola $a)
+        $e = @(Get-RespaldoEnDisco $s1)[0].entradas; @($e | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ' | ' | Should BeExactly 'aplicado restaurar_estado_previo | aplicado ninguna'
+        ($p.Salida -join "`n").Contains(($c.Textos['ui.resultado.irreversible'] -replace '\{titulo\}.*$', '')) | Should Be $true
+        # Lo irreversible aplicado se ve en los respaldos al abrir otra vez
         $r = Invoke-Consola @('ui.tecla.revertir', 'Esc') $s1 $c
-        "$([bool]$r.app.Opciones.mostrar_irreversibles) $(Test-Muestra $r.texto 'ui.respaldo.solo_irreversible')" | Should BeExactly 'False True'
-        Get-Suelto $r.texto | Should BeExactly ''
+        "$([bool]$r.app.Opciones.mostrar_irreversibles) $(Test-Muestra $r.texto 'ui.respaldo.solo_irreversible')" | Should BeExactly 'True False'
+    }
+    It 'lo reversible que borra datos (riesgo alto en una aplicación) tiene su aviso, no se marca con el grupo y pide la palabra (P-46)' {
+        # g1.03 pasa a ser Notas rápidas, con el mismo id; g2.03, un registro con riesgo alto, no borra datos
+        $g = New-CatalogoGrupos; $id = ($g.Caracteristicas | Where-Object { $_.id -ceq 'g1.03' }).atomos[0]
+        $x = [OptimizerRebuild.Json]::Copiar($catalogo.PorId['apx-f25e0b7d129a1008']); $x.id = $id; $g.PorId[$id] = $x; $g.Atomos = @($g.Atomos | ForEach-Object { if ($_.id -ceq $id) { $x } else { $_ } })
+        $y = $g.PorId[($g.Caracteristicas | Where-Object { $_.id -ceq 'g2.03' }).atomos[0]]; $y.efectos.riesgo = 'alto'
+        # Una aplicación se quita solo de la cuenta que abrió el programa
+        $nuevo = { $x = New-Object OptimizerRebuild.RegistroSimulado; $x.Sembrar("HKU\$SidProceso\Software"); New-SistemaPrueba $x $SidProceso }
+        $s1 = & $nuevo; $a = New-App $g $s1 (Open-Sesion $s1) @{}
+        "$(Get-Peligro $a $y)|$((New-FilaOpcion $a 'g2.03').alerta)" | Should BeExactly "|$($g.Textos['ui.alerta.riesgo_alto'])"
+        "$(Get-Peligro $a $x) $((New-FilaOpcion $a 'g1.03').alerta)" | Should BeExactly "borra_datos !! $($g.Textos['ui.alerta.borra_datos'])"
+        $m = (Switch-Eleccion $a @() 'grupo' 'g1').Eleccion; $m -ccontains 'g1.03' -or $m -ccontains 'g1.04' | Should Be $false
+        $d = @(Get-DetalleCompleto $a (New-FilaOpcion $a 'g1.03') | ForEach-Object { $_.t }); $d[1] | Should BeExactly $g.Textos['ui.peligro.borra_datos']
+        $r = Invoke-Consola (@(Get-Recorrido $a 'g1.03') + $aplicar + 'Esc' + 'Esc') $s1 $g
+        "$(@(Get-RespaldoEnDisco $s1).Count) $(Test-Muestra $r.texto 'ui.peligro.borra_datos') $(Test-Muestra $r.texto 'ui.pregunta.aplicar_peligro')" | Should BeExactly '0 True True'
+        $r = Invoke-Consola (@(Get-Recorrido $a 'g1.03') + $aplicarPeligro + 'Esc') $s1 $g
+        @(Get-RespaldoEnDisco $s1)[0].entradas[0].resultado | Should BeExactly 'aplicado'
+        # Lo de siempre sigue con la S
+        $s2 = & $nuevo
+        $r = Invoke-Consola (@(Get-Recorrido $a 'suelta') + $aplicar + 'Esc') $s2 $g; "$(Test-Muestra $r.texto 'ui.peligro.borra_datos') $(@(Get-RespaldoEnDisco $s2).Count)" | Should BeExactly 'False 1'
+    }
+    It 'en el catálogo real, BORRA DATOS sale exactamente en seis: Recall, Notas rápidas, Reloj, Solitaire, nuevo Outlook y Power Automate (P-46)' {
+        $s1 = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $a = New-App $catalogo $s1 (Open-Sesion $s1) @{}; $seis = 'apx-624effdcc6876ed8', 'apx-84ce13dd781fdc42', 'apx-d7a48aaa4212d389', 'apx-f25e0b7d129a1008', 'apx-f3f199e09026d276', 'opt-a564e30697ca920f'
+        @($catalogo.Atomos | Where-Object { (Get-Peligro $a $_) -ceq 'borra_datos' } | ForEach-Object { $_.id } | Sort-Object) -join ' ' | Should BeExactly ($seis -join ' ')
+        # Y se ven: cada una con su alerta en la lista
+        $alerta = Get-TextoAlerta $a 'borra_datos'
+        $con = @($catalogo.Caracteristicas | Where-Object { $a.Arbol.Ven.Contains($_.id) -and (New-FilaOpcion $a $_.id).alerta -ceq $alerta } | ForEach-Object { $_.atomos } | Sort-Object)
+        $con -join ' ' | Should BeExactly ($seis -join ' ')
     }
     It 'en la confirmación cada grupo sale una sola vez, aunque una dependencia cambie el orden' {
         $g = New-CatalogoGrupos; $id = @{}; foreach ($x in $g.Caracteristicas) { $id[$x.id] = $x.atomos[0] }
@@ -345,7 +392,7 @@ Describe 'Simulación' {
         [object]::ReferenceEquals($s.Registro, $real.Registro) -or [object]::ReferenceEquals($s.Disco, $real.Disco) | Should Be $false
         $real.Registro.Pasos.CortarEn = 1 # cualquier escritura en el "verdadero" cortaría el programa
         foreach ($a in $catalogo.Atomos) { $o = Get-ObjetivoResuelto $a $Sid; "$($a.id) $((Get-Lectura $s $a $o).deteccion)" | Should BeExactly "$($a.id) $((Get-Lectura $real $a $o).deteccion)" }
-        $r = Invoke-Consola ($todas + $aplicar + $revertir + 'Esc') $s
+        $r = Invoke-Consola ($todas + $aplicarPeligro + $revertir + 'Esc') $s
         Test-Muestra $r.texto 'ui.resultado.revertido' | Should Be $true
         "$($real.Registro.Escrituras) $($real.Registro.Pasos.Cuenta)" | Should BeExactly '0 0'
         $real.Registro.Volcado() | Should BeExactly $antes

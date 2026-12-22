@@ -116,9 +116,9 @@ Describe 'Detalle completo de una opción' {
         $iguales -gt 0 | Should Be $true
     }
     # La marca de lo ya aplicado ocupa dos columnas: desde entonces los títulos entran enteros en 122, no en 120
-    It 'ningún título pisa la columna del riesgo ni la del estado, en 61x20 y en 122x30' {
+    It 'ningún título pisa la columna del riesgo ni la del estado, en 61x20 y en 125x30' {
         $v = New-VistaPrincipal $app; $e = New-Estado; $e.Abiertos = @($v.Filas | Where-Object { $_.partes } | ForEach-Object { $_.id }); $filas = @(foreach ($f in $v.Filas) { if ($f.id) { $f; foreach ($x in $f.partes) { $x } } })
-        foreach ($ancho in 61, 122) {
+        foreach ($ancho in 61, 125) {
             $l = @((Get-Cuadro $app $v $e $ancho 2000).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '^.{3,8}\[(Sí|No|Parte)\]' }); $l.Count | Should Be $filas.Count
             $en = @{}; $mal = 0
             for ($i = 0; $i -lt $l.Count; $i++) {
@@ -127,7 +127,8 @@ Describe 'Detalle completo de una opción' {
                 $m = [regex]::Match($l[$i], '  (' + [regex]::Escape($filas[$i].estado.Substring(0, 1)) + '[^ ].*|\d+ de .*)$', 'RightToLeft'); if (-not $m.Success) { $mal++ } else { $en[$m.Groups[1].Index] = 1 }
             }
             "$ancho $mal $($en.Count)" | Should BeExactly "$ancho 0 1"
-            if ($ancho -eq 122) { @($l | Where-Object { $_.Contains([string][char]0x2026) }).Count | Should Be 0 }
+            # Desde P-46 la alerta lleva la marca !! delante: tres columnas más que antes (122)
+            if ($ancho -eq 125) { @($l | Where-Object { $_.Contains([string][char]0x2026) }).Count | Should Be 0 }
         }
     }
     It 'el mismo lugar de un proyecto sale una sola vez, con sus líneas en orden' {
