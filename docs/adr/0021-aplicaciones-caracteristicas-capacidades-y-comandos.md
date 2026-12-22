@@ -27,7 +27,7 @@ Siguen provisionales: `appx` con ámbito `todos_usuarios`, `caracteristica_opcio
 | Punto | Regla |
 |---|---|
 | Leer | `Get-AppxPackage -User <SID>` (o `PackageManager.FindPackagesForUser`) por `Name`, y `Get-AppxProvisionedPackage -Online` por `DisplayName`. Nunca con comodines |
-| Estado previo | `instalado` (para el usuario destino), `aprovisionado` y `nombre_completo` del aprovisionado |
+| Estado previo | `instalado` y `aprovisionado`. Con `desinstalar`, `instalado` es para el usuario destino; con `desaprovisionar`, para alguna cuenta (`Get-AppxPackage -AllUsers`) |
 | Aplicado si | `desinstalar`: no está instalado para el usuario destino. `desaprovisionar`: no está aprovisionado |
 | No está ni instalado ni aprovisionado | `no_aplicable`: se oculta |
 | `desinstalar` reversible y el paquete no está aprovisionado | `no_aplicable`; si llega a aplicarse, `omitido` con `FUENTE_NO_DISPONIBLE`. Sin el paquete en el equipo no habría de dónde volver |
@@ -66,6 +66,7 @@ instalación (R-CAP-REVERSION). `requiere` es siempre `reiniciar` (R-CAP-REQUIER
 | Aplicar | sale con 0; otro código es `fallido` con `COMANDO_FALLIDO`. Después se vuelve a consultar: si no quedó, `PROTEGIDO` |
 | Revertir | el código de reversión recibe el valor inicial en la variable de entorno `OPTIMIZER_VALOR_INICIAL`. Si la captura da algo distinto de lo que dejó el comando y del valor inicial, `MODIFICADO_DESPUES`, salvo que se confirme. Después se vuelve a capturar: si no es el valor inicial, `PROTEGIDO` |
 | Reversible | solo con consulta y captura (R-CMD-CAPTURA). Sin ellas es irreversible y se oculta |
+| Respaldo | la entrada guarda `codigo_reversion` y `deteccion` (copia de la consulta y la captura del átomo): revertir no necesita el catálogo (ADR 0007). `objetivo_resuelto` es el objetivo del átomo tal cual, en los cuatro tipos; la cuenta sale de `usuario_destino` |
 
 La hibernación: aplica `powercfg.exe /hibernate off`, la captura lee `HibernateEnabled` de
 `HKLM\SYSTEM\CurrentControlSet\Control\Power`, y la reversión corre `powercfg.exe /hibernate on` solo si el valor inicial era 1.

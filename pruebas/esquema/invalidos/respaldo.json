@@ -998,6 +998,42 @@
     },
     {
       "base": "validos/respaldo/ejemplo.json",
+      "caso": "codigo-sin-deteccion",
+      "espera": [
+        "R-RSP-ESTRATEGIA"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/entradas/4/deteccion"
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
+      "caso": "deteccion-sin-estrategia-codigo",
+      "espera": [
+        "R-RSP-ESTRATEGIA"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/entradas/0/deteccion",
+          "value": {
+            "captura": {
+              "codigo": "exit 0",
+              "interprete": "powershell"
+            },
+            "consulta": {
+              "codigo": "exit 0",
+              "interprete": "powershell"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "base": "validos/respaldo/ejemplo.json",
       "caso": "accion-de-registro-inventada",
       "espera": [
         "R-RSP-REG-ACCION"
