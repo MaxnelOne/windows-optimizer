@@ -16,6 +16,15 @@ $Paquete = (Resolve-Path $Paquete).Path; if (-not $Catalogo) { $Catalogo = Join-
 $Salida = [IO.Path]::GetFullPath($Salida); $carpeta = [IO.Path]::GetDirectoryName($Salida); [void][IO.Directory]::CreateDirectory($carpeta)
 Import-Module "$Paquete\OptimizerRebuild.psm1" -DisableNameChecking
 $r = [ordered]@{ resultado = ''; powershell = "$($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"; casos = @(); plan = @(); ocultas = @(); entradas = @() }
+# Qué se probó (B-04 de T-017-parte-3): la huella de cada carpeta, el SHA-256 de los renglones "<SHA-256> <ruta>" de sus
+# archivos en orden. En la VM no hay git; quien lanza la prueba anota el commit
+function Get-Huella([string]$Carpeta) {
+    $l = foreach ($f in @(Get-ChildItem -LiteralPath $Carpeta -Recurse -File | Sort-Object { $_.FullName.Substring($Carpeta.Length).Replace('\', '/') } -CaseSensitive)) {
+        "$([OptimizerRebuild.Texto]::Sha256([IO.File]::ReadAllBytes($f.FullName))) $($f.FullName.Substring($Carpeta.Length).TrimStart('\').Replace('\', '/'))"
+    }
+    [OptimizerRebuild.Texto]::Sha256([Text.Encoding]::UTF8.GetBytes([string]::Join("`n", @($l))))
+}
+$r.huella_motor = Get-Huella $Paquete; $r.huella_catalogo = Get-Huella $Catalogo
 # El avance también va a un archivo al lado de -Salida, por si se corta
 $registro = "$carpeta\registro.txt"; $fase2 = $env:OPTLAB_FASE -eq '2'; if (-not $fase2) { [IO.File]::WriteAllText($registro, '') }
 function Write-Avance([string]$Texto) { [IO.File]::AppendAllText($registro, "$Texto`n"); $Texto }
