@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Crea desde cero la VM de Hyper-V del laboratorio, instala Windows 11 Pro sin intervencion y deja el punto
+Crea desde cero la VM de Hyper-V del laboratorio, instala Windows (11 Pro de entrada) sin intervencion y deja el punto
 de control "limpio".
 
 .DESCRIPTION
@@ -9,6 +9,10 @@ dinamica (inicio 3 GB, minimo 2, maximo 4) y un VHDX dinamico de 64 GB. La insta
 corre sin red, con un autounattend.xml propio en una segunda ISO chica. La cuenta local de administrador y
 su clave al azar quedan en <Carpeta>\laboratorio.json, fuera del repo. No pide administrador: alcanza con
 estar en "Administradores de Hyper-V". Ver pruebas\laboratorio\hyperv\README.md.
+
+Otras versiones (preparado, sin crear todavia): -Edicion es el EditionID del install.wim (Core, Professional,
+ServerStandardEval...). Si la ISO tiene dos imagenes con esa edicion (Server con y sin escritorio), se toma la de
+escritorio; -Indice elige una a mano. El idioma sale de la imagen y la clave, de la edicion (ver Get-ClaveInstalacion).
 
 Codigos de salida: 0 bien - 4 error - 6 ya existe la VM (usar -Reemplazar)
 
@@ -20,6 +24,10 @@ param(
     [string]$Carpeta = 'D:\VMs\OptLab-W11',
     [string]$Nombre = 'OptLab-W11',
     [string]$Edicion = 'Professional',
+    # Indice de la imagen en install.wim; 0 = la unica de -Edicion (o la de escritorio, en Server)
+    [ValidateRange(0, 99)][int]$Indice = 0,
+    # Nombre del equipo dentro de la VM, hasta 15 caracteres
+    [ValidatePattern('^[A-Z0-9-]{1,15}$')][string]$Equipo = 'OPTLAB-W11',
     # Minutos para toda la instalacion, hasta que responde PowerShell Direct
     [ValidateRange(20, 600)][int]$TiempoLimite = 120,
     # Minutos de calma despues del primer arranque, antes de tomar el punto limpio
@@ -33,6 +41,21 @@ $ErrorActionPreference = 'Stop'
 . ([IO.Path]::Combine($PSScriptRoot, 'respuesta.ps1'))
 $reloj = [Diagnostics.Stopwatch]::StartNew()
 $utf8 = New-Object Text.UTF8Encoding($false)
+
+# Clave de instalacion por EditionID. Son las claves genericas de cliente KMS que publica Microsoft
+# (learn.microsoft.com/windows-server/get-started/kms-client-activation-keys): solo eligen la edicion y, sin un
+# servidor KMS, Windows queda sin activar. Las de evaluacion no piden clave. Home (Core) no tiene clave KMS: va sin
+# clave y Setup elige por el indice (sin probar todavia).
+function Get-ClaveInstalacion([string]$EditionId) {
+    switch -CaseSensitive ($EditionId) {
+        'Professional' { 'W269N-WFGWX-YVC9B-4J6C9-T83GX' }
+        'Enterprise' { 'NPPR9-FWDCX-D2C8J-H872K-2YT43' }
+        'EnterpriseS' { 'M7XTQ-FN8P6-TTKYV-9D4CC-J462D' }
+        'ServerStandard' { 'TVRH6-WHNXV-R9WG3-9XRFY-MY832' }
+        'ServerDatacenter' { 'D764K-2NDRG-47T6Q-P8T8W-YP6DF' }
+        default { '' }
+    }
+}
 function Write-Paso([string]$t) { '{0,7:0.0} min  {1}' -f $reloj.Elapsed.TotalMinutes, $t }
 
 # Aprieta Enter en el teclado de la VM: el DVD de Microsoft pide "una tecla para arrancar desde el CD"
@@ -96,17 +119,24 @@ try {
         }
         [void][IO.Directory]::CreateDirectory($Carpeta)
 
-        # Que edicion es Pro, leido de la propia ISO
+        # Que imagen instalar, leido de la propia ISO
         $m = Mount-DiskImage -ImagePath $Iso -PassThru
         try {
             $letra = ($m | Get-Volume).DriveLetter
             $wim = "${letra}:\sources\install.wim"
-            $imagen = @(Get-ImagenesWim $wim | Where-Object Edicion -ceq $Edicion)
+            $imagenes = @(Get-ImagenesWim $wim)
         }
         finally { [void](Dismount-DiskImage -ImagePath $Iso) }
-        if ($imagen.Count -ne 1) { throw "la ISO no tiene una sola imagen de la edicion $Edicion" }
+        if ($Indice) { $imagen = @($imagenes | Where-Object Indice -eq $Indice) }
+        else {
+            $imagen = @($imagenes | Where-Object Edicion -ceq $Edicion)
+            if ($imagen.Count -gt 1) { $imagen = @($imagen | Where-Object Instalacion -ne 'Server Core') }
+        }
+        if ($imagen.Count -ne 1) { throw "la ISO no tiene una sola imagen para -Edicion $Edicion -Indice $Indice" }
         $imagen = $imagen[0]
-        Write-Paso "imagen $($imagen.Indice): $($imagen.Nombre), build $($imagen.Build), $($imagen.Idioma)"
+        Write-Paso "imagen $($imagen.Indice): $($imagen.Nombre), build $($imagen.Build), $($imagen.Idioma), $($imagen.Instalacion)"
+        if ($imagen.Idioma -notin 'es-MX', 'es-ES', 'en-US') { throw "idioma de la imagen no previsto: $($imagen.Idioma)" }
+        $claveProducto = Get-ClaveInstalacion $imagen.Edicion
 
         # Cuenta de prueba: clave al azar, solo letras, numeros y guiones (cabe en XML sin escapar)
         $alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
@@ -114,10 +144,11 @@ try {
         $bytes = New-Object byte[] 24; $rng.GetBytes($bytes)
         $clave = 'Ol1-' + (-join ($bytes | ForEach-Object { $alfabeto[$_ % $alfabeto.Length] }))
         $marca = [guid]::NewGuid().ToString()
-        $usuario = 'optlab'; $equipo = 'OPTLAB-W11'
+        $usuario = 'optlab'
         $datos = [ordered]@{
             formato = 'optlab-hyperv 1'; vm = $Nombre; marca = $marca; equipo = $equipo; usuario = $usuario; clave = $clave
-            iso = $Iso; indice = $imagen.Indice; edicion = $imagen.Edicion; build = $imagen.Build; punto = 'limpio'
+            iso = $Iso; indice = $imagen.Indice; edicion = $imagen.Edicion; build = $imagen.Build; idioma = $imagen.Idioma
+            instalacion = $imagen.Instalacion; punto = 'limpio'
             creada = [DateTime]::UtcNow.ToString('o')
         }
         [IO.File]::WriteAllText([IO.Path]::Combine($Carpeta, 'laboratorio.json'), ($datos | ConvertTo-Json), $utf8)
@@ -126,7 +157,7 @@ try {
         $tmp = [IO.Path]::Combine($Carpeta, 'respuesta')
         [void][IO.Directory]::CreateDirectory($tmp)
         [IO.File]::WriteAllText([IO.Path]::Combine($tmp, 'autounattend.xml'),
-            (New-Respuesta -Indice $imagen.Indice -Usuario $usuario -Clave $clave -Equipo $equipo -Marca $marca), $utf8)
+            (New-Respuesta -Indice $imagen.Indice -Usuario $usuario -Clave $clave -Equipo $equipo -Marca $marca -Idioma $imagen.Idioma -ClaveProducto $claveProducto), $utf8)
         New-IsoDeCarpeta $tmp $isoRespuesta 'OPTLAB'
         [IO.Directory]::Delete($tmp, $true)
         Write-Paso 'ISO de respuesta lista'
