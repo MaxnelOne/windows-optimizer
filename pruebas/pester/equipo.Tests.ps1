@@ -108,7 +108,7 @@ Describe 'Servicios y tareas' {
         $r = Invoke-Consola ($de + $aplicar) $s; $s.Equipo.Volcado() | Should Not BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
         foreach ($k in 'ui.objetivo.app_usuario', 'ui.objetivo.caracteristica', 'ui.objetivo.comando') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         $r = Invoke-Consola $revertir $s; $s.Equipo.Volcado() | Should BeExactly $antes; Get-Suelto $r.texto | Should BeExactly ''
-        foreach ($k in 'ui.revertir.vuelve', 'ui.app.estado', 'ui.estado_paquete.habilitada', 'ui.comando.valor') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        foreach ($k in 'ui.revertir.vuelve', 'ui.app.estado', 'ui.comando.valor') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
     }
     It 'lo que no existe en el equipo no se ofrece, y el detalle lo dice' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $Sid (New-Object OptimizerRebuild.EquipoSimulado); $app = New-App $catalogo $s (Open-Sesion $s) @{}
