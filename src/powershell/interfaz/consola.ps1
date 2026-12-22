@@ -212,7 +212,7 @@ function Show-Plan($App) {
             $por = @($atomos | Where-Object { $_.relaciones.depende_de -ccontains $e.id_atomo })[0]
             $l += New-Linea $App 'ui.plan.arrastrado' @{ titulo = (Format-Titulo $App $por.id) } 'Yellow' 4
         }
-        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray' 4 }
+        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto $e.tipo) } 'DarkGray' 4 }
         if ($e.resultado -ceq 'ya_estaba_aplicado') { $l += New-Linea $App 'ui.plan.ya_estaba' @{} 'DarkGray' 4; continue }
         if ($e.resultado -ceq 'omitido') { $l += New-Linea $App 'ui.plan.no_se_aplica' @{ motivo = (Format-Error $App $e.error $e) } 'Yellow' 4; continue }
         $q = $e.estado_previo
@@ -300,7 +300,7 @@ function Show-Reversion($App, $Elegidos) {
             $e = $x.entrada; $p = $e.estado_previo; $id = "$($x.respaldo.Doc.id) $($e.secuencia)"; $porId[$id] = $x
             $f = @{ id = $id; titulo = (Format-Titulo $App $e.id_atomo); estado = ''; detalle = @(New-Linea $App 'ui.respaldo.del' @{ fecha = (Format-Fecha $x.respaldo.Doc.creado_utc) } 'DarkGray') }
             if (-not (Test-Soportado $e)) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
-            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray'
+            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto $e.tipo) } 'DarkGray'
             $antes = Format-Previo $App $p; if ($null -ne $antes) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = $antes } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
             $f
         })

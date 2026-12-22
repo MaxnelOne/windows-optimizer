@@ -4,7 +4,9 @@
 #   Acciones   las que sabe aplicar
 #   Resolver   {Atomo, Sid} -> objetivo_resuelto
 #   Impide     {S, O} -> código por el que ahora no se puede leer ni escribir, o nada
-#   Capturar   {S, Accion, O} -> estado_previo, o $null si no se pudo leer
+#   Capturar   {S, Accion, O, Deseado} -> lo leído, o $null si no se pudo leer. Deseado: el átomo
+#   NoAplica   {Accion, Deseado, Actual} -> por qué no se puede aunque esté (no_aplicable), o nada. Opcional
+#   Previo     {Captura} -> el estado_previo que se guarda, si no es lo leído tal cual. Opcional
 #   Cumple     {Accion, Deseado, Actual} -> $true si lo capturado es lo que deja la acción. Deseado: el átomo o su entrada
 #   Cambiar    {S, Entrada, Creadas} -> @{ resultado; error?; sin_confirmar? }. Relee, compara, escribe y confirma
 #   Reponer    {S, Entrada, Confirma} -> un intento de revertir, con la misma forma
@@ -42,6 +44,26 @@ $script:Tipos.servicio = @{
     Sembrar = { param($S, $O, $Captura) Set-EquipoSembrado $S.Equipo $O $Captura }
 }
 $script:Tipos.tarea_programada = $script:Tipos.servicio.Clone(); $script:Tipos.tarea_programada.Acciones = @('deshabilitar', 'habilitar')
+# Aplicaciones, características, capacidades y comandos (ADR 0021). El átomo, para la consulta y la captura de un comando, sale
+# de los que cargó esta sesión (provisional: pregunta a A)
+foreach ($x in @(@('appx', @('desaprovisionar', 'desinstalar')), @('caracteristica_opcional', @('deshabilitar', 'habilitar')), @('capacidad', @('quitar')), @('comando', @('ejecutar')))) {
+    $tipo = $x[0]
+    $script:Tipos[$tipo] = @{
+        Acciones = $x[1]
+        Resolver = { param($Atomo) [OptimizerRebuild.Json]::Copiar($Atomo.objetivo) }
+        Impide = { }
+        Capturar = { param($S, $Accion, $O, $Deseado) Get-CapturaPaquete $S.Equipo $Deseado.tipo (Get-ObjetivoCuenta $S $O) $Deseado }
+        Cumple = { param($Accion, $Deseado, $Actual) Test-CumplePaquete $Accion $Actual }
+        NoAplica = { param($Accion, $Deseado, $Actual) Get-NoAplicaPaquete $Accion $Deseado $Actual }
+        Previo = { param($Captura) Get-PrevioPaquete $Captura }
+        Cambiar = { param($S, $Entrada) Invoke-CambioPaquete $S $Entrada $S.Atomos[$Entrada.id_atomo] }
+        Reponer = { param($S, $Entrada, $Confirma) Invoke-ReposicionPaquete $S $Entrada $Confirma $S.Atomos[$Entrada.id_atomo] }
+        Afuera = $null
+        Largo = { 0 }
+        Errores = { }
+        Sembrar = (& { param($t) { param($S, $O, $Captura) Set-PaqueteSembrado $S.Equipo $t $O $Captura }.GetNewClosure() } $tipo)
+    }
+}
 # tipo -> acciones que este motor sabe aplicar. Lo demás se informa con MOTOR o NO_SOPORTADO_EN_MOTOR
 $script:AccionesMotor = @{}; foreach ($k in $script:Tipos.Keys) { $script:AccionesMotor[$k] = $script:Tipos[$k].Acciones }
 
@@ -53,10 +75,11 @@ function Get-ObjetivoResuelto($Atomo, [string]$Sid) { & $script:Tipos[$Atomo.tip
 function Get-Lectura($Sistema, $Deseado, $Objetivo) {
     $t = $script:Tipos[$Deseado.tipo]; $codigo = & $t.Impide $Sistema $Objetivo
     if ($codigo) { return @{ captura = $null; codigo = $codigo; deteccion = 'desconocido' } }
-    $c = & $t.Capturar $Sistema $Deseado.accion $Objetivo
+    $c = & $t.Capturar $Sistema $Deseado.accion $Objetivo $Deseado
     if ($null -eq $c) { return @{ captura = $null; codigo = 'CAPTURA_IMPOSIBLE'; deteccion = 'desconocido' } }
     # Lo que un átomo cambia pero no crea: si no está, la opción no se ofrece
     if ($c.existia -eq $false -and $c.ContainsKey('existia')) { return @{ captura = $null; codigo = 'OBJETIVO_INEXISTENTE'; deteccion = 'no_aplicable' } }
     $d = 'no_aplicado'; if (& $t.Cumple $Deseado.accion $Deseado $c) { $d = 'aplicado' }
+    elseif ($t.NoAplica) { $no = & $t.NoAplica $Deseado.accion $Deseado $c; if ($no) { return @{ captura = $null; codigo = $no; deteccion = 'no_aplicable' } } }
     @{ captura = $c; codigo = $null; deteccion = $d }
 }

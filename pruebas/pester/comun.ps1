@@ -24,7 +24,7 @@ function New-RegistroSimulado($Claves, $Fallas) {
     if ($Fallas) { foreach ($k in $Fallas.Keys) { $r.Fallar($k, $Fallas[$k]) } }
     $r
 }
-# equipo de los vectores: servicios y tareas (ADR 0019)
+# equipo de los vectores: servicios y tareas (ADR 0019); aplicaciones, características, capacidades y comandos (ADR 0021)
 function New-EquipoSimulado($De) {
     $e = New-Object OptimizerRebuild.EquipoSimulado; if ($De) { Set-Equipamiento $e $De }
     $e
@@ -40,6 +40,24 @@ function Set-Equipamiento($Equipo, $De) {
     foreach ($n in $De.tareas.Keys) {
         $x = $De.tareas[$n]; if ($null -eq $x) { $Equipo.Arrancar($n); continue }
         if ($x.ContainsKey('habilitada')) { $Equipo.SembrarTarea($n, $x.habilitada) }; if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+    }
+    foreach ($n in $De.apps.Keys) {
+        $x = $De.apps[$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
+        $a = $Equipo.App($n, $null); $i = $a.Instalado; $p = $a.Aprovisionado
+        if ($x.ContainsKey('instalado')) { $i = $x.instalado }; if ($x.ContainsKey('aprovisionado')) { $p = $x.aprovisionado }
+        $Equipo.SembrarApp($n, $i, $p); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+    }
+    foreach ($k in 'caracteristicas', 'capacidades') {
+        foreach ($n in $De[$k].Keys) {
+            $x = $De[$k][$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
+            if ($x.estado) { if ($k -ceq 'capacidades') { $Equipo.SembrarCapacidad($n, $x.estado) } else { $Equipo.SembrarCaracteristica($n, $x.estado) } }
+            if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+        }
+    }
+    foreach ($n in $De.comandos.Keys) {
+        $x = $De.comandos[$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
+        $Equipo.SembrarComando($n, $(if ($x.ContainsKey('actual')) { [string]$x.actual } else { [NullString]::Value }), $(if ($x.ContainsKey('deja')) { [string]$x.deja } else { [NullString]::Value }))
+        if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
     }
 }
 $EquipoBase = { New-EquipoSimulado } # el que lleva un sistema de prueba si no se le da otro
