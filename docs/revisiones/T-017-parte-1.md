@@ -63,7 +63,7 @@ de los vectores.
   que se borran sus datos y que vuelve «como recién instalada», y las que guardan cosas (Notas rápidas, Outlook, juegos)
   dicen qué se pierde. [C]
 - P-32: 106 de 106 átomos nuevos de los tipos nuevos lo cumplen; las citas ADMX coinciden 134 de 134; las citas learn nombran
-  lo citado. P-36: ningún título de opción repetido y ningún átomo en dos opciones. P-38: ningún título negativo. [C]
+  lo citado. P-36: ningún título de opción repetido y ningún átomo en dos opciones. P-38: ningún título negativo. La validación del contrato da `RESULTADO: OK`. [C]
 - Tienda, Calculadora, impresión y búsqueda: ningún átomo nuevo toca la Tienda, la Calculadora, los paquetes de los que
   dependen (VCLibs, UI.Xaml, DesktopAppInstaller), la cola de impresión ni la búsqueda. Las dos características de impresión
   dejan andar las impresoras USB, de red y PDF, y lo dicen. [C]
