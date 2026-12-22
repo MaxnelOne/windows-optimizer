@@ -101,3 +101,36 @@ Riesgos en B-02 y B-03.
 - Copilot y V-11 (van con el paquete).
 - Las pruebas Pester de B2: en esta PC no está Pester 5.
 - El motor C#, ni nada en una VM.
+
+## Agregado: opciones reversibles que pierden datos que revertir no devuelve (sobre A `39445a5`)
+Lo pidió la orquestadora después del caso de Recall. Lo busqué por mi cuenta, sin mirar la lista de A, en dos pasos:
+1. Recorrí los 405 átomos y me quedé con los reversibles cuyo título, descripción, riesgo o advertencia hablan de borrar,
+   perder, eliminar, vaciar o limpiar, o de historial, capturas, archivos o copias.
+2. Juzgué cada uno contra lo que hace Windows. [L: nada medido]
+
+**Pierden datos seguro:**
+- `opt-a564e30697ca920f` Recall: las capturas se borran. Es el caso que encontró la orquestadora.
+- **Los 27 `appx/desinstalar` reversibles.** Todos dicen «Se borran sus datos y ajustes en tu cuenta», y al revertir la
+  aplicación vuelve «como recién instalada». Es la misma clase que Recall: vuelve el componente, los datos no. Pesa más en
+  cuatro:
+  - `apx-f25e0b7d129a1008` Notas rápidas: se pierden las notas sin sincronizar.
+  - `apx-624effdcc6876ed8` nuevo Outlook: se pierde lo que estaba solo en el equipo.
+  - `apx-d7a48aaa4212d389` Reloj: se pierden las alarmas y los temporizadores.
+  - `apx-84ce13dd781fdc42` Power Automate: se pierden los flujos guardados en el equipo.
+
+  El texto avisa en todos, pero los 27 están a la vista sin el interruptor. Hay que decidir una sola regla para Recall y para
+  estas aplicaciones. Una opción: reversible quiere decir que vuelve el componente, el texto dice qué datos se pierden, y las
+  cuatro llevan riesgo. La otra: irreversible si se pierden datos de la persona.
+
+**Posibles, a medir en la VM:**
+- `reg-475f1874f8e875e4` `AllowClipboardHistory = 0`: puede vaciar el historial del portapapeles, también lo fijado.
+- `reg-c11ff9275fe8da69` `Start_TrackDocs = 0`: puede borrar la lista de recientes, no solo ocultarla.
+- `reg-cc6a2e746b49a3e4` `DisableSearchBoxSuggestions`: el riesgo dice «Perdés la lista de búsquedas recientes». Si la
+  borra, es esta clase; si solo la oculta, hay que corregir el texto.
+- `opt-a25d37e57a11eaa7` Carpetas de trabajo: los archivos quedan, pero puede perderse la asociación con el servidor.
+
+**Descartados:**
+- El modelo de IA de Edge: se vuelve a bajar.
+- El archivo de hibernación: no son datos de la persona.
+- La directiva de Copilot: ya está aceptada para la 0.3.
+- La sincronización de contraseñas, `BrowserSignin`, `AutoEndTasks` y Finalizar tarea: lo que se pierde no lo borra el ajuste.
