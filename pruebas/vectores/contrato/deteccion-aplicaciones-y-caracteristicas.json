@@ -638,6 +638,21 @@
       },
       "espera": "aplicado",
       "hallazgo": "T-017"
+    },
+    {
+      "atomo": "quitar-app",
+      "caso": "app-ilegible",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "falla": "ilegible",
+            "instalado": false
+          }
+        }
+      },
+      "espera": "desconocido",
+      "hallazgo": "M-01 de R en T-018 parte 3: si no se puede leer no se da por quitada"
     }
   ],
   "formato": "vectores-contrato",

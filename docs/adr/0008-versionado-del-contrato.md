@@ -12,7 +12,8 @@ obligaría a subir la versión MAYOR en cada rebanada.
 esquemas suben juntos.
 - **MAYOR**: un documento válido antes puede dejar de serlo, o cambia el significado de algo (id,
   semántica de un tipo, codificación, orden de los motivos del filtro).
-- **MENOR**: solo agrega (campo opcional, tipo, acción, valor de enum, familia).
+- **MENOR**: solo agrega (campo opcional, tipo, acción, valor de enum, familia). También un cambio de comportamiento que cumple las tres
+  condiciones del ADR 0022 (contrato 1.4.0).
 - **PARCHE**: descripciones, comentarios y ejemplos.
 
 **Estado** (`x-estado`). En la raíz de cada esquema: `candidato` o `congelado`. Dentro, solo

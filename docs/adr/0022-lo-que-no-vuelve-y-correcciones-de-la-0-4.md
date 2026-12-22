@@ -32,17 +32,28 @@ Campo opcional del átomo, `datos` o `efecto`: lo que se pierde aunque el cambio
 - Va dentro de `reversion`, que es un campo crítico (ADR 0008): un motor anterior a 1.4.0 no lo entiende y oculta el átomo con
   `MOTOR`, en lugar de mostrarlo sin el aviso.
 
+### Cuándo un cambio de comportamiento es MENOR (enmienda el ADR 0008)
+El ADR 0008 llama MENOR a lo que solo agrega, y MAYOR a cambiar el significado de algo. Un cambio de comportamiento en un tipo
+cerrado también es MENOR si cumple las tres condiciones (propuesta M-02 de R, revisión T-018 parte 3):
+1. ningún documento válido deja de serlo;
+2. un motor anterior, frente al catálogo nuevo, a lo sumo oculta u omite: nunca hace otra cosa;
+3. los respaldos de cada versión se leen y se revierten igual en la otra.
+
+Lo de este ADR cumple las tres (R lo comprobó: el motor de la 0.3 con el catálogo 0.31.0 oculta exactamente los siete átomos con
+`no_vuelve`).
+
 ### Aplicación ausente = aplicado
 Para `appx`, «ni instalada ni aprovisionada» es `aplicado` en las dos acciones (regla H-05 del ADR 0004 para lo que elimina). Al
 aplicar, la entrada es `ya_estaba_aplicado` con `estado_previo` `{instalado: false, aprovisionado: false}`; antes era
 `OBJETIVO_INEXISTENTE`. Al revertir una `desinstalar` cuya aplicación ya no está en ningún lado: `omitido` con
-`FUENTE_NO_DISPONIBLE`, como antes. Con esto la directiva de Copilot se ofrece aunque Copilot no esté en la cuenta: su dependencia
+`FUENTE_NO_DISPONIBLE`, como antes. Si el paquete no se puede leer, eso va primero: `desconocido` al detectar y `omitido`
+`CAPTURA_IMPOSIBLE` al aplicar, nunca `aplicado` (M-01 de R). Con esto la directiva de Copilot se ofrece aunque Copilot no esté en la cuenta: su dependencia
 queda `ya_estaba_aplicado`.
 
 ### Quitar de la cuenta y de la imagen en el mismo plan
 Si el plan tiene `appx / desaprovisionar` de un paquete y `appx / desinstalar` del mismo paquete, instalado, la segunda se queda sin
 la copia de la que vuelve.
-- En `preparar`, esa `desinstalar` se guarda con `estrategia` `ninguna`, igual que `sin_copia_local` (ADR 0021): la confirmación la
+- En `preparar`, si la `desaprovisionar` quedó pendiente (no omitida ni ya hecha), esa `desinstalar` se guarda con `estrategia` `ninguna`, igual que `sin_copia_local` (ADR 0021): la confirmación la
   cuenta entre las que no se deshacen y el respaldo no la revierte. Sin el interruptor sería `omitido` con
   `FUENTE_NO_DISPONIBLE`; con P-46 la interfaz siempre lo pasa activado.
 - Entre fases, una entrada `appx` con `estrategia` `ninguna` solo compara lo que toca (`instalado` o `aprovisionado`). Sin esto, la
@@ -62,7 +73,7 @@ la copia de la que vuelve.
 
 Vectores nuevos o cambiados: detección `app-que-no-esta` (ahora `aplicado`); filtro `directiva-sin-copilot-en-la-cuenta` (las dos
 se ofrecen); sesión `quitar-de-la-cuenta-y-de-la-imagen` (las dos sin reversión, la aplicación termina sin instalar y sin
-aprovisionar) y `aplicar-encender-pide-reiniciar`. Los vectores del catálogo de `appx` dan `aplicado` y `ya_estaba_aplicado` con la
+aprovisionar) y `aplicar-encender-pide-reiniciar`; detección y sesión `app-ilegible`. Los vectores del catálogo de `appx` dan `aplicado` y `ya_estaba_aplicado` con la
 aplicación ausente. Casos inválidos `no-vuelve-en-un-irreversible` y `no-vuelve-con-riesgo-bajo`. En `sesion`, `espera.irreversibles`
 opcional: los átomos que quedan sin reversión en el respaldo.
 
@@ -78,5 +89,8 @@ opcional: los átomos que quedan sin reversión en el respaldo.
 - Un motor anterior a 1.4.0 oculta con `MOTOR` los siete átomos con `no_vuelve`, y con una aplicación ausente la oculta en lugar
   de mostrarla aplicada. Los respaldos de un motor y del otro se leen igual: `ya_estaba_aplicado` no se revierte.
 - Los respaldos 1.3.0 con `OBJETIVO_INEXISTENTE` en una aplicación siguen valiendo: es un omitido.
+- Si la `desaprovisionar` del mismo plan no llega a correr después de `preparar` (falla, se cancela o hay un corte), la
+  `desinstalar` ya quedó sin reversión aunque la copia siga en el equipo (B-01 de R). Se acepta: la aplicación se puede bajar
+  de la Tienda, y la confirmación ya la había mostrado como irreversible.
 - B2 cambia el motor una sola vez para las cuatro cosas: el campo, la aplicación ausente, el plan con las dos acciones y el
   `REINICIO_PENDIENTE` al aplicar.

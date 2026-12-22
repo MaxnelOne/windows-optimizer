@@ -1336,6 +1336,54 @@
         ]
       },
       "hallazgo": "B-02 a de R (ADR 0022): encender lo que se apagó sin reiniciar no toca nada y se puede volver a intentar"
+    },
+    {
+      "aplica": [
+        "quitar-app"
+      ],
+      "caso": "app-ilegible",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "falla": "ilegible",
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "falla": "ilegible",
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "falla": "ilegible",
+              "instalado": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "M-01 de R en T-018 parte 3: si no se puede leer no se toca"
     }
   ],
   "formato": "vectores-contrato",
