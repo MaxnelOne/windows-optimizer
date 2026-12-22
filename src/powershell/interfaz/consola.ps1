@@ -47,20 +47,21 @@ function Switch-Eleccion($App, $Eleccion, [string]$Clase, [string]$Id) {
     $r = Switch-Nodo $App.Arbol $Clase $Id $Eleccion $sueltas
     foreach ($x in $r.Desmarcadas) { $avisos += @{ clave = 'ui.aviso.choque'; datos = @{ nueva = (Get-Texto $t "caracteristica.$Id.titulo"); anterior = (Get-Texto $t "caracteristica.$x.titulo") } } }
     if ($r.Elegir.Count) { $avisos += @{ clave = 'ui.aviso.elegir'; datos = @{ opciones = [string]::Join(' | ', [string[]]@($r.Elegir | ForEach-Object { Get-Texto $t "caracteristica.$_.titulo" })) } } }
-    # Si el grupo quedó en Sí, se dice cuáles faltan marcar a mano
-    $quedan = @($sueltas | Where-Object { $r.Marcadas -cnotcontains $_ }).Count
-    if ($quedan -and @($r.Marcadas | Where-Object { $App.Arbol.Nodos["$($Clase):$Id"].partes -ccontains $_ }).Count) { $avisos += @{ clave = 'ui.aviso.sueltas'; datos = @{ n = $quedan } } }
+    # Salvo al desmarcar el grupo, se dice cuáles faltan marcar a mano: también si son todas y no se marcó nada
+    $quedan = @($sueltas | Where-Object { $r.Marcadas -cnotcontains $_ }).Count; $partes = $App.Arbol.Nodos["$($Clase):$Id"].partes
+    $antes = @($Eleccion | Where-Object { $partes -ccontains $_ }).Count; $despues = @($r.Marcadas | Where-Object { $partes -ccontains $_ }).Count
+    if ($quedan -and -not ($antes -and -not $despues)) { $avisos += @{ clave = 'ui.aviso.sueltas'; datos = @{ n = $quedan } } }
     @{ Eleccion = @($r.Marcadas); Avisos = $avisos }
 }
 
 # ---------- lista principal ----------# Uno que no se conoce vale como alto (ADR 0008)
 function Get-Riesgo($Atomo) { $r = $Atomo.efectos.riesgo; if ('bajo', 'medio' -ccontains $r) { $r } else { 'alto' } }
 filter Add-Gravedad([int]$N) { $_.n = $N; $_ }
-# irreversible, borra_datos o nada (P-46). Borra datos: se revierte, pero lo que se vuelve a poner viene vacío; A lo
-# dice con riesgo alto en un átomo reversible
+# irreversible, borra_datos o nada (P-46). Borra datos: se revierte, pero lo guardado no vuelve. En la 0.3 se reconoce
+# por riesgo alto en una aplicación o una característica reversible; el contrato 0.4 le da un campo propio (ADR 0021)
 function Get-Peligro($App, $Atomo) {
     if ($Atomo.reversion.reversibilidad -ceq 'irreversible' -or $App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { return 'irreversible' }
-    if ($Atomo.reversion.reversibilidad -ceq 'reversible' -and $Atomo.efectos.riesgo -ceq 'alto') { return 'borra_datos' }
+    if ($Atomo.reversion.reversibilidad -ceq 'reversible' -and $Atomo.efectos.riesgo -ceq 'alto' -and 'appx', 'caracteristica_opcional' -ccontains $Atomo.tipo) { return 'borra_datos' }
     ''
 }
 # Si una opción tiene algo que no se deshace o que borra datos, entre lo que se ve
