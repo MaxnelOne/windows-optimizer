@@ -1,0 +1,214 @@
+{
+  "origen": "catalogo de main 0722b54 (solo los campos que aplica la medicion)",
+  "atomos": [
+    {
+      "id": "reg-475f1874f8e875e4",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "AllowClipboardHistory",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\System",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "id": "reg-c11ff9275fe8da69",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Start_TrackDocs",
+        "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "id": "reg-cc6a2e746b49a3e4",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "DisableSearchBoxSuggestions",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-514fadd0fa12d380",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "FallbackOrder",
+        "ruta": "Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "MMPC"
+    },
+    {
+      "id": "reg-37d4c26805a836f4",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "NoAutoUpdate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-288f6da39217a633",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DoNotConnectToWindowsUpdateInternetLocations",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-37280bc4fa321d1c",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "DisableWindowsUpdateAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-ad3fe829067cef95",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "id": "reg-45f3c221e24a8406",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "WUStatusServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "id": "reg-a2a20d192f6f5b20",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UpdateServiceUrlAlternate",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": " "
+    },
+    {
+      "id": "reg-496221d4e6ef1576",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "UseWUServer",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-21ef687c5e221547",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "SetDisableUXWUAccess",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "svc-38490bbbc4784a49",
+      "tipo": "servicio",
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "objetivo": {
+        "nombre": "wuauserv",
+        "por_usuario": false
+      },
+      "valor": "deshabilitado"
+    },
+    {
+      "id": "svc-0d67156b11b92f72",
+      "tipo": "servicio",
+      "accion": "establecer_inicio",
+      "alcance": "sistema",
+      "objetivo": {
+        "nombre": "UsoSvc",
+        "por_usuario": false
+      },
+      "valor": "deshabilitado"
+    },
+    {
+      "id": "tsk-7642c60c4947bf0c",
+      "tipo": "tarea_programada",
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "objetivo": {
+        "carpeta": "\\Microsoft\\Windows\\WindowsUpdate\\",
+        "nombre": "Scheduled Start"
+      }
+    },
+    {
+      "id": "opt-a25d37e57a11eaa7",
+      "tipo": "caracteristica_opcional",
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "objetivo": {
+        "nombre": "WorkFolders-Client"
+      }
+    }
+  ]
+}
