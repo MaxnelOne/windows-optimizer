@@ -400,9 +400,10 @@ Que lo marcado en `rompe` rompa eso y nada más.
 
 ## Opciones reversibles que pueden borrar datos (búsqueda de R, T-017 parte 3)
 
-Regla de la 0.3: «reversible» quiere decir que vuelve el componente; lo que se pierde lo dice el texto, con riesgo medio cuando son
-datos de la persona (Notas rápidas, nuevo Outlook, Reloj, Power Automate). Recall salió de la 0.3: borra las capturas y el
-contrato obliga a que una característica opcional sea reversible. **Falta medir:**
+Regla de la 0.3 (P-46: nada se oculta): «reversible» quiere decir que el programa devuelve el componente. Lo que borra datos de
+la persona lleva riesgo alto y lo dice el texto: las 27 aplicaciones reversibles de desinstalar (B2 midió que vuelven vacías) y el
+componente de Recall (borra las capturas). Estos tres textos dicen que puede borrar lo guardado, sin asegurarlo; se miden en la
+0.4. **Falta medir:**
 - `AllowClipboardHistory` = 0: ¿borra el historial del portapapeles, también lo fijado, o solo lo oculta?
 - `Start_TrackDocs` = 0: ¿borra la lista de recientes o solo la oculta?
 - `DisableSearchBoxSuggestions`: ¿borra las búsquedas recientes del Explorador o solo las oculta?

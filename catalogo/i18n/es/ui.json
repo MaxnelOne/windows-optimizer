@@ -15,7 +15,8 @@
     "ui.alcance.sistema": "a todas las cuentas del equipo",
     "ui.alcance.usuario": "solo a tu cuenta",
     "ui.alerta.advertencia": "atención",
-    "ui.alerta.irreversible": "no se deshace",
+    "ui.alerta.borra_datos": "BORRA DATOS",
+    "ui.alerta.irreversible": "NO SE DESHACE",
     "ui.alerta.reversion_desconocida": "quizá no se deshace",
     "ui.alerta.riesgo_alto": "riesgo alto",
     "ui.alerta.riesgo_bajo": "riesgo bajo",
@@ -26,15 +27,6 @@
     "ui.app.no_aprovisionada": "fuera de la imagen",
     "ui.app.no_instalada": "no instalada",
     "ui.avance": "{n} de {total}: {titulo}",
-    "ui.aviso.avanzadas_desmarcadas": {
-      "formas": {
-        "one": "{n} opción pasó a No porque quedó oculta.",
-        "other": "{n} opciones pasaron a No porque quedaron ocultas."
-      },
-      "variable": "n"
-    },
-    "ui.aviso.avanzadas_no": "Opciones avanzadas desactivadas.",
-    "ui.aviso.avanzadas_si": "Opciones avanzadas activadas: ahora también ves los cambios que no se pueden deshacer.",
     "ui.aviso.choque": "«{anterior}» pasó a No porque no se puede usar junto con «{nueva}».",
     "ui.aviso.elegir": "Estas no se pueden usar juntas, poné una sola en Sí: {opciones}",
     "ui.aviso.hay_mas": "Hay más. Apretá {tecla} para ver todo.",
@@ -43,6 +35,13 @@
     "ui.aviso.nada_marcado": "No hay nada en Sí. Con Espacio, poné en Sí lo que quieras revertir.",
     "ui.aviso.nada_para_revertir": "No hay cambios para revertir.",
     "ui.aviso.sin_copia_local": "En este equipo no hay copia de «{titulo}»: si la quitás, vuelve solo desde la Tienda, con internet.",
+    "ui.aviso.sueltas": {
+      "formas": {
+        "one": "{n} opción del grupo quedó en No porque no se puede deshacer o borra datos: marcala sola.",
+        "other": "{n} opciones del grupo quedaron en No porque no se pueden deshacer o borran datos: marcalas una por una."
+      },
+      "variable": "n"
+    },
     "ui.aviso.tecla": "Esa tecla no hace nada acá. Abajo están las que podés usar.",
     "ui.aviso.ventana_chica": "La ventana es muy chica. Agrandala hasta que tenga al menos {ancho} columnas y {alto} renglones. Con Esc volvés.",
     "ui.bloqueo.carpeta": "No se puede guardar el respaldo, así que no se aplicó nada. {ruta} la creó o la puede modificar otra cuenta, y el programa no toca lo que no es suyo. Con una cuenta de administrador, revisá qué hay ahí y cambiale el nombre. Después volvé a abrir el programa.",
@@ -99,7 +98,7 @@
     "ui.filtro.build": "No está disponible en tu versión de Windows.",
     "ui.filtro.dependencia": "Necesita otra opción que no está disponible.",
     "ui.filtro.edicion": "No está disponible en tu edición de Windows.",
-    "ui.filtro.irreversible": "No se puede deshacer. Está oculta hasta que actives las opciones avanzadas.",
+    "ui.filtro.irreversible": "No se puede deshacer.",
     "ui.filtro.motor": "Esta versión del programa no conoce esta opción.",
     "ui.filtro.no_aplicable": "Lo que cambia no existe en este equipo.",
     "ui.filtro.usuario_destino": "No se puede aplicar al usuario que abrió el programa.",
@@ -110,7 +109,6 @@
     "ui.formato.sin_titulo": "Cambio {id}",
     "ui.formato.sin_usuario": "sin usuario",
     "ui.formato.tema": "{titulo}: {descripcion}",
-    "ui.formato.tema_ocultas": "{tema} (ocultas: {n})",
     "ui.formato.tramo": "{desde} a {hasta} de {total}",
     "ui.fuente.archivo": {
       "formas": {
@@ -137,13 +135,7 @@
       "variable": "aplicadas"
     },
     "ui.grupo.excluyentes": "Algunas partes no se pueden usar juntas. Si ponés el grupo entero en Sí, esas las elegís vos.",
-    "ui.grupo.ocultas": {
-      "formas": {
-        "one": "Hay {n} parte oculta porque no se puede deshacer. Con {tecla} la ves.",
-        "other": "Hay {n} partes ocultas porque no se pueden deshacer. Con {tecla} las ves."
-      },
-      "variable": "n"
-    },
+    "ui.grupo.sueltas": "Las opciones que no se pueden deshacer o que borran datos no se ponen en Sí con el grupo: se marcan una por una.",
     "ui.inicio.administrado": "Este equipo lo administra una organización. Sus reglas pueden deshacer algunos cambios.",
     "ui.inicio.deshechos": {
       "formas": {
@@ -161,6 +153,7 @@
     "ui.marca.desplegado": "▼",
     "ui.marca.no": "[No]",
     "ui.marca.parte": "[Parte]",
+    "ui.marca.peligro": "!!",
     "ui.marca.plegado": "►",
     "ui.marca.raya": "─",
     "ui.marca.recorte": "…",
@@ -194,9 +187,9 @@
     "ui.opcion.reversion_desconocida": "No sabemos si se puede deshacer por completo.",
     "ui.opcion.sin_verificar": "Sin verificar en tu versión de Windows.",
     "ui.opcion.ya_aplicada": "Ya está aplicada en este equipo: con Sí o con No, queda como está.",
+    "ui.peligro.borra_datos": "BORRA DATOS: al revertir vuelve vacía",
+    "ui.peligro.irreversible": "ESTO NO SE PUEDE DESHACER",
     "ui.pie.aplicar": "{tecla}: aplicar ({n} en Sí)",
-    "ui.pie.avanzadas_no": "{tecla}: activar opciones avanzadas",
-    "ui.pie.avanzadas_si": "{tecla}: desactivar opciones avanzadas",
     "ui.pie.cancelar": "Esc: cancelar",
     "ui.pie.desplazar": "Flechas: ver más",
     "ui.pie.desplegar": "Derecha e izquierda: desplegar y plegar",
@@ -234,6 +227,13 @@
       "formas": {
         "one": "{tecla}: aplicar {n} cambio, con respaldo",
         "other": "{tecla}: aplicar {n} cambios, con respaldo"
+      },
+      "variable": "n"
+    },
+    "ui.pregunta.aplicar_peligro": {
+      "formas": {
+        "one": "Escribí {tecla} para aplicar {n} cambio, con respaldo. No se puede deshacer o borra datos.",
+        "other": "Escribí {tecla} para aplicar {n} cambios, con respaldo. Hay cambios que no se pueden deshacer o que borran datos."
       },
       "variable": "n"
     },
@@ -335,8 +335,8 @@
     "ui.simulacion.dudosa": "Estos estados pueden no ser los de Windows. Abrí el programa desde el menú Inicio para verlos bien.",
     "ui.simulacion.respaldos": "Simulación: solo se ven los respaldos simulados desde que abriste el programa.",
     "ui.tecla.aplicar": "A",
-    "ui.tecla.avanzadas": "V",
     "ui.tecla.confirmar": "S",
+    "ui.tecla.confirmar_peligro": "SI",
     "ui.tecla.detalle": "D",
     "ui.tecla.ocultas": "O",
     "ui.tecla.revertir": "R",
