@@ -1,12 +1,13 @@
-﻿# Mediciones V-6 a V-11 del ADR 0021 (T-017). ESCRIBE EN WINDOWS: fuera de la VM el control termina el proceso.
-# Necesita una VM completa con Windows 11 (Pro para V-11), con las aplicaciones de la imagen y DISM: Windows Sandbox no sirve
-# (sin aplicaciones aprovisionadas, DISM falla con 0x800f0831 y no hay hibernación). Sin red, salvo -ConRed para la segunda
-# pasada de V-9. Desde la raíz del repo:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\laboratorio.ps1 -Script pruebas\pester\vm\ensayos\mediciones-0.3.ps1 -Incluir catalogo,fuentes\decisiones,pruebas\pester\vm\ensayos -TiempoLimite 7200
-param([ValidateSet('todo', 'V-6', 'V-7', 'V-8', 'V-9', 'V-10', 'V-11')][string]$Parte = 'todo')
+﻿# Mediciones V-6 a V-11 del ADR 0021 (T-017). ESCRIBE EN WINDOWS: solo corre en una máquina virtual descartable y con -EnLaVM.
+# Necesita Windows 11 completo (Pro para V-11), con las aplicaciones de la imagen y DISM: Windows Sandbox no sirve (sin
+# aplicaciones aprovisionadas, DISM falla con 0x800f0831 y no hay hibernación). Sin red, salvo la segunda pasada de V-9.
+#   powershell -NoProfile -ExecutionPolicy Bypass -File mediciones-0.3.ps1 -EnLaVM -Datos C:\prueba\repo -Salida C:\prueba\mediciones.json
+# -Datos: una carpeta con catalogo\ y fuentes\decisiones\ del repo. V-11 deja la directiva puesta unos minutos y la saca al final.
+param([Parameter(Mandatory)][string]$Datos, [Parameter(Mandatory)][string]$Salida, [switch]$EnLaVM, [ValidateSet('todo', 'V-6', 'V-7', 'V-8', 'V-9', 'V-10', 'V-11')][string]$Parte = 'todo')
 $ErrorActionPreference = 'Stop'
-Import-Module "$PSScriptRoot\..\..\..\laboratorio\vm\control.psm1" -Force
-Assert-Laboratorio
+$cs = Get-CimInstance Win32_ComputerSystem
+if (-not $EnLaVM -or "$($cs.Manufacturer) $($cs.Model)" -notmatch 'Virtual|VMware|QEMU|VirtualBox|Xen') { [Console]::Error.WriteLine("Solo en una máquina virtual, con -EnLaVM. Esta es: $($cs.Manufacturer) $($cs.Model)"); exit 2 }
+$Datos = (Resolve-Path $Datos).Path; $Salida = [IO.Path]::GetFullPath($Salida); [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Salida))
 $r = [ordered]@{ equipo = ''; red = [bool](Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object { $_.Status -ceq 'Up' }) }
 $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; $r.equipo = "$($cv.EditionID) $($cv.CurrentBuild).$($cv.UBR) $($cv.DisplayVersion)"
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
@@ -16,7 +17,7 @@ function Invoke-Medida([string]$Nombre, [scriptblock]$Hacer) {
     try { $r[$Nombre] = & $Hacer } catch { $r[$Nombre] = "FALLA: $($_.Exception.Message)" }
     "   $([int]$w.Elapsed.TotalSeconds) s"; $r[$Nombre] | ConvertTo-Json -Depth 4
 }
-$decisiones = Get-Content "$env:OPTLAB_REPO\fuentes\decisiones\aplicaciones.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$decisiones = Get-Content "$Datos\fuentes\decisiones\aplicaciones.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $clase = @{}; foreach ($g in $decisiones.reinstalar) { foreach ($n in $g.nombres) { $clase[$n] = $g.valor } }
 function Get-Mia([string]$N) { @(Get-AppxPackage -User $sid | Where-Object { $_.Name -ceq $N })[0] }
 function Get-Imagen([string]$N) { @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $N })[0] }
@@ -24,7 +25,7 @@ function Register-Imagen([string]$N) { $p = Get-Imagen $N; if (-not $p) { throw 
 
 # V-6: cada aplicación que el catálogo ofrece como reversible, quitada de la cuenta y vuelta a registrar sin red
 Invoke-Medida 'V-6' {
-    $atomos = (Get-Content "$env:OPTLAB_REPO\catalogo\atomos\appx.json" -Raw -Encoding UTF8 | ConvertFrom-Json).atomos
+    $atomos = (Get-Content "$Datos\catalogo\atomos\appx.json" -Raw -Encoding UTF8 | ConvertFrom-Json).atomos
     foreach ($a in @($atomos | Where-Object { $_.accion -ceq 'desinstalar' -and $_.reversion.reversibilidad -ceq 'reversible' })) {
         $n = $a.objetivo.nombre; $x = [ordered]@{ app = $n; clase = $clase[$n]; mia = [bool](Get-Mia $n); imagen = [bool](Get-Imagen $n); vuelve = $null; error = '' }
         if ($x.mia -and $x.imagen) {
@@ -47,7 +48,7 @@ Invoke-Medida 'V-7' {
 }
 # V-8: las características del catálogo, apagadas y encendidas sin red, sin reiniciar en el medio
 Invoke-Medida 'V-8' {
-    $atomos = (Get-Content "$env:OPTLAB_REPO\catalogo\atomos\caracteristica_opcional.json" -Raw -Encoding UTF8 | ConvertFrom-Json).atomos
+    $atomos = (Get-Content "$Datos\catalogo\atomos\caracteristica_opcional.json" -Raw -Encoding UTF8 | ConvertFrom-Json).atomos
     foreach ($n in @($atomos | ForEach-Object { $_.objetivo.nombre } | Sort-Object -Unique)) {
         $f = Get-WindowsOptionalFeature -Online -FeatureName $n -ErrorAction SilentlyContinue; $x = [ordered]@{ caracteristica = $n; antes = $(if ($f) { [string]$f.State } else { 'no existe' }) }
         if ($f) {
@@ -89,5 +90,5 @@ Invoke-Medida 'V-11' {
     Remove-ItemProperty $k -Name RemoveMicrosoftCopilotApp
     [pscustomobject]$x
 }
-[IO.File]::WriteAllText("$env:OPTLAB_SALIDA\mediciones.json", (ConvertTo-Json -InputObject $r -Depth 5))
+[IO.File]::WriteAllText($Salida, (ConvertTo-Json -InputObject $r -Depth 5))
 exit 0
