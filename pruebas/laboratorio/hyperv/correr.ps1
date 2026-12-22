@@ -24,7 +24,7 @@ param(
     # Argumentos para el script, tal cual. Sin % ni caracteres de cmd (& | < > ^)
     [string]$Argumentos = '',
     # Segundos para todo despues de restaurar: copia, fases, reinicios y resultados
-    [ValidateRange(30, 14400)][int]$TiempoLimite = 900,
+    [ValidateRange(30, 172800)][int]$TiempoLimite = 900,
     # administrador: cuenta local elevada, con su HKU\<SID> cargado. sistema: LocalSystem. interactivo: la
     # misma cuenta local, pero iniciada en el escritorio (inicio automatico y un reinicio antes de la fase 1),
     # para lo que pide una sesion de verdad, como la Tienda
