@@ -204,7 +204,8 @@ function Test-VectorSesion($c, $at, $doc) {
     if ($c.falla_respaldo -is [string]) { $s.Disco.SinLugar = 1 }
     $marca = $script:Marca; $marca.en = 'preparar'
     $cancela = { $c.ContainsKey('cancela') -and $c.cancela -ceq $marca.en }.GetNewClosure()
-    [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }) (Get-AlAvanzar $s $c) $cancela)
+    $op = @{}; if ($c.opciones) { $op = $c.opciones }
+    [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }) (Get-AlAvanzar $s $c) $cancela $op)
     $d = @(Get-RespaldoEnDisco $s); $estado = $null; $entradas = @()
     if ($d.Count) { $estado = $d[0].estado; $entradas = @($d[0].entradas) }
     $obtenido = @{ estado = $estado; entradas = @($entradas | ForEach-Object { Get-EntradaVector $_ }); registro_aplicado = $reg.Volcado(); equipo_aplicado = $eq.Volcado() }

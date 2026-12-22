@@ -117,6 +117,8 @@ function Get-MotivoPropio($Esquemas, $Atomo, $Entorno, $Opciones, $Deteccion, $E
         if ('comando', 'appx' -ccontains $Atomo.tipo -and $Entorno.usuario_destino -cne $Entorno.proceso) { return 'USUARIO_DESTINO' }
     }
     if ($Atomo.reversion.reversibilidad -ceq 'irreversible' -and -not $Opciones.mostrar_irreversibles) { return 'IRREVERSIBLE' }
+    # Una aplicación sin copia local no se podría revertir en este equipo (ADR 0021)
+    if ($Deteccion -ceq 'sin_copia_local' -and -not $Opciones.mostrar_irreversibles) { return 'IRREVERSIBLE' }
     if ($Deteccion -ceq 'no_aplicable') { return 'NO_APLICABLE' }
     $null
 }

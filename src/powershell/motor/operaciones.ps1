@@ -14,7 +14,8 @@ function Test-DependenciaCortada($Atomo, $Hechas) {
     $false
 }
 # Fase 1: las entradas de todo el plan con su estado previo. No cambia nada
-function New-Entradas($Sistema, $Atomos) {
+# Opciones: las de la persona; mostrar_irreversibles deja quitar sin reversión una aplicación sin copia local (ADR 0021)
+function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
     $hechas = @{}; $n = 0; $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
     Clear-LecturasPaquetes $Sistema.Equipo
     foreach ($a in $Atomos) {
@@ -37,7 +38,8 @@ function New-Entradas($Sistema, $Atomos) {
         # La dependencia gana a cualquier otro motivo
         if (Test-DependenciaCortada $a $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA'; $e; continue }
         $p = Get-Lectura $Sistema $a $e.objetivo_resuelto
-        if ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
+        if ($p.deteccion -ceq 'sin_copia_local' -and $Opciones.mostrar_irreversibles) { $e.estrategia = 'ninguna' }
+        elseif ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
         $e.estado_previo = $p.captura; $t = $script:Tipos[$a.tipo]; if ($t.Previo) { $e.estado_previo = & $t.Previo $p.captura }
         if ($p.deteccion -ceq 'aplicado') { $e.resultado = 'ya_estaba_aplicado' }
         $e
@@ -60,11 +62,11 @@ function New-Respaldo($Sistema, $Entradas) {
 # Devuelve @{ causa; datos; respaldo; frenado; sin_confirmar }. frenado: no se pudo guardar; sin_confirmar: un
 # cambio no llegó a Windows o no se pudo comprobar (ADR 0016). causa: $null si se aplicó; si no, por qué no se tocó nada:
 #   vacio, bloqueo (datos: @{ clave; datos }), o cancelado
-function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
+function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }, $Opciones = @{}) {
     $atomos = @($Atomos)
     if (-not $atomos.Count) { return @{ causa = 'vacio' } }
     if ($Sesion.Bloqueo) { return @{ causa = 'bloqueo'; datos = $Sesion.Bloqueo } }
-    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos)
+    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos $Opciones)
     $entradas = $r.Doc.entradas
     $noDisponible = { param($detalle) @{ causa = 'bloqueo'; datos = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $detalle } } } }
     if ($Sistema.Esquemas.Validar('respaldo.schema.json', $r.Doc).Length) { return & $noDisponible 'R-RSP-ESTRUCTURA' }

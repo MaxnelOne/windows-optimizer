@@ -71,7 +71,8 @@ function Test-Soportado($Deseado) { @($script:AccionesMotor[$Deseado.tipo]) -cco
 # Un cambio de la cuenta de la persona, sin saber cuál es
 function Test-SinUsuario($Atomo, [string]$Sid) { $Atomo.objetivo.colmena -ceq 'HKCU' -and -not $Sid }
 function Get-ObjetivoResuelto($Atomo, [string]$Sid) { & $script:Tipos[$Atomo.tipo].Resolver $Atomo $Sid }
-# Cómo está ahora un objetivo: @{ captura; codigo; deteccion }. Con codigo no hay captura, y la detección es desconocido o no_aplicable
+# Cómo está ahora un objetivo: @{ captura; codigo; deteccion }. Con codigo no hay captura, y la detección es desconocido o no_aplicable;
+# salvo sin_copia_local (una aplicación instalada que no tiene de dónde volver), que trae la captura y FUENTE_NO_DISPONIBLE (ADR 0021)
 function Get-Lectura($Sistema, $Deseado, $Objetivo) {
     $t = $script:Tipos[$Deseado.tipo]; $codigo = & $t.Impide $Sistema $Objetivo
     if ($codigo) { return @{ captura = $null; codigo = $codigo; deteccion = 'desconocido' } }
@@ -80,6 +81,10 @@ function Get-Lectura($Sistema, $Deseado, $Objetivo) {
     # Lo que un átomo cambia pero no crea: si no está, la opción no se ofrece
     if ($c.existia -eq $false -and $c.ContainsKey('existia')) { return @{ captura = $null; codigo = 'OBJETIVO_INEXISTENTE'; deteccion = 'no_aplicable' } }
     $d = 'no_aplicado'; if (& $t.Cumple $Deseado.accion $Deseado $c) { $d = 'aplicado' }
-    elseif ($t.NoAplica) { $no = & $t.NoAplica $Deseado.accion $Deseado $c; if ($no) { return @{ captura = $null; codigo = $no; deteccion = 'no_aplicable' } } }
+    elseif ($t.NoAplica) {
+        $no = & $t.NoAplica $Deseado.accion $Deseado $c
+        if ($no -and $Deseado.tipo -ceq 'appx') { return @{ captura = $c; codigo = $no; deteccion = 'sin_copia_local' } }
+        if ($no) { return @{ captura = $null; codigo = $no; deteccion = 'no_aplicable' } }
+    }
     @{ captura = $c; codigo = $null; deteccion = $d }
 }
