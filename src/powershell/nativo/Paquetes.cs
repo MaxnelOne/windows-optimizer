@@ -232,6 +232,13 @@ namespace OptimizerRebuild
         // Una característica madre: apagarla apaga las hijas, y encenderla no las enciende (ADR 0021)
         readonly SortedDictionary<string, string[]> hijas = new SortedDictionary<string, string[]>(StringComparer.Ordinal);
         public void SembrarHijas(string madre, string[] de) { hijas[madre] = de; }
+        // Como SmbDirect en la VM (V-8R): apagada sin reiniciar, encenderla da 0x80070032 (50) hasta el reinicio
+        readonly HashSet<string> paraEncender = new HashSet<string>(StringComparer.Ordinal), sinReiniciar = new HashSet<string>(StringComparer.Ordinal);
+        public void SembrarReinicio(string nombre, bool paraEncender_, bool apagadaSinReiniciar)
+        {
+            if (paraEncender_) paraEncender.Add(nombre); else paraEncender.Remove(nombre);
+            if (apagadaSinReiniciar) sinReiniciar.Add(nombre); else sinReiniciar.Remove(nombre);
+        }
         public void SembrarComando(string clave, string actual, string deja)
         {
             Comandado c; if (!comandos.TryGetValue(clave, out c)) { c = new Comandado(); comandos[clave] = c; }
@@ -240,12 +247,12 @@ namespace OptimizerRebuild
         public void Olvidar() { }
         public void Directo(bool si) { }
         public bool CuentaEstricta;
-        public void ArrancarPaquete(string nombre) { apps.Remove(nombre); opcionales.Remove(nombre); capacidades.Remove(nombre); comandos.Remove(nombre); fallas.Remove(M(nombre)); }
+        public void ArrancarPaquete(string nombre) { paraEncender.Remove(nombre); sinReiniciar.Remove(nombre); apps.Remove(nombre); opcionales.Remove(nombre); capacidades.Remove(nombre); comandos.Remove(nombre); fallas.Remove(M(nombre)); }
         // Todo lo que no es servicio ni tarea, ordenado
         IEnumerable<string> VolcadoPaquetes()
         {
             foreach (KeyValuePair<string, Paquete> a in apps) yield return "app:" + a.Key + "=" + (a.Value.Instalado ? "instalado" : "-") + ":" + (a.Value.Aprovisionado ? "aprovisionado" : "-");
-            foreach (KeyValuePair<string, string> o in opcionales) yield return "caracteristica:" + o.Key + "=" + o.Value;
+            foreach (KeyValuePair<string, string> o in opcionales) yield return "caracteristica:" + o.Key + "=" + o.Value + (paraEncender.Contains(o.Key) ? ":reinicio_para_encender" : "") + (sinReiniciar.Contains(o.Key) ? ":apagada_sin_reiniciar" : "");
             foreach (KeyValuePair<string, string> c in capacidades) yield return "capacidad:" + c.Key + "=" + c.Value;
             foreach (KeyValuePair<string, Comandado> c in comandos) yield return "comando:" + c.Key + "=" + c.Value.Actual + ":" + c.Value.Deja;
         }
@@ -280,8 +287,10 @@ namespace OptimizerRebuild
         public int PonerCaracteristica(string nombre, bool habilitar)
         {
             string c; if (habilitar && opcionales.TryGetValue(nombre, out c) && c == "deshabilitada_sin_carga") { Pasos.Paso("equipo:antes-de-escribir"); Escrituras++; return unchecked((int)0x800F0906); } // CBS_E_SOURCE_MISSING
+            if (habilitar && sinReiniciar.Contains(nombre)) { Pasos.Paso("equipo:antes-de-escribir"); Escrituras++; return 50; } // ERROR_NOT_SUPPORTED
             return Escribir(nombre, opcionales.ContainsKey(nombre), delegate {
                 opcionales[nombre] = habilitar ? "habilitada" : "deshabilitada";
+                if (!habilitar && paraEncender.Contains(nombre)) sinReiniciar.Add(nombre);
                 string[] h; if (!habilitar && hijas.TryGetValue(nombre, out h)) foreach (string x in h) if (opcionales.ContainsKey(x)) opcionales[x] = "deshabilitada";
             }, 2, false);
         }

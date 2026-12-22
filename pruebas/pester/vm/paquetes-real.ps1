@@ -5,6 +5,8 @@
 # <Paquete>\catalogo. -Salida: el JSON del resultado; al lado quedan la foto inicial y una copia de cada respaldo. Sin red: lo
 # reversible tiene que volver sin internet. La persona que abrió el programa es la misma cuenta que lo corre: si no, las
 # aplicaciones de la cuenta se ocultan (ADR 0021). Termina con 0 si todo salió como se espera, 1 si no y 2 si no se pudo correr.
+# Si al revertir algo pide reiniciar (REINICIO_PENDIENTE, V-8R), termina con 3010: con OPTLAB_FASE=2, después del reinicio,
+# revierte lo que quedó y compara con la foto inicial (en el laboratorio, -Reinicios 1).
 param([Parameter(Mandatory)][string]$Paquete, [string]$Catalogo, [Parameter(Mandatory)][string]$Salida, [switch]$EnLaVM, [string]$Solo = '')
 $ErrorActionPreference = 'Stop'
 # Una PC de verdad nunca: hace falta pedirlo y que Windows diga que es una máquina virtual
@@ -15,7 +17,7 @@ $Salida = [IO.Path]::GetFullPath($Salida); $carpeta = [IO.Path]::GetDirectoryNam
 Import-Module "$Paquete\OptimizerRebuild.psm1" -DisableNameChecking
 $r = [ordered]@{ resultado = ''; powershell = "$($PSVersionTable.PSVersion.Major).$($PSVersionTable.PSVersion.Minor)"; casos = @(); plan = @(); ocultas = @(); entradas = @() }
 # El avance también va a un archivo al lado de -Salida, por si se corta
-$registro = "$carpeta\registro.txt"; [IO.File]::WriteAllText($registro, '')
+$registro = "$carpeta\registro.txt"; $fase2 = $env:OPTLAB_FASE -eq '2'; if (-not $fase2) { [IO.File]::WriteAllText($registro, '') }
 function Write-Avance([string]$Texto) { [IO.File]::AppendAllText($registro, "$Texto`n"); $Texto }
 function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') { $r.casos += [ordered]@{ caso = $Nombre; bien = $Bien; nota = $Nota }; Write-Avance "$(if ($Bien) { 'bien' } else { 'MAL ' }) $Nombre $Nota" }
 # Un error suelto deja dónde cayó y lo que se alcanzó a medir
@@ -44,6 +46,20 @@ function Get-Foto($Atomos) {
 function Get-Diferencia([string]$A, [string]$B) { @(Compare-Object $A.Split("`n") $B.Split("`n") | Select-Object -First 8 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject.Trim())" }) -join ' | ' }
 
 $cat = Open-Catalogo $Catalogo
+$estadoFase1 = "$carpeta\fase1.json"
+if ($fase2 -and $cat) {
+    # Después del reinicio: lo que pidió reiniciar se revierte ahora, y todo tiene que quedar como al principio
+    $f1 = [OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText($estadoFase1)); $r = [ordered]@{}; foreach ($k in $f1.r.Keys) { $r[$k] = $f1.r[$k] }; $r.casos = @($f1.r.casos)
+    $planTodo = @($f1.plan | ForEach-Object { $cat.PorId[$_] })
+    $sx = New-Sistema $cat $sid; $rx = Invoke-Revertir $sx (Open-Sesion $sx) @(@{ id = $f1.respaldo })
+    $mal = @($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado })
+    Add-Caso "después de reiniciar revierte lo pendiente ($(@($rx.intentos).Count))" (-not $rx.causa -and @($rx.intentos).Count -eq @($f1.pendientes).Count -and -not $mal.Count) "$($rx.causa) $(@($mal | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" }) -join ' | ')"
+    $ahora = Get-Foto $planTodo
+    Add-Caso 'después de reiniciar todo quedó como al principio' ($ahora -ceq $f1.inicio) (Get-Diferencia $f1.inicio $ahora)
+    $m = @($r.casos | Where-Object { -not $_.bien }).Count; $r.resultado = $(if ($m) { 'FALLA' } else { 'OK' })
+    [IO.File]::WriteAllText($Salida, (ConvertTo-Json -InputObject $r -Depth 4))
+    Write-Avance "RESULTADO: $($r.resultado), $($r.casos.Count - $m)/$($r.casos.Count)"; if ($m) { exit 1 } else { exit 0 }
+}
 if (-not $cat) {
     # Por qué no se puede usar: la versión o un archivo que no coincide con el manifiesto
     $man = [OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText("$Catalogo\manifiesto.json"))
@@ -63,7 +79,7 @@ foreach ($a in @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion
 $r.registradas = $reg; $r.no_registradas = $noReg
 Add-Caso "registra desde la imagen las que faltan en la cuenta: $($reg.Count) de $($reg.Count + $noReg.Count)" (-not $noReg.Count) ($noReg -join ', ')
 # Lo que lee el equipo para desaprovisionar (la imagen) y para la cuenta, con su código si falla
-$e0.Olvidar(); $r.lecturas = @(foreach ($q in @($null, $sid)) { $x = $e0.App('Microsoft.GetHelp', $q); "sid=$q estado=$($x.Estado) codigo=$($x.Codigo) instalado=$($x.Instalado) aprovisionado=$($x.Aprovisionado)" })
+$e0.Olvidar(); $r.lecturas = @(foreach ($q in @([NullString]::Value, $sid)) { $x = $e0.App('Microsoft.GetHelp', $q); "sid=$q estado=$($x.Estado) codigo=$($x.Codigo) instalado=$($x.Instalado) aprovisionado=$($x.Aprovisionado)" })
 $r.lecturas | ForEach-Object { Write-Avance "lectura: $_" }
 $s = New-Sistema $cat $sid; $app = New-App $cat $s (Open-Sesion $s) @{}
 $todos = @($cat.Atomos | Where-Object { $nuevos -ccontains $_.tipo })
@@ -79,7 +95,11 @@ $plan = @($plan | Sort-Object { $orden[$_.id] })
 $r.ocultas = @($todos | Where-Object { $plan -notcontains $_ } | ForEach-Object { "$($_.id) $($_.tipo)/$($_.accion) $($_.objetivo.nombre) $($app.Detecciones[$_.id]) $($app.Motivos[$_.id])" })
 $r.plan = @($plan | ForEach-Object { "$($_.id) $($_.tipo)/$($_.accion) $($_.objetivo.nombre)" })
 Write-Avance "en el plan: $($plan.Count)"; $r.plan | ForEach-Object { Write-Avance "  $_" }
-Add-Caso 'el plan tiene aplicaciones, características y el comando' ((@($plan | ForEach-Object { $_.tipo } | Sort-Object -Unique) -join ',') -ceq 'appx,caracteristica_opcional,comando') (@($plan | Group-Object tipo | ForEach-Object { "$($_.Name) $($_.Count)" }) -join ', ')
+Add-Caso 'el plan tiene aplicaciones y características' (@($plan | Where-Object { $_.tipo -ceq 'appx' }).Count -and @($plan | Where-Object { $_.tipo -ceq 'caracteristica_opcional' }).Count) (@($plan | Group-Object tipo | ForEach-Object { "$($_.Name) $($_.Count)" }) -join ', ')
+# El comando de la hibernación: sin hibernación (Hyper-V no da S4) tiene que quedar oculto sin romper nada (pedido de la orquestadora)
+foreach ($a in @($todos | Where-Object { $_.tipo -ceq 'comando' -and $plan -notcontains $_ })) {
+    Add-Caso "el comando que no entra al plan no rompe nada: $($app.Detecciones[$a.id]) $($app.Motivos[$a.id])" ('desconocido', 'no_aplicado', 'aplicado', 'no_aplicable' -ccontains $app.Detecciones[$a.id])
+}
 $inicio = Get-Foto $plan; [IO.File]::WriteAllText("$carpeta\foto-inicio.txt", $inicio)
 
 # 1. Ida y vuelta entera
@@ -94,14 +114,19 @@ $sigue = @($plan | Where-Object { $app2.Detecciones[$_.id] -cne 'aplicado' })
 Add-Caso 'otra sesión los ve aplicados' (-not $sigue.Count) (@($sigue | ForEach-Object { "$($_.id) $($app2.Detecciones[$_.id])" }) -join ', ')
 Add-Caso 'el respaldo guarda la detección y el código del comando, y no el nombre completo' (@($doc.entradas | Where-Object { ($_.tipo -ceq 'comando' -and -not ($_.deteccion.captura -and $_.codigo_reversion)) -or $_.estado_previo.nombre_completo }).Count -eq 0)
 $reloj.Restart(); $rev = Invoke-Revertir $s2 $app2.Sesion @(@{ id = $doc.id }); $tRev = [int]$reloj.Elapsed.TotalSeconds
-$malr = @($rev.intentos | Where-Object { $_.intento.resultado -cne 'revertido' })
-Add-Caso "revierte los $($plan.Count) en $tRev s" (-not $rev.causa -and -not $malr.Count) "$($rev.causa) $(@($malr | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo) $($_.intento.error.mensaje)" }) -join ' | ')"
+# Lo que pide reiniciar queda para después del reinicio (REINICIO_PENDIENTE); de acá en más el plan sigue sin eso
+$pend = @($rev.intentos | Where-Object { $_.intento.resultado -ceq 'omitido' -and $_.intento.error.codigo -ceq 'REINICIO_PENDIENTE' } | ForEach-Object { $_.entrada.id_atomo })
+$malr = @($rev.intentos | Where-Object { $_.intento.resultado -cne 'revertido' -and $pend -cnotcontains $_.entrada.id_atomo })
+Add-Caso "revierte los $($plan.Count) en $tRev s ($($pend.Count) esperan un reinicio)" (-not $rev.causa -and -not $malr.Count) "$($rev.causa) $(@($malr | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo) $($_.intento.error.mensaje)" }) -join ' | ') pendientes: $($pend -join ', ')"
+$planTodo = $plan; $inicioTodo = $inicio
+$plan = @($plan | Where-Object { $pend -cnotcontains $_.id }); $inicio = [string]::Join("`n", @($inicio.Split("`n") | Where-Object { $pend -cnotcontains $_.Split(' ')[0] }))
 $vuelta = Get-Foto $plan
-Add-Caso 'revertir deja todo como estaba' ($vuelta -ceq $inicio) (Get-Diferencia $inicio $vuelta)
+Add-Caso 'revertir deja todo como estaba (salvo lo que espera el reinicio)' ($vuelta -ceq $inicio) (Get-Diferencia $inicio $vuelta)
 
 # 2. Revertir otra vez no hace nada, y revertir lo que alguien ya repuso cuenta como revertido
 $s3 = New-Sistema $cat $sid; $rev2 = Invoke-Revertir $s3 (Open-Sesion $s3) @(@{ id = $doc.id })
-Add-Caso 'revertir dos veces no encuentra nada' ($rev2.causa -ceq 'vacio') "$($rev2.causa)"
+$otra = @($rev2.intentos | Where-Object { -not ($_.intento.error.codigo -ceq 'REINICIO_PENDIENTE' -and $pend -ccontains $_.entrada.id_atomo) })
+Add-Caso 'revertir dos veces no encuentra nada más que lo que espera el reinicio' (($rev2.causa -ceq 'vacio' -and -not $pend.Count) -or ($pend.Count -and -not $rev2.causa -and -not $otra.Count)) "$($rev2.causa) $(@($otra | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" }) -join ' | ')"
 
 # 3. El programa muere a mitad de la aplicación: al volver a abrir, revertir deja todo como estaba
 $ids = @($plan | ForEach-Object { $_.id })
@@ -149,4 +174,9 @@ foreach ($d in $docs) { Copy-Item "$($d.FullName)\respaldo.json" "$carpeta\respa
 
 $m = @($r.casos | Where-Object { -not $_.bien }).Count; $r.resultado = $(if ($m) { 'FALLA' } else { 'OK' })
 [IO.File]::WriteAllText($Salida, (ConvertTo-Json -InputObject $r -Depth 4))
+if ($pend.Count) {
+    # Lo que espera el reinicio se revierte en la segunda fase
+    [IO.File]::WriteAllText($estadoFase1, (ConvertTo-Json -InputObject @{ respaldo = $doc.id; pendientes = $pend; plan = @($planTodo | ForEach-Object { $_.id }); inicio = $inicioTodo; r = $r } -Depth 6))
+    Write-Avance "fase 1: $($r.casos.Count - $m)/$($r.casos.Count); reinicio para revertir $($pend.Count)"; exit 3010
+}
 "RESULTADO: $($r.resultado), $($r.casos.Count - $m)/$($r.casos.Count)"; if ($m) { exit 1 } else { exit 0 }

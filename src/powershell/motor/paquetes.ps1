@@ -153,7 +153,11 @@ function Invoke-ReposicionPaqueteDirecta($Sistema, $Entrada, [bool]$Confirma) {
     if ($tipo -ceq 'caracteristica_opcional' -and $previo.estado -ceq 'habilitada' -and $actual.estado -ceq 'deshabilitada_sin_carga') { return @{ resultado = 'omitido'; error = @{ codigo = 'FUENTE_NO_DISPONIBLE' } } }
     if (-not $Confirma -and -not (Test-CumplePaquete $Entrada.accion $actual)) { return @{ resultado = 'omitido'; error = @{ codigo = 'MODIFICADO_DESPUES' } } }
     if ($tipo -ceq 'appx') { $f = 'Add-AppxPackage'; $e = $equipo.RegistrarApp($o.nombre, (Get-SidApp $o)) }
-    else { $f = 'Enable-WindowsOptionalFeature'; if ($previo.estado -cne 'habilitada') { $f = 'Disable-WindowsOptionalFeature' }; $e = $equipo.PonerCaracteristica($o.nombre, $previo.estado -ceq 'habilitada') }
+    else {
+        $f = 'Enable-WindowsOptionalFeature'; if ($previo.estado -cne 'habilitada') { $f = 'Disable-WindowsOptionalFeature' }; $e = $equipo.PonerCaracteristica($o.nombre, $previo.estado -ceq 'habilitada')
+        # Apagada sin reiniciar, DISM no la vuelve a encender (0x80070032): queda para revertir después del reinicio (ADR 0021, V-8R)
+        if ($e -eq 50 -and $previo.estado -ceq 'habilitada') { return @{ resultado = 'omitido'; error = @{ codigo = 'REINICIO_PENDIENTE' } } }
+    }
     if ($e) { $x = New-ErrorEquipo $f $e; return @{ resultado = (Get-ResultadoError $x); error = $x } }
     $despues = Get-CapturaPaquete $equipo $tipo $o $Entrada
     if ($null -eq $despues) { return @{ resultado = 'fallido'; error = @{ codigo = 'ACCESO_DENEGADO' } } }

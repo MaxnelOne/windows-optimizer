@@ -52,6 +52,7 @@ function Set-Equipamiento($Equipo, $De) {
             $x = $De[$k][$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
             if ($x.estado) { if ($k -ceq 'capacidades') { $Equipo.SembrarCapacidad($n, $x.estado) } else { $Equipo.SembrarCaracteristica($n, $x.estado) } }
             if ($x.hijas) { $Equipo.SembrarHijas($n, [string[]]@($x.hijas)) }
+            if ($x.reinicio_para_encender -or $x.apagada_sin_reiniciar) { $Equipo.SembrarReinicio($n, [bool]$x.reinicio_para_encender, [bool]$x.apagada_sin_reiniciar) }
             if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
         }
     }
