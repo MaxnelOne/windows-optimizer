@@ -13,7 +13,8 @@ Lee los clones fijados en el lock como texto: nada se ejecuta. Lectura: {proyect
 Lo que usa una variable cuenta como «sin resolver». Las fuentes que eligen las aplicaciones en pantalla, sin una lista
 escrita, figuran en SIN_LISTA.
 
-Cómo se vuelve a instalar cada aplicación y qué rompe se escribe a mano en fuentes/decisiones/aplicaciones.json.
+Cómo se vuelve a instalar cada aplicación y qué rompe se escribe a mano en fuentes/decisiones/aplicaciones.json, y también
+qué se publica (incluir): con eso escribe catalogo/atomos/{appx,caracteristica_opcional,capacidad,comando}.json y sus textos (ADR 0021).
 """
 import argparse
 import collections
@@ -24,7 +25,7 @@ import sys
 
 if __package__ in (None, ''):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from contrato import canonico  # noqa: E402
+from contrato import canonico, idatomo, manifiesto  # noqa: E402
 from pipeline import extraer, fuentes, lectores, servicios  # noqa: E402
 
 INFORME = os.path.join(fuentes.RAIZ, 'fuentes', 'INVENTARIO-APLICACIONES.md')
@@ -303,6 +304,101 @@ def informe(lecturas, ids, decisiones):
     return '\n'.join(s) + '\n'
 
 
+EXTRACTOR = {'nombre': 'aplicaciones', 'version': '1.0.0'}
+LOTES = ('appx', 'caracteristica_opcional', 'capacidad', 'comando')
+# Qué lecturas cuentan como la misma acción del átomo (P-32).
+CUENTAN = {('appx', 'desinstalar'): ('app', {'quitar', 'quitar_todo'}), ('appx', 'desaprovisionar'): ('app', {'quitar_todo', 'quitar_aprovisionado'}),
+           ('caracteristica_opcional', 'deshabilitar'): ('caracteristica', {'apagar'}), ('caracteristica_opcional', 'habilitar'): ('caracteristica', {'encender'}),
+           ('capacidad', 'quitar'): ('capacidad', {'quitar'}), ('comando', 'ejecutar'): ('comando', None)}
+REVERSIBLE = {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'}
+SIN_PAQUETE = {'estrategia': 'ninguna', 'motivo': 'paquete_sin_fuente', 'reversibilidad': 'irreversible'}
+SIN_CARGA = {'estrategia': 'ninguna', 'motivo': 'carga_quitada_de_imagen', 'reversibilidad': 'irreversible'}
+
+
+def nucleo(d):
+    """tipo, accion, objetivo y valor de una decisión."""
+    t = d['tipo']
+    o = {'appx': lambda: {'ambito': 'usuario' if d['accion'] == 'desinstalar' else 'imagen', 'nombre': d['nombre']},
+         'comando': lambda: {'interprete': 'powershell'}}.get(t, lambda: {'nombre': d['nombre']})()
+    a = {'tipo': t, 'accion': d['accion'], 'objetivo': o}
+    if 'valor' in d:
+        a['valor'] = d['valor']
+    return a
+
+
+def reversion(d, clases):
+    """La reversión que corresponde (ADR 0021). Una aplicación que rompe algo o que no vuelve no se publica."""
+    t, accion = d['tipo'], d['accion']
+    if t == 'appx':
+        c = clases.get(d['nombre'].lower(), {})
+        if c.get('rompe') or c.get('reinstalar') in (None, 'no'):
+            raise extraer.ErrorExtraccion(f'{d["nombre"]}: rompe algo, no vuelve o no tiene clase de reinstalación')
+        return REVERSIBLE if accion == 'desinstalar' and c['reinstalar'].startswith('windows') else SIN_PAQUETE
+    if t == 'capacidad':
+        return SIN_CARGA
+    if t == 'comando':
+        return {'codigo': d['reversion'], 'estrategia': 'codigo', 'motivo': 'codigo_reversion_provisto', 'reversibilidad': 'reversible'}
+    if clases.get(d['nombre'].lower(), {}).get('rompe'):
+        raise extraer.ErrorExtraccion(f'{d["nombre"]}: rompe algo')
+    return REVERSIBLE
+
+
+def armar(lecturas, decisiones, lock, auditoria):
+    """({tipo: átomos ordenados}, textos) de decisiones['incluir'] (ADR 0021)."""
+    desconocida = {'fuente': 'ninguna', 'nivel': 'desconocido'}
+    clases = clasificacion(decisiones)
+    lotes, textos = {t: [] for t in LOTES}, {}
+    for d in decisiones['incluir']:
+        a = nucleo(d)
+        a['id'] = idatomo.derivar_id(a)
+        tipo_lectura, acciones = CUENTAN[(d['tipo'], d['accion'])]
+        nombre = d['nombre'].split('~')[0].lower()
+        vistas = [x for x in lecturas if x['tipo'] == tipo_lectura and x['nombre'] and x['nombre'].lower() == nombre
+                  and (x['accion'] in acciones if acciones else x['accion'] in d['acciones'])]
+        microsoft = d.get('microsoft', [])
+        if len({x['proyecto'] for x in vistas}) < extraer.MINIMO_FUENTES and not any(m['respalda'] == 'cambio' for m in microsoft):
+            raise extraer.ErrorExtraccion(f'{d["nombre"]} / {d["accion"]}: menos de {extraer.MINIMO_FUENTES} fuentes y Microsoft no lo documenta')
+        registros = [{**x, 'linea': {'desde': x['linea'], 'hasta': x['linea']}, 'opcion': os.path.basename(x['archivo'])} for x in vistas]
+        procedencia = extraer.procedencia(registros, microsoft, lock, auditoria, EXTRACTOR)
+        if d['tipo'] == 'comando':
+            a['deteccion'] = {'modo': 'consulta', 'consulta': {'interprete': 'powershell', 'codigo': d['consulta']},
+                              'captura': {'interprete': 'powershell', 'codigo': d['captura']}}
+            procedencia = sorted(procedencia + [{'archivo': 'fuentes/decisiones/aplicaciones.json', 'clase': 'codigo_propio', 'clase_fuente': 'manual',
+                                                 'opcion': d['nombre']}], key=lambda f: (f['clase_fuente'], f.get('proyecto', f.get('documento', '')),
+                                                                                         f.get('archivo', f.get('referencia')), f.get('linea', {}).get('desde', 0)))
+        requiere = 'reiniciar' if d['tipo'] in ('caracteristica_opcional', 'capacidad') else d.get('requiere', 'nada')
+        a.update({'alcance': 'usuario' if a['objetivo'].get('ambito') == 'usuario' else 'sistema',
+                  'efectos': {'directiva': {'es_directiva': False}, 'requiere': requiere, 'riesgo': d['riesgo']},
+                  'relaciones': {'conflictos': [], 'depende_de': []},
+                  'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']}, 'build': {'evidencia': desconocida},
+                                 'ediciones': {'evidencia': desconocida, 'incluye': ['*']}},
+                  'reversion': reversion(d, clases), 'procedencia': procedencia})
+        lotes[d['tipo']].append(a)
+        textos.update({f'atomo.{a["id"]}.{k}': v for k, v in d['textos'].items()})
+        if not microsoft:
+            textos[f'atomo.{a["id"]}.descripcion'] += extraer.SIN_VERIFICAR
+    return {t: sorted(x, key=lambda a: a['id']) for t, x in lotes.items()}, textos
+
+
+def generar(destino):
+    """({ruta: texto}, lecturas) de todo lo que sale de acá, sin escribir."""
+    lecturas, decisiones = leer_todo(destino), canonico.leer(DECISIONES)[0]
+    fuentes_lock = canonico.leer(fuentes.LOCK)[0]['fuentes']
+    ids, lock = [f['id'] for f in fuentes_lock], {f['id']: f for f in fuentes_lock}
+    auditoria = {p['id']: p for p in canonico.leer(fuentes.LICENCIAS)[0]['proyectos']}
+    lotes, textos = armar(lecturas, decisiones, lock, auditoria)
+    copiados = extraer.textos_copiados(textos, destino, ids)
+    if copiados:
+        raise extraer.ErrorExtraccion(f'textos con {extraer.PALABRAS_IGUALES} o más palabras seguidas iguales a una fuente: {copiados}')
+    version = canonico.leer(os.path.join(fuentes.RAIZ, 'catalogo', 'esquema', 'lote.schema.json'))[0]['x-version']
+    doc = canonico.leer(extraer.TEXTOS)[0]
+    prefijos = tuple(f'atomo.{idatomo.PREFIJO[t]}-' for t in LOTES)
+    doc['textos'] = {**{k: v for k, v in doc['textos'].items() if not k.startswith(prefijos)}, **textos}
+    salidas = {os.path.join(fuentes.RAIZ, 'catalogo', 'atomos', f'{t}.json'):
+               canonico.archivo({'formato': 'lote-atomos', 'tipo': t, 'version_esquema': version, 'atomos': x}) for t, x in lotes.items()}
+    return {**salidas, extraer.TEXTOS: canonico.archivo(doc), INFORME: informe(lecturas, ids, decisiones)}, lecturas
+
+
 def main(argv):
     for f in (sys.stdout, sys.stderr):
         f.reconfigure(encoding='utf-8', errors='backslashreplace')
@@ -312,21 +408,30 @@ def main(argv):
     p.add_argument('--lecturas', action='store_true')
     a = p.parse_args(argv)
     try:
-        lecturas = leer_todo(a.destino)
-        decisiones = canonico.leer(DECISIONES)[0]
-        texto = informe(lecturas, [f['id'] for f in canonico.leer(fuentes.LOCK)[0]['fuentes']], decisiones)
+        salidas, lecturas = generar(a.destino)
     except (extraer.ErrorExtraccion, lectores.ErrorLectura) as e:
         print(f'ERROR: {e}', file=sys.stderr)
         return 2
     if a.lecturas:
         for x in lecturas:
             print(f'{x["proyecto"]}:{x["archivo"]}:{x["linea"]}: {x["tipo"]} {x["nombre"]} -> {x["accion"]}')
-    actual = open(INFORME, encoding='utf-8', newline='').read() if os.path.exists(INFORME) else None
-    if actual != texto and not a.verificar:
-        extraer.escribir(INFORME, texto)
-    print('\n'.join(x for x in texto.splitlines() if x.startswith('| **')))
-    print('RESULTADO: ' + ('FALLA: el inventario no está al día' if a.verificar and actual != texto else 'OK'))
-    return int(a.verificar and actual != texto)
+    cambian = []
+    for ruta, texto in salidas.items():
+        actual = open(ruta, encoding='utf-8', newline='').read() if os.path.exists(ruta) else None
+        if actual != texto:
+            cambian.append(os.path.relpath(ruta, fuentes.RAIZ).replace(os.sep, '/'))
+            if not a.verificar:
+                extraer.escribir(ruta, texto)
+    previo = canonico.leer(manifiesto.RUTA)[0]
+    nuevo = manifiesto.construir(previo['version_catalogo'], previo['version_esquema'])
+    if nuevo != previo:
+        cambian.append('catalogo/manifiesto.json')
+        if not a.verificar:
+            canonico.escribir(manifiesto.RUTA, nuevo)
+    print('\n'.join(x for x in salidas[INFORME].splitlines() if x.startswith('| **')))
+    print(('cambiarían: ' if a.verificar else 'escritos: ') + (', '.join(cambian) or 'ninguno'))
+    print('RESULTADO: ' + ('FALLA' if a.verificar and cambian else 'OK'))
+    return int(a.verificar and bool(cambian))
 
 
 if __name__ == '__main__':
