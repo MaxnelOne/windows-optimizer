@@ -239,6 +239,7 @@ namespace OptimizerRebuild
         }
         public void Olvidar() { }
         public void Directo(bool si) { }
+        public bool CuentaEstricta;
         public void ArrancarPaquete(string nombre) { apps.Remove(nombre); opcionales.Remove(nombre); capacidades.Remove(nombre); comandos.Remove(nombre); fallas.Remove(M(nombre)); }
         // Todo lo que no es servicio ni tarea, ordenado
         IEnumerable<string> VolcadoPaquetes()
@@ -252,6 +253,9 @@ namespace OptimizerRebuild
         public Paquete App(string nombre, string sid)
         {
             Pasos.Vivo(); Paquete p;
+            // Como el de Windows, si se pide: una cuenta vacía es una cuenta desconocida (la imagen va con null). Los vectores
+            // corren sin usuario destino y no lo piden
+            if (CuentaEstricta && sid != null && sid.Length == 0) { p = new Paquete(); p.Estado = -1; p.Codigo = 87; return p; }
             if (Falla(nombre) == "ilegible") { p = new Paquete(); p.Estado = -1; p.Codigo = 5; return p; }
             if (!apps.TryGetValue(nombre, out p)) return new Paquete();
             Paquete r = new Paquete(); r.Instalado = p.Instalado; r.Aprovisionado = p.Aprovisionado; r.Estado = p.Instalado || p.Aprovisionado ? 1 : 0; return r;

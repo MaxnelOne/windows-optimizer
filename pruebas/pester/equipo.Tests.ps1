@@ -134,4 +134,11 @@ Describe 'Servicios y tareas' {
         $r = Invoke-CambioPaquete $s $e @{ id = 'cmd-sin-consulta'; deteccion = @{} }
         "$($r.resultado) $($r.error.codigo)" | Should Be 'fallido COMANDO_FALLIDO'
     }
+
+    It 'la imagen se lee sin cuenta: null y no "" (desaprovisionar, VM 20261222-120709)' {
+        $eq = New-Object OptimizerRebuild.EquipoSimulado; $eq.CuentaEstricta = $true; $eq.SembrarApp('Ejemplo.Imagen', $true, $true)
+        $c = Get-CapturaPaquete $eq 'appx' @{ nombre = 'Ejemplo.Imagen'; ambito = 'imagen' } $null
+        "$($c.instalado) $($c.aprovisionado)" | Should Be 'True True'
+        $null -eq (Get-CapturaPaquete $eq 'appx' @{ nombre = 'Ejemplo.Imagen'; ambito = 'usuario'; sid = '' } $null) | Should Be $true
+    }
 }

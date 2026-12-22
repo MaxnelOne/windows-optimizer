@@ -22,7 +22,9 @@ function Set-LecturaDirecta($Equipo, [bool]$Si) { if ($Equipo -is [OptimizerRebu
 function Get-CapturaPaquete($Equipo, [string]$Tipo, $Objetivo, $Deseado) {
     switch -CaseSensitive ($Tipo) {
         'appx' {
-            $p = $Equipo.App($Objetivo.nombre, (Get-SidApp $Objetivo))
+            # La imagen va sin cuenta: PowerShell pasa $null a un string de .NET como "", que el equipo toma por cuenta desconocida
+            $sid = Get-SidApp $Objetivo; if ($null -eq $sid) { $sid = [NullString]::Value }
+            $p = $Equipo.App($Objetivo.nombre, $sid)
             if ($p.Estado -lt 0) { return $null }
             if (-not $p.Estado) { return @{ existia = $false } }
             # El nombre completo no se guarda: cambia con cada versión y se vuelve a buscar al escribir (pedido de A)
