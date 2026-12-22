@@ -353,14 +353,22 @@ como antes y que una actualización de Windows no lo reponga. Con lo que salga s
 
 ## Desactivar Windows Update (P-39)
 
-Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. Con las ocho opciones del grupo aplicadas y después de reiniciar:
-- ¿Configuración deja de encontrar actualizaciones? ¿Y con la de la conexión sola? ¿Aplicadas por partes, cada una hace lo que dice?
-- ¿`WaaSMedicSvc` vuelve a habilitar `wuauserv` o `UsoSvc`? ¿En cuánto tiempo?
+Hace falta un Windows completo, no la Sandbox, que ya lo trae apagado. **Medido por B** en Pro 26300, con reinicio
+(ensayo `20261222-114106-hyperv-actualizaciones-reinicio-c207`):
+- «Bloquear la conexión» sola, con `" "`, frena la búsqueda (`0x80072ee6`). Con las ocho opciones, sigue frenada después de
+  reiniciar.
+- Al revertir todo y reiniciar, vuelve a buscar (6 pendientes) y queda todo como al principio. Sin reiniciar no vuelve.
+- `wuauserv` volvió solo de deshabilitado a manual en menos de 600 s, con `WaaSMedicSvc` empujado a propósito por el ensayo.
+  Las opciones de servicios lo dicen y piden la de la conexión.
+- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa.
+
+**Falta:**
+- Más de 10 minutos después de reiniciar: ¿la búsqueda sigue frenada? ¿Y después de que `wuauserv` volvió a manual?
+- ¿`WaaSMedicSvc` vuelve a habilitar `UsoSvc`? ¿Aplicadas por partes, cada una hace lo que dice?
 - ¿Un administrador puede deshabilitar las tareas de `UpdateOrchestrator`? Si puede, entran.
-- Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? ¿Y sin esa opción? ¿La Tienda abre e instala? ¿Se puede agregar un idioma?
-- Al revertir todo y reiniciar, ¿vuelve a buscar e instalar actualizaciones? Sin reiniciar no vuelve: lo midió B con las directivas de la conexión.
-- B frenó la búsqueda con `127.0.0.1` en `WUServer` y `WUStatusServer`. Falta ver que con `" "`, que es lo que documenta Microsoft, la frene igual.
-- `NoAutoUpdate` y `DisableWindowsUpdateAccess` solos no frenan una búsqueda pedida por un programa: medido por B. Coincide con lo que dicen las opciones.
+- Con Windows Update apagado, ¿Microsoft Defender baja definiciones solo con `FallbackOrder` = `MMPC`? El primer intento dio
+  error de RPC; B lo repite. El texto de Defender no cambia hasta tener ese resultado. ¿La Tienda abre e instala? ¿Se puede
+  agregar un idioma?
 
 ## Aplicaciones y características (T-017)
 
