@@ -19,7 +19,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\c
 |---|---|
 | ISO | lee la lista de imágenes del `install.wim` sin DISM y elige la edición `Professional` |
 | Respuesta | escribe un `autounattend.xml` propio (`respuesta.ps1`) y lo mete en una ISO chica armada con IMAPI2FS, que trae Windows |
-| VM | generación 2, arranque seguro, vTPM, 4 GB fijos, 4 procesadores, VHDX dinámico de 64 GB en `D:\VMs\OptLab-W11\` |
+| VM | generación 2, arranque seguro, vTPM, 4 procesadores, VHDX dinámico de 64 GB en `D:\VMs\OptLab-W11\`. 4 GB fijos para instalar (Windows los exige) y después memoria dinámica: inicio 3 GB, mínimo 2, máximo 4 |
 | Instalación | sin red (el adaptador no está conectado), es-MX, cuenta local `optlab` con clave al azar, sin cuenta Microsoft. Unos 20 min |
 | Punto limpio | arranca desde el disco, espera 5 min de calma y toma el punto `limpio` **con la VM prendida** |
 
@@ -72,10 +72,16 @@ Suma `vm`, `fases`, `reinicios`, `segundos_restaurar` y `segundos_script`.
 
 ### Dos pruebas a la vez
 
-Cada VM tiene su bloqueo, y una corrida toma la primera libre. Pero la PC tiene 16 GB: con el uso normal
-quedan unos 7 GB, y dos VM de 4 GB no entran. Antes de prender una VM, `correr.ps1` mira la memoria libre con
-un bloqueo común, para que dos corridas no vean la misma. Con `-Esperar` la segunda espera a que termine la
-primera; sin `-Esperar`, sale con 3. Si se libera memoria, las dos corren juntas.
+Cada VM tiene su bloqueo, y una corrida toma la primera libre. Las dos tienen memoria dinámica (2 a 4 GB):
+el punto limpio se tomó con unos 2 GB asignados, así que prender una pide unos 2,5 GB y no 4. Antes de
+prender, `correr.ps1` mira la memoria libre con un bloqueo común, para que dos corridas no vean la misma. Si
+igual falta (Hyper-V falla con 0x800705AA), apaga la VM a medio prender y, con `-Esperar`, reintenta cada
+30 s; sin `-Esperar`, sale con 3.
+
+`memoria-dinamica.ps1 -Maquina <vm>` pasó a memoria dinámica las VM que se habían creado con 4 GB fijos: vuelve
+al disco del punto limpio sin su memoria guardada, arranca Windows con memoria dinámica y toma un punto
+`limpio` nuevo. El viejo queda como `estatica`, padre del nuevo. **No lo borres**: en `OptLab-W11` combinaría
+el disco base del que dependen las copias.
 
 ### Reiniciar a mitad de la prueba
 
@@ -109,7 +115,7 @@ lanzador y huella distinta de la PC se piden en los dos. `pruebas\tabla-control.
 
 | Prueba | Qué mira | Resultado (22/12/2026) |
 |---|---|---|
-| `pruebas\vacia.ps1` | nada: mide lo que tarda el laboratorio | ok: 38 a 66 s en total, 9 a 20 s de restaurar |
+| `pruebas\vacia.ps1` | nada: mide lo que tarda el laboratorio | ok: 38 a 66 s en total, 9 a 22 s de restaurar |
 | `pruebas\humo.ps1` | build, edición, apps aprovisionadas, características, hibernación, TPM, arranque seguro, entrada de solo lectura | ok en las dos VM, mismo `resultado_sha256` |
 | `pruebas\reinicio.ps1` | reinicio pedido con 3010, o hecho por el script (`-Argumentos -Solo`) | ok los dos: unos 2 min por reinicio |
 
