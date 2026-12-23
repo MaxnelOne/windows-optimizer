@@ -223,8 +223,8 @@ los textos.
   pipeline exige que cada valor esté en `opuestos.json` con su evidencia. Como viene Windows se marca solo donde la página lo
   dice. Las otras 18 esperan la lectura de Windows limpio: 16 sin valor contrario en la página y 2 en las que Learn da otro
   tipo o nombre de valor (`TaskbarAl`, el botón Vista de tareas).
-- Los átomos nuevos todavía no tienen vectores de catálogo (`vectores_catalogo.py` no genera `eliminar_valor` ni `habilitar`);
-  las dos acciones ya tienen vectores de contrato.
+- Vectores de catálogo de los átomos nuevos: `deteccion-ajustes.json` e `ida-y-vuelta-ajustes.json` (`vectores_catalogo.py`),
+  con quitar el valor, habilitar una tarea o una característica y los valores de los desplegables.
 
 ## Alternativas
 - **Desactivar = revertir.** No sirve en un equipo que el programa nunca tocó, y depende de un respaldo. Descartado por P-54.
