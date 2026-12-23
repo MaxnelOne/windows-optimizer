@@ -75,7 +75,8 @@ function Set-SoloEstaCuenta([string]$N) {
     }
     if (-not (Get-AppxPackage -Name $N)) {
         $p = @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $N })[0]
-        if ($p) { Add-AppxPackage -Register (Join-Path ([Environment]::ExpandEnvironmentVariables($p.InstallLocation) -replace '\\AppxManifest\.xml$', '') 'AppxManifest.xml') -DisableDevelopmentMode }
+        # Como el motor: InstallLocation puede ser la carpeta o un manifiesto (también el del paquete conjunto)
+        if ($p) { $m = [Environment]::ExpandEnvironmentVariables([string]$p.InstallLocation); if ($m -notmatch '\.xml$') { $m = Join-Path $m 'AppxManifest.xml' }; Add-AppxPackage -Register -DisableDevelopmentMode -Path $m }
     }
     Get-EstadoApp $N
 }
