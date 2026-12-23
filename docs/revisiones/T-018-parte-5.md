@@ -109,3 +109,18 @@ Veredicto final: **el paquete 0.4.0 está apto, sujeto a la prueba en la VM.** N
   `3745b42` el `src/` es igual al que dio esa huella. [L]
 - **No falta ningún control** para la 0.4. Volver a correr `8e4b568` sirve para que la prueba quede sana en la 0.5, no para
   este veredicto.
+
+## Prueba del zip en la VM (`paquete-36cf`)
+- La corrida `20261223-000239-hyperv-paquete-36cf` usó el zip `b8cd7d03…` sin rearmarlo: es la huella que anota
+  `resultado.json`. Da **OK, 4/4** [C]:
+  - abre y muestra el detalle;
+  - aplica `privacidad.publicidad`: sin clave → DWord 0 en `HKU` de la cuenta común;
+  - la revierte: DWord 0 → sin clave;
+  - no deja la copia.
+- `d088b89` cambia solo la prueba. La cuenta común ya no se carga con una tarea programada, que en la VM de 26300 quedaba
+  en cola: se crea su perfil con `Start-Process -Credential` y su colmena se carga de `NTUSER.DAT` en `HKU\<SID>`. Sigue
+  comprobando lo mismo: que el motor vea la cuenta y escriba en su colmena, no en la del administrador. La colmena no la
+  carga una sesión iniciada, pero el motor solo escribe en `HKU\<SID>` (ADR 0005), así que no cambia lo que se prueba. [L]
+
+**Veredicto final de la 0.4.0: apta para publicar.** El zip, el README y la prueba en la VM están revisados, y no queda
+ningún hallazgo abierto.
