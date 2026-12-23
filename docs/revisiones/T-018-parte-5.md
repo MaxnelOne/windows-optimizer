@@ -65,3 +65,47 @@ Revisé `build/salida/Optimizer-Rebuild-0.4.0.zip` de `t-017-motor`: 2296218 byt
 
 Veredicto: el paquete 0.4.0 está apto, sujeto a la prueba en la VM. Queda abierto M-01: escribir la medición de velocidad
 que cita el README.
+
+## M-01 cerrado (`e1a6ee0`, `0e3f05e`, README en `297ae03`)
+- Las mediciones están en `pruebas/pester/mediciones/0.4/`: un README, los dos `.tsv` valor por valor y los guiones.
+  Comparan `0722b54` (la 0.3.0) contra `286ec61`, con 10 corridas alternadas en procesos nuevos, en PowerShell 5.1 y 7.
+- Recalculé las medianas desde los `.tsv` y coinciden con la tabla. [C] Abrir, que es leer el equipo más armar la lista:
+  - en 5.1, de 2570 a 1776,5 ms, −30,9 %;
+  - en 7, de 1115 a 767,5 ms, −31,2 %.
+  Si en vez de sumar las medianas se toma la mediana de las sumas, da −29,2 % y −30,5 %; «alrededor de un 31 %» vale.
+- Revertir 333 átomos, en 5.1: de 16 008,5 a 5477,5 ms, −66 %. Aplicar queda igual, con 5192,5 y 5162,5 ms. En 7, revertir
+  baja solo un 15 %, de 8628 a 7305,5 ms. [C]
+- El README de `tarea/T-018-publicacion-0.4` (`297ae03`) ya no dice 21,7 → 8,7 s. Ahora dice 5,5 s en lugar de 16 «con el
+  PowerShell que trae Windows», medido sobre un equipo simulado, y enlaza la carpeta de mediciones. Esa rama ya contiene
+  `e1a6ee0`, así que el enlace funciona. [C]
+- Contra: la carga de CPU al empezar las corridas fue de 2 a 83 %, con dos VM prendidas. Pero las corridas se alternaron,
+  y en 5.1 la diferencia de revertir supera cualquier rango (el peor «después», 8345 ms, contra el mejor «antes», 14 723 ms).
+  La de apertura es más chica, aunque las medianas son estables entre 5.1 y 7.
+- `get.ps1` (`0e3f05e`) solo cambia la huella: `PENDIENTE` pasa a ser la del candidato, `B8CD7D03…6DC6D`. Es lo único que
+  difiere de `01bad03` fuera de las mediciones. Ninguno de los dos commits toca `src/` ni `catalogo/`. [C] No probé el
+  rechazo con la huella alterada: eso lo informó B. [L]
+
+Veredicto final: **el paquete 0.4.0 está apto, sujeto a la prueba en la VM.** No queda ningún hallazgo abierto.
+
+## Prueba en la VM (`paquetes-real-561d` y `una-cuenta-808f`)
+- **La falla es de la prueba, no del programa.** [C] El caso «una sola cuenta» elegía una aplicación aprovisionada que se
+  pudiera quitar y que el plan grande no usara. En la VM de 26300, las 22 que se pueden quitar ya estaban en el plan
+  («registra desde la imagen las que faltan en la cuenta: 22 de 22»). No quedó candidata, el nombre salió vacío y el caso
+  no siguió. El programa no llegó a correr ese caso. `8e4b568` cambia solo la elección de la candidata y no se volvió a
+  correr. Los otros 17 casos dan bien, y los 6 respaldos son válidos.
+- **El ensayo aparte cubre todo lo que el caso no controló.** [C] El caso que no corrió tiene 5 controles (líneas 212 a
+  232 de `paquetes-real.ps1`), y `una-cuenta-808f` corre el mismo código con BingWeather:
+  - la condición de partida (solo en esta cuenta y en la imagen: `mia=True otras=0 aprovisionada=True`);
+  - la confirmación con las dos en la sección de arriba;
+  - las dos que dicen «No se puede deshacer»;
+  - las dos aplicadas con `ninguna`;
+  - que no quede ni en la cuenta ni en la imagen;
+  - el respaldo 1.4.0.
+  Todo da bien.
+- **Mismo motor que el zip.** [C] La huella del motor que anotó `paquetes-real` (`fcfddc28…`) es la de `src/powershell` del
+  worktree `t-017-motor`, que no tiene cambios sin commitear. Comparado con el zip `b8cd7d03…`, solo difiere en el número
+  de versión de `sistema.ps1` (`'0.3.0'` contra `'0.4.0'`), que se usa solo en la cabecera y en el campo `motor` del
+  respaldo. El catálogo es el mismo. El ensayo no anota la huella. Corrió a las 21:57 desde el mismo worktree, y desde
+  `3745b42` el `src/` es igual al que dio esa huella. [L]
+- **No falta ningún control** para la 0.4. Volver a correr `8e4b568` sirve para que la prueba quede sana en la 0.5, no para
+  este veredicto.
