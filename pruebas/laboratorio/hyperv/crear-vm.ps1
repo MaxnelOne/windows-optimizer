@@ -123,7 +123,9 @@ try {
         $m = Mount-DiskImage -ImagePath $Iso -PassThru
         try {
             $letra = ($m | Get-Volume).DriveLetter
-            $wim = "${letra}:\sources\install.wim"
+            # Las ISO de la web de Windows 10 pueden traer install.esd: tiene el mismo encabezado
+            $wim = @('install.wim', 'install.esd' | ForEach-Object { "${letra}:\sources\$_" } | Where-Object { Test-Path $_ })[0]
+            if (-not $wim) { throw 'la ISO no tiene sources\install.wim ni install.esd' }
             $imagenes = @(Get-ImagenesWim $wim)
         }
         finally { [void](Dismount-DiskImage -ImagePath $Iso) }
