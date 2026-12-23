@@ -45,6 +45,7 @@ esquemas suben juntos.
 | `caracteristica.aplicacion` desconocida | oculta la característica |
 | `caracteristica.recomendacion` desconocida | la trata como `opcional`: se muestra, sin recomendarla |
 | `tipo` o `accion` que el motor no implementa | al mostrar, `MOTOR` (ADR 0006); al revertir, `omitido` con `NO_SOPORTADO_EN_MOTOR` |
+| texto con un prefijo de clave desconocido (`ajuste.` antes del 1.5.0) | lo ignora; no rechaza el archivo de textos |
 | algo desconocido en una entrada del respaldo | no revierte **esa entrada** (`omitido`, `NO_SOPORTADO_EN_MOTOR`); sigue con las demás |
 
 Campos críticos: `tipo`, `accion`, `objetivo`, `valor`, `tipo_dato`, `alcance`, `deteccion`,
