@@ -860,7 +860,8 @@ def version_admitida(version_esquema):
 
 def estado_ajuste(ajuste, detecciones, visibles, ausente):
     """Qué muestra un ajuste (ADR 0024 §3). detecciones: {id: resultado de detectar}; visibles: ids de átomos que pasan el
-    filtro; ausente: True si falta el valor de todos los objetivos del ajuste. Devuelve {'estado', 'valor'}: estado es
+    filtro; ausente: True si falta el valor de todos los objetivos del ajuste. Solo lo da el registro; con servicios, tareas
+    y características es siempre False, porque cómo están lo dice detectar. Devuelve {'estado', 'valor'}: estado es
     'sin_ajuste' (menos de dos valores visibles: se muestra como opción de un solo sentido), 'no_se_pudo_leer', 'actual',
     'a_medias', 'sin_configurar' u 'otro_valor'; valor, el id del valor que corresponde o None."""
     valores = [(v, [x for x in v['atomos'] if x in visibles]) for v in ajuste['valores']]

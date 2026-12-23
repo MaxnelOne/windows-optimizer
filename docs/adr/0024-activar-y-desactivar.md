@@ -96,6 +96,9 @@ Los vectores de la interfaz fijan qué líneas y etiquetas salen para cada estad
 - **Una lista libre**: valores que son un texto armado (`ConfigureStartPins` con JSON). No entra.
 - **Las de aplicación `los_compatibles`** (8): son ajustes solo si cada átomo tiene sus valores.
 
+Lo controla R-AJU-REVERSIBLE (M-01 de R): todo átomo de un ajuste tiene `reversibilidad` `reversible`, no lleva `no_vuelve`
+y no es `appx` ni `capacidad`. Un `comando` con código de reversión entra.
+
 ### 6. Accesibilidad y efectos visuales: una función dentro de un valor que junta varias
 **Pasa a la 0.6.0 (P-58).** Ninguna de las 299 opciones de la 0.5 lo usa, así que el contrato 1.5.0 no trae `establecer_bits`.
 El diseño de abajo queda como propuesta para cuando lleguen los contradictorios.
@@ -199,6 +202,23 @@ Además:
   resultado de la 0.4, porque una app sin reversión se compara solo en lo que toca (ADR 0022). Dos casos nuevos en
   `sesion-aplicaciones-y-caracteristicas.json`.
 - Respaldo: sin cambios.
+
+## Datos de la 0.5.0, primera parte (las 104)
+`herramientas/pipeline/ajustes.py` genera `catalogo/ajustes/ajustes.json` a partir de `fuentes/ajustes/opuestos.json` y de
+`fuentes/ajustes/titulos.json`, que trae los títulos aprobados (U-1 y regla de la orquestadora: el nombre de la función, corto
+y sin verbo) y en qué estado deja la función cada opción. El pipeline también suma los conflictos a los átomos de los lotes y
+los textos.
+- 103 ajustes: 99 interruptores y 4 desplegables (más usadas de Inicio, contacto con equipos cercanos, activación por voz y
+  pestañas en Alt + Tab, con los valores de su plantilla ADMX). `ia.quitar-componente-recall` no entra porque lleva `no_vuelve`
+  (R-AJU-REVERSIBLE).
+- 144 átomos nuevos: 121 que quitan una directiva (como viene Windows), 17 que habilitan una tarea o una característica y 6
+  valores de desplegables. Riesgo bajo, porque vuelven a lo de Windows o a un valor de su plantilla.
+- Habilitar una tarea o una característica **no** se marca como viene Windows hasta que la lectura de Windows limpio de D2 lo
+  mida (U-3). Fuentes: la plantilla ADMX o la página de Learn del átomo original (`relacionado`) y `opuestos.json` (`manual`).
+- `semantica.titulos_de_ajustes` (en correr.py [3e]): un título no empieza con verbo, no lleva signos ni niega, no se repite y
+  no se parece a otro del mismo tema con la misma palabra principal.
+- Los átomos nuevos todavía no tienen vectores de catálogo (`vectores_catalogo.py` no genera `eliminar_valor` ni `habilitar`);
+  las dos acciones ya tienen vectores de contrato.
 
 ## Alternativas
 - **Desactivar = revertir.** No sirve en un equipo que el programa nunca tocó, y depende de un respaldo. Descartado por P-54.
