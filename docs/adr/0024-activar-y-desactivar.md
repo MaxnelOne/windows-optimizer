@@ -1,14 +1,14 @@
 # 0024. Activar, Desactivar y desplegables de valores
 
-Estado: **borrador** (T-027, 0.6.0). No cambia esquemas ni catálogo todavía. Decisiones del usuario: P-54, P-55 y U-1 a U-4
+Estado: **borrador** (T-027, 0.5.0 por P-56; el superadministrador pasa a la 0.6.0). No cambia esquemas ni catálogo todavía. Decisiones del usuario: P-54, P-55 y U-1 a U-4
 (abajo, ya aprobadas).
 
 ## Contexto
-P-54 (usuario): en la 0.6.0 las opciones reversibles dejan de ser preguntas de Sí o No. Cada una es un título con su estado
+P-54 (usuario): en la 0.5.0 las opciones reversibles dejan de ser preguntas de Sí o No. Cada una es un título con su estado
 («Limpieza automática del disco · Activada») y se puede activar y desactivar. Entran los valores opuestos, el resto de los
 contradictorios, los 5 de accesibilidad y los 17 de otros programas. Lo irreversible sigue con su aviso (P-46).
 
-P-55 (usuario): las opciones de más de dos valores entran en la 0.6.0 como un desplegable con cada valor adentro. Al elegir uno se
+P-55 (usuario): las opciones de más de dos valores entran en la 0.5.0 como un desplegable con cada valor adentro. Al elegir uno se
 desmarcan los otros, como ya hace el programa con las opciones que se excluyen.
 
 Hoy cada opción (`caracteristica` de la agrupación) tiene **un solo sentido**, y la única vuelta es revertir, que repone lo que
@@ -48,7 +48,7 @@ Ninguno se deduce en el motor. En orden de preferencia:
 4. **Valor de los proyectos fuente** (los «contradictorios»): vale con 2 fuentes o Microsoft (P-32).
 
 Un valor puede marcarse **«como viene Windows»** (`ui.json`) si tiene la evidencia del punto 1. Sin evidencia de un segundo
-valor, la opción no es un ajuste en la 0.6.0: sigue con un solo sentido y Revertir (**U-4**).
+valor, la opción no es un ajuste en la 0.5.0: sigue con un solo sentido y Revertir (**U-4**).
 
 Los valores nuevos (átomos y la definición de cada ajuste) van en archivos propios, `catalogo/ajustes/*.json`, con una clase nueva
 del manifiesto (`ajustes`). La opción de hoy pasa a ser uno de los valores y no cambia su id.
@@ -83,6 +83,7 @@ Los vectores de la interfaz fijan qué líneas y etiquetas salen para cada estad
 - **Quitar aplicaciones** (96 átomos): no hay valor que la vuelva a instalar sin la Tienda o sin la copia aprovisionada. Sigue
   como acción con su aviso (P-46).
 - **Lo irreversible** (71 átomos): sigue como acción con aviso resaltado.
+- **Lo que Windows no deja escribir a un administrador** (6): va con el superadministrador en la 0.6.0 (P-56).
 - **La capacidad** (1): agregarla necesita red o un origen. Sigue como acción hasta que se mida.
 - **Una lista libre**: valores que son un texto armado (`ConfigureStartPins` con JSON). No entra.
 - **Las de aplicación `los_compatibles`** (8): son ajustes solo si cada átomo tiene sus valores.
@@ -134,8 +135,8 @@ Contrato **2.0.0 no hace falta**. Es MENOR (1.6.0 o la que siga) si cumple las t
    opciones sueltas. Un átomo con `establecer_bits` lo oculta con `MOTOR`, porque `accion` es crítico.
 3. **Los respaldos se leen y se revierten igual en los dos.** No cambia el formato del respaldo, que es cerrado. Elegir un valor
    escribe entradas comunes, con `id_atomo` y `estado_previo`, y revertir repone el estado previo, igual que hoy. Los respaldos
-   de la 0.1 a la 0.5 se revierten sin cambios, porque no tienen entradas nuevas. Falta probar que un motor de la 0.5 revierte
-   una entrada de `eliminar_valor` y de `establecer_bits` escrita por la 0.6. Si no puede, se omite y no se pisa nada; los
+   de la 0.1 a la 0.4 se revierten sin cambios, porque no tienen entradas nuevas. Falta probar que un motor de la 0.4 revierte
+   una entrada de `eliminar_valor` y de `establecer_bits` escrita por la 0.5. Si no puede, se omite y no se pisa nada; los
    vectores lo tienen que fijar.
 
 Cambia lo que **no** es contrato: P-38 (títulos en infinitivo) pasa a ser, para los ajustes, el nombre de la función
@@ -185,5 +186,5 @@ Además:
   títulos pasan a ser el nombre de la función.
 - **U-2**: desactivar una directiva la quita («No configurada», como viene Windows y lo que decida la empresa).
 - **U-3**: cuando falta el valor y no hay evidencia, se muestra «Sin configurar», sin adivinar.
-- **U-4**: las opciones sin un segundo valor con evidencia quedan con un solo sentido y Revertir en la 0.6.0.
+- **U-4**: las opciones sin un segundo valor con evidencia quedan con un solo sentido y Revertir en la 0.5.0.
 - **P-55** reemplaza a U-5: las de más de dos valores entran como desplegable.

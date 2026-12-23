@@ -1,0 +1,234 @@
+{
+  "adr": "0024",
+  "atomos": {
+    "reg-0d0f1c76095f5230": {
+      "nota": "la página no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "sin volcado",
+          "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "tipo_dato": "REG_DWORD",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "volcado completo",
+          "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "tipo_dato": "REG_DWORD",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "volcado del núcleo",
+          "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "tipo_dato": "REG_DWORD",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "volcado automático",
+          "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+          "tipo_dato": "REG_DWORD",
+          "valor": 7
+        }
+      ]
+    },
+    "reg-0d47678ed833c3e3": {
+      "nota": "la página documenta la directiva DisableTailoredExperiencesWithDiagnosticData, no este valor",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-13b07a88656a8224": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-1d9068da230966b9": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-2c6a1d0adb473681": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-4ea60cdaabb79f34": {
+      "nota": "0 o 1; no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "activada",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 1
+        }
+      ]
+    },
+    "reg-529f85c03bff6292": {
+      "nota": "0 o 1; no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "activado",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 1
+        }
+      ]
+    },
+    "reg-5af8eee3a21639b0": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-5b2f19fafab8081a": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-690b345894a58fc8": {
+      "nota": "la tabla usa otro nombre (SystemSettings_DesktopTaskbar_TaskView, REG_SZ): medir; no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "se muestra",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 1
+        }
+      ]
+    },
+    "reg-6930395eeb3aebd6": {
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "como_viene_windows": true,
+          "etiqueta": "predeterminado",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "más recomendaciones",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 2
+        }
+      ]
+    },
+    "reg-704b67228cf60aea": {
+      "nota": "múltiplos de 10 de 10 a 100; fuera de rango se toma 20; 100 apaga MMCSS (no se ofrece); no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "20 % para tareas de baja prioridad",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service",
+          "tipo_dato": "REG_DWORD",
+          "valor": 20
+        }
+      ]
+    },
+    "reg-751ca6fd29635d9f": {
+      "nota": "la página documenta ConfigureSearchOnTaskbarMode, no este valor",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-7b16d9901565d668": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-7df780f6f82eb90f": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-85dc7e1b8cc9d506": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-89a9f642c868bf73": {
+      "nota": "la página habla de la directiva y no nombra RestrictAnonymous",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-9f0649ad21b19c42": {
+      "nota": "la página nombra la función, no el valor del registro",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-a0539871c23b629d": {
+      "nota": "la página no nombra claves del registro",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-a5d43ce1f457b160": {
+      "nota": "0 izquierda, 1 centrada; la tabla dice REG_SZ y el catálogo escribe REG_DWORD: medir; no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "centrada",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 1
+        }
+      ]
+    },
+    "reg-b507fed3b670e7dc": {
+      "nota": "la página es de Preferencias de directiva de grupo (HIDE o SHOW), no del valor del registro",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-bc7f093c39f64942": {
+      "nota": "la página es de Preferencias de directiva de grupo (atributo XML), no del valor del registro",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-c11ff9275fe8da69": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-c808cf3656af00d9": {
+      "nota": "la página documenta ConfigureSearchOnTaskbarMode, no este valor",
+      "resultado": "no_lo_dice",
+      "valores": []
+    },
+    "reg-cee817213f454dbe": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    },
+    "reg-e569ec3de4cf7ef4": {
+      "nota": "0 o 1; no dice el valor por defecto",
+      "resultado": "valores",
+      "valores": [
+        {
+          "accion": "establecer_valor",
+          "etiqueta": "desactivado",
+          "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+          "tipo_dato": "REG_DWORD",
+          "valor": 0
+        }
+      ]
+    },
+    "reg-f8ca846fba9f4910": {
+      "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+      "resultado": "a_verificar",
+      "valores": []
+    }
+  },
+  "formato": "lecturas-trabajo",
+  "leido": "2026-12-23"
+}

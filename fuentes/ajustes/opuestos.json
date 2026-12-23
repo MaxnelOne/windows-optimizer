@@ -1,0 +1,3966 @@
+{
+  "adr": "0024",
+  "cuentas": {
+    "a_leer": 30,
+    "listo": 104,
+    "no": 57,
+    "sin_evidencia": 108
+  },
+  "formato": "opuestos-trabajo",
+  "opciones": [
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-7df780f6f82eb90f",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "actualizaciones.sin-adelantos",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-8b45bb38bdf766e2",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DeliveryOptimization.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'LAN (1)'",
+              "evidencia": "DeliveryOptimization.admx 1.0 DownloadMode",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Group (2)'",
+              "evidencia": "DeliveryOptimization.admx 1.0 DownloadMode",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Internet (3)'",
+              "evidencia": "DeliveryOptimization.admx 1.0 DownloadMode",
+              "tipo_dato": "REG_DWORD",
+              "valor": 3
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Simple (99)'",
+              "evidencia": "DeliveryOptimization.admx 1.0 DownloadMode",
+              "tipo_dato": "REG_DWORD",
+              "valor": 99
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Bypass (100)'",
+              "evidencia": "DeliveryOptimization.admx 1.0 DownloadMode",
+              "tipo_dato": "REG_DWORD",
+              "valor": 100
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "actualizaciones.sin-compartir",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-98f1a3a426c0078d",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DeviceSetup.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "DeviceSetup.admx 1.0 DeviceMetadata_PreventDeviceMetadataFromNetwork",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "actualizaciones.sin-programas-del-fabricante",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-37d4c26805a836f4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsUpdate.admx; learn https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "apagar-actualizaciones.automaticas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a741663b4ba77bc6",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsUpdate.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsUpdate.admx 1.0 ExcludeWUDriversInQualityUpdate",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-dcc267cc83135182",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DeviceSetup.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Always search Windows Update'",
+              "evidencia": "DeviceSetup.admx 1.0 DriverSearchPlaces_SearchOrderConfiguration",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Search Windows Update only if needed'",
+              "evidencia": "DeviceSetup.admx 1.0 DriverSearchPlaces_SearchOrderConfiguration",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "apagar-actualizaciones.controladores",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-514fadd0fa12d380",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsDefender.admx; learn https://learn.microsoft.com/en-us/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+            }
+          ],
+          "tipo": "registro",
+          "valor": "MMPC"
+        }
+      ],
+      "caracteristica": "apagar-actualizaciones.defender",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-21ef687c5e221547",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsUpdate.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsUpdate.admx 1.0 DisableUXWUAccess",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "apagar-actualizaciones.manual",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-7642c60c4947bf0c",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "apagar-actualizaciones.tarea",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-feea336961ab030a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsStore.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsStore.admx 1.0 DisableAutoInstall",
+              "tipo_dato": "REG_DWORD",
+              "valor": 4
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsStore.admx 1.0 DisableAutoDownloadWin8",
+              "tipo_dato": "REG_DWORD",
+              "valor": 3
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        }
+      ],
+      "caracteristica": "apagar-actualizaciones.tienda",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5b2f19fafab8081a",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "apariencia.oscuro-aplicaciones",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-85dc7e1b8cc9d506",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "apariencia.oscuro-windows",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-1d9068da230966b9",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "apariencia.sin-transparencias",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-15c86ef6b6b9466d",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-startmenu"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5178d161085e2c96",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-startmenu"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-3d40cc8d4f8f554e",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsExplorer.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-windowsexplorer"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "archivos.accesos-directos-rotos",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-bc7f093c39f64942",
+          "lectura": {
+            "nota": "la página es de Preferencias de directiva de grupo (atributo XML), no del valor del registro",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "archivos.extensiones",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-b507fed3b670e7dc",
+          "lectura": {
+            "nota": "la página es de Preferencias de directiva de grupo (HIDE o SHOW), no del valor del registro",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "archivos.ocultos",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5f6e8b5cb101a615",
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "FileSys.admx 1.0 LongPathsEnabled",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "archivos.rutas-largas",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-d9d86953c0756116",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppCompat.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "archivos.sin-compatibilidad",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c37bf0b45e93b2e4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Explorer.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-fileexplorer"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Explorer.admx 1.0 DisableGraphRecentItems",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "archivos.sin-recientes-de-la-nube",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-efeaa5b8579c1ffc",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 ShellNoUseStoreOpenWith_1",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "archivos.sin-tienda-al-abrir",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-adfd70bf57a8e083",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "avisos.sin-aviso-de-arranque",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-15396be2d7bd3776",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Taskbar.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Taskbar.admx 1.0 DisableNotificationCenter",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "avisos.sin-centro",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c937a87e20371267",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WPN.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-notifications"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WPN.admx 1.0 NoCloudNotification",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "avisos.sin-nube",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a5d43ce1f457b160",
+          "lectura": {
+            "nota": "0 izquierda, 1 centrada; la tabla dice REG_SZ y el catálogo escribe REG_DWORD: medir; no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "centrada",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "barra.a-la-izquierda",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-751ca6fd29635d9f",
+          "lectura": {
+            "nota": "la página documenta ConfigureSearchOnTaskbarMode, no este valor",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "barra.busqueda-icono",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c808cf3656af00d9",
+          "lectura": {
+            "nota": "la página documenta ConfigureSearchOnTaskbarMode, no este valor",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "barra.busqueda-oculta",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-9f0649ad21b19c42",
+          "lectura": {
+            "nota": "la página nombra la función, no el valor del registro",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "barra.finalizar-tarea",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-4ea60cdaabb79f34",
+          "lectura": {
+            "nota": "0 o 1; no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "activada",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "barra.inicio-sin-sugerencias",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-690b345894a58fc8",
+          "lectura": {
+            "nota": "la tabla usa otro nombre (SystemSettings_DesktopTaskbar_TaskView, REG_SZ): medir; no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "se muestra",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "barra.sin-vista-de-tareas",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c2df8cd9ba913132",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Logon.admx"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "bloqueo.con-detalles",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-9569e323b5f23296",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Logon.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Logon.admx 1.0 EnableFirstLogonAnimation",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "bloqueo.sin-animacion-inicial",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-d8b2ab34f205ee50",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Logon.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Logon.admx 1.0 DisableLockScreenAppNotifications",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "bloqueo.sin-avisos",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-33a0217480f81b13",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ControlPanelDisplay.admx"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "bloqueo.sin-camara",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-e231fd8e29e0a8dc",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Logon.admx"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "bloqueo.sin-desenfoque",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c63ec1d079dca606",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WinLogon.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "WinLogon.admx 1.0 AutomaticRestartSignOn",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "bloqueo.sin-entrar-solo",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f75d668ed8272d91",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ControlPanelDisplay.admx"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "bloqueo.sin-pantalla",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5e5e3f4215f696db",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Search.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Search.admx 1.0 PreventIndexOnBattery",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "busqueda.indice-con-bateria",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-43820ae7fe04bca8",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Search.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Search.admx 1.0 PreventRemoteQueries",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "busqueda.sin-consultas-de-red",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5aafa655c83e8d9a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Search.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Search.admx 1.0 AllowSearchHighlights",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "busqueda.sin-destacados",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5fa0b7dc5a5cbc29",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Search.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Search.admx 1.0 AllowCloudSearch",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'User Selected'",
+              "evidencia": "Search.admx 1.0 AllowCloudSearch",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "busqueda.sin-nube",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-cc6a2e746b49a3e4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsExplorer.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsExplorer.admx 1.0 DisableSearchBoxSuggestions",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "busqueda.sin-sugerencias",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-095c19f5c479fb2c",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Search.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-search"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Search.admx 1.0 AllowSearchToUseLocation",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "busqueda.sin-ubicacion",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-05cf2290508d4f74",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-259b32a602a52b75",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        }
+      ],
+      "caracteristica": "componentes.powershell-2",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-199adb769a6bfcf5",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        }
+      ],
+      "caracteristica": "componentes.printing-foundation-internetprinting-client",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-73b5c64b1f4fe1fa",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        }
+      ],
+      "caracteristica": "componentes.printing-xpsservices-features",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-938be0466838bf8f",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        }
+      ],
+      "caracteristica": "componentes.smbdirect",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-a25d37e57a11eaa7",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        }
+      ],
+      "caracteristica": "componentes.workfolders-client",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-e3b3b234e3f83d5b",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx OSPolicy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "OSPolicy.admx 1.0 AllowCrossDeviceClipboard",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.portapapeles-local",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-d54fe82e4a83d868",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Biometrics.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Biometrics.admx 1.0 Biometrics_EnableBio",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.sin-biometria",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-706228b8b7951b72",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx FindMy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "FindMy.admx 1.0 FindMy_AllowFindMyDeviceConfig",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.sin-encontrar-dispositivo",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-475f1874f8e875e4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx OSPolicy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "OSPolicy.admx 1.0 AllowClipboardHistory",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.sin-historial-del-portapapeles",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-54594eff0a5b34ff",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Biometrics.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Biometrics.admx 1.0 Biometrics_EnableCredProv",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.sin-huella-ni-cara-para-entrar",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-45619c2b5f59eb14",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx PushToInstall.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "PushToInstall.admx 1.0 DisablePushToInstall",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "cuenta.sin-instalar-a-distancia",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-b558d7b70d446dec",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SkyDrive.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SkyDrive.admx 1.0 PreventOnedriveFileSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "cuenta.sin-onedrive",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-60aeceefe1504eb9",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx GroupPolicy.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "GroupPolicy.admx 1.0 EnableCDP",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.sin-otros-dispositivos",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-05e3d6f8e19039f5",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx GroupPolicy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "GroupPolicy.admx 1.0 EnableMMX",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "cuenta.sin-vincular-telefono",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-ae687143c0090ae4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ErrorReporting.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-errorreporting"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ErrorReporting.admx 1.0 WerNoSecondLevelData_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.informes-sin-extras",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-d7c2a9ea8313378a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DataCollection.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "DataCollection.admx 1.0 LimitDiagnosticLogCollection",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-8c16698dd82c23ec",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DataCollection.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "DataCollection.admx 1.0 LimitDumpCollection",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.menos-registros",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-11fc4b3aa3c96369",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DataCollection.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Diagnostic data off (not recommended)'",
+              "evidencia": "DataCollection.admx 1.0 AllowTelemetry",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Send optional diagnostic data'",
+              "evidencia": "DataCollection.admx 1.0 AllowTelemetry",
+              "tipo_dato": "REG_DWORD",
+              "valor": 3
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.minimo",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-1dfe16aae3c86a30",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DataCollection.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "DataCollection.admx 1.0 ConfigureTelemetryOptInChangeNotification",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.sin-aviso-de-cambios",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-160e4d3c227de64e",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx messaging.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-messaging"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "messaging.admx 1.0 AllowMessageSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "diagnostico.sin-copia-de-mensajes",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-646322d25cd58191",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppCompat.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "AppCompat.admx 1.0 AppCompatTurnOffUserActionRecord",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.sin-grabador-de-pasos",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-ceb8fa2e35e44d50",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx OSPolicy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "OSPolicy.admx 1.0 EnableActivityFeed",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-776b6154624c9da1",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx OSPolicy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "OSPolicy.admx 1.0 PublishUserActivities",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-2d1db6f8357b0c4a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx OSPolicy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "OSPolicy.admx 1.0 UploadUserActivities",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "diagnostico.sin-historial-de-actividad",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f74956629eda4d99",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ErrorReporting.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-errorreporting"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ErrorReporting.admx 1.0 WerDisable_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-c3ab1ac1ed07bbc8",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "diagnostico.sin-informes-de-errores",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-88d0f4b0c42f4201",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppCompat.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-4e9bc879df247085",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppCompat.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-appcompat"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "AppCompat.admx 1.0 AppCompatTurnOffApplicationImpactTelemetry",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-31ab8f1c2998409c",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-bb368c0cffafe6ce",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-e45343d7f7b395c0",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "diagnostico.sin-inventario",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-1abd4f98db40e5a5",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx TextInput.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-textinput"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "TextInput.admx 1.0 AllowLinguisticDataCollection",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c16131829ef0a630",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.sin-muestras-de-escritura",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-88bf6bb65a71203b",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-1d252b1446cd0a3f",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-266523c7807b62a5",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-f20b94dd7c047d0d",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-a9622f99b177df66",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "diagnostico.sin-programa-de-mejora",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-942bcd37488e7347",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DataCollection.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Enable Authenticated Proxy usage'",
+              "evidencia": "DataCollection.admx 1.0 DisableEnterpriseAuthProxy",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.sin-proxy",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-ee74a035540129e1",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx GroupPolicy.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "GroupPolicy.admx 1.0 RSoPLogging",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "diagnostico.sin-registro-de-directivas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-8bca7ac3bcefc54b",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx sdiagschd.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "sdiagschd.admx 1.0 ScheduledDiagnosticsExecutionPolicy",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "diagnostico.sin-revision-programada",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-70a6407bea176fe5",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "diagnostico.visor-sin-enlaces",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-0d0f1c76095f5230",
+          "lectura": {
+            "nota": "la página no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "sin volcado",
+              "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "volcado completo",
+              "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "volcado del núcleo",
+              "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "volcado automático",
+              "evidencia": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options",
+              "tipo_dato": "REG_DWORD",
+              "valor": 7
+            }
+          ],
+          "tipo": "registro",
+          "valor": 3
+        }
+      ],
+      "caracteristica": "diagnostico.volcado-chico",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-704b67228cf60aea",
+          "lectura": {
+            "nota": "múltiplos de 10 de 10 a 100; fuera de rango se toma 20; 100 apaga MMCSS (no se ofrece); no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "20 % para tareas de baja prioridad",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service",
+              "tipo_dato": "REG_DWORD",
+              "valor": 20
+            }
+          ],
+          "tipo": "registro",
+          "valor": 10
+        }
+      ],
+      "caracteristica": "energia.prioridad-multimedia",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-dcf30a3885827402",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "energia.sin-analisis-de-consumo",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-2c95f2e29a0cbcb0",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx msched.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "msched.admx 1.1 WakeUpPolicy",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "energia.sin-despertar-por-mantenimiento",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-854b6c62227ca30e",
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Power.admx 1.0 PowerThrottlingTurnOff",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "energia.sin-limite-de-fondo",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-0474e8f244459d9a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Power.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Power.admx 1.0 ACConnectivityInStandby_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-63c6189d452b3fad",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Power.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Power.admx 1.0 DCConnectivityInStandby_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "energia.sin-red-en-suspension",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-2a69c174a747bd9f",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Speech.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "Speech.admx 1.0 AllowSpeechModelUpdate",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "escritura.sin-modelos-de-voz",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "deshabilitar",
+          "atomo": "opt-a564e30697ca920f",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "caracteristica_opcional",
+          "valor": null
+        }
+      ],
+      "caracteristica": "ia.quitar-componente-recall",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-4ef170d5a87eb506",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsCopilot.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsCopilot.admx 1.0 DisableClickToDo",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "ia.sin-click-to-do",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-6930395eeb3aebd6",
+          "lectura": {
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "como_viene_windows": true,
+              "etiqueta": "predeterminado",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "más recomendaciones",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "inicio.mas-anclados",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c11ff9275fe8da69",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "inicio.sin-archivos-recientes",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f75af47300341c6a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Not Configured'",
+              "evidencia": "StartMenu.admx 1.0 ShowOrHideMostUsedApps",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Show'",
+              "evidencia": "StartMenu.admx 1.0 ShowOrHideMostUsedApps",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        }
+      ],
+      "caracteristica": "inicio.sin-mas-usadas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-726eef72872d247f",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "inicio.sin-nuevas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5e4480678e8ed232",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "inicio.sin-recomendado",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f29ce0c274adde1c",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-startmenu"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'None'",
+              "evidencia": "StartMenu.admx 1.0 NoMoreProgramsList",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Collapse'",
+              "evidencia": "StartMenu.admx 1.0 NoMoreProgramsList",
+              "tipo_dato": "REG_DWORD",
+              "valor": 3
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Collapse and disable setting'",
+              "evidencia": "StartMenu.admx 1.0 NoMoreProgramsList",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "inicio.sin-todas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a67cf2b0d587b621",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx GameDVR.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationmanagement"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "GameDVR.admx 0.9 AllowGameDVR",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "juegos.grabacion-bloqueada",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-e569ec3de4cf7ef4",
+          "lectura": {
+            "nota": "0 o 1; no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "desactivado",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "juegos.modo-juego",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-43c430b78de88531",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsCopilot.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsCopilot.admx 1.0 DisableCocreator",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "paint.sin-cocreator",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-9aea14dce1eff7ba",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsCopilot.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsCopilot.admx 1.0 DisableImageCreator",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "paint.sin-creador",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-8139a038ce59d497",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsCopilot.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsCopilot.admx 1.0 DisableGenerativeFill",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "paint.sin-relleno",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-fe95fd582fc9a96d",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppPrivacy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'User is in control'",
+              "evidencia": "AppPrivacy.admx 1.0 LetAppsSyncWithDevices",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Force Allow'",
+              "evidencia": "AppPrivacy.admx 1.0 LetAppsSyncWithDevices",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        }
+      ],
+      "caracteristica": "permisos.otros-dispositivos",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c29c823c620a8f61",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppPrivacy.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'User is in control'",
+              "evidencia": "AppPrivacy.admx 1.0 LetAppsActivateWithVoice",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Force Allow'",
+              "evidencia": "AppPrivacy.admx 1.0 LetAppsActivateWithVoice",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        }
+      ],
+      "caracteristica": "permisos.por-voz",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-71c07f58e47e83c0",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Sensors.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Sensors.admx 1.0 DisableSensors_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "permisos.sin-sensores",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-e4781776ab7bb3a3",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Sensors.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-system"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Sensors.admx 1.0 DisableLocation_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "permisos.ubicacion-del-equipo",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-cee817213f454dbe",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "privacidad.aplicaciones-abiertas",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5af8eee3a21639b0",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-2c6a1d0adb473681",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-b02ce47d78efb6c7",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        },
+        {
+          "accion": "deshabilitar",
+          "atomo": "tsk-c5716090b8fb0b2c",
+          "otros_valores": [
+            {
+              "accion": "habilitar",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "mismo objeto, acción contraria"
+            }
+          ],
+          "tipo": "tarea_programada",
+          "valor": null
+        }
+      ],
+      "caracteristica": "privacidad.opinion",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-7b16d9901565d668",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "privacidad.publicidad",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-13b07a88656a8224",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "privacidad.sin-idiomas-a-los-sitios",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-879f2e46ddfca65b",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WinMaps.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WinMaps.admx 1.0 TurnOffAutoUpdate",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-b99ac71dc24b039b",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WinMaps.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WinMaps.admx 1.0 DisallowUntriggeredNetworkOnSettingsPage",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "privacidad.sin-mapas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-71ecb06b98de45bd",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-8dd70fe37086784f",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx NCSI.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "falseValue",
+              "evidencia": "NCSI.admx 1.0 NCSI_PassivePolling",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "privacidad.sin-prueba-de-conexion",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-0d47678ed833c3e3",
+          "lectura": {
+            "nota": "la página documenta la directiva DisableTailoredExperiencesWithDiagnosticData, no este valor",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "privacidad.sugerencias-personalizadas",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f8ca846fba9f4910",
+          "lectura": {
+            "nota": "página truncada al leerla: volver a leer https://learn.microsoft.com/en-us/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services",
+            "resultado": "a_verificar"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "privacidad.voz",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-523c0a3ad1e610e9",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-32eabbbf3dc8ae37",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "red.sin-imprimir-por-http",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-89a9f642c868bf73",
+          "lectura": {
+            "nota": "la página habla de la directiva y no nombra RestrictAnonymous",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "red.sin-listar-cuentas",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-589b0cfacb19dae7",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx DnsClient.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "DnsClient.admx 1.0 Turn_Off_Multicast",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "red.sin-llmnr",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-6e0ee6b004443ada",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WirelessDisplay.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "WirelessDisplay.admx 1.0 AllowProjectionToPC",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "red.sin-proyectar",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-323b168dda51c426",
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "wlansvc.admx 1.0 WiFiSense",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "red.sin-wifi-abiertas",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-2e635cf451e6b2dd",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsConnectNow.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "WindowsConnectNow.admx 1.0 WCN_EnableRegistrar",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-77ee773b0e747be4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsConnectNow.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsConnectNow.admx 1.0 WCN_DisableWcnUi_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "red.sin-wps",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-3b90dca58b3c5d6f",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsDefender.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "WindowsDefender.admx 1.0 SignatureUpdate_UpdateOnStartup",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "seguridad.definiciones-al-arrancar",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-8554cc3cfc1ad42d",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx WindowsDefender.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Disable (Default)'",
+              "evidencia": "WindowsDefender.admx 1.0 ExploitGuard_EnableNetworkProtection",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Audit Mode'",
+              "evidencia": "WindowsDefender.admx 1.0 ExploitGuard_EnableNetworkProtection",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "seguridad.proteccion-de-red",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-dd58eba3ce10f029",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx PowerShellExecutionPolicy.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "PowerShellExecutionPolicy.admx 1.0 EnableScriptBlockLogging",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "seguridad.registrar-powershell",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-40d32ade44cddb43",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ICM.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-icm"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "ICM.admx 1.0 InternetManagement_RestrictCommunication_2",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "seguridad.sin-asistentes-de-publicacion",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-dab2bdfd0d81ebcb",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AutoPlay.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'CD-ROM and removable media drives'",
+              "evidencia": "AutoPlay.admx 1.0 Autorun",
+              "tipo_dato": "REG_DWORD",
+              "valor": 181
+            }
+          ],
+          "tipo": "registro",
+          "valor": 255
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-4ef52e42633d73d7",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AutoPlay.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Automatically execute autorun commands'",
+              "evidencia": "AutoPlay.admx 1.0 NoAutorun",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-b6a321f65816bdcf",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AutoPlay.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-autoplay"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "AutoPlay.admx 1.0 NoAutoplayfornonVolume",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "seguridad.sin-reproduccion-automatica",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a9c4ccdfec56a8d0",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-179f13fbb249e62b",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.nada",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-004b804448a0b005",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisablePersonalizationSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-e8bc44bba08580a3",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisablePersonalizationSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f8244e1f170c4c1a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableDesktopThemeSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-36b122979379f2b4",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableDesktopThemeSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-apariencia",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a588b26b125c5196",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableAppSyncSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-3104369157402d62",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableAppSyncSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f8e3827591345426",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableApplicationSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-5a7f510b7842527a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableApplicationSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-aplicaciones",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-e03de717fbf72b2f",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableCredentialsSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-28a7f7bbf4c3e20f",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableCredentialsSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-contrasenas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-75bd7dae1f4b2ef1",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableSyncOnPaidNetwork",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-datos-moviles",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-467889c7c048b641",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableStartLayoutSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-d0851cfd2cf5ed3c",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableStartLayoutSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-inicio",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-d64290e81bb32a51",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableWebBrowserSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-fac48c8a410b200c",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableWebBrowserSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-navegador",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-dbc63bb141765ae0",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "SettingSync.admx 1.0 DisableWindowsSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 2
+        },
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-0b3ad5a862f68b8d",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx SettingSync.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-settingsync"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "SettingSync.admx 1.0 DisableWindowsSettingSync",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sincronizacion.sin-otros",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-acbac06574e0ebd5",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx ControlPanel.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "trueValue",
+              "evidencia": "ControlPanel.admx 1.0 AllowOnlineTips",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "sugerencias.configuracion-sin-internet",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-4e50e2efe3f6a987",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx CloudContent.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "CloudContent.admx 1.0 DisableThirdPartySuggestions",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sugerencias.otras-empresas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-736d9c532d7d7767",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Taskbar.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-taskbar"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Taskbar.admx 1.0 NoBalloonFeatureAdvertisements",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sugerencias.sin-globos",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-461d671c04c48585",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StartMenu.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-start"
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "sugerencias.sitios-en-inicio",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-529f85c03bff6292",
+          "lectura": {
+            "nota": "0 o 1; no dice el valor por defecto",
+            "resultado": "valores"
+          },
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "activado",
+              "evidencia": "https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "uso.control-sin-barra-de-juegos",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-68f5525ac2254e67",
+          "otros_valores": [
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "deshabilitada",
+              "evidencia": "Printing.admx 1.0 LegacyDefaultPrinterMode",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "uso.impresora-fija",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a0539871c23b629d",
+          "lectura": {
+            "nota": "la página no nombra claves del registro",
+            "resultado": "no_lo_dice"
+          },
+          "otros_valores": [],
+          "tipo": "registro",
+          "valor": "0"
+        }
+      ],
+      "caracteristica": "uso.mouse-sin-aceleracion",
+      "estado": "a_leer"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-adbbb4c8ce7cddd6",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx AppxPackageManager.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationmanagement"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "AppxPackageManager.admx 1.0 AllowAutomaticAppArchiving",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "uso.sin-archivar-aplicaciones",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-f13a9af9d93b5a7a",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx StorageSense.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "StorageSense.admx 1.0 SS_AllowStorageSenseGlobal",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "uso.sin-borrado-automatico",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-53bd81a8168a4b56",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx Multitasking.admx"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Open windows and 20 most recent tabs in apps'",
+              "evidencia": "Multitasking.admx 0.9 BrowserAltTabBlowout",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Open windows and 5 most recent tabs in apps'",
+              "evidencia": "Multitasking.admx 0.9 BrowserAltTabBlowout",
+              "tipo_dato": "REG_DWORD",
+              "valor": 2
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "opción 'Open windows and 3 most recent tabs in apps'",
+              "evidencia": "Multitasking.admx 0.9 BrowserAltTabBlowout",
+              "tipo_dato": "REG_DWORD",
+              "valor": 3
+            }
+          ],
+          "tipo": "registro",
+          "valor": 4
+        }
+      ],
+      "caracteristica": "ventanas.alt-tab-sin-pestanas",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-c395a65a0f11beaf",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx NewsAndInterests.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "NewsAndInterests.admx 1.0 DisableWidgetsOnLockScreen",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "widgets.sin-bloqueo",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-a3720f5c1e8fb55c",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx NewsAndInterests.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "NewsAndInterests.admx 1.0 DisableWidgetsBoard",
+              "tipo_dato": "REG_DWORD",
+              "valor": 0
+            }
+          ],
+          "tipo": "registro",
+          "valor": 1
+        }
+      ],
+      "caracteristica": "widgets.sin-tablero",
+      "estado": "listo"
+    },
+    {
+      "atomos": [
+        {
+          "accion": "establecer_valor",
+          "atomo": "reg-937e653bc751f875",
+          "otros_valores": [
+            {
+              "accion": "eliminar_valor",
+              "etiqueta": "como_viene_windows",
+              "evidencia": "No configurada: admx NewsAndInterests.admx; policy_csp https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests"
+            },
+            {
+              "accion": "establecer_valor",
+              "etiqueta": "habilitada",
+              "evidencia": "NewsAndInterests.admx 1.0 AllowNewsAndInterests",
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          ],
+          "tipo": "registro",
+          "valor": 0
+        }
+      ],
+      "caracteristica": "widgets.sin-widgets",
+      "estado": "listo"
+    }
+  ]
+}
