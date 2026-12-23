@@ -91,6 +91,8 @@ Versión C# (P-19, P-26), otros idiomas y opciones descartadas (X-02).
 - Nadie empieza hasta que lo que necesita esté cerrado y con su hash.
 - En paralelo, solo trabajos que no dependen entre sí.
 - Las pruebas largas las espera el programa, no una sesión mirando.
+- Ninguna prueba larga corre a ciegas (T-030): muestra cada resultado apenas sale, corta en la primera falla que la invalida y avisa si se atrasa.
+- Antes de una prueba larga, un ensayo corto de lo nuevo. Mientras corre una prueba que decide una publicación, nada pesado en la PC.
 - Las pruebas completas en la VM se corren una vez, al cerrar cada versión; en el medio, solo las de lo que cambió.
 - Reportes de hasta 15 renglones, sin documentos nuevos salvo los que pide el contrato.
 
