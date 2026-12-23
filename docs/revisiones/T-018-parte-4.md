@@ -62,3 +62,33 @@ cerrados B-01 y B-02:
   abre sin avisos ni bloqueo, y no le encuentra nada mal. [C]
 
 Veredicto: apto, sin pendientes.
+
+## Respaldos entre versiones (pedido de la orquestadora)
+Usé los motores de `v0.1.0`, `v0.2.0` y `v0.3.0`, y el de `b82e5dc` (0.4), cada uno con su catálogo. Cada versión aplicó
+todo lo que entiende y guardó su respaldo:
+- la 0.1: 7 de registro;
+- la 0.2: suma 2 servicios y 1 tarea;
+- la 0.3 y la 0.4: suman Noticias y una característica.
+
+Después, el otro motor llegó al mismo estado, cambió su respaldo por el ajeno y lo revirtió. [C]
+
+| Respaldo | Lo revierte | Resultado |
+|---|---|---|
+| 0.1 (1.0.0) | 0.4 | se lee sin avisos, 7/7 revertidos, vuelve al estado inicial |
+| 0.2 (1.2.0) | 0.4 | 10/10 revertidos, vuelve al estado inicial |
+| 0.3 (1.3.0) | 0.4 | 12/12 revertidos (con la aplicación y la característica), vuelve al estado inicial |
+| 0.4 (1.4.0) | 0.3 | **se lee y se revierte entero**: 12/12, vuelve al estado inicial |
+| 0.4 (1.4.0) | 0.2 | revierte registro, servicios y tarea. La aplicación y la característica quedan `omitido NO_SOPORTADO_EN_MOTOR` |
+
+En ningún caso quedó un respaldo mal guardado.
+
+**La 0.3 no rechaza un respaldo 1.4.0, y no tiene que hacerlo.** El ADR 0008 dice que un motor restaura cualquier
+respaldo con la misma versión MAYOR, y el esquema lo repite en `version_esquema`. El ADR 0022 lo da por hecho: «un motor
+1.3 lo lee igual». Rechazar solo corresponde ante otra MAYOR. Lo que la 0.3 no conoce de una entrada lo omite con
+`NO_SOPORTADO_EN_MOTOR` y sigue con las demás, y eso es lo que hace la 0.2. Con el contrato 1.4.0 no hay nada en un
+respaldo que la 0.3 entienda a medias:
+- `ya_estaba_aplicado` no se revierte;
+- las entradas con estrategia `ninguna` no se ofrecen.
+
+El respaldo del mismo plan (las dos acciones con `ninguna`) también lo abre la 0.3 sin avisos. [C] Si la orquestadora
+quiere que la 0.3 lo rechace, eso es subir la MAYOR, y la 0.3 dejaría de poder deshacer cambios hechos con la 0.4.
