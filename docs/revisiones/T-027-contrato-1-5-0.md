@@ -53,3 +53,17 @@ Con un caso inválido que la pruebe.
 - No corrí los dos casos nuevos contra el motor de PowerShell: no hay un ejecutor de vectores de sesión sin Pester. [L]
 
 Veredicto sin cambios: apto con M-01.
+
+## M-01 cerrado (`6c91119`)
+- R-AJU-REVERSIBLE está en REGLAS.md y en `validar_ajustes`: rechaza un átomo que no sea `reversible`, que tenga
+  `no_vuelve` o que sea `appx` o `capacidad`. Se aplica a todos los átomos de los valores, también a los que vienen de las
+  opciones. Tiene dos casos inválidos. [L] Con la punta de la rama, `correr.py` da `RESULTADO: OK`: 279/279 inválidos y
+  193/193 reglas con caso. [C]
+- Admitir el `comando` reversible (P-18) es coherente con el ADR 0006.
+- La docstring de `estado_ajuste` fija que `ausente` es falso fuera del registro. El ADR 0008 ahora dice que se ignora un
+  texto con un prefijo de clave desconocido. [L]
+- El mismo commit trae los datos de la 0.5: 103 ajustes. Esos quedan para la revisión del catálogo entero. Para entonces,
+  una nota: hay 549 átomos alcanzables, pero los vectores de átomos reales siguen cubriendo 405 (`[8b]`). Falta ver si los
+  144 átomos nuevos de `ajustes/` necesitan vector. [C]
+
+Veredicto: el contrato 1.5.0 está apto, sin hallazgos abiertos.
