@@ -42,13 +42,14 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | hecha: 0.2.0 publicada |
 | T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | hecha: 0.3.0 publicada |
 | T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | en curso: rendimiento, contrato 1.4.0 y mediciones hechos; faltan la prueba final en la VM y el paquete |
-| T-026 | Versión 0.5: modo superadministrador (P-43, P-52): prueba en la VM, contrato, revisión a fondo, renumerar sus ADR y paquete | A, B, D, R | T-018 | pendiente |
+| T-027 | Versión 0.5.0: opciones con Activar y Desactivar en lugar de preguntas, y revisión de los 928 cambios de una sola fuente, los 37 contradictorios y los 17 de otros programas; se publican los que hagan efecto comprobado (P-53 a P-56) | A, B, D, R | T-018 | pendiente |
+| T-026 | Versión 0.6.0: modo superadministrador (P-43, P-52, P-56): prueba en la VM, contrato, revisión a fondo, renumerar sus ADR y paquete | A, B, D, R | T-027 | pendiente |
 
 ## Camino a la 1.0.0, todas las ediciones (P-35)
 
 | Id | Tarea | Dueño | Estado |
 |---|---|---|---|
-| T-019 | Otras ediciones y versiones de Windows, arm64, Server, equipos administrados por una empresa y elevación con otra cuenta (RF-05) | A, B | adelantada (P-42): motor (B) en paralelo con la 0.3 |
+| T-019 | Otras ediciones y versiones de Windows, arm64, Server, equipos administrados por una empresa y elevación con otra cuenta (RF-05). Incluye revisar lo descartado por no servir en Windows 11 o ser de otra edición (P-53) | A, B | adelantada (P-42): motor (B) en paralelo con la 0.3 |
 | T-013 | CI: validador del contrato obligatorio antes de publicar el catálogo (punto 10 de la revisión T-004) | F | pendiente, después de la 0.4 |
 | T-020 | Versión 1.0.0: revisión final y paquete | A, B, R | pendiente, después de T-019 y T-013 |
 
@@ -68,7 +69,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | Id | Tema | Cuándo |
 |---|---|---|
 | X-01 | Claves que Windows no deja leer ni a un administrador (por ejemplo, de Defender). Por ahora se omiten y se listan con su causa. Pista a probar en la VM: abrirlas con el privilegio de copia de seguridad. | Al final, por decisión del usuario (2026-12-15) |
-| X-02 | Revisar las opciones descartadas por contradictorias, sin efecto o dañinas (P-24). Hoy están en `fuentes/COBERTURA.md` y `fuentes/decisiones/`. | Después de la versión 1.0 de PowerShell, o antes si aparece evidencia nueva |
+| X-02 | Revisar las opciones descartadas por contradictorias, sin efecto o dañinas (P-24). Hoy están en `fuentes/COBERTURA.md` y `fuentes/decisiones/`. | Repartida por versión en P-53; lo que no figura ahí, después de la 1.0.0 |
 
 ## Decisiones del usuario
 
@@ -119,8 +120,13 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-48 | La 1.0.0 incluye Windows 10 LTSC 2021 (19044). LTSC 2019 (17763) queda fuera del soporte. | 2026-12-22 |
 | P-49 | La versión de Windows no bloquea el programa: se aclara qué versiones se probaron y se soportan, y quien use otra queda fuera del soporte. | 2026-12-22 |
 | P-50 | La 1.0.0 prueba y soporta Windows Server 2025 (26100) y 2022 (20348). Server 2019 (17763) queda fuera del soporte; por P-49, el programa abre igual y avisa. | 2026-12-22 |
-| P-51 | La 1.0.0 prueba y soporta también Windows 11 25H2 (26200), si se consigue su imagen oficial de Microsoft. Si no, queda fuera del soporte: abre y avisa. | 2026-12-22 |
+| P-51 | La 1.0.0 prueba y soporta también Windows 11 25H2 (26200), si se consigue su imagen oficial de Microsoft. Si no, queda fuera del soporte: abre y avisa. *(D2 la buscó el 2026-12-22 y no hay imagen oficial sin registrarse: queda fuera.)* | 2026-12-22 |
 | P-52 | **El modo superadministrador (P-43) pasa a la 0.5.** La 0.4 se publica sin él apenas pase sus pruebas. Reemplaza a P-47. | 2026-12-22 |
+| P-53 | **Lo descartado se vuelve a revisar por versión, caso por caso; nada entra solo por sumar.** 0.5: lo que Windows no deja escribir a un administrador (6), con el modo superadministrador. 0.6.0: lo de una sola fuente (928), a mano y con pruebas de que hace efecto. 1.0.0: lo que no sirve en Windows 11 (151) y lo de otra edición o de empresa (23), donde sí sirva. P-31 sigue rigiendo. Los contradictorios (37) y los de otros programas (17), en la 0.6.0 (P-54). | 2026-12-22 |
+| P-54 | **En la 0.6.0 las opciones reversibles dejan de ser preguntas de Sí o No: son un título ("Limpieza automática del disco") con su estado (Activada o Desactivada) y se pueden activar y desactivar.** Con eso entran a revisión los valores opuestos y el resto de los contradictorios, también los 5 de accesibilidad: cada persona sabe si presta su computadora. Los de otros programas entran en la misma versión. Lo irreversible sigue con su aviso (P-46). | 2026-12-22 |
+| P-55 | Las opciones con más de dos valores van en la 0.6.0 como un desplegable con cada valor adentro; al elegir uno se desmarcan los otros, como ya hace el programa con las opciones que se excluyen. Del resto del borrador del ADR 0024 siguen las recomendaciones U-1 a U-4: el estado describe la función de Windows; desactivar una directiva la quita; sin evidencia dice "Sin configurar"; sin sentido contrario conocido queda un solo sentido y Revertir. | 2026-12-22 |
+| P-56 | **Se cambia el orden: la 0.5.0 es Activar y Desactivar con la revisión de lo descartado, y el modo superadministrador pasa a la 0.6.0.** Donde P-52 a P-55 dicen 0.5, léase 0.6.0, y al revés; lo que Windows no deja escribir a un administrador va con el superadministrador. | 2026-12-22 |
+| P-57 | Cada versión tiene que revertir los respaldos de las anteriores. Que una versión vieja revierta los de una más nueva no es requisito ni se prueba. | 2026-12-22 |
 | P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
 | P-16 | **Los enlaces de registro se respaldan como enlaces y se recrean al revertir** (destino, bytes originales y permisos), así que la opción es reversible. Nunca se sigue el enlace: no se lee ni se borra nada del destino como si fuera propio. Solo si el ensayo en la VM muestra que Windows no deja recrear cierto tipo de enlace, ese caso se trata como irreversible (P-10). Reemplaza la versión anterior, que los daba por irreversibles. | 2026-12-15 |
 | P-17 | **Primero se respalda todo, después se cambia.** Antes de tocar nada: se lee el estado previo de todos los cambios elegidos, se calcula el espacio necesario y se comprueba que alcance con margen para todo el proceso, se escribe el respaldo completo y se relee. Si algo de eso falla, se avisa la causa y no se cambia nada hasta resolverla. | 2026-12-15 |

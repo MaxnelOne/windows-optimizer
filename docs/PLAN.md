@@ -65,8 +65,12 @@ Solo **PowerShell, Windows 11 Pro x64 y español**. Cada etapa deja una versión
 ### Etapa 4 · Versión 0.4: cierre para Windows 11 Pro x64
 Corrección de lo que aparezca en uso, revisión y paquete.
 
-### Etapa 4b · Versión 0.5: modo superadministrador (P-52)
-Solo ese modo, sobre la 0.4 ya publicada: prueba en la VM, aprobación del contrato por A, revisión a fondo de R y paquete.
+### Etapa 4b · Versión 0.5.0: Activar y Desactivar, y cambios que habían quedado afuera (P-53 a P-56)
+Primero, el diseño: cada opción reversible lleva los dos sentidos y muestra su estado actual. Después, la revisión.
+Revisión a mano de los descartados por estar en un solo proyecto, con pruebas de que hacen efecto. Entra solo lo comprobado.
+
+### Etapa 4c · Versión 0.6.0: modo superadministrador (P-52, P-56)
+Solo ese modo, sobre la 0.5.0 ya publicada: prueba en la VM, aprobación del contrato por A, revisión a fondo de R y paquete.
 
 ### Etapa 5 · Versión 1.0.0: PowerShell final, para todas las ediciones (P-35)
 - A: requisitos de edición, versión y arquitectura de cada opción, con evidencia, y las opciones que se dejaron afuera por ser de otra edición o versión.
