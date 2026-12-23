@@ -86,3 +86,26 @@ que cita el README.
   rechazo con la huella alterada: eso lo informó B. [L]
 
 Veredicto final: **el paquete 0.4.0 está apto, sujeto a la prueba en la VM.** No queda ningún hallazgo abierto.
+
+## Prueba en la VM (`paquetes-real-561d` y `una-cuenta-808f`)
+- **La falla es de la prueba, no del programa.** [C] El caso «una sola cuenta» elegía una aplicación aprovisionada que se
+  pudiera quitar y que el plan grande no usara. En la VM de 26300, las 22 que se pueden quitar ya estaban en el plan
+  («registra desde la imagen las que faltan en la cuenta: 22 de 22»). No quedó candidata, el nombre salió vacío y el caso
+  no siguió. El programa no llegó a correr ese caso. `8e4b568` cambia solo la elección de la candidata y no se volvió a
+  correr. Los otros 17 casos dan bien, y los 6 respaldos son válidos.
+- **El ensayo aparte cubre todo lo que el caso no controló.** [C] El caso que no corrió tiene 5 controles (líneas 212 a
+  232 de `paquetes-real.ps1`), y `una-cuenta-808f` corre el mismo código con BingWeather:
+  - la condición de partida (solo en esta cuenta y en la imagen: `mia=True otras=0 aprovisionada=True`);
+  - la confirmación con las dos en la sección de arriba;
+  - las dos que dicen «No se puede deshacer»;
+  - las dos aplicadas con `ninguna`;
+  - que no quede ni en la cuenta ni en la imagen;
+  - el respaldo 1.4.0.
+  Todo da bien.
+- **Mismo motor que el zip.** [C] La huella del motor que anotó `paquetes-real` (`fcfddc28…`) es la de `src/powershell` del
+  worktree `t-017-motor`, que no tiene cambios sin commitear. Comparado con el zip `b8cd7d03…`, solo difiere en el número
+  de versión de `sistema.ps1` (`'0.3.0'` contra `'0.4.0'`), que se usa solo en la cabecera y en el campo `motor` del
+  respaldo. El catálogo es el mismo. El ensayo no anota la huella. Corrió a las 21:57 desde el mismo worktree, y desde
+  `3745b42` el `src/` es igual al que dio esa huella. [L]
+- **No falta ningún control** para la 0.4. Volver a correr `8e4b568` sirve para que la prueba quede sana en la 0.5, no para
+  este veredicto.
