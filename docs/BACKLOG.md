@@ -41,7 +41,8 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-021 | Comando de una línea para la 0.1.0 (P-41) | B | T-014 | hecha: `get.ps1` publicado |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | hecha: 0.2.0 publicada |
 | T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | hecha: 0.3.0 publicada |
-| T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | en curso: rendimiento, contrato 1.4.0 y mediciones; el superadministrador va al final (P-47) |
+| T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | en curso: rendimiento, contrato 1.4.0 y mediciones hechos; faltan la prueba final en la VM y el paquete |
+| T-026 | Versión 0.5: modo superadministrador (P-43, P-52): prueba en la VM, contrato, revisión a fondo, renumerar sus ADR y paquete | A, B, D, R | T-018 | pendiente |
 
 ## Camino a la 1.0.0, todas las ediciones (P-35)
 
@@ -114,11 +115,12 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-44 | Cada versión que se publica tiene su release en GitHub, con su etiqueta `vX.Y.Z` y su `.zip` mínimo, y los anteriores quedan. En el mismo paso, `get.ps1` pasa a bajar esa versión y a exigir su huella. | 2026-12-21 |
 | P-45 | Dentro de las VM de prueba se puede modificar e instalar lo que haga falta sin pedir permiso, también aceptar los términos de lo que se instala. No vale para la PC ni para usar cuentas del usuario. | 2026-12-22 |
 | P-46 | Todo lo irreversible va a la vista, con un aviso muy resaltado. Reemplaza P-30 y la parte de P-10 y P-18 que lo ocultaba. Lo que borra datos de la persona lleva el mismo trato aunque el componente vuelva. | 2026-12-22 |
-| P-47 | El modo superadministrador (P-43) es lo último de la 0.4: no se integra ni se prueba hasta que todo lo demás de la 0.4 esté cerrado. | 2026-12-22 |
+| P-47 | *(Reemplazada por P-52.)* El modo superadministrador (P-43) es lo último de la 0.4: no se integra ni se prueba hasta que todo lo demás de la 0.4 esté cerrado. | 2026-12-22 |
 | P-48 | La 1.0.0 incluye Windows 10 LTSC 2021 (19044). LTSC 2019 (17763) queda fuera del soporte. | 2026-12-22 |
 | P-49 | La versión de Windows no bloquea el programa: se aclara qué versiones se probaron y se soportan, y quien use otra queda fuera del soporte. | 2026-12-22 |
 | P-50 | La 1.0.0 prueba y soporta Windows Server 2025 (26100) y 2022 (20348). Server 2019 (17763) queda fuera del soporte; por P-49, el programa abre igual y avisa. | 2026-12-22 |
 | P-51 | La 1.0.0 prueba y soporta también Windows 11 25H2 (26200), si se consigue su imagen oficial de Microsoft. Si no, queda fuera del soporte: abre y avisa. | 2026-12-22 |
+| P-52 | **El modo superadministrador (P-43) pasa a la 0.5.** La 0.4 se publica sin él apenas pase sus pruebas. Reemplaza a P-47. | 2026-12-22 |
 | P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
 | P-16 | **Los enlaces de registro se respaldan como enlaces y se recrean al revertir** (destino, bytes originales y permisos), así que la opción es reversible. Nunca se sigue el enlace: no se lee ni se borra nada del destino como si fuera propio. Solo si el ensayo en la VM muestra que Windows no deja recrear cierto tipo de enlace, ese caso se trata como irreversible (P-10). Reemplaza la versión anterior, que los daba por irreversibles. | 2026-12-15 |
 | P-17 | **Primero se respalda todo, después se cambia.** Antes de tocar nada: se lee el estado previo de todos los cambios elegidos, se calcula el espacio necesario y se comprueba que alcance con margen para todo el proceso, se escribe el respaldo completo y se relee. Si algo de eso falla, se avisa la causa y no se cambia nada hasta resolverla. | 2026-12-15 |
