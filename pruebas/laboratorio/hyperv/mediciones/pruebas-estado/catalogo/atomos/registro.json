@@ -1,0 +1,130 @@
+{
+  "atomos": [
+    {
+      "id": "reg-01",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "Software\\Policies\\Prueba",
+        "nombre": "Igual",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-02",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "Software\\Policies\\Prueba",
+        "nombre": "Distinto",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "id": "reg-03",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "Software\\NoExiste",
+        "nombre": "Valor",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-04",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Prueba",
+        "nombre": "Falta",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "id": "reg-05",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Prueba",
+        "nombre": "Texto",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "con \"comillas\" y ñ"
+    },
+    {
+      "id": "reg-06",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "Software\\Prueba",
+        "nombre": "Lista",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "x"
+    },
+    {
+      "id": "reg-07",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "Software\\Prueba",
+        "nombre": "Binario",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "id": "reg-08",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "objetivo": {
+        "colmena": "HKLM",
+        "ruta": "Software\\Prueba",
+        "nombre": "Grande",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 4294967295
+    },
+    {
+      "id": "reg-00",
+      "tipo": "registro",
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "objetivo": {
+        "colmena": "HKCU",
+        "ruta": "Software\\Prueba",
+        "nombre": "Expandible",
+        "vista": "nativa"
+      },
+      "tipo_dato": "REG_SZ",
+      "valor": "%SystemRoot%"
+    }
+  ]
+}

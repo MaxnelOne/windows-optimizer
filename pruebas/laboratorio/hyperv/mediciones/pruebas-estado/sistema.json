@@ -1,0 +1,80 @@
+{
+  "windows": {
+    "build": 19045,
+    "ubr": 6456,
+    "edition_id": "Professional",
+    "installation_type": "Client",
+    "arquitectura": "amd64",
+    "idioma": "es-MX"
+  },
+  "cuenta": "local_admin",
+  "registro": {
+    "HKLM\\Software\\Policies\\Prueba": {
+      "Igual": {
+        "tipo": "REG_DWORD",
+        "dato": 1
+      },
+      "Distinto": {
+        "tipo": "REG_DWORD",
+        "dato": 1
+      }
+    },
+    "HKCU\\Software\\Prueba": {
+      "Texto": {
+        "tipo": "REG_SZ",
+        "dato": "con \"comillas\" y ñ"
+      },
+      "Expandible": {
+        "tipo": "REG_EXPAND_SZ",
+        "dato": "%SystemRoot%"
+      }
+    },
+    "HKLM\\Software\\Prueba": {
+      "Lista": {
+        "tipo": "REG_MULTI_SZ",
+        "dato": [
+          "uno",
+          "dos"
+        ]
+      },
+      "Binario": {
+        "tipo": "REG_BINARY",
+        "dato": "00ff10"
+      },
+      "Grande": {
+        "tipo": "REG_DWORD",
+        "dato": 4294967295
+      }
+    }
+  },
+  "servicios": {
+    "Igual": {
+      "start": 4,
+      "delayed": null
+    },
+    "Retrasado": {
+      "start": 2,
+      "delayed": 1
+    },
+    "PorUsuario": {
+      "start": 3,
+      "delayed": null
+    },
+    "PorUsuario_1a2b3": {
+      "start": 2,
+      "delayed": null
+    },
+    "PorUsuarioX": {
+      "start": 2,
+      "delayed": null
+    }
+  },
+  "tareas": {
+    "\\Microsoft\\Prueba\\Habilitada": {
+      "habilitada": true
+    },
+    "\\Microsoft\\Prueba\\Apagada": {
+      "habilitada": false
+    }
+  }
+}

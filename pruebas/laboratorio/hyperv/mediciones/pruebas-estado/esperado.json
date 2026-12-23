@@ -1,0 +1,171 @@
+{
+  "formato": "optlab-estado-inicial 1",
+  "catalogo": {
+    "version": "0.0.1",
+    "sha256_manifiesto": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "windows": {
+    "build": 19045,
+    "ubr": 6456,
+    "edition_id": "Professional",
+    "installation_type": "Client",
+    "arquitectura": "amd64",
+    "idioma": "es-MX"
+  },
+  "cuenta": "local_admin",
+  "atomos": [
+    {
+      "id": "reg-00",
+      "tipo": "registro",
+      "alcance": "cuenta",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_EXPAND_SZ",
+      "dato": "%SystemRoot%",
+      "igual_al_atomo": false
+    },
+    {
+      "id": "reg-01",
+      "tipo": "registro",
+      "alcance": "equipo",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_DWORD",
+      "dato": 1,
+      "igual_al_atomo": true
+    },
+    {
+      "id": "reg-02",
+      "tipo": "registro",
+      "alcance": "equipo",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_DWORD",
+      "dato": 1,
+      "igual_al_atomo": false
+    },
+    {
+      "id": "reg-03",
+      "tipo": "registro",
+      "alcance": "equipo",
+      "existe_clave": false,
+      "existe_valor": false,
+      "tipo_dato": null,
+      "dato": null,
+      "igual_al_atomo": false
+    },
+    {
+      "id": "reg-04",
+      "tipo": "registro",
+      "alcance": "cuenta",
+      "existe_clave": true,
+      "existe_valor": false,
+      "tipo_dato": null,
+      "dato": null,
+      "igual_al_atomo": false
+    },
+    {
+      "id": "reg-05",
+      "tipo": "registro",
+      "alcance": "cuenta",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_SZ",
+      "dato": "con \"comillas\" y ñ",
+      "igual_al_atomo": true
+    },
+    {
+      "id": "reg-06",
+      "tipo": "registro",
+      "alcance": "equipo",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_MULTI_SZ",
+      "dato": [
+        "uno",
+        "dos"
+      ],
+      "igual_al_atomo": false
+    },
+    {
+      "id": "reg-07",
+      "tipo": "registro",
+      "alcance": "equipo",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_BINARY",
+      "dato": "00ff10",
+      "igual_al_atomo": false
+    },
+    {
+      "id": "reg-08",
+      "tipo": "registro",
+      "alcance": "equipo",
+      "existe_clave": true,
+      "existe_valor": true,
+      "tipo_dato": "REG_DWORD",
+      "dato": 4294967295,
+      "igual_al_atomo": true
+    },
+    {
+      "id": "svc-01",
+      "tipo": "servicio",
+      "alcance": "equipo",
+      "existe": true,
+      "inicio": "deshabilitado",
+      "igual_al_atomo": true
+    },
+    {
+      "id": "svc-02",
+      "tipo": "servicio",
+      "alcance": "equipo",
+      "existe": true,
+      "inicio": "automatico_retrasado",
+      "igual_al_atomo": false
+    },
+    {
+      "id": "svc-03",
+      "tipo": "servicio",
+      "alcance": "equipo",
+      "existe": false,
+      "inicio": null,
+      "igual_al_atomo": false
+    },
+    {
+      "id": "svc-04",
+      "tipo": "servicio",
+      "alcance": "equipo",
+      "existe": true,
+      "inicio": "manual",
+      "instancias": 1,
+      "inicio_instancias": [
+        "automatico"
+      ],
+      "igual_al_atomo": false
+    },
+    {
+      "id": "tsk-01",
+      "tipo": "tarea_programada",
+      "alcance": "equipo",
+      "existe": true,
+      "habilitada": true,
+      "igual_al_atomo": false
+    },
+    {
+      "id": "tsk-02",
+      "tipo": "tarea_programada",
+      "alcance": "equipo",
+      "existe": true,
+      "habilitada": false,
+      "igual_al_atomo": true
+    },
+    {
+      "id": "tsk-03",
+      "tipo": "tarea_programada",
+      "alcance": "equipo",
+      "existe": false,
+      "habilitada": null,
+      "igual_al_atomo": false
+    }
+  ]
+}
