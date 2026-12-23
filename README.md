@@ -63,7 +63,7 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 
 Las mismas opciones que la 0.3.0, más rápido y con avisos más claros:
 
-- **Abre alrededor de un 31 % más rápido.** Con el PowerShell que trae Windows, revertir todo tarda un tercio: 5,5 segundos en lugar de 16 en la PC de prueba ([mediciones](pruebas/pester/mediciones/0.4)).
+- **Abre alrededor de un 31 % más rápido.** Con el PowerShell que trae Windows, el programa tarda un tercio en revertir todo: 5,5 segundos en lugar de 16, medido sobre un equipo simulado ([mediciones](pruebas/pester/mediciones/0.4)).
 - **Avisa mejor lo que no se puede deshacer:** al quitar una aplicación de tu cuenta y también de las cuentas nuevas, las dos figuran como irreversibles.
 - **Las aplicaciones que no tenés figuran como ya quitadas,** en lugar de esconderse.
 - **Revierte lo que hayas aplicado con la 0.1, la 0.2 o la 0.3.**
