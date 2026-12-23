@@ -29,7 +29,10 @@ class Registro:
     en una copia privada ('privada'), o que esa lectura no puede comparar ('sin_independiente').
     equipo (ADR 0019): {servicios: {nombre: {inicio, retrasado, en_ejecucion, clase, falla}}, tareas: {ruta:
     {habilitada, falla}}}. falla: 'ilegible', 'acceso_denegado' al escribir, o 'no_conserva'.
-    ADR 0021: apps: {nombre: {instalado (para el usuario destino), aprovisionado}}; caracteristicas: {nombre: {estado}} y
+    ADR 0021: apps: {nombre: {instalado (para el usuario destino), aprovisionado, otras_cuentas, preparado}}; otras_cuentas: la
+    tiene otra cuenta; preparado: sus archivos siguen en el equipo aunque ninguna cuenta la tenga (ADR 0024, medido por B2).
+    Como en Windows, el ámbito usuario lee solo la cuenta destino (-User) y el ámbito imagen, lo que se lista para todas
+    (-AllUsers): instalado ahí es instalado, otras_cuentas o preparado; caracteristicas: {nombre: {estado}} y
     capacidades: {nombre: {estado}}, con los estados de DISM y los pendientes (<estado>_pendiente). Una característica
     madre lleva hijas: [nombres]; apagarla apaga las hijas, encenderla no las enciende. comandos: {id del átomo:
     {actual, deja}}, una simulación del valor que el comando cambia: la captura lee actual, aplicar deja deja y revertir
@@ -149,15 +152,16 @@ def capturar_equipo(o, reg):
     x = en_equipo(o, reg)
     if x is not None and x.get('falla') == 'ilegible':
         return None
-    if clase(o) == 'apps' and (x is None or not x['instalado'] and not x['aprovisionado']):
-        return {'instalado': False, 'aprovisionado': False}  # ausente: lo que la quita ya está hecho (ADR 0022)
+    if clase(o) == 'apps':
+        listada = x is not None and (x['instalado'] or o['ambito'] == 'imagen' and (x.get('otras_cuentas') or x.get('preparado')))
+        if not listada and not (x and x['aprovisionado']):
+            return {'instalado': False, 'aprovisionado': False}  # ausente: lo que la quita ya está hecho (ADR 0022)
+        return {'instalado': bool(listada), 'aprovisionado': x['aprovisionado']}
     if x is None:
         return AUSENTE
     c = clase(o)
     if c == 'tareas':
         return {'existia': True, 'habilitada': x['habilitada']}
-    if c == 'apps':
-        return {'instalado': x['instalado'], 'aprovisionado': x['aprovisionado']}
     if c in ('caracteristicas', 'capacidades'):
         return {'estado': x['estado'].removesuffix('_pendiente')}  # un pendiente cuenta como el estado al que va (H-19)
     if c == 'comandos':
@@ -214,7 +218,8 @@ def dejar(o, estado, reg):
         x['habilitada'] = estado['habilitada']
         return None
     if c == 'apps':
-        x.update({k: estado[k] for k in ('instalado', 'aprovisionado') if k in estado and (k == 'instalado' or not estado[k])})
+        # en la imagen, instalado es lo que se lista para todas: no se escribe (ADR 0024)
+        x.update({k: estado[k] for k in ('instalado', 'aprovisionado') if k in estado and (k == 'instalado' and o['ambito'] == 'usuario' or not estado[k])})
         return None
     if c in ('caracteristicas', 'capacidades'):
         if estado['estado'] == 'habilitada' and x.get('apagada_sin_reiniciar'):
