@@ -1,6 +1,6 @@
 # 0024. Activar, Desactivar y desplegables de valores
 
-Estado: **borrador** (T-027, 0.5.0 por P-56; el superadministrador pasa a la 0.6.0). No cambia esquemas ni catálogo todavía. Decisiones del usuario: P-54, P-55 y U-1 a U-4
+Estado: **borrador revisado por R** (T-027-adr-0024: A-01 a A-03 resueltos acá; 0.5.0 por P-56; el superadministrador pasa a la 0.6.0). No cambia esquemas ni catálogo todavía. Decisiones del usuario: P-54, P-55 y U-1 a U-4
 (abajo, ya aprobadas).
 
 ## Contexto
@@ -39,8 +39,9 @@ El validador exige que los valores de un ajuste se excluyan de a pares. Si dos n
 Ninguno se deduce en el motor. En orden de preferencia:
 1. **«Como viene Windows»**: para una directiva (ADMX o Policy CSP), quitar el valor, que es «No configurada»: lo que documenta
    Microsoft y deja decidir a la empresa (**U-2**). Para el resto, el valor de una instalación limpia medido en la VM (solo
-   lectura) o documentado. Si en la instalación limpia el valor no existe, es quitarlo. Usa `eliminar_valor`, que hoy es
-   provisional y se congela en esta versión.
+   lectura) o documentado. Si en la instalación limpia el valor no existe, es quitarlo. Usa `eliminar_valor`, que está congelado desde
+   la 1.0.0 y la 0.1 ya revierte. «Como viene Windows» es `establecer_valor` solo si la instalación limpia **tiene** el valor;
+   si no lo tiene, es siempre `eliminar_valor`.
 2. **Tarea y característica**: habilitar, que es el mismo objeto con la acción contraria. Una característica sin su contenido en
    el equipo no se habilita sin red: eso se mide.
 3. **Valores documentados**: los que lista la ADMX (`enabledValue`, `disabledValue` y las listas de una directiva) o una página de
@@ -54,15 +55,21 @@ Los valores nuevos (átomos y la definición de cada ajuste) van en archivos pro
 del manifiesto (`ajustes`). La opción de hoy pasa a ser uno de los valores y no cambia su id.
 
 ### 3. Qué se muestra
-El motor detecta los átomos de cada valor, y el ajuste muestra:
+El motor detecta los átomos **visibles** de cada valor (los que pasan el filtro de edición, versión y motor; ADR 0017). Un valor
+sin átomos visibles no se muestra, y un ajuste con menos de dos valores visibles se muestra como hoy, con un solo sentido. El
+ajuste muestra el primer estado de esta tabla que se cumple, en este orden:
 
-| Estado | Cuándo |
-|---|---|
-| el valor elegido, marcado **actual** | Todos los átomos de ese valor dan `aplicado`. |
-| el valor «como viene Windows», marcado **actual** | Falta el valor, y lo que hace Windows sin él está documentado o medido. |
-| **Sin configurar** | Falta el valor y no hay evidencia de lo que hace Windows sin él. No se adivina (**U-3**). |
-| **Otro valor** | El valor existe y no coincide con ninguno de la lista, por ejemplo porque lo dejó así otro programa o una empresa. |
-| **A medias** | En un valor de varios átomos, algunos dan `aplicado` y otros no. Elegirlo completa la lista. |
+| Orden | Estado | Cuándo |
+|---|---|---|
+| 1 | **No se pudo leer** | Algún átomo visible da `desconocido`. No se marca ningún valor. Se puede elegir uno, y al aplicar ese átomo se omite con `CAPTURA_IMPOSIBLE`, como hoy. |
+| 2 | el valor, marcado **actual** | Todos los átomos visibles de un valor dan `aplicado`. Si se cumple en dos (no debería, porque se excluyen), gana el primero en el orden del ajuste. |
+| 3 | **A medias** | Algún valor de varios átomos tiene al menos uno `aplicado`. Se muestra el valor con más átomos aplicados; si empatan, el primero en el orden del ajuste. Elegirlo completa la lista. |
+| 4 | el valor «como viene Windows», marcado **actual** | Ese valor es `eliminar_valor` y el valor falta. Es la detección de siempre de `eliminar_valor`, así que coincide con el paso 2. |
+| 5 | **Sin configurar** | El valor falta y el ajuste no tiene un valor «como viene Windows» que sea `eliminar_valor`. No se adivina (**U-3**). |
+| 6 | **Otro valor** | El valor existe y no coincide con ninguno de la lista, por ejemplo porque lo dejó así otro programa o una empresa. |
+
+Con eso no hay caso en que la tabla diga «actual» y la detección diga `no_aplicado`: un «como viene Windows» que es
+`establecer_valor` (la instalación limpia tiene el valor) solo es actual por el paso 2, y si el valor falta queda «Sin configurar».
 
 En un interruptor, «actual» se muestra como el estado: «Telemetría · Desactivada». Una directiva puesta por la empresa (GPO o MDM)
 se muestra con su valor y con el aviso que ya existe de que la puede pisar.
@@ -94,11 +101,25 @@ HighContrast, es un número en texto que junta banderas. `UserPreferencesMask`, 
 Microsoft documenta cada bit en las estructuras de `SystemParametersInfo` (`STICKYKEYS`, `TOGGLEKEYS`, `FILTERKEYS`,
 `MOUSEKEYS`, `HIGHCONTRAST`); por ejemplo, `SKF_HOTKEYACTIVE` (4) es el atajo de cinco Mayús. Escribir el número entero, como
 hacen las fuentes (506, 58 o 0), pisa lo que la persona eligió en las otras banderas.
-- Acción nueva de registro, `establecer_bits`, con `mascara` y `valor`. Lee el número, cambia solo los bits de la máscara y lo
-  escribe con el mismo tipo de dato. Si no se puede leer como número, se omite con `CAPTURA_IMPOSIBLE`.
+- Acción nueva de registro, `establecer_bits`, con `mascara` y `valor` (con `valor & ~mascara == 0`). Lee el número, cambia solo
+  los bits de la máscara y lo escribe con el mismo tipo de dato. Tipos:
+  - `REG_DWORD` y `REG_SZ` con un entero decimal de 0 a 4294967295: máscara y valor son enteros en ese rango.
+  - `REG_BINARY`: máscara y valor son textos hexadecimales del mismo largo, y se operan byte a byte desde el primero, sin pasar
+    a un número (así no hay orden de bytes ni límite de 2^53). Si el valor actual es más corto que la máscara, no se puede
+    aplicar.
+- Si el valor **no existe**, o no se puede leer como número del tipo esperado, la detección da `desconocido` y aplicar se omite
+  con `CAPTURA_IMPOSIBLE`. No se crea, porque no se sabe qué poner en las otras banderas.
 - Detección: `(actual & mascara) == valor`.
-- Cada función es un interruptor: dos `establecer_bits` sobre la misma máscara. Se excluyen por R-REL-MISMO-OBJETIVO, que pasa a
-  comparar la máscara: dos átomos con máscaras que no se tocan no están en conflicto.
+- **Conflictos** (R-REL-MISMO-OBJETIVO, que pasa a comparar la máscara):
+  - Dos `establecer_bits` sobre el mismo valor están en conflicto si sus máscaras se tocan (`m = m1 & m2 != 0`) y escriben
+    distinto ahí (`v1 & m != v2 & m`).
+  - Un `establecer_bits` está siempre en conflicto con un `establecer_valor` o un `eliminar_valor` del mismo valor, porque
+    esos escriben todos los bits. Las fuentes que escriben el número entero (506, 58 o 0) no entran como `establecer_valor`
+    (P-36): se reemplazan por una función con `establecer_bits` cada una.
+- Cada función es un interruptor: dos `establecer_bits` sobre la misma máscara, que se excluyen por la regla de arriba.
+- **En el respaldo**, la entrada se escribe como `establecer_valor`, con el número entero que quedó y con el `id_atomo` del átomo
+  de bits (A-01 de R). Revertir es lo mismo, reponer el valor entero que había, y así la leen de la 0.1 a la 0.5.
+  R-RSP-REG-ACCION no cambia.
 - Revertir repone el valor entero que había, como cualquier registro: revertir vuelve a lo que había. Para cambiar solo esa
   función está el ajuste.
 - Hace efecto al volver a iniciar sesión (`requiere` `cerrar_sesion`). Llamar a `SystemParametersInfo` no sirve, porque el motor
@@ -129,15 +150,17 @@ Cada valor de un desplegable necesita su evidencia (punto 2). Los números de lo
 ### 8. Compatibilidad
 Contrato **2.0.0 no hace falta**. Es MENOR (1.6.0 o la que siga) si cumple las tres condiciones del ADR 0022:
 1. **Ningún documento válido deja de serlo.** Todo es nuevo y opcional: la clase `ajustes`, sus etiquetas y la acción
-   `establecer_bits`. R-REL-MISMO-OBJETIVO solo afloja, porque dos máscaras que no se tocan dejan de estar en conflicto.
+   `establecer_bits`. R-REL-MISMO-OBJETIVO solo afloja, porque dos `establecer_bits` que no se pisan dejan de estar en conflicto;
+   entre `establecer_valor` y `eliminar_valor` queda igual.
 2. **Un motor anterior a lo sumo oculta u omite.** No conoce la clase `ajustes` y la ignora, porque `abrir_catalogo` ignora las
    clases desconocidas. Sigue mostrando las preguntas de Sí o No de siempre, y no ve los valores nuevos, ni siquiera como
    opciones sueltas. Un átomo con `establecer_bits` lo oculta con `MOTOR`, porque `accion` es crítico.
-3. **Los respaldos se leen y se revierten igual en los dos.** No cambia el formato del respaldo, que es cerrado. Elegir un valor
-   escribe entradas comunes, con `id_atomo` y `estado_previo`, y revertir repone el estado previo, igual que hoy. Los respaldos
-   de la 0.1 a la 0.4 se revierten sin cambios, porque no tienen entradas nuevas. Falta probar que un motor de la 0.4 revierte
-   una entrada de `eliminar_valor` y de `establecer_bits` escrita por la 0.5. Si no puede, se omite y no se pisa nada; los
-   vectores lo tienen que fijar.
+3. **Los respaldos se leen y se revierten igual en los dos.** No cambia el formato del respaldo, que es cerrado, ni sus
+   acciones: R-RSP-REG-ACCION las cierra, y una acción nueva en una sola entrada haría ilegible el respaldo entero para la 0.4
+   (R lo probó: 0 respaldos al abrir). Por eso `establecer_bits` se guarda como `establecer_valor` con el número entero que
+   quedó (§6). Elegir un valor escribe entradas comunes, con `id_atomo` y `estado_previo`, y revertir repone el estado previo,
+   igual que hoy. `eliminar_valor` ya lo revierte la 0.1. Los respaldos de la 0.1 a la 0.4 se revierten sin cambios. Vector que
+   falta: un motor de la 0.4 revierte lo que escribe la 0.5, con entradas de `eliminar_valor` y de bits.
 
 Cambia lo que **no** es contrato: P-38 (títulos en infinitivo) pasa a ser, para los ajustes, el nombre de la función
 («Telemetría», «Demora de los menús»). Las acciones siguen en infinitivo (**U-1**).
@@ -176,7 +199,7 @@ Además:
 - B cambia la interfaz de la consola: una línea por ajuste, con la lista de valores y la tecla para elegir. Cada cambio se
   respalda igual que hoy.
 - La futura interfaz C# usa los mismos datos, textos y vectores.
-- A genera los valores con un pipeline, congela `eliminar_valor`, define `establecer_bits` y el ajuste, y escribe los vectores
+- A genera los valores con un pipeline, define `establecer_bits` y el ajuste, y escribe los vectores
   de interfaz.
 - D hace la pasada de solo lectura en VM limpias y mide accesibilidad y los valores de los desplegables.
 - R revisa la MENOR con las tres condiciones.
