@@ -13,7 +13,7 @@
 #   Simulado                 $true si no se cambia nada del equipo
 #   Dudoso                   en simulación, lo que difiere entre las dos lecturas al abrir, o $null
 
-$script:Motor = @{ implementacion = 'powershell'; version = '0.3.0' }
+$script:Motor = @{ implementacion = 'powershell'; version = '0.4.0' }
 $script:CurrentVersion = 'SOFTWARE\Microsoft\Windows NT\CurrentVersion'
 
 # Solo lee. Familias: la tabla del catálogo
