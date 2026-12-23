@@ -46,6 +46,15 @@ Describe 'Ajustes en la consola, con datos simulados' {
         $r = Invoke-Consola ($revertir + @('Enter', 'Esc')) $s $c
         Get-RenglonDe $r 'Opción suelta' | Should Match 'Sin el valor \*$'
     }
+    It 'con los 103 ajustes del catálogo, cada uno se ve con su título de función y un estado conocido, sin textos sueltos' {
+        $cr = $catalogo.Clone(); $cr.PorId = @{}; foreach ($x in $catalogo.Atomos) { $cr.PorId[$x.id] = $x }; $cr.Atomos = @($catalogo.Atomos); $cr.Ajustes = $null
+        $cr.Textos = New-Object 'Collections.Generic.Dictionary[string,object]' $catalogo.Textos
+        Add-AjustesDeArchivo $cr "$Repo\catalogo" | Should Be 103
+        $r = Invoke-Consola @('Esc') (New-SistemaPrueba (New-RegistroCatalogo)) $cr
+        @($r.app.Ajustes.Values | Where-Object { 'actual', 'a_medias', 'sin_configurar', 'otro_valor', 'no_se_pudo_leer' -cnotcontains $_.estado }).Count | Should Be 0
+        @($r.app.Ajustes.Keys | Where-Object { -not $cr.Textos.ContainsKey("ajuste.$_.titulo") }) -join ', ' | Should BeExactly ''
+        Get-Suelto $r.texto | Should BeExactly ''
+    }
     It 'marcar el grupo elige el valor de cada opción, sin perder los valores elegidos en otras' {
         $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Esc') (New-SistemaVacio) $c
         $r.app.Eleccion -join ',' | Should Match 'suelta=otro'

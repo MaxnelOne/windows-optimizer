@@ -276,9 +276,10 @@ function New-VistaPrincipal($App) {
     foreach ($x in $App.Arbol.Temas) {
         $k = "tema.$($x.id).descripcion"; $titulo = Get-Texto $t "tema.$($x.id).titulo"
         if (Test-Texto $t $k) { $titulo = Get-Texto $t 'ui.formato.tema' @{ titulo = $titulo; descripcion = (Get-Texto $t $k) } }
-        # Primero los ajustes y después las acciones; el título de las acciones va si hay de las dos (ADR 0024 §5)
+        # Primero los ajustes y los grupos (que se despliegan y pueden tener de los dos), y después las acciones sueltas; el
+        # título de las acciones va si hay de las dos (ADR 0024 §5)
         $filas.Add(@{ titulo = $titulo }); $acciones = @()
-        foreach ($n in $x.nodos) { $ids = @($n.id); if ($n.clase -cne 'opcion') { $ids = @($n.partes) }; if (@($ids | Where-Object { -not $App.Ajustes[$_] }).Count) { $acciones += $n } else { $filas.Add((New-FilaNodo $App $n)) } }
+        foreach ($n in $x.nodos) { if ($n.clase -ceq 'opcion' -and -not $App.Ajustes[$n.id]) { $acciones += $n } else { $filas.Add((New-FilaNodo $App $n)) } }
         if ($acciones.Count -and $acciones.Count -lt @($x.nodos).Count) { $filas.Add(@{ titulo = (Get-Texto $t 'ui.seccion.acciones') }) }
         foreach ($n in $acciones) { $filas.Add((New-FilaNodo $App $n)) }
     }

@@ -60,6 +60,17 @@ function Add-AjustesSimulados($C, [int]$Desplegables = 3, [int]$Maximo = 1000) {
     $n
 }
 
+# Los ajustes de verdad (catalogo/ajustes/*.json, contrato 1.5.0), cargados como los cargará el motor: sus átomos en
+# Atomos y PorId, y cada ajuste por su característica. Devuelve cuántos
+function Add-AjustesDeArchivo($C, [string]$Carpeta) {
+    if ($C.Ajustes -and $C.Ajustes.Count) { return $C.Ajustes.Count }
+    $C.Ajustes = @{}; Add-TextosAjustes $C.Textos
+    foreach ($f in [IO.Directory]::GetFiles([IO.Path]::Combine($Carpeta, 'ajustes'), '*.json')) {
+        $d = Read-Json $f; foreach ($x in $d.atomos) { $C.Atomos += $x; $C.PorId[$x.id] = $x }; foreach ($a in $d.ajustes) { $C.Ajustes[$a.caracteristica] = $a }
+    }
+    $C.Ajustes.Count
+}
+
 # Lo que muestra un ajuste (ADR 0024 §3), como estado_ajuste de herramientas/contrato/referencia.py. Lecturas: id de átomo
 # -> lo que devuelve Get-Lectura (captura, codigo, deteccion). Ausente: ninguna captura de sus átomos encontró el valor
 if (-not (Get-Command Get-EstadoAjuste -ErrorAction SilentlyContinue)) {
