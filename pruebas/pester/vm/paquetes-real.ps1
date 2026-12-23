@@ -177,7 +177,8 @@ Add-Caso 'tres más, ida y vuelta, con lo que se ve' (@($rv.intentos | Where-Obj
 
 # 6. Una aplicación que solo tiene la cuenta de la persona, quitada de la cuenta y para las cuentas nuevas en el mismo plan
 # (ADR 0022). Con otra cuenta que la tenga, el -AllUsers la sigue viendo y el caso no se ve: se saca de las otras antes. Sin red
-# no vuelve a la imagen: va al final y con una aplicación que el resto no usa
+# no vuelve a la imagen: va al final, mejor con una aplicación que el resto no usa. Si todas las de la imagen están en el plan
+# (como en la VM de 26300), va una del plan y sale de la foto con que la segunda fase compara
 if (-not $Solo -or $Solo -ceq 'appx') {
     function Get-EstadoApp([string]$N) {
         $cuentas = @(foreach ($x in @(Get-AppxPackage -AllUsers -Name $N)) { foreach ($u in @($x.PackageUserInformation)) { if ("$($u.InstallState)" -ceq 'Installed') { $u.UserSecurityId.Sid } } }) | Sort-Object -Unique
@@ -186,7 +187,8 @@ if (-not $Solo -or $Solo -ceq 'appx') {
     function Get-LineaApp($E) { "mia=$($E.mia) otras=$($E.otras) aprovisionada=$($E.aprovisionada)" }
     $usados = @($planTodo | Where-Object { $_.tipo -ceq 'appx' } | ForEach-Object { $_.objetivo.nombre })
     $quitan = @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desinstalar' -and $_.reversion.reversibilidad -ceq 'reversible' } | ForEach-Object { $_.objetivo.nombre })
-    $candidatas = @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' -and $quitan -ccontains $_.objetivo.nombre -and $usados -cnotcontains $_.objetivo.nombre } | ForEach-Object { $_.objetivo.nombre } | Sort-Object -Unique)
+    $candidatas = @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' -and $quitan -ccontains $_.objetivo.nombre } | ForEach-Object { $_.objetivo.nombre } | Sort-Object -Unique)
+    $candidatas = @($candidatas | Where-Object { $usados -cnotcontains $_ }) + @($candidatas | Where-Object { $usados -ccontains $_ })
     $n = $null; $e = $null
     foreach ($x in $candidatas) {
         if (-not @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $x }).Count) { continue }
@@ -202,6 +204,11 @@ if (-not $Solo -or $Solo -ceq 'appx') {
         $e = Get-EstadoApp $x; if ($e.mia -and -not $e.otras -and $e.aprovisionada) { $n = $x; break }
     }
     Add-Caso "una sola cuenta: $n está solo en esta cuenta y en la imagen, ninguna otra la tiene" ([bool]$n) $(if ($e) { Get-LineaApp $e })
+    if ($n -and $usados -ccontains $n) {
+        $fuera = @($planTodo | Where-Object { $_.tipo -ceq 'appx' -and $_.objetivo.nombre -ceq $n } | ForEach-Object { $_.id })
+        $planTodo = @($planTodo | Where-Object { $fuera -cnotcontains $_.id })
+        $inicioTodo = [string]::Join("`n", @($inicioTodo.Split("`n") | Where-Object { $fuera -cnotcontains $_.Split(' ')[0] }))
+    }
     if ($n) {
         $ids = @(@('desinstalar', 'desaprovisionar') | ForEach-Object { $acc = $_; @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq $acc -and $_.objetivo.nombre -ceq $n })[0].id })
         $ops = @($cat.Caracteristicas | Where-Object { $_.atomos -ccontains $ids[0] -or $_.atomos -ccontains $ids[1] } | ForEach-Object { $_.id })
