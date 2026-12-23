@@ -41,7 +41,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-021 | Comando de una línea para la 0.1.0 (P-41) | B | T-014 | hecha: `get.ps1` publicado |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | hecha: 0.2.0 publicada |
 | T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | hecha: 0.3.0 publicada |
-| T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | en curso: rendimiento, contrato 1.4.0 y mediciones hechos; faltan la prueba final en la VM y el paquete |
+| T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | terminada: 0.4.0 publicada el 2026-12-23. Falta medir por qué paquetes-real tardó más que en la 0.3 (528 s contra 166 s, con la PC cargada) |
 | T-027 | Versión 0.5.0: Activar, Desactivar y desplegables en lugar de preguntas, con las 299 opciones que ya están; ninguna nueva (P-54, P-55, P-58) | A, B, D, R | T-018 | en curso: ADR 0024 aprobado por R |
 | T-028 | Versión 0.6.0: los 37 contradictorios, los 17 de otros programas y los 624 de registro de una sola fuente; se publican los que hagan efecto comprobado (P-53, P-54, P-58) | A, B, D, R | T-027 | primer filtro de los 624 hecho |
 | T-029 | Versión 0.7.0: los otros 304 de una sola fuente, 111 aplicaciones, 105 tareas y 88 servicios, con las mismas reglas (P-53, P-58) | A, B, D, R | T-028 | pendiente |
