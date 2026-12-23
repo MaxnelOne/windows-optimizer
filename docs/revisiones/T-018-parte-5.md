@@ -54,3 +54,14 @@ Revisé `build/salida/Optimizer-Rebuild-0.4.0.zip` de `t-017-motor`: 2296218 byt
 - El motor dice 0.4.0.
 - No hay datos personales. Las búsquedas de usuario, correo y SID solo encuentran «notebook» y «maximo» como palabras
   comunes del catálogo.
+
+## Cierre
+- **El candidato de B es el mismo zip que revisé.** Está en el scratchpad de B y dice 2296218 bytes, SHA-256 `b8cd7d03…`.
+  Calculé de nuevo la huella sobre ese archivo y da igual. B lo armó dos veces desde clones limpios, con la misma huella.
+  [C]
+- **La punta de `tarea/T-018-publicacion-0.4` (`4f2ce2e`)** solo cambia la hoja de ruta del README: la 0.5 pasa a ser
+  Activar y desactivar, y la 0.6 el superadministrador (P-56). El zip no cambia. Ojo: el borrador del ADR 0024 de A
+  (`f1a8fda`) todavía dice que Activar y desactivar va en la 0.6.0. [L]
+
+Veredicto: el paquete 0.4.0 está apto, sujeto a la prueba en la VM. Queda abierto M-01: escribir la medición de velocidad
+que cita el README.
