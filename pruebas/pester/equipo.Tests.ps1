@@ -154,6 +154,8 @@ Describe 'Servicios y tareas' {
         $r = Invoke-Consola (@(Get-Recorrido $app $cs) + $aplicarPeligro + 'Esc') $s
         @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ',' | Should BeExactly 'aplicado ninguna,aplicado ninguna'
         $e = $s.Equipo.App('Microsoft.BingNews', $SidProceso); "$($e.Instalado) $($e.Aprovisionado)" | Should BeExactly 'False False'
+        # Con aplicaciones, el respaldo dice el contrato con que se escribió (ADR 0022)
+        @(Get-RespaldoEnDisco $s)[0].version_esquema | Should BeExactly '1.4.0'
     }
     It 'si sacarla de la imagen queda omitida en el mismo plan, quitarla de la cuenta sigue siendo reversible (ADR 0022, B-01 de T-018-parte-3)' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso

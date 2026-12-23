@@ -66,7 +66,9 @@ function New-Respaldo($Sistema, $Entradas) {
     $id = [string](& $Sistema.NuevoId); $en = $Sistema.Entorno
     # Servicios y tareas son del contrato 1.2.0; uno que solo tiene registro lo sigue leyendo un motor 1.0.0
     $version = '1.0.0'; if (@($Entradas | Where-Object { $_.tipo -cne 'registro' }).Count) { $version = '1.2.0' }
-    if (@($Entradas | Where-Object { 'appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $_.tipo }).Count) { $version = '1.3.0' }
+    # Aplicaciones, características, capacidades y comandos: con el contrato que las escribe, 1.4.0 (ADR 0022). Un motor 1.3
+    # lo lee igual: solo rechaza otra MAYOR
+    if (@($Entradas | Where-Object { 'appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $_.tipo }).Count) { $version = '1.4.0' }
     $d = @{ formato = 'respaldo'; version_esquema = $version; id = $id; creado_utc = (Get-Momento $Sistema); estado = 'en_curso'
         motor = $Sistema.Motor; proceso = @{ sid = $Sistema.ProcesoSid }; catalogo = $Sistema.Catalogo; entradas = @($Entradas)
         entorno = @{ edition_id = $en.edition_id; build = $en.build; ubr = $en.ubr; arquitectura = $en.arquitectura; instalacion = $en.instalacion; administracion = $en.administracion } }
