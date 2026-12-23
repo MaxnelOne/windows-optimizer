@@ -68,7 +68,8 @@ Corrección de lo que aparezca en uso, revisión y paquete.
 ### Etapa 4b · Versión 0.5: modo superadministrador (P-52)
 Solo ese modo, sobre la 0.4 ya publicada: prueba en la VM, aprobación del contrato por A, revisión a fondo de R y paquete.
 
-### Etapa 4c · Versión 0.6.0: cambios de una sola fuente (P-53)
+### Etapa 4c · Versión 0.6.0: Activar y Desactivar, y cambios que habían quedado afuera (P-53, P-54)
+Primero, el diseño: cada opción reversible lleva los dos sentidos y muestra su estado actual. Después, la revisión.
 Revisión a mano de los descartados por estar en un solo proyecto, con pruebas de que hacen efecto. Entra solo lo comprobado.
 
 ### Etapa 5 · Versión 1.0.0: PowerShell final, para todas las ediciones (P-35)
