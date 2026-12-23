@@ -79,13 +79,15 @@ function Get-SeccionPeligro($App, $Atomos, $Fijos = @()) {
         @{ t = ''; s = 0 }
     }
 }
-# Lo que hay que tener a la vista al confirmar un cambio: si se puede deshacer, el riesgo y la advertencia
-function Get-AvisosCambio($App, $Atomo) {
+# Lo que hay que tener a la vista al confirmar un cambio: si se puede deshacer, el riesgo y la advertencia. Fijo: al leer de
+# nuevo quedó sin vuelta (estrategia ninguna), aunque el átomo sea reversible
+function Get-AvisosCambio($App, $Atomo, [bool]$Fijo = $false) {
     $t = $App.Catalogo.Textos; $k = "atomo.$($Atomo.id)"
     $irr = [array]::IndexOf($script:Alertas, 'irreversible')
     if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad $irr }
     # En este equipo no tiene de dónde volver: vuelve solo desde la Tienda (ADR 0021)
     elseif ($App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { New-Linea $App 'ui.aviso.sin_copia_local' @{ titulo = (Format-Titulo $App $Atomo.id) } 'Red' 4 | Add-Gravedad $irr }
+    elseif ($Fijo) { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad $irr }
     if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 | Add-Gravedad ([array]::IndexOf($script:Alertas, 'reversion_desconocida')) }
     if (Test-Texto $t "$k.riesgo") {
         $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; $n = [array]::IndexOf($script:Alertas, "riesgo_$r"); $p = Get-Peligro $App $Atomo; if ($p -and $p -cne 'irreversible') { $c = 'Red'; $n = [array]::IndexOf($script:Alertas, $p) }
@@ -243,7 +245,7 @@ function Show-Plan($App) {
     # Cada grupo una sola vez, en el orden en que aparece. Esto es solo cómo se ve: se aplica en el orden del plan
     $por = [ordered]@{}; for ($i = 0; $i -lt $atomos.Count; $i++) { $g = [string]$temas[$atomos[$i].id]; if (-not $por.Contains($g)) { $por[$g] = @() }; $por[$g] += $i }
     $ver = @($por.Values | ForEach-Object { $_ }); $numero = 0
-    $con = 0; foreach ($a in $atomos) { if ((Get-Gravedad $App $a) -gt 1) { $con++ } }
+    $con = 0; foreach ($a in $atomos) { if ((Get-Gravedad $App $a) -gt 1 -or $fijos -ccontains $a.id) { $con++ } }
     if ($con) { $l += New-Linea $App 'ui.plan.con_riesgo' @{ n = $con } 'Yellow' }
     $grupo = $null
     foreach ($i in $ver) {
@@ -269,7 +271,7 @@ function Show-Plan($App) {
             default { $l += New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Equipo $App $q); despues = (Format-Equipo $App $a) } '' 4 }
         }
         # Los cambios de una misma opción suelen compartir el aviso: va una vez por opción
-        foreach ($x in Get-AvisosCambio $App $a) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
+        foreach ($x in Get-AvisosCambio $App $a ($fijos -ccontains $a.id)) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
     }
     if (-not $cambian.Count) { [void](Show-Pagina $App 'ui.titulo.plan' $l); return }
     $pregunta = New-Pie 'ui.pregunta.aplicar' @{ n = $cambian.Count }; if ($graves.Count) { $pregunta = New-Pie 'ui.pregunta.aplicar_peligro' @{ n = $cambian.Count }; $pregunta.palabra = $true }

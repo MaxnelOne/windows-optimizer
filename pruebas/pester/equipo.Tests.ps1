@@ -146,11 +146,17 @@ Describe 'Servicios y tareas' {
     It 'quitar Noticias de la cuenta y para las cuentas nuevas en el mismo plan: las dos arriba como que no se deshacen, y quedan sin reversión (ADR 0022, medido en la VM)' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $app = New-App $catalogo $s (Open-Sesion $s) @{}
         $ids = 'apx-b3ba00f9595ae829', 'apx-1101c01e46e0aae3'; $cs = @($catalogo.Caracteristicas | Where-Object { $_.atomos -ccontains $ids[0] -or $_.atomos -ccontains $ids[1] } | ForEach-Object { $_.id })
-        $r = Invoke-Consola (@(Get-Recorrido $app $cs) + 'ui.tecla.aplicar' + 'Esc' + 'Esc') $s
-        # La sección de arriba, hasta el renglón vacío: las dos adentro
-        $i = $r.texto.LastIndexOf($catalogo.Textos['ui.peligro.irreversible']); $i -ge 0 | Should Be $true
-        $sec = ($r.texto.Substring($i) -split '\r?\n\s*\r?\n')[0]
-        foreach ($q in @($ids | ForEach-Object { Format-Titulo $app $_ })) { $sec | Should Match ([regex]::Escape($q)) }
+        # La confirmación entera, en una pantalla alta que guarda cada cuadro
+        $cuadros = New-Object Collections.ArrayList
+        $p = @{ EsConsola = { $true }; Pausa = {}; Vaciar = {}; HayTecla = { $false }; Abrir = {}; Cerrar = {}; Escribir = {}; Tamano = { @{ Ancho = 110; Alto = 300 } }
+            Dibujar = { param($l) [void]$cuadros.Add(@($l | ForEach-Object { ([string]$_.t).Trim() })) }.GetNewClosure(); LeerTecla = { @{ nombre = 'Esc'; letra = '' } }; Cancelo = { $false } }
+        $v = New-App $catalogo $s (Open-Sesion $s) $p; $v.Eleccion = $cs; Show-Plan $v; $c = @($cuadros[0]); $t = $catalogo.Textos
+        # Arriba, aparte: las dos
+        $i = [array]::IndexOf($c, $t['ui.peligro.irreversible']); $i -ge 0 | Should Be $true
+        @($c[($i + 1)..($i + 2)] | ForEach-Object { $_ -replace '^·\s*', '' }) -join '|' | Should BeExactly (@($ids | ForEach-Object { Format-Titulo $v $_ }) -join '|')
+        # En la lista de cambios, las dos con su aviso y contadas en el resumen (B-01 de T-018-parte-4)
+        @($c | Where-Object { $_ -ceq $t['ui.opcion.irreversible'] }).Count | Should Be 2
+        $c -ccontains ($t['ui.plan.con_riesgo'].formas.other -replace '\{n\}', '2') | Should Be $true
         $r = Invoke-Consola (@(Get-Recorrido $app $cs) + $aplicarPeligro + 'Esc') $s
         @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ',' | Should BeExactly 'aplicado ninguna,aplicado ninguna'
         $e = $s.Equipo.App('Microsoft.BingNews', $SidProceso); "$($e.Instalado) $($e.Aprovisionado)" | Should BeExactly 'False False'
