@@ -27,8 +27,6 @@ edites.
 
 ## Repos fuente
 - Los clones van en `C:\optsrc\<proyecto>` (ruta corta, fuera de OneDrive). Nunca se commitean.
-- No se modifica nada en `D:\Users\noteb\windows-optimizer` (intento anterior, solo lectura y no
-  confiable como dato).
 
 ## Contrato de datos
 - El contrato son los esquemas de `catalogo/esquema/` + `REGLAS.md` + los ADR 0001–0022 (sin el 0020). Los dos
