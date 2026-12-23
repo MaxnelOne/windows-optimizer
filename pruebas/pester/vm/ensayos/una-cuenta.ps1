@@ -41,7 +41,7 @@ if ($Hijo) {
         $p = @{ EsConsola = { $true }; Pausa = {}; Vaciar = {}; HayTecla = { $false }; Abrir = {}; Cerrar = {}; Escribir = {}; Tamano = { @{ Ancho = 110; Alto = 300 } }
             Dibujar = { param($l) [void]$cuadros.Add(@($l | ForEach-Object { ([string]$_.t).Trim() })) }.GetNewClosure(); LeerTecla = { @{ nombre = 'Esc'; letra = '' } }; Cancelo = { $false } }
         $s = New-Sistema $cat $sid; $app = New-App $cat $s (Open-Sesion $s) $p
-        $r.detecciones = @($ids | ForEach-Object { "$_ $($app.Detecciones[$_]) $($app.Motivos[$_])".Trim() })
+        if ($app.Detecciones) { $r.detecciones = @($ids | ForEach-Object { "$_ $($app.Detecciones[$_]) $($app.Motivos[$_])".Trim() }) }
         $app.Eleccion = $ops; Show-Plan $app; $c = @($cuadros[0] | Where-Object { $_ }); $r.confirmacion = $c
         $t = $cat.Textos; $i = [array]::IndexOf($c, $t['ui.peligro.irreversible'])
         $r.seccion = @(if ($i -ge 0) { for ($j = $i + 1; $j -lt $c.Count -and $c[$j] -match '^·'; $j++) { $c[$j] } })
