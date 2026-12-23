@@ -140,8 +140,9 @@ La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
 
 | Versión | Qué suma |
 |---|---|
-| 0.5 | Activar y desactivar cada opción, con su estado a la vista, y más opciones |
-| 0.6 | Modo superadministrador |
+| 0.5 | Activar y desactivar cada opción, con su estado a la vista |
+| 0.6 y 0.7 | Más opciones, probadas una por una |
+| 0.8 | Modo superadministrador |
 | 1.0.0 | Todas las ediciones de Windows 11, Windows 10 22H2 y Windows Server |
 | Después | Interfaz gráfica en C# y otros idiomas |
 
