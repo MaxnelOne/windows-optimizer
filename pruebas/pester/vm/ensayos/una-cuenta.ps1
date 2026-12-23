@@ -40,14 +40,14 @@ if ($Hijo) {
         $cuadros = New-Object Collections.ArrayList
         $p = @{ EsConsola = { $true }; Pausa = {}; Vaciar = {}; HayTecla = { $false }; Abrir = {}; Cerrar = {}; Escribir = {}; Tamano = { @{ Ancho = 110; Alto = 300 } }
             Dibujar = { param($l) [void]$cuadros.Add(@($l | ForEach-Object { ([string]$_.t).Trim() })) }.GetNewClosure(); LeerTecla = { @{ nombre = 'Esc'; letra = '' } }; Cancelo = { $false } }
-        $s = New-Sistema $cat $sid; $app = New-App $cat $s (Open-Sesion $s) $p
-        if ($app.Detecciones) { $r.detecciones = @($ids | ForEach-Object { "$_ $($app.Detecciones[$_]) $($app.Motivos[$_])".Trim() }) }
-        $app.Eleccion = $ops; Show-Plan $app; $c = @($cuadros[0] | Where-Object { $_ }); $r.confirmacion = $c
+        $s = New-Sistema $cat $sid; $vista = New-App $cat $s (Open-Sesion $s) $p
+        if ($vista.Detecciones) { $r.detecciones = @($ids | ForEach-Object { "$_ $($vista.Detecciones[$_]) $($vista.Motivos[$_])".Trim() }) }
+        $vista.Eleccion = $ops; Show-Plan $vista; $c = @($cuadros[0] | Where-Object { $_ }); $r.confirmacion = $c
         $t = $cat.Textos; $i = [array]::IndexOf($c, $t['ui.peligro.irreversible'])
         $r.seccion = @(if ($i -ge 0) { for ($j = $i + 1; $j -lt $c.Count -and $c[$j] -match '^·'; $j++) { $c[$j] } })
         $r.no_se_deshace = @($c | Where-Object { $_ -ceq $t['ui.opcion.irreversible'] }).Count
         # Aplicar como la consola: lo confirmado como que no se deshace va en confirmados (el motor 0.3 no lo mira)
-        $plan = Get-PlanDe $app $ops; $r.orden = @($plan.orden)
+        $plan = Get-PlanDe $vista $ops; $r.orden = @($plan.orden)
         $aplicar = {
             $s = New-Sistema $cat $sid; $x = Invoke-Aplicar $s (Open-Sesion $s) @($plan.orden | ForEach-Object { $cat.PorId[$_] }) {} { $false } @{ mostrar_irreversibles = $true; confirmados = @($plan.orden) }
             [ordered]@{ version_respaldo = $x.respaldo.Doc.version_esquema; entradas = @($x.respaldo.Doc.entradas | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.estrategia) $($_.error.codigo)".Trim() }); queda = (Get-Linea (Get-EstadoApp $App)) }
