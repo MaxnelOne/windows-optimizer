@@ -1,81 +1,130 @@
 <#
 .SYNOPSIS
-Lee, sin cambiar nada, como viene en este Windows cada atomo de registro, servicio y tarea del catalogo.
+Lee, sin cambiar nada, como viene en este Windows cada atomo del catalogo, para una cuenta.
 
 .DESCRIPTION
-Para cada atomo dice si existe, su tipo y dato (registro), su inicio (servicio) o si esta habilitada (tarea), y si
-ya coincide con lo que el atomo pondria. Lo de la cuenta (HKCU) se lee de HKU\<SID> de la cuenta, nunca de la HKCU
-del proceso (ADR 0005). Escribe JSON UTF-8 sin BOM, LF, ordenado por id, sin horas ni SID: el mismo Windows da
-los mismos bytes. Sirve igual en Windows 10, 11 y Server; con -Simulado lee un JSON en lugar del sistema (pruebas
-sin VM). Corre en PowerShell 5.1 y 7. Solo ASCII.
-
-En el laboratorio: correr.ps1 -Script pruebas\laboratorio\hyperv\mediciones\estado-inicial.ps1
- -Incluir catalogo,pruebas\laboratorio\hyperv\mediciones -Argumentos "-Catalogo C:\OptLab\entrada\repo\catalogo"
+Formato acordado con A (estado-inicial.json, "optlab-estado-inicial 1"):
+- registro: id, vista, existe_clave, existe_valor, tipo (REG_*), dato (misma forma que "valor" en los atomos),
+  igual_al_atomo; si el dato no se puede escribir asi, dato null y crudo {tipo: n, datos: hex}. Lo de la cuenta se lee
+  de HKU\<SID>; si su perfil no esta cargado, existe_clave, existe_valor e igual_al_atomo quedan null.
+- servicio: id, existe, inicio; si es por usuario: id, plantilla {existe, inicio}, instancias (cuantas hay).
+- tarea_programada: id, existe, habilitada.
+- appx: id, instalado_en_la_cuenta, aprovisionado, listado_con_allusers.
+- caracteristica_opcional y capacidad: id, estado (tal cual DISM). comando: id, sin leer nada.
+Claves ordenadas por punto de codigo, sangria 2, UTF-8 sin BOM, LF y salto final, solo enteros, sin horas ni SID:
+igual que canonico.archivo. Con -Simulado lee un JSON en lugar del sistema (pruebas sin VM). PowerShell 5.1 y 7
+(appx, caracteristicas y capacidades reales piden 5.1, como el laboratorio). Solo ASCII.
 
 Codigos de salida: 0 bien - 1 error
 #>
 param(
     [Parameter(Mandatory)][string]$Catalogo,
-    # Archivo de salida; por defecto <OPTLAB_SALIDA>\estado-inicial.json
-    [string]$Salida = '',
-    # SID de la cuenta cuyo HKCU se lee; por defecto la cuenta que corre el guion
-    [string]$Sid = '',
-    # JSON con un sistema simulado (ver pruebas\estado-inicial\): no toca el sistema real
+    [Parameter(Mandatory)][ValidateSet('local_admin', 'local_estandar')][string]$Cuenta,
+    # Nombre del punto de control del que salio la VM
+    [Parameter(Mandatory)][string]$Punto,
+    # SID de la cuenta: su HKCU (HKU\<SID>) y sus apps
+    [Parameter(Mandatory)][string]$Sid,
+    [Parameter(Mandatory)][string]$Salida,
+    # JSON con un sistema simulado (ver pruebas-estado\): no toca el sistema real
     [string]$Simulado = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 
-# ---------- acceso al sistema: real o simulado ----------
+function Get-Prop($o, [string]$n) { if ($null -ne $o -and $o.PSObject.Properties[$n]) { $o.PSObject.Properties[$n].Value } else { $null } }
+function Get-Nombres($o) { if ($null -eq $o) { @() } else { @($o.PSObject.Properties | ForEach-Object { $_.Name }) } }
+
 $script:sim = $null
 if ($Simulado) { $script:sim = [IO.File]::ReadAllText($Simulado, [Text.Encoding]::UTF8) | ConvertFrom-Json }
 else {
-    Import-Module "$PSScriptRoot\..\..\vm\control.psm1" -Force
-    Assert-Laboratorio
-}
-if (-not $Sid) { $Sid = if ($script:sim) { 'S-1-5-21-0-0-0-1001' } else { [Security.Principal.WindowsIdentity]::GetCurrent().User.Value } }
-
-function Get-Prop($o, [string]$n) { if ($null -ne $o -and $o.PSObject.Properties[$n]) { $o.PSObject.Properties[$n].Value } else { $null } }
-
-$nombresTipo = @{ 'String' = 'REG_SZ'; 'ExpandString' = 'REG_EXPAND_SZ'; 'DWord' = 'REG_DWORD'; 'QWord' = 'REG_QWORD'; 'MultiString' = 'REG_MULTI_SZ'; 'Binary' = 'REG_BINARY'; 'None' = 'REG_NONE' }
-
-# Devuelve @{ existe_clave; existe_valor; tipo; dato }. Colmena HKLM o HKCU (la de la cuenta $Sid).
-function Read-Registro([string]$Colmena, [string]$Ruta, [string]$Nombre) {
-    $r = [ordered]@{ existe_clave = $false; existe_valor = $false; tipo_dato = $null; dato = $null }
-    if ($script:sim) {
-        $clave = Get-Prop $script:sim.registro "$Colmena\$Ruta"
-        if ($null -eq $clave) { return $r }
-        $r.existe_clave = $true
-        $v = Get-Prop $clave $Nombre
-        if ($null -ne $v) { $r.existe_valor = $true; $r.tipo_dato = $v.tipo; $r.dato = $v.dato }
-        return $r
-    }
-    $base = if ($Colmena -eq 'HKLM') { [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry64') } else { [Microsoft.Win32.RegistryKey]::OpenBaseKey('Users', 'Registry64') }
-    $sub = if ($Colmena -eq 'HKLM') { $Ruta } else { "$Sid\$Ruta" }
-    $k = $base.OpenSubKey($sub, $false)
-    if ($null -eq $k) { return $r }
-    try {
-        $r.existe_clave = $true
-        if (@($k.GetValueNames()) -contains $Nombre) {
-            $r.existe_valor = $true
-            $tipo = "$($k.GetValueKind($Nombre))"
-            $r.tipo_dato = $nombresTipo[$tipo]
-            $d = $k.GetValue($Nombre, $null, 'DoNotExpandEnvironmentNames')
-            $r.dato = switch ($tipo) {
-                'DWord' { if ([int64]$d -lt 0) { [int64]$d + 4294967296 } else { [int64]$d } }
-                'QWord' { [int64]$d }
-                'MultiString' { , @($d) }
-                'Binary' { -join (@($d) | ForEach-Object { $_.ToString('x2') }) }
-                'None' { -join (@($d) | ForEach-Object { $_.ToString('x2') }) }
-                default { [string]$d }
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class OptLabRegCrudo {
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern int RegOpenKeyEx(UIntPtr hKey, string sub, int opt, int sam, out UIntPtr res);
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern int RegQueryValueEx(UIntPtr hKey, string name, IntPtr reserved, out int type, byte[] data, ref int size);
+    [DllImport("advapi32.dll")] static extern int RegCloseKey(UIntPtr h);
+    // 0 no existe la clave, 1 existe la clave y no el valor, 2 existe el valor. Lee el tipo y los bytes tal cual.
+    public static int Leer(bool maquina, string sub, string nombre, out int tipo, out byte[] datos) {
+        tipo = -1; datos = null;
+        UIntPtr raiz = new UIntPtr(maquina ? 0x80000002u : 0x80000003u), k;
+        int e = RegOpenKeyEx(raiz, sub, 0, 0x20019 | 0x0100, out k);
+        if (e == 2 || e == 3) return 0;
+        if (e != 0) throw new System.ComponentModel.Win32Exception(e);
+        try {
+            int t, n = 0;
+            e = RegQueryValueEx(k, nombre, IntPtr.Zero, out t, null, ref n);
+            if (e == 2) return 1;
+            for (int i = 0; i < 5; i++) {
+                if (e != 0 && e != 234) throw new System.ComponentModel.Win32Exception(e);
+                byte[] b = new byte[n];
+                e = RegQueryValueEx(k, nombre, IntPtr.Zero, out t, b, ref n);
+                if (e == 0) { Array.Resize(ref b, n); tipo = t; datos = b; return 2; }
             }
+            throw new System.ComponentModel.Win32Exception(e);
+        } finally { RegCloseKey(k); }
+    }
+}
+'@
+}
+
+# ---------- registro ----------
+$nombresTipo = @{ 0 = 'REG_NONE'; 1 = 'REG_SZ'; 2 = 'REG_EXPAND_SZ'; 3 = 'REG_BINARY'; 4 = 'REG_DWORD'; 5 = 'REG_DWORD_BIG_ENDIAN'; 6 = 'REG_LINK'
+    7 = 'REG_MULTI_SZ'; 8 = 'REG_RESOURCE_LIST'; 9 = 'REG_FULL_RESOURCE_DESCRIPTOR'; 10 = 'REG_RESOURCE_REQUIREMENTS_LIST'; 11 = 'REG_QWORD' }
+function ConvertTo-Hex([byte[]]$b) { if ($null -eq $b -or $b.Length -eq 0) { return '' }; -join ($b | ForEach-Object { $_.ToString('x2') }) }
+# Con la coma: un arreglo vacio no se pierde al salir de la funcion
+function ConvertFrom-Hex([string]$h) { if ($h.Length % 2) { throw "hex impar: $h" }; return , [byte[]]@(for ($i = 0; $i -lt $h.Length; $i += 2) { [Convert]::ToByte($h.Substring($i, 2), 16) }) }
+
+# Pasa el tipo y los bytes a la forma de "valor" de los atomos; $null si no se puede.
+function Convert-Dato([int]$Tipo, [byte[]]$B) {
+    if ($null -eq $B) { $B = [byte[]]@() }
+    switch ($Tipo) {
+        4 { if ($B.Length -eq 4) { return [int64][BitConverter]::ToUInt32($B, 0) } }
+        11 { if ($B.Length -eq 8) { return [BitConverter]::ToUInt64($B, 0).ToString([Globalization.CultureInfo]::InvariantCulture) } }
+        { $_ -eq 0 -or $_ -eq 3 } { return (ConvertTo-Hex $B) }
+        { $_ -eq 1 -or $_ -eq 2 } {
+            if ($B.Length % 2) { return $null }
+            $t = [Text.Encoding]::Unicode.GetString($B).TrimEnd([char]0)
+            if ($t.IndexOf([char]0) -ge 0) { return $null }
+            return $t
+        }
+        7 {
+            if ($B.Length % 2) { return $null }
+            $t = [Text.Encoding]::Unicode.GetString($B)
+            $l = New-Object System.Collections.ArrayList
+            foreach ($x in $t.Split([char]0)) { [void]$l.Add($x) }
+            while ($l.Count -and $l[$l.Count - 1] -eq '') { $l.RemoveAt($l.Count - 1) }
+            return , @($l.ToArray())
         }
     }
-    finally { $k.Close() }
-    return $r
+    return $null
 }
 
-# Devuelve $null si no existe, o @{ start; delayed } del servicio. Con -Instancias, los nombres <nombre>_<hex>.
+$script:perfil = $null
+function Test-Perfil {
+    if ($null -eq $script:perfil) {
+        $script:perfil = if ($script:sim) { -not ($false -eq (Get-Prop $script:sim 'perfil_cargado')) }
+        else { $null -ne [Microsoft.Win32.RegistryKey]::OpenBaseKey('Users', 'Registry64').OpenSubKey($Sid, $false) }
+    }
+    $script:perfil
+}
+
+function Read-Registro($o) {
+    if ($o.colmena -eq 'HKCU' -and -not (Test-Perfil)) { return @{ estado = -1 } }
+    if ($script:sim) {
+        $clave = Get-Prop $script:sim.registro "$($o.colmena)\$($o.ruta)"
+        if ($null -eq $clave) { return @{ estado = 0 } }
+        $v = Get-Prop $clave $o.nombre
+        if ($null -eq $v) { return @{ estado = 1 } }
+        return @{ estado = 2; tipo = [int]$v.tipo; datos = (ConvertFrom-Hex $v.datos) }
+    }
+    $t = 0; $d = $null
+    $sub = if ($o.colmena -eq 'HKLM') { $o.ruta } else { "$Sid\$($o.ruta)" }
+    $e = [OptLabRegCrudo]::Leer(($o.colmena -eq 'HKLM'), $sub, $o.nombre, [ref]$t, [ref]$d)
+    @{ estado = $e; tipo = $t; datos = $d }
+}
+
+# ---------- servicios y tareas ----------
 function Read-Servicio([string]$Nombre) {
     if ($script:sim) {
         $s = Get-Prop $script:sim.servicios $Nombre
@@ -87,136 +136,151 @@ function Read-Servicio([string]$Nombre) {
     try { return @{ start = $k.GetValue('Start', $null); delayed = $k.GetValue('DelayedAutostart', $null) } }
     finally { $k.Close() }
 }
-function Get-InstanciasServicio([string]$Nombre) {
-    $patron = '^' + [regex]::Escape($Nombre) + '_[0-9a-fA-F]+$'
-    $todos = if ($script:sim) { @($script:sim.servicios.PSObject.Properties | ForEach-Object { $_.Name }) }
-    else { [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry64').OpenSubKey('SYSTEM\CurrentControlSet\Services', $false).GetSubKeyNames() }
-    @($todos | Where-Object { $_ -match $patron } | Sort-Object)
+function Get-Inicio($s) {
+    if ($null -eq $s -or $null -eq $s.start) { return $null }
+    switch ([int]$s.start) {
+        0 { 'arranque' } 1 { 'sistema' } 3 { 'manual' } 4 { 'deshabilitado' }
+        2 { if ($s.delayed -eq 1) { 'automatico_retrasado' } else { 'automatico' } }
+        default { throw "inicio de servicio no previsto: $($s.start)" }
+    }
 }
-
-# Devuelve $null si no existe, o $true / $false (habilitada).
+$script:servicios = $null
+function Get-Instancias([string]$Nombre) {
+    if ($null -eq $script:servicios) {
+        $script:servicios = if ($script:sim) { Get-Nombres $script:sim.servicios }
+        else { [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry64').OpenSubKey('SYSTEM\CurrentControlSet\Services', $false).GetSubKeyNames() }
+    }
+    $p = '^' + [regex]::Escape($Nombre) + '_[0-9a-fA-F]+$'
+    @($script:servicios | Where-Object { $_ -match $p })
+}
 $script:planificador = $null
 function Read-Tarea([string]$Carpeta, [string]$Nombre) {
-    if ($script:sim) {
-        $t = Get-Prop $script:sim.tareas "$Carpeta$Nombre"
-        if ($null -eq $t) { return $null }
-        return [bool]$t.habilitada
-    }
+    if ($script:sim) { $t = Get-Prop $script:sim.tareas "$Carpeta$Nombre"; if ($null -eq $t) { return $null }; return [bool]$t.habilitada }
     if (-not $script:planificador) { $script:planificador = New-Object -ComObject Schedule.Service; $script:planificador.Connect() }
     $ruta = $Carpeta.TrimEnd('\'); if (-not $ruta) { $ruta = '\' }
     try { $f = $script:planificador.GetFolder($ruta) } catch { return $null }
     try { return [bool]$f.GetTask($Nombre).Enabled } catch { return $null }
 }
 
-function Get-Windows {
-    if ($script:sim) { return $script:sim.windows }
-    $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
-    [ordered]@{ build = [int64]$cv.CurrentBuildNumber; ubr = [int64]$cv.UBR; edition_id = "$($cv.EditionID)"; installation_type = "$($cv.InstallationType)"
-        arquitectura = "$env:PROCESSOR_ARCHITECTURE".ToLowerInvariant(); idioma = [Globalization.CultureInfo]::InstalledUICulture.Name }
-}
-
-# ---------- lectura de los atomos ----------
-function Get-Inicio($s) {
-    if ($null -eq $s -or $null -eq $s.start) { return $null }
-    switch ([int]$s.start) {
-        0 { 'arranque' } 1 { 'sistema' } 3 { 'manual' } 4 { 'deshabilitado' }
-        2 { if ($s.delayed -eq 1) { 'automatico_retrasado' } else { 'automatico' } }
-        default { "otro_$($s.start)" }
+# ---------- paquetes: se leen una sola vez ----------
+$script:paq = $null
+function Get-Paquetes {
+    if ($script:paq) { return $script:paq }
+    $p = @{}
+    if ($script:sim) {
+        $a = Get-Prop $script:sim 'appx'
+        $p.cuenta = @(Get-Prop $a 'cuenta'); $p.aprovisionadas = @(Get-Prop $a 'aprovisionadas'); $p.allusers = @(Get-Prop $a 'allusers')
+        $p.caracteristicas = @{}; foreach ($n in Get-Nombres (Get-Prop $script:sim 'caracteristicas')) { $p.caracteristicas[$n] = $script:sim.caracteristicas.$n }
+        $p.capacidades = @{}; foreach ($n in Get-Nombres (Get-Prop $script:sim 'capacidades')) { $p.capacidades[$n] = $script:sim.capacidades.$n }
     }
+    else {
+        $p.cuenta = @(Get-AppxPackage -User $Sid | ForEach-Object { $_.Name })
+        $p.aprovisionadas = @(Get-AppxProvisionedPackage -Online | ForEach-Object { $_.DisplayName })
+        $p.allusers = @(Get-AppxPackage -AllUsers | ForEach-Object { $_.Name })
+        $p.caracteristicas = @{}; foreach ($f in Get-WindowsOptionalFeature -Online) { $p.caracteristicas[$f.FeatureName] = "$($f.State)" }
+        $p.capacidades = @{}; foreach ($c in Get-WindowsCapability -Online) { $p.capacidades[$c.Name] = "$($c.State)" }
+    }
+    $script:paq = $p; $p
 }
+function Find-Clave($Tabla, [string]$Nombre) { foreach ($k in $Tabla.Keys) { if ($k -ceq $Nombre) { return $Tabla[$k] } }; foreach ($k in $Tabla.Keys) { if ($k -eq $Nombre) { return $Tabla[$k] } }; $null }
 
+# ---------- un atomo ----------
 function Get-EstadoAtomo($a) {
     $o = $a.objetivo
-    $e = [ordered]@{ id = $a.id; tipo = $a.tipo }
+    $e = [ordered]@{ id = $a.id }
     switch ($a.tipo) {
         'registro' {
-            $e.alcance = if ($o.colmena -eq 'HKCU') { 'cuenta' } else { 'equipo' }
             if ($o.vista -ne 'nativa') { throw "vista no prevista en $($a.id): $($o.vista)" }
-            $v = Read-Registro $o.colmena $o.ruta $o.nombre
-            foreach ($k in $v.Keys) { $e[$k] = $v[$k] }
-            $e.igual_al_atomo = ($a.accion -eq 'establecer_valor' -and $v.existe_valor -and $v.tipo_dato -eq $a.tipo_dato -and "$($v.dato)" -ceq "$($a.valor)")
+            $e.vista = $o.vista
+            $r = Read-Registro $o
+            if ($r.estado -eq -1) { $e.existe_clave = $null; $e.existe_valor = $null; $e.tipo = $null; $e.dato = $null; $e.igual_al_atomo = $null }
+            else {
+                $e.existe_clave = $r.estado -ge 1; $e.existe_valor = $r.estado -eq 2
+                $e.tipo = $null; $e.dato = $null
+                if ($r.estado -eq 2) {
+                    $e.tipo = $nombresTipo[[int]$r.tipo]
+                    $e.dato = Convert-Dato $r.tipo $r.datos
+                    if ($null -eq $e.dato) { $e.crudo = [ordered]@{ tipo = [int64]$r.tipo; datos = (ConvertTo-Hex $r.datos) } }
+                }
+                $e.igual_al_atomo = if ($a.accion -ne 'establecer_valor') { $null }
+                else { $r.estado -eq 2 -and $null -ne $e.dato -and $e.tipo -ceq $a.tipo_dato -and (ConvertTo-JsonEstable $e.dato) -ceq (ConvertTo-JsonEstable $a.valor) }
+            }
         }
         'servicio' {
-            $e.alcance = 'equipo'
             $s = Read-Servicio $o.nombre
-            $e.existe = $null -ne $s
-            $e.inicio = Get-Inicio $s
-            if ($o.por_usuario) {
-                $inst = @(Get-InstanciasServicio $o.nombre)
-                $e.instancias = $inst.Count
-                $e.inicio_instancias = @($inst | ForEach-Object { Get-Inicio (Read-Servicio $_) } | Sort-Object -Unique)
-            }
-            $e.igual_al_atomo = ($e.inicio -eq $a.valor)
+            if ($o.por_usuario) { $e.plantilla = [ordered]@{ existe = ($null -ne $s); inicio = (Get-Inicio $s) }; $e.instancias = [int64]@(Get-Instancias $o.nombre).Count }
+            else { $e.existe = $null -ne $s; $e.inicio = Get-Inicio $s }
         }
-        'tarea_programada' {
-            $e.alcance = 'equipo'
-            $h = Read-Tarea $o.carpeta $o.nombre
-            $e.existe = $null -ne $h
-            $e.habilitada = $h
-            $e.igual_al_atomo = ($a.accion -eq 'deshabilitar' -and $h -eq $false)
+        'tarea_programada' { $h = Read-Tarea $o.carpeta $o.nombre; $e.existe = $null -ne $h; $e.habilitada = $h }
+        'appx' {
+            $p = Get-Paquetes
+            $e.instalado_en_la_cuenta = $p.cuenta -ccontains $o.nombre
+            $e.aprovisionado = $p.aprovisionadas -ccontains $o.nombre
+            $e.listado_con_allusers = $p.allusers -ccontains $o.nombre
         }
+        'caracteristica_opcional' { $e.estado = Find-Clave (Get-Paquetes).caracteristicas $o.nombre }
+        'capacidad' { $e.estado = Find-Clave (Get-Paquetes).capacidades $o.nombre }
+        'comando' { }
+        default { throw "tipo de atomo no previsto: $($a.tipo)" }
     }
     $e
 }
 
-# ---------- JSON propio: mismo texto en PowerShell 5.1 y 7 ----------
+# ---------- JSON como canonico.archivo: claves por punto de codigo, sangria 2 ----------
+function ConvertTo-TextoJson([string]$s) {
+    $sb = New-Object Text.StringBuilder; [void]$sb.Append('"')
+    foreach ($ch in $s.ToCharArray()) {
+        $c = [int]$ch
+        switch ($c) {
+            34 { [void]$sb.Append('\"') } 92 { [void]$sb.Append('\\') } 10 { [void]$sb.Append('\n') } 13 { [void]$sb.Append('\r') }
+            9 { [void]$sb.Append('\t') } 8 { [void]$sb.Append('\b') } 12 { [void]$sb.Append('\f') }
+            default { if ($c -lt 32) { [void]$sb.Append(('\u{0:x4}' -f $c)) } else { [void]$sb.Append($ch) } }
+        }
+    }
+    [void]$sb.Append('"'); $sb.ToString()
+}
 function ConvertTo-JsonEstable($v, [int]$n = 0) {
     $sp = '  ' * ($n + 1); $sp0 = '  ' * $n
     if ($null -eq $v) { return 'null' }
     if ($v -is [bool]) { return $(if ($v) { 'true' } else { 'false' }) }
-    if ($v -is [int] -or $v -is [long] -or $v -is [uint32]) { return [string][int64]$v }
-    if ($v -is [string] -or $v -is [char]) {
-        $sb = New-Object Text.StringBuilder; [void]$sb.Append('"')
-        foreach ($ch in ([string]$v).ToCharArray()) {
-            $c = [int]$ch
-            if ($ch -eq '"') { [void]$sb.Append('\"') } elseif ($ch -eq '\') { [void]$sb.Append('\\') }
-            elseif ($c -eq 10) { [void]$sb.Append('\n') } elseif ($c -eq 13) { [void]$sb.Append('\r') } elseif ($c -eq 9) { [void]$sb.Append('\t') }
-            elseif ($c -lt 32) { [void]$sb.Append(('\u{0:x4}' -f $c)) } else { [void]$sb.Append($ch) }
-        }
-        [void]$sb.Append('"'); return $sb.ToString()
-    }
+    if ($v -is [int] -or $v -is [long] -or $v -is [uint32] -or $v -is [int16] -or $v -is [byte]) { return ([int64]$v).ToString([Globalization.CultureInfo]::InvariantCulture) }
+    if ($v -is [string] -or $v -is [char]) { return ConvertTo-TextoJson ([string]$v) }
+    if ($v -is [Management.Automation.PSCustomObject]) { $d = @{}; foreach ($q in $v.PSObject.Properties) { $d[$q.Name] = $q.Value }; $v = $d }
     if ($v -is [Collections.IDictionary]) {
         if ($v.Count -eq 0) { return '{}' }
-        $p = foreach ($k in $v.Keys) { $sp + (ConvertTo-JsonEstable ([string]$k)) + ': ' + (ConvertTo-JsonEstable $v[$k] ($n + 1)) }
+        $ks = [string[]]@($v.Keys); [Array]::Sort($ks, [StringComparer]::Ordinal)
+        $p = foreach ($k in $ks) { $sp + (ConvertTo-TextoJson $k) + ': ' + (ConvertTo-JsonEstable $v[$k] ($n + 1)) }
         return "{`n" + ($p -join ",`n") + "`n$sp0}"
-    }
-    if ($v -is [Management.Automation.PSCustomObject]) {
-        $d = [ordered]@{}; foreach ($q in $v.PSObject.Properties) { $d[$q.Name] = $q.Value }; return ConvertTo-JsonEstable $d $n
     }
     if ($v -is [Collections.IEnumerable]) {
         $l = @($v); if ($l.Count -eq 0) { return '[]' }
         $p = foreach ($x in $l) { $sp + (ConvertTo-JsonEstable $x ($n + 1)) }
         return "[`n" + ($p -join ",`n") + "`n$sp0]"
     }
-    if ($v -is [double] -or $v -is [decimal]) { throw "no se admiten decimales en el JSON: $v" }
-    throw "tipo no previsto en el JSON: $($v.GetType().FullName)"
+    throw "tipo no previsto en el JSON (solo enteros): $($v.GetType().FullName)"
 }
 
 # ---------- principal ----------
 $manifiesto = [IO.File]::ReadAllText([IO.Path]::Combine($Catalogo, 'manifiesto.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
-$atomos = foreach ($t in 'registro', 'servicio', 'tarea_programada') {
-    $f = [IO.Path]::Combine($Catalogo, 'atomos', "$t.json")
-    if (Test-Path $f) { ([IO.File]::ReadAllText($f, [Text.Encoding]::UTF8) | ConvertFrom-Json).atomos }
-}
-# Orden ordinal por id: no depende del idioma del sistema
 $porId = @{}
-foreach ($a in $atomos) { if ($porId.ContainsKey($a.id)) { throw "id repetido: $($a.id)" }; $porId[$a.id] = $a }
-$claves = [string[]]@($porId.Keys)
-[Array]::Sort($claves, [StringComparer]::Ordinal)
-$atomos = @($claves | ForEach-Object { $porId[$_] })
-$yo = if ($script:sim) { Get-Prop $script:sim 'cuenta' } else {
-    if (([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { 'local_admin' } else { 'local_estandar' }
+foreach ($f in Get-ChildItem ([IO.Path]::Combine($Catalogo, 'atomos')) -Filter *.json) {
+    foreach ($a in ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8) | ConvertFrom-Json).atomos) {
+        if ($porId.ContainsKey($a.id)) { throw "id repetido: $($a.id)" }; $porId[$a.id] = $a
+    }
+}
+$ids = [string[]]@($porId.Keys); [Array]::Sort($ids, [StringComparer]::Ordinal)
+$windows = if ($script:sim) { $script:sim.windows } else {
+    $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+    [ordered]@{ build = [int64]$cv.CurrentBuildNumber; ubr = [int64]$cv.UBR; edition_id = "$($cv.EditionID)"
+        arquitectura = "$env:PROCESSOR_ARCHITECTURE".ToLowerInvariant(); idioma = [Globalization.CultureInfo]::InstalledUICulture.Name }
 }
 $doc = [ordered]@{
     formato = 'optlab-estado-inicial 1'
     catalogo = [ordered]@{ version = $manifiesto.version_catalogo; sha256_manifiesto = $manifiesto.sha256 }
-    windows = Get-Windows
-    cuenta = $yo
-    atomos = @($atomos | ForEach-Object { Get-EstadoAtomo $_ })
+    windows = $windows; cuenta = $Cuenta; punto = $Punto
+    atomos = @($ids | ForEach-Object { Get-EstadoAtomo $porId[$_] })
 }
-$texto = (ConvertTo-JsonEstable $doc) + "`n"
-if (-not $Salida) { $Salida = [IO.Path]::Combine($env:OPTLAB_SALIDA, 'estado-inicial.json') }
-[IO.File]::WriteAllText($Salida, $texto, (New-Object Text.UTF8Encoding($false)))
-$c = @($doc.atomos)
-"atomos $($c.Count): registro $(@($c | Where-Object tipo -eq 'registro').Count), servicio $(@($c | Where-Object tipo -eq 'servicio').Count), tarea $(@($c | Where-Object tipo -eq 'tarea_programada').Count); ya iguales al atomo $(@($c | Where-Object igual_al_atomo).Count)"
+[IO.File]::WriteAllText($Salida, (ConvertTo-JsonEstable $doc) + "`n", (New-Object Text.UTF8Encoding($false)))
+$t = @{}; foreach ($i in $ids) { $t[$porId[$i].tipo] = 1 + [int]$t[$porId[$i].tipo] }
+"$Cuenta, atomos $($ids.Count): " + ((@($t.Keys) | Sort-Object | ForEach-Object { "$_ $($t[$_])" }) -join ', ') + "; perfil cargado: $(Test-Perfil)"
 exit 0

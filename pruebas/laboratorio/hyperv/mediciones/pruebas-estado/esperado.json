@@ -1,171 +1,240 @@
 {
-  "formato": "optlab-estado-inicial 1",
-  "catalogo": {
-    "version": "0.0.1",
-    "sha256_manifiesto": "0000000000000000000000000000000000000000000000000000000000000000"
-  },
-  "windows": {
-    "build": 19045,
-    "ubr": 6456,
-    "edition_id": "Professional",
-    "installation_type": "Client",
-    "arquitectura": "amd64",
-    "idioma": "es-MX"
-  },
-  "cuenta": "local_admin",
   "atomos": [
     {
-      "id": "reg-00",
-      "tipo": "registro",
-      "alcance": "cuenta",
-      "existe_clave": true,
-      "existe_valor": true,
-      "tipo_dato": "REG_EXPAND_SZ",
+      "aprovisionado": true,
+      "id": "apx-01",
+      "instalado_en_la_cuenta": true,
+      "listado_con_allusers": true
+    },
+    {
+      "aprovisionado": true,
+      "id": "apx-02",
+      "instalado_en_la_cuenta": false,
+      "listado_con_allusers": true
+    },
+    {
+      "aprovisionado": false,
+      "id": "apx-03",
+      "instalado_en_la_cuenta": false,
+      "listado_con_allusers": false
+    },
+    {
+      "estado": "Installed",
+      "id": "cap-01"
+    },
+    {
+      "id": "cmd-01"
+    },
+    {
+      "estado": "Enabled",
+      "id": "opt-01"
+    },
+    {
+      "estado": null,
+      "id": "opt-02"
+    },
+    {
       "dato": "%SystemRoot%",
-      "igual_al_atomo": false
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-00",
+      "igual_al_atomo": false,
+      "tipo": "REG_EXPAND_SZ",
+      "vista": "nativa"
     },
     {
+      "dato": 1,
+      "existe_clave": true,
+      "existe_valor": true,
       "id": "reg-01",
-      "tipo": "registro",
-      "alcance": "equipo",
-      "existe_clave": true,
-      "existe_valor": true,
-      "tipo_dato": "REG_DWORD",
-      "dato": 1,
-      "igual_al_atomo": true
+      "igual_al_atomo": true,
+      "tipo": "REG_DWORD",
+      "vista": "nativa"
     },
     {
+      "dato": 1,
+      "existe_clave": true,
+      "existe_valor": true,
       "id": "reg-02",
-      "tipo": "registro",
-      "alcance": "equipo",
-      "existe_clave": true,
-      "existe_valor": true,
-      "tipo_dato": "REG_DWORD",
-      "dato": 1,
-      "igual_al_atomo": false
+      "igual_al_atomo": false,
+      "tipo": "REG_DWORD",
+      "vista": "nativa"
     },
     {
-      "id": "reg-03",
-      "tipo": "registro",
-      "alcance": "equipo",
+      "dato": null,
       "existe_clave": false,
       "existe_valor": false,
-      "tipo_dato": null,
-      "dato": null,
-      "igual_al_atomo": false
+      "id": "reg-03",
+      "igual_al_atomo": false,
+      "tipo": null,
+      "vista": "nativa"
     },
     {
-      "id": "reg-04",
-      "tipo": "registro",
-      "alcance": "cuenta",
+      "dato": null,
       "existe_clave": true,
       "existe_valor": false,
-      "tipo_dato": null,
-      "dato": null,
-      "igual_al_atomo": false
+      "id": "reg-04",
+      "igual_al_atomo": false,
+      "tipo": null,
+      "vista": "nativa"
     },
     {
-      "id": "reg-05",
-      "tipo": "registro",
-      "alcance": "cuenta",
-      "existe_clave": true,
-      "existe_valor": true,
-      "tipo_dato": "REG_SZ",
       "dato": "con \"comillas\" y ñ",
-      "igual_al_atomo": true
-    },
-    {
-      "id": "reg-06",
-      "tipo": "registro",
-      "alcance": "equipo",
       "existe_clave": true,
       "existe_valor": true,
-      "tipo_dato": "REG_MULTI_SZ",
+      "id": "reg-05",
+      "igual_al_atomo": true,
+      "tipo": "REG_SZ",
+      "vista": "nativa"
+    },
+    {
       "dato": [
         "uno",
+        "",
         "dos"
       ],
-      "igual_al_atomo": false
-    },
-    {
-      "id": "reg-07",
-      "tipo": "registro",
-      "alcance": "equipo",
       "existe_clave": true,
       "existe_valor": true,
-      "tipo_dato": "REG_BINARY",
+      "id": "reg-06",
+      "igual_al_atomo": false,
+      "tipo": "REG_MULTI_SZ",
+      "vista": "nativa"
+    },
+    {
       "dato": "00ff10",
-      "igual_al_atomo": false
-    },
-    {
-      "id": "reg-08",
-      "tipo": "registro",
-      "alcance": "equipo",
       "existe_clave": true,
       "existe_valor": true,
-      "tipo_dato": "REG_DWORD",
+      "id": "reg-07",
+      "igual_al_atomo": false,
+      "tipo": "REG_BINARY",
+      "vista": "nativa"
+    },
+    {
       "dato": 4294967295,
-      "igual_al_atomo": true
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-08",
+      "igual_al_atomo": true,
+      "tipo": "REG_DWORD",
+      "vista": "nativa"
     },
     {
+      "crudo": {
+        "datos": "0100",
+        "tipo": 4
+      },
+      "dato": null,
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-09",
+      "igual_al_atomo": false,
+      "tipo": "REG_DWORD",
+      "vista": "nativa"
+    },
+    {
+      "dato": "18446744073709551615",
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-10",
+      "igual_al_atomo": true,
+      "tipo": "REG_QWORD",
+      "vista": "nativa"
+    },
+    {
+      "dato": "",
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-11",
+      "igual_al_atomo": false,
+      "tipo": "REG_NONE",
+      "vista": "nativa"
+    },
+    {
+      "crudo": {
+        "datos": "6100000062000000",
+        "tipo": 1
+      },
+      "dato": null,
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-12",
+      "igual_al_atomo": false,
+      "tipo": "REG_SZ",
+      "vista": "nativa"
+    },
+    {
+      "crudo": {
+        "datos": "00000001",
+        "tipo": 5
+      },
+      "dato": null,
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-13",
+      "igual_al_atomo": false,
+      "tipo": "REG_DWORD_BIG_ENDIAN",
+      "vista": "nativa"
+    },
+    {
+      "dato": "",
+      "existe_clave": true,
+      "existe_valor": true,
+      "id": "reg-14",
+      "igual_al_atomo": true,
+      "tipo": "REG_SZ",
+      "vista": "nativa"
+    },
+    {
+      "existe": true,
       "id": "svc-01",
-      "tipo": "servicio",
-      "alcance": "equipo",
-      "existe": true,
-      "inicio": "deshabilitado",
-      "igual_al_atomo": true
+      "inicio": "deshabilitado"
     },
     {
+      "existe": true,
       "id": "svc-02",
-      "tipo": "servicio",
-      "alcance": "equipo",
-      "existe": true,
-      "inicio": "automatico_retrasado",
-      "igual_al_atomo": false
+      "inicio": "automatico_retrasado"
     },
     {
-      "id": "svc-03",
-      "tipo": "servicio",
-      "alcance": "equipo",
       "existe": false,
-      "inicio": null,
-      "igual_al_atomo": false
+      "id": "svc-03",
+      "inicio": null
     },
     {
       "id": "svc-04",
-      "tipo": "servicio",
-      "alcance": "equipo",
-      "existe": true,
-      "inicio": "manual",
       "instancias": 1,
-      "inicio_instancias": [
-        "automatico"
-      ],
-      "igual_al_atomo": false
+      "plantilla": {
+        "existe": true,
+        "inicio": "manual"
+      }
     },
     {
-      "id": "tsk-01",
-      "tipo": "tarea_programada",
-      "alcance": "equipo",
       "existe": true,
       "habilitada": true,
-      "igual_al_atomo": false
+      "id": "tsk-01"
     },
     {
-      "id": "tsk-02",
-      "tipo": "tarea_programada",
-      "alcance": "equipo",
       "existe": true,
       "habilitada": false,
-      "igual_al_atomo": true
+      "id": "tsk-02"
     },
     {
-      "id": "tsk-03",
-      "tipo": "tarea_programada",
-      "alcance": "equipo",
       "existe": false,
       "habilitada": null,
-      "igual_al_atomo": false
+      "id": "tsk-03"
     }
-  ]
+  ],
+  "catalogo": {
+    "sha256_manifiesto": "0000000000000000000000000000000000000000000000000000000000000000",
+    "version": "0.0.1"
+  },
+  "cuenta": "local_admin",
+  "formato": "optlab-estado-inicial 1",
+  "punto": "limpio",
+  "windows": {
+    "arquitectura": "amd64",
+    "build": 19045,
+    "edition_id": "Professional",
+    "idioma": "es-MX",
+    "ubr": 6456
+  }
 }

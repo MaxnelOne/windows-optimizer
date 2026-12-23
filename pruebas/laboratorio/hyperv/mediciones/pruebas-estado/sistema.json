@@ -1,80 +1,119 @@
 {
-  "windows": {
-    "build": 19045,
-    "ubr": 6456,
-    "edition_id": "Professional",
-    "installation_type": "Client",
-    "arquitectura": "amd64",
-    "idioma": "es-MX"
+  "appx": {
+    "allusers": [
+      "Prueba.EnLaCuenta",
+      "Prueba.SoloImagen"
+    ],
+    "aprovisionadas": [
+      "Prueba.SoloImagen",
+      "Prueba.EnLaCuenta"
+    ],
+    "cuenta": [
+      "Prueba.EnLaCuenta"
+    ]
   },
-  "cuenta": "local_admin",
+  "capacidades": {
+    "App.Prueba~~~~0.0.1.0": "Installed"
+  },
+  "caracteristicas": {
+    "Otra": "Disabled",
+    "Prueba-Activa": "Enabled"
+  },
   "registro": {
-    "HKLM\\Software\\Policies\\Prueba": {
-      "Igual": {
-        "tipo": "REG_DWORD",
-        "dato": 1
+    "HKCU\\Software\\Prueba": {
+      "Expandible": {
+        "datos": "2500530079007300740065006d0052006f006f00740025000000",
+        "tipo": 2
       },
-      "Distinto": {
-        "tipo": "REG_DWORD",
-        "dato": 1
+      "Texto": {
+        "datos": "63006f006e002000220063006f006d0069006c006c00610073002200200079002000f1000000",
+        "tipo": 1
       }
     },
-    "HKCU\\Software\\Prueba": {
-      "Texto": {
-        "tipo": "REG_SZ",
-        "dato": "con \"comillas\" y ñ"
+    "HKLM\\Software\\Policies\\Prueba": {
+      "Distinto": {
+        "datos": "01000000",
+        "tipo": 4
       },
-      "Expandible": {
-        "tipo": "REG_EXPAND_SZ",
-        "dato": "%SystemRoot%"
+      "Igual": {
+        "datos": "01000000",
+        "tipo": 4
       }
     },
     "HKLM\\Software\\Prueba": {
-      "Lista": {
-        "tipo": "REG_MULTI_SZ",
-        "dato": [
-          "uno",
-          "dos"
-        ]
+      "BigEndian": {
+        "datos": "00000001",
+        "tipo": 5
       },
       "Binario": {
-        "tipo": "REG_BINARY",
-        "dato": "00ff10"
+        "datos": "00ff10",
+        "tipo": 3
+      },
+      "ConNulo": {
+        "datos": "6100000062000000",
+        "tipo": 1
+      },
+      "Corto": {
+        "datos": "0100",
+        "tipo": 4
       },
       "Grande": {
-        "tipo": "REG_DWORD",
-        "dato": 4294967295
+        "datos": "ffffffff",
+        "tipo": 4
+      },
+      "Lista": {
+        "datos": "75006e006f000000000064006f00730000000000",
+        "tipo": 7
+      },
+      "Nada": {
+        "datos": "",
+        "tipo": 0
+      },
+      "Qword": {
+        "datos": "ffffffffffffffff",
+        "tipo": 11
+      },
+      "Vacio": {
+        "datos": "0000",
+        "tipo": 1
       }
     }
   },
   "servicios": {
     "Igual": {
-      "start": 4,
-      "delayed": null
-    },
-    "Retrasado": {
-      "start": 2,
-      "delayed": 1
+      "delayed": null,
+      "start": 4
     },
     "PorUsuario": {
-      "start": 3,
-      "delayed": null
-    },
-    "PorUsuario_1a2b3": {
-      "start": 2,
-      "delayed": null
+      "delayed": null,
+      "start": 3
     },
     "PorUsuarioX": {
-      "start": 2,
-      "delayed": null
+      "delayed": null,
+      "start": 2
+    },
+    "PorUsuario_1a2b3": {
+      "delayed": null,
+      "start": 2
+    },
+    "Retrasado": {
+      "delayed": 1,
+      "start": 2
     }
   },
   "tareas": {
-    "\\Microsoft\\Prueba\\Habilitada": {
-      "habilitada": true
-    },
     "\\Microsoft\\Prueba\\Apagada": {
       "habilitada": false
+    },
+    "\\Microsoft\\Prueba\\Habilitada": {
+      "habilitada": true
     }
+  },
+  "windows": {
+    "arquitectura": "amd64",
+    "build": 19045,
+    "edition_id": "Professional",
+    "idioma": "es-MX",
+    "ubr": 6456
   }
 }
