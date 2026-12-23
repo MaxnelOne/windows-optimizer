@@ -86,7 +86,11 @@ Versión C# (P-19, P-26), otros idiomas y opciones descartadas (X-02).
 
 ### Cómo se ahorra uso (P-28)
 - Trabajan solo A y B. D y R, solo cuando hace falta.
-- Una revisión por versión, no por tarea.
+- Una revisión por versión, no por tarea. Aparte, solo los cambios de diseño, antes de programarlos.
+- Un mensaje por entrega, completo: sin acuses de recibo ni avisos de avance. Si no hay nada que decidir ni entregar, no se manda.
+- Nadie empieza hasta que lo que necesita esté cerrado y con su hash.
+- En paralelo, solo trabajos que no dependen entre sí.
+- Las pruebas largas las espera el programa, no una sesión mirando.
 - Las pruebas completas en la VM se corren una vez, al cerrar cada versión; en el medio, solo las de lo que cambió.
 - Reportes de hasta 15 renglones, sin documentos nuevos salvo los que pide el contrato.
 
