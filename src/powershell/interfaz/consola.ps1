@@ -2,6 +2,8 @@
 # La consola. $App es una tabla con Catalogo, Sistema, Sesion, Pantalla, Eleccion (ids de características),
 # Opciones, Avisos (los de la próxima vez que se vea la lista), Salir y lo que calcula Update-Estado.
 # Lo irreversible está siempre a la vista, con un aviso resaltado (P-46): el filtro corre con mostrar_irreversibles.
+# Desde la 0.5 (ADR 0024) cada opción con valores es un ajuste: se ve su estado y se elige un valor. En la elección, 'c' es
+# el valor de la opción c (sus átomos) y 'c=v' el valor v de su ajuste; lo demás va aparte, como acciones.
 
 function New-App($Catalogo, $Sistema, $Sesion, $Pantalla) {
     $a = @{ Catalogo = $Catalogo; Sistema = $Sistema; Sesion = $Sesion; Pantalla = $Pantalla; Eleccion = @(); Avisos = @(); Opciones = @{ mostrar_irreversibles = $true }; Salir = $false }
@@ -28,8 +30,17 @@ function Update-Estado($App) {
     $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
     $App.Visibles = @($App.Catalogo.Caracteristicas | Where-Object { Test-CaracteristicaVisible $_ $App.Motivos })
     $App.PorCaracteristica = @{}; foreach ($c in $App.Catalogo.Caracteristicas) { $App.PorCaracteristica[$c.id] = $c }
+    # Los ajustes con dos valores visibles o más; con menos, la opción se ve como acción (ADR 0024 §3)
+    $App.Ajustes = @{}
+    if ($App.Catalogo.Ajustes) {
+        foreach ($k in $App.Catalogo.Ajustes.Keys) {
+            $aj = $App.Catalogo.Ajustes[$k]; $r = Get-EstadoAjuste $aj $App.Detecciones $App.Motivos $App.Lecturas; if ($r.estado -ceq 'sin_ajuste') { continue }
+            $vis = @(foreach ($v in $aj.valores) { foreach ($x in $v.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $v; break } } })
+            $App.Ajustes[$k] = @{ ajuste = $aj; estado = $r.estado; valor = $r.valor; valores = $vis; opcion = (Get-ValorOpcion $App $k) }
+        }
+    }
     $App.Arbol = New-Arbol $App.Catalogo.Temas $App.Catalogo.Caracteristicas $App.Catalogo.PorId $App.Motivos $App.Detecciones; $App.Filas = @{}
-    $App.Eleccion = @($App.Eleccion | Where-Object { $App.Arbol.Ven.Contains($_) })
+    $App.Eleccion = @($App.Eleccion | Where-Object { $App.Arbol.Ven.Contains((Split-Token $_)[0]) })
 }
 function Get-AtomosVisibles($App, $Caracteristica) { foreach ($x in $Caracteristica.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $App.Catalogo.PorId[$x] } } }
 # aplicado, no_aplicado, parcial o desconocido
@@ -37,7 +48,80 @@ function Get-EstadoCaracteristica($App, $Caracteristica) {
     $d = @{}; foreach ($x in $Caracteristica.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $d[[string]$App.Detecciones[$x]] = 1 } }
     if ($d.ContainsKey('desconocido')) { 'desconocido' } elseif ($d.Count -eq 1) { @($d.Keys)[0] } else { 'parcial' }
 }
-function Get-PlanDe($App, $Ids) { Get-Plan $Ids $App.Catalogo.Temas $App.Catalogo.Caracteristicas $App.Catalogo.PorId $App.Motivos }
+# Un valor elegido entra al plan como una característica de paso, con el tema y el orden de su opción
+function Get-PlanDe($App, $Ids) {
+    $car = @($App.Catalogo.Caracteristicas)
+    foreach ($x in $Ids) { $p = Split-Token $x; if ($p[1]) { $c = $App.PorCaracteristica[$p[0]]; $car += @{ id = $x; tema = $c.tema; orden = $c.orden; aplicacion = $c.aplicacion; recomendacion = $c.recomendacion; atomos = @((Get-Valor $App $p[0] $p[1]).atomos) } } }
+    Get-Plan $Ids $App.Catalogo.Temas $car $App.Catalogo.PorId $App.Motivos
+}
+
+# ---------- ajustes ----------
+function Split-Token([string]$T) { $i = $T.IndexOf('='); if ($i -lt 0) { , @($T, '') } else { , @($T.Substring(0, $i), $T.Substring($i + 1)) } }
+function Get-Valor($App, [string]$Id, [string]$Valor) { foreach ($v in $App.Catalogo.Ajustes[$Id].valores) { if ($v.id -ceq $Valor) { return $v } } }
+# El valor cuyos átomos son los de la opción (R-AJU-OPCION)
+function Get-ValorOpcion($App, [string]$Id) {
+    $o = @($App.PorCaracteristica[$Id].atomos)
+    foreach ($v in $App.Catalogo.Ajustes[$Id].valores) { $a = @($v.atomos); if ($a.Count -eq $o.Count -and -not @($a | Where-Object { $o -cnotcontains $_ }).Count) { return $v.id } }
+}
+function Get-EtiquetaValor($App, [string]$Id, $Valor) { if ($Valor.estado) { Get-Texto $App.Catalogo.Textos "ui.ajuste.$($Valor.estado)" } else { Get-Texto $App.Catalogo.Textos "ajuste.$Id.valor.$($Valor.id)" } }
+# El nombre de la función para un ajuste (U-1); el de la opción para lo demás
+function Get-TituloOpcion($App, [string]$Id) { $t = $App.Catalogo.Textos; if ($App.Ajustes[$Id] -and (Test-Texto $t "ajuste.$Id.titulo")) { Get-Texto $t "ajuste.$Id.titulo" } else { Get-Texto $t "caracteristica.$Id.titulo" } }
+# Lo que dice la columna Ahora de un ajuste
+function Get-AhoraAjuste($App, [string]$Id) {
+    $t = $App.Catalogo.Textos; $aj = $App.Ajustes[$Id]
+    if ($aj.estado -ceq 'actual') { $v = Get-Valor $App $Id $aj.valor; $x = Get-EtiquetaValor $App $Id $v; if ($v.como_viene_windows) { $x = Get-Texto $t 'ui.formato.como_viene_windows' @{ valor = $x } }; return $x }
+    if ($aj.estado -ceq 'a_medias') { return Get-Texto $t 'ui.formato.a_medias' @{ valor = (Get-EtiquetaValor $App $Id (Get-Valor $App $Id $aj.valor)) } }
+    Get-Texto $t "ui.ajuste.$($aj.estado)"
+}
+# Lo que dice la columna Al aplicar: el valor elegido, Hacer para una acción marcada, o nada
+function Get-Destino($App, $Fila, $Eleccion) {
+    if ($Fila.nodo) { return '' }
+    $t = $App.Catalogo.Textos; $id = $Fila.opcion
+    foreach ($x in $Eleccion) {
+        $p = Split-Token $x; if ($p[0] -cne $id) { continue }
+        if (-not $Fila.ajuste) { return Get-Texto $t 'ui.formato.destino' @{ valor = (Get-Texto $t 'ui.ajuste.hacer') } }
+        $v = $p[1]; if (-not $v) { $v = $App.Ajustes[$id].opcion }
+        return Get-Texto $t 'ui.formato.destino' @{ valor = (Get-EtiquetaValor $App $id (Get-Valor $App $id $v)) }
+    }
+    ''
+}
+# Switch-Eleccion deja solo las opciones; los valores elegidos de otras opciones siguen
+function Switch-Con($App, $Eleccion, [string]$Clase, [string]$Id) {
+    $valores = @($Eleccion | Where-Object { $_.Contains('=') }); $r = Switch-Eleccion $App @($Eleccion | Where-Object { -not $_.Contains('=') }) $Clase $Id
+    $r.Eleccion = @($r.Eleccion) + @($valores | Where-Object { $r.Eleccion -cnotcontains (Split-Token $_)[0] }); $r
+}
+# Elige un valor de un ajuste. Sin: la elección sin esa opción. El de la opción se marca como siempre, con sus exclusiones
+function Set-Valor($App, $Sin, [string]$Id, [string]$Valor) {
+    if ($Valor -ceq $App.Ajustes[$Id].opcion) { return Switch-Con $App $Sin 'opcion' $Id }
+    @{ Eleccion = @($Sin) + @("$Id=$Valor"); Avisos = @() }
+}
+# Espacio. En un ajuste: si ya hay un valor elegido, se saca; si no, el otro valor (en un interruptor), o el de la opción
+function Switch-Fila($App, $Eleccion, $Fila) {
+    if ($Fila.nodo) { return Switch-Con $App $Eleccion $Fila.nodo.clase $Fila.nodo.id }
+    $id = $Fila.opcion; $aj = $App.Ajustes[$id]
+    if (-not $aj) { return Switch-Con $App $Eleccion 'opcion' $id }
+    $sin = @($Eleccion | Where-Object { (Split-Token $_)[0] -cne $id })
+    if ($sin.Count -ne @($Eleccion).Count) { return @{ Eleccion = $sin; Avisos = @() } }
+    $v = $aj.opcion; if ($aj.estado -ceq 'actual' -and $aj.valor -ceq $v) { $v = @($aj.valores | Where-Object { $_.id -cne $aj.opcion })[0].id }
+    Set-Valor $App $sin $id $v
+}
+# La lista de valores de un ajuste: Enter elige el del cursor, Esc vuelve sin cambiar. Elegir el que ya tiene no cambia nada
+function Show-Valores($App, [string]$Id) {
+    $t = $App.Catalogo.Textos; $aj = $App.Ajustes[$Id]
+    if (-not $aj) { $App.Avisos = @(@{ clave = 'ui.aviso.tecla'; datos = @{} }); return }
+    $elegido = ''; foreach ($x in $App.Eleccion) { $p = Split-Token $x; if ($p[0] -ceq $Id) { $elegido = $p[1]; if (-not $elegido) { $elegido = $aj.opcion } } }
+    $filas = @(foreach ($v in $aj.valores) {
+            $notas = @(); if ($aj.estado -ceq 'actual' -and $v.id -ceq $aj.valor) { $notas += Get-Texto $t 'ui.ajuste.actual' }; if ($v.como_viene_windows) { $notas += Get-Texto $t 'ui.ajuste.como_viene_windows' }
+            @{ id = $v.id; titulo = (Get-EtiquetaValor $App $Id $v); estado = [string]::Join(' · ', [string[]]$notas); alerta = '' }
+        })
+    $vista = @{ Cabecera = @(New-Cabecera $App 'ui.titulo.valores' @{ titulo = (Get-TituloOpcion $App $Id) }); Filas = $filas; Enter = 'listo'; Destino = { '' }; Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.elegir_valor')) }
+    $e = New-Estado @(if ($elegido) { $elegido }); $e.Cursor = $elegido; if (-not $elegido) { $e.Cursor = $aj.valor }
+    $e = Show-Vista $App $vista $e
+    if ($e.Accion -cne 'listo') { return }
+    $sin = @($App.Eleccion | Where-Object { (Split-Token $_)[0] -cne $Id }); $v = [string]$e.Cursor
+    if ($aj.estado -ceq 'actual' -and $v -ceq $aj.valor) { $App.Eleccion = $sin; $App.Avisos = @(@{ clave = 'ui.aviso.valor_actual'; datos = @{} }); return }
+    $r = Set-Valor $App $sin $Id $v; $App.Eleccion = @($r.Eleccion); $App.Avisos = @($r.Avisos)
+}
 
 # Marca o desmarca un nodo del árbol: @{ Eleccion; Avisos }. Las que se excluyen con la que se acaba de marcar se
 # desmarcan; las de un grupo que se excluyen entre sí no se eligen por la persona. Las dos cosas se avisan
@@ -126,7 +210,12 @@ function New-FilaOpcion($App, [string]$Id, [string]$Padre) {
         $actual = @{ aplicado = 'aplicada'; parcial = 'parte' }[$estado]
         foreach ($a in $atomos) { if ($App.Deshechos[$a.id]) { $estado = 'deshecha' } }
         $n = Get-Gravedad $App $atomos; $alerta = $script:Alertas[$n]
-        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t 'ui.formato.pregunta' @{ titulo = (Get-Texto $t "caracteristica.$Id.titulo") }); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n; actual = [string]$actual; peligro = (Get-PeligroOpcion $App $Id) }
+        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-TituloOpcion $App $Id); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n; actual = [string]$actual; peligro = (Get-PeligroOpcion $App $Id) }
+        # Un ajuste dice su valor y no si está aplicado; con más de dos valores, lleva la marca del desplegable
+        if ($App.Ajustes[$Id]) {
+            $f.ajuste = $Id; $f.estado = Get-AhoraAjuste $App $Id; $f.actual = ''
+            if ($App.Ajustes[$Id].valores.Count -gt 2) { $f.titulo += ' ' + (Get-Texto $t 'ui.marca.desplegable') }
+        }
         if ($alerta) { $f.alerta = Get-TextoAlerta $App $alerta }
         $App.Filas[$Id] = $f
     }
@@ -163,12 +252,14 @@ function Get-DetalleNodo($App, $Fila) {
 function Get-DetalleOpcion($App, $Fila) {
     $t = $App.Catalogo.Textos; $atomos = @(Get-AtomosVisibles $App $App.PorCaracteristica[$Fila.opcion]); $avisos = @()
     @{ t = $Fila.titulo; c = 'Cyan'; s = 0 }
+    # Los valores del ajuste, en su orden
+    if ($Fila.ajuste) { $aj = $App.Ajustes[$Fila.opcion]; foreach ($v in $aj.valores) { $x = Get-EtiquetaValor $App $Fila.opcion $v; if ($aj.estado -ceq 'actual' -and $v.id -ceq $aj.valor) { $x += ' · ' + (Get-Texto $t 'ui.ajuste.actual') }; if ($v.como_viene_windows) { $x += ' · ' + (Get-Texto $t 'ui.ajuste.como_viene_windows') }; New-Linea $App 'ui.formato.elemento' @{ titulo = $x } 'DarkGray' } }
     Get-SeccionPeligro $App $atomos
     # Lo más grave primero, sin repetir
     foreach ($n in ($script:Alertas.Count - 1)..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
     $ya = @{}; foreach ($l in $avisos) { if (-not $ya[$l.t]) { $ya[$l.t] = 1; $l } }
     if (@($atomos | Where-Object { $App.Deshechos[$_.id] }).Count) { New-Linea $App 'ui.opcion.deshecha' @{} 'Yellow' }
-    if ((Get-EstadoCaracteristica $App $App.PorCaracteristica[$Fila.opcion]) -ceq 'aplicado') { New-Linea $App 'ui.opcion.ya_aplicada' @{} 'DarkGray' }
+    if (-not $Fila.ajuste -and (Get-EstadoCaracteristica $App $App.PorCaracteristica[$Fila.opcion]) -ceq 'aplicado') { New-Linea $App 'ui.opcion.ya_aplicada' @{} 'DarkGray' }
     # RF-09: las directivas que la organización puede pisar
     $adm = $App.Sistema.Entorno.administracion; $pisan = @($atomos | ForEach-Object { $_.efectos.directiva.pisable_por })
     if (($adm.dominio -and $pisan -ccontains 'gpo_dominio') -or ($adm.mdm -and $pisan -ccontains 'mdm')) { New-Linea $App 'ui.opcion.pisable' @{} 'Yellow' }
@@ -185,16 +276,20 @@ function New-VistaPrincipal($App) {
     foreach ($x in $App.Arbol.Temas) {
         $k = "tema.$($x.id).descripcion"; $titulo = Get-Texto $t "tema.$($x.id).titulo"
         if (Test-Texto $t $k) { $titulo = Get-Texto $t 'ui.formato.tema' @{ titulo = $titulo; descripcion = (Get-Texto $t $k) } }
-        $filas.Add(@{ titulo = $titulo }); foreach ($n in $x.nodos) { $filas.Add((New-FilaNodo $App $n)) }
+        # Primero los ajustes y después las acciones; el título de las acciones va si hay de las dos (ADR 0024 §5)
+        $filas.Add(@{ titulo = $titulo }); $acciones = @()
+        foreach ($n in $x.nodos) { $ids = @($n.id); if ($n.clase -cne 'opcion') { $ids = @($n.partes) }; if (@($ids | Where-Object { -not $App.Ajustes[$_] }).Count) { $acciones += $n } else { $filas.Add((New-FilaNodo $App $n)) } }
+        if ($acciones.Count -and $acciones.Count -lt @($x.nodos).Count) { $filas.Add(@{ titulo = (Get-Texto $t 'ui.seccion.acciones') }) }
+        foreach ($n in $acciones) { $filas.Add((New-FilaNodo $App $n)) }
     }
     $equipo = @{ edicion = $e.edition_id; build = $e.build; ubr = $e.ubr; arquitectura = $e.arquitectura; usuario = $s.UsuarioDestino.nombre }
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
     if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
-    $v = @{ Actual = $true; Cabecera = $cabecera; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
-        Marcar = { param($App, $Eleccion, $Fila) if ($Fila.nodo) { Switch-Eleccion $App $Eleccion $Fila.nodo.clase $Fila.nodo.id } else { Switch-Eleccion $App $Eleccion 'opcion' $Fila.opcion } }
+    $v = @{ Actual = $false; Cabecera = $cabecera; Enter = 'valores'; Destino = { param($App, $Fila, $Eleccion) Get-Destino $App $Fila $Eleccion }; Columnas = @{ titulo = (Get-Texto $t 'ui.columna.ajuste'); estado = (Get-Texto $t 'ui.columna.ahora'); destino = (Get-Texto $t 'ui.columna.al_aplicar') }; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
+        Marcar = { param($App, $Eleccion, $Fila) Switch-Fila $App $Eleccion $Fila }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
-        Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.no'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') }), (New-Pie 'ui.pie.leyenda' (Get-MarcasActual $App))
+        Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.cambiar'), (New-Pie 'ui.pie.valores'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') }), (New-Pie 'ui.pie.leyenda_ajustes')
             (New-Pie 'ui.pie.detalle' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') }), (New-Pie 'ui.pie.revertir' @{ tecla = (Get-Texto $t 'ui.tecla.revertir') })) }
     $ocultas = @($App.Catalogo.Caracteristicas).Count - $App.Visibles.Count
     if ($ocultas) { $v.Acciones['ui.tecla.ocultas'] = 'ocultas'; $v.Pie += New-Pie 'ui.pie.ocultas' @{ tecla = (Get-Texto $t 'ui.tecla.ocultas'); cantidad = $ocultas } }
@@ -239,7 +334,7 @@ function Show-Plan($App) {
     if ($cambian.Count) { $l += Get-LineaRequiere $App @($cambian | ForEach-Object { , @('aplicado', $_.requiere) }) } else { $l += New-Linea $App 'ui.plan.nada' @{} 'Yellow' }
     # Agrupado como en la lista: un título cada vez que cambia el grupo
     $temas = @{}; $de = @{}; $dichos = @{}
-    foreach ($x in @($App.Eleccion) + $App.Arbol.Visibles) { $c = $App.PorCaracteristica[$x]; foreach ($y in $c.atomos) { if (-not $temas[$y]) { $temas[$y] = $c.tema; $de[$y] = $x } } }
+    foreach ($x in @($App.Eleccion) + $App.Arbol.Visibles) { $p = Split-Token $x; $c = $App.PorCaracteristica[$p[0]]; $ats = $c.atomos; if ($p[1]) { $ats = (Get-Valor $App $p[0] $p[1]).atomos }; foreach ($y in $ats) { if (-not $temas[$y]) { $temas[$y] = $c.tema; $de[$y] = $p[0] } } }
     # Una que se agregó por dependencia va con la que la necesita
     foreach ($a in $atomos) { foreach ($d in $a.relaciones.depende_de) { if (-not $temas[$d]) { $temas[$d] = $temas[$a.id] } } }
     # Cada grupo una sola vez, en el orden en que aparece. Esto es solo cómo se ve: se aplica en el orden del plan
@@ -437,6 +532,7 @@ function Start-Consola($App) {
             'aplicar' { if ($App.Eleccion.Count) { Show-Plan $App } else { $App.Avisos = @(@{ clave = 'ui.aviso.nada_elegido'; datos = @{} }) } }
             'revertir' { Show-Respaldos $App }
             'ocultas' { Show-Ocultas $App }
+            'valores' { $id = [string]$estado.Cursor; $id = $id.Substring($id.LastIndexOf('/') + 1); if ($id.StartsWith('opcion:')) { $id = $id.Substring(7) }; Show-Valores $App $id }
         }
         # Aplicar desmarca lo aplicado
         $estado.Eleccion = @($App.Eleccion); $estado.Avisos = @($App.Avisos)

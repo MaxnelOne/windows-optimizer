@@ -1,0 +1,55 @@
+﻿# La pantalla de Activar y Desactivar de la 0.5 (ADR 0024, P-54 a P-57), con los ajustes simulados de simulado-ajustes.ps1
+# mientras el motor no los trae.
+. ([IO.Path]::Combine($PSScriptRoot, 'comun.ps1'))
+. ([IO.Path]::Combine($PSScriptRoot, 'comun-consola.ps1'))
+. ([IO.Path]::Combine($PSScriptRoot, 'simulado-ajustes.ps1'))
+# Un tema con la opción suelta (desplegable de tres valores), el conjunto y un grupo de cuatro: las tres primeras son
+# interruptores y la cuarta, irreversible, queda como acción
+$c = New-CatalogoGrupos 1 4; [void](Add-AjustesSimulados $c 1)
+function New-SistemaVacio { $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $r.Sembrar('HKLM\SOFTWARE'); New-SistemaPrueba $r }
+function Get-Plano($R) { $R.texto -replace '[\u27E6\u27E7]', '' }
+# El renglón de una opción en el último cuadro dibujado
+function Get-RenglonDe($R, [string]$Titulo) { $q = @($R.app.Pantalla.Cuadros)[-1]; (@($q | Where-Object { ($_ -replace '[\u27E6\u27E7]', '') -match "^\S*\s+$([regex]::Escape($Titulo))\b" })[0]) -replace '[\u27E6\u27E7]', '' }
+
+Describe 'Ajustes en la consola, con datos simulados' {
+    It 'cada ajuste dice su valor, el desplegable lleva su marca y las acciones van aparte' {
+        $r = Invoke-Consola @('Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
+        $t | Should Match 'Ajuste\s+Ahora\s+Al aplicar'
+        Get-RenglonDe $r 'Conjunto' | Should Match 'Conjunto\s+riesgo medio\s+Activada \*$'
+        Get-RenglonDe $r 'Opción suelta' | Should Match 'Opción suelta ▾\s+Sin el valor \*$'
+        $t | Should Match 'Acciones: no son ajustes'
+        Get-Suelto $r.texto | Should BeExactly ''
+    }
+    It 'Espacio en un interruptor elige el otro valor, y otra vez lo saca' {
+        $r = Invoke-Consola @('Espacio', 'Esc') (New-SistemaVacio) $c
+        $r.app.Eleccion -join ',' | Should BeExactly 'junto'
+        Get-RenglonDe $r 'Conjunto' | Should Match 'Activada \*\s+→  Desactivada$'
+        $r = Invoke-Consola @('Espacio', 'Espacio', 'Esc') (New-SistemaVacio) $c
+        @($r.app.Eleccion).Count | Should Be 0
+    }
+    It 'Enter muestra los valores; elegir uno lo deja para aplicar, y elegir el que ya tiene no cambia nada' {
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
+        $t | Should Match 'Valores de Opción suelta'
+        $t | Should Match 'Sin el valor\s+actual · como viene Windows'
+        $r.app.Eleccion -join ',' | Should BeExactly 'suelta=otro'
+        Get-RenglonDe $r 'Opción suelta' | Should Match '→  Valor 1$'
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Enter', 'Esc') (New-SistemaVacio) $c
+        @($r.app.Eleccion).Count | Should Be 0
+        Get-Plano $r | Should Match 'Ese valor es el que ya tiene'
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Esc', 'Esc') (New-SistemaVacio) $c
+        @($r.app.Eleccion).Count | Should Be 0
+    }
+    It 'un valor elegido se aplica con su plan y su respaldo, y se revierte' {
+        $s = New-SistemaVacio
+        $r = Invoke-Consola (@('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter') + $aplicar + @('Enter', 'Esc')) $s $c
+        Get-Plano $r | Should Match '1 cambio aplicado'
+        Get-RenglonDe $r 'Opción suelta' | Should Match 'Opción suelta ▾\s+Valor 1$'
+        $r = Invoke-Consola ($revertir + @('Enter', 'Esc')) $s $c
+        Get-RenglonDe $r 'Opción suelta' | Should Match 'Sin el valor \*$'
+    }
+    It 'marcar el grupo elige el valor de cada opción, sin perder los valores elegidos en otras' {
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Esc') (New-SistemaVacio) $c
+        $r.app.Eleccion -join ',' | Should Match 'suelta=otro'
+        @($r.app.Eleccion | Where-Object { $_ -like 'g1.*' }).Count | Should BeGreaterThan 0
+    }
+}
