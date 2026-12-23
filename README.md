@@ -129,7 +129,7 @@ Este proyecto no está afiliado a ninguno de ellos ni a Microsoft.
 **Falta probar:**
 - El uso prolongado en un Windows 11 Pro real.
 - Que Windows Update siga sin buscar durante días. La prueba miró los primeros minutos después de reiniciar.
-- Que Defender se actualice solo con Windows Update apagado. Pidiéndoselo a mano, funcionó.
+- Que Defender se actualice solo con Windows Update apagado: no está probado por completo. En una prueba que se cortó a las 7 horas y media no lo había hecho. Pidiéndoselo a mano, funcionó.
 - Desactivar la hibernación: las máquinas virtuales no pueden hibernar.
 - Las aplicaciones que la versión probada de Windows no trae, como Películas y TV o Microsoft Family.
 - El efecto visible de cada opción. Está comprobado que el valor se escribe y se revierte, no que cada cambio se note. Las opciones que Microsoft no documenta pueden no tener efecto.
