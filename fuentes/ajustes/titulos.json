@@ -37,6 +37,11 @@
       "aplicado": "desactivada",
       "titulo": "Rastreo de accesos directos rotos"
     },
+    "archivos.rutas-largas": {
+      "aplicado": "activada",
+      "contrario": 0,
+      "titulo": "Rutas de más de 260 caracteres"
+    },
     "archivos.sin-compatibilidad": {
       "aplicado": "desactivada",
       "titulo": "Pestaña Compatibilidad"
@@ -60,6 +65,11 @@
     "avisos.sin-nube": {
       "aplicado": "desactivada",
       "titulo": "Avisos que llegan por internet"
+    },
+    "barra.inicio-sin-sugerencias": {
+      "aplicado": "desactivada",
+      "contrario": 1,
+      "titulo": "Consejos y aplicaciones nuevas en Inicio"
     },
     "bloqueo.con-detalles": {
       "aplicado": "activada",
@@ -229,6 +239,41 @@
       "aplicado": "desactivada",
       "titulo": "Enlaces a internet en el Visor de eventos"
     },
+    "diagnostico.volcado-chico": {
+      "titulo": "Archivo que guarda Windows cuando se cae",
+      "valores": [
+        {
+          "etiqueta": "Ninguno",
+          "id": "ninguno",
+          "valor": 0
+        },
+        {
+          "etiqueta": "Chico",
+          "id": "chico",
+          "valor": "aplicado"
+        },
+        {
+          "etiqueta": "Del núcleo",
+          "id": "del-nucleo",
+          "valor": 2
+        },
+        {
+          "etiqueta": "Completo",
+          "id": "completo",
+          "valor": 1
+        },
+        {
+          "etiqueta": "Automático",
+          "id": "automatico",
+          "valor": 7
+        }
+      ]
+    },
+    "energia.prioridad-multimedia": {
+      "aplicado": "activada",
+      "contrario": 20,
+      "titulo": "Más procesador para audio, video y juegos"
+    },
     "energia.sin-analisis-de-consumo": {
       "aplicado": "desactivada",
       "titulo": "Análisis periódico de consumo"
@@ -236,6 +281,11 @@
     "energia.sin-despertar-por-mantenimiento": {
       "aplicado": "desactivada",
       "titulo": "Encendido por mantenimiento"
+    },
+    "energia.sin-limite-de-fondo": {
+      "aplicado": "desactivada",
+      "contrario": 0,
+      "titulo": "Freno de energía a los programas en segundo plano"
     },
     "energia.sin-red-en-suspension": {
       "aplicado": "desactivada",
@@ -248,6 +298,27 @@
     "ia.sin-click-to-do": {
       "aplicado": "desactivada",
       "titulo": "Click to Do"
+    },
+    "inicio.mas-anclados": {
+      "titulo": "Disposición del menú Inicio",
+      "valores": [
+        {
+          "etiqueta": "Más anclados",
+          "id": "mas-anclados",
+          "valor": "aplicado"
+        },
+        {
+          "como_viene_windows": true,
+          "etiqueta": "Predeterminada",
+          "id": "predeterminada",
+          "valor": 0
+        },
+        {
+          "etiqueta": "Más recomendaciones",
+          "id": "mas-recomendaciones",
+          "valor": 2
+        }
+      ]
     },
     "inicio.sin-mas-usadas": {
       "titulo": "Lista de más usadas",
@@ -284,6 +355,11 @@
     "juegos.grabacion-bloqueada": {
       "aplicado": "desactivada",
       "titulo": "Grabación de juegos en todo el equipo"
+    },
+    "juegos.modo-juego": {
+      "aplicado": "activada",
+      "contrario": 0,
+      "titulo": "Modo de juego"
     },
     "paint.sin-cocreator": {
       "aplicado": "desactivada",
@@ -365,6 +441,11 @@
       "aplicado": "desactivada",
       "titulo": "Proyección a este equipo"
     },
+    "red.sin-wifi-abiertas": {
+      "aplicado": "desactivada",
+      "contrario": 1,
+      "titulo": "Conexión automática a redes wifi sugeridas"
+    },
     "red.sin-wps": {
       "aplicado": "desactivada",
       "titulo": "Configuración rápida de wifi (WPS)"
@@ -436,6 +517,16 @@
     "sugerencias.sitios-en-inicio": {
       "aplicado": "desactivada",
       "titulo": "Sitios web en Recomendado"
+    },
+    "uso.control-sin-barra-de-juegos": {
+      "aplicado": "desactivada",
+      "contrario": 1,
+      "titulo": "Botón de Xbox para la barra de juegos"
+    },
+    "uso.impresora-fija": {
+      "aplicado": "desactivada",
+      "contrario": 0,
+      "titulo": "Impresora predeterminada según la última usada"
     },
     "uso.sin-archivar-aplicaciones": {
       "aplicado": "desactivada",
