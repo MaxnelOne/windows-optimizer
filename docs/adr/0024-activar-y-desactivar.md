@@ -193,6 +193,11 @@ Además:
 - Vectores: `ajuste.json` (10 casos) y `respaldo-anterior.json` (33): respaldos que escribió el motor de referencia de cada
   versión publicada (v0.1.0 a v0.3.0 y la 0.4) con sus propios vectores de sesión. La 0.5 los abre y los revierte igual que la
   versión que los escribió.
+- Simulador de aplicaciones de la referencia, como Windows (B2, resultados/20261222-215758-hyperv-una-cuenta-808f): el ámbito
+  usuario lee solo la cuenta destino (`-User`); el ámbito imagen, lo que se lista para todas (`-AllUsers`), que incluye la app
+  de otras cuentas y la que quedó preparada en el equipo sin ninguna cuenta. Es lo que ya hacen los motores; no cambia ningún
+  resultado de la 0.4, porque una app sin reversión se compara solo en lo que toca (ADR 0022). Dos casos nuevos en
+  `sesion-aplicaciones-y-caracteristicas.json`.
 - Respaldo: sin cambios.
 
 ## Alternativas

@@ -1384,6 +1384,126 @@
         ]
       },
       "hallazgo": "M-01 de R en T-018 parte 3: si no se puede leer no se toca"
+    },
+    {
+      "aplica": [
+        "quitar-app",
+        "desaprovisionar"
+      ],
+      "caso": "la-imagen-se-sigue-listando-sin-ninguna-cuenta",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": true,
+            "preparado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false,
+              "preparado": true
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false,
+              "preparado": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          null
+        ],
+        "irreversibles": [
+          "desaprovisionar",
+          "quitar-app"
+        ]
+      },
+      "hallazgo": "ADR 0024 (B2, resultados/20261222-215758-hyperv-una-cuenta-808f): con la app solo en una cuenta, -AllUsers la sigue listando como preparada; la lectura de la imagen no cambia entre fases",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "aplica": [
+        "desaprovisionar"
+      ],
+      "caso": "otra-cuenta-la-tiene-y-la-destino-no",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": false,
+            "otras_cuentas": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false,
+              "otras_cuentas": true
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false,
+              "otras_cuentas": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ],
+        "irreversibles": [
+          "desaprovisionar"
+        ]
+      },
+      "hallazgo": "ADR 0024: la lectura de la imagen (-AllUsers) ve la app de otra cuenta como instalada",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
     }
   ],
   "formato": "vectores-contrato",
