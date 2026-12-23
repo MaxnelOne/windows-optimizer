@@ -106,18 +106,28 @@ class Contexto:
         for f in sorted(glob.glob(os.path.join(DIR, 'validos', 'atomo', '*.json'))):
             self.atomos_validos.append((rel(f), canonico.leer(f)[0]))
         # claves de texto que usan los ejemplos válidos (para R-I18N-HUERFANA)
+        self.agrupacion_ejemplo = canonico.leer(os.path.join(DIR, 'validos', 'agrupacion', 'ejemplo.json'))[0]
         self.claves_ejemplo = claves_usadas([a for _, a in self.atomos_validos],
-                                            [canonico.leer(f)[0] for f in sorted(glob.glob(os.path.join(DIR, 'validos', 'agrupacion', '*.json')))])
+                                            [canonico.leer(f)[0] for f in sorted(glob.glob(os.path.join(DIR, 'validos', 'agrupacion', '*.json')))],
+                                            [canonico.leer(f)[0] for f in sorted(glob.glob(os.path.join(DIR, 'validos', 'ajustes', '*.json')))])
 
     def ids_validos(self):
         return {a['id'] for _, a in self.atomos_validos}
 
     def ids_reales(self):
-        return {a['id'] for f in glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json')) for a in canonico.leer(f)[0]['atomos']}
+        """ids de los lotes y de los archivos de ajustes del catálogo (ADR 0024)."""
+        return {a['id'] for patron in ('atomos', 'ajustes') for f in glob.glob(os.path.join(RAIZ, 'catalogo', patron, '*.json'))
+                for a in canonico.leer(f)[0]['atomos']}
+
+    def atomos_reales(self):
+        return {a['id']: a for f in glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json')) for a in canonico.leer(f)[0]['atomos']}
 
 
-def claves_usadas(atomos, agrupaciones):
+def claves_usadas(atomos, agrupaciones, ajustes=()):
     claves = set()
+    for j in ajustes:
+        claves |= {k for lista in semantica.textos_ajustes(j) for k in lista}
+        atomos = list(atomos) + j['atomos']
     for a in atomos:
         claves |= {k for lista in semantica.textos_atomo(a) for k in lista}
     for g in agrupaciones:
@@ -141,6 +151,12 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
         sem += semantica.validar_lote(doc, textos_base, ctx.proyectos, ctx.ids_reales() if nombre.startswith('catalogo/') else frozenset())
     elif clase == 'agrupacion':
         sem += semantica.validar_agrupacion(doc, ctx.ids_reales() if nombre.startswith('catalogo/') else ctx.ids_validos(), textos_base)
+    elif clase == 'ajustes':
+        if nombre.startswith('catalogo/'):
+            agr = canonico.leer(os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json'))[0]
+            sem += semantica.validar_ajustes(doc, agr, ctx.atomos_reales(), textos_base, ctx.proyectos)
+        else:
+            sem += semantica.validar_ajustes(doc, ctx.agrupacion_ejemplo, {a['id']: a for _, a in ctx.atomos_validos}, textos_base, ctx.proyectos)
     elif clase == 'respaldo':
         sem += semantica.validar_respaldo(doc)
     elif clase == 'ediciones':
@@ -159,18 +175,21 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
 def documentos_validos(ctx):
     """Lista de (clase, ruta_rel, doc, texto, textos_base, referenciadas) de ejemplos válidos y datos reales."""
     salida = []
-    for clase in ('atomo', 'lote', 'agrupacion', 'respaldo', 'textos'):
+    for clase in ('atomo', 'lote', 'agrupacion', 'ajustes', 'respaldo', 'textos'):
         for f in sorted(glob.glob(os.path.join(DIR, 'validos', clase, '*.json'))):
             doc, texto = canonico.leer(f)
             salida.append((clase, rel(f), doc, texto, ctx.textos_ejemplo, ctx.claves_ejemplo))
     textos_reales = canonico.leer(os.path.join(RAIZ, 'catalogo', 'i18n', 'es', 'catalogo.json'))[0]['textos']
     lotes = sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json')))
     agrups = sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'agrupacion', '*.json')))
-    claves_reales = claves_usadas([a for f in lotes for a in canonico.leer(f)[0]['atomos']], [canonico.leer(f)[0] for f in agrups])
+    ajus = sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'ajustes', '*.json')))
+    claves_reales = claves_usadas([a for f in lotes for a in canonico.leer(f)[0]['atomos']], [canonico.leer(f)[0] for f in agrups],
+                                  [canonico.leer(f)[0] for f in ajus])
     reales = [('manifiesto', 'catalogo/manifiesto.json'), ('ediciones', 'catalogo/datos/ediciones.json'), ('proyectos', 'catalogo/datos/proyectos.json')]
     reales += [('textos', rel(f)) for f in sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'i18n', '*', '*.json')))]
     reales += [('lote', rel(f)) for f in lotes]
     reales += [('agrupacion', rel(f)) for f in agrups]
+    reales += [('ajustes', rel(f)) for f in ajus]
     for clase, r in reales:
         doc, texto = canonico.leer(os.path.join(RAIZ, r))
         salida.append((clase, r, doc, texto, textos_reales, claves_reales))

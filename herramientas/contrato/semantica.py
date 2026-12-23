@@ -20,7 +20,13 @@ REGLAS = {
     'R-REL-SIMETRIA': 'Si A está en conflicto con B, B está en conflicto con A.',
     'R-REL-CICLO': 'Las dependencias no forman ciclos.',
     'R-REL-DEP-CONFLICTO': 'Un átomo no depende de un átomo con el que está en conflicto.',
-    'R-REL-MISMO-OBJETIVO': 'Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. No alcanza a comando.',
+    'R-REL-MISMO-OBJETIVO': 'Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. Dos establecer_bits del mismo valor chocan solo si sus máscaras se tocan y escriben distinto ahí (ADR 0024). No alcanza a comando.',
+    'R-AJU-OPCION': 'Un ajuste es de una opción que existe, hay uno solo por opción, y los átomos de la opción son exactamente uno de sus valores (ADR 0024).',
+    'R-AJU-ATOMOS': 'Los átomos de un valor existen en el catálogo o en el archivo de ajustes, y cada átomo del archivo de ajustes está en un solo valor y en ninguna opción.',
+    'R-AJU-EXCLUYEN': 'Los valores de un ajuste se excluyen de a pares: algún átomo de uno está en conflicto con alguno del otro (ADR 0017, ADR 0024).',
+    'R-AJU-ESTADO': 'Un ajuste de dos valores es un interruptor: los dos llevan estado, uno activada y otro desactivada. Con tres o más, ninguno lleva estado.',
+    'R-AJU-UNICO': 'Los ids de los valores de un ajuste no se repiten, y a lo sumo uno es como_viene_windows.',
+    'R-REG-BITS': 'establecer_bits: la máscara no es cero, bits no tiene nada fuera de la máscara y, en REG_BINARY, máscara y bits tienen el mismo largo (ADR 0024).',
     'R-EFE-POLICIES': 'Un átomo de registro bajo SOFTWARE\\Policies o SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies (sin distinguir mayúsculas) tiene es_directiva true.',
     'R-I18N-FALTA': 'El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema.',
     'R-PROC-PROYECTO': 'procedencia.proyecto está en catalogo/datos/proyectos.json, que solo admite fuentes con estado solo_hechos (HoneCtrl está excluido, también como fuente secundaria).',
@@ -174,6 +180,9 @@ def validar_atomos(atomos, textos_base, proyectos, externos=frozenset()):
                 for b in borradas.get((colmena, vista, '\\'.join(partes[:i])), []):
                     chocan[a['id']].add(b['id'])
                     chocan[b['id']].add(a['id'])
+    por_atomo = {a['id']: a for _, a in atomos}
+    for i in chocan:  # dos establecer_bits que no se pisan no chocan (ADR 0024)
+        chocan[i] = {j for j in chocan[i] if not (j in por_atomo and bits_que_no_se_pisan(por_atomo[i], por_atomo[j]))}
     deps = {a['id']: a['relaciones']['depende_de'] for _, a in atomos}
     conf = {a['id']: set(a['relaciones']['conflictos']) for _, a in atomos}
 
@@ -201,6 +210,14 @@ def validar_atomos(atomos, textos_base, proyectos, externos=frozenset()):
                 err('R-REL-DEP-CONFLICTO', '/relaciones', f'depende de y choca con {x}')
         for otro in sorted(chocan[aid] - {aid} - set(rel['conflictos'])):
             err('R-REL-MISMO-OBJETIVO', '/relaciones/conflictos', f'{otro} actúa sobre lo mismo y no figura en conflictos')
+        if a['tipo'] == 'registro' and a['accion'] == 'establecer_bits':
+            mascara, b = (_entero_bits(a['tipo_dato'], a['valor'][k]) for k in ('mascara', 'bits'))
+            if mascara == 0:
+                err('R-REG-BITS', '/valor/mascara', 'la máscara es cero')
+            if b & ~mascara:
+                err('R-REG-BITS', '/valor/bits', 'hay bits fuera de la máscara')
+            if a['tipo_dato'] == 'REG_BINARY' and len(a['valor']['mascara']) != len(a['valor']['bits']):
+                err('R-REG-BITS', '/valor', 'máscara y bits de distinto largo')
         if 'no_vuelve' in a['reversion'] and a['efectos']['riesgo'] == 'bajo':
             err('R-REV-NO-VUELVE-RIESGO', '/efectos/riesgo', 'con no_vuelve el riesgo es medio o alto')
         if a['tipo'] == 'servicio' and a['accion'] == 'establecer_inicio':
@@ -259,6 +276,65 @@ def validar_lote(lote, textos_base, proyectos, externos=frozenset()):
     res = validar_atomos([(str(i), a) for i, a in enumerate(lote['atomos'])], textos_base, proyectos, externos)
     for i, errs in res.items():
         salida += [(r, f'/atomos/{i}{p}', m) for r, p, m in errs]
+    return sorted(set(salida))
+
+
+def textos_ajustes(doc):
+    """(obligatorias, opcionales) de un archivo de ajustes: el título de cada ajuste y la etiqueta de cada valor de un desplegable."""
+    obligatorias = []
+    for j in doc['ajustes']:
+        base = f'ajuste.{j["caracteristica"]}.'
+        obligatorias.append(base + 'titulo')
+        if len(j['valores']) > 2:
+            obligatorias += [f'{base}valor.{v["id"]}' for v in j['valores']]
+    return obligatorias, []
+
+
+def validar_ajustes(doc, agrupacion, atomos_catalogo, textos_base, proyectos):
+    """agrupacion: la del catálogo. atomos_catalogo: {id: átomo} de los lotes."""
+    salida = []
+    propios = {a['id']: a for a in doc['atomos']}
+    todos = {**atomos_catalogo, **propios}
+    if not _ordenado(list(propios)):
+        salida.append(('R-ORDEN', '/atomos', 'no están ordenados por id'))
+    if not _ordenado([j['caracteristica'] for j in doc['ajustes']]):
+        salida.append(('R-ORDEN', '/ajustes', 'no están ordenados por caracteristica'))
+    # los átomos propios se validan junto con los del catálogo, para ver conflictos de los dos lados
+    res = validar_atomos([(f'/atomos/{i}', a) for i, a in enumerate(doc['atomos'])] +
+                         [(f'catalogo:{i}', a) for i, a in atomos_catalogo.items()], textos_base, proyectos)
+    for n, errs in res.items():
+        if n.startswith('/atomos/'):
+            salida += [(r, n + p, m) for r, p, m in errs]
+    opciones = {c['id']: c for c in agrupacion['caracteristicas']}
+    en_opciones = {x for c in agrupacion['caracteristicas'] for x in c['atomos']}
+    usados, vistos = {}, set()
+    for i, j in enumerate(doc['ajustes']):
+        ruta = f'/ajustes/{i}'
+        c = opciones.get(j['caracteristica'])
+        if c is None or j['caracteristica'] in vistos:
+            salida.append(('R-AJU-OPCION', ruta + '/caracteristica', 'no es una opción de la agrupación o ya tiene ajuste'))
+        elif sum(set(v['atomos']) == set(c['atomos']) for v in j['valores']) != 1:
+            salida.append(('R-AJU-OPCION', ruta + '/valores', 'los átomos de la opción no son exactamente uno de los valores'))
+        vistos.add(j['caracteristica'])
+        ids = [v['id'] for v in j['valores']]
+        if len(set(ids)) != len(ids) or sum('como_viene_windows' in v for v in j['valores']) > 1:
+            salida.append(('R-AJU-UNICO', ruta + '/valores', 'ids repetidos o más de un como_viene_windows'))
+        estados = [v.get('estado') for v in j['valores']]
+        if (sorted(map(str, estados)) != ['activada', 'desactivada']) if len(estados) == 2 else any(estados):
+            salida.append(('R-AJU-ESTADO', ruta + '/valores', 'dos valores: activada y desactivada; tres o más: sin estado'))
+        for k, v in enumerate(j['valores']):
+            for x in v['atomos']:
+                if x not in todos:
+                    salida.append(('R-AJU-ATOMOS', f'{ruta}/valores/{k}/atomos', f'{x} no existe'))
+                elif x in propios:
+                    usados.setdefault(x, []).append(ruta)
+        for k, v in enumerate(j['valores']):
+            for w in j['valores'][k + 1:]:
+                if not any(y in todos.get(x, {}).get('relaciones', {}).get('conflictos', []) for x in v['atomos'] for y in w['atomos']):
+                    salida.append(('R-AJU-EXCLUYEN', f'{ruta}/valores/{k}', f'no se excluye con {w["id"]}'))
+    for x in propios:
+        if len(usados.get(x, [])) != 1 or x in en_opciones:
+            salida.append(('R-AJU-ATOMOS', '/atomos', f'{x} tiene que estar en un solo valor y en ninguna opción'))
     return sorted(set(salida))
 
 
@@ -399,6 +475,60 @@ def padre_de(doc, tema):
     return next((t.get('padre') for t in doc['temas'] if t['id'] == tema), None)
 
 
+def _entero_bits(tipo_dato, x):
+    """Máscara o bits de establecer_bits como entero (REG_BINARY: los bytes en orden, solo para operar bit a bit)."""
+    return int(x, 16) if tipo_dato == 'REG_BINARY' else x
+
+
+def bits_que_no_se_pisan(a, b):
+    """True si a y b son establecer_bits del mismo valor que no escriben distinto en ningún bit (ADR 0024)."""
+    if not all(x['tipo'] == 'registro' and x['accion'] == 'establecer_bits' for x in (a, b)) or a['tipo_dato'] != b['tipo_dato']:
+        return False
+    binario = a['tipo_dato'] == 'REG_BINARY'
+    largo = max(len(x['valor']['mascara']) for x in (a, b)) if binario else 0  # REG_BINARY: se alinea desde el primer byte
+
+    def n(x, k):
+        v = x['valor'][k]
+        return int(v.ljust(largo, '0'), 16) if binario else v
+    ma, mb, va, vb = n(a, 'mascara'), n(b, 'mascara'), n(a, 'bits'), n(b, 'bits')
+    return (va & ma & mb) == (vb & ma & mb)
+
+
+def numero_actual(tipo_dato, actual):
+    """El valor capturado como número para establecer_bits, o None si falta o no se puede leer como ese tipo: REG_DWORD,
+    REG_SZ con un entero decimal de 0 a 4294967295, o REG_BINARY (bytes en hexadecimal)."""
+    if not actual.get('valor_existia') or actual.get('tipo_dato') != tipo_dato:
+        return None
+    v = actual.get('valor')
+    if tipo_dato == 'REG_SZ':
+        return int(v) if isinstance(v, str) and (v == '0' or v[:1] in '123456789' and v.isdigit() and v.isascii()) and int(v) <= 4294967295 else None
+    return v if v is not None else None
+
+
+def con_bits(tipo_dato, actual, mascara, bits):
+    """El valor entero que deja establecer_bits sobre el actual (en la forma de tipo_dato), o None si no se puede."""
+    if tipo_dato == 'REG_BINARY':
+        if len(actual) < len(mascara):
+            return None
+        a, m, b = bytes.fromhex(actual), bytes.fromhex(mascara), bytes.fromhex(bits)
+        return bytes((x & ~y & 0xFF) | z for x, y, z in zip(a, m, b)).hex() + actual[len(mascara):]
+    n = (actual & ~mascara & 0xFFFFFFFF) | bits
+    return str(n) if tipo_dato == 'REG_SZ' else n
+
+
+def cumple_bits(deseado, actual):
+    """True si los bits de la máscara del valor capturado son los de deseado; None si no se puede leer."""
+    t, v = deseado['tipo_dato'], deseado['valor']
+    n = numero_actual(t, actual)
+    if n is None:
+        return None
+    if t == 'REG_BINARY':
+        if len(n) < len(v['mascara']):
+            return None
+        return all(x & y == z for x, y, z in zip(bytes.fromhex(n), bytes.fromhex(v['mascara']), bytes.fromhex(v['bits'])))
+    return n & v['mascara'] == v['bits']
+
+
 CON_ESTADO = ('establecer_inicio', 'deshabilitar', 'habilitar', 'desinstalar', 'desaprovisionar', 'quitar')
 
 
@@ -407,6 +537,8 @@ def cumple(accion, deseado, actual):
     comparan por tipo y bytes. Para las acciones que eliminan, ausente = aplicado."""
     if accion == 'establecer_valor':
         return actual['valor_existia'] and actual['crudo'] == crudo.codificar(deseado['tipo_dato'], deseado['valor'])
+    if accion == 'establecer_bits':
+        return bool(cumple_bits(deseado, actual))
     if accion == 'establecer_inicio':
         return actual['inicio'] == deseado['valor']
     if accion in ('deshabilitar', 'habilitar') and 'estado' in actual:

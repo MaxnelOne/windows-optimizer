@@ -186,9 +186,10 @@ nunca se commitean).
 - [0019](adr/0019-servicios-y-tareas.md) Servicios y tareas programadas (contrato 1.2.0)
 - [0021](adr/0021-aplicaciones-caracteristicas-capacidades-y-comandos.md) Aplicaciones, características, capacidades y comandos (contrato 1.3.0)
 - [0022](adr/0022-lo-que-no-vuelve-y-correcciones-de-la-0-4.md) Lo que no vuelve al revertir, y correcciones de la 0.4 (contrato 1.4.0)
+- [0024](adr/0024-activar-y-desactivar.md) Activar, Desactivar y desplegables de valores (contrato 1.5.0, versión 0.5.0)
 
 ## Fases de la sesión A
-- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.4.0
+- **A1 contrato** (hecha): esquemas, ejemplos, validador, ADRs. Versión 1.0.0 congelada; va por la 1.5.0
   (núcleo, `registro`, `servicio`, `tarea_programada`, `appx`, `caracteristica_opcional`, `capacidad` y `comando`); los otros 7
   tipos y las acciones que eliminan, detienen o arrancan, provisionales (ADR 0008, 0019 y 0021).
 - **A2 pipeline reproducible**, por rebanadas (PLAN.md): `fuentes/fuentes.lock.json`, clonado

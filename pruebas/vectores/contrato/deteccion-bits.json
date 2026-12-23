@@ -1,0 +1,336 @@
+{
+  "adr": "0024",
+  "atomos": {
+    "atajo-mayus-apagado": {
+      "accion": "establecer_bits",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ad44640a5b110906",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Flags",
+        "ruta": "Control Panel\\Accessibility\\StickyKeys",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-c37973dc15f92a4c"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": {
+        "bits": 0,
+        "mascara": 4
+      }
+    },
+    "atajo-mayus-encendido": {
+      "accion": "establecer_bits",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c37973dc15f92a4c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Flags",
+        "ruta": "Control Panel\\Accessibility\\StickyKeys",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-ad44640a5b110906"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": {
+        "bits": 4,
+        "mascara": 4
+      }
+    },
+    "efecto-binario-apagado": {
+      "accion": "establecer_bits",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-dc7087c79f9c1b81",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "UserPreferencesMask",
+        "ruta": "Control Panel\\Desktop",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_BINARY",
+      "valor": {
+        "bits": "0000",
+        "mascara": "0002"
+      }
+    }
+  },
+  "casos": [
+    {
+      "atomo": "atajo-mayus-apagado",
+      "caso": "bits-apagados",
+      "espera": "aplicado",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "506"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "atajo-mayus-apagado",
+      "caso": "bits-encendidos",
+      "espera": "no_aplicado",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "510"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "atajo-mayus-encendido",
+      "caso": "encender-ya-encendido",
+      "espera": "aplicado",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "510"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "atajo-mayus-apagado",
+      "caso": "falta-el-valor",
+      "espera": "desconocido",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "atajo-mayus-apagado",
+      "caso": "texto-que-no-es-numero",
+      "espera": "desconocido",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "abc"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "atajo-mayus-apagado",
+      "caso": "numero-con-cero-adelante",
+      "espera": "desconocido",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "0506"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "atajo-mayus-apagado",
+      "caso": "otro-tipo-de-dato",
+      "espera": "desconocido",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_DWORD",
+            "valor": 506
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "efecto-binario-apagado",
+      "caso": "binario-apagado",
+      "espera": "aplicado",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Desktop": {
+          "UserPreferencesMask": {
+            "tipo_dato": "REG_BINARY",
+            "valor": "9e1c078012000000"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "efecto-binario-apagado",
+      "caso": "binario-encendido",
+      "espera": "no_aplicado",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Desktop": {
+          "UserPreferencesMask": {
+            "tipo_dato": "REG_BINARY",
+            "valor": "9e1e078012000000"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "atomo": "efecto-binario-apagado",
+      "caso": "binario-mas-corto-que-la-mascara",
+      "espera": "desconocido",
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Desktop": {
+          "UserPreferencesMask": {
+            "tipo_dato": "REG_BINARY",
+            "valor": "9e"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "deteccion",
+  "version_esquema": "1.5.0"
+}

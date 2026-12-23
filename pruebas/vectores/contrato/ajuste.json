@@ -1,0 +1,370 @@
+{
+  "adr": "0024",
+  "casos": [
+    {
+      "ajuste": {
+        "caracteristica": "x",
+        "valores": [
+          {
+            "atomos": [
+              "a"
+            ],
+            "estado": "desactivada",
+            "id": "apagada"
+          },
+          {
+            "atomos": [
+              "b"
+            ],
+            "como_viene_windows": true,
+            "estado": "activada",
+            "id": "como-viene"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "interruptor-apagado",
+      "detecciones": {
+        "a": "aplicado",
+        "b": "no_aplicado"
+      },
+      "espera": {
+        "estado": "actual",
+        "valor": "apagada"
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "x",
+        "valores": [
+          {
+            "atomos": [
+              "a"
+            ],
+            "estado": "desactivada",
+            "id": "apagada"
+          },
+          {
+            "atomos": [
+              "b"
+            ],
+            "como_viene_windows": true,
+            "estado": "activada",
+            "id": "como-viene"
+          }
+        ]
+      },
+      "ausente": true,
+      "caso": "interruptor-como-viene-windows",
+      "detecciones": {
+        "a": "no_aplicado",
+        "b": "aplicado"
+      },
+      "espera": {
+        "estado": "actual",
+        "valor": "como-viene"
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "x",
+        "valores": [
+          {
+            "atomos": [
+              "a"
+            ],
+            "estado": "desactivada",
+            "id": "apagada"
+          },
+          {
+            "atomos": [
+              "b"
+            ],
+            "como_viene_windows": true,
+            "estado": "activada",
+            "id": "como-viene"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "no-se-pudo-leer",
+      "detecciones": {
+        "a": "desconocido",
+        "b": "no_aplicado"
+      },
+      "espera": {
+        "estado": "no_se_pudo_leer",
+        "valor": null
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "x",
+        "valores": [
+          {
+            "atomos": [
+              "a"
+            ],
+            "estado": "desactivada",
+            "id": "apagada"
+          },
+          {
+            "atomos": [
+              "b"
+            ],
+            "como_viene_windows": true,
+            "estado": "activada",
+            "id": "como-viene"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "otro-valor",
+      "detecciones": {
+        "a": "no_aplicado",
+        "b": "no_aplicado"
+      },
+      "espera": {
+        "estado": "otro_valor",
+        "valor": null
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "x",
+        "valores": [
+          {
+            "atomos": [
+              "a"
+            ],
+            "estado": "desactivada",
+            "id": "apagada"
+          },
+          {
+            "atomos": [
+              "b"
+            ],
+            "como_viene_windows": true,
+            "estado": "activada",
+            "id": "como-viene"
+          }
+        ]
+      },
+      "ausente": true,
+      "caso": "sin-configurar",
+      "detecciones": {
+        "a": "no_aplicado",
+        "b": "no_aplicado"
+      },
+      "espera": {
+        "estado": "sin_configurar",
+        "valor": null
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "x",
+        "valores": [
+          {
+            "atomos": [
+              "a"
+            ],
+            "estado": "desactivada",
+            "id": "apagada"
+          },
+          {
+            "atomos": [
+              "b"
+            ],
+            "como_viene_windows": true,
+            "estado": "activada",
+            "id": "como-viene"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "un-valor-oculto-queda-sin-ajuste",
+      "detecciones": {
+        "a": "no_aplicado",
+        "b": "no_aplicado"
+      },
+      "espera": {
+        "estado": "sin_ajuste",
+        "valor": null
+      },
+      "hallazgo": "ADR 0024 §3",
+      "visibles": [
+        "a"
+      ]
+    },
+    {
+      "ajuste": {
+        "caracteristica": "y",
+        "valores": [
+          {
+            "atomos": [
+              "p",
+              "q"
+            ],
+            "id": "uno"
+          },
+          {
+            "atomos": [
+              "r"
+            ],
+            "id": "dos"
+          },
+          {
+            "atomos": [
+              "s"
+            ],
+            "id": "tres"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "desplegable-actual",
+      "detecciones": {
+        "p": "no_aplicado",
+        "q": "no_aplicado",
+        "r": "no_aplicado",
+        "s": "aplicado"
+      },
+      "espera": {
+        "estado": "actual",
+        "valor": "tres"
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "y",
+        "valores": [
+          {
+            "atomos": [
+              "p",
+              "q"
+            ],
+            "id": "uno"
+          },
+          {
+            "atomos": [
+              "r"
+            ],
+            "id": "dos"
+          },
+          {
+            "atomos": [
+              "s"
+            ],
+            "id": "tres"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "desplegable-a-medias",
+      "detecciones": {
+        "p": "aplicado",
+        "q": "no_aplicado",
+        "r": "no_aplicado",
+        "s": "no_aplicado"
+      },
+      "espera": {
+        "estado": "a_medias",
+        "valor": "uno"
+      },
+      "hallazgo": "ADR 0024 §3"
+    },
+    {
+      "ajuste": {
+        "caracteristica": "y",
+        "valores": [
+          {
+            "atomos": [
+              "p",
+              "q"
+            ],
+            "id": "uno"
+          },
+          {
+            "atomos": [
+              "r"
+            ],
+            "id": "dos"
+          },
+          {
+            "atomos": [
+              "s"
+            ],
+            "id": "tres"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "atomo-oculto-no-cuenta",
+      "detecciones": {
+        "p": "aplicado",
+        "q": "no_aplicado",
+        "r": "no_aplicado",
+        "s": "no_aplicado"
+      },
+      "espera": {
+        "estado": "actual",
+        "valor": "uno"
+      },
+      "hallazgo": "ADR 0024 §3",
+      "visibles": [
+        "p",
+        "r",
+        "s"
+      ]
+    },
+    {
+      "ajuste": {
+        "caracteristica": "y",
+        "valores": [
+          {
+            "atomos": [
+              "p",
+              "q"
+            ],
+            "id": "uno"
+          },
+          {
+            "atomos": [
+              "r"
+            ],
+            "id": "dos"
+          },
+          {
+            "atomos": [
+              "s"
+            ],
+            "id": "tres"
+          }
+        ]
+      },
+      "ausente": false,
+      "caso": "lo-ilegible-va-primero",
+      "detecciones": {
+        "p": "aplicado",
+        "q": "aplicado",
+        "r": "desconocido",
+        "s": "no_aplicado"
+      },
+      "espera": {
+        "estado": "no_se_pudo_leer",
+        "valor": null
+      },
+      "hallazgo": "ADR 0024 §3"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "ajuste",
+  "version_esquema": "1.5.0"
+}

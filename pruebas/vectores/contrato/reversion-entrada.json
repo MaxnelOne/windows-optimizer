@@ -329,6 +329,66 @@
       "registro": {
         "HKU\\S-1-5-21-1111111111-2222222222-3333333333-500": {}
       }
+    },
+    {
+      "caso": "la-0-4-revierte-una-entrada-de-bits-de-la-0-5",
+      "entrada": {
+        "accion": "establecer_valor",
+        "estado_previo": {
+          "clave_existia": true,
+          "crudo": {
+            "datos": "3500310030000000",
+            "tipo": 1
+          },
+          "tipo_dato": "REG_SZ",
+          "valor": "510",
+          "valor_existia": true
+        },
+        "estrategia": "restaurar_estado_previo",
+        "id_atomo": "reg-ad44640a5b110906",
+        "momento_utc": "2026-12-23T12:00:00Z",
+        "objetivo_resuelto": {
+          "colmena": "HKU",
+          "destino": "usuario",
+          "nombre": "Flags",
+          "ruta": "Control Panel\\Accessibility\\StickyKeys",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+          "vista": "nativa"
+        },
+        "requiere": "cerrar_sesion",
+        "resultado": "aplicado",
+        "secuencia": 1,
+        "tipo": "registro",
+        "tipo_dato": "REG_SZ",
+        "valor": "506"
+      },
+      "espera": {
+        "resultado": "revertido"
+      },
+      "hallazgo": "ADR 0024 §8.3 y A-01 de R: establecer_bits escrito como establecer_valor; un motor de la 0.4 lo revierte",
+      "motor_acciones": {
+        "registro": [
+          "crear_clave",
+          "eliminar_valor",
+          "establecer_valor"
+        ]
+      },
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "506"
+          }
+        }
+      },
+      "registro_final": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "510"
+          }
+        }
+      }
     }
   ],
   "formato": "vectores-contrato",

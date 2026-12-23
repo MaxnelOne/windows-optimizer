@@ -1,0 +1,381 @@
+{
+  "adr": "0024",
+  "atomos": {
+    "atajo-mayus-apagado": {
+      "accion": "establecer_bits",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-ad44640a5b110906",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Flags",
+        "ruta": "Control Panel\\Accessibility\\StickyKeys",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-c37973dc15f92a4c"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": {
+        "bits": 0,
+        "mascara": 4
+      }
+    },
+    "atajo-mayus-encendido": {
+      "accion": "establecer_bits",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-c37973dc15f92a4c",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Flags",
+        "ruta": "Control Panel\\Accessibility\\StickyKeys",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [
+          "reg-ad44640a5b110906"
+        ],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": {
+        "bits": 4,
+        "mascara": 4
+      }
+    },
+    "efecto-binario-apagado": {
+      "accion": "establecer_bits",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "cerrar_sesion",
+        "riesgo": "bajo"
+      },
+      "id": "reg-dc7087c79f9c1b81",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "UserPreferencesMask",
+        "ruta": "Control Panel\\Desktop",
+        "vista": "nativa"
+      },
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_BINARY",
+      "valor": {
+        "bits": "0000",
+        "mascara": "0002"
+      }
+    }
+  },
+  "casos": [
+    {
+      "aplica": [
+        "atajo-mayus-apagado"
+      ],
+      "caso": "apagar-el-atajo-y-revertir",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "3500310030000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": "510",
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+            "Flags": {
+              "tipo_dato": "REG_SZ",
+              "valor": "506"
+            }
+          }
+        },
+        "respaldo": [
+          {
+            "accion": "establecer_valor",
+            "tipo_dato": "REG_SZ",
+            "valor": "506"
+          }
+        ]
+      },
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias; A-01 de R: en el respaldo va como establecer_valor",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "510"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "efecto-binario-apagado"
+      ],
+      "caso": "apagar-un-bit-binario",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "9e1e078012000000",
+                "tipo": 3
+              },
+              "tipo_dato": "REG_BINARY",
+              "valor": "9e1e078012000000",
+              "valor_existia": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Desktop": {
+            "UserPreferencesMask": {
+              "tipo_dato": "REG_BINARY",
+              "valor": "9e1c078012000000"
+            }
+          }
+        },
+        "respaldo": [
+          {
+            "accion": "establecer_valor",
+            "tipo_dato": "REG_BINARY",
+            "valor": "9e1c078012000000"
+          }
+        ]
+      },
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias; A-01 de R: en el respaldo va como establecer_valor",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Desktop": {
+          "UserPreferencesMask": {
+            "tipo_dato": "REG_BINARY",
+            "valor": "9e1e078012000000"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "atajo-mayus-apagado"
+      ],
+      "caso": "ya-estaba-apagado",
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "3500300036000000",
+                "tipo": 1
+              },
+              "tipo_dato": "REG_SZ",
+              "valor": "506",
+              "valor_existia": true
+            },
+            "resultado": "ya_estaba_aplicado"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null
+        ],
+        "respaldo": [
+          {
+            "accion": "establecer_valor",
+            "tipo_dato": "REG_SZ",
+            "valor": "506"
+          }
+        ]
+      },
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias; A-01 de R: en el respaldo va como establecer_valor",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {
+          "Flags": {
+            "tipo_dato": "REG_SZ",
+            "valor": "506"
+          }
+        }
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "atajo-mayus-apagado"
+      ],
+      "caso": "falta-el-valor-no-se-crea",
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "estado": "completo",
+        "intentos": [
+          null
+        ],
+        "registro_aplicado": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {}
+        },
+        "registro_final": {
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {}
+        },
+        "respaldo": [
+          {
+            "accion": "establecer_valor",
+            "tipo_dato": "REG_SZ",
+            "valor": "0"
+          }
+        ]
+      },
+      "hallazgo": "ADR 0024: una función dentro de un valor que junta varias; A-01 de R: en el respaldo va como establecer_valor",
+      "registro": {
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Control Panel\\Accessibility\\StickyKeys": {}
+      },
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "sesion",
+  "version_esquema": "1.5.0"
+}

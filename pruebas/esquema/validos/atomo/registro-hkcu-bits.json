@@ -1,0 +1,101 @@
+{
+  "accion": "establecer_bits",
+  "alcance": "usuario",
+  "efectos": {
+    "directiva": {
+      "es_directiva": false
+    },
+    "requiere": "cerrar_sesion",
+    "riesgo": "bajo"
+  },
+  "id": "reg-ad44640a5b110906",
+  "objetivo": {
+    "colmena": "HKCU",
+    "nombre": "Flags",
+    "ruta": "Control Panel\\Accessibility\\StickyKeys",
+    "vista": "nativa"
+  },
+  "procedencia": [
+    {
+      "archivo": "src/application/collections/windows.yaml",
+      "clase": "hecho",
+      "clase_fuente": "proyecto",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 1200,
+        "hasta": 1200
+      },
+      "opcion": "DisableAdvertisingID",
+      "proyecto": "privacy-sexy",
+      "spdx": "AGPL-3.0-only"
+    },
+    {
+      "archivo": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+      "clase": "hecho",
+      "clase_fuente": "proyecto",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "extractor": {
+        "nombre": "ejemplo",
+        "version": "1.0.0"
+      },
+      "linea": {
+        "desde": 2100,
+        "hasta": 2100
+      },
+      "opcion": "AdvertisingID",
+      "proyecto": "sophia",
+      "spdx": "MIT"
+    }
+  ],
+  "relaciones": {
+    "conflictos": [],
+    "depende_de": []
+  },
+  "requisitos": {
+    "arquitecturas": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    },
+    "build": {
+      "evidencia": {
+        "fuente": "codigo_proyecto",
+        "nivel": "inferido",
+        "referencia": "sophia:src/Sophia_Script_for_Windows_11/Module/Sophia.psm1:2100"
+      },
+      "rangos": [
+        {
+          "minimo": 10240
+        }
+      ]
+    },
+    "ediciones": {
+      "evidencia": {
+        "fuente": "ninguna",
+        "nivel": "desconocido"
+      },
+      "incluye": [
+        "*"
+      ]
+    }
+  },
+  "reversion": {
+    "estrategia": "restaurar_estado_previo",
+    "motivo": "estado_previo_capturable",
+    "reversibilidad": "reversible"
+  },
+  "tipo": "registro",
+  "tipo_dato": "REG_SZ",
+  "valor": {
+    "bits": 0,
+    "mascara": 4
+  }
+}

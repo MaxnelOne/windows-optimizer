@@ -20,7 +20,7 @@ else:
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CATALOGO = os.path.join(RAIZ, 'catalogo')
 RUTA = os.path.join(CATALOGO, 'manifiesto.json')
-PATRONES = [('agrupacion/*.json', 'agrupacion'), ('atomos/*.json', 'lote'),
+PATRONES = [('agrupacion/*.json', 'agrupacion'), ('ajustes/*.json', 'ajustes'), ('atomos/*.json', 'lote'),
             ('datos/ediciones.json', 'ediciones'), ('i18n/*/*.json', 'textos')]
 
 

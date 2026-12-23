@@ -1,6 +1,7 @@
 # 0024. Activar, Desactivar y desplegables de valores
 
-Estado: **borrador revisado por R** (T-027-adr-0024: A-01 a A-03 resueltos acá; 0.5.0 por P-56; el superadministrador pasa a la 0.6.0). No cambia esquemas ni catálogo todavía. Decisiones del usuario: P-54, P-55 y U-1 a U-4
+Estado: **aceptado** (R, revisión T-027-adr-0024, f2de50f). Contrato **1.5.0**, para la 0.5.0 (P-56); el superadministrador pasa a la
+0.6.0. El contrato de T-019 (ADR 0023) se renumera a 1.6.0 cuando se una. Decisiones del usuario: P-54, P-55 y U-1 a U-4.
 (abajo, ya aprobadas).
 
 ## Contexto
@@ -119,7 +120,8 @@ hacen las fuentes (506, 58 o 0), pisa lo que la persona eligió en las otras ban
 - Cada función es un interruptor: dos `establecer_bits` sobre la misma máscara, que se excluyen por la regla de arriba.
 - **En el respaldo**, la entrada se escribe como `establecer_valor`, con el número entero que quedó y con el `id_atomo` del átomo
   de bits (A-01 de R). Revertir es lo mismo, reponer el valor entero que había, y así la leen de la 0.1 a la 0.5.
-  R-RSP-REG-ACCION no cambia.
+  R-RSP-REG-ACCION no cambia. Una entrada omitida sin poder leer el valor lleva el número que quedaría sobre cero: no se escribe
+  ni se revierte, y así el respaldo sigue sin acciones nuevas.
 - Revertir repone el valor entero que había, como cualquier registro: revertir vuelve a lo que había. Para cambiar solo esa
   función está el ajuste.
 - Hace efecto al volver a iniciar sesión (`requiere` `cerrar_sesion`). Llamar a `SystemParametersInfo` no sirve, porque el motor
@@ -148,7 +150,7 @@ Cada valor de un desplegable necesita su evidencia (punto 2). Los números de lo
 `MenuShowDelay`) entran como valores solo con 2 fuentes o Microsoft; si no, queda el de Windows más los que la tengan.
 
 ### 8. Compatibilidad
-Contrato **2.0.0 no hace falta**. Es MENOR (1.6.0 o la que siga) si cumple las tres condiciones del ADR 0022:
+Contrato **2.0.0 no hace falta**. Es MENOR (1.5.0) si cumple las tres condiciones del ADR 0022:
 1. **Ningún documento válido deja de serlo.** Todo es nuevo y opcional: la clase `ajustes`, sus etiquetas y la acción
    `establecer_bits`. R-REL-MISMO-OBJETIVO solo afloja, porque dos `establecer_bits` que no se pisan dejan de estar en conflicto;
    entre `establecer_valor` y `eliminar_valor` queda igual.
@@ -180,6 +182,20 @@ Además:
 - 38 opciones de varios átomos para el estado A medias;
 - los 6 interruptores con `establecer_bits`;
 - 21 contradictorios de dos estados, y los 17 de otros programas, con la misma regla.
+
+## Cómo queda en el contrato 1.5.0
+- `atomo.schema.json`: acción de registro `establecer_bits`, con `tipo_dato` (`REG_DWORD`, `REG_SZ` o `REG_BINARY`) y `valor` =
+  `{mascara, bits}` (R-REG-BITS-FORMA). Así la máscara entra en el id sin cambiar cómo se deriva. R-REG-BITS (semántica):
+  máscara distinta de cero, nada fuera de la máscara y el mismo largo en `REG_BINARY`. R-REL-MISMO-OBJETIVO compara la máscara.
+- `ajustes.schema.json` (clase `ajustes` del manifiesto, archivos `catalogo/ajustes/*.json`): `atomos` nuevos y `ajustes`, uno
+  por opción (`caracteristica`), con `valores` `{id, atomos, estado?, como_viene_windows?}`. Reglas R-AJU-OPCION, R-AJU-ATOMOS,
+  R-AJU-EXCLUYEN, R-AJU-ESTADO y R-AJU-UNICO. Textos: `ajuste.<opción>.titulo` y, en un desplegable,
+  `ajuste.<opción>.valor.<id>`. Etiquetas de estado en `ui.json` (`ui.ajuste.*`).
+- Referencia: `estado_ajuste` (§3), y `establecer_bits` en `detectar` y `preparar`, que lo pasa a `establecer_valor` en el
+  respaldo.
+- Vectores: `ajuste.json` (10 casos), `deteccion-bits.json` (10), `sesion-bits.json` (4) y, en `reversion-entrada.json`,
+  `la-0-4-revierte-una-entrada-de-bits-de-la-0-5`, con las acciones que conoce el motor de la 0.4.
+- Respaldo: sin cambios.
 
 ## Alternativas
 - **Desactivar = revertir.** No sirve en un equipo que el programa nunca tocó, y depende de un respaldo. Descartado por P-54.

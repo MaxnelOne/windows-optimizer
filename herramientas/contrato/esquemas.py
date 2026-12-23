@@ -16,7 +16,7 @@ else:
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DIR_ESQUEMAS = os.path.join(RAIZ, 'catalogo', 'esquema')
-CLASES = ['comun', 'atomo', 'lote', 'agrupacion', 'respaldo', 'ediciones', 'textos', 'proyectos', 'manifiesto']
+CLASES = ['comun', 'atomo', 'lote', 'agrupacion', 'ajustes', 'respaldo', 'ediciones', 'textos', 'proyectos', 'manifiesto']
 CONDICIONALES = {'if', 'then', 'else', 'not', 'anyOf', 'oneOf', 'allOf', 'contains', 'dependentSchemas'}
 
 

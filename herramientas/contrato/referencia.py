@@ -14,7 +14,7 @@ else:
     from . import canonico, crudo, idatomo, semantica
 
 MOTIVOS = ['MOTOR', 'EDICION', 'BUILD', 'ARQUITECTURA', 'USUARIO_DESTINO', 'IRREVERSIBLE', 'NO_APLICABLE', 'DEPENDENCIA']
-DE_VALOR = ('establecer_valor', 'eliminar_valor')
+DE_VALOR = ('establecer_valor', 'eliminar_valor', 'establecer_bits')
 m = canonico.minus_ascii
 
 
@@ -371,6 +371,8 @@ def detectar(atomo, reg, sid):
         return 'desconocido'
     if actual == AUSENTE:
         return 'no_aplicable'
+    if atomo['accion'] == 'establecer_bits' and semantica.cumple_bits(atomo, actual) is None:
+        return 'desconocido'  # falta el valor o no se lee como número: no se sabe qué poner en las otras banderas (ADR 0024)
     if 'colmena' not in o and sin_fuente(como_entrada(atomo), actual):
         # una aplicación instalada sin copia en el equipo: se puede quitar, pero solo vuelve desde la Tienda (ADR 0021)
         return 'sin_copia_local' if atomo['tipo'] == 'appx' else 'no_aplicable'
@@ -385,6 +387,17 @@ def omitir(entrada, codigo):
 def corta(atomo, hechas):
     """hechas: {id: entrada}. Un fallido u omitido corta a los que dependen de él."""
     return any(hechas[d]['resultado'] in ('fallido', 'omitido') for d in atomo['relaciones']['depende_de'] if d in hechas)
+
+
+def como_valor_entero(a, e, previo):
+    """Una entrada de establecer_bits va en el respaldo como establecer_valor con el número entero que queda (A-01 de R,
+    ADR 0024): así la leen y la revierten igual los motores de la 0.1 a la 0.4, que no conocen establecer_bits. Si quedó
+    omitida sin poder leer el valor, el número es el que quedaría sobre cero; no se escribe y no se revierte."""
+    t, v = a['tipo_dato'], a['valor']
+    base = semantica.numero_actual(t, previo) if isinstance(previo, dict) and 'valor_existia' in previo else None
+    if base is None or t == 'REG_BINARY' and len(base) < len(v['mascara']):
+        base = '00' * (len(v['mascara']) // 2) if t == 'REG_BINARY' else 0
+    return {**e, 'accion': 'establecer_valor', 'valor': semantica.con_bits(t, base, v['mascara'], v['bits'])}
 
 
 def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
@@ -409,6 +422,8 @@ def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
             e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
         elif previo == AUSENTE:
             e = omitir(e, 'OBJETIVO_INEXISTENTE')
+        elif a['accion'] == 'establecer_bits' and semantica.cumple_bits(a, previo) is None:
+            e = omitir(e, 'CAPTURA_IMPOSIBLE')
         elif 'colmena' not in o and queda_sin_fuente(e, previo, sin_copia) and not (irreversibles and a['tipo'] == 'appx'):
             e = omitir(e, 'FUENTE_NO_DISPONIBLE')
         else:
@@ -416,6 +431,8 @@ def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
                 e['estrategia'] = 'ninguna'
             e.update(estado_previo={k: v for k, v in previo.items() if k != 'aplicado'},
                      resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
+        if a['accion'] == 'establecer_bits':
+            e = como_valor_entero(a, e, previo)
         hechas[a['id']] = e
     return list(hechas.values())
 
@@ -853,12 +870,33 @@ def version_admitida(version_esquema):
     return version_esquema.split('.')[0] == '1'
 
 
+def estado_ajuste(ajuste, detecciones, visibles, ausente):
+    """Qué muestra un ajuste (ADR 0024 §3). detecciones: {id: resultado de detectar}; visibles: ids de átomos que pasan el
+    filtro; ausente: True si falta el valor de todos los objetivos del ajuste. Devuelve {'estado', 'valor'}: estado es
+    'sin_ajuste' (menos de dos valores visibles: se muestra como opción de un solo sentido), 'no_se_pudo_leer', 'actual',
+    'a_medias', 'sin_configurar' u 'otro_valor'; valor, el id del valor que corresponde o None."""
+    valores = [(v, [x for x in v['atomos'] if x in visibles]) for v in ajuste['valores']]
+    valores = [(v, xs) for v, xs in valores if xs]
+    if len(valores) < 2:
+        return {'estado': 'sin_ajuste', 'valor': None}
+    if any(detecciones[x] == 'desconocido' for _, xs in valores for x in xs):
+        return {'estado': 'no_se_pudo_leer', 'valor': None}
+    for v, xs in valores:
+        if all(detecciones[x] == 'aplicado' for x in xs):
+            return {'estado': 'actual', 'valor': v['id']}
+    medias = [(sum(detecciones[x] == 'aplicado' for x in xs), -i, v['id']) for i, (v, xs) in enumerate(valores) if len(xs) > 1]
+    medias = [x for x in medias if x[0] > 0]
+    if medias:
+        return {'estado': 'a_medias', 'valor': max(medias)[2]}
+    return {'estado': 'sin_configurar' if ausente else 'otro_valor', 'valor': None}
+
+
 def abrir_catalogo(manifiesto, contenido):
     """contenido: {ruta: texto}. Las clases desconocidas se ignoran."""
     if not version_admitida(manifiesto['version_esquema']):
         return 'rechazar'
     for f in manifiesto['archivos']:
-        if f['clase'] in ('agrupacion', 'ediciones', 'lote', 'textos'):
+        if f['clase'] in ('agrupacion', 'ajustes', 'ediciones', 'lote', 'textos'):
             texto = contenido.get(f['ruta'])
             if texto is None or hashlib.sha256(texto.encode('utf-8')).hexdigest() != f['sha256']:
                 return 'rechazar'
