@@ -2,7 +2,6 @@
 # mientras el motor no los trae.
 . ([IO.Path]::Combine($PSScriptRoot, 'comun.ps1'))
 . ([IO.Path]::Combine($PSScriptRoot, 'comun-consola.ps1'))
-. ([IO.Path]::Combine($PSScriptRoot, 'simulado-ajustes.ps1'))
 # Un tema con la opción suelta (desplegable de tres valores), el conjunto y un grupo de cuatro: las tres primeras son
 # interruptores y la cuarta, irreversible, queda como acción
 $c = New-CatalogoGrupos 1 4; [void](Add-AjustesSimulados $c 1)

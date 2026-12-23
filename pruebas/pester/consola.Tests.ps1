@@ -58,22 +58,19 @@ Describe 'Consola' {
         $e = @(Get-RespaldoEnDisco $s)[0].entradas
         "$($e.Count) $(@($e | Where-Object { Test-Revertible $_ }).Count) $($r.quedan) $(Test-Muestra $r.texto 'ui.aviso.nada_marcado')" | Should BeExactly '3 2 0 True'
     }
-    It 'marca lo que ya está aplicado, entero o en parte, y lo recalcula después de aplicar' {
-        $t = Get-Marcado $catalogo.Textos; $grupo = $catalogo.Textos['tema.modo-oscuro.titulo']
-        $fila = { param($cuadro, $titulo) @($cuadro | Where-Object { $_.Contains($titulo) -and $_.Contains($t['ui.marca.no']) })[0] }
+    It 'dice lo que ya está aplicado, entero o en parte, y lo recalcula después de aplicar' {
+        # Sin casillas ni marcas: lo dice la columna Ahora en una acción, y la cuenta en un grupo (ADR 0024)
+        $t = Get-Marcado $catalogo.Textos; $grupo = $abre + $catalogo.Textos['tema.modo-oscuro.titulo'] + $cierra; $sola = $abre + $catalogo.Textos["caracteristica.$($colores[2]).titulo"] + $cierra
+        $fila = { param($cuadro, $titulo) [string]@($cuadro | Where-Object { $_.Contains($titulo) })[0] }
         $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores) + $aplicar + 'Esc') $s; $c = $r.app.Pantalla.Cuadros
-        $sola = $catalogo.Textos["caracteristica.$($colores[2]).titulo"]
-        $ya = $t['ui.marca.aplicada_ascii']; $antes = $c[0]; $despues = $c[$c.Count - 1]
-        "$((& $fila $antes $sola).Contains($ya)) $((& $fila $antes $grupo).Contains($ya)) $((& $fila $despues $sola).Contains($ya)) $((& $fila $despues $grupo).Contains($ya))" | Should BeExactly 'False False True True'
-        # En una consola que tiene los símbolos; aplicada una sola parte del grupo
-        $s = New-SistemaPrueba (New-RegistroCatalogo); $c1 = $catalogo.Clone(); $c1.Textos = $t
-        $p = New-PantallaPrueba (@(Get-Marcar $colores[0]) + $aplicar + 'Esc') $t; $p.Simbolos = $true
-        [void](Start-Consola (New-App $c1 $s (Open-Sesion $s) $p)); $ultimo = $p.Cuadros[$p.Cuadros.Count - 1]
-        "$((& $fila $ultimo $grupo).Contains($t['ui.marca.aplicada_parte'])) $((& $fila $ultimo $sola).Contains($t['ui.marca.aplicada']))" | Should BeExactly 'True False'
-        Test-Muestra ($p.Salida -join "`n") 'ui.pie.leyenda' | Should Be $true
-        ($p.Salida -join "`n").Contains($t['ui.marca.aplicada_ascii']) | Should Be $false
-    }
-    It 'Esc vuelve un paso por vez sin revertir nada' {
+        $antes = $c[0]; $despues = $c[$c.Count - 1]
+        "$((& $fila $antes $sola).Contains($t['ui.estado.no_aplicado'])) $((& $fila $despues $sola).Contains($t['ui.estado.aplicado']))" | Should BeExactly 'True True'
+        (& $fila $despues $grupo) -match '2[^0-9]*$' | Should Be $true # las dos del grupo, aplicadas
+        # Aplicada una sola parte del grupo
+        $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores[0]) + $aplicar + 'Esc') $s
+        (& $fila @($r.app.Pantalla.Cuadros)[-1] $grupo) -match '1[^0-9]*$' | Should Be $true
+        Test-Muestra $r.texto 'ui.pie.leyenda_ajustes' | Should Be $true
+    }    It 'Esc vuelve un paso por vez sin revertir nada' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); [void](Invoke-Consola (@(Get-Marcar $colores) + $aplicar) $s); $antes = $s.Registro.Volcado()
         $r = Invoke-Consola @('ui.tecla.revertir', 'Enter', 'Enter', 'Esc', 'Esc', 'Esc', 'Esc', 'Abajo') $s
         $s.Registro.Volcado() | Should BeExactly $antes
@@ -252,7 +249,11 @@ Describe 'Grupos' {
     $c = New-CatalogoGrupos; $s = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s.Registro.Sembrar("HKU\$Sid\Software")
     $app = New-App $c $s (Open-Sesion $s) @{}; $v = New-VistaPrincipal $app
     function Invoke-Pasos($Teclas, $Estado = (New-Estado), $A = $app, $De = $v) { foreach ($t in $Teclas) { $Estado = Get-Paso $A $Estado @{ nombre = $t; letra = '' } $De (Get-Lista $De $Estado 80) 10 }; $Estado }
-    function Get-Filas($Estado, $A = $app, $De = $v) { @((Get-Cuadro $A $De $Estado 110 40).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '\[(Sí|No|Parte)\]' }) }
+    # Los renglones de las filas a la vista (sin encabezados): las opciones ya no tienen casilla (ADR 0024)
+    function Get-Filas($Estado, $A = $app, $De = $v) {
+        $q = Get-Cuadro $A $De $Estado 110 40; $i = @($De.Cabecera).Count + 2
+        @(for ($k = 0; $k -lt $q.Alto; $k++) { $f = $q.Lista.Filas[$q.Estado.Tope + $k]; if ($f.id) { $q.Lineas[$i + $k].t } })
+    }
     It 'empiezan plegados; derecha despliega, izquierda vuelve al grupo y pliega' {
         @(Get-Filas (New-Estado)).Count | Should Be 4
         $e = Invoke-Pasos 'Fin', 'Derecha'; "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 8'
@@ -263,9 +264,9 @@ Describe 'Grupos' {
     }
     It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
         $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
-        $g | Should Match '▼ \[Parte\] +Grupo 2 +!! NO SE DESHACE +1 de 4 en Sí, 0 aplicadas'
-        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*3 de 4 en Sí'
-        @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 4 en Sí'
+        $g | Should Match '▼ \[Parte\] +Grupo 2 +!! NO SE DESHACE +1 de 4 elegidas, 0 aplicadas'
+        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*3 de 4 elegidas'
+        @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 4 elegidas'
     }
     It 'el grupo entero no elige entre las que se excluyen, y lo avisa con sus nombres' {
         $e = Invoke-Pasos 'Fin', 'Espacio'
@@ -275,13 +276,13 @@ Describe 'Grupos' {
     }
     It 'una opción de un conjunto se ve marcada en los dos lugares y entra una sola vez en el plan' {
         $e = Invoke-Pasos 'Abajo', 'Espacio', 'Derecha'; $f = @(Get-Filas $e)
-        $f[1] | Should Match '\[Sí\] +Conjunto'; $f[2] | Should Match '\[Sí\] +¿Opción g1.03\?'; $f[4] | Should Match '\[Parte\] +Grupo 1'; $f[5] | Should Match '\[Parte\] +Grupo 2'
+        $f[1] | Should Match 'Conjunto .*→  Hacer$'; $f[2] | Should Match 'Opción g1.03 .*→  Hacer$'; $f[4] | Should Match '\[Parte\] +Grupo 1'; $f[5] | Should Match '\[Parte\] +Grupo 2'
         @((Get-PlanDe $app $e.Eleccion).orden).Count | Should Be 2
     }
     It 'lo irreversible se ve en la lista con marca y no solo color, también en la consola clásica (P-46)' {
         $f = @(Get-Filas (Invoke-Pasos 'Fin', 'Derecha'))
-        $f[3] | Should Match '► |▼ '; @($f | Where-Object { $_ -match 'Opción g2\.04\? +!! NO SE DESHACE' }).Count | Should Be 1
-        @($f | Where-Object { $_ -match 'Opción g2\.03\? +riesgo medio' }).Count | Should Be 1
+        $f[3] | Should Match '► |▼ '; @($f | Where-Object { $_ -match 'Opción g2\.04 +!! NO SE DESHACE' }).Count | Should Be 1
+        @($f | Where-Object { $_ -match 'Opción g2\.03 +riesgo medio' }).Count | Should Be 1
         $t = (Get-Cuadro $app $v (New-Estado) 110 40).Lineas.t -join "`n"; $t.Contains('ocultas') | Should Be $false
         $app.Pantalla.Simbolos | Should Not Be $true # sin símbolos: la marca es de ASCII
     }

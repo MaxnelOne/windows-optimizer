@@ -18,12 +18,12 @@ function Update-Estado($App) {
     $e = $s.Entorno.Clone(); $e.motor_acciones = $script:AccionesMotor; $e.usuario_destino = $sid; $e.proceso = $s.ProcesoSid
     $entradas = @(); $r = @($App.Sesion.Respaldos); for ($i = $r.Count - 1; $i -ge 0; $i--) { $entradas += $r[$i].Doc.entradas }
     Clear-LecturasPaquetes $s.Equipo
-    $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
+    $App.Detecciones = @{}; $App.Lecturas = @{}; $leidas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
         if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
         # Lo leído se guarda para mostrarlo en el detalle. Sin lectura: no se pudo
-        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion
+        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion; $leidas[$a.id] = $l
         if (-not $l.codigo -or $l.deteccion -ceq 'sin_copia_local') { $App.Lecturas[$a.id] = $l.captura }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
@@ -34,7 +34,7 @@ function Update-Estado($App) {
     $App.Ajustes = @{}
     if ($App.Catalogo.Ajustes) {
         foreach ($k in $App.Catalogo.Ajustes.Keys) {
-            $aj = $App.Catalogo.Ajustes[$k]; $r = Get-EstadoAjuste $aj $App.Detecciones $App.Motivos $App.Lecturas; if ($r.estado -ceq 'sin_ajuste') { continue }
+            $aj = $App.Catalogo.Ajustes[$k]; $r = Get-EstadoAjuste $aj $App.Detecciones $App.Motivos $leidas; if ($r.estado -ceq 'sin_ajuste') { continue }
             $vis = @(foreach ($v in $aj.valores) { foreach ($x in $v.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $v; break } } })
             $App.Ajustes[$k] = @{ ajuste = $aj; estado = $r.estado; valor = $r.valor; valores = $vis; opcion = (Get-ValorOpcion $App $k) }
         }

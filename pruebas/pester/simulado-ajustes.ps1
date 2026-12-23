@@ -30,7 +30,8 @@ $TextosCambiados = [ordered]@{
 }
 function Add-TextosAjustes($Textos) {
     foreach ($k in $TextosAjustes.Keys) { if (-not $Textos.ContainsKey($k)) { $Textos[$k] = $TextosAjustes[$k] } }
-    foreach ($k in $TextosCambiados.Keys) { $Textos[$k] = $TextosCambiados[$k] }
+    # Solo mientras sigan hablando de Sí
+    foreach ($k in $TextosCambiados.Keys) { if (([string]($Textos[$k] | ConvertTo-Json -Compress -Depth 4)).Contains('en Sí')) { $Textos[$k] = $TextosCambiados[$k] } }
 }
 
 # Un ajuste por cada opción de un solo átomo de registro REG_DWORD reversible: su valor, más quitarlo («como viene Windows»).
@@ -59,8 +60,8 @@ function Add-AjustesSimulados($C, [int]$Desplegables = 3, [int]$Maximo = 1000) {
     $n
 }
 
-# Lo que muestra un ajuste (ADR 0024 §3), como estado_ajuste de herramientas/contrato/referencia.py. Ausente: ninguna
-# lectura de sus átomos encontró el valor
+# Lo que muestra un ajuste (ADR 0024 §3), como estado_ajuste de herramientas/contrato/referencia.py. Lecturas: id de átomo
+# -> lo que devuelve Get-Lectura (captura, codigo, deteccion). Ausente: ninguna captura de sus átomos encontró el valor
 if (-not (Get-Command Get-EstadoAjuste -ErrorAction SilentlyContinue)) {
     # global: la consola la llama desde su propio ámbito, como llamará a la del motor
     function global:Get-EstadoAjuste($Ajuste, $Detecciones, $Motivos, $Lecturas) {
@@ -73,7 +74,7 @@ if (-not (Get-Command Get-EstadoAjuste -ErrorAction SilentlyContinue)) {
         foreach ($p in $valores) { if ($p.xs.Count -lt 2) { continue }; $k = @($p.xs | Where-Object { $Detecciones[$_] -ceq 'aplicado' }).Count; if ($k -gt $max) { $max = $k; $mejor = $p.v.id } }
         if ($mejor) { return @{ estado = 'a_medias'; valor = $mejor } }
         $ausente = $true
-        foreach ($p in $valores) { foreach ($x in $p.xs) { $l = $Lecturas[$x]; if ($l -and $l.ContainsKey('valor_existia') -and $l.valor_existia) { $ausente = $false } } }
+        foreach ($p in $valores) { foreach ($x in $p.xs) { $l = $Lecturas[$x].captura; if ($l -and $l.ContainsKey('valor_existia') -and $l.valor_existia) { $ausente = $false } } }
         @{ estado = $(if ($ausente) { 'sin_configurar' } else { 'otro_valor' }); valor = $null }
     }
 }

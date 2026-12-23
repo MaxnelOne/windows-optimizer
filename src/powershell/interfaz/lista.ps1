@@ -166,7 +166,8 @@ function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, 
     if ($Vista.Actual) { $ya = ' ' * $Marcas.ya.aplicada.Length; if ($Fila.actual) { $ya = $Marcas.ya[$Fila.actual] }; $marca += ' ' + $ya }
     $cursor = $Marcas.cursor; if (-not $aca) { $cursor = ' ' * $cursor.Length }
     $largo = $Anchos.titulo; if ($Fila.padre) { $largo -= 2 }
-    if ($Vista.Destino) { $marca = '' } else { $marca += ' ' }
+    # Con Destino, la casilla queda solo en los grupos, que se marcan enteros o en parte; en el resto, el lugar vacío
+    if ($Vista.Destino -and -not $Fila.nodo) { $marca = ' ' * $Marcas.si.Length }; $marca += ' '
     $t = $cursor + ' ' + $signo + $marca + (Get-Recortado $Fila.titulo $largo $Recorte).PadRight($largo)
     if ($Anchos.alerta) { $t += '  ' + (Get-Recortado ([string]$Fila.alerta) $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
     $e = Get-Recortado ([string]$dice) $Anchos.estado $Recorte; if ($destino) { $e = $e.PadRight($Anchos.estado) + '   ' + $destino }
@@ -228,7 +229,7 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
         # Todas del mismo ancho, para que los títulos queden en columna
         $mayor = 0; foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k] -and $marcas[$k].Length -gt $mayor) { $mayor = $marcas[$k].Length } }
         foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k]) { $marcas[$k] = $marcas[$k].PadRight($mayor) } }
-        $fijo = $marcas.cursor.Length + $marcas.si.Length + 4; if ($Vista.Destino) { $fijo = $marcas.cursor.Length + 3 + 24 }
+        $fijo = $marcas.cursor.Length + $marcas.si.Length + 4; if ($Vista.Destino) { $fijo += 24 }
         if ($Vista.Arbol) { $fijo += 2 }
         if ($Vista.Actual) { $marcas.ya = Get-MarcasActual $App; $fijo += $marcas.ya.aplicada.Length + 1 }
         $w = @{ todo = $Ancho; alerta = $lista.alerta; estado = $lista.estado }; $libre = $Ancho - $fijo - $w.estado; if ($w.alerta) { $libre -= $w.alerta + 2 }
@@ -237,7 +238,7 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
         $w.titulo = [Math]::Min($libre, $lista.titulo); $marcadas = New-Conjunto $e.Eleccion
         $cuerpo = @(foreach ($f in $cuerpo) { Get-Renglon $App $Vista $f $e $marcadas $w $marcas $recorte })
         if ($Vista.Columnas) {
-            $k = $Vista.Columnas; $sangria = ' ' * ($marcas.cursor.Length + 1 + $(if ($Vista.Arbol) { 2 } else { 0 }))
+            $k = $Vista.Columnas; $sangria = ' ' * ($marcas.cursor.Length + 1 + $marcas.si.Length + 1 + $(if ($Vista.Arbol) { 2 } else { 0 }))
             $x = $sangria + (Get-Recortado $k.titulo $w.titulo $recorte).PadRight($w.titulo); if ($w.alerta) { $x += '  ' + ''.PadRight($w.alerta) }
             $x += '  ' + (Get-Recortado $k.estado $w.estado $recorte).PadRight($w.estado) + '   ' + $k.destino
             $columnas = @{ t = $x.TrimEnd(); c = 'DarkGray' }

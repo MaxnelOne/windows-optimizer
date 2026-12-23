@@ -1,5 +1,7 @@
 ﻿# Lo que comparten las pruebas que manejan la consola con teclado simulado. Se carga después de comun.ps1
 $catalogo = Open-Catalogo "$Repo\catalogo"; $catalogo.Proyectos = Open-Proyectos "$Repo\catalogo"
+# Los textos de la 0.5 que A todavía no puso en ui.json (simulado-ajustes.ps1)
+. ([IO.Path]::Combine($PSScriptRoot, 'simulado-ajustes.ps1')); Add-TextosAjustes $catalogo.Textos
 # Marcas que no pueden salir de otro lado: todo lo que no quede entre ellas es un texto suelto en el código
 $abre = [string][char]0x27E6; $cierra = [string][char]0x27E7
 function Get-Marcado($Textos) {
