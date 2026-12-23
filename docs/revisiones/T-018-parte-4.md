@@ -49,3 +49,16 @@ ninguna `desaprovisionar` del catálogo tiene `depende_de`. Si quedara omitida o
 - El commit que B2 iba a pasar con `operaciones.ps1` y `equipo.Tests.ps1`: no había llegado al cerrar este informe.
 - Las pruebas nuevas de `consola.Tests.ps1` y `equipo.Tests.ps1` las leí por encima, no las corrí.
 - Los ensayos de VM (`datos-0.4.ps1`, `wu-largo.ps1`).
+
+## Cierre: `b82e5dc`
+Volví a correr las cuatro pruebas de arriba sobre `claude/t-017-motor` @ `b82e5dc`. Dan lo mismo que antes y quedan
+cerrados B-01 y B-02:
+- **B-01 (`b82e5dc`):** con las dos acciones en el mismo plan, la confirmación trae dos «No se puede deshacer.» y el
+  resumen dice «2 cambios tienen algún riesgo o quizá no se pueden deshacer». [C]
+- **B-02 (`d97fe15`):** la `desinstalar` queda sin vuelta solo si en una primera preparación la `desaprovisionar` del
+  mismo paquete quedó `pendiente`, como en la referencia de `fd27ce5`. [L] La prueba de B2 usa una `desaprovisionar` con
+  una dependencia cortada.
+- **Respaldo 1.4.0 (`c6554ac`):** el del mismo plan sale con `version_esquema` 1.4.0. El motor de main (la 0.3) lo
+  abre sin avisos ni bloqueo, y no le encuentra nada mal. [C]
+
+Veredicto: apto, sin pendientes.
