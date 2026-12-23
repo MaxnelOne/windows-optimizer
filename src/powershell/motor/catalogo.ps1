@@ -9,7 +9,7 @@ function Test-VersionAdmitida([string]$Version) { $Version.Split('.')[0] -ceq '1
 function Test-Catalogo($Manifiesto, $Contenido) {
     if (-not (Test-VersionAdmitida $Manifiesto.version_esquema)) { return 'rechazar' }
     foreach ($f in $Manifiesto.archivos) {
-        if ('agrupacion', 'ediciones', 'lote', 'textos' -cnotcontains $f.clase) { continue }
+        if ('agrupacion', 'ajustes', 'ediciones', 'lote', 'textos' -cnotcontains $f.clase) { continue }
         $b = $Contenido[$f.ruta]
         if ($null -eq $b -or [OptimizerRebuild.Texto]::Sha256($b) -cne $f.sha256) { return 'rechazar' }
     }
@@ -19,7 +19,7 @@ function Test-Catalogo($Manifiesto, $Contenido) {
 # Los esquemas del contrato, para reconocer lo que el motor no entiende y validar los respaldos
 function Open-Esquemas([string]$Carpeta) {
     $e = New-Object OptimizerRebuild.Esquemas
-    foreach ($n in 'comun', 'atomo', 'lote', 'agrupacion', 'respaldo', 'ediciones', 'textos', 'proyectos', 'manifiesto') {
+    foreach ($n in 'comun', 'atomo', 'lote', 'agrupacion', 'ajustes', 'respaldo', 'ediciones', 'textos', 'proyectos', 'manifiesto') {
         $e.Agregar("$n.schema.json", [OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText([IO.Path]::Combine($Carpeta, "$n.schema.json"), $script:Utf8)))
     }
     $e
@@ -39,14 +39,16 @@ function Open-Catalogo([string]$Carpeta, [string[]]$Idiomas = @()) {
     }
     if ((Test-Catalogo $man $contenido) -cne 'usar') { return $null }
 
-    $c = @{ Manifiesto = $man; Esquemas = $esquemas; Atomos = @(); PorId = @{}; Temas = @(); Caracteristicas = @(); Familias = @{}; Textos = $null }
+    $c = @{ Manifiesto = $man; Esquemas = $esquemas; Atomos = @(); PorId = @{}; Temas = @(); Caracteristicas = @(); Ajustes = @{}; Familias = @{}; Textos = $null }
     $textos = @{}
     foreach ($f in $man.archivos) {
-        if ('agrupacion', 'ediciones', 'lote', 'textos' -cnotcontains $f.clase) { continue }
+        if ('agrupacion', 'ajustes', 'ediciones', 'lote', 'textos' -cnotcontains $f.clase) { continue }
         $doc = [OptimizerRebuild.Json]::Leer($script:Utf8.GetString($contenido[$f.ruta]))
         switch -CaseSensitive ($f.clase) {
             'lote' { foreach ($a in $doc.atomos) { $c.Atomos += $a; $c.PorId[$a.id] = $a } }
             'agrupacion' { $c.Temas += $doc.temas; $c.Caracteristicas += $doc.caracteristicas }
+            # Los átomos de los valores nuevos van con los demás, sin estar en ninguna característica (ADR 0024)
+            'ajustes' { foreach ($a in $doc.atomos) { $c.Atomos += $a; $c.PorId[$a.id] = $a }; foreach ($x in $doc.ajustes) { $c.Ajustes[$x.caracteristica] = $x } }
             'ediciones' { foreach ($e in $doc.ediciones) { $c.Familias[[OptimizerRebuild.Texto]::Minusculas($e.edition_id)] = $e.familia } }
             'textos' { if (-not $textos[$doc.idioma]) { $textos[$doc.idioma] = @() }; $textos[$doc.idioma] += $doc.textos }
         }
