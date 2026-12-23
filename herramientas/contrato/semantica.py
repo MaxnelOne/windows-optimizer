@@ -21,6 +21,11 @@ REGLAS = {
     'R-REL-CICLO': 'Las dependencias no forman ciclos.',
     'R-REL-DEP-CONFLICTO': 'Un átomo no depende de un átomo con el que está en conflicto.',
     'R-REL-MISMO-OBJETIVO': 'Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. No alcanza a comando.',
+    'R-AJU-OPCION': 'Un ajuste es de una opción que existe, hay uno solo por opción, y los átomos de la opción son exactamente uno de sus valores (ADR 0024).',
+    'R-AJU-ATOMOS': 'Los átomos de un valor existen en el catálogo o en el archivo de ajustes, y cada átomo del archivo de ajustes está en un solo valor y en ninguna opción.',
+    'R-AJU-EXCLUYEN': 'Los valores de un ajuste se excluyen de a pares: algún átomo de uno está en conflicto con alguno del otro (ADR 0017, ADR 0024).',
+    'R-AJU-ESTADO': 'Un ajuste de dos valores es un interruptor: los dos llevan estado, uno activada y otro desactivada. Con tres o más, ninguno lleva estado.',
+    'R-AJU-UNICO': 'Los ids de los valores de un ajuste no se repiten, y a lo sumo uno es como_viene_windows.',
     'R-EFE-POLICIES': 'Un átomo de registro bajo SOFTWARE\\Policies o SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies (sin distinguir mayúsculas) tiene es_directiva true.',
     'R-I18N-FALTA': 'El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema.',
     'R-PROC-PROYECTO': 'procedencia.proyecto está en catalogo/datos/proyectos.json, que solo admite fuentes con estado solo_hechos (HoneCtrl está excluido, también como fuente secundaria).',
@@ -259,6 +264,65 @@ def validar_lote(lote, textos_base, proyectos, externos=frozenset()):
     res = validar_atomos([(str(i), a) for i, a in enumerate(lote['atomos'])], textos_base, proyectos, externos)
     for i, errs in res.items():
         salida += [(r, f'/atomos/{i}{p}', m) for r, p, m in errs]
+    return sorted(set(salida))
+
+
+def textos_ajustes(doc):
+    """(obligatorias, opcionales) de un archivo de ajustes: el título de cada ajuste y la etiqueta de cada valor de un desplegable."""
+    obligatorias = []
+    for j in doc['ajustes']:
+        base = f'ajuste.{j["caracteristica"]}.'
+        obligatorias.append(base + 'titulo')
+        if len(j['valores']) > 2:
+            obligatorias += [f'{base}valor.{v["id"]}' for v in j['valores']]
+    return obligatorias, []
+
+
+def validar_ajustes(doc, agrupacion, atomos_catalogo, textos_base, proyectos):
+    """agrupacion: la del catálogo. atomos_catalogo: {id: átomo} de los lotes."""
+    salida = []
+    propios = {a['id']: a for a in doc['atomos']}
+    todos = {**atomos_catalogo, **propios}
+    if not _ordenado(list(propios)):
+        salida.append(('R-ORDEN', '/atomos', 'no están ordenados por id'))
+    if not _ordenado([j['caracteristica'] for j in doc['ajustes']]):
+        salida.append(('R-ORDEN', '/ajustes', 'no están ordenados por caracteristica'))
+    # los átomos propios se validan junto con los del catálogo, para ver conflictos de los dos lados
+    res = validar_atomos([(f'/atomos/{i}', a) for i, a in enumerate(doc['atomos'])] +
+                         [(f'catalogo:{i}', a) for i, a in atomos_catalogo.items()], textos_base, proyectos)
+    for n, errs in res.items():
+        if n.startswith('/atomos/'):
+            salida += [(r, n + p, m) for r, p, m in errs]
+    opciones = {c['id']: c for c in agrupacion['caracteristicas']}
+    en_opciones = {x for c in agrupacion['caracteristicas'] for x in c['atomos']}
+    usados, vistos = {}, set()
+    for i, j in enumerate(doc['ajustes']):
+        ruta = f'/ajustes/{i}'
+        c = opciones.get(j['caracteristica'])
+        if c is None or j['caracteristica'] in vistos:
+            salida.append(('R-AJU-OPCION', ruta + '/caracteristica', 'no es una opción de la agrupación o ya tiene ajuste'))
+        elif sum(set(v['atomos']) == set(c['atomos']) for v in j['valores']) != 1:
+            salida.append(('R-AJU-OPCION', ruta + '/valores', 'los átomos de la opción no son exactamente uno de los valores'))
+        vistos.add(j['caracteristica'])
+        ids = [v['id'] for v in j['valores']]
+        if len(set(ids)) != len(ids) or sum('como_viene_windows' in v for v in j['valores']) > 1:
+            salida.append(('R-AJU-UNICO', ruta + '/valores', 'ids repetidos o más de un como_viene_windows'))
+        estados = [v.get('estado') for v in j['valores']]
+        if (sorted(map(str, estados)) != ['activada', 'desactivada']) if len(estados) == 2 else any(estados):
+            salida.append(('R-AJU-ESTADO', ruta + '/valores', 'dos valores: activada y desactivada; tres o más: sin estado'))
+        for k, v in enumerate(j['valores']):
+            for x in v['atomos']:
+                if x not in todos:
+                    salida.append(('R-AJU-ATOMOS', f'{ruta}/valores/{k}/atomos', f'{x} no existe'))
+                elif x in propios:
+                    usados.setdefault(x, []).append(ruta)
+        for k, v in enumerate(j['valores']):
+            for w in j['valores'][k + 1:]:
+                if not any(y in todos.get(x, {}).get('relaciones', {}).get('conflictos', []) for x in v['atomos'] for y in w['atomos']):
+                    salida.append(('R-AJU-EXCLUYEN', f'{ruta}/valores/{k}', f'no se excluye con {w["id"]}'))
+    for x in propios:
+        if len(usados.get(x, [])) != 1 or x in en_opciones:
+            salida.append(('R-AJU-ATOMOS', '/atomos', f'{x} tiene que estar en un solo valor y en ninguna opción'))
     return sorted(set(salida))
 
 

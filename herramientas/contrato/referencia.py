@@ -853,12 +853,33 @@ def version_admitida(version_esquema):
     return version_esquema.split('.')[0] == '1'
 
 
+def estado_ajuste(ajuste, detecciones, visibles, ausente):
+    """Qué muestra un ajuste (ADR 0024 §3). detecciones: {id: resultado de detectar}; visibles: ids de átomos que pasan el
+    filtro; ausente: True si falta el valor de todos los objetivos del ajuste. Devuelve {'estado', 'valor'}: estado es
+    'sin_ajuste' (menos de dos valores visibles: se muestra como opción de un solo sentido), 'no_se_pudo_leer', 'actual',
+    'a_medias', 'sin_configurar' u 'otro_valor'; valor, el id del valor que corresponde o None."""
+    valores = [(v, [x for x in v['atomos'] if x in visibles]) for v in ajuste['valores']]
+    valores = [(v, xs) for v, xs in valores if xs]
+    if len(valores) < 2:
+        return {'estado': 'sin_ajuste', 'valor': None}
+    if any(detecciones[x] == 'desconocido' for _, xs in valores for x in xs):
+        return {'estado': 'no_se_pudo_leer', 'valor': None}
+    for v, xs in valores:
+        if all(detecciones[x] == 'aplicado' for x in xs):
+            return {'estado': 'actual', 'valor': v['id']}
+    medias = [(sum(detecciones[x] == 'aplicado' for x in xs), -i, v['id']) for i, (v, xs) in enumerate(valores) if len(xs) > 1]
+    medias = [x for x in medias if x[0] > 0]
+    if medias:
+        return {'estado': 'a_medias', 'valor': max(medias)[2]}
+    return {'estado': 'sin_configurar' if ausente else 'otro_valor', 'valor': None}
+
+
 def abrir_catalogo(manifiesto, contenido):
     """contenido: {ruta: texto}. Las clases desconocidas se ignoran."""
     if not version_admitida(manifiesto['version_esquema']):
         return 'rechazar'
     for f in manifiesto['archivos']:
-        if f['clase'] in ('agrupacion', 'ediciones', 'lote', 'textos'):
+        if f['clase'] in ('agrupacion', 'ajustes', 'ediciones', 'lote', 'textos'):
             texto = contenido.get(f['ruta'])
             if texto is None or hashlib.sha256(texto.encode('utf-8')).hexdigest() != f['sha256']:
                 return 'rechazar'

@@ -4,6 +4,7 @@ Formato de los archivos: pruebas/vectores/contrato/README.md. Los motores leen l
 """
 import copy
 import glob
+import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 
@@ -150,6 +151,17 @@ def _apertura(c, atomos, doc, esq):
     return 'usar' if ref.version_admitida(c['respaldo_version_esquema']) else 'rechazar', c['espera']
 
 
+def _respaldo_anterior(c, atomos, doc, esq):
+    """Un respaldo que escribió una versión anterior (P-57): se abre y se revierte en orden inverso, como lo hacía esa versión."""
+    apertura = ref.leer_archivo({'texto': json.dumps(c['respaldo'])}, esq)[0]
+    reg = Registro(c['registro'], None, c.get('equipo'))
+    entradas = c['respaldo']['entradas']
+    obtenido = {'apertura': apertura, 'intentos': ref.revertir_varias(entradas, list(range(len(entradas)))[::-1], reg), 'registro_final': reg.volcado()}
+    if 'equipo' in c:
+        obtenido['equipo_final'] = {k: {x['nombre']: {a: b for a, b in x.items() if a != 'nombre'} for x in v.values()} for k, v in reg.equipo.items() if v}
+    return obtenido, c['espera']
+
+
 def _requiere(c, atomos, doc, esq):
     return ref.juntar_requiere(c['entradas']), c['espera']
 
@@ -208,7 +220,11 @@ def _arbol(c, atomos, doc, esq):
     return {'marcadas': sorted(marcadas), 'desmarcadas': fuera, 'elegir': elegir, 'plan': [nombres[x] for x in p.get('orden', [])]}, c['espera']
 
 
-TEMAS = {'arbol': _arbol, 'vista': _vista, 'carpeta': _carpeta, 'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
+def _ajuste(c, atomos, doc, esq):
+    return ref.estado_ajuste(c['ajuste'], c['detecciones'], set(c.get('visibles', c['detecciones'])), c.get('ausente', False)), c['espera']
+
+
+TEMAS = {'ajuste': _ajuste, 'arbol': _arbol, 'vista': _vista, 'carpeta': _carpeta, 'sesion': _sesion, 'espacio': _espacio, 'codificacion': _codificacion, 'reversion_entrada': _reversion_entrada, 'deshecho': _deshecho, 'apertura': _apertura, 'respaldo_anterior': _respaldo_anterior, 'requiere': _requiere, 'deteccion': _deteccion, 'ida_y_vuelta': _ida_y_vuelta, 'reversion_varias': _reversion_varias,
          'filtro': _filtro, 'plan': _plan, 'interrupcion': _interrupcion, 'raiz': _raiz}
 
 
