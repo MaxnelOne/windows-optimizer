@@ -114,6 +114,40 @@
           "value": true
         }
       ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "valor-irreversible",
+      "espera": [
+        "R-AJU-EXCLUYEN",
+        "R-AJU-REVERSIBLE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": [
+            "apx-1101c01e46e0aae3"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "valor-que-no-vuelve-entero",
+      "espera": [
+        "R-AJU-EXCLUYEN",
+        "R-AJU-REVERSIBLE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": [
+            "apx-b3ba00f9595ae829"
+          ]
+        }
+      ]
     }
   ],
   "clase": "ajustes"

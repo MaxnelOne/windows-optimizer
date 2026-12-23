@@ -25,6 +25,7 @@ REGLAS = {
     'R-AJU-ATOMOS': 'Los átomos de un valor existen en el catálogo o en el archivo de ajustes, y cada átomo del archivo de ajustes está en un solo valor y en ninguna opción.',
     'R-AJU-EXCLUYEN': 'Los valores de un ajuste se excluyen de a pares: algún átomo de uno está en conflicto con alguno del otro (ADR 0017, ADR 0024).',
     'R-AJU-ESTADO': 'Un ajuste de dos valores es un interruptor: los dos llevan estado, uno activada y otro desactivada. Con tres o más, ninguno lleva estado.',
+    'R-AJU-REVERSIBLE': 'Todos los átomos de un ajuste son reversibles: reversibilidad reversible, sin no_vuelve, y ninguno es appx ni capacidad (ADR 0024 §5).',
     'R-AJU-UNICO': 'Los ids de los valores de un ajuste no se repiten, y a lo sumo uno es como_viene_windows.',
     'R-EFE-POLICIES': 'Un átomo de registro bajo SOFTWARE\\Policies o SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies (sin distinguir mayúsculas) tiene es_directiva true.',
     'R-I18N-FALTA': 'El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema.',
@@ -314,8 +315,12 @@ def validar_ajustes(doc, agrupacion, atomos_catalogo, textos_base, proyectos):
             for x in v['atomos']:
                 if x not in todos:
                     salida.append(('R-AJU-ATOMOS', f'{ruta}/valores/{k}/atomos', f'{x} no existe'))
-                elif x in propios:
-                    usados.setdefault(x, []).append(ruta)
+                else:
+                    r = todos[x]['reversion']
+                    if r.get('reversibilidad') != 'reversible' or 'no_vuelve' in r or todos[x]['tipo'] in ('appx', 'capacidad'):
+                        salida.append(('R-AJU-REVERSIBLE', f'{ruta}/valores/{k}/atomos', f'{x} no se puede elegir y volver atrás'))
+                    if x in propios:
+                        usados.setdefault(x, []).append(ruta)
         for k, v in enumerate(j['valores']):
             for w in j['valores'][k + 1:]:
                 if not any(y in todos.get(x, {}).get('relaciones', {}).get('conflictos', []) for x in v['atomos'] for y in w['atomos']):
@@ -397,6 +402,48 @@ def titulos_repetidos(textos):
             otra = vistos.setdefault((clase, ' '.join(re.findall(r'\w+', sin_tildes(texto)))), clave)
             if otra != clave:
                 salida.append(f'{clave}: tiene el mismo título que {otra}')
+    return salida
+
+
+NOMBRES_DE_FUNCION = ('Encontrar mi dispositivo',)  # así se llama la función en Windows, aunque empiece con un verbo
+VACIAS = {'a', 'al', 'con', 'de', 'del', 'el', 'en', 'entre', 'la', 'las', 'los', 'para', 'por', 'tu', 'tus', 'un', 'una', 'y', 'o'}
+
+
+def _palabras(texto):
+    return [p for p in re.findall(r'\w+', sin_tildes(texto)) if p not in VACIAS]
+
+
+def titulos_de_ajustes(textos, agrupacion):
+    """Títulos de los ajustes (ADR 0024): el nombre de la función, sin verbo, que se lee con Activada o Desactivada al lado.
+    Ninguno se repite, y dos del mismo tema con la misma palabra principal (la primera con contenido) no comparten casi todas
+    las demás. Lo que esto no ve lo revisa una lectura."""
+    tema = {c['id']: c['tema'] for c in agrupacion['caracteristicas']}
+    titulos = {k[len('ajuste.'):-len('.titulo')]: v for k, v in textos.items() if k.startswith('ajuste.') and k.endswith('.titulo')}
+    salida, vistos = [], {}
+    for car, texto in sorted(titulos.items()):
+        palabras = re.findall(r'\w+', texto)
+        if texto in NOMBRES_DE_FUNCION:
+            pass
+        elif not palabras or palabras[0] in VERBOS or re.fullmatch(r'\w+(ar|er|ir)', sin_tildes(palabras[0])) and palabras[0][0].isupper() \
+                and sin_tildes(palabras[0]) not in ('lugar', 'hogar', 'mar', 'tener'):
+            salida.append(f'ajuste.{car}.titulo: empieza con un verbo')
+        if re.search(r'[¿?.:]', texto):
+            salida.append(f'ajuste.{car}.titulo: lleva signos')
+        if [p for p in palabras if sin_tildes(p) in NEGACIONES]:
+            salida.append(f'ajuste.{car}.titulo: niega')
+        clave = ' '.join(re.findall(r'\w+', sin_tildes(texto)))
+        if clave in vistos:
+            salida.append(f'ajuste.{car}.titulo: tiene el mismo título que ajuste.{vistos[clave]}.titulo')
+        vistos.setdefault(clave, car)
+    lista = sorted(titulos)
+    for i, a in enumerate(lista):
+        for b in lista[i + 1:]:
+            if tema.get(a) != tema.get(b):
+                continue
+            la, lb = _palabras(titulos[a]), _palabras(titulos[b])
+            pa, pb = set(la), set(lb)
+            if la and lb and la[0] == lb[0] and (pa <= pb or pb <= pa or len(pa & pb) * 2 >= len(pa | pb)):
+                salida.append(f'ajuste.{a}.titulo y ajuste.{b}.titulo se pueden confundir: «{titulos[a]}» y «{titulos[b]}»')
     return salida
 
 

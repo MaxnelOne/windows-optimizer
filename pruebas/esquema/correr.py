@@ -292,6 +292,8 @@ def main(argv):
     print(f'[3] documentos válidos que pasan: {ok_val}/{len(validos)}')
 
     agrupados = {x for clase, r, doc, *_ in validos if clase == 'agrupacion' and r.startswith('catalogo/') for c in doc['caracteristicas'] for x in c['atomos']}
+    # los átomos de un archivo de ajustes se alcanzan desde el ajuste de su opción (ADR 0024)
+    agrupados |= {x for clase, r, doc, *_ in validos if clase == 'ajustes' and r.startswith('catalogo/') for j in doc['ajustes'] for v in j['valores'] for x in v['atomos']}
     sueltos = sorted(ctx.ids_reales() - agrupados)
     print(f'[3b] átomos del catálogo alcanzables desde un tema: {len(ctx.ids_reales()) - len(sueltos)}/{len(ctx.ids_reales())}')
     fallas += [f'átomo sin característica: {i}' for i in sueltos]
@@ -303,7 +305,8 @@ def main(argv):
     print(f'[3d] árboles de prueba con el resultado esperado (ADR 0017): {len(arboles) - len(mal)}/{len(arboles)}')
     fallas += [f'árbol {n}: espera {e}, obtuvo {o}' for n, e, o in mal]
     publicados = {k: v for clase, r, doc, *_ in validos if clase == 'textos' and r.startswith('catalogo/i18n/es/') for k, v in doc['textos'].items()}
-    confusos = semantica.titulos_confusos(publicados)
+    agr_real = canonico.leer(os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json'))[0]
+    confusos = semantica.titulos_confusos(publicados) + semantica.titulos_de_ajustes(publicados, agr_real)
     cuantos = sum(k.endswith('.titulo') and k.startswith(('atomo.', 'caracteristica.')) for k in publicados)
     print(f'[3e] títulos que no se leen como pregunta de sí o no (RF-21): {len(confusos)} problemas en {cuantos} opciones y átomos')
     fallas += confusos + ([] if cuantos else ['sin títulos para revisar'])
