@@ -43,9 +43,10 @@ function Set-Equipamiento($Equipo, $De) {
     }
     foreach ($n in $De.apps.Keys) {
         $x = $De.apps[$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
-        $a = $Equipo.App($n, $null); $i = $a.Instalado; $p = $a.Aprovisionado
-        if ($x.ContainsKey('instalado')) { $i = $x.instalado }; if ($x.ContainsKey('aprovisionado')) { $p = $x.aprovisionado }
-        $Equipo.SembrarApp($n, $i, $p); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+        $a = $Equipo.Guardada($n); $v = @{ instalado = $false; aprovisionado = $false; otras_cuentas = $false; preparado = $false }
+        if ($a) { $v = @{ instalado = $a.Instalado; aprovisionado = $a.Aprovisionado; otras_cuentas = $a.OtrasCuentas; preparado = $a.Preparado } }
+        foreach ($k in @($v.Keys)) { if ($x.ContainsKey($k)) { $v[$k] = [bool]$x[$k] } }
+        $Equipo.SembrarApp($n, $v.instalado, $v.aprovisionado, $v.otras_cuentas, $v.preparado); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
     }
     foreach ($k in 'caracteristicas', 'capacidades') {
         foreach ($n in $De[$k].Keys) {

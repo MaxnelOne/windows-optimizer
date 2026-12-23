@@ -193,7 +193,12 @@ function Set-PaqueteSembrado($Equipo, [string]$Tipo, $Objetivo, $Captura, $Atomo
     if (-not $Captura) { $Equipo.Fallar($n, 'ilegible'); return }
     if ($Captura.existia -eq $false) { return }
     switch -CaseSensitive ($Tipo) {
-        'appx' { $Equipo.SembrarApp($n, $Captura.instalado, $Captura.aprovisionado) }
+        'appx' {
+            # Lo leído para la imagen es lo que se lista para todas (-AllUsers): va como otra cuenta y no pisa lo de la cuenta
+            $g = $Equipo.Guardada($n)
+            if ($Objetivo.ambito -ceq 'imagen') { $Equipo.SembrarApp($n, ($g -and $g.Instalado), $Captura.aprovisionado, ($Captura.instalado -and -not ($g -and $g.Instalado)), $false) }
+            else { $Equipo.SembrarApp($n, $Captura.instalado, $Captura.aprovisionado, ($g -and $g.OtrasCuentas), ($g -and $g.Preparado)) }
+        }
         'caracteristica_opcional' { $Equipo.SembrarCaracteristica($n, $Captura.estado) }
         'capacidad' { $Equipo.SembrarCapacidad($n, $Captura.estado) }
         # Lo que deja el comando no se sabe sin correrlo: aplicado, la captura; si no, algo distinto
