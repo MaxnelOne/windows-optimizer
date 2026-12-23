@@ -41,3 +41,15 @@ Con un caso inválido que la pruebe.
   registro. Para servicios, tareas y características, que no «faltan», conviene que el vector `ajuste.json` fije que
   `ausente` es falso, o decirlo en la docstring.
 - Hoy no hay ningún archivo en `catalogo/ajustes/`: la clase existe, pero el catálogo publicado no la usa todavía.
+
+## Agregado: `db1fa94` (simulador de aplicaciones como Windows)
+- Con `db1fa94`, `correr.py` da `RESULTADO: OK`, con 449/449 vectores. [C]
+- El cambio de la referencia: en el ámbito imagen, `instalado` ahora es lo que lista `-AllUsers`, que incluye otras
+  cuentas y la app preparada sin ninguna cuenta, y `dejar` no lo escribe. Coincide con el motor de PowerShell, que para
+  la imagen ya lista con `-AllUsers` (`Paquetes.cs`, sin SID). [L]
+- No cambia ningún resultado: en el catálogo, la imagen solo tiene `desaprovisionar` (27 átomos), y los 69 `desinstalar`
+  son de usuario. `desaprovisionar` tiene estrategia `ninguna` y se compara solo en `aprovisionado` (ADR 0022), así que
+  que `instalado` quede listado en la imagen no afecta la detección ni la comparación entre fases. [L]
+- No corrí los dos casos nuevos contra el motor de PowerShell: no hay un ejecutor de vectores de sesión sin Pester. [L]
+
+Veredicto sin cambios: apto con M-01.
