@@ -14,7 +14,7 @@ else:
     from . import canonico, crudo, idatomo, semantica
 
 MOTIVOS = ['MOTOR', 'EDICION', 'BUILD', 'ARQUITECTURA', 'USUARIO_DESTINO', 'IRREVERSIBLE', 'NO_APLICABLE', 'DEPENDENCIA']
-DE_VALOR = ('establecer_valor', 'eliminar_valor', 'establecer_bits')
+DE_VALOR = ('establecer_valor', 'eliminar_valor')
 m = canonico.minus_ascii
 
 
@@ -371,8 +371,6 @@ def detectar(atomo, reg, sid):
         return 'desconocido'
     if actual == AUSENTE:
         return 'no_aplicable'
-    if atomo['accion'] == 'establecer_bits' and semantica.cumple_bits(atomo, actual) is None:
-        return 'desconocido'  # falta el valor o no se lee como número: no se sabe qué poner en las otras banderas (ADR 0024)
     if 'colmena' not in o and sin_fuente(como_entrada(atomo), actual):
         # una aplicación instalada sin copia en el equipo: se puede quitar, pero solo vuelve desde la Tienda (ADR 0021)
         return 'sin_copia_local' if atomo['tipo'] == 'appx' else 'no_aplicable'
@@ -387,17 +385,6 @@ def omitir(entrada, codigo):
 def corta(atomo, hechas):
     """hechas: {id: entrada}. Un fallido u omitido corta a los que dependen de él."""
     return any(hechas[d]['resultado'] in ('fallido', 'omitido') for d in atomo['relaciones']['depende_de'] if d in hechas)
-
-
-def como_valor_entero(a, e, previo):
-    """Una entrada de establecer_bits va en el respaldo como establecer_valor con el número entero que queda (A-01 de R,
-    ADR 0024): así la leen y la revierten igual los motores de la 0.1 a la 0.4, que no conocen establecer_bits. Si quedó
-    omitida sin poder leer el valor, el número es el que quedaría sobre cero; no se escribe y no se revierte."""
-    t, v = a['tipo_dato'], a['valor']
-    base = semantica.numero_actual(t, previo) if isinstance(previo, dict) and 'valor_existia' in previo else None
-    if base is None or t == 'REG_BINARY' and len(base) < len(v['mascara']):
-        base = '00' * (len(v['mascara']) // 2) if t == 'REG_BINARY' else 0
-    return {**e, 'accion': 'establecer_valor', 'valor': semantica.con_bits(t, base, v['mascara'], v['bits'])}
 
 
 def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
@@ -422,8 +409,6 @@ def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
             e = omitir(e, 'COLMENA_NO_CARGADA' if sin_colmena(o, reg) else 'CAPTURA_IMPOSIBLE')
         elif previo == AUSENTE:
             e = omitir(e, 'OBJETIVO_INEXISTENTE')
-        elif a['accion'] == 'establecer_bits' and semantica.cumple_bits(a, previo) is None:
-            e = omitir(e, 'CAPTURA_IMPOSIBLE')
         elif 'colmena' not in o and queda_sin_fuente(e, previo, sin_copia) and not (irreversibles and a['tipo'] == 'appx'):
             e = omitir(e, 'FUENTE_NO_DISPONIBLE')
         else:
@@ -431,8 +416,6 @@ def preparar(atomos, reg, sid, irreversibles=False, sin_copia=None):
                 e['estrategia'] = 'ninguna'
             e.update(estado_previo={k: v for k, v in previo.items() if k != 'aplicado'},
                      resultado='ya_estaba_aplicado' if cumple(a['accion'], a, previo) else 'pendiente')
-        if a['accion'] == 'establecer_bits':
-            e = como_valor_entero(a, e, previo)
         hechas[a['id']] = e
     return list(hechas.values())
 

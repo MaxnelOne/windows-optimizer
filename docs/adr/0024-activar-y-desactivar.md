@@ -97,6 +97,9 @@ Los vectores de la interfaz fijan qué líneas y etiquetas salen para cada estad
 - **Las de aplicación `los_compatibles`** (8): son ajustes solo si cada átomo tiene sus valores.
 
 ### 6. Accesibilidad y efectos visuales: una función dentro de un valor que junta varias
+**Pasa a la 0.6.0 (P-58).** Ninguna de las 299 opciones de la 0.5 lo usa, así que el contrato 1.5.0 no trae `establecer_bits`.
+El diseño de abajo queda como propuesta para cuando lleguen los contradictorios.
+
 `HKCU\Control Panel\Accessibility\StickyKeys\Flags`, igual que ToggleKeys, Keyboard Response (FilterKeys), MouseKeys y
 HighContrast, es un número en texto que junta banderas. `UserPreferencesMask`, de los efectos visuales, es igual pero binario.
 Microsoft documenta cada bit en las estructuras de `SystemParametersInfo` (`STICKYKEYS`, `TOGGLEKEYS`, `FILTERKEYS`,
@@ -157,12 +160,9 @@ Contrato **2.0.0 no hace falta**. Es MENOR (1.5.0) si cumple las tres condicione
 2. **Un motor anterior a lo sumo oculta u omite.** No conoce la clase `ajustes` y la ignora, porque `abrir_catalogo` ignora las
    clases desconocidas. Sigue mostrando las preguntas de Sí o No de siempre, y no ve los valores nuevos, ni siquiera como
    opciones sueltas. Un átomo con `establecer_bits` lo oculta con `MOTOR`, porque `accion` es crítico.
-3. **Los respaldos se leen y se revierten igual en los dos.** No cambia el formato del respaldo, que es cerrado, ni sus
-   acciones: R-RSP-REG-ACCION las cierra, y una acción nueva en una sola entrada haría ilegible el respaldo entero para la 0.4
-   (R lo probó: 0 respaldos al abrir). Por eso `establecer_bits` se guarda como `establecer_valor` con el número entero que
-   quedó (§6). Elegir un valor escribe entradas comunes, con `id_atomo` y `estado_previo`, y revertir repone el estado previo,
-   igual que hoy. `eliminar_valor` ya lo revierte la 0.1. Los respaldos de la 0.1 a la 0.4 se revierten sin cambios. Vector que
-   falta: un motor de la 0.4 revierte lo que escribe la 0.5, con entradas de `eliminar_valor` y de bits.
+3. **La 0.5 revierte los respaldos de la 0.1 a la 0.4** (P-57: cada versión revierte los de las anteriores, no al revés). El
+   formato del respaldo no cambia. Elegir un valor escribe entradas comunes, con `id_atomo` y `estado_previo`, y revertir
+   repone el estado previo, igual que hoy. Vector: `respaldo-anterior.json`.
 
 Cambia lo que **no** es contrato: P-38 (títulos en infinitivo) pasa a ser, para los ajustes, el nombre de la función
 («Telemetría», «Demora de los menús»). Las acciones siguen en infinitivo (**U-1**).
@@ -184,17 +184,15 @@ Además:
 - 21 contradictorios de dos estados, y los 17 de otros programas, con la misma regla.
 
 ## Cómo queda en el contrato 1.5.0
-- `atomo.schema.json`: acción de registro `establecer_bits`, con `tipo_dato` (`REG_DWORD`, `REG_SZ` o `REG_BINARY`) y `valor` =
-  `{mascara, bits}` (R-REG-BITS-FORMA). Así la máscara entra en el id sin cambiar cómo se deriva. R-REG-BITS (semántica):
-  máscara distinta de cero, nada fuera de la máscara y el mismo largo en `REG_BINARY`. R-REL-MISMO-OBJETIVO compara la máscara.
+- `establecer_bits` no entra (P-58, §6).
 - `ajustes.schema.json` (clase `ajustes` del manifiesto, archivos `catalogo/ajustes/*.json`): `atomos` nuevos y `ajustes`, uno
   por opción (`caracteristica`), con `valores` `{id, atomos, estado?, como_viene_windows?}`. Reglas R-AJU-OPCION, R-AJU-ATOMOS,
   R-AJU-EXCLUYEN, R-AJU-ESTADO y R-AJU-UNICO. Textos: `ajuste.<opción>.titulo` y, en un desplegable,
   `ajuste.<opción>.valor.<id>`. Etiquetas de estado en `ui.json` (`ui.ajuste.*`).
-- Referencia: `estado_ajuste` (§3), y `establecer_bits` en `detectar` y `preparar`, que lo pasa a `establecer_valor` en el
-  respaldo.
-- Vectores: `ajuste.json` (10 casos), `deteccion-bits.json` (10), `sesion-bits.json` (4) y, en `reversion-entrada.json`,
-  `la-0-4-revierte-una-entrada-de-bits-de-la-0-5`, con las acciones que conoce el motor de la 0.4.
+- Referencia: `estado_ajuste` (§3).
+- Vectores: `ajuste.json` (10 casos) y `respaldo-anterior.json` (33): respaldos que escribió el motor de referencia de cada
+  versión publicada (v0.1.0 a v0.3.0 y la 0.4) con sus propios vectores de sesión. La 0.5 los abre y los revierte igual que la
+  versión que los escribió.
 - Respaldo: sin cambios.
 
 ## Alternativas

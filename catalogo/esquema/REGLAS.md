@@ -127,8 +127,6 @@ puede cambiar sin subir la versión MAYOR.
 | R-PWR-ACCION | esquema `atomo` | provisional | Acciones de energía. |
 | R-PWR-OBJETIVO | esquema `atomo` | provisional | establecer_indice apunta a esquema+subgrupo+configuración+corriente y lleva un entero; activar_esquema apunta a un esquema y no lleva valor. |
 | R-REG-ACCION | esquema `atomo` | congelado | Acciones de registro. |
-| R-REG-BITS | semántica | congelado | establecer_bits: la máscara no es cero, bits no tiene nada fuera de la máscara y, en REG_BINARY, máscara y bits tienen el mismo largo (ADR 0024). |
-| R-REG-BITS-FORMA | esquema `atomo` | congelado | establecer_bits: valor es {mascara, bits}; enteros para REG_DWORD y REG_SZ (número decimal en texto), hexadecimal byte a byte para REG_BINARY (ADR 0024). |
 | R-REG-FORMA-UNICA | semántica | congelado | Un cambio de registro tiene una sola forma de escribirse (H-23): sin segmento Wow6432Node (se usa vista 32), sin ControlSet00N (se usa CurrentControlSet), y vista 32 solo en la lista cerrada de ramas que Windows redirige, con evidencia de Microsoft (D-12). Hoy la lista está vacía. |
 | R-REG-HKU | semántica | congelado | Con colmena HKU, la ruta empieza con .DEFAULT, S-1-5-19 o S-1-5-20. S-1-5-18 se escribe .DEFAULT (es la misma clave) y el registro de una persona se escribe con HKCU. En un respaldo vale para los objetivos con destino maquina. |
 | R-REG-NOMBRE | esquema `atomo` | congelado | Las acciones sobre valores llevan nombre; las acciones sobre claves no. |
@@ -139,7 +137,7 @@ puede cambiar sin subir la versión MAYOR.
 | R-REL-DEP-CONFLICTO | semántica | congelado | Un átomo no depende de un átomo con el que está en conflicto. |
 | R-REL-ESTRUCTURA | esquema `atomo` | congelado | Listas de ids sin repetir. |
 | R-REL-EXISTE | semántica | congelado | Todo id de depende_de y conflictos existe en el catálogo. |
-| R-REL-MISMO-OBJETIVO | semántica | congelado | Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. Dos establecer_bits del mismo valor chocan solo si sus máscaras se tocan y escriben distinto ahí (ADR 0024). No alcanza a comando. |
+| R-REL-MISMO-OBJETIVO | semántica | congelado | Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. No alcanza a comando. |
 | R-REL-PROPIO | semántica | congelado | Un átomo no se referencia a sí mismo en relaciones. |
 | R-REL-SIMETRIA | semántica | congelado | Si A está en conflicto con B, B está en conflicto con A. |
 | R-REQ-ARQ | esquema `atomo` | congelado | Lista de arquitecturas, o ['*'] para todas. |
@@ -202,6 +200,6 @@ puede cambiar sin subir la versión MAYOR.
 | R-TXT-CLAVE | esquema `comun` | congelado | Los textos se guardan como claves de traducción, nunca como texto incrustado. |
 | R-VALOR-COHERENCIA | esquema `comun` | congelado | La forma JSON de 'valor' corresponde a 'tipo_dato': DWORD entero 0..4294967295, QWORD cadena decimal 0..18446744073709551615, BINARY/NONE hex minúscula, MULTI_SZ arreglo de cadenas no vacías; ninguna cadena lleva U+0000. Así cada valor tiene una sola codificación en bytes (ADR 0004). |
 | R-VALOR-PROHIBIDO | esquema `atomo` | congelado | La acción no lleva valor. |
-| R-VALOR-REG | esquema `atomo` | congelado | tipo_dato aparece solo en registro / establecer_valor y establecer_bits; en los demás casos la forma la fijan el tipo y la acción (D-06, ADR 0024). |
+| R-VALOR-REG | esquema `atomo` | congelado | tipo_dato aparece solo en registro / establecer_valor; en los demás casos la forma la fijan el tipo y la acción (D-06). |
 | R-VALOR-REQUERIDO | esquema `atomo` | congelado | establecer_valor de registro exige valor y tipo_dato. |
 | R-VALOR-TIPO-DATO | esquema `comun` | congelado | Solo tipos de registro REG_*: en los demás tipos de átomo la forma de valor la fijan el tipo y la acción (D-06). |

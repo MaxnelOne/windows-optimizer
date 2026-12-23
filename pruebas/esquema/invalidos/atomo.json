@@ -2306,66 +2306,6 @@
           "value": "bajo"
         }
       ]
-    },
-    {
-      "base": "validos/atomo/registro-hkcu-bits.json",
-      "caso": "bits-fuera-de-la-mascara",
-      "espera": [
-        "R-REG-BITS"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/valor/bits",
-          "value": 8
-        }
-      ],
-      "recalcular_id": true
-    },
-    {
-      "base": "validos/atomo/registro-hkcu-bits.json",
-      "caso": "bits-con-mascara-cero",
-      "espera": [
-        "R-REG-BITS"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/valor/mascara",
-          "value": 0
-        }
-      ],
-      "recalcular_id": true
-    },
-    {
-      "base": "validos/atomo/registro-hkcu-bits.json",
-      "caso": "bits-con-forma-de-valor",
-      "espera": [
-        "R-REG-BITS-FORMA"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/valor",
-          "value": "0"
-        }
-      ],
-      "recalcular_id": true
-    },
-    {
-      "base": "validos/atomo/registro-hkcu-bits.json",
-      "caso": "bits-en-qword",
-      "espera": [
-        "R-REG-BITS-FORMA"
-      ],
-      "parche": [
-        {
-          "op": "replace",
-          "path": "/tipo_dato",
-          "value": "REG_QWORD"
-        }
-      ],
-      "recalcular_id": true
     }
   ],
   "clase": "atomo",

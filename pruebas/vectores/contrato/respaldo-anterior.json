@@ -1,0 +1,4265 @@
+{
+  "adr": "0008",
+  "casos": [
+    {
+      "caso": "0.1.0-dos-atomos-que-comparten-claves-nuevas",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.1.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-0ef2c06e594edb61",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Otro",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.1.0"
+      }
+    },
+    {
+      "caso": "0.1.0-crear-una-clave-que-ya-creo-otro-atomo-del-plan",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.1.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "crear_clave",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-ae5b968d790acc42",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.1.0"
+      }
+    },
+    {
+      "caso": "0.1.0-todo-estaba-aplicado-deja-respaldo",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          null
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "00000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.1.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "ya_estaba_aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.1.0"
+      }
+    },
+    {
+      "caso": "0.2.0-servicios-y-tareas-los-tres-tipos-en-un-plan",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": false
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.2.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          {
+            "accion": "establecer_inicio",
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "svc-1f6ce4585be9ffd5",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Medidor",
+              "por_usuario": false
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "servicio",
+            "valor": "deshabilitado"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-e8dd2d4f39cf9f22",
+            "momento_utc": "2026-12-15T12:00:03Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Medir"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 3,
+            "tipo": "tarea_programada"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-72cb5648c662ec54",
+            "momento_utc": "2026-12-15T12:00:04Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Enviar"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 4,
+            "tipo": "tarea_programada"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.2.0"
+      }
+    },
+    {
+      "caso": "0.2.0-servicios-y-tareas-servicio-protegido-corta-solo-al-que-depende",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "acceso_denegado",
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": true
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "acceso_denegado",
+              "inicio": "automatico",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.2.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          {
+            "accion": "establecer_inicio",
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "svc-1f6ce4585be9ffd5",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Medidor",
+              "por_usuario": false
+            },
+            "requiere": "reiniciar",
+            "resultado": "fallido",
+            "secuencia": 2,
+            "tipo": "servicio",
+            "valor": "deshabilitado"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-e8dd2d4f39cf9f22",
+            "momento_utc": "2026-12-15T12:00:03Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Medir"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 3,
+            "tipo": "tarea_programada"
+          },
+          {
+            "accion": "deshabilitar",
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-72cb5648c662ec54",
+            "momento_utc": "2026-12-15T12:00:04Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Enviar"
+            },
+            "requiere": "nada",
+            "resultado": "omitido",
+            "secuencia": 4,
+            "tipo": "tarea_programada"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.2.0"
+      }
+    },
+    {
+      "caso": "0.2.0-dos-atomos-que-comparten-claves-nuevas",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.2.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-0ef2c06e594edb61",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Otro",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.2.0"
+      }
+    },
+    {
+      "caso": "0.2.0-crear-una-clave-que-ya-creo-otro-atomo-del-plan",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.2.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "crear_clave",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-ae5b968d790acc42",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.2.0"
+      }
+    },
+    {
+      "caso": "0.2.0-todo-estaba-aplicado-deja-respaldo",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          null
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "00000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.2.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "ya_estaba_aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.2.0"
+      }
+    },
+    {
+      "caso": "0.3.0-aplicaciones-y-caracteristicas-hija-antes-que-madre",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "deshabilitada"
+          },
+          "Ejemplo-Madre": {
+            "estado": "deshabilitada",
+            "hijas": [
+              "Ejemplo-Hija"
+            ]
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "habilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "habilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ce4489addfcc2440",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Hija"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ba3ce792f946e482",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Madre"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-aplicaciones-y-caracteristicas-madre-sola-apaga-la-hija-y-no-la-repone",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "deshabilitada"
+          },
+          "Ejemplo-Madre": {
+            "estado": "deshabilitada",
+            "hijas": [
+              "Ejemplo-Hija"
+            ]
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "deshabilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "habilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ba3ce792f946e482",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Madre"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-aplicaciones-y-caracteristicas-grupo-mezclado-con-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": false
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-bd4aca0c73790aa5",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.ConCopia"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": false,
+              "instalado": true
+            },
+            "estrategia": "ninguna",
+            "id_atomo": "apx-a53ffca7e7372502",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.SinCopia"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "appx"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-aplicaciones-y-caracteristicas-grupo-mezclado-sin-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": false
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": true
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-bd4aca0c73790aa5",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.ConCopia"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "desinstalar",
+            "error": {
+              "codigo": "FUENTE_NO_DISPONIBLE"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-a53ffca7e7372502",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.SinCopia"
+            },
+            "requiere": "nada",
+            "resultado": "omitido",
+            "secuencia": 2,
+            "tipo": "appx"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-aplicaciones-y-caracteristicas-encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "apagada_sin_reiniciar": true,
+            "estado": "deshabilitada",
+            "reinicio_para_encender": true
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada",
+              "reinicio_para_encender": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ce4489addfcc2440",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Hija"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-aplicaciones-y-caracteristicas-revertir-copilot-y-su-directiva",
+      "equipo": {
+        "apps": {
+          "Microsoft.Copilot": {
+            "aprovisionado": true,
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Microsoft.Copilot": {
+              "aprovisionado": true,
+              "instalado": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKLM": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKLM": {},
+        "HKLM\\Software": {},
+        "HKLM\\Software\\Policies": {},
+        "HKLM\\Software\\Policies\\Microsoft": {},
+        "HKLM\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-4f883a80f4103481",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Microsoft.Copilot"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-cab370b7ecf69f9b",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKLM",
+              "destino": "maquina",
+              "nombre": "RemoveMicrosoftCopilotApp",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+              "vista": "nativa"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-servicios-y-tareas-los-tres-tipos-en-un-plan",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": false
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          {
+            "accion": "establecer_inicio",
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "svc-1f6ce4585be9ffd5",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Medidor",
+              "por_usuario": false
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "servicio",
+            "valor": "deshabilitado"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-e8dd2d4f39cf9f22",
+            "momento_utc": "2026-12-15T12:00:03Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Medir"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 3,
+            "tipo": "tarea_programada"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-72cb5648c662ec54",
+            "momento_utc": "2026-12-15T12:00:04Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Enviar"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 4,
+            "tipo": "tarea_programada"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-servicios-y-tareas-servicio-protegido-corta-solo-al-que-depende",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "acceso_denegado",
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": true
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "acceso_denegado",
+              "inicio": "automatico",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          {
+            "accion": "establecer_inicio",
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "svc-1f6ce4585be9ffd5",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Medidor",
+              "por_usuario": false
+            },
+            "requiere": "reiniciar",
+            "resultado": "fallido",
+            "secuencia": 2,
+            "tipo": "servicio",
+            "valor": "deshabilitado"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-e8dd2d4f39cf9f22",
+            "momento_utc": "2026-12-15T12:00:03Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Medir"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 3,
+            "tipo": "tarea_programada"
+          },
+          {
+            "accion": "deshabilitar",
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-72cb5648c662ec54",
+            "momento_utc": "2026-12-15T12:00:04Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Enviar"
+            },
+            "requiere": "nada",
+            "resultado": "omitido",
+            "secuencia": 4,
+            "tipo": "tarea_programada"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-dos-atomos-que-comparten-claves-nuevas",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-0ef2c06e594edb61",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Otro",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-crear-una-clave-que-ya-creo-otro-atomo-del-plan",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "crear_clave",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-ae5b968d790acc42",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.3.0-todo-estaba-aplicado-deja-respaldo",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          null
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "00000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.3.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "ya_estaba_aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.3.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-hija-antes-que-madre",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "deshabilitada"
+          },
+          "Ejemplo-Madre": {
+            "estado": "deshabilitada",
+            "hijas": [
+              "Ejemplo-Hija"
+            ]
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "habilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "habilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ce4489addfcc2440",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Hija"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ba3ce792f946e482",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Madre"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-madre-sola-apaga-la-hija-y-no-la-repone",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "deshabilitada"
+          },
+          "Ejemplo-Madre": {
+            "estado": "deshabilitada",
+            "hijas": [
+              "Ejemplo-Hija"
+            ]
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "deshabilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "habilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ba3ce792f946e482",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Madre"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-grupo-mezclado-con-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": false
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-bd4aca0c73790aa5",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.ConCopia"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": false,
+              "instalado": true
+            },
+            "estrategia": "ninguna",
+            "id_atomo": "apx-a53ffca7e7372502",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.SinCopia"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "appx"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-grupo-mezclado-sin-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": false
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": true
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-bd4aca0c73790aa5",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.ConCopia"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "desinstalar",
+            "error": {
+              "codigo": "FUENTE_NO_DISPONIBLE"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-a53ffca7e7372502",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.SinCopia"
+            },
+            "requiere": "nada",
+            "resultado": "omitido",
+            "secuencia": 2,
+            "tipo": "appx"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "apagada_sin_reiniciar": true,
+            "estado": "deshabilitada",
+            "reinicio_para_encender": true
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada",
+              "reinicio_para_encender": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-ce4489addfcc2440",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Hija"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-revertir-copilot-y-su-directiva",
+      "equipo": {
+        "apps": {
+          "Microsoft.Copilot": {
+            "aprovisionado": true,
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Microsoft.Copilot": {
+              "aprovisionado": true,
+              "instalado": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKLM": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKLM": {},
+        "HKLM\\Software": {},
+        "HKLM\\Software\\Policies": {},
+        "HKLM\\Software\\Policies\\Microsoft": {},
+        "HKLM\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+          "RemoveMicrosoftCopilotApp": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-4f883a80f4103481",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Microsoft.Copilot"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-cab370b7ecf69f9b",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKLM",
+              "destino": "maquina",
+              "nombre": "RemoveMicrosoftCopilotApp",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+              "vista": "nativa"
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-quitar-de-la-cuenta-y-de-la-imagen",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "intentos": [
+          null,
+          null
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "ninguna",
+            "id_atomo": "apx-272f50bd5ba250d3",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.Noticias"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "appx"
+          },
+          {
+            "accion": "desaprovisionar",
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "estrategia": "ninguna",
+            "id_atomo": "apx-b3b6c926eb7efadd",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "ambito": "imagen",
+              "nombre": "Ejemplo.Noticias"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "appx"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-aplicar-encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Juegos": {
+            "apagada_sin_reiniciar": true,
+            "estado": "deshabilitada"
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Juegos": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada"
+            }
+          }
+        },
+        "intentos": [
+          null
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "habilitar",
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "opt-40abc6309ee7befe",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "nombre": "Ejemplo-Juegos"
+            },
+            "requiere": "reiniciar",
+            "resultado": "omitido",
+            "secuencia": 1,
+            "tipo": "caracteristica_opcional"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-aplicaciones-y-caracteristicas-app-ilegible",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "falla": "ilegible",
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "falla": "ilegible",
+              "instalado": false
+            }
+          }
+        },
+        "intentos": [
+          null
+        ],
+        "registro_final": {}
+      },
+      "hallazgo": "P-57",
+      "registro": {},
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "desinstalar",
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "apx-272f50bd5ba250d3",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "ambito": "usuario",
+              "nombre": "Ejemplo.Noticias"
+            },
+            "requiere": "nada",
+            "resultado": "omitido",
+            "secuencia": 1,
+            "tipo": "appx"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-servicios-y-tareas-los-tres-tipos-en-un-plan",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "inicio": "deshabilitado",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": false
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "inicio": "automatico",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          {
+            "accion": "establecer_inicio",
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "svc-1f6ce4585be9ffd5",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Medidor",
+              "por_usuario": false
+            },
+            "requiere": "reiniciar",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "servicio",
+            "valor": "deshabilitado"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-e8dd2d4f39cf9f22",
+            "momento_utc": "2026-12-15T12:00:03Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Medir"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 3,
+            "tipo": "tarea_programada"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-72cb5648c662ec54",
+            "momento_utc": "2026-12-15T12:00:04Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Enviar"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 4,
+            "tipo": "tarea_programada"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-servicios-y-tareas-servicio-protegido-corta-solo-al-que-depende",
+      "equipo": {
+        "servicios": {
+          "Medidor": {
+            "en_ejecucion": false,
+            "falla": "acceso_denegado",
+            "inicio": "automatico",
+            "retrasado": false
+          }
+        },
+        "tareas": {
+          "\\Ejemplo\\Enviar": {
+            "habilitada": true
+          },
+          "\\Ejemplo\\Medir": {
+            "habilitada": false
+          }
+        }
+      },
+      "espera": {
+        "apertura": "entero",
+        "equipo_final": {
+          "servicios": {
+            "Medidor": {
+              "en_ejecucion": false,
+              "falla": "acceso_denegado",
+              "inicio": "automatico",
+              "retrasado": false
+            }
+          },
+          "tareas": {
+            "\\Ejemplo\\Enviar": {
+              "habilitada": true
+            },
+            "\\Ejemplo\\Medir": {
+              "habilitada": true
+            }
+          }
+        },
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "01000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 1,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          },
+          {
+            "accion": "establecer_inicio",
+            "error": {
+              "codigo": "ACCESO_DENEGADO"
+            },
+            "estado_previo": {
+              "en_ejecucion": false,
+              "existia": true,
+              "inicio": "automatico"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "svc-1f6ce4585be9ffd5",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "nombre": "Medidor",
+              "por_usuario": false
+            },
+            "requiere": "reiniciar",
+            "resultado": "fallido",
+            "secuencia": 2,
+            "tipo": "servicio",
+            "valor": "deshabilitado"
+          },
+          {
+            "accion": "deshabilitar",
+            "estado_previo": {
+              "existia": true,
+              "habilitada": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-e8dd2d4f39cf9f22",
+            "momento_utc": "2026-12-15T12:00:03Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Medir"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 3,
+            "tipo": "tarea_programada"
+          },
+          {
+            "accion": "deshabilitar",
+            "error": {
+              "codigo": "DEPENDENCIA_FALLIDA"
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "tsk-72cb5648c662ec54",
+            "momento_utc": "2026-12-15T12:00:04Z",
+            "objetivo_resuelto": {
+              "carpeta": "\\Ejemplo\\",
+              "nombre": "Enviar"
+            },
+            "requiere": "nada",
+            "resultado": "omitido",
+            "secuencia": 4,
+            "tipo": "tarea_programada"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-dos-atomos-que-comparten-claves-nuevas",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "Otro": {
+            "datos": "01000000",
+            "tipo": 4
+          },
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-0ef2c06e594edb61",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Otro",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-crear-una-clave-que-ya-creo-otro-atomo-del-plan",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {}
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot": {
+          "TurnOffWindowsCopilot": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-37ccbb541e34fbaf",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "TurnOffWindowsCopilot",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "cerrar_sesion",
+            "resultado": "aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 1
+          },
+          {
+            "accion": "crear_clave",
+            "estado_previo": {
+              "ancestro_existente": "Software\\Policies\\Microsoft\\Windows",
+              "clave_existia": false
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-ae5b968d790acc42",
+            "momento_utc": "2026-12-15T12:00:02Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "aplicado",
+            "secuencia": 2,
+            "tipo": "registro"
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.4.0"
+      }
+    },
+    {
+      "caso": "0.4.0-todo-estaba-aplicado-deja-respaldo",
+      "espera": {
+        "apertura": "entero",
+        "intentos": [
+          null
+        ],
+        "registro_final": {
+          "HKU": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+            "NumberOfSIUFInPeriod": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+            "Enabled": {
+              "datos": "00000000",
+              "tipo": 4
+            }
+          },
+          "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+            "TailoredExperiencesWithDiagnosticDataEnabled": {
+              "datos": "01000000",
+              "tipo": 4
+            }
+          }
+        }
+      },
+      "hallazgo": "P-57",
+      "registro": {
+        "HKU": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Siuf\\Rules": {
+          "NumberOfSIUFInPeriod": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion": {},
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo": {
+          "Enabled": {
+            "datos": "00000000",
+            "tipo": 4
+          }
+        },
+        "HKU\\S-1-5-21-1111111111-2222222222-3333333333-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy": {
+          "TailoredExperiencesWithDiagnosticDataEnabled": {
+            "datos": "01000000",
+            "tipo": 4
+          }
+        }
+      },
+      "respaldo": {
+        "catalogo": {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "version_catalogo": "0.1.0",
+          "version_esquema": "1.4.0"
+        },
+        "creado_utc": "2026-12-14T20:00:00Z",
+        "entorno": {
+          "administracion": {
+            "dominio": false,
+            "mdm": false
+          },
+          "arquitectura": "x64",
+          "build": 26100,
+          "edition_id": "Professional",
+          "familia": "Pro",
+          "instalacion": "Client",
+          "ubr": 2605
+        },
+        "entradas": [
+          {
+            "accion": "establecer_valor",
+            "estado_previo": {
+              "clave_existia": true,
+              "crudo": {
+                "datos": "00000000",
+                "tipo": 4
+              },
+              "tipo_dato": "REG_DWORD",
+              "valor": 0,
+              "valor_existia": true
+            },
+            "estrategia": "restaurar_estado_previo",
+            "id_atomo": "reg-7b16d9901565d668",
+            "momento_utc": "2026-12-15T12:00:01Z",
+            "objetivo_resuelto": {
+              "colmena": "HKU",
+              "destino": "usuario",
+              "nombre": "Enabled",
+              "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+              "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+              "vista": "nativa"
+            },
+            "requiere": "nada",
+            "resultado": "ya_estaba_aplicado",
+            "secuencia": 1,
+            "tipo": "registro",
+            "tipo_dato": "REG_DWORD",
+            "valor": 0
+          }
+        ],
+        "estado": "completo",
+        "formato": "respaldo",
+        "id": "3a2b1c40-5b7e-4c1d-9e3a-7a1b2c3d4e5f",
+        "motor": {
+          "implementacion": "powershell",
+          "version": "0.1.0"
+        },
+        "proceso": {
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-500"
+        },
+        "usuario_destino": {
+          "nombre": "EQUIPO\\usuario",
+          "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+        },
+        "version_esquema": "1.4.0"
+      }
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "respaldo_anterior",
+  "version_esquema": "1.5.0"
+}

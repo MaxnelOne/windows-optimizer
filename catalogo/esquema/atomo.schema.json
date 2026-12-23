@@ -44,7 +44,7 @@
     },
     "tipo_dato": {
       "$ref": "comun.schema.json#/$defs/tipo_dato",
-      "description": "Tipo del valor de registro. Presente si y solo si tipo es registro y accion es establecer_valor o establecer_bits (R-VALOR-REG)."
+      "description": "Tipo del valor de registro. Presente si y solo si tipo es registro y accion es establecer_valor (R-VALOR-REG)."
     },
     "alcance": {
       "x-regla": "R-ALC-VALOR",
@@ -144,26 +144,11 @@
   },
   "allOf": [
     {
-      "if": {
-        "required": [
-          "accion"
-        ],
-        "properties": {
-          "accion": {
-            "const": "establecer_bits"
-          }
-        }
-      },
-      "then": {
-        "$ref": "#/$defs/valor_bits"
-      },
-      "else": {
-        "$ref": "comun.schema.json#/$defs/coherencia_valor"
-      }
+      "$ref": "comun.schema.json#/$defs/coherencia_valor"
     },
     {
       "x-regla": "R-VALOR-REG",
-      "$comment": "tipo_dato aparece solo en registro / establecer_valor y establecer_bits; en los demás casos la forma la fijan el tipo y la acción (D-06, ADR 0024).",
+      "$comment": "tipo_dato aparece solo en registro / establecer_valor; en los demás casos la forma la fijan el tipo y la acción (D-06).",
       "if": {
         "required": [
           "tipo",
@@ -174,10 +159,7 @@
             "const": "registro"
           },
           "accion": {
-            "enum": [
-              "establecer_valor",
-              "establecer_bits"
-            ]
+            "const": "establecer_valor"
           }
         }
       },
@@ -621,8 +603,7 @@
                   "enum": [
                     "establecer_valor",
                     "eliminar_valor",
-                    "crear_clave",
-                    "establecer_bits"
+                    "crear_clave"
                   ]
                 },
                 {
@@ -648,10 +629,7 @@
             ],
             "properties": {
               "accion": {
-                "enum": [
-                  "establecer_valor",
-                  "establecer_bits"
-                ]
+                "const": "establecer_valor"
               }
             }
           },
@@ -673,8 +651,7 @@
               "accion": {
                 "enum": [
                   "establecer_valor",
-                  "eliminar_valor",
-                  "establecer_bits"
+                  "eliminar_valor"
                 ]
               }
             }
@@ -3063,81 +3040,6 @@
           "description": "GUID del esquema a activar."
         }
       }
-    },
-    "valor_bits": {
-      "x-regla": "R-REG-BITS-FORMA",
-      "$comment": "establecer_bits: valor es {mascara, bits}; enteros para REG_DWORD y REG_SZ (número decimal en texto), hexadecimal byte a byte para REG_BINARY (ADR 0024).",
-      "description": "Forma del valor de establecer_bits: la máscara dice qué bits se tocan y bits, cómo quedan.",
-      "properties": {
-        "tipo_dato": {
-          "enum": [
-            "REG_DWORD",
-            "REG_SZ",
-            "REG_BINARY"
-          ],
-          "description": "Tipos que admite establecer_bits."
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "tipo_dato"
-            ],
-            "properties": {
-              "tipo_dato": {
-                "const": "REG_BINARY"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "valor": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "mascara",
-                  "bits"
-                ],
-                "properties": {
-                  "mascara": {
-                    "type": "string",
-                    "pattern": "^([0-9a-f]{2})+$"
-                  },
-                  "bits": {
-                    "type": "string",
-                    "pattern": "^([0-9a-f]{2})+$"
-                  }
-                }
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "valor": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "mascara",
-                  "bits"
-                ],
-                "properties": {
-                  "mascara": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 4294967295
-                  },
-                  "bits": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 4294967295
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
     }
   }
 }
