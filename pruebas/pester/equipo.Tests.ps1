@@ -155,6 +155,15 @@ Describe 'Servicios y tareas' {
         @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia)" }) -join ',' | Should BeExactly 'aplicado ninguna,aplicado ninguna'
         $e = $s.Equipo.App('Microsoft.BingNews', $SidProceso); "$($e.Instalado) $($e.Aprovisionado)" | Should BeExactly 'False False'
     }
+    It 'si sacarla de la imagen queda omitida en el mismo plan, quitarla de la cuenta sigue siendo reversible (ADR 0022, B-01 de T-018-parte-3)' {
+        $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso
+        # z es otra aplicación que no se puede leer: queda omitida, y la desaprovisionar, que depende de ella, también
+        $z = $catalogo.PorId['apx-d7a48aaa4212d389']; $s.Equipo.Fallar($z.objetivo.nombre, 'ilegible')
+        $d = [OptimizerRebuild.Json]::Copiar($catalogo.PorId['apx-1101c01e46e0aae3']); $d.relaciones = @{ depende_de = @($z.id) }
+        [void](Invoke-Aplicar $s (Open-Sesion $s) @($z, $catalogo.PorId['apx-b3ba00f9595ae829'], $d) { } { $false } @{ mostrar_irreversibles = $true })
+        @(@(Get-RespaldoEnDisco $s)[0].entradas | ForEach-Object { "$($_.resultado) $($_.estrategia) $($_.error.codigo)".Trim() }) -join ',' |
+            Should BeExactly 'omitido restaurar_estado_previo CAPTURA_IMPOSIBLE,aplicado restaurar_estado_previo,omitido ninguna DEPENDENCIA_FALLIDA'
+    }
     It 'una aplicación que no está ni instalada ni aprovisionada sale aplicada, y la directiva de Copilot se ofrece igual (ADR 0022)' {
         $s = New-SistemaPrueba (New-RegistroCatalogo) $SidProceso; $s.Equipo.SembrarApp('Microsoft.BingNews', $false, $false); $app = New-App $catalogo $s (Open-Sesion $s) @{}
         "$($app.Detecciones['apx-b3ba00f9595ae829']) $($app.Detecciones['apx-1101c01e46e0aae3'])" | Should BeExactly 'aplicado aplicado'

@@ -16,6 +16,13 @@ function Test-DependenciaCortada($Atomo, $Hechas) {
 # Fase 1: las entradas de todo el plan con su estado previo. No cambia nada
 # Opciones: las de la persona; mostrar_irreversibles deja quitar sin reversión una aplicación sin copia local (ADR 0021)
 function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
+    # Quitar una aplicación de la cuenta queda sin vuelta solo si en el mismo plan sacarla de la imagen quedó pendiente:
+    # una primera preparación lo dice (ADR 0022, B-01 de T-018-parte-3)
+    $sinImagen = @{}
+    if (-not $Opciones.primera -and @($Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' }).Count -and @($Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desinstalar' }).Count) {
+        $op = @{ primera = $true }; foreach ($k in @($Opciones.Keys)) { if ($k -cne 'primera') { $op[$k] = $Opciones[$k] } }
+        foreach ($x in @(New-Entradas $Sistema $Atomos $op)) { if ($x.tipo -ceq 'appx' -and $x.accion -ceq 'desaprovisionar' -and $x.resultado -ceq 'pendiente') { $sinImagen[$x.objetivo_resuelto.nombre] = 1 } }
+    }
     $hechas = @{}; $n = 0; $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
     Clear-LecturasPaquetes $Sistema.Equipo
     foreach ($a in $Atomos) {
@@ -45,7 +52,7 @@ function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
         }
         elseif ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
         # Quitarla de la cuenta y de la imagen en el mismo plan: la de la cuenta se queda sin la copia de la que vuelve (ADR 0022)
-        if ($a.tipo -ceq 'appx' -and $a.accion -ceq 'desinstalar' -and $e.estrategia -cne 'ninguna' -and $p.captura.instalado -and @($Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' -and $_.objetivo.nombre -ceq $a.objetivo.nombre }).Count) {
+        if ($a.tipo -ceq 'appx' -and $a.accion -ceq 'desinstalar' -and $e.estrategia -cne 'ninguna' -and $p.captura.instalado -and $sinImagen[$a.objetivo.nombre]) {
             if (-not $Opciones.mostrar_irreversibles) { Set-Omitida $e 'FUENTE_NO_DISPONIBLE'; $e; continue }
             if ($Opciones.ContainsKey('confirmados') -and @($Opciones.confirmados) -cnotcontains $a.id) { Set-Omitida $e 'MODIFICADO_ANTES'; $e; continue }
             $e.estrategia = 'ninguna'
