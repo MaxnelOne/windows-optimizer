@@ -17,7 +17,7 @@ function New-CatalogoConAjustes([string]$Carpeta, [switch]$HuellaMal) {
         ajustes = @(@{ caracteristica = $c.id; valores = @(@{ id = 'puesto'; atomos = @($a.id) }, @{ id = 'como-viene-windows'; atomos = @($b.id); como_viene_windows = $true }) }) }
     $bytes = $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($doc)); [void][IO.Directory]::CreateDirectory("$Carpeta\ajustes"); [IO.File]::WriteAllBytes("$Carpeta\ajustes\prueba.json", $bytes)
     $huella = [OptimizerRebuild.Texto]::Sha256($bytes); if ($HuellaMal) { $huella = '0' * 64 }
-    $m = $cat.Manifiesto; $m.archivos = @($m.archivos) + @(@{ clase = 'ajustes'; ruta = 'ajustes/prueba.json'; sha256 = $huella })
+    $m = $cat.Manifiesto; $m.archivos = @(@{ clase = 'ajustes'; ruta = 'ajustes/prueba.json'; sha256 = $huella }) + @($m.archivos)
     [IO.File]::WriteAllBytes("$Carpeta\manifiesto.json", $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($m)))
     @{ caracteristica = $c.id; puesto = $a.id; quitado = $b.id }
 }
@@ -29,6 +29,10 @@ Describe 'La clase ajustes del catálogo' {
             $x = New-CatalogoConAjustes $d; $cat = Open-Catalogo $d
             "$($null -ne $cat.PorId[$x.quitado]) $(@($cat.Atomos | Where-Object { $_.id -ceq $x.quitado }).Count)" | Should BeExactly 'True 1'
             @($cat.Caracteristicas | Where-Object { $_.atomos -ccontains $x.quitado }).Count | Should Be 0
+            # Después de los de los lotes, aunque el manifiesto liste los ajustes antes
+            $aj = @{}; foreach ($f in $cat.Manifiesto.archivos) { if ($f.clase -ceq 'ajustes') { foreach ($y in ([OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText("$d\$($f.ruta)"))).atomos) { $aj[$y.id] = 1 } } }
+            $primera = [array]::IndexOf(@($cat.Manifiesto.archivos | ForEach-Object { $_.clase }), 'ajustes'); $primera -lt [array]::IndexOf(@($cat.Manifiesto.archivos | ForEach-Object { $_.clase }), 'lote') | Should Be $true
+            $marcas = -join @($cat.Atomos | ForEach-Object { if ($aj.ContainsKey($_.id)) { 'a' } else { 'l' } }); $marcas -cmatch '^l+a+$' | Should Be $true
             @($cat.Ajustes[$x.caracteristica].valores | ForEach-Object { $_.id }) -join ',' | Should BeExactly 'puesto,como-viene-windows'
         }
         finally { Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue }
