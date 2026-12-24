@@ -70,7 +70,8 @@ Describe 'Consola' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores[0]) + $aplicar + 'Esc') $s
         (& $fila @($r.app.Pantalla.Cuadros)[-1] $grupo) -match '1[^0-9]*$' | Should Be $true
         Test-Muestra $r.texto 'ui.pie.leyenda_ajustes' | Should Be $true
-    }    It 'Esc vuelve un paso por vez sin revertir nada' {
+    }
+    It 'Esc vuelve un paso por vez sin revertir nada' {
         $s = New-SistemaPrueba (New-RegistroCatalogo); [void](Invoke-Consola (@(Get-Marcar $colores) + $aplicar) $s); $antes = $s.Registro.Volcado()
         $r = Invoke-Consola @('ui.tecla.revertir', 'Enter', 'Enter', 'Esc', 'Esc', 'Esc', 'Esc', 'Abajo') $s
         $s.Registro.Volcado() | Should BeExactly $antes
