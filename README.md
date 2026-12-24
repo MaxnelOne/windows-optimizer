@@ -50,8 +50,8 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 |---|---|
 | Arriba y abajo | Mover |
 | Derecha e izquierda | Desplegar y plegar un grupo |
-| Espacio | Cambiar el valor de un ajuste o elegir una acción |
-| Enter | Ver los valores de un ajuste que tiene más de dos (▾) |
+| Espacio | Cambiar el valor de un ajuste o elegir una acción. Si el ajuste tiene más de dos valores (▾), abre la lista |
+| Enter | Ver los valores de un ajuste |
 | D | Detalle: el cambio exacto y sus fuentes |
 | A | Ver la lista de cambios y aplicar |
 | R | Revertir |
