@@ -102,17 +102,22 @@ Describe 'Ajustes en la consola, con datos simulados' {
         # Lo que no se deshace sigue siempre a la vista (P-46)
         $g = $f.Clone(); $g.peligro = 'irreversible'; Get-AlertaFila $app $g @("$($f.opcion)=$otro") | Should BeExactly $f.alerta
     }
-    It 'elegir una acción suelta el valor de un ajuste que choca con ella, y al revés, y lo avisa (M-01)' {
-        $app = Get-AppDe $catalogo $true; $aj = $app.Ajustes['barra.busqueda-oculta']; $cuadro = @($aj.valores | Where-Object { $_.como_viene_windows })[0].id
-        $fa = New-FilaOpcion $app 'barra.busqueda-icono'; $fv = @((New-FilaOpcion $app 'barra.busqueda-oculta').valores | Where-Object { $_.valor -ceq $cuadro })[0]
-        $r = Switch-Fila $app @() $fa; $r = Set-ValorDe $app $r.Eleccion $fv
-        $r.Eleccion -join ',' | Should BeExactly "barra.busqueda-oculta=$cuadro"; @($r.Avisos | Where-Object { $_.clave -ceq 'ui.aviso.choque' }).Count | Should Be 1
-        $r = Switch-Fila $app $r.Eleccion $fa
-        $r.Eleccion -join ',' | Should BeExactly 'barra.busqueda-icono'; @($r.Avisos | Where-Object { $_.clave -ceq 'ui.aviso.choque' }).Count | Should Be 1
-        (Get-PlanDe $app @($r.Eleccion)).conflictos | Should BeNullOrEmpty
-        # Con el valor que no choca, quedan los dos
-        $fi = @((New-FilaOpcion $app 'barra.busqueda-oculta').valores | Where-Object { $_.valor -ceq 'icono' })[0]
-        (Set-ValorDe $app @('barra.busqueda-icono') $fi).Eleccion -join ',' | Should BeExactly 'barra.busqueda-icono,barra.busqueda-oculta=icono'
+    It 'elegir una acción suelta el valor de un ajuste que choca con ella, y al revés, y lo avisa (M-01, ADR 0017)' {
+        # En el catálogo ya no hay ningún caso: se arma uno, el valor «otro» de la opción suelta choca con la acción g1.04
+        $a = $c.PorId['reg-1c66317e38ffa55b']; $antes = $a.relaciones; $a.relaciones = @{ conflictos = @('reg-0000000000000004') }
+        try {
+            $app = New-App $c (New-SistemaVacio) (Open-Sesion (New-SistemaVacio)) @{}
+            $fa = New-FilaOpcion $app 'g1.04'; $fv = @((New-FilaOpcion $app 'suelta').valores | Where-Object { $_.valor -ceq 'otro' })[0]
+            $r = Switch-Fila $app @() $fa; $r = Set-ValorDe $app $r.Eleccion $fv
+            $r.Eleccion -join ',' | Should BeExactly 'suelta=otro'
+            @($r.Avisos | ForEach-Object { Get-Texto $c.Textos $_.clave $_.datos }) -join '' | Should Match 'Opción g1\.04.*Opción suelta en Valor 1'
+            $r = Switch-Fila $app $r.Eleccion $fa
+            $r.Eleccion -join ',' | Should BeExactly 'g1.04'; @($r.Avisos | Where-Object { $_.clave -ceq 'ui.aviso.choque' }).Count | Should Be 1
+            # Con un valor que no choca, quedan los dos
+            $f0 = @((New-FilaOpcion $app 'suelta').valores | Where-Object { $_.valor -ceq 'como-viene-windows' })[0]
+            (Set-ValorDe $app @('g1.04') $f0).Eleccion -join ',' | Should BeExactly 'g1.04,suelta=como-viene-windows'
+        }
+        finally { $a.relaciones = $antes }
     }
     It 'con R se revierten desde la pantalla los respaldos de la 0.1 a la 0.4 (P-57)' {
         $doc = Read-Json "$Repo\pruebas\vectores\contrato\respaldo-anterior.json"
