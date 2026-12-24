@@ -77,8 +77,10 @@ function Get-AhoraAjuste($App, [string]$Id) {
 function Get-Destino($App, $Fila, $Eleccion) {
     if ($Fila.nodo) { return '' }
     $t = $App.Catalogo.Textos; $id = $Fila.opcion
-    foreach ($x in $Eleccion) {
-        $p = Split-Token $x; if ($p[0] -cne $id) { continue }
+    # Se llama por cada renglón: la elección se pasa a un mapa una sola vez por cada elección distinta
+    if (-not [object]::ReferenceEquals($script:DestinoDe, $Eleccion)) { $script:DestinoDe = $Eleccion; $script:DestinoMapa = New-Object Collections.Hashtable ([StringComparer]::Ordinal); foreach ($x in $Eleccion) { $script:DestinoMapa[(Split-Token $x)[0]] = $x } }
+    foreach ($x in @($script:DestinoMapa[$id])) {
+        if ($null -eq $x) { continue }; $p = Split-Token $x
         if (-not $Fila.ajuste) { return Get-Texto $t 'ui.formato.destino' @{ valor = (Get-Texto $t 'ui.ajuste.hacer') } }
         $v = $p[1]; if (-not $v) { $v = $App.Ajustes[$id].opcion }
         return Get-Texto $t 'ui.formato.destino' @{ valor = (Get-EtiquetaValor $App $id (Get-Valor $App $id $v)) }

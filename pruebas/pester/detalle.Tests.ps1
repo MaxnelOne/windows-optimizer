@@ -43,7 +43,8 @@ Describe 'Detalle completo de una opción' {
                     if ($a.tipo -ceq 'servicio') {
                         $espera = Get-Junto "Servicio: $($o.nombre)", $(if ($o.por_usuario) { $t['ui.detalle.por_usuario'] } elseif ($a.valor -ceq 'deshabilitado') { $t['ui.detalle.sigue'] }), "Ahora: $($t["ui.inicio.$($p.inicio)"]) Queda: $($t["ui.inicio.$($a.valor)"])"
                     }
-                    if ($a.tipo -ceq 'tarea_programada') { $espera = Get-Junto "Tarea: $($o.carpeta)$($o.nombre) Ahora: $($t['ui.tarea.habilitada']) Queda: $($t['ui.tarea.deshabilitada'])" }
+                    # Una tarea: cómo está en el equipo simulado y cómo queda (los ajustes de la 0.5 también la habilitan)
+                    if ($a.tipo -ceq 'tarea_programada') { $k = @{ $true = 'ui.tarea.habilitada'; $false = 'ui.tarea.deshabilitada' }; $espera = Get-Junto "Tarea: $($o.carpeta)$($o.nombre) Ahora: $($t[$k[[bool]$p.habilitada]]) Queda: $($t[$k[$a.accion -ceq 'habilitar']])" }
                     # Los de la 0.3: sobre qué actúa y cómo queda; lo de ahora depende de la VM de prueba
                     if ('appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $a.tipo) {
                         $sobre = switch -CaseSensitive ($a.tipo) { 'appx' { $t["ui.objetivo.app_$($o.ambito)"] -replace '\{nombre\}', $o.nombre } 'caracteristica_opcional' { $t['ui.objetivo.caracteristica'] -replace '\{nombre\}', $o.nombre } 'capacidad' { $t['ui.objetivo.capacidad'] -replace '\{nombre\}', $o.nombre } 'comando' { $t['ui.objetivo.comando'] -replace '\{interprete\}', $o.interprete } }
@@ -95,16 +96,15 @@ Describe 'Detalle completo de una opción' {
         $r = (Get-Renglones (New-AppSola { param($a) $a[0].procedencia = @((New-Microsoft 'Uno' 'cambio'), (New-Microsoft 'Dos' 'cambio')); $a[1].procedencia = @((New-Microsoft 'Uno' 'cambio')) } 3) 'sola' 200) -join "`n"
         foreach ($x in 'Uno (cambios: 1, 2)', 'Dos (cambios: 1)', "$($t['ui.fuente.sin_microsoft']) (cambios: 3)", 'Nombre: v1', 'Nombre: v2', 'Nombre: v3') { "$x $($r.Contains($x))" | Should BeExactly "$x True" }
     }
-    It 'dice qué significa No, en la lista y en el detalle, y no confunde lo ya aplicado con el Sí' {
+    It 'una acción dice si ya está aplicada en la columna Ahora, y no la confunde con lo elegido (ADR 0024)' {
         $r = New-RegistroCatalogo; $r.SembrarValor("HKU\$Sid\Software\Prueba", 'v1', 4, '00000000'); $a = New-AppSola { param($a) $a[0].valor = [long]0 } 1 $r
         $v = New-VistaPrincipal $a; $c = @((Get-Cuadro $a $v (New-Estado) 100 30).Lineas | ForEach-Object { $_.t }) -join "`n"
-        $c | Should Match ('> +\[No\] +' + [regex]::Escape($t['ui.marca.aplicada_ascii']) + ' +¿.+\? +ya aplicada')
-        foreach ($k in 'ui.pie.no', 'ui.opcion.ya_aplicada') { "$k $($c.Contains($t[$k]))" | Should BeExactly "$k True" }
-        (Get-Renglones $a 'sola' 200) -ccontains "  $($t['ui.detalle.no'])" | Should Be $true
-        $b = New-AppSola { }; @((Get-Cuadro $b (New-VistaPrincipal $b) (New-Estado @('sola')) 100 30).Lineas | ForEach-Object { $_.t }) -join "`n" | Should Match '> +\[Sí\] +¿.+\? +sin aplicar'
+        $c | Should Match ('(?m)> +.+ +' + [regex]::Escape($t['ui.estado.aplicado']) + '$')
+        $c.Contains($t['ui.opcion.ya_aplicada']) | Should Be $true
+        $b = New-AppSola { }; @((Get-Cuadro $b (New-VistaPrincipal $b) (New-Estado @('sola')) 100 30).Lineas | ForEach-Object { $_.t }) -join "`n" | Should Match ('(?m)> +.+ +' + [regex]::Escape($t['ui.estado.no_aplicado']) + ' +' + [regex]::Escape(($t['ui.formato.destino'] -replace '\{valor\}', $t['ui.ajuste.hacer'])))
     }
-    It 'en la lista cada opción es una pregunta; los grupos y la confirmación, no' {
-        foreach ($f in (New-VistaPrincipal $app).Filas) { if ($f.opcion) { $f.titulo[0] | Should Be ([char]0xBF) } elseif ($f.nodo) { $f.titulo.Contains('?') | Should Be $false; foreach ($x in $f.partes) { $x.titulo | Should BeExactly ("¿{0}?" -f $t["caracteristica.$($x.opcion).titulo"]) } } }
+    It 'en la lista ninguna fila es una pregunta: las opciones dicen la función o la acción (ADR 0024)' {
+        foreach ($f in (New-VistaPrincipal $app).Filas) { if ($f.id) { $f.titulo.Contains('¿') | Should Be $false; foreach ($x in $f.partes) { $x.titulo.Contains('¿') | Should Be $false } } }
         $s = New-SistemaPrueba (New-RegistroCatalogo); $p = New-PantallaPrueba @('Esc') $t; $a = New-App $catalogo $s (Open-Sesion $s) $p; $a.Eleccion = @((Get-Todo $a).Marcadas); Show-Plan $a; ($p.Salida -join '').Contains('¿') | Should Be $false
     }
     It 'si el único cambio se llama como la opción, el título no se repite' {
@@ -115,20 +115,24 @@ Describe 'Detalle completo de una opción' {
         }
         $iguales -gt 0 | Should Be $true
     }
-    # La marca de lo ya aplicado ocupa dos columnas: desde entonces los títulos entran enteros en 122, no en 120
-    It 'ningún título pisa la columna del riesgo ni la del estado, en 61x20 y en 125x30' {
+    # Con la columna Al aplicar (ADR 0024) y los títulos de los ajustes, entran enteros desde 150 columnas
+    It 'ningún título pisa la columna del riesgo ni la del estado, en 61x20 y en 150x30' {
         $v = New-VistaPrincipal $app; $e = New-Estado; $e.Abiertos = @($v.Filas | Where-Object { $_.partes } | ForEach-Object { $_.id }); $filas = @(foreach ($f in $v.Filas) { if ($f.id) { $f; foreach ($x in $f.partes) { $x } } })
-        foreach ($ancho in 61, 125) {
-            $l = @((Get-Cuadro $app $v $e $ancho 2000).Lineas | ForEach-Object { $_.t } | Where-Object { $_ -match '^.{3,8}\[(Sí|No|Parte)\]' }); $l.Count | Should Be $filas.Count
+        foreach ($ancho in 61, 150) {
+            # Los renglones de las filas, sin los encabezados: solo los grupos tienen casilla (ADR 0024)
+            $q = Get-Cuadro $app $v $e $ancho 2000; $k0 = @($v.Cabecera).Count + 2
+            $l = @(for ($k = 0; $k -lt $q.Alto; $k++) { if ($q.Lista.Filas[$q.Estado.Tope + $k].id) { $q.Lineas[$k0 + $k].t } }); $l.Count | Should Be $filas.Count
             $en = @{}; $mal = 0
             for ($i = 0; $i -lt $l.Count; $i++) {
                 if ($l[$i].Length -gt $ancho) { $mal++ }
                 # El estado, entero o recortado, empieza siempre en la misma columna y con dos espacios antes
-                $m = [regex]::Match($l[$i], '  (' + [regex]::Escape($filas[$i].estado.Substring(0, 1)) + '[^ ].*|\d+ de .*)$', 'RightToLeft'); if (-not $m.Success) { $mal++ } else { $en[$m.Groups[1].Index] = 1 }
+                # (el estado es lo último: sin nada elegido no hay Al aplicar; la cuenta de un grupo se calcula al dibujar)
+                $x = $filas[$i].estado; $j = $l[$i].LastIndexOf('  ' + $x.Substring(0, [Math]::Min(3, $x.Length)))
+                if ($j -lt 0) { $m = [regex]::Match($l[$i], '  \d+ de .*$'); if ($m.Success) { $j = $m.Index } }
+                if ($j -lt 0) { $mal++ } else { $en[$j] = 1 }
             }
             "$ancho $mal $($en.Count)" | Should BeExactly "$ancho 0 1"
-            # Desde P-46 la alerta lleva la marca !! delante: tres columnas más que antes (122)
-            if ($ancho -eq 125) { @($l | Where-Object { $_.Contains([string][char]0x2026) }).Count | Should Be 0 }
+            if ($ancho -eq 150) { @($l | Where-Object { $_.Contains([string][char]0x2026) }).Count | Should Be 0 }
         }
     }
     It 'el mismo lugar de un proyecto sale una sola vez, con sus líneas en orden' {
