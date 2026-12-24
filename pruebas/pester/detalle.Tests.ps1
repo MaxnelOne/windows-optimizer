@@ -7,8 +7,13 @@ $t = $catalogo.Textos
 function Get-TextoAccion($A) { if ('appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $A.tipo) { return $t["ui.accion.$($A.tipo).$($A.accion)"] }; $t["ui.accion.$($A.accion)"] }
 function Get-Junto([string[]]$Lineas) { [string]::Join('', $Lineas) -replace '\s', '' }
 function Get-Renglones($App, [string]$Id, [int]$Ancho = 61) { @(Split-Lineas @(Get-DetalleCompleto $App (New-FilaOpcion $App $Id)) $Ancho | ForEach-Object { $_.t }) }
+# Un encabezado puede llevar delante el valor del ajuste al que corresponde (ui.detalle.con_valor)
+function Get-Cabeza([string[]]$Renglones, [string]$Clave) {
+    for ($k = 0; $k -lt $Renglones.Count; $k++) { if ($Renglones[$k] -ceq $t[$Clave] -or $Renglones[$k].EndsWith('»: ' + $t[$Clave])) { return $k } }
+    -1
+}
 function Get-Parte([string[]]$Renglones, [string]$Desde, [string]$Hasta) {
-    $i = [array]::IndexOf($Renglones, $t[$Desde]); $f = $Renglones.Count; if ($Hasta) { $f = [array]::IndexOf($Renglones, $t[$Hasta]) }
+    $i = Get-Cabeza $Renglones $Desde; $f = $Renglones.Count; if ($Hasta) { $f = Get-Cabeza $Renglones $Hasta }
     if ($i -lt 0 -or $f -le $i) { throw "$Desde $Hasta" }
     @($Renglones[$i..($f - 1)])
 }
