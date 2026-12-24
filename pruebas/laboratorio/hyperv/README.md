@@ -167,3 +167,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\p
 
 Total: cerca de 1 h 50. Es una estimación a partir del ensayo del 24/12/2026 (arranque de 4 a 6 min, preparación de 5,5 y cada
 reinicio con su paso, de 4 a 5); el tiempo de 76 ajustes juntos no se midió.
+
+### El paquete que se va a publicar
+
+`prueba-0.5\con-permiso.ps1` corre `paquete.ps1` en la VM: comprueba la huella del .zip, lo abre con `Optimizador.cmd` desde
+una sesión sin elevar, aplica, vuelve y revierte tres ajustes por teclado, y prueba `get.ps1 -Desde` con el .zip y con uno
+alterado. El pedido de permiso de Windows lo contesta desde la PC, con el teclado de la VM, y deja una captura de cada uno.
