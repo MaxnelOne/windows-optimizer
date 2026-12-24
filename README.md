@@ -4,7 +4,7 @@
 
 Cada opción es una pregunta de Sí o No: *¿Quitar la aceleración del mouse?*, *¿Desactivar Recall?*, *¿Mostrar las extensiones de los archivos?* Elegís, ves la lista completa de cambios y recién ahí confirmás.
 
-> **Versión 0.4.0.** Es la primera versión de un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
+> **Versión 0.4.0.** Es un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
 
 ## Descargar y usar
 
@@ -59,7 +59,14 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 
 **Sí** hace lo que dice la pregunta. **No** significa que el programa no toca ese ajuste; no deshace algo que ya aplicaste. Para eso está Revertir.
 
-## Qué trae la 0.3.0
+## Qué trae la 0.4.0
+
+Las mismas opciones que la 0.3.0, más rápido y con avisos más claros:
+
+- **Abre alrededor de un 31 % más rápido.** Con el PowerShell que trae Windows, el programa tarda un tercio en revertir todo: 5,5 segundos en lugar de 16, medido sobre un equipo simulado ([mediciones](pruebas/pester/mediciones/0.4)).
+- **Avisa mejor lo que no se puede deshacer:** al quitar una aplicación de tu cuenta y también de las cuentas nuevas, las dos figuran como irreversibles.
+- **Las aplicaciones que no tenés figuran como ya quitadas,** en lugar de esconderse.
+- **Revierte lo que hayas aplicado con la 0.1, la 0.2 o la 0.3.**
 
 **299 opciones, que hacen 405 cambios:** 278 de registro, 96 de aplicaciones, 14 de tareas programadas, 8 de servicios, 8 de componentes de Windows y 1 comando.
 
@@ -122,7 +129,7 @@ Este proyecto no está afiliado a ninguno de ellos ni a Microsoft.
 **Falta probar:**
 - El uso prolongado en un Windows 11 Pro real.
 - Que Windows Update siga sin buscar durante días. La prueba miró los primeros minutos después de reiniciar.
-- Que Defender se actualice solo con Windows Update apagado. Pidiéndoselo a mano, funcionó.
+- Que Defender se actualice solo con Windows Update apagado: no está probado por completo. En una prueba que se cortó a las 7 horas y media no lo había hecho. Pidiéndoselo a mano, funcionó.
 - Desactivar la hibernación: las máquinas virtuales no pueden hibernar.
 - Las aplicaciones que la versión probada de Windows no trae, como Películas y TV o Microsoft Family.
 - El efecto visible de cada opción. Está comprobado que el valor se escribe y se revierte, no que cada cambio se note. Las opciones que Microsoft no documenta pueden no tener efecto.
@@ -133,8 +140,9 @@ La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
 
 | Versión | Qué suma |
 |---|---|
-| 0.4 | Apertura más rápida, correcciones y cierre para Windows 11 Pro |
-| 0.5 | Modo superadministrador |
+| 0.5 | Activar y desactivar cada opción, con su estado a la vista |
+| 0.6 y 0.7 | Más opciones, probadas una por una |
+| 0.8 | Modo superadministrador |
 | 1.0.0 | Todas las ediciones de Windows 11, Windows 10 22H2 y Windows Server |
 | Después | Interfaz gráfica en C# y otros idiomas |
 

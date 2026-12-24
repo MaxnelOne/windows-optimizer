@@ -41,13 +41,18 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | T-021 | Comando de una línea para la 0.1.0 (P-41) | B | T-014 | hecha: `get.ps1` publicado |
 | T-016 | Versión 0.2: servicios y tareas programadas | A, B | T-014 | hecha: 0.2.0 publicada |
 | T-017 | Versión 0.3: aplicaciones preinstaladas, características de Windows y comandos | A, B | T-016 | hecha: 0.3.0 publicada |
-| T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | en curso: rendimiento, contrato 1.4.0 y mediciones; el superadministrador va al final (P-47) |
+| T-018 | Versión 0.4: correcciones del uso, revisión final y paquete | A, B, R | T-017 | terminada: 0.4.0 publicada el 2026-12-23. Falta medir por qué paquetes-real tardó más que en la 0.3 (528 s contra 166 s, con la PC cargada) |
+| T-027 | Versión 0.5.0: Activar, Desactivar y desplegables en lugar de preguntas, con las 299 opciones que ya están; ninguna nueva (P-54, P-55, P-58) | A, B, D, R | T-018 | en curso: ADR 0024 aprobado por R |
+| T-028 | Versión 0.6.0: los 37 contradictorios, los 17 de otros programas y los 624 de registro de una sola fuente; se publican los que hagan efecto comprobado (P-53, P-54, P-58) | A, B, D, R | T-027 | primer filtro de los 624 hecho |
+| T-029 | Versión 0.7.0: los otros 304 de una sola fuente, 111 aplicaciones, 105 tareas y 88 servicios, con las mismas reglas (P-53, P-58) | A, B, D, R | T-028 | pendiente |
+| T-030 | Detectar temprano que una prueba en la VM va mal. (1) `correr.ps1` copia la salida al equipo mientras corre. (2) Primero la preparación (cuenta, aplicaciones, espacio), con tope corto y corte si falla. (3) Los casos nuevos, antes que los largos cuando no los afecten. (4) Una falla que invalida lo que sigue corta la corrida; las demás se avisan en el momento. (5) Tiempo esperado por etapa, según corridas anteriores, y aviso si se pasa o si no hay salida nueva. (6) Los casos independientes, en ensayos que se puedan correr solos. (7) Que el mantenimiento automático de Windows no deje en cola las tareas de la prueba. Se prueba con fallas provocadas en cada etapa. Origen: el 2026-12-22 una corrida de 76 minutos mostró su única falla recién al final | D, B | T-018 | pendiente: primero, antes de las pruebas largas de la 0.5 |
+| T-026 | Versión 0.8.0: modo superadministrador (P-43, P-52, P-58): prueba en la VM, contrato, revisión a fondo, renumerar sus ADR y paquete | A, B, D, R | T-029 | pendiente |
 
 ## Camino a la 1.0.0, todas las ediciones (P-35)
 
 | Id | Tarea | Dueño | Estado |
 |---|---|---|---|
-| T-019 | Otras ediciones y versiones de Windows, arm64, Server, equipos administrados por una empresa y elevación con otra cuenta (RF-05) | A, B | adelantada (P-42): motor (B) en paralelo con la 0.3 |
+| T-019 | Otras ediciones y versiones de Windows, arm64, Server, equipos administrados por una empresa y elevación con otra cuenta (RF-05). Incluye revisar lo descartado por no servir en Windows 11 o ser de otra edición (P-53) | A, B | adelantada (P-42): motor (B) en paralelo con la 0.3 |
 | T-013 | CI: validador del contrato obligatorio antes de publicar el catálogo (punto 10 de la revisión T-004) | F | pendiente, después de la 0.4 |
 | T-020 | Versión 1.0.0: revisión final y paquete | A, B, R | pendiente, después de T-019 y T-013 |
 
@@ -67,7 +72,7 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | Id | Tema | Cuándo |
 |---|---|---|
 | X-01 | Claves que Windows no deja leer ni a un administrador (por ejemplo, de Defender). Por ahora se omiten y se listan con su causa. Pista a probar en la VM: abrirlas con el privilegio de copia de seguridad. | Al final, por decisión del usuario (2026-12-15) |
-| X-02 | Revisar las opciones descartadas por contradictorias, sin efecto o dañinas (P-24). Hoy están en `fuentes/COBERTURA.md` y `fuentes/decisiones/`. | Después de la versión 1.0 de PowerShell, o antes si aparece evidencia nueva |
+| X-02 | Revisar las opciones descartadas por contradictorias, sin efecto o dañinas (P-24). Hoy están en `fuentes/COBERTURA.md` y `fuentes/decisiones/`. | Repartida por versión en P-53; lo que no figura ahí, después de la 1.0.0 |
 
 ## Decisiones del usuario
 
@@ -114,7 +119,19 @@ Requisitos citados: ver [REQUISITOS](REQUISITOS.md). Etapas: ver [PLAN](PLAN.md)
 | P-44 | Cada versión que se publica tiene su release en GitHub, con su etiqueta `vX.Y.Z` y su `.zip` mínimo, y los anteriores quedan. En el mismo paso, `get.ps1` pasa a bajar esa versión y a exigir su huella. | 2026-12-21 |
 | P-45 | Dentro de las VM de prueba se puede modificar e instalar lo que haga falta sin pedir permiso, también aceptar los términos de lo que se instala. No vale para la PC ni para usar cuentas del usuario. | 2026-12-22 |
 | P-46 | Todo lo irreversible va a la vista, con un aviso muy resaltado. Reemplaza P-30 y la parte de P-10 y P-18 que lo ocultaba. Lo que borra datos de la persona lleva el mismo trato aunque el componente vuelva. | 2026-12-22 |
-| P-47 | El modo superadministrador (P-43) es lo último de la 0.4: no se integra ni se prueba hasta que todo lo demás de la 0.4 esté cerrado. | 2026-12-22 |
+| P-47 | *(Reemplazada por P-52.)* El modo superadministrador (P-43) es lo último de la 0.4: no se integra ni se prueba hasta que todo lo demás de la 0.4 esté cerrado. | 2026-12-22 |
+| P-48 | La 1.0.0 incluye Windows 10 LTSC 2021 (19044). LTSC 2019 (17763) queda fuera del soporte. | 2026-12-22 |
+| P-49 | La versión de Windows no bloquea el programa: se aclara qué versiones se probaron y se soportan, y quien use otra queda fuera del soporte. | 2026-12-22 |
+| P-50 | La 1.0.0 prueba y soporta Windows Server 2025 (26100) y 2022 (20348). Server 2019 (17763) queda fuera del soporte; por P-49, el programa abre igual y avisa. | 2026-12-22 |
+| P-51 | La 1.0.0 prueba y soporta también Windows 11 25H2 (26200), si se consigue su imagen oficial de Microsoft. Si no, queda fuera del soporte: abre y avisa. *(D2 la buscó el 2026-12-22 y no hay imagen oficial sin registrarse: queda fuera.)* | 2026-12-22 |
+| P-52 | **El modo superadministrador (P-43) pasa a la 0.5.** La 0.4 se publica sin él apenas pase sus pruebas. Reemplaza a P-47. | 2026-12-22 |
+| P-53 | **Lo descartado se vuelve a revisar por versión, caso por caso; nada entra solo por sumar.** 0.5: lo que Windows no deja escribir a un administrador (6), con el modo superadministrador. 0.6.0: lo de una sola fuente (928), a mano y con pruebas de que hace efecto. 1.0.0: lo que no sirve en Windows 11 (151) y lo de otra edición o de empresa (23), donde sí sirva. P-31 sigue rigiendo. Los contradictorios (37) y los de otros programas (17), en la 0.6.0 (P-54). | 2026-12-22 |
+| P-54 | **En la 0.6.0 las opciones reversibles dejan de ser preguntas de Sí o No: son un título ("Limpieza automática del disco") con su estado (Activada o Desactivada) y se pueden activar y desactivar.** Con eso entran a revisión los valores opuestos y el resto de los contradictorios, también los 5 de accesibilidad: cada persona sabe si presta su computadora. Los de otros programas entran en la misma versión. Lo irreversible sigue con su aviso (P-46). | 2026-12-22 |
+| P-55 | Las opciones con más de dos valores van en la 0.6.0 como un desplegable con cada valor adentro; al elegir uno se desmarcan los otros, como ya hace el programa con las opciones que se excluyen. Del resto del borrador del ADR 0024 siguen las recomendaciones U-1 a U-4: el estado describe la función de Windows; desactivar una directiva la quita; sin evidencia dice "Sin configurar"; sin sentido contrario conocido queda un solo sentido y Revertir. | 2026-12-22 |
+| P-56 | **Se cambia el orden: la 0.5.0 es Activar y Desactivar con la revisión de lo descartado, y el modo superadministrador pasa a la 0.6.0.** Donde P-52 a P-55 dicen 0.5, léase 0.6.0, y al revés; lo que Windows no deja escribir a un administrador va con el superadministrador. | 2026-12-22 |
+| P-57 | Cada versión tiene que revertir los respaldos de las anteriores. Que una versión vieja revierta los de una más nueva no es requisito ni se prueba. | 2026-12-22 |
+| P-58 | **La 0.5 se separa: 0.5.0, Activar y Desactivar con las opciones que ya están; 0.6.0, contradictorios, otros programas y registro de una sola fuente; 0.7.0, aplicaciones, tareas y servicios de una sola fuente; 0.8.0, superadministrador, con lo que Windows no deja escribir a un administrador.** Después, la 1.0.0. Reemplaza los números de versión de P-52 a P-56. | 2026-12-22 |
+| P-59 | **No se repite la prueba larga de Defender: se publica como no probada por completo.** Se cortó al apagarse la PC. Parcial: con Windows Update apagado y conexión, a los 450 minutos de encendida la VM no había actualizado sus firmas sola. A pedido sí se actualiza. | 2026-12-23 |
 | P-15 | **Respaldo en crudo.** Que una clave tenga permisos propios, un tipo de dato raro o muchos niveles deja de impedir el cambio: se respalda tal cual está. Valores: número de tipo y bytes originales. Claves que se borran enteras: copia fiel de la clave con sus permisos. Cada motor tiene que poder restaurar lo que guardó el otro. | 2026-12-15 |
 | P-16 | **Los enlaces de registro se respaldan como enlaces y se recrean al revertir** (destino, bytes originales y permisos), así que la opción es reversible. Nunca se sigue el enlace: no se lee ni se borra nada del destino como si fuera propio. Solo si el ensayo en la VM muestra que Windows no deja recrear cierto tipo de enlace, ese caso se trata como irreversible (P-10). Reemplaza la versión anterior, que los daba por irreversibles. | 2026-12-15 |
 | P-17 | **Primero se respalda todo, después se cambia.** Antes de tocar nada: se lee el estado previo de todos los cambios elegidos, se calcula el espacio necesario y se comprueba que alcance con margen para todo el proceso, se escribe el respaldo completo y se relee. Si algo de eso falla, se avisa la causa y no se cambia nada hasta resolverla. | 2026-12-15 |

@@ -27,11 +27,9 @@ edites.
 
 ## Repos fuente
 - Los clones van en `C:\optsrc\<proyecto>` (ruta corta, fuera de OneDrive). Nunca se commitean.
-- No se modifica nada en `D:\Users\noteb\windows-optimizer` (intento anterior, solo lectura y no
-  confiable como dato).
 
 ## Contrato de datos
-- El contrato son los esquemas de `catalogo/esquema/` + `REGLAS.md` + los ADR 0001–0013. Los dos
+- El contrato son los esquemas de `catalogo/esquema/` + `REGLAS.md` + los ADR 0001–0022 (sin el 0020). Los dos
   motores lo implementan igual; si un motor necesita algo que el contrato no dice, se pide a la
   sesión A, no se inventa.
 - Validar todo: `python -I pruebas/esquema/correr.py` (requiere
@@ -39,8 +37,9 @@ edites.
 - JSON UTF-8 sin BOM, LF, solo enteros. Archivos del catálogo en forma canónica
   (`python -I herramientas/contrato/formatear.py <archivos>`).
 
-- Solo el núcleo y el tipo `registro`, sin `eliminar_clave`, están congelados en 1.0.0. Esa acción y los otros
-  13 tipos son **provisionales**: pueden cambiar hasta su rebanada y no se publican (ADR 0008).
+- El núcleo y `registro`, `servicio`, `tarea_programada`, `appx`, `caracteristica_opcional`, `capacidad` y `comando`
+  están congelados (contrato 1.4.0, que entra con la 0.4). Los otros 7 tipos y las acciones que eliminan, detienen o
+  arrancan son **provisionales**: pueden cambiar hasta su rebanada y no se publican (ADR 0008).
 - Si cambiás un archivo de `catalogo/` que lista el manifiesto (también `ui.json`), regeneralo:
   `python -I herramientas/contrato/manifiesto.py` (ADR 0012).
 - Los motores se prueban con `pruebas/vectores/contrato/` (formato en su README).
@@ -56,8 +55,9 @@ edites.
   solo hechos. La documentación de Microsoft es la fuente preferida (ADR 0010).
 - HoneCtrl está **excluido**: no es fuente ni pista. Solo valen las fuentes `solo_hechos` de
   `docs/licencias/fuentes.json`.
-- Lo irreversible se oculta salvo que la persona active el interruptor. Un `comando` que guarda el valor
-  inicial y puede reponerlo es una opción reversible común; si no puede, es irreversible (P-18, ADR 0006).
+- Nada se oculta por irreversible: lo irreversible, y lo que borra datos o deja un efecto que no vuelve
+  (`reversion.no_vuelve`), va a la vista con un aviso muy resaltado (P-46, ADR 0022, que entra con la 0.4). Un
+  `comando` que guarda el valor inicial y puede reponerlo es reversible; si no puede, es irreversible (P-18, ADR 0006).
 
 ## Decisiones
 Toda decisión de diseño va en un ADR: `docs/adr/NNNN-titulo.md` con Contexto, Decisión,

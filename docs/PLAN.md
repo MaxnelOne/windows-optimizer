@@ -65,6 +65,17 @@ Solo **PowerShell, Windows 11 Pro x64 y español**. Cada etapa deja una versión
 ### Etapa 4 · Versión 0.4: cierre para Windows 11 Pro x64
 Corrección de lo que aparezca en uso, revisión y paquete.
 
+### Etapa 4b · Versión 0.5.0: Activar y Desactivar (P-54, P-55, P-58)
+Cada opción reversible lleva los dos sentidos y muestra su estado actual; las de más de dos valores, un desplegable. Solo con las opciones que ya están.
+
+### Etapa 4c · Versiones 0.6.0 y 0.7.0: lo que había quedado afuera (P-53, P-58)
+Revisión a mano, con pruebas de que hace efecto. Entra solo lo comprobado.
+- 0.6.0: contradictorios, otros programas y registro de una sola fuente.
+- 0.7.0: aplicaciones, tareas y servicios de una sola fuente.
+
+### Etapa 4d · Versión 0.8.0: modo superadministrador (P-52, P-58)
+Solo ese modo, sobre la 0.7.0 ya publicada: prueba en la VM, aprobación del contrato por A, revisión a fondo de R y paquete.
+
 ### Etapa 5 · Versión 1.0.0: PowerShell final, para todas las ediciones (P-35)
 - A: requisitos de edición, versión y arquitectura de cada opción, con evidencia, y las opciones que se dejaron afuera por ser de otra edición o versión.
 - B y D: pruebas en las plataformas de RNF-05, elevación con otra cuenta y equipos administrados por una empresa.
@@ -75,7 +86,13 @@ Versión C# (P-19, P-26), otros idiomas y opciones descartadas (X-02).
 
 ### Cómo se ahorra uso (P-28)
 - Trabajan solo A y B. D y R, solo cuando hace falta.
-- Una revisión por versión, no por tarea.
+- Una revisión por versión, no por tarea. Aparte, solo los cambios de diseño, antes de programarlos.
+- Un mensaje por entrega, completo: sin acuses de recibo ni avisos de avance. Si no hay nada que decidir ni entregar, no se manda.
+- Nadie empieza hasta que lo que necesita esté cerrado y con su hash.
+- En paralelo, solo trabajos que no dependen entre sí.
+- Las pruebas largas las espera el programa, no una sesión mirando.
+- Ninguna prueba larga corre a ciegas (T-030): muestra cada resultado apenas sale, corta en la primera falla que la invalida y avisa si se atrasa.
+- Antes de una prueba larga, un ensayo corto de lo nuevo. Mientras corre una prueba que decide una publicación, nada pesado en la PC.
 - Las pruebas completas en la VM se corren una vez, al cerrar cada versión; en el medio, solo las de lo que cambió.
 - Reportes de hasta 15 renglones, sin documentos nuevos salvo los que pide el contrato.
 

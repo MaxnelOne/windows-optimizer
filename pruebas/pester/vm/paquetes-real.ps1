@@ -175,6 +175,63 @@ $r5 = Invoke-Aplicar $s4 $app4.Sesion @($plan | Select-Object -First 3)
 $rv = Invoke-Revertir $s4 $app4.Sesion @(@{ id = $r5.respaldo.Doc.id })
 Add-Caso 'tres más, ida y vuelta, con lo que se ve' (@($rv.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0 -and (Get-Foto $plan) -ceq $inicio)
 
+# 6. Una aplicación que solo tiene la cuenta de la persona, quitada de la cuenta y para las cuentas nuevas en el mismo plan
+# (ADR 0022). Con otra cuenta que la tenga, el -AllUsers la sigue viendo y el caso no se ve: se saca de las otras antes. Sin red
+# no vuelve a la imagen: va al final, mejor con una aplicación que el resto no usa. Si todas las de la imagen están en el plan
+# (como en la VM de 26300), va una del plan y sale de la foto con que la segunda fase compara
+if (-not $Solo -or $Solo -ceq 'appx') {
+    function Get-EstadoApp([string]$N) {
+        $cuentas = @(foreach ($x in @(Get-AppxPackage -AllUsers -Name $N)) { foreach ($u in @($x.PackageUserInformation)) { if ("$($u.InstallState)" -ceq 'Installed') { $u.UserSecurityId.Sid } } }) | Sort-Object -Unique
+        [ordered]@{ mia = $cuentas -ccontains $sid; otras = @($cuentas | Where-Object { $_ -cne $sid }).Count; aprovisionada = [bool]@(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $N }).Count }
+    }
+    function Get-LineaApp($E) { "mia=$($E.mia) otras=$($E.otras) aprovisionada=$($E.aprovisionada)" }
+    $usados = @($planTodo | Where-Object { $_.tipo -ceq 'appx' } | ForEach-Object { $_.objetivo.nombre })
+    $quitan = @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desinstalar' -and $_.reversion.reversibilidad -ceq 'reversible' } | ForEach-Object { $_.objetivo.nombre })
+    $candidatas = @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' -and $quitan -ccontains $_.objetivo.nombre } | ForEach-Object { $_.objetivo.nombre } | Sort-Object -Unique)
+    $candidatas = @($candidatas | Where-Object { $usados -cnotcontains $_ }) + @($candidatas | Where-Object { $usados -ccontains $_ })
+    $n = $null; $e = $null
+    foreach ($x in $candidatas) {
+        if (-not @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $x }).Count) { continue }
+        try {
+            foreach ($y in @(Get-AppxPackage -AllUsers -Name $x)) { foreach ($u in @($y.PackageUserInformation)) { if ("$($u.InstallState)" -ceq 'Installed' -and $u.UserSecurityId.Sid -cne $sid) { Remove-AppxPackage -Package $y.PackageFullName -User $u.UserSecurityId.Sid } } }
+            if (-not (Get-AppxPackage -Name $x)) {
+                # Como el motor: InstallLocation puede ser la carpeta o un manifiesto
+                $pp = @(Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -ceq $x })[0]; $mm = [Environment]::ExpandEnvironmentVariables([string]$pp.InstallLocation)
+                if ($mm -notmatch '\.xml$') { $mm = Join-Path $mm 'AppxManifest.xml' }; Add-AppxPackage -Register -DisableDevelopmentMode -Path $mm
+            }
+        }
+        catch { Write-Avance "  $x no se pudo preparar: $($_.Exception.Message)"; continue }
+        $e = Get-EstadoApp $x; if ($e.mia -and -not $e.otras -and $e.aprovisionada) { $n = $x; break }
+    }
+    Add-Caso "una sola cuenta: $n está solo en esta cuenta y en la imagen, ninguna otra la tiene" ([bool]$n) $(if ($e) { Get-LineaApp $e })
+    if ($n -and $usados -ccontains $n) {
+        $fuera = @($planTodo | Where-Object { $_.tipo -ceq 'appx' -and $_.objetivo.nombre -ceq $n } | ForEach-Object { $_.id })
+        $planTodo = @($planTodo | Where-Object { $fuera -cnotcontains $_.id })
+        $inicioTodo = [string]::Join("`n", @($inicioTodo.Split("`n") | Where-Object { $fuera -cnotcontains $_.Split(' ')[0] }))
+    }
+    if ($n) {
+        $ids = @(@('desinstalar', 'desaprovisionar') | ForEach-Object { $acc = $_; @($cat.Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq $acc -and $_.objetivo.nombre -ceq $n })[0].id })
+        $ops = @($cat.Caracteristicas | Where-Object { $_.atomos -ccontains $ids[0] -or $_.atomos -ccontains $ids[1] } | ForEach-Object { $_.id })
+        # La confirmación como la ve la persona, en una pantalla alta que guarda cada cuadro
+        $cuadros = New-Object Collections.ArrayList
+        $pa = @{ EsConsola = { $true }; Pausa = {}; Vaciar = {}; HayTecla = { $false }; Abrir = {}; Cerrar = {}; Escribir = {}; Tamano = { @{ Ancho = 110; Alto = 300 } }
+            Dibujar = { param($l) [void]$cuadros.Add(@($l | ForEach-Object { ([string]$_.t).Trim() })) }.GetNewClosure(); LeerTecla = { @{ nombre = 'Esc'; letra = '' } }; Cancelo = { $false } }
+        $s6 = New-Sistema $cat $sid; $app6 = New-App $cat $s6 (Open-Sesion $s6) $pa; $app6.Eleccion = $ops; Show-Plan $app6
+        $c = @($cuadros[0] | Where-Object { $_ }); $t = $cat.Textos; $i = [array]::IndexOf($c, $t['ui.peligro.irreversible'])
+        $sec = @(if ($i -ge 0) { for ($j = $i + 1; $j -lt $c.Count -and $c[$j] -match '^·'; $j++) { $c[$j] } })
+        Add-Caso 'una sola cuenta: la confirmación pone las dos entre lo que no se deshace' ($sec.Count -eq 2) ($sec -join ' | ')
+        $no = @($c | Where-Object { $_ -ceq $t['ui.opcion.irreversible'] }).Count
+        Add-Caso 'una sola cuenta: en la lista de cambios las dos dicen que no se deshacen' ($no -eq 2) "$no"
+        # Aplicar como la consola: lo confirmado como que no se deshace va en confirmados
+        $orden = @((Get-PlanDe $app6 $ops).orden)
+        $x6 = Invoke-Aplicar $s6 $app6.Sesion @($orden | ForEach-Object { $cat.PorId[$_] }) {} { $false } @{ mostrar_irreversibles = $true; confirmados = $orden }
+        $ent = @($x6.respaldo.Doc.entradas | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.estrategia) $($_.error.codigo)".Trim() })
+        Add-Caso 'una sola cuenta: las dos aplicadas y sin reversión en el respaldo' (($ent -join ',') -ceq "$($orden[0]) aplicado ninguna,$($orden[1]) aplicado ninguna") ($ent -join ', ')
+        $e = Get-EstadoApp $n; Add-Caso 'una sola cuenta: no queda ni en la cuenta ni en la imagen' (-not $e.mia -and -not $e.otras -and -not $e.aprovisionada) (Get-LineaApp $e)
+        Add-Caso 'una sola cuenta: el respaldo es 1.4.0' ($x6.respaldo.Doc.version_esquema -ceq '1.4.0') $x6.respaldo.Doc.version_esquema
+    }
+}
+
 # Los respaldos, todos válidos
 $raiz = "$env:ProgramData\OptimizerRebuild\respaldos"; $docs = @(Get-ChildItem $raiz -Directory)
 $validos = @($docs | Where-Object { (Read-Documento $cat.Esquemas ([IO.File]::ReadAllBytes("$($_.FullName)\respaldo.json"))).como -ceq 'entero' }).Count
