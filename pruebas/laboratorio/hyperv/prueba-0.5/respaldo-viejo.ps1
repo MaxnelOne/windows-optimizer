@@ -17,8 +17,9 @@ Import-Module "$PSScriptRoot\..\..\vm\control.psm1" -Force
 Assert-Laboratorio
 Import-Module (Join-Path $Paquete 'OptimizerRebuild.psm1') -DisableNameChecking
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$conocidos = @{}; foreach ($l in [IO.File]::ReadAllLines($Conocidos)) { if ($l) { $conocidos[$l] = 1 } }
-$usados = @{}; if (Test-Path $Usados) { foreach ($l in [IO.File]::ReadAllLines($Usados)) { if ($l) { $usados[$l] = 1 } } }
+# Otro nombre que el del parametro: PowerShell no distingue mayusculas, y $conocidos seria el mismo $Conocidos [string]
+$mapaConocidos = @{}; foreach ($l in [IO.File]::ReadAllLines($Conocidos)) { if ($l) { $mapaConocidos[$l] = 1 } }
+$mapaUsados = @{}; if (Test-Path $Usados) { foreach ($l in [IO.File]::ReadAllLines($Usados)) { if ($l) { $mapaUsados[$l] = 1 } } }
 function Get-Objetivo($a) {
     $o = $a.objetivo
     switch ($a.tipo) {
@@ -34,18 +35,20 @@ $s = New-Sistema $cat $sid
 $app = New-App $cat $s (Open-Sesion $s) $null
 $elegidos = @(); $cuenta = @{ registro = 0; equipo = 0 }
 foreach ($a in $cat.Atomos) {
-    if (-not $conocidos.ContainsKey($a.id) -or $app.Motivos[$a.id] -or $app.Detecciones[$a.id] -cne 'no_aplicado') { continue }
+    if (-not $mapaConocidos.ContainsKey($a.id) -or $app.Motivos[$a.id] -or $app.Detecciones[$a.id] -cne 'no_aplicado') { continue }
     if ($a.reversion.reversibilidad -cne 'reversible' -or $a.relaciones.depende_de.Count) { continue }
-    $k = Get-Objetivo $a; if ($usados.ContainsKey($k)) { continue }
+    $k = Get-Objetivo $a; if ($mapaUsados.ContainsKey($k)) { continue }
+    # Solo lo que aca se puede aplicar y no lo esta
+    if ($app.Motivos[$a.id] -or $app.Detecciones[$a.id] -cne 'no_aplicado') { continue }
     if ($a.tipo -ceq 'registro' -and $cuenta.registro -lt $Registro) { $cuenta.registro++ }
     elseif ('servicio', 'tarea_programada' -ccontains $a.tipo -and $cuenta.equipo -lt $Equipo) { $cuenta.equipo++ }
     else { continue }
-    $usados[$k] = 1; $elegidos += $a
+    $mapaUsados[$k] = 1; $elegidos += $a
 }
 if (-not $elegidos.Count) { throw "la version de $Paquete no tiene atomos para probar" }
 $r = Invoke-Aplicar $app.Sistema $app.Sesion $elegidos
 if ($r.causa) { throw "no se pudo aplicar con $Paquete : $($r.causa)" }
-[IO.File]::WriteAllLines($Usados, [string[]]@($usados.Keys))
+[IO.File]::WriteAllLines($Usados, [string[]]@($mapaUsados.Keys))
 $doc = $r.respaldo.Doc
 $o = [ordered]@{
     respaldo = [string]$doc.id; version_esquema = [string]$doc.version_esquema; estado = [string]$doc.estado

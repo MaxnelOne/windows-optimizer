@@ -7,16 +7,21 @@ lo que sigue aplicado tras reiniciar y que lo irreversible no se aplique sin ele
 Maneja el motor del programa como lo hace la consola (Get-PlanDe, Invoke-Aplicar, Invoke-Revertir, Update-Estado y la
 columna Ahora) y lee Windows por fuera con mediciones\estado-inicial.ps1, en otro proceso.
 1. Cada ajuste, en cada valor que no es el que tiene: queda escrito y Ahora lo dice; al elegir "como viene Windows" (o el
-   valor que tenia, si el ajuste no lo marca) queda igual que la lectura inicial. En tandas sin objetivos en comun.
+   valor que tenia, si el ajuste no lo marca) queda escrito ese valor y Ahora lo dice. Si ya era el inicial, ademas el
+   registro queda como al principio, salvo claves vacias: "como viene Windows" quita el valor, no la clave (ADR 0024).
+   En tandas sin objetivos en comun.
 2. Revertir el respaldo de la vuelta deja lo de la ida; revertir el de la ida deja la lectura inicial.
 3. Respaldos hechos con las versiones publicadas de -Paquetes (huella comprobada) se revierten con la 0.5.
 4. Una muestra (servicio, tarea, directiva y las caracteristicas) sigue aplicada despues de reiniciar.
-5. Poner en Si un grupo o un tema no elige nada irreversible; el motor no aplica lo irreversible sin confirmarlo; lo
-   irreversible queda como estaba al final.
+5. Poner en Si un grupo o un tema no elige nada irreversible; la consola pide escribir la palabra para lo irreversible, y
+   sin ella no cambia nada (quien confirma es la consola, no el motor); lo irreversible queda como estaba al final.
 Las caracteristicas piden reiniciar: cada paso suyo (ida, vuelta, revertir vuelta, revertir ida) va en su fase, con un
 reinicio entre medio (-Reinicios 4 en correr.ps1). Una falla de preparacion corta (exit 2); la de un ajuste se anota y
 sigue. Si mas de 20 fallas tienen la misma causa, corta.
--Modo preparacion: solo prepara. ensayo: 10 ajustes de tipos distintos, con los 3 sin medir. todo: los 234.
+-Modo preparacion: solo prepara. ensayo: 7 ajustes de tipos distintos, sin reinicio. ensayo-reinicio: suma la impresora XPS
+y los reinicios. todo: los 234. Un ajuste que aca no se ofrece (PowerShell 2) se anota como no disponible, no como falla.
+Con -Cuenta interactivo en correr.ps1: optlab, sin haber iniciado sesion, no tiene los valores de cuenta que Windows
+escribe en el primer inicio, y no sirve de "Windows limpio" para ellos.
 Salida en OPTLAB_SALIDA: registro.txt (lo mismo que la consola) y resultado.json.
 #>
 param(
@@ -26,7 +31,7 @@ param(
     [Parameter(Mandatory)][string]$Lector,
     # Carpeta con los .zip publicados (Optimizer-Rebuild-X.Y.Z.zip)
     [string]$Paquetes = '',
-    [ValidateSet('preparacion', 'ensayo', 'todo')][string]$Modo = 'ensayo'
+    [ValidateSet('preparacion', 'ensayo', 'ensayo-reinicio', 'todo')][string]$Modo = 'ensayo'
 )
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\..\..\vm\control.psm1" -Force
@@ -90,6 +95,11 @@ try {
 catch { Stop-Preparacion "no carga el programa: $($_.Exception.Message)" }
 if (-not $cat) { Stop-Preparacion 'el catalogo no se pudo abrir (manifiesto o version)' }
 function New-AppNueva { $s = New-Sistema $cat $sid; New-App $cat $s (Open-Sesion $s) $null }
+# New-App lee los atomos de todo el catalogo (unos 30 s). Para armar planes alcanza con que se ofrece, que no cambia en la
+# prueba: se lee entero una vez por fase, y cada paso abre de nuevo el sistema y los respaldos
+$script:base = $null
+function Get-Base { if (-not $script:base) { $script:base = New-AppNueva }; $script:base }
+function New-AppCorta { $a = (Get-Base).Clone(); $a.Sistema = New-Sistema $cat $sid; $a.Sesion = Open-Sesion $a.Sistema; $a }
 function Get-Objetivo($a) {
     $o = $a.objetivo
     switch ($a.tipo) {
@@ -128,11 +138,12 @@ function Test-Atomo($a, $L) {
     "$($a.id) $($a.tipo)/$($a.accion): Windows tiene $($x.texto)"
 }
 # Las diferencias entre dos lecturas (textos) en esos ids
+function Remove-Clave([string]$T) { $T -replace '"existe_clave":(true|false),', '' }
 function Get-Diferencias($A, $B, $Ids) { @(foreach ($i in $Ids) { if ($A[$i] -cne $B[$i]) { "$i antes $($A[$i]) ahora $($B[$i])" } }) }
 
 # ---------- aplicar y revertir como la consola ----------
 function Invoke-Valores($Tokens, [string]$Que) {
-    $app = New-AppNueva
+    $app = New-AppCorta
     $p = Get-PlanDe $app @($Tokens)
     if ($p.conflictos) { return @{ error = "conflictos en el plan: $(@($p.conflictos | ForEach-Object { $_ -join '/' }) -join ', ')" } }
     $atomos = @($p.orden | ForEach-Object { $cat.PorId[$_] })
@@ -145,16 +156,29 @@ function Invoke-Valores($Tokens, [string]$Que) {
     @{ error = $null; respaldo = [string]$r.respaldo.Doc.id; malas = $mal; atomos = @($p.orden); arrastrados = @($p.arrastrados) }
 }
 function Invoke-Reversion([string]$Respaldo, [string]$Que) {
-    $app = New-AppNueva
+    $app = New-AppCorta
     Write-Linea "$Que : revierte el respaldo $Respaldo"
     $r = Invoke-Revertir $app.Sistema $app.Sesion @(@{ id = $Respaldo }) $false
     if ($r.causa) { return @{ error = "Invoke-Revertir: $($r.causa) $(ConvertTo-Json $r.datos -Compress -Depth 4)" } }
     $mal = @($r.intentos | Where-Object { $_.intento.resultado -cne 'revertido' } | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" })
     @{ error = $null; malas = $mal; n = @($r.intentos).Count }
 }
-# Lo que dice el programa de cada ajuste, leyendo de nuevo
-function Get-Ahora($Ids) {
-    $app = New-AppNueva; $m = @{}
+# Lo que dice el programa de cada ajuste, leyendo de nuevo. Con $App, lo que ya leyo esa. Con $Completa, como la consola:
+# todo el catalogo. Si no, con las mismas funciones del motor pero solo los atomos de esos ajustes
+function Get-Ahora($Ids, $App = $null, [switch]$Completa) {
+    $m = @{}
+    if (-not $App -and $Completa) { $App = New-AppNueva }
+    elseif (-not $App) {
+        $App = New-AppCorta; $App.Ajustes = @{}; $det = @{}; $lec = @{}
+        foreach ($i in $Ids) {
+            foreach ($x in Get-AtomosAjuste $i) {
+                $at = $cat.PorId[$x]; $l = Get-Lectura $App.Sistema $at (Get-ObjetivoResuelto $at $sid); $det[$x] = $l.deteccion
+                if (-not $l.codigo) { $lec[$x] = $l.captura }
+            }
+            $r = Get-EstadoAjuste $cat.Ajustes[$i] $det $App.Motivos $lec
+            if ($r.estado -cne 'sin_ajuste') { $App.Ajustes[$i] = @{ ajuste = $cat.Ajustes[$i]; estado = $r.estado; valor = $r.valor } }
+        }
+    }
     foreach ($i in $Ids) { $a = $app.Ajustes[$i]; if ($a) { $m[$i] = @{ estado = $a.estado; valor = $a.valor; texto = (Get-AhoraAjuste $app $i) } } else { $m[$i] = @{ estado = 'no_se_ofrece'; valor = $null; texto = '' } } }
     $m
 }
@@ -163,22 +187,36 @@ function Get-Ahora($Ids) {
 function Select-Ajustes($App) {
     $todos = @($cat.Ajustes.Keys | Sort-Object)
     if ($Modo -ceq 'todo') { return $todos }
+    $xps = 'componentes.printing-xpsservices-features'
     $tipos = { param($id) @(foreach ($x in Get-AtomosAjuste $id) { $cat.PorId[$x].tipo }) | Select-Object -Unique | Sort-Object }
     $el = New-Object Collections.ArrayList
-    foreach ($id in 'componentes.powershell-2', 'componentes.printing-xpsservices-features', 'diagnostico.sin-inventario') { if ($cat.Ajustes[$id]) { [void]$el.Add($id) } }
+    foreach ($id in 'barra.busqueda-oculta', 'apariencia.oscuro-aplicaciones', 'actualizaciones.sin-compartir', 'diagnostico.volcado-chico') { if ($cat.Ajustes[$id]) { [void]$el.Add($id) } }
+    if ($Modo -ceq 'ensayo-reinicio') { [void]$el.Add($xps) }
     $reglas = @(
         { param($id) ((& $tipos $id) -join ',') -ceq 'servicio' },
         { param($id) ((& $tipos $id) -join ',') -ceq 'tarea_programada' },
-        { param($id) ((& $tipos $id) -join ',') -ceq 'registro,servicio,tarea_programada' },
-        { param($id) $cat.Ajustes[$id].valores.Count -eq 5 },
-        { param($id) $cat.Ajustes[$id].valores.Count -eq 3 },
-        { param($id) @(Get-AtomosAjuste $id | Where-Object { $cat.PorId[$_].objetivo.colmena -ceq 'HKCU' }).Count },
-        { param($id) @(Get-AtomosAjuste $id | Where-Object { $cat.PorId[$_].tipo -ceq 'registro' -and $cat.PorId[$_].efectos.directiva.es_directiva }).Count }
+        { param($id) ((& $tipos $id) -join ',') -ceq 'registro,servicio,tarea_programada' }
     )
     foreach ($r in $reglas) { foreach ($id in $todos) { if ($el -cnotcontains $id -and $App.Ajustes[$id] -and (& $r $id)) { [void]$el.Add($id); break } } }
     @($el)
 }
 function Test-ConReinicio([string]$Id) { [bool]@(Get-AtomosAjuste $Id | Where-Object { $cat.PorId[$_].tipo -ceq 'caracteristica_opcional' }).Count }
+
+function Invoke-Final {
+    # 5. Lo irreversible quedo como estaba
+    $p = @($E.datos.ini_peligro.Keys)
+    if ($p.Count) { $l5 = ConvertTo-Textos (Read-Windows $p); $dif = Get-Diferencias $E.datos.ini_peligro $l5 $p; Add-Caso '5' "lo $($p.Count) que no se deshace o borra datos quedo como estaba al final" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto' }
+    # Todo lo de los ajustes probados, como al principio
+    $todo = @(foreach ($id in $E.datos.seleccion) { Get-AtomosAjuste $id }) | Select-Object -Unique
+    $lt = ConvertTo-Textos (Read-Windows $todo); $dif = Get-Diferencias $E.datos.ini $lt $todo
+    Add-Caso '2' "al terminar, los $($todo.Count) atomos de los ajustes probados estan como al principio" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto'
+    $E.segundos["fase$fase"] = [int]$reloj.Elapsed.TotalSeconds
+    $m = @($E.casos | Where-Object { -not $_.bien }).Count
+    Save-Resultado $(if ($m) { 'falla' } else { 'ok' })
+    Write-Linea "claves vacias que deja volver a como viene Windows: $(@($E.datos.claves_vacias | Where-Object { $_ }).Count)"
+    Write-Linea "RESULTADO: $(@($E.casos).Count - $m) bien, $m mal"
+    if ($m) { exit 1 } else { exit 0 }
+}
 
 # =====================================================================
 if ($fase -eq 1) {
@@ -187,18 +225,33 @@ if ($fase -eq 1) {
     if (@($cat.Ajustes.Keys).Count -ne 234) { Stop-Preparacion "el catalogo trae $(@($cat.Ajustes.Keys).Count) ajustes y se esperaban 234" }
     $resp = "$env:ProgramData\OptimizerRebuild\respaldos"
     if ((Test-Path $resp) -and @(Get-ChildItem $resp -Force).Count) { Stop-Preparacion "ya hay respaldos en $resp : la VM no esta limpia" }
-    try { $app0 = New-AppNueva } catch { Stop-Preparacion "New-App: $($_.Exception.Message)" }
+    try { $app0 = Get-Base } catch { Stop-Preparacion "New-App: $($_.Exception.Message)" }
     if (@($app0.Eleccion).Count) { Stop-Preparacion "la eleccion no empieza vacia: $($app0.Eleccion -join ', ')" }
     $ofrecidos = @($cat.Ajustes.Keys | Where-Object { $app0.Ajustes[$_] })
     $noOfrecidos = @($cat.Ajustes.Keys | Where-Object { -not $app0.Ajustes[$_] } | Sort-Object | ForEach-Object { $id = $_; "$id (" + ((@(Get-AtomosAjuste $id | ForEach-Object { "$($app0.Motivos[$_])" }) | Select-Object -Unique) -join ',') + ')' })
     $E.datos.ajustes_ofrecidos = $ofrecidos.Count; $E.datos.ajustes_no_ofrecidos = $noOfrecidos
-    Write-Linea "ajustes: 234 en el catalogo, $($ofrecidos.Count) se ofrecen aca"; foreach ($x in $noOfrecidos) { Write-Linea "  no se ofrece: $x" }
+    Write-Linea "ajustes: 234 en el catalogo, $($ofrecidos.Count) se ofrecen aca"; foreach ($x in $noOfrecidos) { Write-Linea "  no disponible aca, no se prueba: $x" }
     $todosIds = @(foreach ($k in $cat.Ajustes.Keys) { Get-AtomosAjuste $k }) | Select-Object -Unique
     try { $t = [Diagnostics.Stopwatch]::StartNew(); $ini = Read-Windows $todosIds; $E.segundos.lectura_completa = [int]$t.Elapsed.TotalSeconds }
     catch { Stop-Preparacion "la lectura por fuera fallo: $($_.Exception.Message)" }
     Write-Linea "lectura inicial por fuera: $($ini.Count) atomos en $($E.segundos.lectura_completa) s"
-    $E.datos.ini = ConvertTo-Textos $ini
+    # Windows cambia cosas solo un rato despues de iniciar sesion (PcaSvc paso de manual a automatico retrasado): el punto de
+    # comparacion es una lectura que se repite igual un minuto despues, y Ahora se lee en ese momento
+    $E.datos.ini = ConvertTo-Textos $ini; $E.datos.cambio_solo = @()
+    for ($vez = 1; $vez -le 6; $vez++) {
+        Start-Sleep -Seconds 60
+        $otra = ConvertTo-Textos (Read-Windows $todosIds); $dif = Get-Diferencias $E.datos.ini $otra $todosIds; $E.datos.ini = $otra
+        if (-not $dif.Count) { break }
+        $E.datos.cambio_solo += $dif; Write-Linea "Windows cambio solo $($dif.Count) en un minuto: $($dif -join ' | ')"
+    }
+    if ($dif.Count) { Stop-Preparacion 'Windows sigue cambiando solo despues de 6 lecturas' }
+    Write-Linea 'lectura inicial estable: dos iguales con un minuto entre medio'
     $ahora0 = Get-Ahora @($cat.Ajustes.Keys); $E.datos.ahora_inicial = $ahora0
+    $E.datos.sesion = (Get-Process -Id $PID).SessionId; $E.datos.ahora_por_estado = @{}
+    foreach ($g in @($ofrecidos | Group-Object { $ahora0[$_].estado })) { $E.datos.ahora_por_estado[$g.Name] = $g.Count; Write-Linea "Ahora al empezar: $($g.Count) $($g.Name)$(if ($g.Name -cne 'actual') { ': ' + ($g.Group -join ', ') })" }
+    # Se anota, no es falla: Ahora muestra el valor real aunque no sea el marcado (ADR 0024, M-02)
+    $E.datos.distinto_de_lo_marcado = @(foreach ($id in ($ofrecidos | Sort-Object)) { $cv = @($cat.Ajustes[$id].valores | Where-Object { $_.como_viene_windows } | ForEach-Object { $_.id })[0]; if ($cv -and $ahora0[$id].estado -ceq 'actual' -and $ahora0[$id].valor -cne $cv) { "$id tiene $($ahora0[$id].valor), marcado $cv" } })
+    Write-Linea "con otro valor que el marcado como viene Windows: $($E.datos.distinto_de_lo_marcado.Count) $($E.datos.distinto_de_lo_marcado -join '; ')"
     # Los paquetes viejos, con su huella
     $viejos = [ordered]@{}
     foreach ($v in $publicadas.Keys) {
@@ -220,7 +273,7 @@ if ($fase -eq 1) {
 
     # ---------- 3. respaldos de versiones viejas ----------
     $t3 = [Diagnostics.Stopwatch]::StartNew()
-    [IO.File]::WriteAllLines("$local\conocidos.txt", [string[]]@($cat.PorId.Keys))
+    [IO.File]::WriteAllLines("$local\conocidos.txt", [string[]]$todosIds)
     $usados = "$local\usados.txt"; if (Test-Path $usados) { Remove-Item $usados }
     # Que no pisen lo que se prueba despues
     [IO.File]::WriteAllLines($usados, [string[]]@(foreach ($x in $sel) { foreach ($y in Get-AtomosAjuste $x) { Get-Objetivo $cat.PorId[$y] } }))
@@ -236,19 +289,24 @@ if ($fase -eq 1) {
         Add-Caso '3' "la $v aplica $(@($j.atomos).Count) atomos con respaldo $($j.version_esquema)" (-not $no.Count) ($no -join ' | ') 'prueba'
     }
     if ($deViejos.Count) {
-        $app = New-AppNueva; $ven = @($app.Sesion.Respaldos | ForEach-Object { [string]$_.Doc.id })
+        $app = New-AppCorta; $ven = @($app.Sesion.Respaldos | ForEach-Object { [string]$_.Doc.id })
         foreach ($d in $deViejos) { Add-Caso '3' "la 0.5 lista el respaldo de la $($d.version)" ($ven -ccontains $d.respaldo) "ve $($ven.Count) respaldos" 'producto' }
         foreach ($d in @($deViejos)[($deViejos.Count - 1)..0]) {
             $rv = Invoke-Reversion $d.respaldo "3. revierte con la 0.5 el respaldo de la $($d.version)"
-            $l = ConvertTo-Textos (Read-Windows $d.atomos); $dif = Get-Diferencias $E.datos.ini $l $d.atomos
+            # Una clave que creo una version anterior sigue hasta revertir esa: las claves se comparan al final
+            $l = ConvertTo-Textos (Read-Windows $d.atomos); $dif = @($d.atomos | Where-Object { (Remove-Clave $E.datos.ini[$_]) -cne (Remove-Clave $l[$_]) } | ForEach-Object { "$_ antes $($E.datos.ini[$_]) ahora $($l[$_])" })
             $bien = -not $rv.error -and -not $rv.malas.Count -and -not $dif.Count
             Add-Caso '3' "la 0.5 revierte el respaldo $($d.esquema) de la $($d.version) y queda como al principio" $bien "$($rv.error) $($rv.malas -join ', ') $($dif -join ' | ')".Trim() 'producto'
         }
     }
+    if ($deViejos.Count) {
+        $x = @($deViejos | ForEach-Object { $_.atomos }); $dif = Get-Diferencias $E.datos.ini (ConvertTo-Textos (Read-Windows $x)) $x
+        Add-Caso '3' "revertidos los $($deViejos.Count) respaldos, sus $($x.Count) atomos estan como al principio, claves incluidas" (-not $dif.Count) ($dif -join ' | ') 'producto'
+    }
     $E.segundos.punto3 = [int]$t3.Elapsed.TotalSeconds
 
     # ---------- 5. lo irreversible ----------
-    $t5 = [Diagnostics.Stopwatch]::StartNew(); $app = New-AppNueva
+    $t5 = [Diagnostics.Stopwatch]::StartNew(); $app = Get-Base
     $peligro = @($cat.Atomos | Where-Object { -not $app.Motivos[$_.id] -and (Get-Peligro $app $_) })
     $E.datos.irreversibles_visibles = @($peligro | ForEach-Object { $_.id })
     $nodos = @($app.Arbol.Nodos.Keys | Where-Object { -not $_.StartsWith('opcion:') } | Sort-Object)
@@ -261,8 +319,19 @@ if ($fase -eq 1) {
     Add-Caso '5' "poner en Si cada uno de los $($nodos.Count) grupos y temas no elige nada de lo $($peligro.Count) que no se deshace o borra datos" (-not $conPeligro.Count) ($conPeligro -join ' | ') 'producto'
     $irr = @($peligro | Where-Object { $_.reversion.reversibilidad -ceq 'irreversible' -and $app.Detecciones[$_.id] -ceq 'no_aplicado' })
     if ($irr.Count) {
-        $ent = @(New-Entradas $app.Sistema @($irr[0]) (@{ mostrar_irreversibles = $true; confirmados = @() }))
-        Add-Caso '5' "sin confirmarlo, el motor no aplica $($irr[0].id) ($($irr[0].tipo)/$($irr[0].accion))" ($ent[0].resultado -cne 'pendiente') "resultado previsto: $($ent[0].resultado) $($ent[0].error.codigo)" 'producto'
+        # Quien pide confirmar es la consola (Show-Plan, P-46), no el motor. Con la tecla comun, Enter y Esc no tiene que aplicar
+        $op = @($cat.Caracteristicas | Where-Object { $_.atomos -ccontains $irr[0].id })[0].id
+        $app = New-AppCorta; $app.Eleccion = @($op); $txt = $cat.Textos; $palabra = Get-Texto $txt 'ui.tecla.confirmar_peligro'
+        $cuadros = New-Object Collections.ArrayList; $cola = New-Object Collections.Queue
+        $cola.Enqueue(@{ nombre = 'Letra'; letra = (Get-Texto $txt 'ui.tecla.confirmar') }); $cola.Enqueue(@{ nombre = 'Enter'; letra = '' })
+        $app.Pantalla = @{ Vaciar = { }; HayTecla = { $false }; Cancelo = { $false }; Pausa = { }; Tamano = { @{ Ancho = 160; Alto = 50 } }
+            Dibujar = { param($lineas) foreach ($x in $lineas) { [void]$cuadros.Add([string]$x.t) } }.GetNewClosure()
+            LeerTecla = { if ($cola.Count) { $cola.Dequeue() } else { @{ nombre = 'Esc'; letra = '' } } }.GetNewClosure() }
+        $antes = @(Get-ChildItem $resp -Force -ErrorAction SilentlyContinue).Count
+        Show-Plan $app
+        $despues = @(Get-ChildItem $resp -Force -ErrorAction SilentlyContinue).Count
+        $pide = [bool]@($cuadros | Where-Object { $_.Contains($palabra) }).Count
+        Add-Caso '5' "la consola pide escribir la palabra para $op ($($irr[0].tipo)/$($irr[0].accion)), y sin ella no aplica" ($pide -and $antes -eq $despues -and -not $cola.Count) "pide la palabra: $pide; respaldos antes $antes, despues $despues" 'producto'
     }
     $E.datos.ini_peligro = ConvertTo-Textos (Read-Windows @($peligro | ForEach-Object { $_.id }))
     $E.segundos.punto5_inicio = [int]$t5.Elapsed.TotalSeconds
@@ -278,8 +347,7 @@ if ($fase -eq 1) {
         $vuelta = if ($cv) { $cv } else { $v0 }
         $vis = @($app0.Ajustes[$id].valores | ForEach-Object { $_.id })
         $plan[$id] = @{ v0 = $v0; vuelta = $vuelta; probar = @($vis | Where-Object { $_ -cne $v0 }); objetivos = @(Get-AtomosAjuste $id | ForEach-Object { Get-Objetivo $cat.PorId[$_] }) }
-        if ($cv -and $v0 -and $cv -cne $v0) { Add-Caso '1' "$id : Windows limpio tiene '$v0' y el catalogo dice que viene '$cv'" $false "Ahora inicial: $($a.texto)" 'producto' }
-        if (-not $vuelta) { Add-Caso '1' "$id : no marca como viene Windows y no se sabe que valor tiene ($($a.estado))" $false '' 'producto' }
+        if (-not $vuelta) { $E.datos.sin_vuelta = @($E.datos.sin_vuelta | Where-Object { $_ }) + $id; Write-Linea "  $id : no marca como viene Windows y ahora esta $($a.estado): solo se vuelve revirtiendo" }
     }
     $E.datos.plan = $plan
     $max = 0; foreach ($id in $sinR) { if ($plan[$id].probar.Count -gt $max) { $max = $plan[$id].probar.Count } }
@@ -305,7 +373,7 @@ if ($fase -eq 1) {
                 foreach ($id in $ids) { Add-Caso '1' "$id = $($plan[$id].probar[$ronda]) se aplica" $false $ida.error 'producto' }; continue
             }
             if ($ida.arrastrados.Count) { Write-Linea "  arrastrados por dependencia: $($ida.arrastrados -join ', ')" }
-            $l1 = Read-Windows $at; $ah1 = Get-Ahora $ids
+            $l1 = Read-Windows $at; $ah1 = Get-Ahora $ids -Completa
             foreach ($id in $ids) {
                 $v = $plan[$id].probar[$ronda]
                 $no = @(@(foreach ($x in Get-AtomosValor $id $v) { if (-not $app0.Motivos[$x]) { Test-Atomo $cat.PorId[$x] $l1 } }) | Where-Object { $_ })
@@ -318,11 +386,16 @@ if ($fase -eq 1) {
             $vu = $null
             if ($conVuelta.Count) {
                 $vu = Invoke-Valores @($conVuelta | ForEach-Object { "$_=$($plan[$_].vuelta)" }) "1. $q, vuelta"
-                $l2 = ConvertTo-Textos (Read-Windows $at); $ah2 = Get-Ahora $conVuelta
+                $l2 = Read-Windows $at; $l2x = ConvertTo-Textos $l2; $ah2 = Get-Ahora $conVuelta
                 foreach ($id in $conVuelta) {
-                    $dif = Get-Diferencias $E.datos.ini $l2 @(Get-AtomosAjuste $id)
-                    $okAhora = $ah2[$id].estado -ceq $ahora0[$id].estado -and $ah2[$id].valor -ceq $ahora0[$id].valor
-                    Add-Caso '1' "$id vuelve a '$($plan[$id].vuelta)' y queda como Windows limpio" (-not $vu.error -and -not $dif.Count -and $okAhora) ((@($vu.error) + $dif + @($(if (-not $okAhora) { "Ahora: $($ah2[$id].estado) $($ah2[$id].valor) '$($ah2[$id].texto)', al principio $($ahora0[$id].estado) $($ahora0[$id].valor)" })) | Where-Object { $_ }) -join ' | ') 'producto'
+                    $w = $plan[$id].vuelta; $suyos = @(Get-AtomosAjuste $id)
+                    $no = @(@(foreach ($x in Get-AtomosValor $id $w) { if (-not $app0.Motivos[$x]) { Test-Atomo $cat.PorId[$x] $l2 } }) | Where-Object { $_ })
+                    $no += @($vu.malas | Where-Object { (Get-AtomosValor $id $w) -ccontains ($_ -split ' ')[0] })
+                    # Si se volvio al valor inicial, lo demas tampoco cambio. Una clave vacia que quedo se cuenta aparte
+                    if ($w -ceq $plan[$id].v0) { $no += @($suyos | Where-Object { (Remove-Clave $E.datos.ini[$_]) -cne (Remove-Clave $l2x[$_]) } | ForEach-Object { "$_ antes $($E.datos.ini[$_]) ahora $($l2x[$_])" }) }
+                    foreach ($x in $suyos) { if ($E.datos.ini[$x] -match '"existe_clave":false' -and $l2x[$x] -match '"existe_clave":true.*"existe_valor":false') { $E.datos.claves_vacias = @($E.datos.claves_vacias | Where-Object { $_ -and $_ -cne $x }) + $x } }
+                    $okAhora = $ah2[$id].estado -ceq 'actual' -and $ah2[$id].valor -ceq $w
+                    Add-Caso '1' "$id vuelve a '$w' y Ahora lo dice$(if ($w -cne $plan[$id].v0) { " (al empezar: $($ahora0[$id].estado) $($ahora0[$id].valor))" })" (-not $vu.error -and -not $no.Count -and $okAhora) ((@($vu.error) + $no + @($(if (-not $okAhora) { "Ahora: $($ah2[$id].estado) $($ah2[$id].valor) '$($ah2[$id].texto)'" })) | Where-Object { $_ }) -join ' | ') 'producto'
                 }
             }
             # 2. Revertir: la vuelta deja lo de la ida; la ida deja lo inicial
@@ -341,6 +414,7 @@ if ($fase -eq 1) {
         }
     }
     $E.segundos.puntos12_sin_reinicio = [int]$t1.Elapsed.TotalSeconds
+    if ($Modo -ceq 'ensayo') { Invoke-Final }
 
     # ---------- 4. muestra que sigue tras reiniciar, y caracteristicas (ida) ----------
     $muestra = @()
@@ -385,20 +459,6 @@ function Test-Caracteristicas([string]$Punto, [string]$Que, $Contra, [bool]$Ahor
 }
 function Stop-Fase([string]$Que) { $E.segundos["fase$fase"] = [int]$reloj.Elapsed.TotalSeconds; Save-Estado; Save-Resultado "fase$fase"; Write-Linea "fase $fase terminada: $Que"; exit 3010 }
 
-function Invoke-Final {
-    # 5. Lo irreversible quedo como estaba
-    $p = @($E.datos.ini_peligro.Keys)
-    if ($p.Count) { $l5 = ConvertTo-Textos (Read-Windows $p); $dif = Get-Diferencias $E.datos.ini_peligro $l5 $p; Add-Caso '5' "lo $($p.Count) que no se deshace o borra datos quedo como estaba al final" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto' }
-    # Todo lo de los ajustes probados, como al principio
-    $todo = @(foreach ($id in $E.datos.seleccion) { Get-AtomosAjuste $id }) | Select-Object -Unique
-    $lt = ConvertTo-Textos (Read-Windows $todo); $dif = Get-Diferencias $E.datos.ini $lt $todo
-    Add-Caso '2' "al terminar, los $($todo.Count) atomos de los ajustes probados estan como al principio" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto'
-    $E.segundos["fase$fase"] = [int]$reloj.Elapsed.TotalSeconds
-    $m = @($E.casos | Where-Object { -not $_.bien }).Count
-    Save-Resultado $(if ($m) { 'falla' } else { 'ok' })
-    Write-Linea "RESULTADO: $(@($E.casos).Count - $m) bien, $m mal"
-    if ($m) { exit 1 } else { exit 0 }
-}
 function Invoke-RevertirIda {
     $rv = Invoke-Reversion $E.datos.r4c '2. revierte la ida de las caracteristicas'
     if ($rv.error -or $rv.malas.Count) { Add-Caso '2' 'revertir la ida de las caracteristicas' $false ((@($rv.error) + $rv.malas | Where-Object { $_ }) -join ' | ') 'producto' }

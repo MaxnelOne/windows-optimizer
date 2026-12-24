@@ -129,3 +129,23 @@ El humo encontró: Professional 26300.9457, es-MX, 48 apps aprovisionadas, 137 c
 (14 activas), 424 capacidades, TPM y arranque seguro activos, sin activar, `SeDebugPrivilege` presente, ningún
 adaptador conectado. **La hibernación no está**: el firmware de Hyper-V no ofrece S4 (`powercfg /a`: «El
 firmware del sistema no permite la hibernación»), así que las pruebas de hibernación no se pueden hacer acá.
+
+## Prueba de la 0.5 (`prueba-0.5\prueba-0.5.ps1`)
+
+Los ajustes de ida y vuelta, revertir, respaldos de versiones viejas, lo irreversible y lo que sigue tras reiniciar. El
+programa y los paquetes publicados van en `resultados\` (git los ignora) y se pasan con `-Incluir`.
+
+| `-Modo` | Qué corre | `-Reinicios` |
+|---|---|---|
+| `preparacion` | carga el programa, lee Windows y comprueba las huellas | 0 |
+| `ensayo` | 7 ajustes de tipos distintos y los respaldos viejos | 0 |
+| `ensayo-reinicio` | lo mismo, la impresora XPS y una muestra que se mira tras reiniciar | 4 |
+| `todo` | los 234 ajustes | 4 |
+
+- **Va con `-Cuenta interactivo`.** Con `administrador`, `optlab` nunca inició sesión y le faltan los valores de cuenta que
+  Windows escribe en el primer inicio (la búsqueda de la barra, el modo claro): no es «Windows limpio» para ellos.
+- El inicio automático del laboratorio escribe `EnableFirstLogonAnimation` 0: `bloqueo.sin-animacion-inicial` empieza
+  desactivada por eso.
+- Volver a «como viene Windows» quita el valor y no la clave que lo contenía (ADR 0024): las claves vacías que quedan se
+  cuentan, no son falla. Revertir sí tiene que quitarlas, y eso se compara entero.
+- PowerShell 2 no existe en esta versión de Windows: sale como no disponible.
