@@ -16,9 +16,10 @@ $TextosAjustes = [ordered]@{
     'ui.pie.cambiar' = 'Espacio: cambiar'
     'ui.pie.valores' = 'Enter: ver los valores'
     'ui.pie.leyenda_ajustes' = '* como viene Windows   ▾ más de dos valores'
-    'ui.titulo.valores' = 'Valores de {titulo}'
-    'ui.pie.elegir_valor' = 'Espacio: elegir   Enter: listo'
+    'ui.pie.elegir_valor' = 'Espacio: elegir   Enter o Esc: cerrar'
     'ui.aviso.valor_actual' = 'Ese valor es el que ya tiene: no hay nada que cambiar.'
+    'ui.marca.elegido' = '(•)'
+    'ui.marca.no_elegido' = '( )'
 }
 function Get-IdSimulado([string]$De) { $h = [Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($De)); 'reg-' + -join @($h[0..7] | ForEach-Object { $_.ToString('x2') }) }
 # Y los que cambian, porque ya no hay preguntas de Sí o No
@@ -29,7 +30,9 @@ $TextosCambiados = [ordered]@{
 function Add-TextosAjustes($Textos) {
     foreach ($k in $TextosAjustes.Keys) { if (-not $Textos.ContainsKey($k)) { $Textos[$k] = $TextosAjustes[$k] } }
     # Las que la pantalla de la 0.5 ya no usa, y se le piden sacar a A
-    foreach ($k in 'ui.formato.pregunta', 'ui.pie.leyenda', 'ui.pie.no') { [void]$Textos.Remove($k) }
+    foreach ($k in 'ui.formato.pregunta', 'ui.pie.leyenda', 'ui.pie.no', 'ui.titulo.valores') { [void]$Textos.Remove($k) }
+    # Los valores se abren en la lista: Enter o Esc los cierran (se le pide a A)
+    if ($Textos['ui.pie.elegir_valor'] -ceq 'Espacio: elegir   Enter: listo') { $Textos['ui.pie.elegir_valor'] = $TextosAjustes['ui.pie.elegir_valor'] }
     # Solo mientras sigan hablando de Sí
     foreach ($k in $TextosCambiados.Keys) { if (([string]($Textos[$k] | ConvertTo-Json -Compress -Depth 4)).Contains('en Sí')) { $Textos[$k] = $TextosCambiados[$k] } }
 }

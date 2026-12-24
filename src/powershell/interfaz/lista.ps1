@@ -15,12 +15,16 @@
 #         Pie         @{ clave; datos }, una por tecla
 #         Marcar      {param($App, $Eleccion, $Fila)} -> @{ Eleccion; Avisos }. Sin él se marca sin más
 #         Destino     {param($App, $Fila, $Eleccion)} -> lo que va a quedar, en una columna al final. Con él, sin casilla
+#         AnchoDestino {param($App, $Eleccion)} -> lo más largo que va a decir Al aplicar con esa elección
 #         Columnas    @{ titulo; estado; destino }: los nombres de las columnas, en un renglón arriba de la lista
+#         Valores     con filas que traen valores (cada uno @{ id; titulo; estado; valor }): Enter los despliega debajo, en la
+#                     misma lista. Elegido {param($App, $Fila, $Eleccion)} dice si un valor es el elegido; ElegirValor
+#                     {param($App, $Eleccion, $Fila)} -> @{ Eleccion; Avisos }; PieValores, el pie mientras están abiertos
 #         Todos       si se puede marcar todo junto
 #         Palabra     se confirma escribiéndola entera, en lugar de con una tecla
 #         Lista       lo último que devolvió Get-Lista
 # Estado  Cursor (id de la fila), Tope (primera línea a la vista), Eleccion (ids marcados), Abiertos (ids de las filas
-#         desplegadas), Avisos, Accion, Escrito (lo escrito de la Palabra)
+#         desplegadas), Desplegado (la fila con los valores abiertos), Avisos, Accion, Escrito (lo escrito de la Palabra)
 # Línea   @{ t = texto; c = color; s = sangría }
 # Tecla   @{ nombre; letra }: Arriba, Abajo, Derecha, Izquierda, RePag, AvPag, Inicio, Fin, Espacio, Enter, Esc, Letra u Otra
 
@@ -31,7 +35,7 @@ $script:AltoMinimo = 20
 function New-Linea($App, [string]$Clave, $Datos = @{}, [string]$Color, [int]$Sangria = 0) {
     @{ t = ((Get-Texto $App.Catalogo.Textos $Clave $Datos) -replace '[\x00-\x1f\x7f-\x9f]', ' '); c = $Color; s = $Sangria }
 }
-function New-Estado($Eleccion = @()) { @{ Cursor = $null; Tope = 0; Eleccion = @($Eleccion); Abiertos = @(); Avisos = @(); Accion = ''; Escrito = '' } }
+function New-Estado($Eleccion = @()) { @{ Cursor = $null; Tope = 0; Eleccion = @($Eleccion); Abiertos = @(); Desplegado = $null; Avisos = @(); Accion = ''; Escrito = '' } }
 
 # Corta en renglones por palabras. Una palabra más larga que el renglón (una ruta) se parte
 function Split-Linea([string]$Texto, [int]$Ancho) {
@@ -55,16 +59,26 @@ function Get-Recortado([string]$Texto, [int]$Ancho, [string]$Recorte) {
 # vista, porque con cientos de filas rehacerlo en cada tecla se nota
 function Get-Lista($Vista, $Estado, [int]$Ancho) {
     $de = $Vista.Filas; $clave = ''; if ($Vista.Lineas) { $de = $Vista.Lineas; $clave = "$Ancho" } elseif ($Vista.Arbol) { $clave = [string]::Join("`n", [string[]]@($Estado.Abiertos)) }
+    if ($Vista.Valores) { $clave += "`n=$($Estado.Desplegado)" }
     $l = $Vista.Lista; if ($l -and $l.Clave -ceq $clave -and [object]::ReferenceEquals($l.De, $de)) { return $l }
     $filas = New-Object Collections.ArrayList; $hay = New-Object Collections.ArrayList; $indice = @{}
     $l = @{ De = $de; Clave = $clave; Filas = $filas; Elegibles = $hay; Indice = $indice; titulo = 0; alerta = 0; estado = 0; estado_opcion = 0 }
     if ($Vista.Lineas) { foreach ($x in Split-Lineas $de $Ancho) { [void]$filas.Add($x) }; $Vista.Lista = $l; return $l }
     foreach ($f in $de) {
         $todas = @($f); if ($f.partes -and $Estado.Abiertos -ccontains $f.id) { $todas += $f.partes }
-        foreach ($x in $todas) { if ($x.id) { $indice[$x.id] = $filas.Count; [void]$hay.Add($filas.Count) }; [void]$filas.Add($x) }
+        foreach ($x in $todas) {
+            if ($x.id) { $indice[$x.id] = $filas.Count; [void]$hay.Add($filas.Count) }; [void]$filas.Add($x)
+            # Los valores abiertos van debajo de su fila, y mientras están abiertos el cursor se mueve solo entre ellos
+            if ($x.valores -and $Vista.Valores -and $x.id -ceq $Estado.Desplegado) {
+                $hay.Clear(); foreach ($v in $x.valores) { $indice[$v.id] = $filas.Count; [void]$hay.Add($filas.Count); [void]$filas.Add($v) }; $l.Abierta = $x
+            }
+        }
     }
+    if ($Estado.Desplegado -and -not $l.Abierta) { $hay.Clear(); foreach ($i in 0..($filas.Count - 1)) { if ($filas[$i].id) { [void]$hay.Add($i) } } }
     foreach ($x in $filas) {
         if (-not $x.id) { continue }
+        # Un valor abierto pide lugar para su título (con la marca de elegido); sus notas pueden usar el de Al aplicar
+        if ($x.valor_de) { $n = $x.titulo.Length + 6 + [int]$x.sangria; if ($n -gt $l.titulo) { $l.titulo = $n }; continue }
         $n = $x.titulo.Length + ([string]$x.marca).Length; if ($x.padre) { $n += 2 }; if ($n -gt $l.titulo) { $l.titulo = $n }
         if ($x.alerta -and $x.alerta.Length -gt $l.alerta) { $l.alerta = $x.alerta.Length }
         if ($x.estado -and $x.estado.Length -gt $l.estado) { $l.estado = $x.estado.Length }
@@ -111,6 +125,19 @@ function Get-Paso($App, $Estado, $Tecla, $Vista, $Lista, [int]$Alto) {
         $e.Cursor = $Lista.Filas[$hay[[Math]::Max(0, [Math]::Min($u, $i))]].id
         return Get-Encuadre $e $Lista $Alto
     }
+    # Valores abiertos: Espacio elige, Enter o Esc cierran y el cursor vuelve a su fila
+    if ($e.Desplegado -and $Lista.Abierta) {
+        if ('Enter', 'Esc' -ccontains $n) { $e.Cursor = $e.Desplegado; $e.Desplegado = $null; return $e }
+        if ($n -ceq 'Espacio' -and $fila.valor_de) { $m = & $Vista.ElegirValor $App $e.Eleccion $fila; $e.Eleccion = @($m.Eleccion); $e.Avisos = @($m.Avisos); return $e }
+        $e.Avisos = @(@{ clave = 'ui.aviso.tecla'; datos = @{} }); return $e
+    }
+    if ($n -ceq 'Enter' -and $Vista.Valores -and $fila.valores) {
+        # Abre con el cursor en el valor elegido; si no hay, en el que tiene ahora
+        $e.Desplegado = $fila.id; $v = @($fila.valores | Where-Object { & $Vista.Elegido $App $_ $e.Eleccion })
+        if (-not $v.Count) { $v = @($fila.valores | Where-Object { $_.actual }) }; if (-not $v.Count) { $v = @($fila.valores) }
+        $e.Cursor = $v[0].id; $ultima = $f + $fila.valores.Count; $e.Tope = [Math]::Max($e.Tope, $ultima - $Alto + 1)
+        return $e
+    }
     if ('Derecha', 'Izquierda' -ccontains $n -and $Vista.Arbol -and $fila) {
         $abierta = $e.Abiertos -ccontains $fila.id
         if ($n -ceq 'Izquierda') {
@@ -155,6 +182,19 @@ function Get-Paso($App, $Estado, $Tecla, $Vista, $Lista, [int]$Alto) {
 # Marcadas: las de Estado.Eleccion, como conjunto
 function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, [string]$Recorte) {
     if (-not $Fila.id) { return @{ t = (Get-Recortado $Fila.titulo $Anchos.todo $Recorte); c = 'Cyan' } }
+    if ($Fila.valor_de) {
+        # Un valor abierto: debajo del título de su fila, con (•) si es el elegido; sus notas siguen en Ahora y pueden ocupar
+        # el lugar de Al aplicar, que un valor no usa
+        $aca = $Fila.id -ceq $Estado.Cursor; $si = [bool](& $Vista.Elegido $App $Fila $Estado.Eleccion); $c = $null; if ($si) { $c = 'Green' }
+        $radio = $Marcas.no_elegido; if ($si) { $radio = $Marcas.elegido }
+        $cursor = $Marcas.cursor; if (-not $aca) { $cursor = ' ' * $cursor.Length }
+        $mas = 2 + [int]$Fila.sangria; $largo = $Anchos.titulo - $mas; $signo = ''; if ($Vista.Arbol) { $signo = '  ' }
+        # Un valor no tiene alerta: su nombre puede usar también ese lugar
+        if ($Anchos.alerta) { $largo += $Anchos.alerta + 2 }
+        $t = $cursor + ' ' + $signo + (' ' * ($Marcas.si.Length + 1 + $mas)) + (Get-Recortado ($radio + ' ' + $Fila.titulo) $largo $Recorte).PadRight($largo)
+        $t += '  ' + (Get-Recortado ([string]$Fila.estado) ($Anchos.estado + 3 + $Anchos.destino) $Recorte)
+        return @{ t = $t.TrimEnd(); c = $c; i = $aca }
+    }
     $id = $Fila.id; if ($Fila.opcion) { $id = $Fila.opcion }
     $aca = $Fila.id -ceq $Estado.Cursor; $marca = $Marcas.no; $c = $Fila.color; $dice = $Fila.estado; $signo = ''
     if ($Fila.nodo) {
@@ -195,7 +235,7 @@ function Get-DetalleDe($App, $Vista, $Lista, $Id) {
 
 # Las teclas que valen, en los renglones que hagan falta. Antes: una clave más, al principio
 function Get-Pie($App, $Vista, $Estado, [int]$Ancho, [string]$Antes) {
-    $todas = @($Vista.Pie); if ($Antes) { $todas = @(New-Pie $Antes) + $todas }; $actual = ''
+    $todas = @($Vista.Pie); if ($Estado.Desplegado -and $Vista.PieValores) { $todas = @($Vista.PieValores) }; if ($Antes) { $todas = @(New-Pie $Antes) + $todas }; $actual = ''
     foreach ($p in $todas) {
         # La cantidad de marcadas se cuenta al dibujar
         $d = @{ n = $Estado.Eleccion.Count }; foreach ($k in $p.datos.Keys) { $d[$k] = $p.datos[$k] }
@@ -231,6 +271,7 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
     if (-not $Vista.Lineas) {
         $marcas = @{}; foreach ($k in 'cursor', 'si', 'no') { $marcas[$k] = Get-Texto $t "ui.marca.$k" }
         if ($Vista.Arbol) { foreach ($k in 'parte', 'plegado', 'desplegado') { $marcas[$k] = Get-Texto $t "ui.marca.$k" } }
+        if ($Vista.Valores) { foreach ($k in 'elegido', 'no_elegido') { $marcas[$k] = Get-Texto $t "ui.marca.$k" } }
         # Todas del mismo ancho, para que los títulos queden en columna
         $mayor = 0; foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k] -and $marcas[$k].Length -gt $mayor) { $mayor = $marcas[$k].Length } }
         foreach ($k in 'si', 'no', 'parte') { if ($marcas[$k]) { $marcas[$k] = $marcas[$k].PadRight($mayor) } }
@@ -243,6 +284,8 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
             # sigue en el lugar de Al aplicar, que un grupo no usa), Al aplicar guarda 15 (→ y Desactivadas) y se queda con lo
             # que sobre. La alerta no se achica: el aviso de lo irreversible va entero (P-46)
             $w.estado = [Math]::Max($lista.estado_opcion, 1); $w.destino = 15
+            # Lo elegido con una etiqueta más larga (Predeterminada, La elige cada persona) agranda Al aplicar: no se corta
+            if ($Vista.AnchoDestino) { $w.destino = [Math]::Max(15, [int](& $Vista.AnchoDestino $App $e.Eleccion)) }
             $libre = $Ancho - $fijo - $w.estado - $w.destino; if ($w.alerta) { $libre -= $w.alerta + 2 }
             foreach ($k in 'estado', 'destino') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - @{ estado = 11; destino = 9 }[$k])); $w[$k] -= $quita; $libre += $quita }
             $w.titulo = [Math]::Max(1, [Math]::Min($libre, $lista.titulo)); $w.destino += [Math]::Max(0, $libre - $w.titulo)

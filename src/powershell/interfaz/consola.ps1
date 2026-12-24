@@ -113,22 +113,42 @@ function Switch-Fila($App, $Eleccion, $Fila) {
     $v = $aj.opcion; if ($aj.estado -ceq 'actual' -and $aj.valor -ceq $v) { $v = @($aj.valores | Where-Object { $_.id -cne $aj.opcion })[0].id }
     Set-Valor $App $sin $id $v
 }
-# La lista de valores de un ajuste: Enter elige el del cursor, Esc vuelve sin cambiar. Elegir el que ya tiene no cambia nada
-function Show-Valores($App, [string]$Id) {
-    $t = $App.Catalogo.Textos; $aj = $App.Ajustes[$Id]
-    if (-not $aj) { $App.Avisos = @(@{ clave = 'ui.aviso.tecla'; datos = @{} }); return }
-    $elegido = ''; foreach ($x in $App.Eleccion) { $p = Split-Token $x; if ($p[0] -ceq $Id) { $elegido = $p[1]; if (-not $elegido) { $elegido = $aj.opcion } } }
-    $filas = @(foreach ($v in $aj.valores) {
-            $notas = @(); if ($aj.estado -ceq 'actual' -and $v.id -ceq $aj.valor) { $notas += Get-Texto $t 'ui.ajuste.actual' }; if ($v.como_viene_windows) { $notas += Get-Texto $t 'ui.ajuste.como_viene_windows' }
-            @{ id = $v.id; titulo = (Get-EtiquetaValor $App $Id $v); estado = [string]::Join(' · ', [string[]]$notas); alerta = '' }
-        })
-    $vista = @{ Cabecera = @(New-Cabecera $App 'ui.titulo.valores' @{ titulo = (Get-TituloOpcion $App $Id) }); Filas = $filas; Enter = 'listo'; Destino = { '' }; Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.elegir_valor')) }
-    $e = New-Estado @(if ($elegido) { $elegido }); $e.Cursor = $elegido; if (-not $elegido) { $e.Cursor = $aj.valor }
-    $e = Show-Vista $App $vista $e
-    if ($e.Accion -cne 'listo') { return }
-    $sin = @($App.Eleccion | Where-Object { (Split-Token $_)[0] -cne $Id }); $v = [string]$e.Cursor
-    if ($aj.estado -ceq 'actual' -and $v -ceq $aj.valor) { $App.Eleccion = $sin; $App.Avisos = @(@{ clave = 'ui.aviso.valor_actual'; datos = @{} }); return }
-    $r = Set-Valor $App $sin $Id $v; $App.Eleccion = @($r.Eleccion); $App.Avisos = @($r.Avisos)
+# Los valores de un ajuste, para abrirlos debajo de su fila (ADR 0024): cada uno con sus notas (actual · como viene Windows)
+function New-FilasValor($App, $Fila) {
+    $t = $App.Catalogo.Textos; $aj = $App.Ajustes[$Fila.ajuste]; $sangria = 0; if ($Fila.padre) { $sangria = 2 }
+    foreach ($v in $aj.valores) {
+        $actual = $aj.estado -ceq 'actual' -and $v.id -ceq $aj.valor
+        $notas = @(); if ($actual) { $notas += Get-Texto $t 'ui.ajuste.actual' }; if ($v.como_viene_windows) { $notas += Get-Texto $t 'ui.ajuste.como_viene_windows' }
+        @{ id = "$($Fila.id)=$($v.id)"; titulo = (Get-EtiquetaValor $App $Fila.ajuste $v); estado = [string]::Join(' · ', [string[]]$notas); alerta = ''; valor = $v.id; opcion = $Fila.ajuste; valor_de = $Fila.id; actual = $actual; sangria = $sangria }
+    }
+}
+# Lo más largo que dice Al aplicar con esa elección: el largo de cada elegida se calcula una vez; con cientos de elegidas
+# solo cuentan las que pasan del lugar de siempre
+function Get-AnchoDestino($App, $Eleccion) {
+    if ([object]::ReferenceEquals($script:AnchoDe, $Eleccion)) { return $script:Ancho }
+    if (-not [object]::ReferenceEquals($script:AnchoApp, $App)) { $script:AnchoApp = $App; $script:AnchoToken = New-Object 'Collections.Generic.Dictionary[string,int]' ([StringComparer]::Ordinal) }
+    $t = $App.Catalogo.Textos; $n = 0; $largos = $script:AnchoToken
+    foreach ($x in $Eleccion) {
+        $k = 0
+        if (-not $largos.TryGetValue($x, [ref]$k)) {
+            $p = Split-Token $x; $aj = $App.Ajustes[$p[0]]
+            $valor = Get-Texto $t 'ui.ajuste.hacer'; if ($aj) { $v = $p[1]; if (-not $v) { $v = $aj.opcion }; $valor = Get-EtiquetaValor $App $p[0] (Get-Valor $App $p[0] $v) }
+            $k = (Get-Texto $t 'ui.formato.destino' @{ valor = $valor }).Length; $largos[$x] = $k
+        }
+        if ($k -gt $n) { $n = $k }
+    }
+    $script:AnchoDe = $Eleccion; $script:Ancho = $n; $n
+}
+# El valor elegido de un ajuste: el del token c=v, o el de la opción con el token c
+function Get-ValorElegido($App, $Eleccion, [string]$Id) {
+    foreach ($x in $Eleccion) { $p = Split-Token $x; if ($p[0] -ceq $Id) { if ($p[1]) { return $p[1] }; return $App.Ajustes[$Id].opcion } }
+}
+# Espacio sobre un valor abierto: lo elige, o lo saca si ya estaba elegido. El que ya tiene no se elige: no hay nada que cambiar
+function Set-ValorDe($App, $Eleccion, $Fila) {
+    $id = $Fila.opcion; $aj = $App.Ajustes[$id]; $sin = @($Eleccion | Where-Object { (Split-Token $_)[0] -cne $id })
+    if ((Get-ValorElegido $App $Eleccion $id) -ceq $Fila.valor) { return @{ Eleccion = $sin; Avisos = @() } }
+    if ($aj.estado -ceq 'actual' -and $Fila.valor -ceq $aj.valor) { return @{ Eleccion = $sin; Avisos = @(@{ clave = 'ui.aviso.valor_actual'; datos = @{} }) } }
+    Set-Valor $App $sin $id $Fila.valor
 }
 
 # Marca o desmarca un nodo del árbol: @{ Eleccion; Avisos }. Las que se excluyen con la que se acaba de marcar se
@@ -227,8 +247,9 @@ function New-FilaOpcion($App, [string]$Id, [string]$Padre) {
         if ($alerta) { $f.alerta = Get-TextoAlerta $App $alerta }
         $App.Filas[$Id] = $f
     }
-    if (-not $Padre) { return $f }
-    $f = $f.Clone(); $f.id = "$Padre/$Id"; $f.padre = $Padre; $f
+    if ($Padre) { $f = $f.Clone(); $f.id = "$Padre/$Id"; $f.padre = $Padre }
+    if ($f.ajuste) { $f.valores = @(New-FilasValor $App $f) }
+    $f
 }
 function Get-ClaveNodo($Nodo) { if ($Nodo.clase -ceq 'grupo') { "tema.$($Nodo.id)" } else { "caracteristica.$($Nodo.id)" } }
 # La fila de un grupo o un conjunto, con las de sus partes
@@ -245,6 +266,8 @@ function New-FilaNodo($App, $Nodo) {
 }
 # El panel de una fila. Los avisos van primero: si no alcanza el lugar, lo que se corta es lo demás
 function Get-DetalleFila($App, $Fila) {
+    # Un valor abierto: su nombre entero y después lo de su ajuste
+    if ($Fila.valor_de) { @{ t = $Fila.titulo; c = 'Cyan'; s = 0 }; return Get-DetalleOpcion $App (New-FilaOpcion $App $Fila.opcion) }
     if ($Fila.nodo) { Get-DetalleNodo $App $Fila } else { Get-DetalleOpcion $App $Fila }
 }
 function Get-DetalleNodo($App, $Fila) {
@@ -297,7 +320,9 @@ function New-VistaPrincipal($App) {
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
     if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
-    $v = @{ Actual = $false; Cabecera = $cabecera; Enter = 'valores'; Destino = { param($App, $Fila, $Eleccion) Get-Destino $App $Fila $Eleccion }; Columnas = @{ titulo = (Get-Texto $t 'ui.columna.ajuste'); estado = (Get-Texto $t 'ui.columna.ahora'); destino = (Get-Texto $t 'ui.columna.al_aplicar') }; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
+    $v = @{ Actual = $false; Cabecera = $cabecera; Valores = $true; PieValores = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.elegir_valor'))
+        Elegido = { param($App, $Fila, $Eleccion) (Get-ValorElegido $App $Eleccion $Fila.opcion) -ceq $Fila.valor }; ElegirValor = { param($App, $Eleccion, $Fila) Set-ValorDe $App $Eleccion $Fila }
+        AnchoDestino = { param($App, $Eleccion) Get-AnchoDestino $App $Eleccion }; Destino = { param($App, $Fila, $Eleccion) Get-Destino $App $Fila $Eleccion }; Columnas = @{ titulo = (Get-Texto $t 'ui.columna.ajuste'); estado = (Get-Texto $t 'ui.columna.ahora'); destino = (Get-Texto $t 'ui.columna.al_aplicar') }; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) Switch-Fila $App $Eleccion $Fila }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
         Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.cambiar'), (New-Pie 'ui.pie.valores'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') }), (New-Pie 'ui.pie.leyenda_ajustes')
@@ -543,7 +568,6 @@ function Start-Consola($App) {
             'aplicar' { if ($App.Eleccion.Count) { Show-Plan $App } else { $App.Avisos = @(@{ clave = 'ui.aviso.nada_elegido'; datos = @{} }) } }
             'revertir' { Show-Respaldos $App }
             'ocultas' { Show-Ocultas $App }
-            'valores' { $id = [string]$estado.Cursor; $id = $id.Substring($id.LastIndexOf('/') + 1); if ($id.StartsWith('opcion:')) { $id = $id.Substring(7) }; Show-Valores $App $id }
         }
         # Aplicar desmarca lo aplicado
         $estado.Eleccion = @($App.Eleccion); $estado.Avisos = @($App.Avisos)

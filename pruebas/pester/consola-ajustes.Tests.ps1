@@ -27,13 +27,17 @@ Describe 'Ajustes en la consola, con datos simulados' {
         $r = Invoke-Consola @('Espacio', 'Espacio', 'Esc') (New-SistemaVacio) $c
         @($r.app.Eleccion).Count | Should Be 0
     }
-    It 'Enter muestra los valores; elegir uno lo deja para aplicar, y elegir el que ya tiene no cambia nada' {
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
-        $t | Should Match 'Valores de Opción suelta'
-        $t | Should Match 'Sin el valor\s+actual · como viene Windows'
+    It 'Enter abre los valores debajo del ajuste; Espacio elige uno, elegir el que ya tiene no cambia nada y Enter o Esc cierran' {
+        # Abiertos: debajo de su fila, con el resto a la vista; el cursor empieza en el que tiene ahora
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Esc', 'Esc') (New-SistemaVacio) $c; $q = @($r.app.Pantalla.Cuadros)[0..2] | ForEach-Object { ($_ -join "`n") -replace '[\u27E6\u27E7]', '' }
+        $q[2] | Should Match '(?m)^>\s+\( \) Sin el valor\s+actual · como viene Windows$'
+        $q[2] | Should Match '(?m)^\s+\( \) Valor 1$'
+        $q[2] | Should Match 'Conjunto' # lo demás sigue a la vista
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Enter', 'Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
+        $t | Should Match '\(•\) Valor 1'
         $r.app.Eleccion -join ',' | Should BeExactly 'suelta=otro'
         Get-RenglonDe $r 'Opción suelta' | Should Match '→  Valor 1$'
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Enter', 'Esc') (New-SistemaVacio) $c
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Espacio', 'Enter', 'Esc') (New-SistemaVacio) $c
         @($r.app.Eleccion).Count | Should Be 0
         Get-Plano $r | Should Match 'Ese valor es el que ya tiene'
         $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Esc', 'Esc') (New-SistemaVacio) $c
@@ -41,7 +45,7 @@ Describe 'Ajustes en la consola, con datos simulados' {
     }
     It 'un valor elegido se aplica con su plan y su respaldo, y se revierte' {
         $s = New-SistemaVacio
-        $r = Invoke-Consola (@('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter') + $aplicar + @('Enter', 'Esc')) $s $c
+        $r = Invoke-Consola (@('Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Enter') + $aplicar + @('Enter', 'Esc')) $s $c
         Get-Plano $r | Should Match '1 cambio aplicado'
         Get-RenglonDe $r 'Opción suelta' | Should Match 'Opción suelta ▾\s+Valor 1$'
         $r = Invoke-Consola ($revertir + @('Enter', 'Esc')) $s $c
@@ -65,8 +69,18 @@ Describe 'Ajustes en la consola, con datos simulados' {
         @($doc.casos | Where-Object { $_.caso -like '*-dos-atomos-que-comparten-claves-nuevas' }).Count | Should Be 4
         @($mal) -join ', ' | Should BeExactly ''
     }
+    It 'el panel de abajo empieza con el título entero de la fila marcada: ajuste, grupo, acción y valor, aunque en la lista se corte' {
+        $app = New-App $c (New-SistemaVacio) (Open-Sesion (New-SistemaVacio)) @{}; $v = New-VistaPrincipal $app
+        $filas = @($v.Filas | Where-Object { $_.id }); $aj = @($filas | Where-Object { $_.valores })[0]
+        foreach ($f in @($filas) + @($aj.valores)) { $d = @(Get-DetalleFila $app $f); "$($f.id) $($d[0].t)" | Should BeExactly "$($f.id) $($f.titulo)" }
+        # En una ventana angosta el título se corta en la lista y en el panel sigue en el renglón siguiente, sin cortarse
+        $f = $filas[0]; $f.titulo = 'Un título muy largo para que no entre en la columna de los títulos de esta ventana chica'
+        $e = New-Estado; $e.Cursor = $f.id; $v.Detalle = @{}; $q = @((Get-Cuadro $app $v $e 61 20).Lineas | ForEach-Object { $_.t })
+        @($q | Where-Object { $_ -match '^>\s+Un t\S*…' }).Count | Should Be 1 # en la lista, cortado
+        $i = [array]::IndexOf($q, (@($q | Where-Object { $_.StartsWith('Un título muy largo') })[0])); ($q[$i] + ' ' + $q[$i + 1]).Trim() | Should BeExactly $f.titulo
+    }
     It 'marcar el grupo elige el valor de cada opción, sin perder los valores elegidos en otras' {
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Esc') (New-SistemaVacio) $c
+        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Esc') (New-SistemaVacio) $c
         $r.app.Eleccion -join ',' | Should Match 'suelta=otro'
         @($r.app.Eleccion | Where-Object { $_ -like 'g1.*' }).Count | Should BeGreaterThan 0
     }
