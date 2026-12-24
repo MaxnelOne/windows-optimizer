@@ -104,20 +104,20 @@ Describe 'Ajustes en la consola, con datos simulados' {
     }
     It 'elegir una acción suelta el valor de un ajuste que choca con ella, y al revés, y lo avisa (M-01, ADR 0017)' {
         # En el catálogo ya no hay ningún caso: se arma uno, el valor «otro» de la opción suelta choca con la acción g1.04
-        $a = $c.PorId['reg-1c66317e38ffa55b']; $antes = $a.relaciones; $a.relaciones = @{ conflictos = @('reg-0000000000000004') }
+        $a = $c.PorId['reg-1c66317e38ffa55b']; $antes = $a.relaciones.conflictos; $a.relaciones.conflictos = @('reg-0000000000000004')
         try {
             $app = New-App $c (New-SistemaVacio) (Open-Sesion (New-SistemaVacio)) @{}
             $fa = New-FilaOpcion $app 'g1.04'; $fv = @((New-FilaOpcion $app 'suelta').valores | Where-Object { $_.valor -ceq 'otro' })[0]
             $r = Switch-Fila $app @() $fa; $r = Set-ValorDe $app $r.Eleccion $fv
             $r.Eleccion -join ',' | Should BeExactly 'suelta=otro'
-            @($r.Avisos | ForEach-Object { Get-Texto $c.Textos $_.clave $_.datos }) -join '' | Should Match 'Opción g1\.04.*Opción suelta en Valor 1'
+            @($r.Avisos | ForEach-Object { Get-Texto $c.Textos $_.clave $_.datos }) -join '' | Should Match 'Opción g1\.04.*Opción suelta: Valor 1'
             $r = Switch-Fila $app $r.Eleccion $fa
             $r.Eleccion -join ',' | Should BeExactly 'g1.04'; @($r.Avisos | Where-Object { $_.clave -ceq 'ui.aviso.choque' }).Count | Should Be 1
             # Con un valor que no choca, quedan los dos
-            $f0 = @((New-FilaOpcion $app 'suelta').valores | Where-Object { $_.valor -ceq 'como-viene-windows' })[0]
-            (Set-ValorDe $app @('g1.04') $f0).Eleccion -join ',' | Should BeExactly 'g1.04,suelta=como-viene-windows'
+            $f0 = @((New-FilaOpcion $app 'suelta').valores | Where-Object { $_.valor -ceq 'optimizada' })[0]
+            (Set-ValorDe $app @('g1.04') $f0).Eleccion -join ',' | Should BeExactly 'g1.04,suelta'
         }
-        finally { $a.relaciones = $antes }
+        finally { $a.relaciones.conflictos = $antes }
     }
     It 'con R se revierten desde la pantalla los respaldos de la 0.1 a la 0.4 (P-57)' {
         $doc = Read-Json "$Repo\pruebas\vectores\contrato\respaldo-anterior.json"

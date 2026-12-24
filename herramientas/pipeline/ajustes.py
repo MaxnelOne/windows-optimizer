@@ -207,7 +207,10 @@ def generar():
 
         if 'valores' not in t:
             aplicado, otro = t['aplicado'], OTRO[t['aplicado']]
-            etiqueta = {'activada': 'Activada', 'desactivada': 'Desactivada'}[otro]
+            if t.get('forma') not in ('activado', 'activada', 'activados', 'activadas'):
+                raise SystemExit(f'{car}: falta forma (activado, activada, activados o activadas, según el título)')
+            etiquetas = {'activada': t['forma'].capitalize(), 'desactivada': 'Des' + t['forma']}
+            etiqueta = etiquetas[otro]
             if 'contrario' in t and len(bases) != 1:
                 raise SystemExit(f'{car}: contrario es para una opción de un solo átomo')
             pares = [de_fabrica(b, etiqueta, t.get('contrario')) for b in bases]
@@ -217,10 +220,7 @@ def generar():
             ids = [sumar(a, b, t['titulo'], etiqueta, a['procedencia'][-1].get('archivo', '').startswith('fuentes/mediciones'))
                    for (a, _), b in zip(pares, bases)]
             viene = all(v for _, v in pares)
-            if t.get('forma') not in ('activado', 'activada', 'activados', 'activadas'):
-                raise SystemExit(f'{car}: falta forma (activado, activada, activados o activadas, según el título)')
-            nuevos_textos[f'ajuste.{car}.valor.activada'] = t['forma'].capitalize()
-            nuevos_textos[f'ajuste.{car}.valor.desactivada'] = 'Des' + t['forma']
+            nuevos_textos.update({f'ajuste.{car}.valor.{k}': x for k, x in etiquetas.items()})
             valores = [{'atomos': sorted(base_ids), 'estado': aplicado, 'id': aplicado},
                        {'atomos': sorted(ids), 'estado': otro, 'id': otro, **({'como_viene_windows': True} if viene else {})}]
         else:

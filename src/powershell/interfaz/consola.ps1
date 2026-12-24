@@ -79,7 +79,6 @@ function Get-AhoraAjuste($App, [string]$Id) {
     if ($aj.estado -ceq 'a_medias') { return Get-Texto $t 'ui.formato.a_medias' @{ valor = (Get-EtiquetaValor $App $Id (Get-Valor $App $Id $aj.valor)) } }
     Get-Texto $t "ui.ajuste.$($aj.estado)"
 }
-# Lo que dice la columna Al aplicar: el valor elegido, Hacer para una acción marcada, o nada
 # La elección como mapa opción -> token, rehecho una sola vez por cada elección distinta (se usa por cada renglón)
 function Get-MapaEleccion($Eleccion) {
     if (-not [object]::ReferenceEquals($script:DestinoDe, $Eleccion)) { $script:DestinoDe = $Eleccion; $script:DestinoMapa = New-Object Collections.Hashtable ([StringComparer]::Ordinal); foreach ($x in $Eleccion) { $script:DestinoMapa[(Split-Token $x)[0]] = $x } }
@@ -94,6 +93,7 @@ function Get-AlertaFila($App, $Fila, $Eleccion) {
     if ($v -ceq $aj.opcion) { return [string]$Fila.alerta }
     ''
 }
+# Lo que dice la columna Al aplicar: el valor elegido, Hacer para una acción marcada, o nada
 function Get-Destino($App, $Fila, $Eleccion) {
     if ($Fila.nodo) { return '' }
     $t = $App.Catalogo.Textos; $id = $Fila.opcion
