@@ -1,9 +1,24 @@
 {
   "adr": "0024",
   "ajustes": {
+    "actualizaciones.controladores-sin-extras": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Programas extra de los controladores"
+    },
+    "actualizaciones.sin-adelantos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Entrega anticipada de novedades"
+    },
     "actualizaciones.sin-compartir": {
       "aplicado": "desactivada",
       "titulo": "Intercambio de actualizaciones entre equipos"
+    },
+    "actualizaciones.sin-pagina-insider": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Página del programa Insider"
     },
     "actualizaciones.sin-programas-del-fabricante": {
       "aplicado": "desactivada",
@@ -12,6 +27,11 @@
     "apagar-actualizaciones.automaticas": {
       "aplicado": "desactivada",
       "titulo": "Actualizaciones automáticas de Windows"
+    },
+    "apagar-actualizaciones.conexion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Conexión con Windows Update"
     },
     "apagar-actualizaciones.controladores": {
       "aplicado": "desactivada",
@@ -25,6 +45,11 @@
       "aplicado": "desactivada",
       "titulo": "Búsqueda manual de actualizaciones"
     },
+    "apagar-actualizaciones.servicios": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Servicios de Windows Update"
+    },
     "apagar-actualizaciones.tarea": {
       "aplicado": "desactivada",
       "titulo": "Arranque programado de Windows Update"
@@ -33,18 +58,83 @@
       "aplicado": "desactivada",
       "titulo": "Actualizaciones de la Tienda"
     },
+    "apariencia.oscuro-aplicaciones": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Aplicaciones en modo oscuro"
+    },
+    "apariencia.oscuro-windows": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Windows en modo oscuro"
+    },
+    "apariencia.sin-transparencias": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Transparencias"
+    },
     "archivos.accesos-directos-rotos": {
       "aplicado": "desactivada",
       "titulo": "Rastreo de accesos directos rotos"
+    },
+    "archivos.detalle-al-copiar": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Detalle al copiar archivos"
+    },
+    "archivos.este-equipo": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Explorador abierto en Este equipo"
+    },
+    "archivos.extensiones": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Extensiones de archivos"
+    },
+    "archivos.menu-con-muchos": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Menú completo con más de 15 archivos elegidos"
+    },
+    "archivos.ocultos": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Archivos ocultos a la vista"
     },
     "archivos.rutas-largas": {
       "aplicado": "activada",
       "contrario": 0,
       "titulo": "Rutas de más de 260 caracteres"
     },
+    "archivos.sin-aviso-de-espacio": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Aviso de poco espacio en disco"
+    },
     "archivos.sin-compatibilidad": {
       "aplicado": "desactivada",
       "titulo": "Pestaña Compatibilidad"
+    },
+    "archivos.sin-galeria": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Galería en el panel del Explorador"
+    },
+    "archivos.sin-inicio": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Página Inicio en el panel del Explorador"
+    },
+    "archivos.sin-letras": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Letras de las unidades"
+    },
+    "archivos.sin-recientes": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Archivos y carpetas recientes en el Explorador"
     },
     "archivos.sin-recientes-de-la-nube": {
       "aplicado": "desactivada",
@@ -66,10 +156,57 @@
       "aplicado": "desactivada",
       "titulo": "Avisos que llegan por internet"
     },
+    "barra.a-la-izquierda": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Iconos de la barra alineados a la izquierda"
+    },
+    "barra.busqueda-oculta": {
+      "fabrica": true,
+      "titulo": "Búsqueda en la barra de tareas",
+      "valores": [
+        {
+          "etiqueta": "Oculta",
+          "id": "oculta",
+          "valor": "aplicado"
+        },
+        {
+          "etiqueta": "Solo icono",
+          "id": "icono",
+          "opcion": "barra.busqueda-icono",
+          "valor": "opcion"
+        },
+        {
+          "etiqueta": "Cuadro de búsqueda",
+          "id": "cuadro",
+          "valor": "fabrica"
+        }
+      ]
+    },
+    "barra.finalizar-tarea": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Opción Finalizar tarea en la barra"
+    },
     "barra.inicio-sin-sugerencias": {
       "aplicado": "desactivada",
       "contrario": 1,
       "titulo": "Consejos y aplicaciones nuevas en Inicio"
+    },
+    "barra.sin-animaciones": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Animaciones de la barra de tareas"
+    },
+    "barra.sin-vista-de-tareas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Botón Vista de tareas"
+    },
+    "barra.ultima-ventana": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Última ventana con un clic"
     },
     "bloqueo.con-detalles": {
       "aplicado": "activada",
@@ -110,6 +247,16 @@
     "busqueda.sin-destacados": {
       "aplicado": "desactivada",
       "titulo": "Destacados del buscador"
+    },
+    "busqueda.sin-indice": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Indización de archivos"
+    },
+    "busqueda.sin-internet": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Resultados de internet en la búsqueda"
     },
     "busqueda.sin-nube": {
       "aplicado": "desactivada",
@@ -175,6 +322,16 @@
       "aplicado": "desactivada",
       "titulo": "Continuidad de tareas entre equipos"
     },
+    "cuenta.sin-reanudar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Reanudación de tareas del teléfono"
+    },
+    "cuenta.sin-sincronizar-correo": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sincronización de correo y calendario"
+    },
     "cuenta.sin-vincular-telefono": {
       "aplicado": "desactivada",
       "titulo": "Vinculación con el teléfono"
@@ -190,6 +347,11 @@
     "diagnostico.minimo": {
       "aplicado": "desactivada",
       "titulo": "Datos de diagnóstico opcionales"
+    },
+    "diagnostico.sin-asistente-de-compatibilidad": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Asistente de compatibilidad"
     },
     "diagnostico.sin-aviso-de-cambios": {
       "aplicado": "desactivada",
@@ -235,6 +397,11 @@
       "aplicado": "desactivada",
       "titulo": "Revisión automática de problemas"
     },
+    "diagnostico.sin-servicio-de-telemetria": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Servicio de telemetría"
+    },
     "diagnostico.visor-sin-enlaces": {
       "aplicado": "desactivada",
       "titulo": "Enlaces a internet en el Visor de eventos"
@@ -269,6 +436,116 @@
         }
       ]
     },
+    "edge.errores-simples": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sugerencias en las páginas de error de Edge"
+    },
+    "edge.historial-sin-ia": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "IA en el historial de Edge"
+    },
+    "edge.no-rastrear": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Pedido de privacidad a los sitios web"
+    },
+    "edge.nueva-pestana-sin-copilot": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Copilot en la nueva pestaña de Edge"
+    },
+    "edge.sin-accesos-rapidos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Accesos rápidos en la nueva pestaña de Edge"
+    },
+    "edge.sin-acrobat": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Publicidad de Acrobat en el lector PDF de Edge"
+    },
+    "edge.sin-arranque-anticipado": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Arranque anticipado de Edge"
+    },
+    "edge.sin-barra-lateral": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Barra lateral de Edge"
+    },
+    "edge.sin-bienvenida": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Pantalla de bienvenida de Edge"
+    },
+    "edge.sin-comentarios": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Envío de comentarios en Edge"
+    },
+    "edge.sin-compras": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Asistente de compras de Edge"
+    },
+    "edge.sin-consejos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Consejos de servicios de Microsoft en Edge"
+    },
+    "edge.sin-diagnostico": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Datos de diagnóstico de Edge"
+    },
+    "edge.sin-importar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Oferta de importar datos de Chrome"
+    },
+    "edge.sin-iniciar-sesion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Tu cuenta en Edge"
+    },
+    "edge.sin-modelo-local": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Descarga de un modelo de IA en Edge"
+    },
+    "edge.sin-pedir-predeterminado": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Pedidos de Edge para ser predeterminado"
+    },
+    "edge.sin-personalizacion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Anuncios según tu navegación en Edge"
+    },
+    "edge.sin-promocion-insider": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Promoción de versiones de prueba de Edge"
+    },
+    "edge.sin-recomendaciones": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Recomendaciones de funciones de Edge"
+    },
+    "edge.sin-recompensas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Microsoft Rewards en Edge"
+    },
+    "edge.sin-sitios-promocionados": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sitios promocionados en la nueva pestaña de Edge"
+    },
     "energia.prioridad-multimedia": {
       "aplicado": "activada",
       "contrario": 20,
@@ -282,6 +559,11 @@
       "aplicado": "desactivada",
       "titulo": "Encendido por mantenimiento"
     },
+    "energia.sin-inicio-rapido": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Inicio rápido"
+    },
     "energia.sin-limite-de-fondo": {
       "aplicado": "desactivada",
       "contrario": 0,
@@ -291,13 +573,68 @@
       "aplicado": "desactivada",
       "titulo": "Red conectada en la suspensión"
     },
+    "escritorio.cerrar-trabados-al-apagar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Espera por programas trabados al apagar"
+    },
+    "escritorio.fondo-sin-comprimir": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Compresión del fondo de pantalla"
+    },
+    "escritorio.sin-agitar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Gesto de agitar ventanas"
+    },
+    "escritorio.sin-icono-de-la-imagen": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Icono de la foto del día"
+    },
+    "escritorio.sin-luces": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Iluminación dinámica"
+    },
+    "escritura.sin-autocorreccion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Autocorrección"
+    },
+    "escritura.sin-estadisticas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Estadísticas de escritura"
+    },
     "escritura.sin-modelos-de-voz": {
       "aplicado": "desactivada",
       "titulo": "Descarga de modelos de voz"
     },
+    "escritura.sin-predicciones": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Predicciones del teclado táctil"
+    },
+    "escritura.sin-subrayado": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Subrayado de errores de ortografía"
+    },
+    "ia.bloc-de-notas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "IA en el Bloc de notas"
+    },
     "ia.sin-click-to-do": {
       "aplicado": "desactivada",
       "titulo": "Click to Do"
+    },
+    "ia.sin-servicio-al-arrancar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Servicio de IA al arrancar"
     },
     "inicio.mas-anclados": {
       "titulo": "Disposición del menú Inicio",
@@ -308,10 +645,9 @@
           "valor": "aplicado"
         },
         {
-          "como_viene_windows": true,
           "etiqueta": "Predeterminada",
           "id": "predeterminada",
-          "valor": 0
+          "valor": "como_viene"
         },
         {
           "etiqueta": "Más recomendaciones",
@@ -319,6 +655,11 @@
           "valor": 2
         }
       ]
+    },
+    "inicio.sin-archivos-recientes": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Archivos recientes en Inicio"
     },
     "inicio.sin-mas-usadas": {
       "titulo": "Lista de más usadas",
@@ -348,9 +689,24 @@
       "aplicado": "desactivada",
       "titulo": "Sección Recomendado"
     },
+    "inicio.sin-telefono": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Panel del teléfono en Inicio"
+    },
     "inicio.sin-todas": {
       "aplicado": "desactivada",
       "titulo": "Lista de todas las aplicaciones"
+    },
+    "inicio.todas-en-lista": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Orden alfabético de las aplicaciones"
+    },
+    "juegos.gpu-por-hardware": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Programación de GPU por hardware"
     },
     "juegos.grabacion-bloqueada": {
       "aplicado": "desactivada",
@@ -361,6 +717,16 @@
       "contrario": 0,
       "titulo": "Modo de juego"
     },
+    "juegos.sin-consejos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Aviso de la barra de juegos al abrir un juego"
+    },
+    "paint.sin-borrado": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Borrado generativo"
+    },
     "paint.sin-cocreator": {
       "aplicado": "desactivada",
       "titulo": "Cocreator"
@@ -369,9 +735,49 @@
       "aplicado": "desactivada",
       "titulo": "Creador de imágenes"
     },
+    "paint.sin-quitar-fondo": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Recorte automático del fondo"
+    },
     "paint.sin-relleno": {
       "aplicado": "desactivada",
       "titulo": "Relleno generativo"
+    },
+    "permisos.calendario": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Calendario"
+    },
+    "permisos.cuenta": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Datos de la cuenta"
+    },
+    "permisos.diagnostico": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Diagnóstico de otras aplicaciones"
+    },
+    "permisos.documentos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Documentos"
+    },
+    "permisos.imagenes": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Imágenes"
+    },
+    "permisos.mensajes": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Mensajes"
+    },
+    "permisos.movimiento": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Movimiento"
     },
     "permisos.otros-dispositivos": {
       "titulo": "Contacto de aplicaciones con equipos cercanos",
@@ -413,25 +819,105 @@
         }
       ]
     },
+    "permisos.radios": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Radios"
+    },
+    "permisos.segundo-plano": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Aplicaciones en segundo plano"
+    },
     "permisos.sin-sensores": {
       "aplicado": "desactivada",
       "titulo": "Sensores del equipo"
+    },
+    "permisos.tareas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Tareas"
+    },
+    "permisos.todos-los-archivos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sistema de archivos"
+    },
+    "permisos.ubicacion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Ubicación para las aplicaciones"
     },
     "permisos.ubicacion-del-equipo": {
       "aplicado": "desactivada",
       "titulo": "Ubicación en todo el equipo"
     },
+    "permisos.videos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Videos"
+    },
+    "privacidad.aplicaciones-abiertas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Registro de las aplicaciones que abrís"
+    },
+    "privacidad.escritura": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Aprendizaje de lo que escribís"
+    },
+    "privacidad.opinion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Pedidos de opinión de Windows"
+    },
+    "privacidad.reproductor-sin-internet": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Datos de internet en el reproductor clásico"
+    },
+    "privacidad.sin-idiomas-a-los-sitios": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Tu lista de idiomas para los sitios web"
+    },
     "privacidad.sin-mapas": {
       "aplicado": "desactivada",
       "titulo": "Descarga automática de mapas"
+    },
+    "privacidad.sin-mapas-descargados": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Servicio de mapas guardados"
     },
     "privacidad.sin-prueba-de-conexion": {
       "aplicado": "desactivada",
       "titulo": "Prueba de conexión con Microsoft"
     },
+    "privacidad.sugerencias-personalizadas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Consejos y ofertas personalizados"
+    },
+    "privacidad.voz": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Reconocimiento de voz por internet"
+    },
+    "red.sin-asistencia-remota": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Asistencia remota"
+    },
     "red.sin-imprimir-por-http": {
       "aplicado": "desactivada",
       "titulo": "Impresión por HTTP"
+    },
+    "red.sin-listar-cuentas": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Acceso anónimo a cuentas y carpetas"
     },
     "red.sin-llmnr": {
       "aplicado": "desactivada",
@@ -466,6 +952,11 @@
       "aplicado": "desactivada",
       "titulo": "Proveedores web de los asistentes viejos"
     },
+    "seguridad.sin-programa-de-fabrica": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Programas que instala la placa madre"
+    },
     "seguridad.sin-reproduccion-automatica": {
       "aplicado": "desactivada",
       "titulo": "Reproducción automática"
@@ -490,6 +981,11 @@
       "aplicado": "desactivada",
       "titulo": "Sincronización en conexiones medidas"
     },
+    "sincronizacion.sin-idioma": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sincronización del idioma"
+    },
     "sincronizacion.sin-inicio": {
       "aplicado": "desactivada",
       "titulo": "Sincronización del menú Inicio"
@@ -502,35 +998,125 @@
       "aplicado": "desactivada",
       "titulo": "Sincronización de mouse, impresoras y Explorador"
     },
+    "sugerencias.avisos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Notificaciones sugeridas"
+    },
+    "sugerencias.bloqueo": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Consejos en la pantalla de bloqueo"
+    },
+    "sugerencias.configuracion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sugerencias en Configuración"
+    },
+    "sugerencias.configuracion-sin-inicio": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Página Inicio de Configuración"
+    },
     "sugerencias.configuracion-sin-internet": {
       "aplicado": "desactivada",
       "titulo": "Ayuda por internet en Configuración"
+    },
+    "sugerencias.cuenta-en-configuracion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Avisos de tu cuenta en Configuración"
+    },
+    "sugerencias.cuenta-en-inicio": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Avisos de tu cuenta en el menú Inicio"
+    },
+    "sugerencias.explorador": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Avisos de OneDrive en el Explorador"
     },
     "sugerencias.otras-empresas": {
       "aplicado": "desactivada",
       "titulo": "Recomendaciones de otras empresas"
     },
+    "sugerencias.sin-bienvenida": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Novedades después de actualizar"
+    },
+    "sugerencias.sin-consejos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Consejos de uso de Windows"
+    },
     "sugerencias.sin-globos": {
       "aplicado": "desactivada",
       "titulo": "Globos de funciones nuevas"
     },
+    "sugerencias.sin-instalar-aplicaciones": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Instalación de aplicaciones promocionadas"
+    },
     "sugerencias.sitios-en-inicio": {
       "aplicado": "desactivada",
       "titulo": "Sitios web en Recomendado"
+    },
+    "sugerencias.terminar-configurar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Pedidos de terminar de configurar el equipo"
+    },
+    "uso.arranque-sin-espera": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Espera de los programas que abren al encender"
     },
     "uso.control-sin-barra-de-juegos": {
       "aplicado": "desactivada",
       "contrario": 1,
       "titulo": "Botón de Xbox para la barra de juegos"
     },
+    "uso.error-con-detalles": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Datos técnicos en la pantalla de error"
+    },
+    "uso.hora-universal": {
+      "aplicado": "activada",
+      "fabrica": true,
+      "titulo": "Hora universal en el reloj"
+    },
+    "uso.impr-pant-copia": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Impr Pant abre Recortes"
+    },
     "uso.impresora-fija": {
       "aplicado": "desactivada",
       "contrario": 0,
       "titulo": "Impresora predeterminada según la última usada"
     },
+    "uso.mouse-sin-aceleracion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Aceleración del mouse"
+    },
     "uso.sin-archivar-aplicaciones": {
       "aplicado": "desactivada",
       "titulo": "Archivado de aplicaciones poco usadas"
+    },
+    "uso.sin-avisos": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Avisos de las aplicaciones"
+    },
+    "uso.sin-bajar-volumen": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Volumen más bajo durante las llamadas"
     },
     "uso.sin-borrado-automatico": {
       "aplicado": "desactivada",
@@ -565,6 +1151,41 @@
           "valor": "como_viene"
         }
       ]
+    },
+    "ventanas.mover-sin-contenido": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Contenido de la ventana al moverla"
+    },
+    "ventanas.sin-acople": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Acople automático de ventanas"
+    },
+    "ventanas.sin-animacion": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Animación al minimizar ventanas"
+    },
+    "ventanas.sin-disenos-arriba": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Diseños al arrastrar una ventana hacia arriba"
+    },
+    "ventanas.sin-disenos-en-maximizar": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Diseños al pasar por Maximizar"
+    },
+    "ventanas.sin-sugerir-al-lado": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Sugerencias al acomodar una ventana"
+    },
+    "ventanas.sin-vista-del-escritorio": {
+      "aplicado": "desactivada",
+      "fabrica": true,
+      "titulo": "Vista previa del escritorio"
     },
     "widgets.sin-bloqueo": {
       "aplicado": "desactivada",
