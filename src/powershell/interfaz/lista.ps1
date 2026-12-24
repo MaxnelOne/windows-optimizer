@@ -4,7 +4,8 @@
 #
 # Vista   Cabecera    líneas fijas de arriba
 #         Filas       una lista: @{ titulo } es un encabezado; con id, también alerta, estado y color. Con partes (más
-#                     filas, cada una con padre) se despliega. opcion: el id que se marca, si no es el de la fila
+#                     filas, cada una con padre) se despliega. opcion: el id que se marca, si no es el de la fila. marca: va
+#                     al final del título y no se corta
 #         Arbol       si hay grupos, el de arbol.ps1. Una fila con nodo se marca según sus partes
 #         Detalle     id -> líneas del panel de la fila del cursor. Las que faltan las da DetalleDe {param($App, $Fila)}
 #                     Si no entran, la última línea es la que tiene fin
@@ -64,7 +65,7 @@ function Get-Lista($Vista, $Estado, [int]$Ancho) {
     }
     foreach ($x in $filas) {
         if (-not $x.id) { continue }
-        $n = $x.titulo.Length; if ($x.padre) { $n += 2 }; if ($n -gt $l.titulo) { $l.titulo = $n }
+        $n = $x.titulo.Length + ([string]$x.marca).Length; if ($x.padre) { $n += 2 }; if ($n -gt $l.titulo) { $l.titulo = $n }
         if ($x.alerta -and $x.alerta.Length -gt $l.alerta) { $l.alerta = $x.alerta.Length }
         if ($x.estado -and $x.estado.Length -gt $l.estado) { $l.estado = $x.estado.Length }
     }
@@ -168,7 +169,8 @@ function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, 
     $largo = $Anchos.titulo; if ($Fila.padre) { $largo -= 2 }
     # Con Destino, la casilla queda solo en los grupos, que se marcan enteros o en parte; en el resto, el lugar vacío
     if ($Vista.Destino -and -not $Fila.nodo) { $marca = ' ' * $Marcas.si.Length }; $marca += ' '
-    $t = $cursor + ' ' + $signo + $marca + (Get-Recortado $Fila.titulo $largo $Recorte).PadRight($largo)
+    # La marca del título (▾) va siempre, aunque el título se corte
+    $m = [string]$Fila.marca; $t = $cursor + ' ' + $signo + $marca + ((Get-Recortado $Fila.titulo ($largo - $m.Length) $Recorte) + $m).PadRight($largo)
     if ($Anchos.alerta) { $t += '  ' + (Get-Recortado ([string]$Fila.alerta) $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
     $e = Get-Recortado ([string]$dice) $Anchos.estado $Recorte; if ($destino) { $e = $e.PadRight($Anchos.estado) + '   ' + $destino }
     $t += '  ' + $e

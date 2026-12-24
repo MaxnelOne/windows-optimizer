@@ -18,12 +18,12 @@ function Update-Estado($App) {
     $e = $s.Entorno.Clone(); $e.motor_acciones = $script:AccionesMotor; $e.usuario_destino = $sid; $e.proceso = $s.ProcesoSid
     $entradas = @(); $r = @($App.Sesion.Respaldos); for ($i = $r.Count - 1; $i -ge 0; $i--) { $entradas += $r[$i].Doc.entradas }
     Clear-LecturasPaquetes $s.Equipo
-    $App.Detecciones = @{}; $App.Lecturas = @{}; $leidas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
+    $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
         if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
         # Lo leído se guarda para mostrarlo en el detalle. Sin lectura: no se pudo
-        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion; $leidas[$a.id] = $l
+        $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion
         if (-not $l.codigo -or $l.deteccion -ceq 'sin_copia_local') { $App.Lecturas[$a.id] = $l.captura }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
@@ -34,7 +34,7 @@ function Update-Estado($App) {
     $App.Ajustes = @{}
     if ($App.Catalogo.Ajustes) {
         foreach ($k in $App.Catalogo.Ajustes.Keys) {
-            $aj = $App.Catalogo.Ajustes[$k]; $r = Get-EstadoAjuste $aj $App.Detecciones $App.Motivos $leidas; if ($r.estado -ceq 'sin_ajuste') { continue }
+            $aj = $App.Catalogo.Ajustes[$k]; $r = Get-EstadoAjuste $aj $App.Detecciones $App.Motivos $App.Lecturas; if ($r.estado -ceq 'sin_ajuste') { continue }
             $vis = @(foreach ($v in $aj.valores) { foreach ($x in $v.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $v; break } } })
             $App.Ajustes[$k] = @{ ajuste = $aj; estado = $r.estado; valor = $r.valor; valores = $vis; opcion = (Get-ValorOpcion $App $k) }
         }
@@ -214,7 +214,7 @@ function New-FilaOpcion($App, [string]$Id, [string]$Padre) {
         # Un ajuste dice su valor y no si está aplicado; con más de dos valores, lleva la marca del desplegable
         if ($App.Ajustes[$Id]) {
             $f.ajuste = $Id; $f.estado = Get-AhoraAjuste $App $Id; $f.actual = ''
-            if ($App.Ajustes[$Id].valores.Count -gt 2) { $f.titulo += ' ' + (Get-Texto $t 'ui.marca.desplegable') }
+            if ($App.Ajustes[$Id].valores.Count -gt 2) { $f.marca = ' ' + (Get-Texto $t 'ui.marca.desplegable') }
         }
         if ($alerta) { $f.alerta = Get-TextoAlerta $App $alerta }
         $App.Filas[$Id] = $f
@@ -277,11 +277,13 @@ function New-VistaPrincipal($App) {
         $k = "tema.$($x.id).descripcion"; $titulo = Get-Texto $t "tema.$($x.id).titulo"
         if (Test-Texto $t $k) { $titulo = Get-Texto $t 'ui.formato.tema' @{ titulo = $titulo; descripcion = (Get-Texto $t $k) } }
         # Primero los ajustes y los grupos (que se despliegan y pueden tener de los dos), y después las acciones sueltas; el
-        # título de las acciones va si hay de las dos (ADR 0024 §5)
-        $filas.Add(@{ titulo = $titulo }); $acciones = @()
-        foreach ($n in $x.nodos) { if ($n.clase -ceq 'opcion' -and -not $App.Ajustes[$n.id]) { $acciones += $n } else { $filas.Add((New-FilaNodo $App $n)) } }
-        if ($acciones.Count -and $acciones.Count -lt @($x.nodos).Count) { $filas.Add(@{ titulo = (Get-Texto $t 'ui.seccion.acciones') }) }
-        foreach ($n in $acciones) { $filas.Add((New-FilaNodo $App $n)) }
+        # título de las acciones va si hay de las dos (ADR 0024 §5). Lo irreversible de un grupo se ve también en las acciones,
+        # sin desplegar nada (P-46), como una opción de un conjunto se ve en los dos lugares
+        $filas.Add(@{ titulo = $titulo }); $acciones = New-Object Collections.Generic.List[object]; $grupos = @(); $ya = @{}
+        foreach ($n in $x.nodos) { if ($n.clase -ceq 'opcion' -and -not $App.Ajustes[$n.id]) { $acciones.Add((New-FilaNodo $App $n)); $ya[$n.id] = 1 } else { $f = New-FilaNodo $App $n; $grupos += $f; $filas.Add($f) } }
+        foreach ($f in $grupos) { foreach ($p in @($f.partes)) { if ($p -and $p.peligro -and -not $ya[$p.opcion]) { $ya[$p.opcion] = 1; $acciones.Add((New-FilaOpcion $App $p.opcion)) } } }
+        if ($acciones.Count -and $grupos.Count) { $filas.Add(@{ titulo = (Get-Texto $t 'ui.seccion.acciones') }) }
+        foreach ($f in $acciones) { $filas.Add($f) }
     }
     $equipo = @{ edicion = $e.edition_id; build = $e.build; ubr = $e.ubr; arquitectura = $e.arquitectura; usuario = $s.UsuarioDestino.nombre }
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })

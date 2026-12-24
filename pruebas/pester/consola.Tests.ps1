@@ -248,6 +248,8 @@ Describe 'Lista' {
 Describe 'Grupos' {
     $c = New-CatalogoGrupos; $s = New-SistemaPrueba (New-Object OptimizerRebuild.RegistroSimulado); $s.Registro.Sembrar("HKU\$Sid\Software")
     $app = New-App $c $s (Open-Sesion $s) @{}; $v = New-VistaPrincipal $app
+    # La lista empieza por el conjunto y los grupos; las acciones (la suelta y lo irreversible de cada grupo, P-46) van después
+    function Get-Desde([string]$Fila) { $e = New-Estado; $e.Cursor = $Fila; $e }
     function Invoke-Pasos($Teclas, $Estado = (New-Estado), $A = $app, $De = $v) { foreach ($t in $Teclas) { $Estado = Get-Paso $A $Estado @{ nombre = $t; letra = '' } $De (Get-Lista $De $Estado 80) 10 }; $Estado }
     # Los renglones de las filas a la vista (sin encabezados): las opciones ya no tienen casilla (ADR 0024)
     function Get-Filas($Estado, $A = $app, $De = $v) {
@@ -255,39 +257,41 @@ Describe 'Grupos' {
         @(for ($k = 0; $k -lt $q.Alto; $k++) { $f = $q.Lista.Filas[$q.Estado.Tope + $k]; if ($f.id) { $q.Lineas[$i + $k].t } })
     }
     It 'empiezan plegados; derecha despliega, izquierda vuelve al grupo y pliega' {
-        @(Get-Filas (New-Estado)).Count | Should Be 4
-        $e = Invoke-Pasos 'Fin', 'Derecha'; "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 8'
+        @(Get-Filas (New-Estado)).Count | Should Be 6
+        $e = Invoke-Pasos 'Derecha' (Get-Desde 'grupo:g2'); "$($e.Cursor) $(@(Get-Filas $e).Count)" | Should BeExactly 'grupo:g2 10'
         $e = Invoke-Pasos 'Derecha', 'Abajo', 'Abajo' $e; $e.Cursor | Should BeExactly 'grupo:g2/g2.02'
         $e = Invoke-Pasos 'Derecha', 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count)" | Should BeExactly 'grupo:g2 1'
         $e = Invoke-Pasos 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count)" | Should BeExactly 'grupo:g2 0'
-        $e = Invoke-Pasos 'Inicio', 'Derecha', 'Izquierda' $e; "$($e.Cursor) $($e.Abiertos.Count) $($e.Avisos.Count)" | Should BeExactly 'opcion:suelta 0 0'
+        $e = Invoke-Pasos 'Derecha', 'Izquierda' (Get-Desde 'opcion:suelta'); "$($e.Cursor) $($e.Abiertos.Count) $($e.Avisos.Count)" | Should BeExactly 'opcion:suelta 0 0'
     }
     It 'la marca dice nada, en parte o completo, y la fila cuenta marcadas y aplicadas con la alerta más grave' {
-        $e = Invoke-Pasos 'Fin', 'Derecha', 'Abajo', 'Espacio'; $g = @(Get-Filas $e)[3]
+        $e = Invoke-Pasos 'Derecha', 'Abajo', 'Espacio' (Get-Desde 'grupo:g2'); $g = @(Get-Filas $e)[2]
         $g | Should Match '▼ \[Parte\] +Grupo 2 +!! NO SE DESHACE +1 de 4 elegidas, 0 aplicadas'
-        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[3] | Should Match '▼ \[Sí\] +Grupo 2 .*3 de 4 elegidas'
-        @(Get-Filas (New-Estado))[3] | Should Match '► \[No\] +Grupo 2 .*0 de 4 elegidas'
+        $e = Invoke-Pasos 'Abajo', 'Abajo', 'Espacio', 'Abajo', 'Espacio' $e; @(Get-Filas $e)[2] | Should Match '▼ \[Sí\] +Grupo 2 .*3 de 4 elegidas'
+        @(Get-Filas (New-Estado))[2] | Should Match '► \[No\] +Grupo 2 .*0 de 4 elegidas'
     }
     It 'el grupo entero no elige entre las que se excluyen, y lo avisa con sus nombres' {
-        $e = Invoke-Pasos 'Fin', 'Espacio'
+        $e = Invoke-Pasos 'Espacio' (Get-Desde 'grupo:g2')
         "$($e.Eleccion -join ' ') $($e.Avisos[0].clave) $($e.Avisos[0].datos.opciones)" | Should BeExactly 'g2.03 ui.aviso.elegir Opción g2.01 | Opción g2.02'
         "$($e.Avisos[1].clave) $($e.Avisos[1].datos.n)" | Should BeExactly 'ui.aviso.sueltas 1' # la irreversible tampoco
         (Invoke-Pasos 'Espacio' $e).Eleccion.Count | Should Be 0
     }
     It 'una opción de un conjunto se ve marcada en los dos lugares y entra una sola vez en el plan' {
-        $e = Invoke-Pasos 'Abajo', 'Espacio', 'Derecha'; $f = @(Get-Filas $e)
-        $f[1] | Should Match 'Conjunto .*→  Hacer$'; $f[2] | Should Match 'Opción g1.03 .*→  Hacer$'; $f[4] | Should Match '\[Parte\] +Grupo 1'; $f[5] | Should Match '\[Parte\] +Grupo 2'
+        $e = Invoke-Pasos 'Espacio', 'Derecha'; $f = @(Get-Filas $e)
+        $f[0] | Should Match '\[Sí\] +Conjunto .*2 de 2 elegidas'; $f[1] | Should Match 'Opción g1.03 .*→  Hacer$'; $f[3] | Should Match '\[Parte\] +Grupo 1'; $f[4] | Should Match '\[Parte\] +Grupo 2'
         @((Get-PlanDe $app $e.Eleccion).orden).Count | Should Be 2
     }
     It 'lo irreversible se ve en la lista con marca y no solo color, también en la consola clásica (P-46)' {
-        $f = @(Get-Filas (Invoke-Pasos 'Fin', 'Derecha'))
-        $f[3] | Should Match '► |▼ '; @($f | Where-Object { $_ -match 'Opción g2\.04 +!! NO SE DESHACE' }).Count | Should Be 1
+        $f = @(Get-Filas (Invoke-Pasos 'Derecha' (Get-Desde 'grupo:g2')))
+        # En el grupo desplegado y, sin desplegar nada, en las acciones
+        $f[2] | Should Match '► |▼ '; @($f | Where-Object { $_ -match 'Opción g2\.04 +!! NO SE DESHACE' }).Count | Should Be 2
+        @(Get-Filas (New-Estado) | Where-Object { $_ -match 'Opción g[12]\.04 +!! NO SE DESHACE' }).Count | Should Be 2
         @($f | Where-Object { $_ -match 'Opción g2\.03 +riesgo medio' }).Count | Should Be 1
         $t = (Get-Cuadro $app $v (New-Estado) 110 40).Lineas.t -join "`n"; $t.Contains('ocultas') | Should Be $false
         $app.Pantalla.Simbolos | Should Not Be $true # sin símbolos: la marca es de ASCII
     }
     It 'poner un grupo en Sí no marca lo irreversible: se marca solo, y el grupo lo dice (P-46)' {
-        $e = Invoke-Pasos 'Fin', 'Espacio'; $e.Eleccion -ccontains 'g2.04' | Should Be $false
+        $e = Invoke-Pasos 'Espacio' (Get-Desde 'grupo:g2'); $e.Eleccion -ccontains 'g2.04' | Should Be $false
         $e = Invoke-Pasos 'Derecha', 'Abajo', 'Abajo', 'Abajo', 'Abajo', 'Espacio' $e; $e.Eleccion -ccontains 'g2.04' | Should Be $true
         # Otra vez el grupo: lo desmarca todo, también la irreversible
         (Invoke-Pasos 'Izquierda', 'Espacio' $e).Eleccion.Count | Should Be 0
