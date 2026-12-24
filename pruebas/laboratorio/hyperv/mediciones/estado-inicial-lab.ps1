@@ -50,6 +50,7 @@ $reloj = [Diagnostics.Stopwatch]::StartNew()
 $info = [ordered]@{ cuenta = $nombreEst }
 while (-not (Test-Path "Registry::HKEY_USERS\$sidEst")) {
     if ($reloj.Elapsed.TotalMinutes -gt $Espera) { throw "el perfil de $nombreEst no se cargo en $Espera min" }
+    if ([int]$reloj.Elapsed.TotalSeconds % 60 -lt 5) { "esperando el perfil de ${nombreEst}: $([int]$reloj.Elapsed.TotalSeconds) s" }
     Start-Sleep 5
 }
 $info.segundos_hasta_perfil = [int]$reloj.Elapsed.TotalSeconds
@@ -59,6 +60,8 @@ while ($true) {
     if ($ahora -ne $antes) { $antes = $ahora; $estable.Restart() }
     if ($estable.Elapsed.TotalSeconds -ge $Calma) { break }
     if ($reloj.Elapsed.TotalMinutes -gt $Espera) { $info.apps_sin_estabilizar = $true; break }
+    # Avance cada minuto, para que correr.ps1 no lo tome por colgado (-Silencio)
+    if ([int]$reloj.Elapsed.TotalSeconds % 60 -lt 10) { "esperando que se calmen sus apps: $([int]$reloj.Elapsed.TotalSeconds) s, $(@($ahora -split ';' | Where-Object { $_ }).Count) apps, quietas hace $([int]$estable.Elapsed.TotalSeconds) s" }
     Start-Sleep 10
 }
 $info.segundos_hasta_leer = [int]$reloj.Elapsed.TotalSeconds

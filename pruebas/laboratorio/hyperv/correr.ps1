@@ -46,8 +46,11 @@ param(
     [string]$Maquina = '',
     # Lo que dejo crear-vm.ps1: nombre de la VM, cuenta y clave. Fuera del repo
     [string]$Datos = 'D:\VMs\OptLab-W11\laboratorio.json',
-    # Minutos sin salida nueva (consola ni archivos) antes de cortar la fase; 0 = sin limite. Acepta decimales
-    [ValidateRange(0, 2880)][double]$Silencio = 10
+    # Minutos sin salida nueva (consola ni archivos) antes de cortar la fase; 0 = sin limite. Acepta decimales.
+    # 20 por defecto: la pausa callada mas larga de una corrida normal guardada fue de 528 s (8,8 min: el paso
+    # "aplica los 25" de pruebas\pester\vm\paquetes-real.ps1, que no imprime nada mientras aplica); el doble,
+    # redondeado. Una prueba con esperas mas largas imprime avance o pasa un valor mayor
+    [ValidateRange(0, 2880)][double]$Silencio = 20
 )
 $ErrorActionPreference = 'Stop'
 $reloj = [Diagnostics.Stopwatch]::StartNew()
@@ -64,7 +67,7 @@ $carpeta = [IO.Path]::Combine($resultados, $nombre)
 $entrada = [IO.Path]::Combine($carpeta, 'entrada'); $salida = [IO.Path]::Combine($carpeta, 'salida')
 $informe = [ordered]@{
     laboratorio = 'hyperv'; estado = 'error_laboratorio'; codigo_script = $null; mensaje = $null; script = $Script; cuenta = $Cuenta
-    red = [bool]$ConRed; reinicios = 0; segundos_en_cola = 0; silencio_minutos = $Silencio; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
+    red = [bool]$ConRed; reinicios = 0; segundos_en_cola = 0; frenos_en_cola = 0; silencio_minutos = $Silencio; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
     segundos = 0; segundos_restaurar = $null; segundos_script = $null; carpeta = $carpeta; resultado_sha256 = $null
 }
 $codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $arranque = $null; $arranqueTomado = $false; $sesion = $null; $trabajoSesion = $null; $borrarSalida = $false
@@ -280,6 +283,14 @@ try {
         if (-not $sesion) { throw 'la VM no volvio del reinicio para iniciar sesion' }
     }
     $fase = 1; $trabajoSesion = $null; $job = $null
+    # Si la tarea de la prueba esta en cola, frena el mantenimiento automatico y avisa que lo hizo. Va como texto
+    # a la VM; pruebas\freno-en-cola.ps1 la prueba con estados simulados
+    $frenoEnCola = {
+        param([string]$estado, [string]$msched)
+        if ($estado -ne 'Queued' -or -not (Test-Path -LiteralPath $msched)) { return $false }
+        & $msched Stop 2>$null | Out-Null
+        $true
+    }
     $vigilarSalida = { (Get-ChildItem -LiteralPath 'C:\OptLab\salida' -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum }
     while ($true) {
         $t0 = [Diagnostics.Stopwatch]::StartNew()
@@ -332,9 +343,9 @@ try {
             Start-Sleep -Seconds 2
             $cortada = $false
             try {
-                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida, $Cuenta, $consola, $pos -ErrorAction Stop -ScriptBlock {
-                    param($vig, $cuenta, $consola, $pos)
-                    $cod = $null; $estado = $null
+                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida, $Cuenta, $consola, $pos, "$frenoEnCola" -ErrorAction Stop -ScriptBlock {
+                    param($vig, $cuenta, $consola, $pos, $freno)
+                    $cod = $null; $estado = $null; $frenado = $false
                     if ($cuenta -ne 'administrador') {
                         $i = Get-ScheduledTaskInfo -TaskName 'OptLab-Prueba'
                         $estado = "$((Get-ScheduledTask -TaskName 'OptLab-Prueba').State)"
@@ -342,7 +353,7 @@ try {
                             $cod = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$i.LastTaskResult), 0)
                         }
                         # En cola: se vuelve a frenar el mantenimiento automatico
-                        if ($estado -eq 'Queued') { $m = "$env:SystemRoot\System32\MSchedExe.exe"; if (Test-Path $m) { & $m Stop 2>$null | Out-Null } }
+                        $frenado = & ([scriptblock]::Create($freno)) $estado "$env:SystemRoot\System32\MSchedExe.exe"
                     }
                     $nuevo = [byte[]]@()
                     $f = "C:\OptLab\salida\$consola"
@@ -351,7 +362,7 @@ try {
                         try { if ($s.Length -gt $pos) { $s.Position = $pos; $n = [int][Math]::Min($s.Length - $pos, 1MB); $nuevo = New-Object byte[] $n; $n = $s.Read($nuevo, 0, $n); if ($n -lt $nuevo.Length) { $nuevo = $nuevo[0..($n - 1)] } } }
                         finally { $s.Dispose() }
                     }
-                    @{ codigo = $cod; estado = $estado; nuevo = $nuevo; tamano = [long](& ([scriptblock]::Create($vig))); arranque = [Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime) }
+                    @{ codigo = $cod; estado = $estado; frenado = [bool]$frenado; nuevo = $nuevo; tamano = [long](& ([scriptblock]::Create($vig))); arranque = [Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime) }
                 }
                 $errores = 0
                 $nuevo = [byte[]]@($e.nuevo)
@@ -360,6 +371,7 @@ try {
                     $pos += $nuevo.Length
                 }
                 if ($e.tamano -ne $ultimoTamano) { $ultimoTamano = $e.tamano; $quieto.Restart() }
+                if ($e.frenado) { $informe.frenos_en_cola++ }
                 if ($e.estado -eq 'Queued') { if (-not $enCola) { $enCola = [Diagnostics.Stopwatch]::StartNew() } } elseif ($enCola) { $informe.segundos_en_cola += [Math]::Round($enCola.Elapsed.TotalSeconds, 1); $enCola = $null }
                 if ($e.arranque -ne $boot) { $cortada = $true }
                 elseif ($Silencio -gt 0 -and $quieto.Elapsed.TotalMinutes -ge $Silencio) { $motivo = 'silencio'; break }
