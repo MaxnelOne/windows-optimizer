@@ -30,9 +30,7 @@ $TextosCambiados = [ordered]@{
 function Add-TextosAjustes($Textos) {
     foreach ($k in $TextosAjustes.Keys) { if (-not $Textos.ContainsKey($k)) { $Textos[$k] = $TextosAjustes[$k] } }
     # Las que la pantalla de la 0.5 ya no usa, y se le piden sacar a A
-    foreach ($k in 'ui.formato.pregunta', 'ui.pie.leyenda', 'ui.pie.no', 'ui.titulo.valores') { [void]$Textos.Remove($k) }
-    # Los valores se abren en la lista: Enter o Esc los cierran (se le pide a A)
-    if ($Textos['ui.pie.elegir_valor'] -ceq 'Espacio: elegir   Enter: listo') { $Textos['ui.pie.elegir_valor'] = $TextosAjustes['ui.pie.elegir_valor'] }
+    foreach ($k in 'ui.formato.pregunta', 'ui.pie.leyenda', 'ui.pie.no') { [void]$Textos.Remove($k) }
     # Solo mientras sigan hablando de Sí
     foreach ($k in $TextosCambiados.Keys) { if (([string]($Textos[$k] | ConvertTo-Json -Compress -Depth 4)).Contains('en Sí')) { $Textos[$k] = $TextosCambiados[$k] } }
 }
