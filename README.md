@@ -124,6 +124,8 @@ Este proyecto no está afiliado a ninguno de ellos ni a Microsoft.
 ## Qué se probó y qué no
 
 **Probado en máquinas virtuales:**
+- **Activar y desactivar,** en Windows 11 Pro: 233 de los 234 ajustes se pusieron en cada uno de sus valores y volvieron, y todo quedó como al principio. Una muestra se comprobó también después de reiniciar. El que falta es PowerShell 2, que esa versión de Windows ya no trae.
+- **Respaldos de la 0.1, la 0.2, la 0.3 y la 0.4,** en Windows 11 Pro: esta versión los revirtió.
 - **Aplicaciones y componentes,** en Windows 11 Pro: se quitaron 22 aplicaciones y 3 componentes y volvieron al revertir, también con cortes a mitad de camino. SMB Direct y Carpetas de trabajo volvieron después de reiniciar.
 - **Copilot,** en Windows 11 Pro: el programa lo quita. Volvió con internet; sin internet, no.
 - **Windows Update,** en Windows 11 Pro: con el grupo entero aplicado no pudo buscar actualizaciones, tampoco después de reiniciar. Al revertir y reiniciar volvió a buscar.
