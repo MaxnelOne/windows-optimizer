@@ -85,7 +85,11 @@ Solo ese modo, sobre la 0.7.0 ya publicada: prueba en la VM, aprobación del con
 Versión C# (P-19, P-26), otros idiomas y opciones descartadas (X-02).
 
 ### Cómo se ahorra uso (P-28)
-- Trabajan solo A y B. D y R, solo cuando hace falta.
+- **Una sesión nueva por tarea (P-63).** A, B, D y R son roles, no sesiones fijas. La orquestadora abre una sesión con un encargo corto (commit de partida, archivos, límites y criterio de terminado); la sesión entrega y se archiva. Medido el 2026-12-24: cada pedido releía entre 165.000 y 300.000 tokens de conversación, y eso fue la mayor parte del gasto.
+- Como mucho dos sesiones trabajando a la vez. D y R, solo cuando hace falta.
+- Un encargo cubre todo lo que toca el mismo hilo: si un arreglo necesita datos y pantalla, lo hace una sola sesión con permiso para las dos carpetas, en vez de dos que se escriben.
+- Lo mecánico (volumen en la VM, paquete, copias) va con un modelo más barato; el código delicado y la revisión, con el principal.
+- La orquestadora también se reemplaza por una nueva al terminar cada versión, o antes si su conversación pasa de 150.000 tokens. Lo necesario para seguir está en BACKLOG, PLAN y la nota de estado.
 - Una revisión por versión, no por tarea. Aparte, solo los cambios de diseño, antes de programarlos.
 - Un mensaje por entrega, completo: sin acuses de recibo ni avisos de avance. Si no hay nada que decidir ni entregar, no se manda.
 - Nadie empieza hasta que lo que necesita esté cerrado y con su hash.
