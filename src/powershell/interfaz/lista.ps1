@@ -15,6 +15,7 @@
 #         Pie         @{ clave; datos }, una por tecla
 #         Marcar      {param($App, $Eleccion, $Fila)} -> @{ Eleccion; Avisos }. Sin él se marca sin más
 #         Destino     {param($App, $Fila, $Eleccion)} -> lo que va a quedar, en una columna al final. Con él, sin casilla
+#         AlertaDe    {param($App, $Fila, $Eleccion)} -> la alerta de la fila con esa elección, si cambia con ella
 #         AnchoDestino {param($App, $Eleccion)} -> lo más largo que va a decir Al aplicar con esa elección
 #         Columnas    @{ titulo; estado; destino }: los nombres de las columnas, en un renglón arriba de la lista
 #         Valores     con filas que traen valores (cada uno @{ id; titulo; estado; valor }): Enter los despliega debajo, en la
@@ -131,7 +132,8 @@ function Get-Paso($App, $Estado, $Tecla, $Vista, $Lista, [int]$Alto) {
         if ($n -ceq 'Espacio' -and $fila.valor_de) { $m = & $Vista.ElegirValor $App $e.Eleccion $fila; $e.Eleccion = @($m.Eleccion); $e.Avisos = @($m.Avisos); return $e }
         $e.Avisos = @(@{ clave = 'ui.aviso.tecla'; datos = @{} }); return $e
     }
-    if ($n -ceq 'Enter' -and $Vista.Valores -and $fila.valores) {
+    # Espacio sobre un desplegable cerrado lo abre, como Enter: no elige a ciegas (en un interruptor, cambia de valor)
+    if (($n -ceq 'Enter' -or ($n -ceq 'Espacio' -and @($fila.valores).Count -gt 2)) -and $Vista.Valores -and $fila.valores) {
         # Abre con el cursor en el valor elegido; si no hay, en el que tiene ahora
         $e.Desplegado = $fila.id; $v = @($fila.valores | Where-Object { & $Vista.Elegido $App $_ $e.Eleccion })
         if (-not $v.Count) { $v = @($fila.valores | Where-Object { $_.actual }) }; if (-not $v.Count) { $v = @($fila.valores) }
@@ -204,6 +206,8 @@ function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, 
     }
     elseif ($Marcadas.Contains($id)) { $marca = $Marcas.si; $c = 'Green' }
     $destino = ''; if ($Vista.Destino) { $destino = [string](& $Vista.Destino $App $Fila $Estado.Eleccion); if ($destino) { $c = 'Green' } elseif (-not $Fila.nodo) { $c = $Fila.color } }
+    # La alerta puede depender de lo elegido; sin ella, la fila no lleva su color
+    $alerta = [string]$Fila.alerta; if ($Vista.AlertaDe -and -not $Fila.nodo) { $alerta = [string](& $Vista.AlertaDe $App $Fila $Estado.Eleccion); if (-not $alerta -and $c -ceq $Fila.color) { $c = $null } }
     if ($Vista.Arbol) { $signo = '  '; if ($Fila.partes) { $signo = $Marcas.plegado; if ($Estado.Abiertos -ccontains $Fila.id) { $signo = $Marcas.desplegado }; $signo += ' ' } elseif ($Fila.padre) { $signo = '    ' } }
     if ($Vista.Actual) { $ya = ' ' * $Marcas.ya.aplicada.Length; if ($Fila.actual) { $ya = $Marcas.ya[$Fila.actual] }; $marca += ' ' + $ya }
     $cursor = $Marcas.cursor; if (-not $aca) { $cursor = ' ' * $cursor.Length }
@@ -212,7 +216,7 @@ function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, 
     if ($Vista.Destino -and -not $Fila.nodo) { $marca = ' ' * $Marcas.si.Length }; $marca += ' '
     # La marca del título (▾) va siempre, aunque el título se corte
     $m = [string]$Fila.marca; $t = $cursor + ' ' + $signo + $marca + ((Get-Recortado $Fila.titulo ($largo - $m.Length) $Recorte) + $m).PadRight($largo)
-    if ($Anchos.alerta) { $t += '  ' + (Get-Recortado ([string]$Fila.alerta) $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
+    if ($Anchos.alerta) { $t += '  ' + (Get-Recortado $alerta $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
     # La cuenta de un grupo puede seguir en el lugar de Al aplicar, que un grupo no usa
     $cabe = $Anchos.estado; if ($Vista.Destino -and $Fila.nodo) { $cabe += 3 + $Anchos.destino }
     $e = Get-Recortado ([string]$dice) $cabe $Recorte; if ($destino) { $e = $e.PadRight($Anchos.estado) + '   ' + (Get-Recortado $destino $Anchos.destino $Recorte) }

@@ -14,7 +14,7 @@ Describe 'Ajustes en la consola, con datos simulados' {
     It 'cada ajuste dice su valor, el desplegable lleva su marca y las acciones van aparte' {
         $r = Invoke-Consola @('Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
         $t | Should Match 'Ajuste\s+Ahora\s+Al aplicar'
-        Get-RenglonDe $r 'Conjunto' | Should Match 'Conjunto\s+riesgo medio\s+Activada \*$'
+        Get-RenglonDe $r 'Conjunto' | Should Match 'Conjunto\s+Activada \*$' # el riesgo es del otro valor: sin elegirlo, no se ve
         Get-RenglonDe $r 'Opción suelta' | Should Match 'Opción suelta ▾\s+Sin el valor \*$'
         $t | Should Match 'Acciones: no son ajustes'
         Get-RenglonDe $r 'Opción g1.04' | Should Match 'Opción g1.04\s+!! NO SE DESHACE' # la irreversible del grupo, sin desplegarlo (P-46)
@@ -68,8 +68,10 @@ Describe 'Ajustes en la consola, con datos simulados' {
                 $l = @(Get-DetalleFila $app $x[1]); $i = [array]::IndexOf(@($l | ForEach-Object { $_.t }), $con)
                 if ($i -lt 0) { $mal += "$id ($($x[0])): sin «Con $valor»"; continue }
                 if (@($l | Where-Object { $_.t -ceq $desc }).Count) { $mal += "$id ($($x[0])): la descripción sola" }
-                # Lo que sigue (avisos, riesgo, alcance) va debajo del valor; lo de antes es el título y la lista de valores
-                $sueltas = @($l | Select-Object -Skip ($i + 1) | Where-Object { -not $_.fin -and [int]$_.s -lt 2 }); if ($sueltas.Count) { $mal += "$id ($($x[0])): fuera del valor: $($sueltas[0].t)" }
+                # Lo que sigue va debajo del valor, y los avisos (riesgo, atención) lo dicen también; lo de antes es el título y la lista de valores
+                $prefijo = (Get-Texto $t 'ui.detalle.con_valor' @{ valor = $valor; texto = '' })
+                $sueltas = @($l | Select-Object -Skip ($i + 1) | Where-Object { -not $_.fin -and [int]$_.s -lt 2 -and -not $_.t.StartsWith($prefijo) })
+                $avisos = @($l | Select-Object -Skip ($i + 1) | Where-Object { 'Red', 'Yellow' -ccontains $_.c -and [int]$_.s -lt 2 -and -not $_.t.StartsWith($prefijo) }); if ($avisos.Count) { $mal += "$id ($($x[0])): aviso sin su valor: $($avisos[0].t)" }; if ($sueltas.Count) { $mal += "$id ($($x[0])): fuera del valor: $($sueltas[0].t)" }
                 $antes = @($l | Select-Object -First $i | Where-Object { $_.c -ceq 'Red' -or $_.c -ceq 'Yellow' }); if ($antes.Count) { $mal += "$id ($($x[0])): aviso antes del valor: $($antes[0].t)" }
             }
             $d = @(Get-DetalleCompleto $app $f | ForEach-Object { $_.t })
@@ -80,6 +82,37 @@ Describe 'Ajustes en la consola, con datos simulados' {
         # Una acción no tiene valores: su descripción va sola
         $a = @($catalogo.Caracteristicas | Where-Object { -not $app.Ajustes[$_.id] -and $app.Visibles -contains $_ })[0]
         $l = @(Get-DetalleFila $app (New-FilaOpcion $app $a.id) | ForEach-Object { $_.t }); $l -ccontains (Get-Texto $t "caracteristica.$($a.id).descripcion") | Should Be $true
+    }
+    It 'Espacio sobre un desplegable cerrado lo abre, como Enter, y no elige nada; adentro, Espacio elige' {
+        $r = Invoke-Consola @('Abajo', 'Espacio', 'Esc', 'Esc') (New-SistemaVacio) $c
+        @($r.app.Eleccion).Count | Should Be 0
+        ((@($r.app.Pantalla.Cuadros)[2] -join "`n") -replace '[\u27E6\u27E7]', '') | Should Match '(?m)^>\s+\( \) Sin el valor'
+        $r = Invoke-Consola @('Abajo', 'Espacio', 'Abajo', 'Espacio', 'Enter', 'Esc') (New-SistemaVacio) $c
+        $r.app.Eleccion -join ',' | Should BeExactly 'suelta' # el segundo valor es el de la opción
+    }
+    It 'en la lista, el riesgo de un ajuste se ve solo si el valor elegido, o el que tiene cuando no se eligió nada, es el que lo tiene' {
+        $app = Get-AppDe $catalogo $true; $v = New-VistaPrincipal $app
+        $f = @($v.Filas | ForEach-Object { $_; $_.partes } | Where-Object { $_.ajuste -and $_.alerta -and -not $_.peligro -and $_.gravedad -lt 5 })[0]
+        $aj = $app.Ajustes[$f.opcion]; $otro = @($aj.valores | Where-Object { $_.id -cne $aj.opcion })[0].id
+        Get-AlertaFila $app $f @("$($f.opcion)=$($aj.opcion)") | Should BeExactly $f.alerta
+        Get-AlertaFila $app $f @($f.opcion) | Should BeExactly $f.alerta
+        Get-AlertaFila $app $f @("$($f.opcion)=$otro") | Should BeExactly ''
+        $esperado = ''; if ($aj.estado -ceq 'actual' -and $aj.valor -ceq $aj.opcion) { $esperado = $f.alerta }
+        Get-AlertaFila $app $f @() | Should BeExactly $esperado
+        # Lo que no se deshace sigue siempre a la vista (P-46)
+        $g = $f.Clone(); $g.peligro = 'irreversible'; Get-AlertaFila $app $g @("$($f.opcion)=$otro") | Should BeExactly $f.alerta
+    }
+    It 'elegir una acción suelta el valor de un ajuste que choca con ella, y al revés, y lo avisa (M-01)' {
+        $app = Get-AppDe $catalogo $true; $aj = $app.Ajustes['barra.busqueda-oculta']; $cuadro = @($aj.valores | Where-Object { $_.como_viene_windows })[0].id
+        $fa = New-FilaOpcion $app 'barra.busqueda-icono'; $fv = @((New-FilaOpcion $app 'barra.busqueda-oculta').valores | Where-Object { $_.valor -ceq $cuadro })[0]
+        $r = Switch-Fila $app @() $fa; $r = Set-ValorDe $app $r.Eleccion $fv
+        $r.Eleccion -join ',' | Should BeExactly "barra.busqueda-oculta=$cuadro"; @($r.Avisos | Where-Object { $_.clave -ceq 'ui.aviso.choque' }).Count | Should Be 1
+        $r = Switch-Fila $app $r.Eleccion $fa
+        $r.Eleccion -join ',' | Should BeExactly 'barra.busqueda-icono'; @($r.Avisos | Where-Object { $_.clave -ceq 'ui.aviso.choque' }).Count | Should Be 1
+        (Get-PlanDe $app @($r.Eleccion)).conflictos | Should BeNullOrEmpty
+        # Con el valor que no choca, quedan los dos
+        $fi = @((New-FilaOpcion $app 'barra.busqueda-oculta').valores | Where-Object { $_.valor -ceq 'icono' })[0]
+        (Set-ValorDe $app @('barra.busqueda-icono') $fi).Eleccion -join ',' | Should BeExactly 'barra.busqueda-icono,barra.busqueda-oculta=icono'
     }
     It 'con R se revierten desde la pantalla los respaldos de la 0.1 a la 0.4 (P-57)' {
         $doc = Read-Json "$Repo\pruebas\vectores\contrato\respaldo-anterior.json"
