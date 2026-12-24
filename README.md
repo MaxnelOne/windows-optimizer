@@ -2,9 +2,9 @@
 
 **Un programa para ajustar Windows 11 que te dice exactamente qué cambia, de dónde salió cada cambio y cómo volver atrás.**
 
-Cada opción es una pregunta de Sí o No: *¿Quitar la aceleración del mouse?*, *¿Desactivar Recall?*, *¿Mostrar las extensiones de los archivos?* Elegís, ves la lista completa de cambios y recién ahí confirmás.
+Cada ajuste muestra cómo está ahora en tu equipo y se puede activar o desactivar: la aceleración del mouse, Recall, las extensiones de los archivos. Elegís, ves la lista completa de cambios y recién ahí confirmás.
 
-> **Versión 0.4.0.** Es un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
+> **Versión 0.5.0.** Es un programa **escrito de nuevo desde cero**: no comparte código, datos ni historial con las versiones 0.9 a 0.11 que estuvieron antes en este repositorio. Es una versión de prueba para **Windows 11 Pro de 64 bits**.
 
 ## Descargar y usar
 
@@ -28,7 +28,7 @@ Si lo pegás en una PowerShell abierta como administrador, el programa no puede 
 
 ### Con el .zip
 
-1. Bajá `Optimizer-Rebuild-0.4.0.zip` desde [Releases](../../releases/latest).
+1. Bajá `Optimizer-Rebuild-0.5.0.zip` desde [Releases](../../releases/latest).
 2. Descomprimilo entero en una carpeta. No lo abras desde adentro del `.zip`.
 3. Doble clic en `Optimizador.cmd` y aceptá el permiso de administrador.
 
@@ -50,30 +50,35 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 |---|---|
 | Arriba y abajo | Mover |
 | Derecha e izquierda | Desplegar y plegar un grupo |
-| Espacio | Cambiar entre Sí y No, en una opción o en un grupo entero |
+| Espacio | Cambiar el valor de un ajuste o elegir una acción |
+| Enter | Ver los valores de un ajuste que tiene más de dos (▾) |
 | D | Detalle: el cambio exacto y sus fuentes |
 | A | Ver la lista de cambios y aplicar |
 | R | Revertir |
 | O | Ver las opciones que no están disponibles en tu equipo |
 | Esc | Volver o salir |
 
-**Sí** hace lo que dice la pregunta. **No** significa que el programa no toca ese ajuste; no deshace algo que ya aplicaste. Para eso está Revertir.
+La columna **Ahora** dice cómo está tu equipo y **Al aplicar**, cómo va a quedar. Lo que no elegís, el programa no lo toca.
 
-## Qué trae la 0.4.0
+Desactivar no es lo mismo que revertir. **Desactivar** pone el ajuste en ese valor, aunque nunca hayas usado el programa. **Revertir** repone lo que había justo antes de un cambio hecho con el programa.
 
-Las mismas opciones que la 0.3.0, más rápido y con avisos más claros:
+## Qué trae la 0.5.0
 
-- **Abre alrededor de un 31 % más rápido.** Con el PowerShell que trae Windows, el programa tarda un tercio en revertir todo: 5,5 segundos en lugar de 16, medido sobre un equipo simulado ([mediciones](pruebas/pester/mediciones/0.4)).
-- **Avisa mejor lo que no se puede deshacer:** al quitar una aplicación de tu cuenta y también de las cuentas nuevas, las dos figuran como irreversibles.
-- **Las aplicaciones que no tenés figuran como ya quitadas,** en lugar de esconderse.
-- **Revierte lo que hayas aplicado con la 0.1, la 0.2 o la 0.3.**
+Las opciones de la 0.4.0, con otra forma de usarlas:
 
-**299 opciones, que hacen 405 cambios:** 278 de registro, 96 de aplicaciones, 14 de tareas programadas, 8 de servicios, 8 de componentes de Windows y 1 comando.
+- **Activar y desactivar.** 234 ajustes van en los dos sentidos. Antes eran preguntas de Sí o No y la única vuelta era Revertir.
+- **El estado actual a la vista.** Si el programa no puede saberlo, dice "Sin configurar", "Otro valor" o "No se pudo leer"; no adivina.
+- **Desplegables.** 7 de esos ajustes tienen más de dos valores, como la búsqueda de la barra de tareas: oculta, solo icono o cuadro de búsqueda.
+- **Volver a como viene Windows.** El valor que trae Windows está marcado con un asterisco.
+- **64 acciones** siguen con un solo sentido, casi todas para quitar aplicaciones.
+- **Revierte lo que hayas aplicado con la 0.1, la 0.2, la 0.3 o la 0.4.**
+
+**298 opciones: 234 ajustes y 64 acciones.** Son 405 cambios (278 de registro, 96 de aplicaciones, 14 de tareas programadas, 8 de servicios, 8 de componentes de Windows y 1 comando) y otros 306 para el sentido contrario o los demás valores. La 0.4.0 contaba 299 porque "solo icono" de la búsqueda era una opción aparte.
 
 | Tema | Opciones | Por ejemplo |
 |---|---|---|
 | Privacidad | 66 | Sugerencias y publicidad, telemetría, permisos de las aplicaciones, voz y escritura |
-| Escritorio | 62 | Barra de tareas, menú Inicio, Explorador, ventanas, modo oscuro, búsqueda, widgets |
+| Escritorio | 61 | Barra de tareas, menú Inicio, Explorador, ventanas, modo oscuro, búsqueda, widgets |
 | Aplicaciones y componentes | 60 | Clipchamp, el nuevo Outlook, Xbox, Solitaire, widgets, SMB Direct |
 | Uso diario y rendimiento | 30 | Mouse, notificaciones, juegos, energía, hibernación |
 | Microsoft Edge | 22 | IA, ofertas y privacidad del navegador |
@@ -81,8 +86,6 @@ Las mismas opciones que la 0.3.0, más rápido y con avisos más claros:
 | Actualizaciones y controladores | 13 | Desactivar Windows Update, entrega entre equipos, programas de los fabricantes |
 | Seguridad | 13 | Reproducción automática, red y acceso remoto |
 | Inteligencia artificial | 11 | Copilot, Recall, Click to Do, Bloc de notas, Paint |
-
-En la lista, al lado de cada Sí o No, una marca dice cómo está tu equipo: ✓ si la opción ya está aplicada, ◐ si lo está en parte. En la consola clásica de Windows se ven `+` y `~`.
 
 ### Aplicaciones
 
@@ -96,14 +99,14 @@ Desactivar SMB Direct o Carpetas de trabajo se puede revertir, pero recién desp
 
 ### Windows Update
 
-**Desactivar Windows Update** es un grupo pensado para equipos que tienen que quedar sin actualizaciones. Tiene riesgo alto: Windows deja de recibir parches de seguridad. Lo que frena las búsquedas es bloquear la conexión con Windows Update; las demás opciones del grupo, solas, no alcanzan. Windows vuelve a habilitar uno de sus servicios a los pocos minutos de arrancar, así que es normal ver esa opción sin la marca. Después de revertir hay que reiniciar para que vuelva a buscar.
+**Desactivar Windows Update** es un grupo pensado para equipos que tienen que quedar sin actualizaciones. Tiene riesgo alto: Windows deja de recibir parches de seguridad. Lo que frena las búsquedas es bloquear la conexión con Windows Update; las demás opciones del grupo, solas, no alcanzan. Windows vuelve a habilitar uno de sus servicios a los pocos minutos de arrancar, así que es normal que ese ajuste no figure como lo dejaste. Después de revertir hay que reiniciar para que vuelva a buscar.
 
 ## Cómo cuida tu equipo
 
 - **Primero respalda, después cambia.** Guarda el valor anterior de todo el plan antes de tocar nada. Si el respaldo falla, no cambia nada.
 - **Revertir deja el valor que había.** Si no existía, lo borra. Si otro programa lo cambió después, te pregunta antes de pisarlo.
 - **Se recupera de un corte.** Si se apaga la PC a mitad de camino, al volver a abrirlo te avisa y se puede revertir.
-- **Lo que no se puede deshacer o borra datos está muy resaltado,** en la lista, en el detalle y antes de confirmar. Poner un grupo entero en Sí no incluye esas opciones: se eligen una por una.
+- **Lo que no se puede deshacer o borra datos está muy resaltado,** en la lista, en el detalle y antes de confirmar. Elegir un grupo entero no incluye esas opciones: se eligen una por una.
 - **No hay opciones para apagar Defender ni el firewall.** Algunas opciones quitan funciones útiles, como Encontrar mi dispositivo o el ingreso con huella: el programa lo avisa.
 
 Los respaldos quedan en `C:\ProgramData\OptimizerRebuild\respaldos`. Si los borrás, el programa ya no puede deshacer esos cambios.
@@ -112,7 +115,7 @@ Los respaldos quedan en `C:\ProgramData\OptimizerRebuild\respaldos`. Si los borr
 
 Los ajustes se tomaron como **hechos** (qué clave, qué valor) leyendo proyectos de código abierto, y se contrastaron con la documentación de Microsoft. No se copió código ni textos. Una opción entra si el cambio está en dos o más proyectos, o en uno solo y Microsoft lo documenta exactamente.
 
-De los 278 cambios de registro, Microsoft documenta 174 de forma exacta. Los nombres de las aplicaciones y los componentes salen de los proyectos. El detalle de cada opción (tecla D) dice qué respaldo tiene, con la dirección de Microsoft cuando la hay y el archivo y la línea de cada proyecto.
+De los 278 cambios de registro principales, Microsoft documenta 174 de forma exacta. Los 306 del sentido contrario salen de lo que documenta Microsoft o de lo medido en un Windows recién instalado. Los nombres de las aplicaciones y los componentes salen de los proyectos. El detalle de cada opción (tecla D) dice qué respaldo tiene, con la dirección de Microsoft cuando la hay y el archivo y la línea de cada proyecto.
 
 Proyectos con cambios en esta versión: [Atlas](https://github.com/Atlas-OS/Atlas), [BloatyNosy](https://github.com/builtbybel/Bloatynosy), [Debloat-Windows-10](https://github.com/W4RH4WK/Debloat-Windows-10), [Optimizer](https://github.com/hellzerg/optimizer), [privacy.sexy](https://github.com/undergroundwires/privacy.sexy), [ReviOS](https://github.com/meetrevision/playbook), [Sophia Script](https://github.com/farag2/Sophia-Script-for-Windows), [ThisIsWin11](https://github.com/builtbybel/ThisIsWin11), [tiny11builder](https://github.com/ntdevlabs/tiny11builder), [Win11Debloat](https://github.com/Raphire/Win11Debloat), [Windows10Debloater](https://github.com/Sycnex/Windows10Debloater), [WinUtil](https://github.com/ChrisTitusTech/winutil) y [xd-AntiSpy](https://github.com/builtbybel/xd-AntiSpy).
 
@@ -140,7 +143,6 @@ La primera vez, aplicá pocas opciones, mirá el resultado y probá revertirlas.
 
 | Versión | Qué suma |
 |---|---|
-| 0.5 | Activar y desactivar cada opción, con su estado a la vista |
 | 0.6 y 0.7 | Más opciones, probadas una por una |
 | 0.8 | Modo superadministrador |
 | 1.0.0 | Todas las ediciones de Windows 11, Windows 10 22H2 y Windows Server |
