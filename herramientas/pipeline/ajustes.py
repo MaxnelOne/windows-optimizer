@@ -4,12 +4,13 @@
     python -I herramientas/pipeline/ajustes.py --verificar  (no escribe; sale 1 si cambiaría)
 
 Entradas: fuentes/ajustes/opuestos.json (qué opciones tienen el sentido contrario con evidencia, estado «listo») y
-fuentes/ajustes/titulos.json (títulos aprobados, en qué estado deja la función cada opción y los valores de los
-desplegables). Salidas:
+fuentes/ajustes/titulos.json (títulos aprobados, en qué estado deja la función cada opción, la forma de Activado que
+concuerda con el título y los valores de los desplegables). Salidas:
 - catalogo/ajustes/ajustes.json: los átomos nuevos (el sentido contrario y los valores de los desplegables) y un ajuste
   por opción;
 - los conflictos de los átomos de catalogo/atomos/*.json con los nuevos que tocan la misma propiedad (R-REL-SIMETRIA);
-- en catalogo/i18n/es/catalogo.json, los títulos de los ajustes, las etiquetas de los valores de los desplegables y el
+- en catalogo/i18n/es/catalogo.json, los títulos de los ajustes, las etiquetas de los valores (en un interruptor,
+  Activado o Desactivado en el género y el número del título) y el
   título y la descripción de cada átomo nuevo.
 El sentido contrario sale de lo que trae Windows limpio, medido por D2 (fuentes/mediciones/estado-inicial/, Pro 26300):
 - un valor de registro que no existe → quitarlo; uno que existe con otro dato → escribir ese dato; los dos son como viene
@@ -215,6 +216,10 @@ def generar():
             ids = [sumar(a, b, t['titulo'], etiqueta, a['procedencia'][-1].get('archivo', '').startswith('fuentes/mediciones'))
                    for (a, _), b in zip(pares, bases)]
             viene = all(v for _, v in pares)
+            if t.get('forma') not in ('activado', 'activada', 'activados', 'activadas'):
+                raise SystemExit(f'{car}: falta forma (activado, activada, activados o activadas, según el título)')
+            nuevos_textos[f'ajuste.{car}.valor.activada'] = t['forma'].capitalize()
+            nuevos_textos[f'ajuste.{car}.valor.desactivada'] = 'Des' + t['forma']
             valores = [{'atomos': sorted(base_ids), 'estado': aplicado, 'id': aplicado},
                        {'atomos': sorted(ids), 'estado': otro, 'id': otro, **({'como_viene_windows': True} if viene else {})}]
         else:

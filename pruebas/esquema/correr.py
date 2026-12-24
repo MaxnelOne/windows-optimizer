@@ -306,7 +306,9 @@ def main(argv):
     fallas += [f'árbol {n}: espera {e}, obtuvo {o}' for n, e, o in mal]
     publicados = {k: v for clase, r, doc, *_ in validos if clase == 'textos' and r.startswith('catalogo/i18n/es/') for k, v in doc['textos'].items()}
     agr_real = canonico.leer(os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json'))[0]
-    confusos = semantica.titulos_confusos(publicados) + semantica.titulos_de_ajustes(publicados, agr_real)
+    ajustes_reales = [j for f in vectores_catalogo.AJUSTES for j in canonico.leer(f)[0]['ajustes']]
+    confusos = semantica.titulos_confusos(publicados) + semantica.titulos_de_ajustes(publicados, agr_real) \
+        + semantica.estados_de_interruptores(ajustes_reales, publicados)
     cuantos = sum(k.endswith('.titulo') and k.startswith(('atomo.', 'caracteristica.')) for k in publicados)
     print(f'[3e] títulos que no se leen como pregunta de sí o no (RF-21): {len(confusos)} problemas en {cuantos} opciones y átomos')
     fallas += confusos + ([] if cuantos else ['sin títulos para revisar'])
