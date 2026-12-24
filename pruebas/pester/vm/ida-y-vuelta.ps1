@@ -11,6 +11,25 @@ Import-Module "$PSScriptRoot\..\..\laboratorio\vm\cuentas.psm1" -Force
 Import-Module "$PSScriptRoot\..\teclado.psm1"
 Import-Module "$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1" -DisableNameChecking
 . "$PSScriptRoot\..\recorrido.ps1"
+# Avance mientras corre un paso largo (T-030): un renglón por átomo y, si pasan 30 s sin ninguno, otro con el paso y el tiempo.
+# Lo escribe un hilo aparte directo en la salida, sin esperar al final; no toca lo que se mide
+if (-not ('AvanceVm' -as [type])) {
+    Add-Type -TypeDefinition @"
+public static class AvanceVm {
+    static readonly object k = new object(); static System.Threading.Timer t; static string paso = "";
+    static System.Diagnostics.Stopwatch desde = System.Diagnostics.Stopwatch.StartNew(), callado = System.Diagnostics.Stopwatch.StartNew();
+    public static string Archivo;
+    public static void Escribir(string s) { lock (k) { System.Console.Out.WriteLine(s); System.Console.Out.Flush(); callado.Restart(); if (Archivo != null) System.IO.File.AppendAllText(Archivo, s + "\n"); } }
+    public static void Paso(string s) { lock (k) { paso = s; desde.Restart(); } Escribir(s); }
+    public static void Atomo(string s) { Escribir("  " + s); }
+    public static void Empezar() { if (t == null) t = new System.Threading.Timer(Latir, null, 1000, 1000); }
+    static void Latir(object o) { string s = null; lock (k) { if (paso.Length > 0 && callado.Elapsed.TotalSeconds >= 30) s = paso + " (sigue: " + (int)desde.Elapsed.TotalSeconds + " s)"; } if (s != null) Escribir(s); }
+}
+"@
+}
+[AvanceVm]::Empezar()
+function New-PorAtomo([string]$Verbo) { { param($evento, $datos) if ($evento -ceq 'entrada') { [AvanceVm]::Atomo("$Verbo $($datos.posicion + 1) de $($datos.total): $($datos.entrada.id_atomo)") } }.GetNewClosure() }
+[AvanceVm]::Paso('carga la cuenta de la persona')
 
 # Invoke-Teclas abre el programa con la misma versión de PowerShell que corre esta prueba
 $ps = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName; $programa = "$env:OPTLAB_REPO\src\powershell\Optimizador.ps1"
@@ -93,6 +112,7 @@ function Get-Aplicados {
         $k.Dispose()
     }
 }
+[AvanceVm]::Paso('lee el equipo y arma los planes')
 # Lo que este equipo muestra, para saber qué teclas hacen falta
 $sim = ConvertTo-Simulado (New-Sistema $catalogo $sid) $catalogo.Atomos; $app = New-App $catalogo $sim (Open-Sesion $sim) @{}; $todo = Get-Todo $app
 $r.ocultas = @($catalogo.Atomos | Where-Object { $app.Motivos[$_.id] } | ForEach-Object { "$($_.id) $($app.Motivos[$_.id])" })
@@ -118,13 +138,16 @@ foreach ($vuelta in 'limpia', 'con datos raros') {
     $pasadas = @(, @('todo', $todo.Ids, $todo.Marcadas.Count, $plan)); if ($vuelta -ceq 'limpia') { $pasadas += , @('las que se excluyen', $todo.Faltan, $todo.Faltan.Count, $plan2) }
     foreach ($x in $pasadas) {
         $antes = Get-Todas; $mio = Get-Foto $yo; $base = @(Get-Aplicados)
-        $s = Invoke-Programa (Get-PasosAplicar $x[1] $x[2]); $hay = @(Get-Aplicados); $n = "$($vuelta), $($x[0])"
+        $n = "$($vuelta), $($x[0])"; [AvanceVm]::Paso("$($n): aplica $($x[3].Count) átomos con el programa")
+        $s = Invoke-Programa (Get-PasosAplicar $x[1] $x[2]); $hay = @(Get-Aplicados)
         $doc = @(Get-ChildItem "$env:ProgramData\OptimizerRebuild\respaldos" -Directory | Sort-Object CreationTimeUtc | Select-Object -Last 1 | ForEach-Object { [IO.File]::ReadAllText("$($_.FullName)\respaldo.json") | ConvertFrom-Json })[0]
         $no = @($doc.entradas | Where-Object { 'aplicado', 'ya_estaba_aplicado' -cnotcontains $_.resultado }); $r.fallidos += @($no | ForEach-Object { "$n $($_.id_atomo) $($_.resultado) $($_.error.codigo)" })
         $distintos = @($x[3] | Where-Object { $hay -cnotcontains $_ -and @($no | ForEach-Object { $_.id_atomo }) -cnotcontains $_ }); $r.distintos += @($distintos | ForEach-Object { "$n $_" })
         Add-Caso "$($n): aplica $($x[3].Count) átomos" ($s.codigo -eq 0 -and -not $distintos.Count -and -not $no.Count) "antes $(@($x[3] | Where-Object { $base -ccontains $_ }).Count), después $(@($x[3] | Where-Object { $hay -ccontains $_ }).Count), fallidos: $(@($no | ForEach-Object { "$($_.id_atomo) $($_.error.codigo)" }) -join ', '), distintos: $($distintos -join ', ') $(if ($s.codigo) { $s.texto })"
         # ¿Algo los cambia solo?
+        [AvanceVm]::Paso("$($n): espera 20 s por si algo los cambia solo")
         Start-Sleep 20; $luego = @(Get-Aplicados); $solos = @($hay | Where-Object { $luego -cnotcontains $_ }); $r.cambiaron_solos += @($solos | ForEach-Object { "$n $_" }); if ($solos.Count) { "     cambiaron solos: $($solos -join ', ')" }
+        [AvanceVm]::Paso("$($n): revierte con el programa")
         $s2 = Invoke-Programa $revertir; $ahora = Get-Todas
         Add-Caso "$($n): revertir deja todo idéntico" ($s2.codigo -eq 0 -and $ahora -ceq $antes) "código $($s2.codigo) $(if ($s2.codigo) { $s2.texto }) $(Get-Diferencia $antes $ahora)"
         Add-Caso "$($n): la cuenta que administra no cambia" ((Get-Foto $yo) -ceq $mio) (Get-Diferencia $mio (Get-Foto $yo))
@@ -132,6 +155,7 @@ foreach ($vuelta in 'limpia', 'con datos raros') {
 }
 # El programa muere de golpe a mitad de la aplicación. Al volver a abrir lo dice, y revertir deja todo igual
 foreach ($en in 0, 7, ($plan.Count - 1)) {
+    [AvanceVm]::Paso("muere antes del átomo $($en)")
     $antes = Get-Todas
     [IO.File]::WriteAllText("$tmp\muere.ps1", @"
 Import-Module '$env:OPTLAB_REPO\src\powershell\OptimizerRebuild.psm1' -DisableNameChecking
@@ -141,6 +165,7 @@ Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$e
 "@)
     $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\muere.ps1`"" -NoNewWindow -PassThru -Wait
     $cambio = (Get-Todas) -cne $antes
+    [AvanceVm]::Paso("muere antes del átomo $($en): abre el programa y revierte")
     $s = Invoke-Programa $traslacorte; $ahora = Get-Todas
     Add-Caso "muere antes del átomo $($en): lo dice al abrir" ($p.ExitCode -ne 0 -and $cambio -eq ($en -gt 0) -and $s.texto -match 'se cerró mientras\s+aplicaba') "código $($s.codigo)"
     Add-Caso "muere antes del átomo $($en): revertir deja todo idéntico" ($ahora -ceq $antes) (Get-Diferencia $antes $ahora)
@@ -149,6 +174,7 @@ Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$e
 # Lo que es de Windows y no del registro se probó de verdad: hubo servicios y tareas en el plan
 Add-Caso 'el plan tenía servicios y tareas' (@($nuevos | Where-Object { $catalogo.PorId[$_].tipo -ceq 'servicio' }).Count -gt 0 -and @($nuevos | Where-Object { $catalogo.PorId[$_].tipo -ceq 'tarea_programada' }).Count -gt 0) "$($nuevos.Count)"
 
+[AvanceVm]::Paso('respaldos, permisos y el pedido de administrador')
 # Los respaldos: válidos, sin restos y solo para SYSTEM y Administradores
 $raiz = "$env:ProgramData\OptimizerRebuild\respaldos"; $docs = @(Get-ChildItem $raiz -Directory)
 $validos = @($docs | Where-Object { (Read-Documento $catalogo.Esquemas ([IO.File]::ReadAllBytes("$($_.FullName)\respaldo.json"))).como -ceq 'entero' }).Count
