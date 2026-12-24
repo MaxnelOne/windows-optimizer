@@ -57,7 +57,7 @@ function Get-Lista($Vista, $Estado, [int]$Ancho) {
     $de = $Vista.Filas; $clave = ''; if ($Vista.Lineas) { $de = $Vista.Lineas; $clave = "$Ancho" } elseif ($Vista.Arbol) { $clave = [string]::Join("`n", [string[]]@($Estado.Abiertos)) }
     $l = $Vista.Lista; if ($l -and $l.Clave -ceq $clave -and [object]::ReferenceEquals($l.De, $de)) { return $l }
     $filas = New-Object Collections.ArrayList; $hay = New-Object Collections.ArrayList; $indice = @{}
-    $l = @{ De = $de; Clave = $clave; Filas = $filas; Elegibles = $hay; Indice = $indice; titulo = 0; alerta = 0; estado = 0 }
+    $l = @{ De = $de; Clave = $clave; Filas = $filas; Elegibles = $hay; Indice = $indice; titulo = 0; alerta = 0; estado = 0; estado_opcion = 0 }
     if ($Vista.Lineas) { foreach ($x in Split-Lineas $de $Ancho) { [void]$filas.Add($x) }; $Vista.Lista = $l; return $l }
     foreach ($f in $de) {
         $todas = @($f); if ($f.partes -and $Estado.Abiertos -ccontains $f.id) { $todas += $f.partes }
@@ -68,6 +68,7 @@ function Get-Lista($Vista, $Estado, [int]$Ancho) {
         $n = $x.titulo.Length + ([string]$x.marca).Length; if ($x.padre) { $n += 2 }; if ($n -gt $l.titulo) { $l.titulo = $n }
         if ($x.alerta -and $x.alerta.Length -gt $l.alerta) { $l.alerta = $x.alerta.Length }
         if ($x.estado -and $x.estado.Length -gt $l.estado) { $l.estado = $x.estado.Length }
+        if ($x.estado -and -not $x.nodo -and $x.estado.Length -gt $l.estado_opcion) { $l.estado_opcion = $x.estado.Length }
     }
     $Vista.Lista = $l; $l
 }
@@ -172,7 +173,9 @@ function Get-Renglon($App, $Vista, $Fila, $Estado, $Marcadas, $Anchos, $Marcas, 
     # La marca del título (▾) va siempre, aunque el título se corte
     $m = [string]$Fila.marca; $t = $cursor + ' ' + $signo + $marca + ((Get-Recortado $Fila.titulo ($largo - $m.Length) $Recorte) + $m).PadRight($largo)
     if ($Anchos.alerta) { $t += '  ' + (Get-Recortado ([string]$Fila.alerta) $Anchos.alerta $Recorte).PadRight($Anchos.alerta) }
-    $e = Get-Recortado ([string]$dice) $Anchos.estado $Recorte; if ($destino) { $e = $e.PadRight($Anchos.estado) + '   ' + (Get-Recortado $destino $Anchos.destino $Recorte) }
+    # La cuenta de un grupo puede seguir en el lugar de Al aplicar, que un grupo no usa
+    $cabe = $Anchos.estado; if ($Vista.Destino -and $Fila.nodo) { $cabe += 3 + $Anchos.destino }
+    $e = Get-Recortado ([string]$dice) $cabe $Recorte; if ($destino) { $e = $e.PadRight($Anchos.estado) + '   ' + (Get-Recortado $destino $Anchos.destino $Recorte) }
     $t += '  ' + $e
     @{ t = $t.TrimEnd(); c = $c; i = $aca }
 }
@@ -234,12 +237,23 @@ function Get-Cuadro($App, $Vista, $Estado, [int]$Ancho, [int]$Alto) {
         $fijo = $marcas.cursor.Length + $marcas.si.Length + 4; if ($Vista.Destino) { $fijo += 3 }
         if ($Vista.Arbol) { $fijo += 2 }
         if ($Vista.Actual) { $marcas.ya = Get-MarcasActual $App; $fijo += $marcas.ya.aplicada.Length + 1 }
-        # Al aplicar: hasta 21 columnas (→ y el valor), después del estado
-        $w = @{ todo = $Ancho; alerta = $lista.alerta; estado = $lista.estado; destino = 0 }; if ($Vista.Destino) { $w.destino = 21 }
-        $libre = $Ancho - $fijo - $w.estado - $w.destino; if ($w.alerta) { $libre -= $w.alerta + 2 }
-        # En una ventana angosta se achica todo, no solo el título
-        foreach ($k in 'destino', 'alerta', 'estado') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - 9)); $w[$k] -= $quita; $libre += $quita }
-        $w.titulo = [Math]::Min($libre, $lista.titulo); $marcadas = New-Conjunto $e.Eleccion
+        $w = @{ todo = $Ancho; alerta = $lista.alerta; estado = $lista.estado; destino = 0 }
+        if ($Vista.Destino) {
+            # Con Al aplicar (ADR 0024) el título tiene prioridad: Ahora toma lo que piden las opciones (la cuenta de un grupo
+            # sigue en el lugar de Al aplicar, que un grupo no usa), Al aplicar guarda 15 (→ y Desactivadas) y se queda con lo
+            # que sobre. La alerta no se achica: el aviso de lo irreversible va entero (P-46)
+            $w.estado = [Math]::Max($lista.estado_opcion, 1); $w.destino = 15
+            $libre = $Ancho - $fijo - $w.estado - $w.destino; if ($w.alerta) { $libre -= $w.alerta + 2 }
+            foreach ($k in 'estado', 'destino') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - @{ estado = 11; destino = 9 }[$k])); $w[$k] -= $quita; $libre += $quita }
+            $w.titulo = [Math]::Max(1, [Math]::Min($libre, $lista.titulo)); $w.destino += [Math]::Max(0, $libre - $w.titulo)
+        }
+        else {
+            $libre = $Ancho - $fijo - $w.estado; if ($w.alerta) { $libre -= $w.alerta + 2 }
+            # En una ventana angosta se achica todo, no solo el título
+            foreach ($k in 'alerta', 'estado') { $quita = [Math]::Max(0, [Math]::Min(24 - $libre, $w[$k] - 9)); $w[$k] -= $quita; $libre += $quita }
+            $w.titulo = [Math]::Min($libre, $lista.titulo)
+        }
+        $marcadas = New-Conjunto $e.Eleccion
         $cuerpo = @(foreach ($f in $cuerpo) { Get-Renglon $App $Vista $f $e $marcadas $w $marcas $recorte })
         if ($Vista.Columnas) {
             $k = $Vista.Columnas; $sangria = ' ' * ($marcas.cursor.Length + 1 + $marcas.si.Length + 1 + $(if ($Vista.Arbol) { 2 } else { 0 }))
