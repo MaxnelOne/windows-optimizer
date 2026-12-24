@@ -87,7 +87,7 @@ def textos_atomo(a, base, titulo, etiqueta, textos):
 
 
 def generar():
-    opuestos = {x['caracteristica']: x for x in leer(OPUESTOS)['opciones'] if x['estado'] == 'listo'}
+    opuestos = {x['caracteristica']: x for x in leer(OPUESTOS)['opciones'] if x['estado'] in ('listo', 'a_leer')}
     titulos = leer(TITULOS)['ajustes']
     opciones = {c['id']: c for c in leer(AGRUPACION)['caracteristicas']}
     lotes = {f: leer(f) for f in sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'atomos', '*.json')))}
@@ -108,12 +108,23 @@ def generar():
         if car not in opuestos or sorted(base_ids) != sorted(x['atomo'] for x in opuestos[car]['atomos']):
             raise SystemExit(f'{car}: no está lista en opuestos.json o sus átomos cambiaron')
         bases = [catalogo[x] for x in base_ids]
+        documentados = {(x['atomo'], v['valor']) for x in opuestos[car]['atomos'] for v in x['otros_valores'] if 'valor' in v}
+
+        def con_evidencia(b, valor):
+            if (b['id'], valor) not in documentados:
+                raise SystemExit(f'{car}: el valor {valor} no tiene evidencia en opuestos.json')
+            return nuevo(b, 'establecer_valor', car, valor, 'cambio')
         nuevos_textos[f'ajuste.{car}.titulo'] = t['titulo']
         if 'valores' not in t:
             aplicado, otro = t['aplicado'], OTRO[t['aplicado']]
             etiqueta = {'activada': 'Activada', 'desactivada': 'Desactivada'}[otro]
-            ids = [sumar(contrario(b, car), b, t['titulo'], etiqueta) for b in bases]
-            viene = all(b['tipo'] == 'registro' for b in bases)
+            if 'contrario' in t:  # un valor documentado en lugar de quitar la directiva; como viene Windows solo si se sabe
+                if len(bases) != 1:
+                    raise SystemExit(f'{car}: contrario es para una opción de un solo átomo')
+                ids, viene = [sumar(con_evidencia(bases[0], t['contrario']), bases[0], t['titulo'], etiqueta)], t.get('como_viene_windows', False)
+            else:
+                ids = [sumar(contrario(b, car), b, t['titulo'], etiqueta) for b in bases]
+                viene = all(b['tipo'] == 'registro' for b in bases) and opuestos[car]['estado'] == 'listo'
             valores = [{'atomos': sorted(base_ids), 'estado': aplicado, 'id': aplicado},
                        {'atomos': sorted(ids), 'estado': otro, 'id': otro, **({'como_viene_windows': True} if viene else {})}]
         else:
@@ -127,7 +138,8 @@ def generar():
                 elif v['valor'] == 'como_viene':
                     valores.append({'atomos': [sumar(contrario(b, car), b, t['titulo'], v['etiqueta'])], 'como_viene_windows': True, 'id': v['id']})
                 else:
-                    valores.append({'atomos': [sumar(nuevo(b, 'establecer_valor', car, v['valor'], 'cambio'), b, t['titulo'], v['etiqueta'])], 'id': v['id']})
+                    valores.append({'atomos': [sumar(con_evidencia(b, v['valor']), b, t['titulo'], v['etiqueta'])], 'id': v['id'],
+                                    **({'como_viene_windows': True} if v.get('como_viene_windows') else {})})
         ajustes.append({'caracteristica': car, 'valores': valores})
 
     # conflictos: todo lo que toca la misma propiedad, de los dos lados (R-REL-MISMO-OBJETIVO, R-REL-SIMETRIA)

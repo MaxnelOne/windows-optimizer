@@ -217,8 +217,14 @@ los textos.
   mida (U-3). Fuentes: la plantilla ADMX o la página de Learn del átomo original (`relacionado`) y `opuestos.json` (`manual`).
 - `semantica.titulos_de_ajustes` (en correr.py [3e]): un título no empieza con verbo, no lleva signos ni niega, no se repite y
   no se parece a otro del mismo tema con la misma palabra principal.
-- Los átomos nuevos todavía no tienen vectores de catálogo (`vectores_catalogo.py` no genera `eliminar_valor` ni `habilitar`);
-  las dos acciones ya tienen vectores de contrato.
+- **Segunda parte (las 30 de lectura):** entran 12, las que tienen en Learn o en la ADMX el valor contrario. Son 10 interruptores
+  con un valor documentado en lugar de quitar el valor (`contrario` en `titulos.json`) y 2 desplegables: el archivo que guarda
+  Windows cuando se cae (0, 1, 2, 3 y 7) y la disposición del menú Inicio (0, que Learn da como predeterminada, 1 y 2). El
+  pipeline exige que cada valor esté en `opuestos.json` con su evidencia. Como viene Windows se marca solo donde la página lo
+  dice. Las otras 18 esperan la lectura de Windows limpio: 16 sin valor contrario en la página y 2 en las que Learn da otro
+  tipo o nombre de valor (`TaskbarAl`, el botón Vista de tareas).
+- Vectores de catálogo de los átomos nuevos: `deteccion-ajustes.json` e `ida-y-vuelta-ajustes.json` (`vectores_catalogo.py`),
+  con quitar el valor, habilitar una tarea o una característica y los valores de los desplegables.
 
 ## Alternativas
 - **Desactivar = revertir.** No sirve en un equipo que el programa nunca tocó, y depende de un respaldo. Descartado por P-54.

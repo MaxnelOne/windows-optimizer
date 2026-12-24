@@ -8,6 +8,7 @@ calculara con ella, los vectores no probarían nada. correr.py los comprueba des
 Cubre las acciones de valor (establecer_valor), el inicio de un servicio, deshabilitar una tarea y las acciones de
 aplicaciones, características, capacidades y comandos del ADR 0021; con otra acción en el catálogo, falla: hay que ampliarlo.
 """
+import glob
 import os
 import sys
 
@@ -19,6 +20,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LOTES = [os.path.join(RAIZ, 'catalogo', 'atomos', f'{t}.json') for t in ('registro', 'servicio', 'tarea_programada', 'appx',
                                                                         'caracteristica_opcional', 'capacidad', 'comando')]
 AGRUPACION = os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json')
+AJUSTES = sorted(glob.glob(os.path.join(RAIZ, 'catalogo', 'ajustes', '*.json')))
 DESTINO = os.path.join(RAIZ, 'pruebas', 'vectores', 'catalogo')
 
 SID = 'S-1-5-21-1111111111-2222222222-3333333333-1001'
@@ -390,6 +392,73 @@ def plan(atomos):
                      'caracteristicas': [{k: v for k, v in c.items() if k != 'orden'} for c in doc['caracteristicas']]})  # no cambia el plan (ADR 0018)
 
 
+def presente(a, catalogo):
+    """Lo que suele haber en el valor que quita un eliminar_valor: lo que escribe otro átomo sobre lo mismo."""
+    for x in a['relaciones']['conflictos']:
+        b = catalogo.get(x)
+        if b and b['accion'] == 'establecer_valor' and b['objetivo'] == a['objetivo']:
+            return del_atomo(b)
+    raise SystemExit(f'{a["id"]}: ningún átomo escribe el valor que quita')
+
+
+def deteccion_ajustes(atomos, catalogo):
+    """Los átomos de los ajustes (ADR 0024): quitar el valor de una directiva, habilitar y los valores de los desplegables."""
+    casos = []
+    for i, a in atomos.items():
+        if a['accion'] == 'establecer_valor':
+            casos += deteccion({i: a})['casos']
+        elif a['accion'] == 'eliminar_valor':
+            k, n = clave(a), a['objetivo']['nombre']
+            filas = [('valor-presente', {k: {n: presente(a, catalogo)}}, 'no_aplicado'), ('valor-ausente', {k: {}}, 'aplicado'),
+                     ('clave-ausente', vacio(a), 'aplicado')]
+            if not de_sistema(a):
+                filas.append(('presente-solo-en-la-otra-cuenta', {f'HKU\\{SID}': {}, clave(a, OTRO_SID): {n: presente(a, catalogo)}}, 'aplicado'))
+            casos += [{'caso': f'{i}-{e}', 'atomo': i, 'usuario_destino': SID, 'registro': r, 'espera': x, 'hallazgo': 'ADR 0024'} for e, r, x in filas]
+        elif a['tipo'] == 'tarea_programada':
+            t = a['objetivo']['carpeta'] + a['objetivo']['nombre']
+            filas = [('habilitada', {'tareas': {t: {'habilitada': True}}}, 'aplicado'), ('deshabilitada', {'tareas': {t: {'habilitada': False}}}, 'no_aplicado'),
+                     ('no-existe', {}, 'no_aplicable')]
+            casos += [{'caso': f'{i}-{e}', 'atomo': i, 'equipo': q, 'espera': x, 'hallazgo': 'ADR 0024'} for e, q, x in filas]
+        else:
+            n = a['objetivo']['nombre']
+            e = [('habilitada', 'aplicado'), ('habilitada_pendiente', 'aplicado'), ('deshabilitada', 'no_aplicado'),
+                 ('deshabilitada_pendiente', 'no_aplicado'), ('deshabilitada_sin_carga', 'no_aplicable')]  # habría que bajar los archivos (ADR 0021)
+            casos += [{'caso': f'{i}-{x.replace("_", "-")}', 'atomo': i, 'equipo': {'caracteristicas': {n: {'estado': x}}}, 'espera': r, 'hallazgo': 'ADR 0024'} for x, r in e]
+            casos.append({'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': 'no_aplicable', 'hallazgo': 'ADR 0024'})
+    return documento('deteccion', '0024', atomos, casos, version_esquema='1.5.0')
+
+
+def ida_y_vuelta_ajustes(atomos, catalogo):
+    casos = []
+    nada = {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False}
+    for i, a in atomos.items():
+        if a['accion'] == 'establecer_valor':
+            casos += ida_y_vuelta({i: a})['casos']
+        elif a['accion'] == 'eliminar_valor':
+            k, n, v = clave(a), a['objetivo']['nombre'], presente(a, catalogo)
+            casos += [{'caso': f'{i}-valor-presente', 'atomo': i, 'usuario_destino': SID, 'registro': {k: {n: v}},
+                       'espera': {'resultado': 'aplicado', 'estado_previo': previo_con(v), 'registro_aplicado': {k: {}}, 'reversion': {'resultado': 'revertido'}}},
+                      {'caso': f'{i}-valor-ausente', 'atomo': i, 'usuario_destino': SID, 'registro': {k: {}},
+                       'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': {'clave_existia': True, 'valor_existia': False}}},
+                      {'caso': f'{i}-clave-ausente', 'atomo': i, 'usuario_destino': SID, 'registro': vacio(a),
+                       'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': nada}}]
+        else:
+            if a['tipo'] == 'tarea_programada':
+                t = a['objetivo']['carpeta'] + a['objetivo']['nombre']
+                de = lambda h: {'tareas': {t: {'habilitada': h}}}
+                antes, despues, p0, p1 = de(False), de(True), {'existia': True, 'habilitada': False}, {'existia': True, 'habilitada': True}
+            else:
+                n = a['objetivo']['nombre']
+                de = lambda s: {'caracteristicas': {n: {'estado': s}}}
+                antes, despues, p0, p1 = de('deshabilitada'), de('habilitada'), {'estado': 'deshabilitada'}, {'estado': 'habilitada'}
+            casos += [{'caso': f'{i}-deshabilitada', 'atomo': i, 'equipo': antes,
+                       'espera': {'resultado': 'aplicado', 'estado_previo': p0, 'equipo_aplicado': despues, 'reversion': {'resultado': 'revertido'}}},
+                      {'caso': f'{i}-ya-aplicado', 'atomo': i, 'equipo': despues, 'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': p1}},
+                      {'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}}]
+    casos = [{'hallazgo': 'ADR 0024', **c} for c in casos]
+    return documento('ida_y_vuelta', '0024', atomos, casos, version_esquema='1.5.0')
+
+
 def generar():
     """{nombre de archivo: texto}"""
     atomos = {}
@@ -404,7 +473,12 @@ def generar():
     temas = {'deteccion': (deteccion, registro), 'ida-y-vuelta': (ida_y_vuelta, registro), 'deteccion-servicios-y-tareas': (deteccion_equipo, resto),
              'ida-y-vuelta-servicios-y-tareas': (ida_y_vuelta_equipo, resto), 'deteccion-aplicaciones': (deteccion_nuevos, nuevos),
              'ida-y-vuelta-aplicaciones': (ida_y_vuelta_nuevos, nuevos), 'sesion': (sesion, atomos), 'filtro': (filtro, atomos), 'plan': (plan, atomos)}
-    return {n + '.json': canonico.archivo(f(x)) for n, (f, x) in temas.items()}
+    salida = {n + '.json': canonico.archivo(f(x)) for n, (f, x) in temas.items()}
+    de_ajustes = {a['id']: {k: v for k, v in a.items() if k != 'procedencia'} for f in AJUSTES for a in canonico.leer(f)[0]['atomos']}
+    if de_ajustes:
+        salida['deteccion-ajustes.json'] = canonico.archivo(deteccion_ajustes(de_ajustes, atomos))
+        salida['ida-y-vuelta-ajustes.json'] = canonico.archivo(ida_y_vuelta_ajustes(de_ajustes, atomos))
+    return salida
 
 
 def desactualizados():
