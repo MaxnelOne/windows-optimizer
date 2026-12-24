@@ -25,7 +25,8 @@ Catálogo de main (a421d23): 299 opciones y 405 átomos. Por tipo: 278 de regist
 Un **ajuste** es una función de Windows con un título (el nombre de la función) y una lista de **valores**. Cada valor es una
 lista de átomos comunes, con su procedencia y su evidencia. Se elige un valor por vez.
 - **Interruptor**: un ajuste con dos valores, uno que deja la función activada y otro que la deja desactivada. Las etiquetas
-  son «Activada» y «Desactivada» (`ui.json`).
+  concuerdan con el título: «Activadas» y «Desactivadas» para «Transparencias», «Activado» y «Desactivado» para «OneDrive»
+  (`ajuste.<opción>.valor.<id>`, ver «Cómo queda en el contrato 1.5.0»).
 - **Desplegable**: un ajuste con tres valores o más. Cada valor tiene su propia etiqueta, por ejemplo «Volcado chico» o
   «Sin volcado».
 
@@ -190,8 +191,15 @@ Además:
 - `establecer_bits` no entra (P-58, §6).
 - `ajustes.schema.json` (clase `ajustes` del manifiesto, archivos `catalogo/ajustes/*.json`): `atomos` nuevos y `ajustes`, uno
   por opción (`caracteristica`), con `valores` `{id, atomos, estado?, como_viene_windows?}`. Reglas R-AJU-OPCION, R-AJU-ATOMOS,
-  R-AJU-EXCLUYEN, R-AJU-ESTADO y R-AJU-UNICO. Textos: `ajuste.<opción>.titulo` y, en un desplegable,
-  `ajuste.<opción>.valor.<id>`. Etiquetas de estado en `ui.json` (`ui.ajuste.*`).
+  R-AJU-EXCLUYEN, R-AJU-ESTADO y R-AJU-UNICO. Textos: `ajuste.<opción>.titulo` y `ajuste.<opción>.valor.<id>` para cada
+  valor.
+  - En un interruptor, la etiqueta es Activado, Activada, Activados o Activadas, y su par lleva la misma forma con Des.
+    Concuerda con el sustantivo principal del título. Es cosa del idioma: va en el texto, no en el ajuste.
+  - Las otras etiquetas de estado (Sin configurar, A medias…) están en `ui.json` (`ui.ajuste.*`).
+  - `ui.ajuste.activada` y `ui.ajuste.desactivada` quedan solo para un ajuste cuyo idioma no traiga la etiqueta.
+  - El esquema no cambia.
+  - `semantica.estados_de_interruptores` (correr.py [3e]) falla si a un interruptor del catálogo le falta la etiqueta o las
+    dos no concuerdan.
 - Referencia: `estado_ajuste` (§3).
 - Vectores: `ajuste.json` (10 casos) y `respaldo-anterior.json` (33): respaldos que escribió el motor de referencia de cada
   versión publicada (v0.1.0 a v0.3.0 y la 0.4) con sus propios vectores de sesión. La 0.5 los abre y los revierte igual que la
@@ -243,7 +251,10 @@ los textos.
     - La disposición predeterminada del menú Inicio es quitar el valor, no escribir 0.
   - Las dos opciones de la búsqueda de la barra (oculta, 0, y solo icono, 1) escriben el mismo valor, así que quedan en un solo
     desplegable con el cuadro de fábrica (2). La opción del icono no lleva ajuste propio.
-  - Quedan 234 ajustes (224 interruptores y 10 desplegables) y 306 átomos nuevos. 3 interruptores, documentados pero sin medir,
+  - Cada interruptor lleva en `titulos.json` su `forma` (activado, activada, activados o activadas). La decidió un guion
+    por la terminación del sustantivo principal, y después la corregí leyendo los 227: «Programa», «Portapapeles», «Red»,
+    «Conexión», «Tu cuenta», «Más procesador» y los nombres propios («OneDrive», «Click to Do» → activado).
+  - Quedan 234 ajustes (227 interruptores y 7 desplegables) y 306 átomos nuevos. 3 interruptores, documentados pero sin medir,
     no se marcan como viene Windows: PowerShell 2, la impresora XPS y el inventario de programas. Las otras 65 opciones quedan
     con un solo sentido: las irreversibles, las aplicaciones, las 6 sin valor de fábrica y la del icono de la búsqueda.
 

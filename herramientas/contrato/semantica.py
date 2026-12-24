@@ -269,13 +269,13 @@ def validar_lote(lote, textos_base, proyectos, externos=frozenset()):
 
 
 def textos_ajustes(doc):
-    """(obligatorias, opcionales) de un archivo de ajustes: el título de cada ajuste y la etiqueta de cada valor de un desplegable."""
+    """(obligatorias, opcionales) de un archivo de ajustes: el título de cada ajuste y la etiqueta de cada valor (en un
+    interruptor, Activado o Desactivado en el género y el número del título)."""
     obligatorias = []
     for j in doc['ajustes']:
         base = f'ajuste.{j["caracteristica"]}.'
         obligatorias.append(base + 'titulo')
-        if len(j['valores']) > 2:
-            obligatorias += [f'{base}valor.{v["id"]}' for v in j['valores']]
+        obligatorias += [f'{base}valor.{v["id"]}' for v in j['valores']]
     return obligatorias, []
 
 
@@ -406,6 +406,8 @@ def titulos_repetidos(textos):
 
 
 NOMBRES_DE_FUNCION = ('Encontrar mi dispositivo',)  # así se llama la función en Windows, aunque empiece con un verbo
+# Pares del mismo tema que el control marca y que una lectura dio por distintos: el sustantivo que los separa es otro.
+LEIDOS_DISTINTOS = {('permisos.cuenta', 'permisos.movimiento')}
 VACIAS = {'a', 'al', 'con', 'de', 'del', 'el', 'en', 'entre', 'la', 'las', 'los', 'para', 'por', 'tu', 'tus', 'un', 'una', 'y', 'o'}
 
 
@@ -442,8 +444,30 @@ def titulos_de_ajustes(textos, agrupacion):
                 continue
             la, lb = _palabras(titulos[a]), _palabras(titulos[b])
             pa, pb = set(la), set(lb)
+            if (a, b) in LEIDOS_DISTINTOS:
+                continue
             if la and lb and la[0] == lb[0] and (pa <= pb or pb <= pa or len(pa & pb) * 2 >= len(pa | pb)):
                 salida.append(f'ajuste.{a}.titulo y ajuste.{b}.titulo se pueden confundir: «{titulos[a]}» y «{titulos[b]}»')
+    return salida
+
+
+ESTADOS = {'activada': ('Activado', 'Activada', 'Activados', 'Activadas')}
+
+
+def estados_de_interruptores(ajustes, textos):
+    """La etiqueta de los dos valores de cada interruptor (ADR 0024): ajuste.<opción>.valor.activada y .desactivada, en el
+    género y el número del título («Transparencias» → Activadas y Desactivadas). Falla si falta o no concuerda entre los dos."""
+    salida = []
+    for j in ajustes:
+        estados = {v.get('estado'): v['id'] for v in j['valores']}
+        if set(estados) != {'activada', 'desactivada'}:
+            continue
+        base = f"ajuste.{j['caracteristica']}.valor."
+        act, des = textos.get(base + estados['activada']), textos.get(base + estados['desactivada'])
+        if act not in ESTADOS['activada']:
+            salida.append(f"{base}{estados['activada']}: falta o no es Activado, Activada, Activados ni Activadas")
+        elif des != 'Des' + act.lower():
+            salida.append(f"{base}{estados['desactivada']}: tiene que ser Des{act.lower()}, como su par")
     return salida
 
 
