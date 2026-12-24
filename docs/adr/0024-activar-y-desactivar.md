@@ -245,8 +245,9 @@ los textos.
     - Lo de la cuenta sale de `local_estandar`. La cuenta de administrador parece un perfil que nunca inició sesión: tiene 0
       aplicaciones instaladas y 10 valores de cuenta que no existen. No representa la cuenta de una persona.
     - Las dos son del mismo punto limpio y difieren en dos valores del equipo: `CrashDumpEnabled` (3 en la cuenta común, 7 en la
-      de administrador) y Recall (`DisabledWithPayloadRemoved` y `Disabled`). No se sabe por qué. Una medición nueva de la cuenta
-      de administrador, con la sesión iniciada, lo aclararía.
+      de administrador) y Recall (`DisabledWithPayloadRemoved` y `Disabled`). Una medición nueva de la cuenta de administrador, con
+      la sesión iniciada, dio `CrashDumpEnabled` 3: la diferencia no depende del tipo de cuenta, y su causa no se sabe. Se
+      elige 7 porque es lo que documenta Microsoft.
     - La pantalla no depende de esto: siempre muestra lo que lee en cada equipo. La referencia decide solo qué valor se marca
       como viene Windows. En un equipo donde no coincide, «Ahora» muestra el valor real o «Sin configurar».
   - Un valor de registro que no existe se quita, y uno que existe con otro dato se escribe con ese dato. Una tarea o una
@@ -267,9 +268,15 @@ los textos.
   - Cada interruptor lleva en `titulos.json` su `forma` (activado, activada, activados o activadas). La decidió un guion
     por la terminación del sustantivo principal, y después la corregí leyendo los 227: «Programa», «Portapapeles», «Red»,
     «Conexión», «Tu cuenta», «Más procesador» y los nombres propios («OneDrive», «Click to Do» → activado).
-  - Quedan 234 ajustes (227 interruptores y 7 desplegables) y 306 átomos nuevos. 3 interruptores, documentados pero sin medir,
-    no se marcan como viene Windows: PowerShell 2, la impresora XPS y el inventario de programas. Las otras 64 opciones quedan
-    con un solo sentido: las irreversibles, las aplicaciones y las 6 sin valor de fábrica.
+  - Quedan 234 ajustes (227 interruptores y 7 desplegables) y 306 átomos nuevos. En 3 interruptores ningún
+    valor se marca como viene Windows. Las otras 64 opciones quedan con un solo sentido: las irreversibles, las aplicaciones y
+    las 6 sin valor de fábrica.
+    - PowerShell 2: la característica no existe en 26300 y la medición no da un estado.
+    - La impresora XPS está medida: viene deshabilitada, igual que la deja la opción. El pipeline solo marca el valor contrario
+      a la opción, y acá el contrario (habilitarla) no es el de fábrica.
+    - El inventario de programas está medido en parte: sus dos valores de registro no existen y una de sus tres tareas viene
+      habilitada, pero las otras dos no existen en 26300. Sin las tres medidas, el pipeline no marca el valor contrario.
+    - La marca es lo único que falta: «Ahora» muestra el estado que se lee en cada equipo.
   - La acción del icono de la búsqueda sale del catálogo (M-01 de R). Repetía el valor «Solo icono» y no se excluía con los
     otros valores al elegirlos. Su átomo sigue en el catálogo como ese valor (`"valor": "atomo"` en `titulos.json`), así que
     los respaldos que lo nombran se revierten igual: un respaldo guarda átomos, no opciones.
