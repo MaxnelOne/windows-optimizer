@@ -60,7 +60,7 @@ Describe 'Consola' {
     }
     It 'dice lo que ya está aplicado, entero o en parte, y lo recalcula después de aplicar' {
         # Sin casillas ni marcas: lo dice la columna Ahora (desde la 0.5 son ajustes: dice su valor), y la cuenta en un grupo (ADR 0024)
-        $t = Get-Marcado $catalogo.Textos; $grupo = $abre + $catalogo.Textos['tema.modo-oscuro.titulo'] + $cierra; $sola = $abre + $catalogo.Textos["caracteristica.$($colores[2]).titulo"] + $cierra
+        $t = Get-Marcado $catalogo.Textos; $grupo = $abre + $catalogo.Textos['tema.modo-oscuro.titulo'] + $cierra; $sola = $abre + $catalogo.Textos["ajuste.$($colores[2]).titulo"] + $cierra
         $fila = { param($cuadro, $titulo) [string]@($cuadro | Where-Object { $_.Contains($titulo) })[0] }
         $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores) + $aplicar + 'Esc') $s; $c = $r.app.Pantalla.Cuadros
         $antes = $c[0]; $despues = $c[$c.Count - 1]
