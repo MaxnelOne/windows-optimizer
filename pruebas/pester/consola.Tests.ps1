@@ -59,12 +59,14 @@ Describe 'Consola' {
         "$($e.Count) $(@($e | Where-Object { Test-Revertible $_ }).Count) $($r.quedan) $(Test-Muestra $r.texto 'ui.aviso.nada_marcado')" | Should BeExactly '3 2 0 True'
     }
     It 'dice lo que ya está aplicado, entero o en parte, y lo recalcula después de aplicar' {
-        # Sin casillas ni marcas: lo dice la columna Ahora en una acción, y la cuenta en un grupo (ADR 0024)
+        # Sin casillas ni marcas: lo dice la columna Ahora (desde la 0.5 son ajustes: dice su valor), y la cuenta en un grupo (ADR 0024)
         $t = Get-Marcado $catalogo.Textos; $grupo = $abre + $catalogo.Textos['tema.modo-oscuro.titulo'] + $cierra; $sola = $abre + $catalogo.Textos["caracteristica.$($colores[2]).titulo"] + $cierra
         $fila = { param($cuadro, $titulo) [string]@($cuadro | Where-Object { $_.Contains($titulo) })[0] }
         $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores) + $aplicar + 'Esc') $s; $c = $r.app.Pantalla.Cuadros
         $antes = $c[0]; $despues = $c[$c.Count - 1]
-        "$((& $fila $antes $sola).Contains($t['ui.estado.no_aplicado'])) $((& $fila $despues $sola).Contains($t['ui.estado.aplicado']))" | Should BeExactly 'True True'
+        $aj = $r.app.Ajustes[$colores[2]]; "$($aj.estado) $($aj.valor -ceq $aj.opcion)" | Should BeExactly 'actual True'
+        ((& $fila $despues $sola) -replace '[\u27E6\u27E7]', '').TrimEnd().EndsWith(((Get-AhoraAjuste $r.app $colores[2]) -replace '[\u27E6\u27E7]', '')) | Should Be $true
+        (& $fila $antes $sola) -ceq (& $fila $despues $sola) | Should Be $false
         (& $fila $despues $grupo) -match '2[^0-9]*$' | Should Be $true # las dos del grupo, aplicadas
         # Aplicada una sola parte del grupo
         $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar $colores[0]) + $aplicar + 'Esc') $s

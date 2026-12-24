@@ -9,7 +9,8 @@ function New-CatalogoConAjustes([string]$Carpeta, [switch]$HuellaMal) {
     $origen = [IO.Path]::Combine($PSScriptRoot, '..', '..', 'catalogo')
     & "$env:SystemRoot\System32\robocopy.exe" $origen $Carpeta /E /NFL /NDL /NJH /NJS /NP | Out-Null
     $cat = Open-Catalogo $Carpeta
-    $c = @($cat.Caracteristicas | Where-Object { $_.atomos.Count -eq 1 -and $cat.PorId[$_.atomos[0]].tipo -ceq 'registro' -and $cat.PorId[$_.atomos[0]].accion -ceq 'establecer_valor' })[0]
+    # Una opción que no tenga ya su ajuste en el catálogo (desde la 0.5 casi todas lo tienen)
+    $c = @($cat.Caracteristicas | Where-Object { -not $cat.Ajustes.ContainsKey($_.id) -and $_.atomos.Count -eq 1 -and $cat.PorId[$_.atomos[0]].tipo -ceq 'registro' -and $cat.PorId[$_.atomos[0]].accion -ceq 'establecer_valor' })[0]
     $a = $cat.PorId[$c.atomos[0]]; $b = [OptimizerRebuild.Json]::Copiar($a)
     $b.id = 'reg-' + [OptimizerRebuild.Texto]::Sha256($Estricto.GetBytes("prueba $($a.id)")).Substring(0, 16); $b.accion = 'eliminar_valor'
     [void]$b.Remove('valor'); [void]$b.Remove('tipo_dato')
