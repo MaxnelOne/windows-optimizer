@@ -174,9 +174,12 @@ function Get-Paquetes {
         $p.capacidades = @{}; foreach ($n in Get-Nombres (Get-Prop $script:sim 'capacidades')) { $p.capacidades[$n] = $script:sim.capacidades.$n }
     }
     else {
-        $p.cuenta = @(Get-AppxPackage -User $Sid | ForEach-Object { $_.Name })
+        # Lo de la cuenta sale del estado por usuario que da -AllUsers: -User <SID> no devuelve nada si la cuenta no
+        # inicio sesion en el escritorio (pasa por PowerShell Direct)
+        $todas = @(Get-AppxPackage -AllUsers)
+        $p.allusers = @($todas | ForEach-Object { $_.Name })
+        $p.cuenta = @($todas | Where-Object { @($_.PackageUserInformation | Where-Object { $_.UserSecurityId.Sid -eq $Sid -and "$($_.InstallState)" -eq 'Installed' }).Count } | ForEach-Object { $_.Name })
         $p.aprovisionadas = @(Get-AppxProvisionedPackage -Online | ForEach-Object { $_.DisplayName })
-        $p.allusers = @(Get-AppxPackage -AllUsers | ForEach-Object { $_.Name })
         $p.caracteristicas = @{}; foreach ($f in Get-WindowsOptionalFeature -Online) { $p.caracteristicas[$f.FeatureName] = "$($f.State)" }
         $p.capacidades = @{}; foreach ($c in Get-WindowsCapability -Online) { $p.capacidades[$c.Name] = "$($c.State)" }
     }
