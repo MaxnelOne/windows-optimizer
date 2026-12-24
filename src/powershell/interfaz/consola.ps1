@@ -1,9 +1,10 @@
 ﻿# SPDX-License-Identifier: GPL-3.0-or-later
 # La consola. $App es una tabla con Catalogo, Sistema, Sesion, Pantalla, Eleccion (ids de características),
 # Opciones, Avisos (los de la próxima vez que se vea la lista), Salir y lo que calcula Update-Estado.
+# Lo irreversible está siempre a la vista, con un aviso resaltado (P-46): el filtro corre con mostrar_irreversibles.
 
 function New-App($Catalogo, $Sistema, $Sesion, $Pantalla) {
-    $a = @{ Catalogo = $Catalogo; Sistema = $Sistema; Sesion = $Sesion; Pantalla = $Pantalla; Eleccion = @(); Avisos = @(); Opciones = @{ mostrar_irreversibles = $false }; Salir = $false }
+    $a = @{ Catalogo = $Catalogo; Sistema = $Sistema; Sesion = $Sesion; Pantalla = $Pantalla; Eleccion = @(); Avisos = @(); Opciones = @{ mostrar_irreversibles = $true }; Salir = $false }
     Update-Estado $a
     $a
 }
@@ -14,13 +15,14 @@ function Update-Estado($App) {
     $s = $App.Sistema; $sid = ''; if ($s.UsuarioDestino) { $sid = $s.UsuarioDestino.sid }
     $e = $s.Entorno.Clone(); $e.motor_acciones = $script:AccionesMotor; $e.usuario_destino = $sid; $e.proceso = $s.ProcesoSid
     $entradas = @(); $r = @($App.Sesion.Respaldos); for ($i = $r.Count - 1; $i -ge 0; $i--) { $entradas += $r[$i].Doc.entradas }
+    Clear-LecturasPaquetes $s.Equipo
     $App.Detecciones = @{}; $App.Lecturas = @{}; $App.Deshechos = @{}; $ultimos = Get-UltimosCambios $entradas; if (-not $App.Entiende) { $App.Entiende = @{} }
     foreach ($a in $App.Catalogo.Atomos) {
         $App.Detecciones[$a.id] = 'desconocido'
         if (-not (Test-Soportado $a) -or (Test-SinUsuario $a $sid)) { continue }
         # Lo leído se guarda para mostrarlo en el detalle. Sin lectura: no se pudo
         $o = Get-ObjetivoResuelto $a $sid; $l = Get-Lectura $s $a $o; $App.Detecciones[$a.id] = $l.deteccion
-        if (-not $l.codigo) { $App.Lecturas[$a.id] = $l.captura }
+        if (-not $l.codigo -or $l.deteccion -ceq 'sin_copia_local') { $App.Lecturas[$a.id] = $l.captura }
         if (Test-Deshecho $a.id $o $ultimos $App.Detecciones[$a.id]) { $App.Deshechos[$a.id] = $true }
     }
     $App.Motivos = Get-Motivos $App.Catalogo.Esquemas $App.Catalogo.Atomos $e $App.Opciones $App.Detecciones $App.Entiende
@@ -32,40 +34,84 @@ function Update-Estado($App) {
 function Get-AtomosVisibles($App, $Caracteristica) { foreach ($x in $Caracteristica.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $App.Catalogo.PorId[$x] } } }
 # aplicado, no_aplicado, parcial o desconocido
 function Get-EstadoCaracteristica($App, $Caracteristica) {
-    $d = @(Get-AtomosVisibles $App $Caracteristica | ForEach-Object { $App.Detecciones[$_.id] } | Select-Object -Unique)
-    if ($d -ccontains 'desconocido') { 'desconocido' } elseif ($d.Count -eq 1) { $d[0] } else { 'parcial' }
+    $d = @{}; foreach ($x in $Caracteristica.atomos) { if ($App.Motivos.ContainsKey($x) -and -not $App.Motivos[$x]) { $d[[string]$App.Detecciones[$x]] = 1 } }
+    if ($d.ContainsKey('desconocido')) { 'desconocido' } elseif ($d.Count -eq 1) { @($d.Keys)[0] } else { 'parcial' }
 }
 function Get-PlanDe($App, $Ids) { Get-Plan $Ids $App.Catalogo.Temas $App.Catalogo.Caracteristicas $App.Catalogo.PorId $App.Motivos }
 
 # Marca o desmarca un nodo del árbol: @{ Eleccion; Avisos }. Las que se excluyen con la que se acaba de marcar se
 # desmarcan; las de un grupo que se excluyen entre sí no se eligen por la persona. Las dos cosas se avisan
 function Switch-Eleccion($App, $Eleccion, [string]$Clase, [string]$Id) {
-    $t = $App.Catalogo.Textos; $r = Switch-Nodo $App.Arbol $Clase $Id $Eleccion; $avisos = @()
+    $t = $App.Catalogo.Textos; $avisos = @()
+    $sueltas = @(); if ($Clase -cne 'opcion') { $sueltas = @($App.Arbol.Nodos["$($Clase):$Id"].partes | Where-Object { Get-PeligroOpcion $App $_ }) }
+    $r = Switch-Nodo $App.Arbol $Clase $Id $Eleccion $sueltas
     foreach ($x in $r.Desmarcadas) { $avisos += @{ clave = 'ui.aviso.choque'; datos = @{ nueva = (Get-Texto $t "caracteristica.$Id.titulo"); anterior = (Get-Texto $t "caracteristica.$x.titulo") } } }
     if ($r.Elegir.Count) { $avisos += @{ clave = 'ui.aviso.elegir'; datos = @{ opciones = [string]::Join(' | ', [string[]]@($r.Elegir | ForEach-Object { Get-Texto $t "caracteristica.$_.titulo" })) } } }
+    # Salvo al desmarcar el grupo, se dice cuáles faltan marcar a mano: también si son todas y no se marcó nada
+    $quedan = @($sueltas | Where-Object { $r.Marcadas -cnotcontains $_ }).Count; $partes = $App.Arbol.Nodos["$($Clase):$Id"].partes
+    $antes = @($Eleccion | Where-Object { $partes -ccontains $_ }).Count; $despues = @($r.Marcadas | Where-Object { $partes -ccontains $_ }).Count
+    if ($quedan -and -not ($antes -and -not $despues)) { $avisos += @{ clave = 'ui.aviso.sueltas'; datos = @{ n = $quedan } } }
     @{ Eleccion = @($r.Marcadas); Avisos = $avisos }
 }
 
 # ---------- lista principal ----------# Uno que no se conoce vale como alto (ADR 0008)
 function Get-Riesgo($Atomo) { $r = $Atomo.efectos.riesgo; if ('bajo', 'medio' -ccontains $r) { $r } else { 'alto' } }
 filter Add-Gravedad([int]$N) { $_.n = $N; $_ }
-# Lo que hay que tener a la vista al confirmar un cambio: si se puede deshacer, el riesgo y la advertencia
-function Get-AvisosCambio($App, $Atomo) {
+# irreversible, borra_datos, efecto_no_vuelve o nada (P-46). Los dos últimos se revierten, pero algo no vuelve: lo que la
+# persona guardó, o lo que el ajuste hizo mientras estuvo puesto (reversion.no_vuelve, ADR 0022)
+function Get-Peligro($App, $Atomo) {
+    if ($Atomo.reversion.reversibilidad -ceq 'irreversible' -or $App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { return 'irreversible' }
+    if ($Atomo.reversion.reversibilidad -ceq 'reversible') {
+        if ($Atomo.reversion.no_vuelve -ceq 'datos') { return 'borra_datos' }
+        if ($Atomo.reversion.no_vuelve -ceq 'efecto') { return 'efecto_no_vuelve' }
+    }
+    ''
+}
+# Si una opción tiene algo que no se deshace o que borra datos, entre lo que se ve
+function Get-PeligroOpcion($App, [string]$Id) { [bool]@(Get-AtomosVisibles $App $App.PorCaracteristica[$Id] | Where-Object { Get-Peligro $App $_ }).Count }
+# Arriba de todo, aparte: lo que no se puede deshacer y lo que borra datos, con sus títulos (P-46). Fijos: ids que no se
+# pueden deshacer según lo que se acaba de leer, aunque la lista diga otra cosa
+function Get-SeccionPeligro($App, $Atomos, $Fijos = @()) {
+    foreach ($k in 'irreversible', 'borra_datos', 'efecto_no_vuelve') {
+        $estos = @($Atomos | Where-Object { $p = Get-Peligro $App $_; if ($Fijos -ccontains $_.id) { $p = 'irreversible' }; $p -ceq $k }); if (-not $estos.Count) { continue }
+        New-Linea $App "ui.peligro.$k" @{} 'Red'
+        $ya = @{}; foreach ($a in $estos) { $x = Format-Titulo $App $a.id; if (-not $ya[$x]) { $ya[$x] = 1; New-Linea $App 'ui.formato.elemento' @{ titulo = $x } 'Red' 2 } }
+        @{ t = ''; s = 0 }
+    }
+}
+# Lo que hay que tener a la vista al confirmar un cambio: si se puede deshacer, el riesgo y la advertencia. Fijo: al leer de
+# nuevo quedó sin vuelta (estrategia ninguna), aunque el átomo sea reversible
+function Get-AvisosCambio($App, $Atomo, [bool]$Fijo = $false) {
     $t = $App.Catalogo.Textos; $k = "atomo.$($Atomo.id)"
-    if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad 6 }
-    if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 | Add-Gravedad 5 }
-    if (Test-Texto $t "$k.riesgo") { $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; New-Linea $App "ui.riesgo.$r" @{ texto = (Get-Texto $t "$k.riesgo") } $c 4 | Add-Gravedad ([array]::IndexOf($script:Alertas, "riesgo_$r")) }
+    $irr = [array]::IndexOf($script:Alertas, 'irreversible')
+    if ($Atomo.reversion.reversibilidad -ceq 'irreversible') { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad $irr }
+    # En este equipo no tiene de dónde volver: vuelve solo desde la Tienda (ADR 0021)
+    elseif ($App.Detecciones[$Atomo.id] -ceq 'sin_copia_local') { New-Linea $App 'ui.aviso.sin_copia_local' @{ titulo = (Format-Titulo $App $Atomo.id) } 'Red' 4 | Add-Gravedad $irr }
+    elseif ($Fijo) { New-Linea $App 'ui.opcion.irreversible' @{} 'Red' 4 | Add-Gravedad $irr }
+    if ($Atomo.reversion.reversibilidad -ceq 'desconocida') { New-Linea $App 'ui.opcion.reversion_desconocida' @{} 'Yellow' 4 | Add-Gravedad ([array]::IndexOf($script:Alertas, 'reversion_desconocida')) }
+    if (Test-Texto $t "$k.riesgo") {
+        $r = Get-Riesgo $Atomo; $c = 'Yellow'; if ($r -ceq 'alto') { $c = 'Red' }; $n = [array]::IndexOf($script:Alertas, "riesgo_$r"); $p = Get-Peligro $App $Atomo; if ($p -and $p -cne 'irreversible') { $c = 'Red'; $n = [array]::IndexOf($script:Alertas, $p) }
+        New-Linea $App "ui.riesgo.$r" @{ texto = (Get-Texto $t "$k.riesgo") } $c 4 | Add-Gravedad $n
+    }
     if (Test-Texto $t "$k.advertencia") { New-Linea $App 'ui.opcion.advertencia' @{ texto = (Get-Texto $t "$k.advertencia") } 'Yellow' 4 | Add-Gravedad 1 }
 }
 # De lo menos a lo más grave
-$script:Alertas = '', 'advertencia', 'riesgo_bajo', 'riesgo_medio', 'riesgo_alto', 'reversion_desconocida', 'irreversible'
-$script:ColorAlerta = @{ riesgo_bajo = 'Yellow'; riesgo_medio = 'Yellow'; riesgo_alto = 'Red'; reversion_desconocida = 'Yellow'; irreversible = 'Red' }
+$script:Alertas = '', 'advertencia', 'riesgo_bajo', 'riesgo_medio', 'riesgo_alto', 'efecto_no_vuelve', 'borra_datos', 'reversion_desconocida', 'irreversible'
+$script:ColorAlerta = @{ riesgo_bajo = 'Yellow'; riesgo_medio = 'Yellow'; riesgo_alto = 'Red'; efecto_no_vuelve = 'Red'; borra_datos = 'Red'; reversion_desconocida = 'Yellow'; irreversible = 'Red' }
+# Lo que no se deshace o borra datos lleva una marca delante, no solo el color: en la consola clásica se ve igual, y
+# queda aunque la columna se recorte (P-46)
+function Get-TextoAlerta($App, [string]$Alerta) {
+    $x = Get-Texto $App.Catalogo.Textos "ui.alerta.$Alerta"
+    if ('irreversible', 'borra_datos', 'efecto_no_vuelve' -ccontains $Alerta) { $x = (Get-Texto $App.Catalogo.Textos 'ui.marca.peligro') + ' ' + $x }
+    $x
+}
 # La alerta más grave de unos átomos, como posición en la lista de arriba
 function Get-Gravedad($App, $Atomos) {
     $t = $App.Catalogo.Textos; $max = 0
     foreach ($a in $Atomos) {
         $n = 0; $k = "atomo.$($a.id)"
-        if ($a.reversion.reversibilidad -ceq 'irreversible') { $n = 6 } elseif ($a.reversion.reversibilidad -ceq 'desconocida') { $n = 5 }
+        $p = Get-Peligro $App $a
+        if ($p -ceq 'irreversible') { $n = [array]::IndexOf($script:Alertas, 'irreversible') } elseif ($a.reversion.reversibilidad -ceq 'desconocida') { $n = [array]::IndexOf($script:Alertas, 'reversion_desconocida') } elseif ($p) { $n = [array]::IndexOf($script:Alertas, $p) }
         elseif (Test-Texto $t "$k.riesgo") { $n = [array]::IndexOf($script:Alertas, "riesgo_$(Get-Riesgo $a)") }
         elseif (Test-Texto $t "$k.advertencia") { $n = 1 }
         if ($n -gt $max) { $max = $n }
@@ -80,8 +126,8 @@ function New-FilaOpcion($App, [string]$Id, [string]$Padre) {
         $actual = @{ aplicado = 'aplicada'; parcial = 'parte' }[$estado]
         foreach ($a in $atomos) { if ($App.Deshechos[$a.id]) { $estado = 'deshecha' } }
         $n = Get-Gravedad $App $atomos; $alerta = $script:Alertas[$n]
-        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t 'ui.formato.pregunta' @{ titulo = (Get-Texto $t "caracteristica.$Id.titulo") }); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n; actual = [string]$actual }
-        if ($alerta) { $f.alerta = Get-Texto $t "ui.alerta.$alerta" }
+        $f = @{ id = "opcion:$Id"; opcion = $Id; titulo = (Get-Texto $t 'ui.formato.pregunta' @{ titulo = (Get-Texto $t "caracteristica.$Id.titulo") }); alerta = ''; estado = (Get-Texto $t "ui.estado.$estado"); color = $script:ColorAlerta[$alerta]; gravedad = $n; actual = [string]$actual; peligro = (Get-PeligroOpcion $App $Id) }
+        if ($alerta) { $f.alerta = Get-TextoAlerta $App $alerta }
         $App.Filas[$Id] = $f
     }
     if (-not $Padre) { return $f }
@@ -93,11 +139,12 @@ function New-FilaNodo($App, $Nodo) {
     if ($Nodo.clase -ceq 'opcion') { return New-FilaOpcion $App $Nodo.id }
     $t = $App.Catalogo.Textos; $id = "$($Nodo.clase):$($Nodo.id)"; $partes = @(foreach ($x in $Nodo.partes) { New-FilaOpcion $App $x $id })
     $max = 0; foreach ($p in $partes) { if ($p.gravedad -gt $max) { $max = $p.gravedad } }
-    $alerta = $script:Alertas[$max]; $texto = ''; if ($alerta) { $texto = Get-Texto $t "ui.alerta.$alerta" }
+    $alerta = $script:Alertas[$max]; $texto = ''; if ($alerta) { $texto = Get-TextoAlerta $App $alerta }
     # Aplicado entero si todas sus partes lo están; en parte si alguna lo está, aunque sea en parte
-    $hechas = @($partes | Where-Object { $_.actual -ceq 'aplicada' }).Count; $actual = ''
-    if ($partes.Count -and $hechas -eq $partes.Count) { $actual = 'aplicada' } elseif (@($partes | Where-Object { $_.actual }).Count) { $actual = 'parte' }
-    @{ actual = $actual; id = $id; nodo = $Nodo; partes = $partes; titulo = (Get-Texto $t "$(Get-ClaveNodo $Nodo).titulo"); alerta = $texto; color = $script:ColorAlerta[$alerta]; estado = (Get-Cuenta $App $Nodo $Nodo.partes.Count) }
+    $hechas = 0; $alguna = $false; $peligro = $false
+    foreach ($p in $partes) { if ($p.actual -ceq 'aplicada') { $hechas++ }; if ($p.actual) { $alguna = $true }; if ($p.peligro) { $peligro = $true } }
+    $actual = ''; if ($partes.Count -and $hechas -eq $partes.Count) { $actual = 'aplicada' } elseif ($alguna) { $actual = 'parte' }
+    @{ actual = $actual; id = $id; nodo = $Nodo; partes = $partes; titulo = (Get-Texto $t "$(Get-ClaveNodo $Nodo).titulo"); alerta = $texto; color = $script:ColorAlerta[$alerta]; estado = (Get-Cuenta $App $Nodo $Nodo.partes.Count); peligro = $peligro }
 }
 # El panel de una fila. Los avisos van primero: si no alcanza el lugar, lo que se corta es lo demás
 function Get-DetalleFila($App, $Fila) {
@@ -107,7 +154,7 @@ function Get-DetalleNodo($App, $Fila) {
     $t = $App.Catalogo.Textos; $n = $Fila.nodo; $mias = New-Conjunto $n.partes; $k = "$(Get-ClaveNodo $n).descripcion"
     @{ t = $Fila.titulo; c = 'Cyan'; s = 0 }
     if ($Fila.alerta) { New-Linea $App 'ui.grupo.alerta' @{ alerta = $Fila.alerta } $Fila.color }
-    if ($n.ocultas) { New-Linea $App 'ui.grupo.ocultas' @{ n = $n.ocultas; tecla = (Get-Texto $t 'ui.tecla.avanzadas') } 'Yellow' }
+    if ($Fila.peligro) { New-Linea $App 'ui.grupo.sueltas' @{} 'Red' }
     foreach ($x in $n.partes) { if ($mias.Overlaps([string[]]$App.Arbol.Excluye[$x])) { New-Linea $App 'ui.grupo.excluyentes' @{} 'Yellow'; break } }
     if (Test-Texto $t $k) { New-Linea $App $k }
     if ($n.clase -ceq 'conjunto') { New-Linea $App 'ui.grupo.conjunto' @{} 'DarkGray' }
@@ -116,8 +163,9 @@ function Get-DetalleNodo($App, $Fila) {
 function Get-DetalleOpcion($App, $Fila) {
     $t = $App.Catalogo.Textos; $atomos = @(Get-AtomosVisibles $App $App.PorCaracteristica[$Fila.opcion]); $avisos = @()
     @{ t = $Fila.titulo; c = 'Cyan'; s = 0 }
+    Get-SeccionPeligro $App $atomos
     # Lo más grave primero, sin repetir
-    foreach ($n in 6..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
+    foreach ($n in ($script:Alertas.Count - 1)..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
     $ya = @{}; foreach ($l in $avisos) { if (-not $ya[$l.t]) { $ya[$l.t] = 1; $l } }
     if (@($atomos | Where-Object { $App.Deshechos[$_.id] }).Count) { New-Linea $App 'ui.opcion.deshecha' @{} 'Yellow' }
     if ((Get-EstadoCaracteristica $App $App.PorCaracteristica[$Fila.opcion]) -ceq 'aplicado') { New-Linea $App 'ui.opcion.ya_aplicada' @{} 'DarkGray' }
@@ -133,28 +181,23 @@ function Get-DetalleOpcion($App, $Fila) {
     Get-ResumenOpcion $App @(foreach ($x in $App.PorCaracteristica[$Fila.opcion].atomos) { $App.Catalogo.PorId[$x] })
 }
 function New-VistaPrincipal($App) {
-    $t = $App.Catalogo.Textos; $s = $App.Sistema; $e = $s.Entorno; $filas = @()
+    $t = $App.Catalogo.Textos; $s = $App.Sistema; $e = $s.Entorno; $filas = New-Object Collections.Generic.List[object]
     foreach ($x in $App.Arbol.Temas) {
         $k = "tema.$($x.id).descripcion"; $titulo = Get-Texto $t "tema.$($x.id).titulo"
         if (Test-Texto $t $k) { $titulo = Get-Texto $t 'ui.formato.tema' @{ titulo = $titulo; descripcion = (Get-Texto $t $k) } }
-        if ($x.ocultas) { $titulo = Get-Texto $t 'ui.formato.tema_ocultas' @{ tema = $titulo; n = $x.ocultas } }
-        $filas += @{ titulo = $titulo }; foreach ($n in $x.nodos) { $filas += New-FilaNodo $App $n }
+        $filas.Add(@{ titulo = $titulo }); foreach ($n in $x.nodos) { $filas.Add((New-FilaNodo $App $n)) }
     }
     $equipo = @{ edicion = $e.edition_id; build = $e.build; ubr = $e.ubr; arquitectura = $e.arquitectura; usuario = $s.UsuarioDestino.nombre }
     $cabecera = @(New-Cabecera $App 'ui.titulo.programa' @{ version = $s.Motor.version })
     if ($s.Simulado -and $s.Dudoso) { $cabecera += New-Linea $App 'ui.simulacion.dudosa' @{} 'Yellow' }
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
-    $v = @{ Actual = $true; Cabecera = $cabecera; Filas = $filas; Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
+    $v = @{ Actual = $true; Cabecera = $cabecera; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) if ($Fila.nodo) { Switch-Eleccion $App $Eleccion $Fila.nodo.clase $Fila.nodo.id } else { Switch-Eleccion $App $Eleccion 'opcion' $Fila.opcion } }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }
         Pie = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.desplegar'), (New-Pie 'ui.pie.marcar'), (New-Pie 'ui.pie.no'), (New-Pie 'ui.pie.aplicar' @{ tecla = (Get-Texto $t 'ui.tecla.aplicar') }), (New-Pie 'ui.pie.leyenda' (Get-MarcasActual $App))
             (New-Pie 'ui.pie.detalle' @{ tecla = (Get-Texto $t 'ui.tecla.detalle') }), (New-Pie 'ui.pie.revertir' @{ tecla = (Get-Texto $t 'ui.tecla.revertir') })) }
     $ocultas = @($App.Catalogo.Caracteristicas).Count - $App.Visibles.Count
     if ($ocultas) { $v.Acciones['ui.tecla.ocultas'] = 'ocultas'; $v.Pie += New-Pie 'ui.pie.ocultas' @{ tecla = (Get-Texto $t 'ui.tecla.ocultas'); cantidad = $ocultas } }
-    if (@($App.Catalogo.Atomos | Where-Object { $_.reversion.reversibilidad -ceq 'irreversible' }).Count) {
-        $k = 'ui.pie.avanzadas_no'; if ($App.Opciones.mostrar_irreversibles) { $k = 'ui.pie.avanzadas_si' }
-        $v.Acciones['ui.tecla.avanzadas'] = 'avanzadas'; $v.Pie += New-Pie $k @{ tecla = (Get-Texto $t 'ui.tecla.avanzadas') }
-    }
     $v.Pie += New-Pie 'ui.pie.salir'
     $v
 }# RF-03: lo que no se puede usar acá, con el motivo
@@ -186,7 +229,12 @@ function Show-Plan($App) {
         return
     }
     $atomos = @($p.orden | ForEach-Object { $App.Catalogo.PorId[$_] })
-    $previa = @(New-Entradas $App.Sistema $atomos); $cambian = @($previa | Where-Object { $_.resultado -ceq 'pendiente' }); $l = @()
+    $previa = @(New-Entradas $App.Sistema $atomos $App.Opciones); $cambian = @($previa | Where-Object { $_.resultado -ceq 'pendiente' }); $l = @()
+    # Lo que no se deshace o borra datos va primero, aparte, y pide escribir la confirmación (P-46)
+    # La lista puede ser vieja: lo que al leer de nuevo quedó sin vuelta (estrategia ninguna) cuenta como irreversible
+    $fijos = @(for ($i = 0; $i -lt $atomos.Count; $i++) { if ($previa[$i].resultado -ceq 'pendiente' -and $previa[$i].estrategia -ceq 'ninguna') { $atomos[$i].id } })
+    $graves = @(for ($i = 0; $i -lt $atomos.Count; $i++) { if ($previa[$i].resultado -ceq 'pendiente' -and ((Get-Peligro $App $atomos[$i]) -or $fijos -ccontains $atomos[$i].id)) { $atomos[$i] } })
+    $l += @(Get-SeccionPeligro $App $graves $fijos)
     if ($App.Sistema.UsuarioDestino) { $l += New-Linea $App 'ui.plan.usuario' @{ usuario = $App.Sistema.UsuarioDestino.nombre } }
     if ($cambian.Count) { $l += Get-LineaRequiere $App @($cambian | ForEach-Object { , @('aplicado', $_.requiere) }) } else { $l += New-Linea $App 'ui.plan.nada' @{} 'Yellow' }
     # Agrupado como en la lista: un título cada vez que cambia el grupo
@@ -197,7 +245,7 @@ function Show-Plan($App) {
     # Cada grupo una sola vez, en el orden en que aparece. Esto es solo cómo se ve: se aplica en el orden del plan
     $por = [ordered]@{}; for ($i = 0; $i -lt $atomos.Count; $i++) { $g = [string]$temas[$atomos[$i].id]; if (-not $por.Contains($g)) { $por[$g] = @() }; $por[$g] += $i }
     $ver = @($por.Values | ForEach-Object { $_ }); $numero = 0
-    $con = 0; foreach ($a in $atomos) { if ((Get-Gravedad $App $a) -gt 1) { $con++ } }
+    $con = 0; foreach ($a in $atomos) { if ((Get-Gravedad $App $a) -gt 1 -or $fijos -ccontains $a.id) { $con++ } }
     if ($con) { $l += New-Linea $App 'ui.plan.con_riesgo' @{ n = $con } 'Yellow' }
     $grupo = $null
     foreach ($i in $ver) {
@@ -212,7 +260,7 @@ function Show-Plan($App) {
             $por = @($atomos | Where-Object { $_.relaciones.depende_de -ccontains $e.id_atomo })[0]
             $l += New-Linea $App 'ui.plan.arrastrado' @{ titulo = (Format-Titulo $App $por.id) } 'Yellow' 4
         }
-        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray' 4 }
+        if ($e.objetivo_resuelto) { $l += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto $e.tipo) } 'DarkGray' 4 }
         if ($e.resultado -ceq 'ya_estaba_aplicado') { $l += New-Linea $App 'ui.plan.ya_estaba' @{} 'DarkGray' 4; continue }
         if ($e.resultado -ceq 'omitido') { $l += New-Linea $App 'ui.plan.no_se_aplica' @{ motivo = (Format-Error $App $e.error $e) } 'Yellow' 4; continue }
         $q = $e.estado_previo
@@ -223,13 +271,16 @@ function Show-Plan($App) {
             default { $l += New-Linea $App 'ui.plan.cambio' @{ antes = (Format-Equipo $App $q); despues = (Format-Equipo $App $a) } '' 4 }
         }
         # Los cambios de una misma opción suelen compartir el aviso: va una vez por opción
-        foreach ($x in Get-AvisosCambio $App $a) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
+        foreach ($x in Get-AvisosCambio $App $a ($fijos -ccontains $a.id)) { $o = $de[$a.id]; if (-not $o) { $o = $a.id }; $k = "$o|$($x.t)"; if (-not $dichos[$k]) { $dichos[$k] = 1; $l += $x } }
     }
     if (-not $cambian.Count) { [void](Show-Pagina $App 'ui.titulo.plan' $l); return }
-    if (-not (Show-Pagina $App 'ui.titulo.plan' $l (New-Pie 'ui.pregunta.aplicar' @{ n = $cambian.Count }))) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
+    $pregunta = New-Pie 'ui.pregunta.aplicar' @{ n = $cambian.Count }; if ($graves.Count) { $pregunta = New-Pie 'ui.pregunta.aplicar_peligro' @{ n = $cambian.Count }; $pregunta.palabra = $true }
+    if (-not (Show-Pagina $App 'ui.titulo.plan' $l $pregunta)) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
 
     $avanza = { param($evento, $datos) if ($evento -ceq 'entrada') { Show-Avance $App $datos } }
-    $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo
+    # Lo que se confirmó como irreversible; otro que quede sin vuelta mientras se leía la confirmación no se aplica (B-01 de T-018-parte-1)
+    $op = $App.Opciones.Clone(); $op.confirmados = @($graves | ForEach-Object { $_.id })
+    $r = Invoke-Aplicar $App.Sistema $App.Sesion $atomos $avanza $App.Pantalla.Cancelo $op
     if ($r.causa -ceq 'bloqueo') { [void](Show-Pagina $App 'ui.titulo.resultado' @(Get-LineaAviso $App $r.datos 'Red')); return }
     if ($r.causa) { $App.Avisos = @(@{ clave = 'ui.aviso.nada_cambiado'; datos = @{} }); return }
     if ($r.sin_confirmar -and -not $App.Sesion.Bloqueo) { $App.Sesion.Bloqueo = Get-BloqueoLectura $r.sin_confirmar }
@@ -300,7 +351,7 @@ function Show-Reversion($App, $Elegidos) {
             $e = $x.entrada; $p = $e.estado_previo; $id = "$($x.respaldo.Doc.id) $($e.secuencia)"; $porId[$id] = $x
             $f = @{ id = $id; titulo = (Format-Titulo $App $e.id_atomo); estado = ''; detalle = @(New-Linea $App 'ui.respaldo.del' @{ fecha = (Format-Fecha $x.respaldo.Doc.creado_utc) } 'DarkGray') }
             if (-not (Test-Soportado $e)) { $f.detalle += New-Linea $App 'error.no_soportado_en_motor' @{} 'Yellow'; $f; continue }
-            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto) } 'DarkGray'
+            $f.detalle += New-Linea $App 'ui.plan.objetivo' @{ objetivo = (Format-Objetivo $App $e.objetivo_resuelto $e.tipo) } 'DarkGray'
             $antes = Format-Previo $App $p; if ($null -ne $antes) { $f.detalle += New-Linea $App 'ui.revertir.vuelve' @{ valor = $antes } } else { $f.detalle += New-Linea $App 'ui.revertir.clave' }
             $f
         })
@@ -386,13 +437,8 @@ function Start-Consola($App) {
             'aplicar' { if ($App.Eleccion.Count) { Show-Plan $App } else { $App.Avisos = @(@{ clave = 'ui.aviso.nada_elegido'; datos = @{} }) } }
             'revertir' { Show-Respaldos $App }
             'ocultas' { Show-Ocultas $App }
-            'avanzadas' {
-                $App.Opciones.mostrar_irreversibles = -not $App.Opciones.mostrar_irreversibles; $habia = $App.Eleccion.Count; Update-Estado $App
-                $k = 'ui.aviso.avanzadas_no'; if ($App.Opciones.mostrar_irreversibles) { $k = 'ui.aviso.avanzadas_si' }; $App.Avisos = @(@{ clave = $k; datos = @{} })
-                if ($App.Eleccion.Count -lt $habia) { $App.Avisos += @{ clave = 'ui.aviso.avanzadas_desmarcadas'; datos = @{ n = $habia - $App.Eleccion.Count } } }
-            }
         }
-        # Aplicar desmarca lo aplicado, y ocultar los irreversibles, los que estaban marcados
+        # Aplicar desmarca lo aplicado
         $estado.Eleccion = @($App.Eleccion); $estado.Avisos = @($App.Avisos)
     }
 }

@@ -8,20 +8,38 @@ $noCorresponden = @{
 }
 
 Describe 'Vectores del contrato y de los átomos reales' {
+    # Los casos se cuentan leyendo los archivos: correr.ps1 puede repartir estas pruebas entre varios procesos, y cada
+    # una comprueba que su archivo corre entero
     $total = @{ corridos = 0; aparte = 0 }
+    # Los que tardan minutos por caso: un It por caso, así correr.ps1 los reparte
+    $porCaso = @('catalogo/sesion.json')
     foreach ($f in Get-ChildItem "$Repo\pruebas\vectores\*\*.json") {
+        $doc = Read-Json $f.FullName; $casos = @($doc.casos).Count
         if ($noCorresponden[$f.Name]) {
+            $total.aparte += $casos
             It "$($f.Directory.Name)/$($f.Name): no corresponde, $($noCorresponden[$f.Name]) casos" {
-                $doc = Read-Json $f.FullName; $total.aparte += $doc.casos.Count
+                $doc = Read-Json $f.FullName
                 $doc.casos.Count | Should Be $noCorresponden[$f.Name]
                 foreach ($a in $doc.atomos.Values) { $a.accion | Should BeExactly 'eliminar_clave' }
             }
             continue
         }
+        $total.corridos += $casos
+        if ($porCaso -ccontains "$($f.Directory.Name)/$($f.Name)") {
+            foreach ($c in $doc.casos) {
+                $caso = $c.caso
+                It "$($f.Directory.Name)/$($f.Name): $caso" {
+                    $r = Invoke-Vectores $f.FullName $caso
+                    $r.mal -join "`n" | Should BeExactly ''
+                    $r.total | Should Be 1
+                }
+            }
+            continue
+        }
         It "$($f.Directory.Name)/$($f.Name)" {
-            $r = Invoke-Vectores $f.FullName; $total.corridos += $r.total
+            $r = Invoke-Vectores $f.FullName
             $r.mal -join "`n" | Should BeExactly ''
-            $r.total | Should BeGreaterThan 0
+            $r.total | Should Be $casos
         }
     }
     It 'corren todos los del contrato y los del catálogo, menos 6 que no corresponden' {
@@ -141,7 +159,7 @@ Describe 'Igual en 5.1 y en 7 (H7)' {
     }
     It 'punto 3: el texto y el tamaño de un respaldo no dependen de la versión' {
         $doc = Read-Json "$Repo\pruebas\esquema\validos\respaldo\ejemplo.json"; $b = $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($doc))
-        "$($b.Length) $([OptimizerRebuild.Texto]::Sha256($b))" | Should BeExactly '5546 a24db61f685ab85a3efb807ab0cf0093c7c3f56789ee137e411beb3b5fb87d2c'
+        "$($b.Length) $([OptimizerRebuild.Texto]::Sha256($b))" | Should BeExactly '5868 f67ea9262f5b05ea89f4f3fbcbaa3c83b0c4d828b2467f68795ff1cb6da4fe9e'
         $b.Length | Should Be ([IO.File]::ReadAllBytes("$Repo\pruebas\esquema\validos\respaldo\ejemplo.json")).Length
     }
     It 'el motor no usa lo que cambia entre versiones' {

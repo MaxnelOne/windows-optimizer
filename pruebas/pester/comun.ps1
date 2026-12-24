@@ -24,7 +24,7 @@ function New-RegistroSimulado($Claves, $Fallas) {
     if ($Fallas) { foreach ($k in $Fallas.Keys) { $r.Fallar($k, $Fallas[$k]) } }
     $r
 }
-# equipo de los vectores: servicios y tareas (ADR 0019)
+# equipo de los vectores: servicios y tareas (ADR 0019); aplicaciones, características, capacidades y comandos (ADR 0021)
 function New-EquipoSimulado($De) {
     $e = New-Object OptimizerRebuild.EquipoSimulado; if ($De) { Set-Equipamiento $e $De }
     $e
@@ -40,6 +40,26 @@ function Set-Equipamiento($Equipo, $De) {
     foreach ($n in $De.tareas.Keys) {
         $x = $De.tareas[$n]; if ($null -eq $x) { $Equipo.Arrancar($n); continue }
         if ($x.ContainsKey('habilitada')) { $Equipo.SembrarTarea($n, $x.habilitada) }; if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+    }
+    foreach ($n in $De.apps.Keys) {
+        $x = $De.apps[$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
+        $a = $Equipo.App($n, $null); $i = $a.Instalado; $p = $a.Aprovisionado
+        if ($x.ContainsKey('instalado')) { $i = $x.instalado }; if ($x.ContainsKey('aprovisionado')) { $p = $x.aprovisionado }
+        $Equipo.SembrarApp($n, $i, $p); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+    }
+    foreach ($k in 'caracteristicas', 'capacidades') {
+        foreach ($n in $De[$k].Keys) {
+            $x = $De[$k][$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
+            if ($x.estado) { if ($k -ceq 'capacidades') { $Equipo.SembrarCapacidad($n, $x.estado) } else { $Equipo.SembrarCaracteristica($n, $x.estado) } }
+            if ($x.hijas) { $Equipo.SembrarHijas($n, [string[]]@($x.hijas)) }
+            if ($x.reinicio_para_encender -or $x.apagada_sin_reiniciar) { $Equipo.SembrarReinicio($n, [bool]$x.reinicio_para_encender, [bool]$x.apagada_sin_reiniciar) }
+            if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+        }
+    }
+    foreach ($n in $De.comandos.Keys) {
+        $x = $De.comandos[$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
+        $Equipo.SembrarComando($n, $(if ($x.ContainsKey('actual')) { [string]$x.actual } else { [NullString]::Value }), $(if ($x.ContainsKey('deja')) { [string]$x.deja } else { [NullString]::Value }))
+        if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
     }
 }
 $EquipoBase = { New-EquipoSimulado } # el que lleva un sistema de prueba si no se le da otro
@@ -97,7 +117,31 @@ function Get-MalEnRespaldo($Doc) {
         if ($Doc.estado -ceq 'en_curso' -and $e.reversiones) { 'en_curso con reversiones' }
     }
 }
-function Get-MalEnGuardados($Sistema) { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) } }
+# Cada versión guardada del respaldo se revisa entera: esquema, reglas del documento y reglas de cada entrada. Las de
+# cada entrada (Tipos.*.Errores) dependen solo de la entrada y del SID, y entre una versión y la siguiente casi todas las
+# entradas quedan iguales: se recuerdan por SID y entrada (JSON compacto) y solo se calculan las que cambiaron. Con
+# Completa, o con OPTIMIZER_REVISION_COMPLETA (correr.ps1 -RevisionCompleta, en la tanda final), se calculan todas
+$RevisionCompleta = [bool]$env:OPTIMIZER_REVISION_COMPLETA
+function Get-MalEnGuardados($Sistema, [bool]$Completa = $RevisionCompleta) {
+    if ($Completa) { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) }; return }
+    $m = Get-Module OptimizerRebuild
+    $originales = & $m {
+        param($memo)
+        $o = @{}
+        foreach ($t in @($script:Tipos.Keys)) {
+            $x = $script:Tipos[$t].Errores; $o[$t] = $x; if ($x -isnot [scriptblock]) { continue }
+            $script:Tipos[$t].Errores = {
+                param($Entrada, $Sid)
+                $k = "$Sid`n" + [OptimizerRebuild.Json]::Compacto($Entrada)
+                if (-not $memo.ContainsKey($k)) { $memo[$k] = @(& $x $Entrada $Sid) }
+                $memo[$k]
+            }.GetNewClosure()
+        }
+        $o
+    } (New-Object Collections.Hashtable ([StringComparer]::Ordinal))
+    try { foreach ($b in $Sistema.Disco.Guardados) { Get-MalEnRespaldo ([OptimizerRebuild.Json]::Leer($Estricto.GetString($b))) } }
+    finally { & $m { param($o) foreach ($t in $o.Keys) { $script:Tipos[$t].Errores = $o[$t] } } $originales }
+}
 
 # ---------- vectores ----------
 # Cada tema devuelve @(obtenido, esperado). Son las mismas comparaciones que hace vectores.py
@@ -185,11 +229,17 @@ function Test-VectorSesion($c, $at, $doc) {
     if ($c.falla_respaldo -is [string]) { $s.Disco.SinLugar = 1 }
     $marca = $script:Marca; $marca.en = 'preparar'
     $cancela = { $c.ContainsKey('cancela') -and $c.cancela -ceq $marca.en }.GetNewClosure()
-    [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }) (Get-AlAvanzar $s $c) $cancela)
+    $op = @{}; if ($c.opciones) { $op = $c.opciones }
+    [void](Invoke-Aplicar $s $sesion @($c.aplica | ForEach-Object { $at[$_] }) (Get-AlAvanzar $s $c) $cancela $op)
     $d = @(Get-RespaldoEnDisco $s); $estado = $null; $entradas = @()
     if ($d.Count) { $estado = $d[0].estado; $entradas = @($d[0].entradas) }
     $obtenido = @{ estado = $estado; entradas = @($entradas | ForEach-Object { Get-EntradaVector $_ }); registro_aplicado = $reg.Volcado(); equipo_aplicado = $eq.Volcado() }
     $esperado = @{}; foreach ($k in $c.espera.Keys) { $esperado[$k] = $c.espera[$k] }
+    # Los átomos que el respaldo guardó sin reversión, por su nombre en el vector y en orden (ADR 0022)
+    if ($c.espera.ContainsKey('irreversibles')) {
+        $nom = @{}; foreach ($n in $at.Keys) { $nom[$at[$n].id] = $n }
+        $obtenido.irreversibles = @([OptimizerRebuild.Texto]::Ordenar([string[]]@($entradas | Where-Object { $_.estrategia -ceq 'ninguna' } | ForEach-Object { $nom[$_.id_atomo] })))
+    }
     foreach ($k in 'registro_aplicado', 'registro_final') { $esperado[$k] = Get-Volcado $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.registro }) }
     foreach ($k in 'equipo_aplicado', 'equipo_final') { $esperado[$k] = Get-VolcadoEquipo $(if ($c.espera.ContainsKey($k)) { $c.espera[$k] } else { $c.equipo }) }
     # Se vuelve a abrir, haya habido corte o no
@@ -302,10 +352,12 @@ $script:Temas = @{ codificacion = 'Test-VectorCodificacion'; deteccion = 'Test-V
     vista = 'Test-VectorVista'; arbol = 'Test-VectorArbol'; requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
 
 # Corre un archivo entero: @{ total; mal = textos }
-function Invoke-Vectores([string]$Ruta) {
+# Con Caso, solo ese caso del archivo
+function Invoke-Vectores([string]$Ruta, [string]$Caso) {
     $doc = Read-Json $Ruta; $at = @{}; if ($doc.atomos) { $at = $doc.atomos }
     $r = @{ total = 0; mal = @() }
     foreach ($c in $doc.casos) {
+        if ($Caso -and $c.caso -cne $Caso) { continue }
         $r.total++
         try { $par = & $Temas[$doc.tema] $c $at $doc; $o = [OptimizerRebuild.Json]::Compacto($par[0]); $e = [OptimizerRebuild.Json]::Compacto($par[1]) }
         catch { $o = "error: $_ $($_.ScriptStackTrace)"; $e = '' }

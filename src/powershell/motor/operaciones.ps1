@@ -14,8 +14,17 @@ function Test-DependenciaCortada($Atomo, $Hechas) {
     $false
 }
 # Fase 1: las entradas de todo el plan con su estado previo. No cambia nada
-function New-Entradas($Sistema, $Atomos) {
+# Opciones: las de la persona; mostrar_irreversibles deja quitar sin reversión una aplicación sin copia local (ADR 0021)
+function New-Entradas($Sistema, $Atomos, $Opciones = @{}) {
+    # Quitar una aplicación de la cuenta queda sin vuelta solo si en el mismo plan sacarla de la imagen quedó pendiente:
+    # una primera preparación lo dice (ADR 0022, B-01 de T-018-parte-3)
+    $sinImagen = @{}
+    if (-not $Opciones.primera -and @($Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desaprovisionar' }).Count -and @($Atomos | Where-Object { $_.tipo -ceq 'appx' -and $_.accion -ceq 'desinstalar' }).Count) {
+        $op = @{ primera = $true }; foreach ($k in @($Opciones.Keys)) { if ($k -cne 'primera') { $op[$k] = $Opciones[$k] } }
+        foreach ($x in @(New-Entradas $Sistema $Atomos $op)) { if ($x.tipo -ceq 'appx' -and $x.accion -ceq 'desaprovisionar' -and $x.resultado -ceq 'pendiente') { $sinImagen[$x.objetivo_resuelto.nombre] = 1 } }
+    }
     $hechas = @{}; $n = 0; $sid = ''; if ($Sistema.UsuarioDestino) { $sid = $Sistema.UsuarioDestino.sid }
+    Clear-LecturasPaquetes $Sistema.Equipo
     foreach ($a in $Atomos) {
         $n++
         $requiere = $a.efectos.requiere
@@ -23,6 +32,12 @@ function New-Entradas($Sistema, $Atomos) {
         $e = @{ secuencia = $n; id_atomo = $a.id; tipo = $a.tipo; accion = $a.accion; requiere = $requiere
             estrategia = $a.reversion.estrategia; momento_utc = (Get-Momento $Sistema); resultado = 'pendiente' }
         foreach ($k in 'valor', 'tipo_dato') { if ($a.ContainsKey($k)) { $e[$k] = $a[$k] } }
+        # Con código, la entrada lleva lo que hace falta para revertir sin el catálogo: el código y la detección (ADR 0021)
+        if ($a.reversion.estrategia -ceq 'codigo') {
+            $e.codigo_reversion = [OptimizerRebuild.Json]::Copiar($a.reversion.codigo); $e.deteccion = @{}
+            foreach ($k in 'consulta', 'captura') { if ($a.deteccion.$k) { $e.deteccion[$k] = [OptimizerRebuild.Json]::Copiar($a.deteccion.$k) } }
+        }
+        if (-not $Sistema.Atomos) { $Sistema.Atomos = @{} }; $Sistema.Atomos[$a.id] = $a
         $hechas[$a.id] = $e
         if (-not (Test-Soportado $a)) { Set-Omitida $e 'NO_SOPORTADO_EN_MOTOR'; $e; continue }
         if (Test-SinUsuario $a $sid) { Set-Omitida $e 'USUARIO_DESTINO_DESCONOCIDO'; $e; continue }
@@ -30,8 +45,19 @@ function New-Entradas($Sistema, $Atomos) {
         # La dependencia gana a cualquier otro motivo
         if (Test-DependenciaCortada $a $hechas) { Set-Omitida $e 'DEPENDENCIA_FALLIDA'; $e; continue }
         $p = Get-Lectura $Sistema $a $e.objetivo_resuelto
-        if ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
-        $e.estado_previo = $p.captura
+        if ($p.deteccion -ceq 'sin_copia_local' -and $Opciones.mostrar_irreversibles) {
+            # Opciones.confirmados: lo que la persona confirmó sabiendo que no vuelve. Si la copia se fue después, no se aplica
+            if ($Opciones.ContainsKey('confirmados') -and @($Opciones.confirmados) -cnotcontains $a.id) { Set-Omitida $e 'MODIFICADO_ANTES'; $e; continue }
+            $e.estrategia = 'ninguna'
+        }
+        elseif ($p.codigo) { Set-Omitida $e $p.codigo; $e; continue }
+        # Quitarla de la cuenta y de la imagen en el mismo plan: la de la cuenta se queda sin la copia de la que vuelve (ADR 0022)
+        if ($a.tipo -ceq 'appx' -and $a.accion -ceq 'desinstalar' -and $e.estrategia -cne 'ninguna' -and $p.captura.instalado -and $sinImagen[$a.objetivo.nombre]) {
+            if (-not $Opciones.mostrar_irreversibles) { Set-Omitida $e 'FUENTE_NO_DISPONIBLE'; $e; continue }
+            if ($Opciones.ContainsKey('confirmados') -and @($Opciones.confirmados) -cnotcontains $a.id) { Set-Omitida $e 'MODIFICADO_ANTES'; $e; continue }
+            $e.estrategia = 'ninguna'
+        }
+        $e.estado_previo = $p.captura; $t = $script:Tipos[$a.tipo]; if ($t.Previo) { $e.estado_previo = & $t.Previo $p.captura }
         if ($p.deteccion -ceq 'aplicado') { $e.resultado = 'ya_estaba_aplicado' }
         $e
     }
@@ -40,6 +66,9 @@ function New-Respaldo($Sistema, $Entradas) {
     $id = [string](& $Sistema.NuevoId); $en = $Sistema.Entorno
     # Servicios y tareas son del contrato 1.2.0; uno que solo tiene registro lo sigue leyendo un motor 1.0.0
     $version = '1.0.0'; if (@($Entradas | Where-Object { $_.tipo -cne 'registro' }).Count) { $version = '1.2.0' }
+    # Aplicaciones, características, capacidades y comandos: con el contrato que las escribe, 1.4.0 (ADR 0022). Un motor 1.3
+    # lo lee igual: solo rechaza otra MAYOR
+    if (@($Entradas | Where-Object { 'appx', 'caracteristica_opcional', 'capacidad', 'comando' -ccontains $_.tipo }).Count) { $version = '1.4.0' }
     $d = @{ formato = 'respaldo'; version_esquema = $version; id = $id; creado_utc = (Get-Momento $Sistema); estado = 'en_curso'
         motor = $Sistema.Motor; proceso = @{ sid = $Sistema.ProcesoSid }; catalogo = $Sistema.Catalogo; entradas = @($Entradas)
         entorno = @{ edition_id = $en.edition_id; build = $en.build; ubr = $en.ubr; arquitectura = $en.arquitectura; instalacion = $en.instalacion; administracion = $en.administracion } }
@@ -52,11 +81,11 @@ function New-Respaldo($Sistema, $Entradas) {
 # Devuelve @{ causa; datos; respaldo; frenado; sin_confirmar }. frenado: no se pudo guardar; sin_confirmar: un
 # cambio no llegó a Windows o no se pudo comprobar (ADR 0016). causa: $null si se aplicó; si no, por qué no se tocó nada:
 #   vacio, bloqueo (datos: @{ clave; datos }), o cancelado
-function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }) {
+function Invoke-Aplicar($Sistema, $Sesion, $Atomos, [scriptblock]$AlAvanzar = {}, [scriptblock]$Cancelar = { $false }, $Opciones = @{}) {
     $atomos = @($Atomos)
     if (-not $atomos.Count) { return @{ causa = 'vacio' } }
     if ($Sesion.Bloqueo) { return @{ causa = 'bloqueo'; datos = $Sesion.Bloqueo } }
-    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos)
+    $r = New-Respaldo $Sistema (New-Entradas $Sistema $atomos $Opciones)
     $entradas = $r.Doc.entradas
     $noDisponible = { param($detalle) @{ causa = 'bloqueo'; datos = @{ clave = 'error.respaldo_no_disponible'; datos = @{ detalle = $detalle } } } }
     if ($Sistema.Esquemas.Validar('respaldo.schema.json', $r.Doc).Length) { return & $noDisponible 'R-RSP-ESTRUCTURA' }
@@ -136,11 +165,13 @@ function Invoke-ReversionEntrada($Sistema, $Acciones, $Entrada, [bool]$Confirma)
     & $script:Tipos[$Entrada.tipo].Reponer $Sistema $Entrada $Confirma
 }
 # Solo registro: es el único tipo que deja claves_restantes. Vuelve a intentar las claves que quedaron de reversiones anteriores. Devuelve los respaldos que cambiaron. Si un
-# borrado no llegó a Windows la lista queda como estaba, y se anota en Salida.sin_confirmar
+# borrado no llegó a Windows la lista queda como estaba, y se anota en Salida.sin_confirmar. Con Restantes (posiciones de
+# las entradas que pueden tener claves, de Invoke-Revertir) recorre solo esas, en el mismo orden; sin él, todas
 function Update-Restantes($Sistema, $Respaldos, $Menos, $Salida) {
     foreach ($r in $Respaldos) {
         $cambio = $false
-        foreach ($e in $r.Doc.entradas) {
+        $lista = $r.Doc.entradas; if ($null -ne $r.Restantes) { $lista = @(foreach ($j in $r.Restantes) { $r.Doc.entradas[$j] }) }
+        foreach ($e in $lista) {
             $i = Get-UltimoIntento $e
             if (-not $i -or -not $i.claves_restantes -or [object]::ReferenceEquals($e, $Menos)) { continue }
             # Sin la colmena cargada no se sabe si siguen estando: la lista no se toca
@@ -185,6 +216,12 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
         else { $avisos += @{ clave = 'ui.respaldo.ilegible'; datos = @{ ruta = $r.Carpeta } } }
     }
     $orden = @(Get-OrdenReversion $leidos $Seleccion)
+    # Las entradas que todavía tienen claves por borrar: con 333 entradas, recorrerlas todas en cada paso era lo que más
+    # tardaba al revertir
+    foreach ($r in $leidos) {
+        $r.Restantes = New-Object 'Collections.Generic.SortedSet[int]'
+        for ($j = 0; $j -lt $r.Doc.entradas.Count; $j++) { $u = Get-UltimoIntento $r.Doc.entradas[$j]; if ($u -and $u.claves_restantes) { [void]$r.Restantes.Add($j) } }
+    }
     if (-not $orden.Count) { return @{ causa = 'vacio' } }
 
     # Espacio de todos los que se van a actualizar, y una sola reserva en la carpeta del primero
@@ -214,6 +251,7 @@ function Invoke-Revertir($Sistema, $Sesion, $Seleccion, [bool]$Confirma = $false
         if ($i.sin_confirmar) { $salida.sin_confirmar = $i.sin_confirmar; $i.Remove('sin_confirmar') }
         $i.momento_utc = Get-Momento $Sistema; $i.motor = $Sistema.Motor; $i.proceso = @{ sid = $Sistema.ProcesoSid }
         $e['reversiones'] = [object[]](@($e.reversiones | Where-Object { $_ }) + @([OptimizerRebuild.Json]::Copiar($i)))
+        if ($i.claves_restantes) { [void]$r.Restantes.Add([int]$e.secuencia - 1) }
         $cambiados = @($r)
         if (-not $salida.sin_confirmar) { $cambiados += @(Update-Restantes $Sistema $leidos $e $salida | Where-Object { -not [object]::ReferenceEquals($_, $r) }) }
         $falto = $null

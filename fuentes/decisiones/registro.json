@@ -76,11 +76,6 @@
       "valores": [
         {
           "colmena": "HKLM",
-          "nombre": "RemoveMicrosoftCopilotApp",
-          "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
-        },
-        {
-          "colmena": "HKLM",
           "nombre": "DisableSettingsAgent",
           "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI"
         },
@@ -3135,7 +3130,7 @@
       "ruta": "Software\\Policies\\Microsoft\\Windows\\Explorer",
       "textos": {
         "descripcion": "El Explorador de archivos no guarda tus búsquedas ni las propone mientras escribís.",
-        "riesgo": "Perdés la lista de búsquedas recientes del Explorador.",
+        "riesgo": "Deja de aparecer la lista de búsquedas recientes del Explorador.",
         "titulo": "Quitar las sugerencias al buscar en el Explorador"
       },
       "tipo_dato": "REG_DWORD",
@@ -8422,6 +8417,65 @@
       },
       "tipo_dato": "REG_SZ",
       "valor": "MMPC"
+    },
+    {
+      "accion": "establecer_valor",
+      "build": {
+        "evidencia": {
+          "fuente": "policy_csp",
+          "nivel": "verificado",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+        },
+        "rangos": [
+          {
+            "minimo": 26100
+          }
+        ]
+      },
+      "colmena": "HKLM",
+      "depende_de": [
+        "apx-4f883a80f4103481"
+      ],
+      "ediciones": {
+        "evidencia": {
+          "fuente": "admx_supportedOn",
+          "nivel": "verificado",
+          "referencia": "WindowsCopilot.admx"
+        },
+        "incluye": [
+          "Education",
+          "Enterprise",
+          "Pro"
+        ]
+      },
+      "microsoft": [
+        {
+          "documento": "admx",
+          "identificador": "RemoveMicrosoftCopilotApp",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/RemoveMicrosoftCopilotApp",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        }
+      ],
+      "no_vuelve": "efecto",
+      "nombre": "RemoveMicrosoftCopilotApp",
+      "requiere": "reiniciar",
+      "riesgo": "medio",
+      "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "textos": {
+        "descripcion": "Windows quita la aplicación Copilot, no Microsoft 365 Copilot, en cada cuenta donde están instaladas las dos, Copilot no la instaló la persona y no se abrió en 28 días. En una prueba en Pro la quitó en menos de 2 minutos, recién bajada de la Tienda: puede no esperar esas condiciones. Lo que quita no vuelve al revertir: hay que bajarlo de la Tienda, con internet. Se aplica solo junto con «Quitar Copilot» de tu cuenta. Vale para todas las cuentas del equipo.",
+        "riesgo": "Al revertir, Windows deja de quitarla, pero en las otras cuentas donde ya la quitó no vuelve sola: hay que bajarla de la Tienda.",
+        "titulo": "Quitar Copilot con la directiva de Microsoft"
+      },
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
     }
   ],
   "regla_seguridad": [

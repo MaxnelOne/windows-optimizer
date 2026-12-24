@@ -12,14 +12,16 @@ obligaría a subir la versión MAYOR en cada rebanada.
 esquemas suben juntos.
 - **MAYOR**: un documento válido antes puede dejar de serlo, o cambia el significado de algo (id,
   semántica de un tipo, codificación, orden de los motivos del filtro).
-- **MENOR**: solo agrega (campo opcional, tipo, acción, valor de enum, familia).
+- **MENOR**: solo agrega (campo opcional, tipo, acción, valor de enum, familia). También un cambio de comportamiento que cumple las tres
+  condiciones del ADR 0022 (contrato 1.4.0).
 - **PARCHE**: descripciones, comentarios y ejemplos.
 
 **Estado** (`x-estado`). En la raíz de cada esquema: `candidato` o `congelado`. Dentro, solo
 `provisional`, que se hereda hacia abajo.
 - Se congela el **núcleo** y el tipo **`registro`** con `establecer_valor`, `eliminar_valor` y
   `crear_clave`. Los otros 13 tipos (D-05) y la acción `eliminar_clave` (D-09) son provisionales. En 1.2.0 se
-  cerraron `servicio` y `tarea_programada`, sin `detener`, `iniciar` ni `eliminar` (ADR 0019).
+  cerraron `servicio` y `tarea_programada`, sin `detener`, `iniciar` ni `eliminar` (ADR 0019). En 1.3.0, `appx`,
+  `caracteristica_opcional`, `capacidad` y `comando`, sin `todos_usuarios`, `deshabilitar_quitando_carga`, `agregar` ni `cmd` (ADR 0021).
 - Una acción provisional se marca en su valor del enum, en lo que solo ella usa y en los archivos de
   ejemplos y vectores, que empiezan con `provisional-`.
 - Una parte provisional puede cambiar **sin** subir MAYOR, hasta que se cierra su rebanada. Cerrarla es

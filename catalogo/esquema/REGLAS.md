@@ -17,32 +17,36 @@ puede cambiar sin subir la versión MAYOR.
 | R-AGR-REF-ATOMO | semántica | congelado | Los átomos de una característica existen en el catálogo. |
 | R-AGR-REF-TEMA | semántica | congelado | El tema de una característica y el padre de un tema existen. |
 | R-AGR-TEMA | esquema `agrupacion` | congelado | Un tema es una sección de la interfaz. |
-| R-ALC-APPX | esquema `atomo` | provisional | Desinstalar para el usuario destino es alcance usuario; todo lo demás es sistema. |
+| R-ALC-APPX | esquema `atomo` | congelado | Desinstalar para el usuario destino es alcance usuario; todo lo demás es sistema. |
 | R-ALC-ARCHIVO | esquema `atomo` | provisional | Rutas bajo el perfil del usuario (USERPROFILE, LOCALAPPDATA, APPDATA, TEMP): alcance usuario; cualquier otra: sistema. |
 | R-ALC-REG-HKCU | esquema `atomo` | congelado | Registro en HKCU: afecta al usuario destino, también bajo las ramas de directivas (H-02). |
 | R-ALC-REG-MAQUINA | esquema `atomo` | congelado | Registro en HKLM o en una ruta explícita de HKU: afecta al sistema. |
 | R-ALC-TIPO-SISTEMA | esquema `atomo` | congelado | Tipos que siempre tocan configuración de máquina. |
 | R-ALC-VALOR | esquema `atomo` | congelado | Solo dos alcances. |
-| R-APX-ACCION | esquema `atomo` | provisional | Acciones de appx. |
-| R-APX-AMBITO | esquema `atomo` | provisional | desaprovisionar actúa sobre la imagen; desinstalar sobre usuario o todos_usuarios. |
-| R-APX-OBJETIVO | esquema `atomo` | provisional | Objetivo de un átomo appx. |
+| R-APX-ACCION | esquema `atomo` | congelado | Acciones de appx. |
+| R-APX-AMBITO | esquema `atomo` | congelado | desaprovisionar actúa sobre la imagen; desinstalar sobre usuario o todos_usuarios. |
+| R-APX-OBJETIVO | esquema `atomo` | congelado | Objetivo de un átomo appx. |
+| R-APX-REVERSION | esquema `atomo` | congelado | desaprovisionar no se revierte. desinstalar se revierte solo si el paquete viene en la imagen y sigue aprovisionado; si no, es irreversible (ADR 0021, P-18). |
 | R-ATO-ESTRUCTURA | esquema `atomo` | congelado | Campos obligatorios del átomo y prohibición de campos desconocidos. |
 | R-ATO-TIPO | esquema `comun` | congelado | Lista cerrada de tipos de átomo; agregar uno es un cambio MENOR del esquema (ADR 0004). |
 | R-BCD-ACCION | esquema `atomo` | provisional | Acciones de BCD. |
 | R-BCD-OBJETIVO | esquema `atomo` | provisional | Objetivo de BCD: entrada conocida y nombre de elemento de bcdedit en minúscula. |
 | R-BCD-VALOR | esquema `atomo` | provisional | establecer lleva el valor textual; eliminar_valor no. |
-| R-CAP-ACCION | esquema `atomo` | provisional | Acciones de capacidad. |
-| R-CAP-NOMBRE | esquema `atomo` | provisional | Nombre completo de capacidad: cinco partes separadas por ~ con versión al final. |
-| R-CMD-ACCION | esquema `atomo` | provisional | comando solo admite ejecutar. |
-| R-CMD-OBJETIVO | esquema `atomo` | provisional | Objetivo de comando: solo el intérprete. |
-| R-CMD-VALOR | esquema `atomo` | provisional | El código a ejecutar va en valor como cadena no vacía. |
+| R-CAP-ACCION | esquema `atomo` | congelado | Acciones de capacidad. agregar no se ofrece (ADR 0021) y sigue provisional. |
+| R-CAP-NOMBRE | esquema `atomo` | congelado | Nombre completo de capacidad: cinco partes separadas por ~ con versión al final. |
+| R-CAP-REQUIERE | esquema `atomo` | congelado | Windows termina de quitar una capacidad al reiniciar (ADR 0021). |
+| R-CAP-REVERSION | esquema `atomo` | congelado | Quitar una capacidad borra sus archivos: volver a agregarla pide Windows Update o un medio de instalación. Es irreversible (ADR 0021, P-18). |
+| R-CMD-ACCION | esquema `atomo` | congelado | comando solo admite ejecutar. |
+| R-CMD-CAPTURA | esquema `atomo` | congelado | Un comando que se revierte con código guarda antes el valor inicial: lleva consulta y captura (ADR 0021, P-18). |
+| R-CMD-OBJETIVO | esquema `atomo` | congelado | Objetivo de comando: solo el intérprete. |
+| R-CMD-VALOR | esquema `atomo` | congelado | El código a ejecutar va en valor como cadena no vacía. |
 | R-COM-ARBOL-NIVELES | semántica | provisional | Un árbol de registro tiene como máximo 25 niveles de subclaves; más profundo no se captura y el átomo no se aplica (H-25). |
 | R-COM-ARBOL-REGISTRO | esquema `comun` | provisional | Copia de un subárbol de registro, recursiva, con valores codificados igual que en los átomos y como máximo 25 niveles de subclaves (R-COM-ARBOL-NIVELES). Una clave que es un enlace lleva solo enlace. |
-| R-COM-CODIGO | esquema `comun` | provisional | Bloque de código opaco: intérprete más texto no vacío. |
+| R-COM-CODIGO | esquema `comun` | congelado | Bloque de código opaco: intérprete más texto no vacío. |
 | R-COM-COMMIT | esquema `comun` | congelado | Commit de git completo: 40 dígitos hex en minúscula. |
 | R-COM-GUID | esquema `comun` | provisional | GUID normalizado: minúsculas, sin llaves. |
 | R-COM-ID-SIMBOLICO | esquema `comun` | congelado | Ids de temas, características y proyectos: minúsculas, dígitos, guiones y puntos. |
-| R-COM-INTERPRETE | esquema `comun` | provisional | Intérpretes admitidos para código opaco. Los dos motores lo ejecutan en un proceso hijo (P-09). |
+| R-COM-INTERPRETE | esquema `comun` | congelado | Intérpretes admitidos para código opaco. Los dos motores lo ejecutan en un proceso hijo (P-09). |
 | R-COM-IP | esquema `atomo` | provisional | Dirección IPv4 en decimal con puntos o IPv6 en hex minúscula. |
 | R-COM-MOMENTO | esquema `comun` | congelado | Fecha y hora ISO 8601 en UTC con sufijo Z, sin fracción o con milisegundos. |
 | R-COM-SEMVER | esquema `comun` | congelado | Una versión de esquema es MAYOR.MENOR.PARCHE sin prefijos ni sufijos. |
@@ -50,8 +54,8 @@ puede cambiar sin subir la versión MAYOR.
 | R-COM-SID | esquema `comun` | congelado | SID de Windows en forma textual S-1-... |
 | R-DEF-ACCION | esquema `atomo` | provisional | Acciones de defender. |
 | R-DEF-OBJETIVO | esquema `atomo` | provisional | establecer_preferencia apunta a una preferencia de Set-MpPreference y lleva valor; las exclusiones apuntan a clase+elemento y no llevan valor. |
-| R-DET-COMANDO | esquema `atomo` | provisional | deteccion está si y solo si tipo es comando; los demás tipos se detectan según la tabla del ADR 0004. |
-| R-DET-ESTRUCTURA | esquema `atomo` | provisional | consulta lleva código; no_detectable no. |
+| R-DET-COMANDO | esquema `atomo` | congelado | deteccion está si y solo si tipo es comando; los demás tipos se detectan según la tabla del ADR 0004. |
+| R-DET-ESTRUCTURA | esquema `atomo` | congelado | consulta lleva código; no_detectable no. captura solo con consulta. |
 | R-DNS-ACCION | esquema `atomo` | provisional | Acciones de dns. |
 | R-DNS-OBJETIVO | esquema `atomo` | provisional | Objetivo de dns: qué adaptadores y qué familia IP. |
 | R-DNS-VALOR | esquema `atomo` | provisional | establecer_servidores lleva una lista no vacía de IPs; restablecer_automatico no lleva valor. |
@@ -96,11 +100,13 @@ puede cambiar sin subir la versión MAYOR.
 | R-MAN-ARCHIVO | esquema `manifiesto` | congelado | Ruta relativa a catalogo/, con barras normales y sin segmentos que empiecen con punto. |
 | R-MAN-ESTRUCTURA | esquema `manifiesto` | congelado | Índice del catálogo publicado. |
 | R-MAN-PROVISIONAL | semántica | congelado | El manifiesto no publica lotes de un tipo provisional ni lotes con un átomo de una acción provisional (D-05, D-09). |
-| R-NOMBRE-OBJETIVO | esquema `atomo` | provisional | Objetivo identificado solo por nombre. |
-| R-OPT-ACCION | esquema `atomo` | provisional | Acciones de característica opcional. |
+| R-NOMBRE-OBJETIVO | esquema `atomo` | congelado | Objetivo identificado solo por nombre. |
+| R-OPT-ACCION | esquema `atomo` | congelado | Acciones de característica opcional. deshabilitar_quitando_carga no se ofrece (ADR 0021) y sigue provisional. |
+| R-OPT-REQUIERE | esquema `atomo` | congelado | Windows termina de habilitar o deshabilitar una característica al reiniciar (ADR 0021). |
+| R-OPT-REVERSION | esquema `atomo` | congelado | Habilitar o deshabilitar deja los archivos en el equipo: se revierte sin internet, con el estado previo (ADR 0021). |
 | R-ORDEN | semántica | congelado | Los arreglos que son conjuntos están ordenados (relaciones, incluye, rangos y sus familias, pisable_por, procedencia, filas de tablas, átomos de un lote, características). |
 | R-PROC-CLASE | esquema `atomo` | congelado | codigo_propio solo puede venir de este repo: de un proyecto o de Microsoft se toman únicamente hechos. |
-| R-PROC-CODIGO-PROPIO | esquema `atomo` | provisional | Todo comando declara al menos una fuente codigo_propio: el código lo redactó el proyecto (RF-13). |
+| R-PROC-CODIGO-PROPIO | esquema `atomo` | congelado | Todo comando declara al menos una fuente codigo_propio: el código lo redactó el proyecto (RF-13). |
 | R-PROC-FUENTE | esquema `atomo` | congelado | Cada clase de fuente lleva sus campos y ninguno de las otras; nada copiado. |
 | R-PROC-LINEAS | semántica | congelado | En procedencia.linea, desde <= hasta. |
 | R-PROC-LISTA | esquema `atomo` | congelado | Al menos una fuente. |
@@ -132,10 +138,12 @@ puede cambiar sin subir la versión MAYOR.
 | R-REQ-BUILD-RANGO | semántica | congelado | En cada rango de requisitos.build, minimo <= maximo cuando hay maximo. |
 | R-REQ-EDICIONES | esquema `atomo` | congelado | Lista de familias, o ['*'] para todas; '*' no se mezcla con familias. |
 | R-REQ-ESTRUCTURA | esquema `atomo` | congelado | Ediciones, build y arquitecturas, cada uno con evidencia. |
-| R-REV-COMANDO | esquema `atomo` | provisional | Un comando se revierte con código o no se revierte. Se revisa en la rebanada de comandos: si sabe consultar y reponer el valor inicial es una opción reversible común (P-18). |
+| R-REV-COMANDO | esquema `atomo` | congelado | Un comando se revierte con código o no se revierte. Con código, guarda antes el valor inicial (R-CMD-CAPTURA, ADR 0021). |
 | R-REV-ESTRATEGIA | esquema `atomo` | congelado | El motivo coincide con la estrategia, y codigo está si y solo si la estrategia es codigo. |
 | R-REV-ESTRUCTURA | esquema `atomo` | congelado | Estructura de la reversión. |
 | R-REV-MOTIVO | esquema `atomo` | congelado | Cada reversibilidad tiene su conjunto de motivos y de estrategias. |
+| R-REV-NO-VUELVE | esquema `atomo` | congelado | no_vuelve solo tiene sentido si el cambio se revierte. |
+| R-REV-NO-VUELVE-RIESGO | semántica | congelado | Un átomo con reversion.no_vuelve tiene riesgo medio o alto, así lleva el texto atomo.<id>.riesgo que dice qué se pierde (ADR 0022). |
 | R-REV-TIPO | esquema `atomo` | congelado | Los tipos que no son comando no llevan código de reversión. |
 | R-RSP-ANCESTRO | semántica | congelado | ancestro_existente es una parte inicial de objetivo_resuelto.ruta, por segmentos enteros, más corta que ella. Cada una de claves_restantes es la ruta o una parte inicial suya, más larga que ancestro_existente; si la clave existía, no hay claves_restantes. |
 | R-RSP-CAPTURA | esquema `respaldo` | congelado | Si no se pudo capturar, no se aplica: omitido nunca lleva estado_previo; todo otro resultado lo lleva, junto con objetivo_resuelto. |
@@ -143,25 +151,25 @@ puede cambiar sin subir la versión MAYOR.
 | R-RSP-CRUDO | semántica | congelado | En estado_previo, tipo_dato y valor son la forma legible exacta de crudo: están si y solo si codificarlos (ADR 0004) da los mismos tipo y bytes. |
 | R-RSP-ENTRADA | esquema `respaldo` | congelado | Una entrada del respaldo. |
 | R-RSP-ERROR | esquema `respaldo` | congelado | error si y solo si resultado es fallido u omitido. |
-| R-RSP-ESTRATEGIA | esquema `respaldo` | provisional | codigo_reversion si y solo si la estrategia es codigo. |
+| R-RSP-ESTRATEGIA | esquema `respaldo` | congelado | codigo_reversion y deteccion si y solo si la estrategia es codigo. |
 | R-RSP-ESTRUCTURA | esquema `respaldo` | congelado | Documento respaldo.json de una sesión de aplicación. |
 | R-RSP-HKU-SID | semántica | congelado | Un objetivo_resuelto de registro con destino usuario lleva el sid de usuario_destino; sin usuario_destino no hay entradas con ese destino. |
 | R-RSP-ID | esquema `respaldo` | congelado | UUID en minúscula. |
 | R-RSP-OBJ-ARCHIVO | esquema `respaldo` | provisional | Archivo resuelto: ruta absoluta sin variables ni segmentos '..'. |
 | R-RSP-OBJ-DESTINO | esquema `respaldo` | congelado | maquina: colmena y sin sid; usuario: HKU y sid; perfil_default: ni colmena ni sid. |
 | R-RSP-OBJ-REGISTRO | esquema `respaldo` | congelado | Registro resuelto: HKCU nunca aparece. |
-| R-RSP-PREVIO-APPX | esquema `respaldo` | provisional | Instalación y aprovisionamiento previos. |
+| R-RSP-PREVIO-APPX | esquema `respaldo` | congelado | Instalación y aprovisionamiento previos. |
 | R-RSP-PREVIO-ARCHIVO | esquema `respaldo` | provisional | Existencia y copia opcional, siempre dentro de archivos/ (sin segmentos '.' ni '..'). |
 | R-RSP-PREVIO-BCD | esquema `respaldo` | provisional | Valor previo del elemento BCD. |
-| R-RSP-PREVIO-CAP | esquema `respaldo` | provisional | Estado previo de la capacidad. |
-| R-RSP-PREVIO-COMANDO | esquema `respaldo` | provisional | Un comando opaco no captura estado. |
+| R-RSP-PREVIO-CAP | esquema `respaldo` | congelado | Estado previo de la capacidad. |
+| R-RSP-PREVIO-COMANDO | esquema `respaldo` | congelado | Lo que escribió la captura antes de cambiar; sin captura, vacío. |
 | R-RSP-PREVIO-DEFENDER | esquema `respaldo` | provisional | Valor previo de la preferencia o existencia de la exclusión. |
 | R-RSP-PREVIO-DNS | esquema `respaldo` | provisional | Servidores previos por adaptador. |
 | R-RSP-PREVIO-ENERGIA | esquema `respaldo` | provisional | Índice previo o esquema activo previo. |
 | R-RSP-PREVIO-EXISTIA | esquema `respaldo` | congelado | ancestro_existente si y solo si la clave no existía; crudo si y solo si el valor existía; tipo_dato y valor, juntos y solo con crudo; un valor no existe sin su clave. |
 | R-RSP-PREVIO-FIREWALL | esquema `respaldo` | provisional | Existencia, habilitación y definición previa. |
 | R-RSP-PREVIO-HOSTS | esquema `respaldo` | provisional | Líneas previas del dominio. |
-| R-RSP-PREVIO-OPT | esquema `respaldo` | provisional | Estado DISM previo. |
+| R-RSP-PREVIO-OPT | esquema `respaldo` | congelado | Estado DISM previo. |
 | R-RSP-PREVIO-REGISTRO | esquema `respaldo` | congelado | Estado previo de un valor o una clave de registro. |
 | R-RSP-PREVIO-SERVICIO | esquema `respaldo` | congelado | Inicio y ejecución previos. establecer_inicio lleva existia (siempre true), inicio y en_ejecucion; retrasado, solo si queda una marca de inicio diferido sin efecto. |
 | R-RSP-PREVIO-TAREA | esquema `respaldo` | congelado | deshabilitar y habilitar llevan existia (siempre true) y habilitada. |

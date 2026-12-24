@@ -141,6 +141,26 @@ Describe 'Revisión T-004' {
         }
         foreach ($k in $casos.Keys) { $d = [OptimizerRebuild.Json]::Copiar($doc); & $casos[$k] $d; @(Get-MalEnRespaldo $d) -ccontains $k | Should Be $true }
     }
+    It 'la revisión de lo guardado recordando entradas detecta lo mismo que la entera' {
+        $x = New-Escenario; [void](Invoke-Aplicar $x.s (Open-Sesion $x.s) $plan)
+        $buenos = @($x.s.Disco.Guardados); $otro = 'S-1-5-21-9-9-9-1001'
+        function Get-Version([int]$I) { [OptimizerRebuild.Json]::Leer($Estricto.GetString($buenos[$I])) }
+        # Cada uno va después de las versiones buenas, que ya dejaron recordadas sus entradas
+        $malos = [ordered]@{
+            'una entrada que cambia' = { $d = Get-Version ($buenos.Count - 1); $d.entradas[$d.entradas.Count - 1].objetivo_resuelto.sid = $otro; $d }
+            'una entrada que no debía cambiar' = { $d = Get-Version ($buenos.Count - 1); $d.entradas[0].estado_previo.ancestro_existente = 'Software\Otra'; $d }
+            'el estado' = { $d = Get-Version 0; $d.estado = 'completo'; $d }
+            'el SID, con las entradas iguales' = { $d = Get-Version ($buenos.Count - 1); $d.usuario_destino.sid = $otro; $d }
+        }
+        $sin = @{ Disco = @{ Guardados = $buenos } }
+        "$(@(Get-MalEnGuardados $sin $false).Count) $(@(Get-MalEnGuardados $sin $true).Count)" | Should BeExactly '0 0'
+        $vio = foreach ($k in $malos.Keys) {
+            $con = @{ Disco = @{ Guardados = @($buenos) + @(, $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo((& $malos[$k])))) } }
+            $recordando = @(Get-MalEnGuardados $con $false) -join ', '; $entera = @(Get-MalEnGuardados $con $true) -join ', '
+            "$($k): $(if ($recordando -and $recordando -ceq $entera) { 'igual' } else { "recordando [$recordando], entera [$entera]" })"
+        }
+        $vio -join "`n" | Should BeExactly (@($malos.Keys | ForEach-Object { "$($_): igual" }) -join "`n")
+    }
     It 'punto 6: un plan vacío no deja respaldo' {
         $x = New-Escenario; (Invoke-Aplicar $x.s (Open-Sesion $x.s) @()).causa | Should BeExactly 'vacio'
         @(Get-RespaldoEnDisco $x.s).Count | Should Be 0

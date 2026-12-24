@@ -5,8 +5,8 @@
 
 Lo esperado sale de la tabla de casos de este archivo y NO de la implementación de referencia: si se
 calculara con ella, los vectores no probarían nada. correr.py los comprueba después contra la referencia.
-Cubre las acciones de valor (establecer_valor), el inicio de un servicio y deshabilitar una tarea; con otra acción en
-el catálogo, falla: hay que ampliarlo.
+Cubre las acciones de valor (establecer_valor), el inicio de un servicio, deshabilitar una tarea y las acciones de
+aplicaciones, características, capacidades y comandos del ADR 0021; con otra acción en el catálogo, falla: hay que ampliarlo.
 """
 import os
 import sys
@@ -16,7 +16,8 @@ if __package__ in (None, ''):
 from contrato import canonico, crudo  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LOTES = [os.path.join(RAIZ, 'catalogo', 'atomos', f'{t}.json') for t in ('registro', 'servicio', 'tarea_programada')]
+LOTES = [os.path.join(RAIZ, 'catalogo', 'atomos', f'{t}.json') for t in ('registro', 'servicio', 'tarea_programada', 'appx',
+                                                                        'caracteristica_opcional', 'capacidad', 'comando')]
 AGRUPACION = os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json')
 DESTINO = os.path.join(RAIZ, 'pruebas', 'vectores', 'catalogo')
 
@@ -25,7 +26,9 @@ OTRO_SID = 'S-1-5-21-1111111111-2222222222-3333333333-500'  # la cuenta con la q
 FAMILIAS = ['Home', 'Pro', 'Education', 'Enterprise', 'LTSC', 'IoT', 'Server', 'S', 'SE']
 ENTORNO = {'arquitectura': 'x64', 'build': 26100, 'ubr': 1, 'familia': 'Pro', 'proceso': OTRO_SID, 'usuario_destino': SID,
            'motor_acciones': {'registro': ['crear_clave', 'eliminar_valor', 'establecer_valor'], 'servicio': ['establecer_inicio'],
-                              'tarea_programada': ['deshabilitar', 'habilitar']}}
+                              'tarea_programada': ['deshabilitar', 'habilitar'], 'appx': ['desaprovisionar', 'desinstalar'],
+                              'caracteristica_opcional': ['deshabilitar', 'habilitar'], 'capacidad': ['quitar'], 'comando': ['ejecutar']}}
+NUEVOS = ('appx', 'caracteristica_opcional', 'capacidad', 'comando')
 
 
 def documento(tema, adr, atomos, casos, **mas):
@@ -38,7 +41,17 @@ def clave(a, sid=SID):
 
 
 def de_sistema(a):
-    return a['objetivo'].get('colmena', 'HKLM') == 'HKLM'
+    return a['alcance'] == 'sistema'
+
+
+def otra_cuenta(a, e):
+    """Una aplicación o un comando de una cuenta no se tocan si el programa se elevó con otra (ADR 0021)."""
+    return a['tipo'] in ('appx', 'comando') and not de_sistema(a) and e.get('usuario_destino') not in (None, e['proceso'])
+
+
+def vuelve(a):
+    """Una aplicación que se puede volver a registrar está aprovisionada; una de la Tienda, no."""
+    return not irreversible(a) or a['accion'] == 'desaprovisionar'
 
 
 def irreversible(a):
@@ -80,7 +93,19 @@ def es_registro(a):
 
 
 def equipo(a, cambiado, corre=False):
-    """El servicio o la tarea de este átomo, como lo deja (cambiado) o como suele venir."""
+    """El servicio, la tarea, la aplicación, la característica, la capacidad o el comando de este átomo, como lo deja
+    (cambiado) o como suele venir."""
+    n = a['objetivo'].get('nombre')
+    if a['tipo'] == 'appx':
+        if a['accion'] == 'desaprovisionar':
+            return app(n, True, not cambiado)
+        return app(n, not cambiado, vuelve(a))
+    if a['tipo'] == 'caracteristica_opcional':
+        return {'caracteristicas': {n: {'estado': 'deshabilitada' if cambiado else 'habilitada'}}}
+    if a['tipo'] == 'capacidad':
+        return {'capacidades': {n: {'estado': 'no_presente' if cambiado else 'instalada'}}}
+    if a['tipo'] == 'comando':
+        return {'comandos': {a['id']: {'actual': '0' if cambiado else '1', 'deja': '0'}}}
     if a['tipo'] == 'tarea_programada':
         return {'tareas': {a['objetivo']['carpeta'] + a['objetivo']['nombre']: {'habilitada': not cambiado}}}
     return servicio(a, a['valor'] if cambiado else 'automatico', corre=corre)
@@ -89,6 +114,61 @@ def equipo(a, cambiado, corre=False):
 def servicio(a, inicio, retrasado=False, corre=False):
     clase = {'clase': 'plantilla'} if a['objetivo']['por_usuario'] else {}
     return {'servicios': {a['objetivo']['nombre']: {'inicio': inicio, 'retrasado': retrasado, 'en_ejecucion': corre, **clase}}}
+
+
+def app(n, instalado, aprovisionado):
+    return {'apps': {n: {'instalado': instalado, 'aprovisionado': aprovisionado}}}
+
+
+def filas_nuevas(a):
+    """Detección de los tipos del ADR 0021: (nombre, equipo, resultado)."""
+    n = a['objetivo'].get('nombre')
+    if a['tipo'] == 'appx' and a['accion'] == 'desaprovisionar':
+        return [('aplicado', app(n, True, False), 'aplicado'), ('sin-aplicar', app(n, True, True), 'no_aplicado'),
+                ('solo-aprovisionada', app(n, False, True), 'no_aplicado'), ('no-existe', {}, 'aplicado')]
+    if a['tipo'] == 'appx' and vuelve(a):
+        return [('aplicado', app(n, False, True), 'aplicado'), ('sin-aplicar', app(n, True, True), 'no_aplicado'),
+                ('sin-copia-local', app(n, True, False), 'sin_copia_local'), ('no-existe', {}, 'aplicado')]
+    if a['tipo'] == 'appx':
+        return [('quitada-y-aprovisionada', app(n, False, True), 'aplicado'), ('sin-aplicar', app(n, True, False), 'no_aplicado'),
+                ('aprovisionada', app(n, True, True), 'no_aplicado'), ('no-existe', {}, 'aplicado')]
+    if a['tipo'] == 'caracteristica_opcional':
+        e = [('habilitada', 'no_aplicado'), ('habilitada_pendiente', 'no_aplicado'), ('deshabilitada', 'aplicado'),
+             ('deshabilitada_pendiente', 'aplicado'), ('deshabilitada_sin_carga', 'aplicado')]
+        return [(x.replace('_', '-'), {'caracteristicas': {n: {'estado': x}}}, r) for x, r in e] + [('no-existe', {}, 'no_aplicable')]
+    if a['tipo'] == 'capacidad':
+        e = [('instalada', 'no_aplicado'), ('no_presente', 'aplicado'), ('no_presente_pendiente', 'aplicado')]
+        return [(x.replace('_', '-'), {'capacidades': {n: {'estado': x}}}, r) for x, r in e] + [('no-existe', {}, 'no_aplicable')]
+    return [('aplicado', equipo(a, True), 'aplicado'), ('sin-aplicar', equipo(a, False), 'no_aplicado')]
+
+
+def deteccion_nuevos(atomos):
+    casos = [{'caso': f'{i}-{n}', 'atomo': i, 'equipo': e, 'espera': r} for i, a in atomos.items() for n, e, r in filas_nuevas(a)]
+    return documento('deteccion', '0021', atomos, casos, version_esquema='1.4.0')
+
+
+def previo_nuevo(a, cambiado=False):
+    """El estado previo que guarda un tipo del ADR 0021."""
+    if a['tipo'] == 'comando':
+        return {'valor_inicial': '0' if cambiado else '1'}
+    return list(list(equipo(a, cambiado).values())[0].values())[0]
+
+
+def ida_y_vuelta_nuevos(atomos):
+    casos = []
+    for i, a in atomos.items():
+        antes, despues = equipo(a, False), equipo(a, True)
+        fin = {'equipo_final': despues} if irreversible(a) else {'reversion': {'resultado': 'revertido'}}
+        casos.append({'caso': f'{i}-de-fabrica', 'atomo': i, 'equipo': antes,
+                      'espera': {'resultado': 'aplicado', 'estado_previo': previo_nuevo(a), 'equipo_aplicado': despues, **fin}})
+        if not (a['tipo'] == 'appx' and a['accion'] == 'desinstalar' and not vuelve(a)):  # quitada y sin aprovisionar ya no está
+            casos.append({'caso': f'{i}-ya-aplicado', 'atomo': i, 'equipo': despues,
+                          'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': previo_nuevo(a, True)}})
+        if a['tipo'] == 'appx':  # ausente: ya está hecho (ADR 0022)
+            casos.append({'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': {'aprovisionado': False, 'instalado': False}}})
+        elif a['tipo'] != 'comando':
+            casos.append({'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}})
+    return documento('ida_y_vuelta', '0021', atomos, casos, version_esquema='1.4.0')
 
 
 def deteccion_equipo(atomos):
@@ -165,7 +245,7 @@ def sesion(atomos):
         if not irreversible(atomos[i]) and not set(atomos[i]['relaciones']['conflictos']) & set(aplica):
             aplica.append(i)
     puesto, cambiado = {}, {}
-    antes, despues = {'servicios': {}, 'tareas': {}}, {'servicios': {}, 'tareas': {}}
+    antes, despues = ({c: {} for c in ('servicios', 'tareas', 'apps', 'caracteristicas', 'capacidades', 'comandos')} for _ in range(2))
     for i in aplica:
         a = atomos[i]
         if not es_registro(a):
@@ -178,11 +258,16 @@ def sesion(atomos):
     nada = {'clave_existia': False, 'ancestro_existente': '', 'valor_existia': False}
     casos = [{'caso': c, 'aplica': aplica, 'usuario_destino': SID, 'registro': registro, 'equipo': antes,
               'espera': {'estado': 'completo', 'equipo_aplicado': despues,
-                         'entradas': [{'resultado': 'aplicado', 'estado_previo': (previo if es_registro(atomos[i]) else previo_equipo)(atomos[i])} for i in aplica],
+                         'entradas': [{'resultado': 'aplicado', 'estado_previo': (previo if es_registro(atomos[i]) else previo_nuevo if atomos[i]['tipo'] in NUEVOS
+                                                                                  else previo_equipo)(atomos[i])} for i in aplica],
                          'intentos': [{'resultado': 'revertido'}] * len(aplica), 'registro_aplicado': puesto}}
              for c, registro, previo in [('todo-el-catalogo-sobre-otros-valores', cambiado, lambda a: previo_con(otro_dato(a))),
                                          ('todo-el-catalogo-sobre-un-perfil-vacio', {f'HKU\\{SID}': {}, 'HKLM': {}}, lambda a: nada)]]
-    return documento('sesion', '0007', atomos, casos)
+    for c in casos:
+        for donde in (c['equipo'], c['espera']['equipo_aplicado']):
+            for k in [k for k, v in donde.items() if not v]:
+                del donde[k]
+    return documento('sesion', '0007', atomos, casos, version_esquema='1.4.0')
 
 
 def lo_permite(rangos, build, ubr):
@@ -197,11 +282,16 @@ def lo_permite(rangos, build, ubr):
     return False
 
 
+def edicion_sirve(a, familia):
+    incluye = a['requisitos']['ediciones']['incluye']
+    return incluye == ['*'] or familia in incluye
+
+
 def filtro(atomos):
     """Los dos lados de cada límite de build que usa el catálogo; todas las ediciones y arquitecturas; y alcance."""
     for a in atomos.values():
-        if a['requisitos']['ediciones']['incluye'] != ['*'] or a['requisitos']['arquitecturas']['incluye'] != ['*']:
-            raise SystemExit(f'{a["id"]}: pide edición o arquitectura: falta generar sus casos')
+        if a['requisitos']['arquitecturas']['incluye'] != ['*']:
+            raise SystemExit(f'{a["id"]}: pide arquitectura: falta generar sus casos')
     puntos = {(19045, 6000), (26100, 1)}
     for a in atomos.values():
         for r in a['requisitos']['build'].get('rangos', []):
@@ -213,10 +303,17 @@ def filtro(atomos):
                 puntos |= {(r['maximo'], max(u, 9999)), (r['maximo'] + 1, 0)}
 
     def caso(nombre, espera, opciones=None, **cambios):
-        def con_interruptor(a):
-            return espera(a) or ('IRREVERSIBLE' if irreversible(a) and not opciones else None)
         e = {k: v for k, v in {**ENTORNO, **cambios}.items() if v is not None}
-        return {'caso': nombre, 'entorno': e, 'opciones': opciones or {}, 'detecciones': {}, 'espera': {i: con_interruptor(a) for i, a in atomos.items()}}
+
+        def con_interruptor(a):
+            r = espera(a)
+            if r != 'MOTOR' and not edicion_sirve(a, e.get('familia')):
+                return 'EDICION'  # después del motor y antes del build (ADR 0006)
+            return r or ('USUARIO_DESTINO' if otra_cuenta(a, e) else None) or ('IRREVERSIBLE' if irreversible(a) and not opciones else None)
+        motivos = {i: con_interruptor(a) for i, a in atomos.items()}
+        while any(motivos[i] is None and any(motivos[d] for d in a['relaciones']['depende_de']) for i, a in atomos.items()):
+            motivos = {i: 'DEPENDENCIA' if m is None and any(motivos[d] for d in atomos[i]['relaciones']['depende_de']) else m for i, m in motivos.items()}
+        return {'caso': nombre, 'entorno': e, 'opciones': opciones or {}, 'detecciones': {}, 'espera': motivos}
 
     def por_build(build, ubr):
         return lambda a: None if lo_permite(a['requisitos']['build'].get('rangos'), build, ubr) else 'BUILD'
@@ -231,34 +328,43 @@ def filtro(atomos):
               caso('sin-usuario-destino-y-build-viejo', lambda a: por_build(19045, 6000)(a) or (None if de_sistema(a) else 'USUARIO_DESTINO'), usuario_destino=None, build=19045, ubr=6000),
               caso('motor-sin-establecer-valor', lambda a: 'MOTOR', motor_acciones={'registro': ['crear_clave', 'eliminar_valor']}),
               caso('motor-de-la-0.1', lambda a: None if es_registro(a) else 'MOTOR', motor_acciones={'registro': ENTORNO['motor_acciones']['registro']})]
-    return documento('filtro', '0006', atomos, casos)
+    return documento('filtro', '0006', atomos, casos, version_esquema='1.4.0')
 
 
 def plan(atomos):
     """De las características elegidas al plan, con la agrupación real (ADR 0011)."""
     doc = canonico.leer(AGRUPACION)[0]
-    if any(a['relaciones']['depende_de'] for a in atomos.values()):
-        raise SystemExit('hay dependencias: falta generar sus casos')
+    if any(atomos[d]['relaciones']['depende_de'] for a in atomos.values() for d in a['relaciones']['depende_de']):
+        raise SystemExit('hay dependencias encadenadas: falta generar sus casos')
     tema = {t['id']: (t['orden'], t['id']) for t in doc['temas']}
     en_orden = sorted(doc['caracteristicas'], key=lambda c: (tema[c['tema']], c['id']))
     todas = [c['id'] for c in en_orden]
     choques = {tuple(sorted((c['id'], d['id']))) for c in en_orden for d in en_orden for x in c['atomos'] for y in d['atomos']
                if y in atomos[x]['relaciones']['conflictos']}
 
+    entorno = {**ENTORNO, 'proceso': SID}  # elevado con la misma cuenta: así entran las aplicaciones (ADR 0021)
+
     def espera(elegidas, build, ubr, usuario=True):
         """Las características visibles, por tema e id; adentro, en su orden. Cada átomo, la primera vez."""
+        def visible(x):
+            return (not irreversible(atomos[x]) and lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr)
+                    and edicion_sirve(atomos[x], entorno['familia']) and (usuario or de_sistema(atomos[x])) and not otra_cuenta(atomos[x], entorno))
         orden = []
         for c in en_orden:
-            sirven = [x for x in c['atomos'] if not irreversible(atomos[x]) and lo_permite(atomos[x]['requisitos']['build'].get('rangos'), build, ubr) and (usuario or de_sistema(atomos[x]))]
+            sirven = [x for x in c['atomos'] if visible(x) and all(visible(d) for d in atomos[x]['relaciones']['depende_de'])]  # si no, DEPENDENCIA
             if c['id'] in elegidas and (c['aplicacion'] == 'los_compatibles' or sirven == c['atomos']):
-                orden += [x for x in sirven if x not in orden]
+                for x in sirven:
+                    if any(d not in orden for d in atomos[x]['relaciones']['depende_de']):
+                        raise SystemExit(f'{x}: depende de un átomo que no va antes en su opción: faltan los casos de arrastrados')
+                    if x not in orden:
+                        orden.append(x)
         pares = sorted({tuple(sorted((x, y))) for x in orden for y in atomos[x]['relaciones']['conflictos'] if y in orden})
         return {'conflictos': [list(p) for p in pares]} if pares else {'orden': orden, 'arrastrados': []}
 
     casos = []  # sin el interruptor de lo irreversible: marcarlo no lo aplica (RF-19)
 
     def caso(nombre, seleccion, build=26100, ubr=1):
-        casos.append({'caso': nombre, 'seleccion': seleccion, 'entorno': {**ENTORNO, 'build': build, 'ubr': ubr}, 'espera': espera(seleccion, build, ubr)})
+        casos.append({'caso': nombre, 'seleccion': seleccion, 'entorno': {**entorno, 'build': build, 'ubr': ubr}, 'espera': espera(seleccion, build, ubr)})
 
     for c in todas:
         caso('sola-' + c, [c])
@@ -278,9 +384,9 @@ def plan(atomos):
             if x and x not in del_tema or not x and any(set(par) <= set(del_tema) for par in choques):
                 continue
             caso(f'tema-{t}' + (f'-sin-{x}' if x else ''), [c for c in del_tema if c != x])
-    casos.append({'caso': 'sin-usuario-destino', 'seleccion': [c for c in todas if c not in {x for x, _ in choques}], 'entorno': {k: v for k, v in ENTORNO.items() if k != 'usuario_destino'},
+    casos.append({'caso': 'sin-usuario-destino', 'seleccion': [c for c in todas if c not in {x for x, _ in choques}], 'entorno': {k: v for k, v in entorno.items() if k != 'usuario_destino'},
                   'espera': espera([c for c in todas if c not in {x for x, _ in choques}], 26100, 1, False)})
-    return documento('plan', '0011', atomos, casos, agrupacion={'temas': doc['temas'],
+    return documento('plan', '0011', atomos, casos, version_esquema='1.4.0', agrupacion={'temas': doc['temas'],
                      'caracteristicas': [{k: v for k, v in c.items() if k != 'orden'} for c in doc['caracteristicas']]})  # no cambia el plan (ADR 0018)
 
 
@@ -288,13 +394,16 @@ def generar():
     """{nombre de archivo: texto}"""
     atomos = {}
     for a in [a for lote in LOTES for a in canonico.leer(lote)[0]['atomos']]:
-        if a['accion'] not in ('establecer_valor', 'establecer_inicio', 'deshabilitar') or a.get('valor') == 'automatico':
+        if a['accion'] not in ('establecer_valor', 'establecer_inicio', 'deshabilitar', 'desinstalar', 'desaprovisionar', 'quitar', 'ejecutar') \
+                or a.get('valor') == 'automatico':
             raise SystemExit(f'{a["id"]}: no hay casos para {a["accion"]}')
         atomos[a['id']] = {k: v for k, v in a.items() if k != 'procedencia'}
     registro = {i: a for i, a in atomos.items() if es_registro(a)}
-    resto = {i: a for i, a in atomos.items() if i not in registro}
+    nuevos = {i: a for i, a in atomos.items() if a['tipo'] in NUEVOS}
+    resto = {i: a for i, a in atomos.items() if i not in registro and i not in nuevos}
     temas = {'deteccion': (deteccion, registro), 'ida-y-vuelta': (ida_y_vuelta, registro), 'deteccion-servicios-y-tareas': (deteccion_equipo, resto),
-             'ida-y-vuelta-servicios-y-tareas': (ida_y_vuelta_equipo, resto), 'sesion': (sesion, atomos), 'filtro': (filtro, atomos), 'plan': (plan, atomos)}
+             'ida-y-vuelta-servicios-y-tareas': (ida_y_vuelta_equipo, resto), 'deteccion-aplicaciones': (deteccion_nuevos, nuevos),
+             'ida-y-vuelta-aplicaciones': (ida_y_vuelta_nuevos, nuevos), 'sesion': (sesion, atomos), 'filtro': (filtro, atomos), 'plan': (plan, atomos)}
     return {n + '.json': canonico.archivo(f(x)) for n, (f, x) in temas.items()}
 
 

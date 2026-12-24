@@ -45,6 +45,7 @@ ARBOLES = os.path.join(DIR, 'arboles_de_prueba.json')
 TITULOS = os.path.join(DIR, 'titulos_de_prueba.json')
 DIFICILES = os.path.join(DIR, 'nucleos_dificiles.json')
 DIR_VECTORES = os.path.join(RAIZ, 'pruebas', 'vectores', 'contrato')
+PROCESOS = 6  # los vectores de los átomos reales se reparten en procesos; la salida no cambia
 SIN_FORMATO = {'respaldo'}  # los respaldos los escriben los motores; no se exige forma canónica
 
 
@@ -137,7 +138,7 @@ def errores_documento(ctx, clase, doc, nombre, texto, textos_base, catalogo_atom
         cat = catalogo_atomos if catalogo_atomos is not None else [(nombre, doc)]
         sem += semantica.validar_atomos(cat, textos_base, ctx.proyectos).get(nombre, [])
     elif clase == 'lote':
-        sem += semantica.validar_lote(doc, textos_base, ctx.proyectos)
+        sem += semantica.validar_lote(doc, textos_base, ctx.proyectos, ctx.ids_reales() if nombre.startswith('catalogo/') else frozenset())
     elif clase == 'agrupacion':
         sem += semantica.validar_agrupacion(doc, ctx.ids_reales() if nombre.startswith('catalogo/') else ctx.ids_validos(), textos_base)
     elif clase == 'respaldo':
@@ -339,7 +340,7 @@ def main(argv):
         if obtenido != esperado:
             fallas.append(f'vector {archivo}:{caso}: esperado {esperado}, obtenido {obtenido}')
 
-    reales, problemas = vectores.correr(vectores_catalogo.DESTINO, esq)
+    reales, problemas = vectores.correr(vectores_catalogo.DESTINO, esq, procesos=PROCESOS)
     viejos = vectores_catalogo.desactualizados()
     ids = {a['id'] for a in [x for f in vectores_catalogo.LOTES for x in canonico.leer(f)[0]['atomos']]}
     con_vector = {i for i in ids if any(c.startswith(i) and o == e for _, c, _, o, e in reales)}

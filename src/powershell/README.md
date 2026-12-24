@@ -1,7 +1,10 @@
 # Motor PowerShell
 
 Lee el catálogo, muestra las opciones compatibles, las aplica con respaldo y las revierte. Anda en Windows
-PowerShell 5.1 y en PowerShell 7. Por ahora solo conoce el tipo `registro`, sin `eliminar_clave`.
+PowerShell 5.1 y en PowerShell 7. Conoce los tipos `registro` (sin `eliminar_clave`), `servicio` y `tarea_programada`
+(ADR 0019), y `appx`, `caracteristica_opcional`, `capacidad` y `comando` (ADR 0021). Aplicaciones, características y
+capacidades las maneja un proceso hijo de Windows PowerShell 5.1 de 64 bits (Appx y DISM): cada lista se le pide a
+Windows una vez y vale hasta el próximo cambio.
 
 ## Abrirlo
 
@@ -25,14 +28,18 @@ Todo se maneja con teclas sueltas. Abajo de cada pantalla están las que valen a
 | Arriba, Abajo, RePág, AvPág, Inicio, Fin | mueven el cursor |
 | Derecha, Izquierda | despliega y pliega un grupo; Izquierda sobre una parte vuelve a su grupo |
 | Espacio | cambia entre Sí y No una opción, o un grupo entero (`[Parte]`: algunas en Sí). Con No, el programa no toca ese ajuste |
-| V | activa o desactiva las opciones avanzadas, que son las que no se pueden deshacer, si hay. Siempre arrancan desactivadas |
 | A | muestra lo que se va a hacer con lo que está en Sí. Todavía no cambia nada |
-| S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman |
+| S | confirma, en la pantalla que muestra los cambios. Ni A ni Espacio confirman. Si hay algo de eso (ver abajo), en lugar de S se escribe SI |
 | D | muestra entero el detalle de la opción |
 | R | elige respaldos y cambios para revertir. Enter pasa a la pantalla siguiente |
 | T | pone todo en Sí o todo en No, al revertir |
 | O | muestra las opciones que no se pueden usar acá, si hay |
 | Esc | vuelve. En la lista principal, sale. Mientras trabaja, cancela |
+
+Lo que no se puede deshacer, lo reversible que borra datos (al revertir vuelve vacío) y lo que al revertir vuelve pero
+no deshace lo que hizo (`reversion.no_vuelve`, ADR 0022) están siempre a la vista, con
+`!!` delante de su alerta. En el detalle y en la confirmación van aparte, arriba de todo. Poner un grupo entero en Sí no
+los marca: se marcan uno por uno. Nunca vienen en Sí.
 
 Necesita una ventana de al menos 61 columnas y 20 renglones. Con la entrada o la salida redirigida, o en ISE, lo
 avisa y sale con 1.

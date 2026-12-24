@@ -143,12 +143,13 @@ def armar(normalizados, decisiones, lock, auditoria):
             'alcance': 'sistema' if d['colmena'] == 'HKLM' else 'usuario',
             'efectos': {'directiva': {'es_directiva': True, 'pisable_por': ['gpo_dominio', 'mdm']} if directiva else {'es_directiva': False},
                         'requiere': d['requiere'], 'riesgo': d['riesgo']},
-            'relaciones': {'conflictos': [], 'depende_de': []},
+            'relaciones': {'conflictos': [], 'depende_de': sorted(d.get('depende_de', []))},
             'requisitos': {'arquitecturas': {'evidencia': desconocida, 'incluye': ['*']},
                            'build': d.get('build', {'evidencia': desconocida}),
-                           'ediciones': {'evidencia': desconocida, 'incluye': ['*']}},
+                           'ediciones': d.get('ediciones', {'evidencia': desconocida, 'incluye': ['*']})},
             'reversion': {'estrategia': 'ninguna', 'motivo': 'datos_eliminados', 'reversibilidad': 'irreversible'} if d.get('irreversible') else
-                         {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible'},
+                         {'estrategia': 'restaurar_estado_previo', 'motivo': 'estado_previo_capturable', 'reversibilidad': 'reversible',
+                          **({'no_vuelve': d['no_vuelve']} if 'no_vuelve' in d else {})},
             'procedencia': procedencia(registros, d['microsoft'], lock, auditoria)})
         atomos.append(atomo)
         textos.update({f'atomo.{atomo["id"]}.{k}': v for k, v in d['textos'].items()})

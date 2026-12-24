@@ -1,0 +1,1392 @@
+{
+  "adr": "0021",
+  "atomos": {
+    "app-con-copia": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-bd4aca0c73790aa5",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.ConCopia"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "app-con-copia"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    },
+    "app-sin-copia": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-a53ffca7e7372502",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.SinCopia"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "app-sin-copia"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    },
+    "comando-1": {
+      "accion": "ejecutar",
+      "alcance": "sistema",
+      "deteccion": {
+        "captura": {
+          "codigo": "Write-Output '1'",
+          "interprete": "powershell"
+        },
+        "consulta": {
+          "codigo": "exit 1",
+          "interprete": "powershell"
+        },
+        "modo": "consulta"
+      },
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "cmd-89a6e8169d798817",
+      "objetivo": {
+        "interprete": "powershell"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/comando.json",
+          "clase": "codigo_propio",
+          "clase_fuente": "manual",
+          "opcion": "hibernacion"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "codigo": {
+          "codigo": "powercfg.exe /hibernate on",
+          "interprete": "powershell"
+        },
+        "estrategia": "codigo",
+        "motivo": "codigo_reversion_provisto",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "comando",
+      "valor": "powercfg.exe /hibernate off"
+    },
+    "comando-2": {
+      "accion": "ejecutar",
+      "alcance": "sistema",
+      "deteccion": {
+        "captura": {
+          "codigo": "Write-Output '1'",
+          "interprete": "powershell"
+        },
+        "consulta": {
+          "codigo": "exit 1",
+          "interprete": "powershell"
+        },
+        "modo": "consulta"
+      },
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "cmd-6c18213a3bef37c6",
+      "objetivo": {
+        "interprete": "powershell"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/comando.json",
+          "clase": "codigo_propio",
+          "clase_fuente": "manual",
+          "opcion": "hibernacion"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "codigo": {
+          "codigo": "powercfg.exe /hibernate on",
+          "interprete": "powershell"
+        },
+        "estrategia": "codigo",
+        "motivo": "codigo_reversion_provisto",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "comando",
+      "valor": "powercfg.exe /hibernate off\n# segundo"
+    },
+    "desaprovisionar": {
+      "accion": "desaprovisionar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-b3b6c926eb7efadd",
+      "objetivo": {
+        "ambito": "imagen",
+        "nombre": "Ejemplo.Noticias"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "desaprovisionar"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "ninguna",
+        "motivo": "paquete_sin_fuente",
+        "reversibilidad": "irreversible"
+      },
+      "tipo": "appx"
+    },
+    "directiva-copilot": {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": true,
+          "pisable_por": [
+            "gpo_dominio",
+            "mdm"
+          ]
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "reg-cab370b7ecf69f9b",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "RemoveMicrosoftCopilotApp",
+        "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "vista": "nativa"
+      },
+      "procedencia": [
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "admx",
+          "identificador": "RemoveMicrosoftCopilotApp",
+          "referencia": "WindowsCopilot.admx",
+          "respalda": "cambio",
+          "version": "1.0"
+        },
+        {
+          "clase": "hecho",
+          "clase_fuente": "microsoft",
+          "documento": "policy_csp",
+          "identificador": "WindowsAI/RemoveMicrosoftCopilotApp",
+          "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+          "respalda": "relacionado",
+          "version": "6e5887a2f20ef9f4a897a01f069534e71a53d71e"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Tweaks/qol/taskbar/disable-copilot.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 9,
+            "hasta": 9
+          },
+          "opcion": "disable-copilot",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "package/Executables/AtlasModules/Toggles/General/Copilot.psd1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "registro",
+            "version": "1.1.0"
+          },
+          "linea": {
+            "desde": 13,
+            "hasta": 13
+          },
+          "opcion": "Copilot",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": [
+          "apx-4f883a80f4103481"
+        ]
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "policy_csp",
+            "nivel": "verificado",
+            "referencia": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai"
+          },
+          "rangos": [
+            {
+              "minimo": 26100
+            }
+          ]
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "admx_supportedOn",
+            "nivel": "verificado",
+            "referencia": "WindowsCopilot.admx"
+          },
+          "incluye": [
+            "Education",
+            "Enterprise",
+            "Pro"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    "encender-caracteristica": {
+      "accion": "habilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "opt-40abc6309ee7befe",
+      "objetivo": {
+        "nombre": "Ejemplo-Juegos"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "encender-caracteristica"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "caracteristica_opcional"
+    },
+    "hija": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "opt-ce4489addfcc2440",
+      "objetivo": {
+        "nombre": "Ejemplo-Hija"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "apagar-caracteristica"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "caracteristica_opcional"
+    },
+    "madre": {
+      "accion": "deshabilitar",
+      "alcance": "sistema",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "reiniciar",
+        "riesgo": "bajo"
+      },
+      "id": "opt-ba3ce792f946e482",
+      "objetivo": {
+        "nombre": "Ejemplo-Madre"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "apagar-caracteristica"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "caracteristica_opcional"
+    },
+    "quitar-app": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-272f50bd5ba250d3",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Ejemplo.Noticias"
+      },
+      "procedencia": [
+        {
+          "archivo": "catalogo/manual/ejemplo.json",
+          "clase": "hecho",
+          "clase_fuente": "manual",
+          "opcion": "quitar-app"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    },
+    "quitar-copilot": {
+      "accion": "desinstalar",
+      "alcance": "usuario",
+      "efectos": {
+        "directiva": {
+          "es_directiva": false
+        },
+        "requiere": "nada",
+        "riesgo": "bajo"
+      },
+      "id": "apx-4f883a80f4103481",
+      "objetivo": {
+        "ambito": "usuario",
+        "nombre": "Microsoft.Copilot"
+      },
+      "procedencia": [
+        {
+          "archivo": "package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "b0b090c5ebb2b8c123bada1ebabd5adc829b03d1",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 35,
+            "hasta": 35
+          },
+          "opcion": "Removal.ps1",
+          "proyecto": "atlas",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "archivo": "config/appx.json",
+          "clase": "hecho",
+          "clase_fuente": "proyecto",
+          "commit": "7a08b9683b053f75883619d59b4a65645e7b6284",
+          "extractor": {
+            "nombre": "aplicaciones",
+            "version": "1.0.0"
+          },
+          "linea": {
+            "desde": 167,
+            "hasta": 167
+          },
+          "opcion": "appx.json",
+          "proyecto": "winutil",
+          "spdx": "MIT"
+        }
+      ],
+      "relaciones": {
+        "conflictos": [],
+        "depende_de": []
+      },
+      "requisitos": {
+        "arquitecturas": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        },
+        "build": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          }
+        },
+        "ediciones": {
+          "evidencia": {
+            "fuente": "ninguna",
+            "nivel": "desconocido"
+          },
+          "incluye": [
+            "*"
+          ]
+        }
+      },
+      "reversion": {
+        "estrategia": "restaurar_estado_previo",
+        "motivo": "estado_previo_capturable",
+        "reversibilidad": "reversible"
+      },
+      "tipo": "appx"
+    }
+  },
+  "casos": [
+    {
+      "aplica": [
+        "hija",
+        "madre"
+      ],
+      "caso": "hija-antes-que-madre",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "habilitada"
+          },
+          "Ejemplo-Madre": {
+            "estado": "habilitada",
+            "hijas": [
+              "Ejemplo-Hija"
+            ]
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "deshabilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "deshabilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "M-03 de T-017"
+    },
+    {
+      "aplica": [
+        "madre"
+      ],
+      "caso": "madre-sola-apaga-la-hija-y-no-la-repone",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "habilitada"
+          },
+          "Ejemplo-Madre": {
+            "estado": "habilitada",
+            "hijas": [
+              "Ejemplo-Hija"
+            ]
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "deshabilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "deshabilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "estado": "deshabilitada"
+            },
+            "Ejemplo-Madre": {
+              "estado": "habilitada",
+              "hijas": [
+                "Ejemplo-Hija"
+              ]
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "M-03 de T-017"
+    },
+    {
+      "aplica": [
+        "comando-1",
+        "comando-2"
+      ],
+      "caso": "dos-comandos-del-mismo-interprete",
+      "equipo": {
+        "comandos": {
+          "cmd-6c18213a3bef37c6": {
+            "actual": "5",
+            "deja": "7"
+          },
+          "cmd-89a6e8169d798817": {
+            "actual": "1",
+            "deja": "0"
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "valor_inicial": "1"
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "valor_inicial": "5"
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "comandos": {
+            "cmd-6c18213a3bef37c6": {
+              "actual": "7",
+              "deja": "7"
+            },
+            "cmd-89a6e8169d798817": {
+              "actual": "0",
+              "deja": "0"
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "B-01 de T-017"
+    },
+    {
+      "aplica": [
+        "app-con-copia",
+        "app-sin-copia"
+      ],
+      "caso": "grupo-mezclado-con-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": true
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "aprovisionado": false,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": false
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "app instalada sin copia local (B2, V-6)",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "aplica": [
+        "app-con-copia",
+        "app-sin-copia"
+      ],
+      "caso": "grupo-mezclado-sin-el-interruptor",
+      "equipo": {
+        "apps": {
+          "Ejemplo.ConCopia": {
+            "aprovisionado": true,
+            "instalado": true
+          },
+          "Ejemplo.SinCopia": {
+            "aprovisionado": false,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "error": {
+              "codigo": "FUENTE_NO_DISPONIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": false
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": true
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.ConCopia": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "Ejemplo.SinCopia": {
+              "aprovisionado": false,
+              "instalado": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          {
+            "resultado": "revertido"
+          }
+        ]
+      },
+      "hallazgo": "app instalada sin copia local (B2, V-6)"
+    },
+    {
+      "aplica": [
+        "hija"
+      ],
+      "caso": "encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Hija": {
+            "estado": "habilitada",
+            "reinicio_para_encender": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "estado": "habilitada"
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada",
+              "reinicio_para_encender": true
+            }
+          }
+        },
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Hija": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada",
+              "reinicio_para_encender": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "resultado": "omitido"
+          }
+        ]
+      },
+      "hallazgo": "V-8R de B2: 0x80070032 al encender sin reiniciar"
+    },
+    {
+      "aplica": [
+        "quitar-copilot",
+        "directiva-copilot"
+      ],
+      "caso": "revertir-copilot-y-su-directiva",
+      "equipo": {
+        "apps": {
+          "Microsoft.Copilot": {
+            "aprovisionado": true,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "ancestro_existente": "",
+              "clave_existia": false,
+              "valor_existia": false
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Microsoft.Copilot": {
+              "aprovisionado": true,
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Microsoft.Copilot": {
+              "aprovisionado": true,
+              "instalado": true
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          {
+            "resultado": "revertido"
+          },
+          {
+            "resultado": "revertido"
+          }
+        ],
+        "registro_aplicado": {
+          "HKLM": {},
+          "HKLM\\Software": {},
+          "HKLM\\Software\\Policies": {},
+          "HKLM\\Software\\Policies\\Microsoft": {},
+          "HKLM\\Software\\Policies\\Microsoft\\Windows": {},
+          "HKLM\\Software\\Policies\\Microsoft\\Windows\\WindowsAI": {
+            "RemoveMicrosoftCopilotApp": {
+              "tipo_dato": "REG_DWORD",
+              "valor": 1
+            }
+          }
+        },
+        "registro_final": {
+          "HKLM": {}
+        }
+      },
+      "hallazgo": "Revertir no pasa por el filtro: repone las dos aunque ahora estén ocultas",
+      "usuario_destino": "S-1-5-21-1111111111-2222222222-3333333333-1001"
+    },
+    {
+      "aplica": [
+        "quitar-app",
+        "desaprovisionar"
+      ],
+      "caso": "quitar-de-la-cuenta-y-de-la-imagen",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": true,
+            "instalado": true
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          },
+          {
+            "estado_previo": {
+              "aprovisionado": true,
+              "instalado": true
+            },
+            "resultado": "aplicado"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "instalado": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null,
+          null
+        ],
+        "irreversibles": [
+          "desaprovisionar",
+          "quitar-app"
+        ]
+      },
+      "hallazgo": "ADR 0022: sacarla de la imagen en el mismo plan deja sin copia la que se quitó de la cuenta: las dos quedan sin reversión",
+      "opciones": {
+        "mostrar_irreversibles": true
+      }
+    },
+    {
+      "aplica": [
+        "encender-caracteristica"
+      ],
+      "caso": "aplicar-encender-pide-reiniciar",
+      "equipo": {
+        "caracteristicas": {
+          "Ejemplo-Juegos": {
+            "apagada_sin_reiniciar": true,
+            "estado": "deshabilitada"
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "REINICIO_PENDIENTE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "caracteristicas": {
+            "Ejemplo-Juegos": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada"
+            }
+          }
+        },
+        "equipo_final": {
+          "caracteristicas": {
+            "Ejemplo-Juegos": {
+              "apagada_sin_reiniciar": true,
+              "estado": "deshabilitada"
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "B-02 a de R (ADR 0022): encender lo que se apagó sin reiniciar no toca nada y se puede volver a intentar"
+    },
+    {
+      "aplica": [
+        "quitar-app"
+      ],
+      "caso": "app-ilegible",
+      "equipo": {
+        "apps": {
+          "Ejemplo.Noticias": {
+            "aprovisionado": false,
+            "falla": "ilegible",
+            "instalado": false
+          }
+        }
+      },
+      "espera": {
+        "entradas": [
+          {
+            "error": {
+              "codigo": "CAPTURA_IMPOSIBLE"
+            },
+            "resultado": "omitido"
+          }
+        ],
+        "equipo_aplicado": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "falla": "ilegible",
+              "instalado": false
+            }
+          }
+        },
+        "equipo_final": {
+          "apps": {
+            "Ejemplo.Noticias": {
+              "aprovisionado": false,
+              "falla": "ilegible",
+              "instalado": false
+            }
+          }
+        },
+        "estado": "completo",
+        "intentos": [
+          null
+        ]
+      },
+      "hallazgo": "M-01 de R en T-018 parte 3: si no se puede leer no se toca"
+    }
+  ],
+  "formato": "vectores-contrato",
+  "tema": "sesion",
+  "version_esquema": "1.4.0"
+}

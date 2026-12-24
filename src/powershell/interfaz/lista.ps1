@@ -14,9 +14,10 @@
 #         Pie         @{ clave; datos }, una por tecla
 #         Marcar      {param($App, $Eleccion, $Fila)} -> @{ Eleccion; Avisos }. Sin él se marca sin más
 #         Todos       si se puede marcar todo junto
+#         Palabra     se confirma escribiéndola entera, en lugar de con una tecla
 #         Lista       lo último que devolvió Get-Lista
 # Estado  Cursor (id de la fila), Tope (primera línea a la vista), Eleccion (ids marcados), Abiertos (ids de las filas
-#         desplegadas), Avisos, Accion
+#         desplegadas), Avisos, Accion, Escrito (lo escrito de la Palabra)
 # Línea   @{ t = texto; c = color; s = sangría }
 # Tecla   @{ nombre; letra }: Arriba, Abajo, Derecha, Izquierda, RePag, AvPag, Inicio, Fin, Espacio, Enter, Esc, Letra u Otra
 
@@ -27,7 +28,7 @@ $script:AltoMinimo = 20
 function New-Linea($App, [string]$Clave, $Datos = @{}, [string]$Color, [int]$Sangria = 0) {
     @{ t = ((Get-Texto $App.Catalogo.Textos $Clave $Datos) -replace '[\x00-\x1f\x7f-\x9f]', ' '); c = $Color; s = $Sangria }
 }
-function New-Estado($Eleccion = @()) { @{ Cursor = $null; Tope = 0; Eleccion = @($Eleccion); Abiertos = @(); Avisos = @(); Accion = '' } }
+function New-Estado($Eleccion = @()) { @{ Cursor = $null; Tope = 0; Eleccion = @($Eleccion); Abiertos = @(); Avisos = @(); Accion = ''; Escrito = '' } }
 
 # Corta en renglones por palabras. Una palabra más larga que el renglón (una ruta) se parte
 function Split-Linea([string]$Texto, [int]$Ancho) {
@@ -127,7 +128,15 @@ function Get-Paso($App, $Estado, $Tecla, $Vista, $Lista, [int]$Alto) {
         else { $e.Eleccion = @($e.Eleccion) + @($e.Cursor) }
         return $e
     }
-    if ($n -ceq 'Letra') {
+    if ($n -ceq 'Letra' -and $Vista.Palabra) {
+        # Se confirma escribiendo la palabra entera; una letra que no sigue la palabra empieza de nuevo
+        $w = [string]$e.Escrito + $Tecla.letra
+        if (-not $Vista.Palabra.StartsWith($w, [StringComparison]::OrdinalIgnoreCase)) { $w = $Tecla.letra; if (-not $Vista.Palabra.StartsWith($w, [StringComparison]::OrdinalIgnoreCase)) { $w = '' } }
+        $e.Escrito = $w
+        if ([string]::Equals($w, $Vista.Palabra, 'OrdinalIgnoreCase')) { $e.Accion = 'confirmar' }
+        if ($w) { return $e }
+    }
+    elseif ($n -ceq 'Letra') {
         if ($Vista.Todos -and (Test-Tecla $App $Tecla.letra 'ui.tecla.todos')) {
             $ids = @($hay | ForEach-Object { $Lista.Filas[$_].id }); if ($e.Eleccion.Count -eq $ids.Count) { $ids = @() }
             $e.Eleccion = $ids; return $e
@@ -278,13 +287,16 @@ function New-Cabecera($App, [string]$Titulo, $Datos = @{}) {
     if ($App.Sistema.Simulado) { New-Linea $App 'ui.simulacion.aviso' @{} 'Magenta' }
 }
 function New-Pie([string]$Clave, $Datos = @{}) { @{ clave = $Clave; datos = $Datos } }
-# Una página de texto. Con Confirmar (@{ clave; datos }, lo que se pregunta) devuelve $true solo si se apretó
-# la tecla de confirmar; sin eso, Enter o Esc vuelven
+# Una página de texto. Con Confirmar (@{ clave; datos; palabra }, lo que se pregunta) devuelve $true solo si se apretó
+# la tecla de confirmar, o con palabra si se escribió ui.tecla.confirmar_peligro; sin eso, Enter o Esc vuelven
 function Show-Pagina($App, [string]$Titulo, $Lineas, $Confirmar) {
     $v = @{ Cabecera = @(New-Cabecera $App $Titulo); Lineas = @($Lineas); Pie = @() }
     if ($Confirmar) {
         $d = @{ tecla = (Get-Texto $App.Catalogo.Textos 'ui.tecla.confirmar') }; foreach ($k in $Confirmar.datos.Keys) { $d[$k] = $Confirmar.datos[$k] }
-        $v.Acciones = @{ 'ui.tecla.confirmar' = 'confirmar' }; $v.Pie += (New-Pie $Confirmar.clave $d), (New-Pie 'ui.pie.cancelar')
+        # Con algo que no se deshace o que borra datos no alcanza una tecla: se escribe una palabra (P-46)
+        if ($Confirmar.palabra) { $v.Palabra = Get-Texto $App.Catalogo.Textos 'ui.tecla.confirmar_peligro'; $d.tecla = $v.Palabra }
+        else { $v.Acciones = @{ 'ui.tecla.confirmar' = 'confirmar' } }
+        $v.Pie += (New-Pie $Confirmar.clave $d), (New-Pie 'ui.pie.cancelar')
     }
     else { $v.Enter = 'volver'; $v.Pie += New-Pie 'ui.pie.seguir' }
     (Show-Vista $App $v (New-Estado)).Accion -ceq 'confirmar'
