@@ -470,6 +470,26 @@ def estados_de_interruptores(ajustes, textos):
             salida.append(f"{base}{estados['desactivada']}: tiene que ser Des{act.lower()}, como su par")
     return salida
 
+def citas_de_titulos_viejos(ajustes, textos):
+    """Un texto que nombra otra opción la nombra por el título que se ve en la pantalla de ajustes (ADR 0024). Falla si
+    cita entre comillas el título de la característica o de un átomo de una opción que ya tiene ajuste con otro título."""
+    viejos = {}
+    for j in ajustes:
+        nuevo = textos.get(f"ajuste.{j['caracteristica']}.titulo")
+        claves = [f"caracteristica.{j['caracteristica']}.titulo"] + [f'atomo.{a}.titulo' for v in j['valores'] for a in v['atomos']]
+        for c in claves:
+            t = textos.get(c)
+            if isinstance(t, str) and t != nuevo:
+                viejos[t] = nuevo
+    salida = []
+    for k, v in sorted(textos.items()):
+        if not isinstance(v, str):
+            continue
+        for q in re.findall(r'[«“"]([^»”"]+)[»”"]', v):
+            if q in viejos:
+                salida.append(f'{k}: cita «{q}», que en la pantalla se llama «{viejos[q]}»')
+    return salida
+
 
 def arbol_del_catalogo(doc):
     """Reglas del ADR 0017 para la agrupación que se publica. No son del esquema 1.0.0: un motor no las exige."""

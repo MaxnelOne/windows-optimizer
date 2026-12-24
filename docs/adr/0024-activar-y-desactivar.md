@@ -200,6 +200,9 @@ Además:
   - El esquema no cambia.
   - `semantica.estados_de_interruptores` (correr.py [3e]) falla si a un interruptor del catálogo le falta la etiqueta o las
     dos no concuerdan.
+  - Un texto que nombra otra opción usa el título del ajuste y dice qué valor dejar («dejá también «X» en Activadas»).
+    `semantica.citas_de_titulos_viejos` (correr.py [3e]) falla si un texto cita entre comillas el título viejo de la
+    característica o de un átomo de una opción que ya tiene ajuste.
 - Referencia: `estado_ajuste` (§3).
 - Vectores: `ajuste.json` (10 casos) y `respaldo-anterior.json` (33): respaldos que escribió el motor de referencia de cada
   versión publicada (v0.1.0 a v0.3.0 y la 0.4) con sus propios vectores de sesión. La 0.5 los abre y los revierte igual que la

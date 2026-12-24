@@ -308,7 +308,8 @@ def main(argv):
     agr_real = canonico.leer(os.path.join(RAIZ, 'catalogo', 'agrupacion', 'agrupacion.json'))[0]
     ajustes_reales = [j for f in vectores_catalogo.AJUSTES for j in canonico.leer(f)[0]['ajustes']]
     confusos = semantica.titulos_confusos(publicados) + semantica.titulos_de_ajustes(publicados, agr_real) \
-        + semantica.estados_de_interruptores(ajustes_reales, publicados)
+        + semantica.estados_de_interruptores(ajustes_reales, publicados) \
+        + semantica.citas_de_titulos_viejos(ajustes_reales, publicados)
     cuantos = sum(k.endswith('.titulo') and k.startswith(('atomo.', 'caracteristica.')) for k in publicados)
     print(f'[3e] títulos que no se leen como pregunta de sí o no (RF-21): {len(confusos)} problemas en {cuantos} opciones y átomos')
     fallas += confusos + ([] if cuantos else ['sin títulos para revisar'])
