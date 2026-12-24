@@ -149,3 +149,21 @@ programa y los paquetes publicados van en `resultados\` (git los ignora) y se pa
 - Volver a «como viene Windows» quita el valor y no la clave que lo contenía (ADR 0024): las claves vacías que quedan se
   cuentan, no son falla. Revertir sí tiene que quitarlas, y eso se compara entero.
 - PowerShell 2 no existe en esta versión de Windows: sale como no disponible.
+
+### La prueba completa, por etapas
+
+`prueba-0.5\completa.ps1` corre los 234 en 5 etapas, cada una desde el punto limpio. Si la PC se corta, el mismo comando
+saltea las terminadas y repite solo la que quedó a medias. Corta en la primera etapa con fallas; `-Seguir` hace las demás.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\prueba-0.5\completa.ps1 -Programa prog-<commit> -Destino D:\Users\noteb\Optimizer-Rebuild\pruebas\laboratorio\resultados\d2-hyperv
+```
+
+| Etapa | Qué corre | Tiempo esperado |
+|---|---|---|
+| `respaldos` | respaldos de la 0.1 a la 0.4 y lo irreversible | 15 min |
+| `ajustes-1` a `ajustes-3` | los ajustes sin reinicio, en tres partes | 20 min cada una |
+| `reinicio` | las 5 características y la muestra, con 4 reinicios | 35 min |
+
+Total: cerca de 1 h 50. Es una estimación a partir del ensayo del 24/12/2026 (arranque de 4 a 6 min, preparación de 5,5 y cada
+reinicio con su paso, de 4 a 5); el tiempo de 76 ajustes juntos no se midió.

@@ -31,7 +31,12 @@ param(
     [Parameter(Mandatory)][string]$Lector,
     # Carpeta con los .zip publicados (Optimizer-Rebuild-X.Y.Z.zip)
     [string]$Paquetes = '',
-    [ValidateSet('preparacion', 'ensayo', 'ensayo-reinicio', 'todo')][string]$Modo = 'ensayo'
+    [ValidateSet('preparacion', 'ensayo', 'ensayo-reinicio', 'todo')][string]$Modo = 'ensayo',
+    # Con -Modo todo, una parte que se corre sola desde el punto limpio (completa.ps1 las encadena y retoma): respaldos
+    # viejos; ajustes sin reinicio, de a -Partes; o reinicio (caracteristicas y muestra)
+    [ValidateSet('entera', 'respaldos', 'ajustes', 'reinicio')][string]$Etapa = 'entera',
+    [int]$Parte = 1,
+    [int]$Partes = 1
 )
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot\..\..\vm\control.psm1" -Force
@@ -208,8 +213,8 @@ function Invoke-Final {
     if ($p.Count) { $l5 = ConvertTo-Textos (Read-Windows $p); $dif = Get-Diferencias $E.datos.ini_peligro $l5 $p; Add-Caso '5' "lo $($p.Count) que no se deshace o borra datos quedo como estaba al final" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto' }
     # Todo lo de los ajustes probados, como al principio
     $todo = @(foreach ($id in $E.datos.seleccion) { Get-AtomosAjuste $id }) | Select-Object -Unique
-    $lt = ConvertTo-Textos (Read-Windows $todo); $dif = Get-Diferencias $E.datos.ini $lt $todo
-    Add-Caso '2' "al terminar, los $($todo.Count) atomos de los ajustes probados estan como al principio" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto'
+    if ($todo) { $lt = ConvertTo-Textos (Read-Windows $todo); $dif = Get-Diferencias $E.datos.ini $lt $todo }
+    if ($todo) { Add-Caso '2' "al terminar, los $($todo.Count) atomos de los ajustes probados estan como al principio" (-not $dif.Count) (@($dif | Select-Object -First 10) -join ' | ') 'producto' }
     $E.segundos["fase$fase"] = [int]$reloj.Elapsed.TotalSeconds
     $m = @($E.casos | Where-Object { -not $_.bien }).Count
     Save-Resultado $(if ($m) { 'falla' } else { 'ok' })
@@ -255,6 +260,7 @@ if ($fase -eq 1) {
     # Los paquetes viejos, con su huella
     $viejos = [ordered]@{}
     foreach ($v in $publicadas.Keys) {
+        if ('entera', 'respaldos' -cnotcontains $Etapa) { break }
         $z = if ($Paquetes) { Join-Path $Paquetes "Optimizer-Rebuild-$v.zip" } else { '' }
         if (-not $z -or -not (Test-Path $z)) { $E.datos["paquete_$v"] = 'no esta'; Write-Linea "paquete $v : no esta (sin probar)"; continue }
         $h = (Get-FileHash $z -Algorithm SHA256).Hash
@@ -268,7 +274,10 @@ if ($fase -eq 1) {
     if ($Modo -ceq 'preparacion') { Save-Resultado 'ok'; Write-Linea 'RESULTADO: preparacion OK'; exit 0 }
 
     $sel = @(Select-Ajustes $app0 | Where-Object { $app0.Ajustes[$_] })
-    $E.datos.seleccion = $sel
+    if ($Etapa -ceq 'respaldos') { $sel = @() }
+    if ($Etapa -ceq 'ajustes') { $n = 0; $sel = @($sel | Where-Object { -not (Test-ConReinicio $_) } | Where-Object { ($n++ % $Partes) -eq ($Parte - 1) }) }
+    Write-Linea "etapa $Etapa, parte $Parte de $Partes"
+    $E.datos.etapa = "$Etapa $Parte/$Partes"; $E.datos.seleccion = $sel
     Write-Linea "ajustes a probar: $($sel.Count)"; if ($Modo -ceq 'ensayo') { foreach ($x in $sel) { Write-Linea "  $x ($($cat.Ajustes[$x].valores.Count) valores; $((@(Get-AtomosAjuste $x | ForEach-Object { $cat.PorId[$_].tipo }) | Select-Object -Unique) -join '+'))" } }
 
     # ---------- 3. respaldos de versiones viejas ----------
@@ -350,6 +359,7 @@ if ($fase -eq 1) {
         if (-not $vuelta) { $E.datos.sin_vuelta = @($E.datos.sin_vuelta | Where-Object { $_ }) + $id; Write-Linea "  $id : no marca como viene Windows y ahora esta $($a.estado): solo se vuelve revirtiendo" }
     }
     $E.datos.plan = $plan
+    $paraMuestra = $sinR; if ($Etapa -ceq 'reinicio') { $sinR = @() }
     $max = 0; foreach ($id in $sinR) { if ($plan[$id].probar.Count -gt $max) { $max = $plan[$id].probar.Count } }
     for ($ronda = 0; $ronda -lt $max; $ronda++) {
         # Tandas: ajustes sin objetivos en comun
@@ -414,15 +424,16 @@ if ($fase -eq 1) {
         }
     }
     $E.segundos.puntos12_sin_reinicio = [int]$t1.Elapsed.TotalSeconds
-    if ($Modo -ceq 'ensayo') { Invoke-Final }
+    if ($Modo -ceq 'ensayo' -or 'respaldos', 'ajustes' -ccontains $Etapa) { Invoke-Final }
 
     # ---------- 4. muestra que sigue tras reiniciar, y caracteristicas (ida) ----------
     $muestra = @()
     foreach ($r in @({ param($id) ((@(Get-AtomosAjuste $id | ForEach-Object { $cat.PorId[$_].tipo }) | Select-Object -Unique) -join ',') -ceq 'servicio' },
             { param($id) @(Get-AtomosAjuste $id | ForEach-Object { $cat.PorId[$_].tipo }) -ccontains 'tarea_programada' },
             { param($id) @(Get-AtomosAjuste $id | Where-Object { $cat.PorId[$_].efectos.directiva.es_directiva }).Count })) {
-        $c = @($sinR | Where-Object { $muestra -cnotcontains $_ -and $plan[$_].probar.Count -and (& $r $_) })[0]; if ($c) { $muestra += $c }
+        $c = @($paraMuestra | Where-Object { $muestra -cnotcontains $_ -and $plan[$_].probar.Count -and (& $r $_) })[0]; if ($c) { $muestra += $c }
     }
+    if ($Etapa -ceq 'reinicio') { $E.datos.seleccion = @($muestra) + $conR }
     $E.datos.muestra = $muestra; $E.datos.con_reinicio = $conR
     # Dos respaldos: la muestra (se revierte tras el primer reinicio) y las caracteristicas (siguen su camino)
     foreach ($par in @(@('m', $muestra), @('c', $conR))) {
