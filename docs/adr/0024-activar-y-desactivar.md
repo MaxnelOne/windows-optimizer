@@ -239,6 +239,16 @@ los textos.
 - **Tercera parte (las 18 de lectura y las 108 sin evidencia):** con la lectura de Windows limpio de D2 (Pro 26300.9457, punto
   limpio; copia en `fuentes/mediciones/estado-inicial/`), el pipeline decide solo el sentido contrario de cada átomo. Lo de una
   cuenta sale de `local_estandar`, que inició sesión de verdad, y lo del equipo, de `local_admin`.
+  - **Por qué cada una (M-02 de R):**
+    - Lo del equipo sale de `local_admin` porque el programa corre siempre como administrador (P-13). Donde las dos difieren,
+      `local_admin` es la que coincide con Microsoft: `CrashDumpEnabled` 7, el volcado automático.
+    - Lo de la cuenta sale de `local_estandar`. La cuenta de administrador parece un perfil que nunca inició sesión: tiene 0
+      aplicaciones instaladas y 10 valores de cuenta que no existen. No representa la cuenta de una persona.
+    - Las dos son del mismo punto limpio y difieren en dos valores del equipo: `CrashDumpEnabled` (3 en la cuenta común, 7 en la
+      de administrador) y Recall (`DisabledWithPayloadRemoved` y `Disabled`). No se sabe por qué. Una medición nueva de la cuenta
+      de administrador, con la sesión iniciada, lo aclararía.
+    - La pantalla no depende de esto: siempre muestra lo que lee en cada equipo. La referencia decide solo qué valor se marca
+      como viene Windows. En un equipo donde no coincide, «Ahora» muestra el valor real o «Sin configurar».
   - Un valor de registro que no existe se quita, y uno que existe con otro dato se escribe con ese dato. Una tarea o una
     característica habilitada se habilita, y un servicio vuelve a su inicio de fábrica. Las cuatro cosas son como viene Windows.
     La fuente es la medición (`manual`), y se suma la de Microsoft del átomo original cuando la hay.
@@ -253,13 +263,16 @@ los textos.
     - La impresora predeterminada vuelve a 4294967295, el dato medido, en lugar de 0.
     - La disposición predeterminada del menú Inicio es quitar el valor, no escribir 0.
   - Las dos opciones de la búsqueda de la barra (oculta, 0, y solo icono, 1) escriben el mismo valor, así que quedan en un solo
-    desplegable con el cuadro de fábrica (2). La opción del icono no lleva ajuste propio.
+    desplegable con el cuadro de fábrica (2).
   - Cada interruptor lleva en `titulos.json` su `forma` (activado, activada, activados o activadas). La decidió un guion
     por la terminación del sustantivo principal, y después la corregí leyendo los 227: «Programa», «Portapapeles», «Red»,
     «Conexión», «Tu cuenta», «Más procesador» y los nombres propios («OneDrive», «Click to Do» → activado).
   - Quedan 234 ajustes (227 interruptores y 7 desplegables) y 306 átomos nuevos. 3 interruptores, documentados pero sin medir,
-    no se marcan como viene Windows: PowerShell 2, la impresora XPS y el inventario de programas. Las otras 65 opciones quedan
-    con un solo sentido: las irreversibles, las aplicaciones, las 6 sin valor de fábrica y la del icono de la búsqueda.
+    no se marcan como viene Windows: PowerShell 2, la impresora XPS y el inventario de programas. Las otras 64 opciones quedan
+    con un solo sentido: las irreversibles, las aplicaciones y las 6 sin valor de fábrica.
+  - La acción del icono de la búsqueda sale del catálogo (M-01 de R). Repetía el valor «Solo icono» y no se excluía con los
+    otros valores al elegirlos. Su átomo sigue en el catálogo como ese valor (`"valor": "atomo"` en `titulos.json`), así que
+    los respaldos que lo nombran se revierten igual: un respaldo guarda átomos, no opciones.
 
 ## Alternativas
 - **Desactivar = revertir.** No sirve en un equipo que el programa nunca tocó, y depende de un respaldo. Descartado por P-54.
