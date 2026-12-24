@@ -67,7 +67,7 @@ Desactivar no es lo mismo que revertir. **Desactivar** pone el ajuste en ese val
 Las opciones de la 0.4.0, con otra forma de usarlas:
 
 - **Activar y desactivar.** 234 ajustes van en los dos sentidos. Antes eran preguntas de Sí o No y la única vuelta era Revertir.
-- **El estado actual a la vista.** Si el programa no puede saberlo, dice "Sin configurar", "Otro valor" o "No se pudo leer"; no adivina.
+- **El estado actual a la vista.** Si el valor no está escrito dice "Sin configurar"; si no es ninguno de los que ofrece, "Otro valor"; y si no lo puede leer, "No se pudo leer". No adivina.
 - **Desplegables.** 7 de esos ajustes tienen más de dos valores, como la búsqueda de la barra de tareas: oculta, solo icono o cuadro de búsqueda.
 - **Volver a como viene Windows.** El valor que trae Windows está marcado con un asterisco.
 - **64 acciones** siguen con un solo sentido, casi todas para quitar aplicaciones.
