@@ -134,3 +134,57 @@ de publicar o anotar como conocidos, y cinco menores.
 - No leí uno por uno los 234 títulos ni las 1359 claves de texto. Miré una muestra y los casos que pidió la orquestadora.
 - El código nuevo contra el de las fuentes; solo comparé textos.
 - Que el contenido de las páginas de Microsoft citadas diga lo que dice la evidencia.
+
+# Segunda revisión: solo `09a1613..a6d7335`
+
+**Veredicto: `a6d7335` no es apto todavía, por una sola línea de una prueba (C-01).** El programa y los datos están bien: con
+esa línea corregida y la serie de Pester en verde, es apto como 0.5.0. No corrí Pester ni la VM.
+
+## Lo que pidió la primera revisión
+| Punto | Estado |
+|---|---|
+| M-01 | Corregido. Salió la acción repetida, y elegir una acción o un valor suelta lo que choca, con aviso. [L] |
+| M-02 | Corregido: el ADR 0024 dice cuál es la referencia y por qué. Una frase quedó vieja (C-02). |
+| B-01 | Corregido: las 18 descripciones ya no dicen «directiva». [C] |
+| B-02 | Corregido: las 306 descripciones que nombran un valor usan la etiqueta exacta de su ajuste. [C] |
+| B-03 | Corregido: Riesgo y Atención llevan «Con «valor»:», y «Si no elegís nada» ya no habla de una opción aplicada. [L] |
+| B-04 | Corregido: Espacio abre el desplegable cerrado y no elige nada. [L] |
+| B-05 | Sin cambios y sin un motivo que alcance (C-03). |
+
+## M-01, casos raros [L]
+- **Varios choques a la vez:** `Remove-Choques` recorre toda la elección; saca cada uno y da un aviso por cada uno.
+- **En los dos sentidos:** mira `relaciones.conflictos` del nuevo y del que ya estaba.
+- **Volver a elegir o desmarcar:** solo saca lo propio. No repone lo que se había soltado, y ya se avisó.
+- **Desde un desplegable o con Espacio en la fila:** los dos caminos pasan por `Set-Valor`. El valor de la opción va por
+  `Switch-Con`, que también suelta los valores que chocan.
+- **La prueba fallaría sin el arreglo:** quedarían `g1.04,suelta=otro` en los dos pasos, y espera uno solo.
+- **Sin cubrir:** marcar un grupo entero no suelta un valor que choque; el plan frenaría con la pantalla de conflicto, sin
+  cambiar nada. Hoy no puede pasar: no queda ningún choque entre opciones o ajustes distintos. [C]
+
+## Datos [C]
+- `correr.py`: `RESULTADO: OK`, 449/449 y 6307/6307 vectores, 711/711 átomos con vector. `ajustes.py --verificar`: nada que
+  cambiar. Los 13 hash del manifiesto coinciden con los archivos.
+- El catálogo pasa de 299 a 298 opciones y sigue con 711 átomos, todos con dueño. «Solo icono» sigue como valor.
+- Los textos nuevos son plantillas propias y frases cortas de la interfaz. No veo texto de las fuentes; no repetí la
+  comparación automática. [L]
+
+## Hallazgos
+### C-01 (medio, **frena**; B). Una prueba espera la cantidad de opciones de antes
+- `pruebas/pester/detalle.Tests.ps1:75` espera `299 1716` (opciones y fuentes). Recorre el catálogo real, que sin
+  `barra.busqueda-icono` y sus 6 fuentes da `298 1710`. [C, contado en el catálogo]
+- La serie va a dar una falla. Es la prueba la que quedó vieja, no el programa.
+
+### Menores, no frenan
+- **C-02 (A):** `docs/adr/0024-activar-y-desactivar.md:247-249` dice que una medición nueva de la cuenta de administrador, con
+  la sesión iniciada, aclararía la diferencia. Ya se hizo: dio `CrashDumpEnabled` 3, así que no depende del tipo de cuenta y
+  la causa sigue sin saberse. Los números 3 y 7 siguen siendo ciertos como lo que dice cada archivo. Elegir 7 se sostiene
+  por la documentación de Microsoft.
+- **C-03 (A):** el mismo ADR dice que la impresora XPS y el inventario están «sin medir», pero la primera revisión encontró su
+  lectura en la medición (B-05). Falta marcar el valor o corregir el motivo. La pantalla dice bien el estado.
+- **C-04 (orquestadora):** `README.md:71` dice 299 opciones; son 298. Conviene corregirlo con el resto del README, que todavía
+  explica Sí y No (líneas 53 y 85), al preparar la publicación.
+
+## Cambios que la primera revisión no había pedido
+- La lista muestra el riesgo de un ajuste solo si el valor elegido, o el actual si no se eligió nada, es el que lo tiene. Es
+  correcto: lo que no se deshace o borra datos se ve siempre (P-46), y el riesgo aparece al elegir ese valor. [L]
+- No encontré regresiones en el programa. [L]
