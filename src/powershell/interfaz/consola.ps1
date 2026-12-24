@@ -63,7 +63,13 @@ function Get-ValorOpcion($App, [string]$Id) {
     $o = @($App.PorCaracteristica[$Id].atomos)
     foreach ($v in $App.Catalogo.Ajustes[$Id].valores) { $a = @($v.atomos); if ($a.Count -eq $o.Count -and -not @($a | Where-Object { $o -cnotcontains $_ }).Count) { return $v.id } }
 }
-function Get-EtiquetaValor($App, [string]$Id, $Valor) { if ($Valor.estado) { Get-Texto $App.Catalogo.Textos "ui.ajuste.$($Valor.estado)" } else { Get-Texto $App.Catalogo.Textos "ajuste.$Id.valor.$($Valor.id)" } }
+# La etiqueta del valor en el catálogo (ajuste.<opción>.valor.<id>, que concuerda con el título); en un interruptor sin ella,
+# la de su estado en ui.json
+function Get-EtiquetaValor($App, [string]$Id, $Valor) {
+    $t = $App.Catalogo.Textos; $k = "ajuste.$Id.valor.$($Valor.id)"
+    if ($Valor.estado -and -not (Test-Texto $t $k)) { return Get-Texto $t "ui.ajuste.$($Valor.estado)" }
+    Get-Texto $t $k
+}
 # El nombre de la función para un ajuste (U-1); el de la opción para lo demás
 function Get-TituloOpcion($App, [string]$Id) { $t = $App.Catalogo.Textos; if ($App.Ajustes[$Id] -and (Test-Texto $t "ajuste.$Id.titulo")) { Get-Texto $t "ajuste.$Id.titulo" } else { Get-Texto $t "caracteristica.$Id.titulo" } }
 # Lo que dice la columna Ahora de un ajuste
