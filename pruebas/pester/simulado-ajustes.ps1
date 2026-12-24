@@ -19,6 +19,7 @@ $TextosAjustes = [ordered]@{
     'ui.pie.elegir_valor' = 'Espacio: elegir   Enter o Esc: cerrar'
     'ui.aviso.valor_actual' = 'Ese valor es el que ya tiene: no hay nada que cambiar.'
     'ui.marca.elegido' = '(•)'
+    'ui.detalle.con_valor' = 'Con «{valor}»: {texto}'
     'ui.marca.no_elegido' = '( )'
 }
 function Get-IdSimulado([string]$De) { $h = [Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($De)); 'reg-' + -join @($h[0..7] | ForEach-Object { $_.ToString('x2') }) }

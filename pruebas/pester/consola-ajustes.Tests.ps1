@@ -58,6 +58,29 @@ Describe 'Ajustes en la consola, con datos simulados' {
         @($r.app.Ajustes.Keys | Where-Object { -not $cr.Textos.ContainsKey("ajuste.$_.titulo") }) -join ', ' | Should BeExactly ''
         Get-Suelto $r.texto | Should BeExactly ''
     }
+    It 'en cada ajuste del catálogo, el panel y el detalle dicen a qué valor corresponden la descripción y los avisos; en una acción, no' {
+        $app = Get-AppDe $catalogo $true; $t = $catalogo.Textos; $mal = @()
+        foreach ($id in @($app.Ajustes.Keys | Sort-Object)) {
+            $aj = $app.Ajustes[$id]; $valor = Get-EtiquetaValor $app $id (Get-Valor $app $id $aj.opcion); $desc = Get-Texto $t "caracteristica.$id.descripcion"
+            $con = Get-Texto $t 'ui.detalle.con_valor' @{ valor = $valor; texto = $desc }
+            $f = New-FilaOpcion $app $id; $otro = @($f.valores | Where-Object { $_.valor -cne $aj.opcion })[0]
+            foreach ($x in @(@('ajuste', $f), @("valor $($otro.valor)", $otro))) {
+                $l = @(Get-DetalleFila $app $x[1]); $i = [array]::IndexOf(@($l | ForEach-Object { $_.t }), $con)
+                if ($i -lt 0) { $mal += "$id ($($x[0])): sin «Con $valor»"; continue }
+                if (@($l | Where-Object { $_.t -ceq $desc }).Count) { $mal += "$id ($($x[0])): la descripción sola" }
+                # Lo que sigue (avisos, riesgo, alcance) va debajo del valor; lo de antes es el título y la lista de valores
+                $sueltas = @($l | Select-Object -Skip ($i + 1) | Where-Object { -not $_.fin -and [int]$_.s -lt 2 }); if ($sueltas.Count) { $mal += "$id ($($x[0])): fuera del valor: $($sueltas[0].t)" }
+                $antes = @($l | Select-Object -First $i | Where-Object { $_.c -ceq 'Red' -or $_.c -ceq 'Yellow' }); if ($antes.Count) { $mal += "$id ($($x[0])): aviso antes del valor: $($antes[0].t)" }
+            }
+            $d = @(Get-DetalleCompleto $app $f | ForEach-Object { $_.t })
+            foreach ($k in 'ui.detalle.cambia', 'ui.detalle.revertir') { if ($d -cnotcontains (Get-Texto $t 'ui.detalle.con_valor' @{ valor = $valor; texto = (Get-Texto $t $k) })) { $mal += "$id (detalle): $k sin su valor" } }
+        }
+        $mal -join "`n" | Should BeExactly ''
+        @($app.Ajustes.Keys).Count | Should BeGreaterThan 200
+        # Una acción no tiene valores: su descripción va sola
+        $a = @($catalogo.Caracteristicas | Where-Object { -not $app.Ajustes[$_.id] -and $app.Visibles -contains $_ })[0]
+        $l = @(Get-DetalleFila $app (New-FilaOpcion $app $a.id) | ForEach-Object { $_.t }); $l -ccontains (Get-Texto $t "caracteristica.$($a.id).descripcion") | Should Be $true
+    }
     It 'con R se revierten desde la pantalla los respaldos de la 0.1 a la 0.4 (P-57)' {
         $doc = Read-Json "$Repo\pruebas\vectores\contrato\respaldo-anterior.json"
         $mal = foreach ($k in @($doc.casos | Where-Object { $_.caso -like '*-dos-atomos-que-comparten-claves-nuevas' })) {

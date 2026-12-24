@@ -281,10 +281,25 @@ function Get-DetalleNodo($App, $Fila) {
     foreach ($p in $Fila.partes) { New-Linea $App 'ui.formato.elemento' @{ titulo = $p.titulo } 'DarkGray' }
 }
 function Get-DetalleOpcion($App, $Fila) {
-    $t = $App.Catalogo.Textos; $atomos = @(Get-AtomosVisibles $App $App.PorCaracteristica[$Fila.opcion]); $avisos = @()
+    $t = $App.Catalogo.Textos; $atomos = @(Get-AtomosVisibles $App $App.PorCaracteristica[$Fila.opcion])
     @{ t = $Fila.titulo; c = 'Cyan'; s = 0 }
     # Los valores del ajuste, en su orden
     if ($Fila.ajuste) { $aj = $App.Ajustes[$Fila.opcion]; foreach ($v in $aj.valores) { $x = Get-EtiquetaValor $App $Fila.opcion $v; if ($aj.estado -ceq 'actual' -and $v.id -ceq $aj.valor) { $x += ' · ' + (Get-Texto $t 'ui.ajuste.actual') }; if ($v.como_viene_windows) { $x += ' · ' + (Get-Texto $t 'ui.ajuste.como_viene_windows') }; New-Linea $App 'ui.formato.elemento' @{ titulo = $x } 'DarkGray' } }
+    # En un ajuste, la descripción, los avisos y el riesgo son del valor que tiene los átomos de la opción: van debajo de
+    # «Con <valor>:», para que no parezcan del otro
+    $con = Get-ValorDescrito $App $Fila.opcion
+    if ($con) { $x = @(Get-DetalleDeValor $App $Fila $atomos); $x[0]; foreach ($l in @($x | Select-Object -Skip 1)) { if ($l.fin) { $l } else { $l.s = [int]$l.s + 2; $l } }; return }
+    Get-DetalleDeValor $App $Fila $atomos
+}
+# La etiqueta del valor que describe la opción de un ajuste (el de sus átomos); nada si no es un ajuste
+function Get-ValorDescrito($App, [string]$Id) {
+    $aj = $App.Ajustes[$Id]; if (-not $aj) { return }
+    Get-EtiquetaValor $App $Id (Get-Valor $App $Id $aj.opcion)
+}
+# Las líneas del panel que siguen al título. En un ajuste, la primera es la descripción con su valor y las demás van debajo
+function Get-DetalleDeValor($App, $Fila, $atomos) {
+    $t = $App.Catalogo.Textos; $avisos = @(); $con = Get-ValorDescrito $App $Fila.opcion
+    if ($con) { New-Linea $App 'ui.detalle.con_valor' @{ valor = $con; texto = (Get-Texto $t "caracteristica.$($Fila.opcion).descripcion") } }
     Get-SeccionPeligro $App $atomos
     # Lo más grave primero, sin repetir
     foreach ($n in ($script:Alertas.Count - 1)..1) { foreach ($a in $atomos) { foreach ($l in Get-AvisosCambio $App $a) { if ($l.n -eq $n) { $l.s = 0; $avisos += $l } } } }
@@ -294,7 +309,7 @@ function Get-DetalleOpcion($App, $Fila) {
     # RF-09: las directivas que la organización puede pisar
     $adm = $App.Sistema.Entorno.administracion; $pisan = @($atomos | ForEach-Object { $_.efectos.directiva.pisable_por })
     if (($adm.dominio -and $pisan -ccontains 'gpo_dominio') -or ($adm.mdm -and $pisan -ccontains 'mdm')) { New-Linea $App 'ui.opcion.pisable' @{} 'Yellow' }
-    New-Linea $App "caracteristica.$($Fila.opcion).descripcion"
+    if (-not $con) { New-Linea $App "caracteristica.$($Fila.opcion).descripcion" }
     $alcance = 'usuario'; if (@($atomos | Where-Object { $_.alcance -cne 'usuario' }).Count) { $alcance = 'sistema' }
     $despues = Get-Requiere @($atomos | ForEach-Object { , @('aplicado', $_.efectos.requiere) })
     New-Linea $App 'ui.opcion.detalle' @{ alcance = (Get-Texto $t "ui.alcance.$alcance"); despues = (Get-Texto $t "ui.despues.$despues") } 'DarkGray'

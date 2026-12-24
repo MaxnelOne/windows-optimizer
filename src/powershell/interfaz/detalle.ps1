@@ -126,13 +126,21 @@ function Get-DetalleFuentes($App, $Atomos) {
 }
 
 # La página entera. Van todos los cambios de la opción, también los que no se pueden aplicar en este equipo
+function Get-Cabeza($App, [string]$Clave, [string]$Con) {
+    if (-not $Con) { return New-Linea $App $Clave @{} 'Cyan' }
+    New-Linea $App 'ui.detalle.con_valor' @{ valor = $Con; texto = (Get-Texto $App.Catalogo.Textos $Clave) } 'Cyan'
+}
 function Get-DetalleCompleto($App, $Fila) {
     if ($Fila.nodo) { return Get-DetalleFila $App $Fila }
+    # Parado en un valor abierto: el detalle de su ajuste
+    if ($Fila.valor_de) { $Fila = New-FilaOpcion $App $Fila.opcion }
     $atomos = @(foreach ($x in $App.PorCaracteristica[$Fila.opcion].atomos) { $App.Catalogo.PorId[$x] }); $n = 0; $vacia = @{ t = ''; s = 0 }
     Get-DetalleOpcion $App $Fila | Where-Object { -not $_.fin }
-    $vacia; New-Linea $App 'ui.detalle.cambia' @{} 'Cyan'
+    # En un ajuste, lo que cambia y lo que vuelve es del valor descrito, y lo dice (como el panel)
+    $con = Get-ValorDescrito $App $Fila.opcion
+    $vacia; Get-Cabeza $App 'ui.detalle.cambia' $con
     foreach ($a in $atomos) { $n++; Get-DetalleCambio $App $a $n $atomos.Count (Get-Texto $App.Catalogo.Textos "caracteristica.$($Fila.opcion).titulo") }
     $vacia; New-Linea $App 'ui.detalle.si_no' @{} 'Cyan'; New-Linea $App 'ui.detalle.no' @{} '' 2
-    $vacia; New-Linea $App 'ui.detalle.revertir' @{} 'Cyan'; Get-DetalleReversion $App $atomos
+    $vacia; Get-Cabeza $App 'ui.detalle.revertir' $con; Get-DetalleReversion $App $atomos
     $vacia; New-Linea $App 'ui.detalle.fuentes' @{} 'Cyan'; Get-DetalleFuentes $App $atomos
 }
