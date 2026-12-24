@@ -10,8 +10,12 @@ Si el script termina con 3010 (el codigo de Windows para "hace falta reiniciar")
 se reinicia y el script corre otra vez con OPTLAB_FASE uno mas. No pide administrador en la PC: alcanza con
 "Administradores de Hyper-V". Ver pruebas\laboratorio\hyperv\README.md.
 
-Codigos de salida: 0 bien - 1 el script termino con error - 2 se agoto el tiempo (o la salida crecio de
-mas) - 3 no hay VM libre (o memoria para prenderla) - 4 error del laboratorio - 5 la VM no se pudo apagar
+La consola de cada fase se copia al equipo mientras corre (resultados\<corrida>\salida\consola*.txt).
+Antes de cada fase se frena el mantenimiento automatico de Windows (MSchedExe Stop: no cambia su configuracion),
+para que no deje en cola la tarea de la prueba.
+
+Codigos de salida: 0 bien - 1 el script termino con error - 2 se agoto el tiempo, paso -Silencio sin salida
+nueva (o la salida crecio de mas) - 3 no hay VM libre (o memoria para prenderla) - 4 error del laboratorio - 5 la VM no se pudo apagar
 
 .EXAMPLE
 powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\correr.ps1 -Script pruebas\laboratorio\hyperv\pruebas\humo.ps1
@@ -41,7 +45,9 @@ param(
     # Una VM en particular; sin esto, la primera libre de las anotadas en -Datos
     [string]$Maquina = '',
     # Lo que dejo crear-vm.ps1: nombre de la VM, cuenta y clave. Fuera del repo
-    [string]$Datos = 'D:\VMs\OptLab-W11\laboratorio.json'
+    [string]$Datos = 'D:\VMs\OptLab-W11\laboratorio.json',
+    # Minutos sin salida nueva (consola ni archivos) antes de cortar la fase; 0 = sin limite. Acepta decimales
+    [ValidateRange(0, 2880)][double]$Silencio = 10
 )
 $ErrorActionPreference = 'Stop'
 $reloj = [Diagnostics.Stopwatch]::StartNew()
@@ -58,7 +64,7 @@ $carpeta = [IO.Path]::Combine($resultados, $nombre)
 $entrada = [IO.Path]::Combine($carpeta, 'entrada'); $salida = [IO.Path]::Combine($carpeta, 'salida')
 $informe = [ordered]@{
     laboratorio = 'hyperv'; estado = 'error_laboratorio'; codigo_script = $null; mensaje = $null; script = $Script; cuenta = $Cuenta
-    red = [bool]$ConRed; reinicios = 0; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
+    red = [bool]$ConRed; reinicios = 0; segundos_en_cola = 0; silencio_minutos = $Silencio; fases = @(); powershell = $null; windows = $null; vm = $null; vm_apagada = $null
     segundos = 0; segundos_restaurar = $null; segundos_script = $null; carpeta = $carpeta; resultado_sha256 = $null
 }
 $codigo = 4; $vmNombre = $null; $mutex = $null; $tomado = $false; $arranque = $null; $arranqueTomado = $false; $sesion = $null; $trabajoSesion = $null; $borrarSalida = $false
@@ -290,6 +296,9 @@ try {
         Invoke-Command -Session $sesion -ArgumentList ($lineas -join "`r`n"), $Cuenta, $d.usuario -ScriptBlock {
             param($cmd, $cuenta, $usuario)
             [IO.File]::WriteAllText('C:\OptLab\local\correr.cmd', $cmd + "`r`n", [Text.Encoding]::ASCII)
+            # Si el mantenimiento automatico esta corriendo, se frena: con el, la tarea de la prueba puede quedar en cola
+            $msched = "$env:SystemRoot\System32\MSchedExe.exe"
+            if (Test-Path $msched) { & $msched Stop 2>$null | Out-Null }
             if ($cuenta -ne 'administrador') {
                 $a = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\cmd.exe" -Argument '/d /c C:\OptLab\local\correr.cmd'
                 $p = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
@@ -308,24 +317,46 @@ try {
         }
         # Espera a que termine la fase; si las sesiones se cortan, es que la VM se reinicio
         $fin = $null; $motivo = $null; $reiniciada = $false; $errores = 0
+        # Consola en vivo: lo nuevo desde $pos se agrega a la copia local. Silencio: desde el ultimo cambio
+        $pos = 0L; $ultimoTamano = -1L; $quieto = [Diagnostics.Stopwatch]::StartNew(); $enCola = $null
+        $consolaLocal = [IO.Path]::Combine($salida, $consola)
+        [void][IO.Directory]::CreateDirectory($salida); [IO.File]::WriteAllBytes($consolaLocal, [byte[]]@())
         while ($null -eq $fin) {
             if ((Restante) -le 0) { $motivo = 'tiempo'; break }
             Start-Sleep -Seconds 2
             $cortada = $false
             try {
-                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida, $Cuenta -ErrorAction Stop -ScriptBlock {
-                    param($vig, $cuenta)
-                    $cod = $null
+                $e = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida, $Cuenta, $consola, $pos -ErrorAction Stop -ScriptBlock {
+                    param($vig, $cuenta, $consola, $pos)
+                    $cod = $null; $estado = $null
                     if ($cuenta -ne 'administrador') {
                         $i = Get-ScheduledTaskInfo -TaskName 'OptLab-Prueba'
-                        if ((Get-ScheduledTask -TaskName 'OptLab-Prueba').State -ne 'Running' -and $i.LastTaskResult -notin 267009, 267011, 267045) {
+                        $estado = "$((Get-ScheduledTask -TaskName 'OptLab-Prueba').State)"
+                        if ($estado -ne 'Running' -and $i.LastTaskResult -notin 267009, 267011, 267045) {
                             $cod = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$i.LastTaskResult), 0)
                         }
+                        # En cola: se vuelve a frenar el mantenimiento automatico
+                        if ($estado -eq 'Queued') { $m = "$env:SystemRoot\System32\MSchedExe.exe"; if (Test-Path $m) { & $m Stop 2>$null | Out-Null } }
                     }
-                    @{ codigo = $cod; tamano = [long](& ([scriptblock]::Create($vig))); arranque = [Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime) }
+                    $nuevo = [byte[]]@()
+                    $f = "C:\OptLab\salida\$consola"
+                    if ([IO.File]::Exists($f)) {
+                        $s = New-Object IO.FileStream($f, 'Open', 'Read', 'ReadWrite, Delete')
+                        try { if ($s.Length -gt $pos) { $s.Position = $pos; $n = [int][Math]::Min($s.Length - $pos, 1MB); $nuevo = New-Object byte[] $n; $n = $s.Read($nuevo, 0, $n); if ($n -lt $nuevo.Length) { $nuevo = $nuevo[0..($n - 1)] } } }
+                        finally { $s.Dispose() }
+                    }
+                    @{ codigo = $cod; estado = $estado; nuevo = $nuevo; tamano = [long](& ([scriptblock]::Create($vig))); arranque = [Management.ManagementDateTimeConverter]::ToDmtfDateTime((Get-CimInstance Win32_OperatingSystem).LastBootUpTime) }
                 }
                 $errores = 0
+                $nuevo = [byte[]]@($e.nuevo)
+                if ($nuevo.Length) {
+                    $fs = New-Object IO.FileStream($consolaLocal, 'Append', 'Write', 'Read'); try { $fs.Write($nuevo, 0, $nuevo.Length) } finally { $fs.Dispose() }
+                    $pos += $nuevo.Length
+                }
+                if ($e.tamano -ne $ultimoTamano) { $ultimoTamano = $e.tamano; $quieto.Restart() }
+                if ($e.estado -eq 'Queued') { if (-not $enCola) { $enCola = [Diagnostics.Stopwatch]::StartNew() } } elseif ($enCola) { $informe.segundos_en_cola += [Math]::Round($enCola.Elapsed.TotalSeconds, 1); $enCola = $null }
                 if ($e.arranque -ne $boot) { $cortada = $true }
+                elseif ($Silencio -gt 0 -and $quieto.Elapsed.TotalMinutes -ge $Silencio) { $motivo = 'silencio'; break }
                 elseif ($e.tamano -gt $topeSalida) { $motivo = 'tamano'; break }
                 elseif ($Cuenta -ne 'administrador') { if ($null -ne $e.codigo) { $fin = [int]$e.codigo } }
                 elseif ($job.State -eq 'Completed') {
@@ -363,7 +394,12 @@ try {
         if ($motivo) {
             $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
             $informe.estado = 'cortado'; $codigo = 2; $borrarSalida = $motivo -eq 'tamano'
-            $informe.mensaje = if ($motivo -eq 'tiempo') { "Se agoto el tiempo limite de $TiempoLimite s en la fase $fase" } else { "La salida paso los $($topeSalida / 1MB) MB" }
+            $informe.mensaje = switch ($motivo) {
+                'tiempo' { "Se agoto el tiempo limite de $TiempoLimite s en la fase $fase" }
+                'silencio' { "La fase $fase paso $Silencio min sin salida nueva (consola ni archivos): se corto" }
+                default { "La salida paso los $($topeSalida / 1MB) MB" }
+            }
+            Write-Warning $informe.mensaje
             break
         }
         if ($reiniciada) {
