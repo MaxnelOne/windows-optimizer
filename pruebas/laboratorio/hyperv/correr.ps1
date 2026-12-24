@@ -293,12 +293,17 @@ try {
             'cd /d C:\OptLab\local',
             "`"$exe`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"C:\OptLab\entrada\repo\$relScript`" $Argumentos >`"C:\OptLab\salida\$consola`" 2>&1",
             'exit /b %errorlevel%')
-        Invoke-Command -Session $sesion -ArgumentList ($lineas -join "`r`n"), $Cuenta, $d.usuario -ScriptBlock {
+        $mant = Invoke-Command -Session $sesion -ArgumentList ($lineas -join "`r`n"), $Cuenta, $d.usuario -ScriptBlock {
             param($cmd, $cuenta, $usuario)
             [IO.File]::WriteAllText('C:\OptLab\local\correr.cmd', $cmd + "`r`n", [Text.Encoding]::ASCII)
             # Si el mantenimiento automatico esta corriendo, se frena: con el, la tarea de la prueba puede quedar en cola
+            # El mantenimiento lanza tareas por todo el programador: se cuentan las que corren antes y despues de frenarlo
+            $corriendo = { @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.State -eq 'Running' -and $_.TaskName -ne 'OptLab-Prueba' }).Count }
             $msched = "$env:SystemRoot\System32\MSchedExe.exe"
-            if (Test-Path $msched) { & $msched Stop 2>$null | Out-Null }
+            $mant = [ordered]@{ tareas_antes = (& $corriendo); codigo = $null; tareas_despues = $null }
+            if (Test-Path $msched) { & $msched Stop 2>$null | Out-Null; $mant.codigo = $LASTEXITCODE }
+            Start-Sleep -Seconds 3
+            $mant.tareas_despues = (& $corriendo)
             if ($cuenta -ne 'administrador') {
                 $a = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\cmd.exe" -Argument '/d /c C:\OptLab\local\correr.cmd'
                 $p = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
@@ -309,6 +314,7 @@ try {
                 [void](Register-ScheduledTask -TaskName 'OptLab-Prueba' -Action $a -Principal $p -Settings $c)
                 Start-ScheduledTask -TaskName 'OptLab-Prueba'
             }
+            $mant
         }
         if ($Cuenta -eq 'administrador') {
             $trabajoSesion = Open-Sesion 60
@@ -390,7 +396,7 @@ try {
             }
         }
         if ($trabajoSesion) { Remove-PSSession $trabajoSesion -ErrorAction SilentlyContinue; $trabajoSesion = $null }
-        $registro = [ordered]@{ fase = $fase; codigo = $fin; reinicio = $null; segundos = 0 }
+        $registro = [ordered]@{ fase = $fase; codigo = $fin; reinicio = $null; segundos = 0; mantenimiento = [ordered]@{ tareas_antes = $mant.tareas_antes; codigo = $mant.codigo; tareas_despues = $mant.tareas_despues } }
         if ($motivo) {
             $registro.segundos = [Math]::Round($t0.Elapsed.TotalSeconds, 1); $informe.fases += $registro
             $informe.estado = 'cortado'; $codigo = 2; $borrarSalida = $motivo -eq 'tamano'
@@ -426,11 +432,20 @@ try {
 
     # Los resultados, salvo que hayan crecido de mas
     if ($sesion -and -not $borrarSalida) {
+        # Si se corto, primero se para la prueba: si no, su consola queda abierta y no se puede copiar
+        if ($codigo -eq 2) { Invoke-Command -Session $sesion -ErrorAction SilentlyContinue -ScriptBlock { Stop-ScheduledTask -TaskName 'OptLab-Prueba' -ErrorAction SilentlyContinue; Get-Process cmd, powershell, pwsh -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Id -ne $PID } | Stop-Process -Force -ErrorAction SilentlyContinue } }
+        # Se trae a una carpeta aparte y se pasa encima solo si llego entera: una copia fallida no borra la consola en vivo
+        $traida = $salida + '.vm'
         try {
             $m = Invoke-Command -Session $sesion -ArgumentList $vigilarSalida -ScriptBlock { param($vig) [long](& ([scriptblock]::Create($vig))) }
-            if ($m -le $topeSalida) { Copy-Item -FromSession $sesion -Path 'C:\OptLab\salida\*' -Destination $salida -Recurse -Force }
+            if ($m -le $topeSalida) {
+                [void][IO.Directory]::CreateDirectory($traida)
+                Copy-Item -FromSession $sesion -Path 'C:\OptLab\salida\*' -Destination $traida -Recurse -Force
+                Get-ChildItem -LiteralPath $traida -Force | Copy-Item -Destination $salida -Recurse -Force
+            }
         }
         catch { if ($codigo -eq 0) { throw "no se pudieron traer los resultados: $($_.Exception.Message)" } }
+        finally { if ([IO.Directory]::Exists($traida)) { [IO.Directory]::Delete($traida, $true) } }
     }
     $res = [IO.Path]::Combine($salida, 'resultado.json')
     if ([IO.File]::Exists($res)) { $informe.resultado_sha256 = (Get-FileHash -LiteralPath $res -Algorithm SHA256).Hash.ToLowerInvariant() }
