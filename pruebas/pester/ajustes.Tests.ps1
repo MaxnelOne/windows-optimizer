@@ -1,63 +1,62 @@
-﻿# La pantalla de Activar y Desactivar de la 0.5 (ADR 0024, P-54 a P-57), con los ajustes simulados de simulado-ajustes.ps1
-# mientras el motor no los trae.
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
+# Ajustes (ADR 0024): la clase del catálogo y el estado con lo que tiene la sesión. La regla del estado la fijan los vectores
+# de ajuste.json; acá, lo que los vectores no ven. Pester 3.4 ("Should Be", sin guion).
 . ([IO.Path]::Combine($PSScriptRoot, 'comun.ps1'))
-. ([IO.Path]::Combine($PSScriptRoot, 'comun-consola.ps1'))
-# Un tema con la opción suelta (desplegable de tres valores), el conjunto y un grupo de cuatro: las tres primeras son
-# interruptores y la cuarta, irreversible, queda como acción
-$c = New-CatalogoGrupos 1 4; [void](Add-AjustesSimulados $c 1)
-function New-SistemaVacio { $r = New-Object OptimizerRebuild.RegistroSimulado; $r.Sembrar("HKU\$Sid\Software"); $r.Sembrar('HKLM\SOFTWARE'); New-SistemaPrueba $r }
-function Get-Plano($R) { $R.texto -replace '[\u27E6\u27E7]', '' }
-# El renglón de una opción en el último cuadro dibujado
-function Get-RenglonDe($R, [string]$Titulo) { $q = @($R.app.Pantalla.Cuadros)[-1]; (@($q | Where-Object { ($_ -replace '[\u27E6\u27E7]', '') -match "^\S*\s+$([regex]::Escape($Titulo))\b" })[0]) -replace '[\u27E6\u27E7]', '' }
 
-Describe 'Ajustes en la consola, con datos simulados' {
-    It 'cada ajuste dice su valor, el desplegable lleva su marca y las acciones van aparte' {
-        $r = Invoke-Consola @('Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
-        $t | Should Match 'Ajuste\s+Ahora\s+Al aplicar'
-        Get-RenglonDe $r 'Conjunto' | Should Match 'Conjunto\s+riesgo medio\s+Activada \*$'
-        Get-RenglonDe $r 'Opción suelta' | Should Match 'Opción suelta ▾\s+Sin el valor \*$'
-        $t | Should Match 'Acciones: no son ajustes'
-        Get-Suelto $r.texto | Should BeExactly ''
+# Una copia del catálogo con un archivo de ajustes: la primera opción de un átomo de registro que pone un valor, más un valor
+# nuevo que lo quita (como viene Windows)
+function New-CatalogoConAjustes([string]$Carpeta, [switch]$HuellaMal) {
+    $origen = [IO.Path]::Combine($PSScriptRoot, '..', '..', 'catalogo')
+    & "$env:SystemRoot\System32\robocopy.exe" $origen $Carpeta /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    $cat = Open-Catalogo $Carpeta
+    $c = @($cat.Caracteristicas | Where-Object { $_.atomos.Count -eq 1 -and $cat.PorId[$_.atomos[0]].tipo -ceq 'registro' -and $cat.PorId[$_.atomos[0]].accion -ceq 'establecer_valor' })[0]
+    $a = $cat.PorId[$c.atomos[0]]; $b = [OptimizerRebuild.Json]::Copiar($a)
+    $b.id = 'reg-' + [OptimizerRebuild.Texto]::Sha256($Estricto.GetBytes("prueba $($a.id)")).Substring(0, 16); $b.accion = 'eliminar_valor'
+    [void]$b.Remove('valor'); [void]$b.Remove('tipo_dato')
+    $doc = @{ formato = 'ajustes'; version_esquema = $cat.Manifiesto.version_esquema; atomos = @($b)
+        ajustes = @(@{ caracteristica = $c.id; valores = @(@{ id = 'puesto'; atomos = @($a.id) }, @{ id = 'como-viene-windows'; atomos = @($b.id); como_viene_windows = $true }) }) }
+    $bytes = $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($doc)); [void][IO.Directory]::CreateDirectory("$Carpeta\ajustes"); [IO.File]::WriteAllBytes("$Carpeta\ajustes\prueba.json", $bytes)
+    $huella = [OptimizerRebuild.Texto]::Sha256($bytes); if ($HuellaMal) { $huella = '0' * 64 }
+    $m = $cat.Manifiesto; $m.archivos = @(@{ clase = 'ajustes'; ruta = 'ajustes/prueba.json'; sha256 = $huella }) + @($m.archivos)
+    [IO.File]::WriteAllBytes("$Carpeta\manifiesto.json", $Estricto.GetBytes([OptimizerRebuild.Json]::Archivo($m)))
+    @{ caracteristica = $c.id; puesto = $a.id; quitado = $b.id }
+}
+
+Describe 'La clase ajustes del catálogo' {
+    It 'sus átomos van con los demás, sin estar en ninguna característica, y el ajuste queda por su opción' {
+        $d = Join-Path $env:TEMP "ajustes-$PID"; if (Test-Path $d) { Remove-Item $d -Recurse -Force }
+        try {
+            $x = New-CatalogoConAjustes $d; $cat = Open-Catalogo $d
+            "$($null -ne $cat.PorId[$x.quitado]) $(@($cat.Atomos | Where-Object { $_.id -ceq $x.quitado }).Count)" | Should BeExactly 'True 1'
+            @($cat.Caracteristicas | Where-Object { $_.atomos -ccontains $x.quitado }).Count | Should Be 0
+            # Después de los de los lotes, aunque el manifiesto liste los ajustes antes
+            $aj = @{}; foreach ($f in $cat.Manifiesto.archivos) { if ($f.clase -ceq 'ajustes') { foreach ($y in ([OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText("$d\$($f.ruta)"))).atomos) { $aj[$y.id] = 1 } } }
+            $primera = [array]::IndexOf(@($cat.Manifiesto.archivos | ForEach-Object { $_.clase }), 'ajustes'); $primera -lt [array]::IndexOf(@($cat.Manifiesto.archivos | ForEach-Object { $_.clase }), 'lote') | Should Be $true
+            $marcas = -join @($cat.Atomos | ForEach-Object { if ($aj.ContainsKey($_.id)) { 'a' } else { 'l' } }); $marcas -cmatch '^l+a+$' | Should Be $true
+            @($cat.Ajustes[$x.caracteristica].valores | ForEach-Object { $_.id }) -join ',' | Should BeExactly 'puesto,como-viene-windows'
+        }
+        finally { Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue }
     }
-    It 'Espacio en un interruptor elige el otro valor, y otra vez lo saca' {
-        $r = Invoke-Consola @('Espacio', 'Esc') (New-SistemaVacio) $c
-        $r.app.Eleccion -join ',' | Should BeExactly 'junto'
-        Get-RenglonDe $r 'Conjunto' | Should Match 'Activada \*\s+→  Desactivada$'
-        $r = Invoke-Consola @('Espacio', 'Espacio', 'Esc') (New-SistemaVacio) $c
-        @($r.app.Eleccion).Count | Should Be 0
+    It 'un archivo de ajustes que no coincide con su huella hace que el catálogo no se use' {
+        $d = Join-Path $env:TEMP "ajustes-mal-$PID"; if (Test-Path $d) { Remove-Item $d -Recurse -Force }
+        try { [void](New-CatalogoConAjustes $d -HuellaMal); $null -eq (Open-Catalogo $d) | Should Be $true }
+        finally { Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue }
     }
-    It 'Enter muestra los valores; elegir uno lo deja para aplicar, y elegir el que ya tiene no cambia nada' {
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Esc') (New-SistemaVacio) $c; $t = Get-Plano $r
-        $t | Should Match 'Valores de Opción suelta'
-        $t | Should Match 'Sin el valor\s+actual · como viene Windows'
-        $r.app.Eleccion -join ',' | Should BeExactly 'suelta=otro'
-        Get-RenglonDe $r 'Opción suelta' | Should Match '→  Valor 1$'
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Enter', 'Esc') (New-SistemaVacio) $c
-        @($r.app.Eleccion).Count | Should Be 0
-        Get-Plano $r | Should Match 'Ese valor es el que ya tiene'
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Esc', 'Esc') (New-SistemaVacio) $c
-        @($r.app.Eleccion).Count | Should Be 0
+}
+
+Describe 'El estado de un ajuste con lo que tiene la sesión' {
+    $aj = @{ caracteristica = 'x'; valores = @(@{ id = 'apagada'; atomos = @('a') }, @{ id = 'como-viene'; atomos = @('b'); como_viene_windows = $true }) }
+    $det = @{ a = 'no_aplicado'; b = 'no_aplicado' }
+    It 'si falta el valor de todos los visibles es sin configurar; si existe con otro dato, otro valor' {
+        $falta = @{ a = @{ valor_existia = $false }; b = @{ valor_existia = $false } }; $otro = @{ a = @{ valor_existia = $true; valor = 7 }; b = @{ valor_existia = $true; valor = 7 } }
+        (Get-EstadoAjuste $aj $det @{ a = ''; b = '' } $falta).estado | Should BeExactly 'sin_configurar'
+        (Get-EstadoAjuste $aj $det @{ a = ''; b = '' } $otro).estado | Should BeExactly 'otro_valor'
     }
-    It 'un valor elegido se aplica con su plan y su respaldo, y se revierte' {
-        $s = New-SistemaVacio
-        $r = Invoke-Consola (@('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter') + $aplicar + @('Enter', 'Esc')) $s $c
-        Get-Plano $r | Should Match '1 cambio aplicado'
-        Get-RenglonDe $r 'Opción suelta' | Should Match 'Opción suelta ▾\s+Valor 1$'
-        $r = Invoke-Consola ($revertir + @('Enter', 'Esc')) $s $c
-        Get-RenglonDe $r 'Opción suelta' | Should Match 'Sin el valor \*$'
+    It 'sin lectura (no se pudo leer o no es de registro) no cuenta como que falta' {
+        (Get-EstadoAjuste $aj $det @{ a = ''; b = '' } @{ a = @{ valor_existia = $false } }).estado | Should BeExactly 'otro_valor'
     }
-    It 'con los 103 ajustes del catálogo, cada uno se ve con su título de función y un estado conocido, sin textos sueltos' {
-        $cr = $catalogo.Clone(); $cr.PorId = @{}; foreach ($x in $catalogo.Atomos) { $cr.PorId[$x.id] = $x }; $cr.Atomos = @($catalogo.Atomos); $cr.Ajustes = $null
-        $cr.Textos = New-Object 'Collections.Generic.Dictionary[string,object]' $catalogo.Textos
-        Add-AjustesDeArchivo $cr "$Repo\catalogo" | Should Be 103
-        $r = Invoke-Consola @('Esc') (New-SistemaPrueba (New-RegistroCatalogo)) $cr
-        @($r.app.Ajustes.Values | Where-Object { 'actual', 'a_medias', 'sin_configurar', 'otro_valor', 'no_se_pudo_leer' -cnotcontains $_.estado }).Count | Should Be 0
-        @($r.app.Ajustes.Keys | Where-Object { -not $cr.Textos.ContainsKey("ajuste.$_.titulo") }) -join ', ' | Should BeExactly ''
-        Get-Suelto $r.texto | Should BeExactly ''
-    }
-    It 'marcar el grupo elige el valor de cada opción, sin perder los valores elegidos en otras' {
-        $r = Invoke-Consola @('Abajo', 'Enter', 'Abajo', 'Abajo', 'Enter', 'Abajo', 'Abajo', 'Espacio', 'Esc') (New-SistemaVacio) $c
-        $r.app.Eleccion -join ',' | Should Match 'suelta=otro'
-        @($r.app.Eleccion | Where-Object { $_ -like 'g1.*' }).Count | Should BeGreaterThan 0
+    It 'un átomo con motivo no se ve: con un solo valor visible no es un ajuste' {
+        (Get-EstadoAjuste $aj @{ a = 'aplicado'; b = 'no_aplicado' } @{ a = ''; b = 'EDICION' } @{}).estado | Should BeExactly 'sin_ajuste'
+        $r = Get-EstadoAjuste $aj @{ a = 'aplicado'; b = 'no_aplicado' } @{ a = ''; b = '' } @{}; "$($r.estado) $($r.valor)" | Should BeExactly 'actual apagada'
     }
 }

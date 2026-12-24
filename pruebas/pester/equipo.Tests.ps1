@@ -209,4 +209,16 @@ Describe 'Servicios y tareas' {
         "$($c.instalado) $($c.aprovisionado)" | Should Be 'True True'
         $null -eq (Get-CapturaPaquete $eq 'appx' @{ nombre = 'Ejemplo.Imagen'; ambito = 'usuario'; sid = '' } $null) | Should Be $true
     }
+    It 'como Windows, la imagen lista la app de otra cuenta, y al simular eso no pasa a la cuenta (ADR 0024)' {
+        $eq = New-Object OptimizerRebuild.EquipoSimulado; $eq.SembrarApp('Ejemplo.Otra', $false, $true, $true, $false)
+        $img = @{ nombre = 'Ejemplo.Otra'; ambito = 'imagen' }; $cta = @{ nombre = 'Ejemplo.Otra'; ambito = 'usuario'; sid = $SidProceso }
+        $i = Get-CapturaPaquete $eq 'appx' $img $null; $u = Get-CapturaPaquete $eq 'appx' $cta $null
+        "$($i.instalado) $($u.instalado) $($u.aprovisionado)" | Should BeExactly 'True False True'
+        # -Simular copia lo leído del equipo real átomo por átomo, en cualquier orden
+        foreach ($orden in @($img, $cta), @($cta, $img)) {
+            $s = New-Object OptimizerRebuild.EquipoSimulado
+            foreach ($o in $orden) { Set-PaqueteSembrado $s 'appx' $o (Get-CapturaPaquete $eq 'appx' $o $null) $null }
+            "$((Get-CapturaPaquete $s 'appx' $img $null).instalado) $((Get-CapturaPaquete $s 'appx' $cta $null).instalado)" | Should BeExactly 'True False'
+        }
+    }
 }

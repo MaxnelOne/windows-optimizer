@@ -43,9 +43,10 @@ function Set-Equipamiento($Equipo, $De) {
     }
     foreach ($n in $De.apps.Keys) {
         $x = $De.apps[$n]; if ($null -eq $x) { $Equipo.ArrancarPaquete($n); continue }
-        $a = $Equipo.App($n, $null); $i = $a.Instalado; $p = $a.Aprovisionado
-        if ($x.ContainsKey('instalado')) { $i = $x.instalado }; if ($x.ContainsKey('aprovisionado')) { $p = $x.aprovisionado }
-        $Equipo.SembrarApp($n, $i, $p); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
+        $a = $Equipo.Guardada($n); $v = @{ instalado = $false; aprovisionado = $false; otras_cuentas = $false; preparado = $false }
+        if ($a) { $v = @{ instalado = $a.Instalado; aprovisionado = $a.Aprovisionado; otras_cuentas = $a.OtrasCuentas; preparado = $a.Preparado } }
+        foreach ($k in @($v.Keys)) { if ($x.ContainsKey($k)) { $v[$k] = [bool]$x[$k] } }
+        $Equipo.SembrarApp($n, $v.instalado, $v.aprovisionado, $v.otras_cuentas, $v.preparado); if ($x.falla) { $Equipo.Fallar($n, $x.falla) }
     }
     foreach ($k in 'caracteristicas', 'capacidades') {
         foreach ($n in $De[$k].Keys) {
@@ -280,6 +281,22 @@ function Test-VectorApertura($c, $at, $doc) {
     $b = @{}; foreach ($k in $c.contenido.Keys) { $b[$k] = $Estricto.GetBytes($c.contenido[$k]) }
     (Test-Catalogo $c.manifiesto $b), $c.espera
 }
+# Un respaldo que escribió una versión anterior (P-57): se deja en el disco, se abre como al arrancar y se revierte entero
+function Test-VectorRespaldoAnterior($c, $at, $doc) {
+    $texto = [OptimizerRebuild.Json]::Archivo($c.respaldo); $apertura = (Read-Documento $Esquemas $Estricto.GetBytes($texto)).como
+    $reg = New-RegistroSimulado $c.registro; $eq = New-EquipoSimulado $c.equipo; $s = New-SistemaPrueba $reg $null $eq; [void](Initialize-Raiz $s)
+    $dir = "$RaizPrueba\$($c.respaldo.id)"; $s.Disco.SembrarCarpeta($dir, $null); $s.Disco.SembrarArchivo("$dir\respaldo.json", $Estricto.GetBytes($texto))
+    $sesion = Open-Sesion $s; [void](Invoke-Revertir $s $sesion @(@{ id = $c.respaldo.id }))
+    $entradas = @(@(Get-RespaldoEnDisco $s)[0].entradas); [array]::Reverse($entradas)
+    $o = @{ apertura = $apertura; intentos = @($entradas | ForEach-Object { , (Get-Intento $_) }); registro_final = $reg.Volcado() }
+    $e = @{ apertura = $c.espera.apertura; intentos = $c.espera.intentos; registro_final = (Get-Volcado $c.espera.registro_final) }
+    if ($c.espera.ContainsKey('equipo_final')) { $o.equipo_final = $eq.Volcado(); $e.equipo_final = Get-VolcadoEquipo $c.espera.equipo_final }
+    $o, $e
+}
+function Test-VectorAjuste($c, $at, $doc) {
+    $vis = @($c.detecciones.Keys); if ($c.ContainsKey('visibles')) { $vis = @($c.visibles) }
+    (Get-EstadoValores $c.ajuste $c.detecciones $vis ([bool]$c.ausente)), $c.espera
+}
 function Test-VectorRequiere($c, $at, $doc) { (Get-Requiere $c.entradas), $c.espera }
 function Test-VectorInterrupcion($c, $at, $doc) { @(Get-Cierre $c.entradas), $c.espera }
 function Test-VectorFiltro($c, $at, $doc) {
@@ -349,7 +366,7 @@ function Test-VectorCarpeta($c, $at, $doc) {
 
 $script:Temas = @{ codificacion = 'Test-VectorCodificacion'; deteccion = 'Test-VectorDeteccion'; ida_y_vuelta = 'Test-VectorIdaYVuelta'; reversion_varias = 'Test-VectorReversionVarias'
     sesion = 'Test-VectorSesion'; espacio = 'Test-VectorEspacio'; reversion_entrada = 'Test-VectorReversionEntrada'; deshecho = 'Test-VectorDeshecho'; apertura = 'Test-VectorApertura'
-    vista = 'Test-VectorVista'; arbol = 'Test-VectorArbol'; requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
+    vista = 'Test-VectorVista'; arbol = 'Test-VectorArbol'; ajuste = 'Test-VectorAjuste'; respaldo_anterior = 'Test-VectorRespaldoAnterior'; requiere = 'Test-VectorRequiere'; interrupcion = 'Test-VectorInterrupcion'; filtro = 'Test-VectorFiltro'; plan = 'Test-VectorPlan'; raiz = 'Test-VectorRaiz'; carpeta = 'Test-VectorCarpeta' }
 
 # Corre un archivo entero: @{ total; mal = textos }
 # Con Caso, solo ese caso del archivo
