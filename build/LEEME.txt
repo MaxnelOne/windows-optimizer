@@ -6,11 +6,13 @@ CÓMO ABRIRLO
 2. Doble clic en Optimizador.cmd.
 3. Windows pide permiso de administrador. Sin ese permiso no se cambia nada.
 Todo se maneja con el teclado. Abajo de cada pantalla están las teclas que sirven ahí.
-Cada opción es una pregunta. Con Espacio la respondés: Sí o No.
-  Sí: se hace al aplicar.
-  No: el programa no toca ese ajuste. Tampoco lo revierte si ya estaba aplicado.
-Con D ves qué cambia exactamente y de qué fuentes sale.
-Antes de cambiar algo, el programa muestra la lista completa y te pide confirmar.
+La columna Ahora dice cómo está tu equipo, y Al aplicar, cómo va a quedar.
+Lo que no elegís, el programa no lo toca.
+  Espacio: cambia el valor de un ajuste o elige una acción.
+  Enter: muestra los valores de un ajuste que tiene más de dos (▾). Con Espacio elegís uno.
+  D: detalle. Qué cambia exactamente y de qué fuentes sale.
+  A: aplicar. Antes de cambiar algo, el programa muestra la lista completa y te pide confirmar.
+El asterisco (*) marca el valor que trae Windows.
 
 PROBARLO SIN CAMBIAR NADA
 Abrí una terminal en esta carpeta y escribí:
@@ -19,6 +21,9 @@ Se ve y se usa igual, pero no toca tu equipo ni pide permiso de administrador.
 
 DESHACER LOS CAMBIOS
 Abrí el programa, apretá R, elegí el respaldo y confirmá.
+Revertir no es lo mismo que Desactivar:
+  Desactivar pone el ajuste en ese valor, aunque nunca hayas usado el programa.
+  Revertir repone lo que había justo antes de un cambio hecho con el programa.
 Si otro programa cambió algo después, te pregunta antes de pisarlo.
 Las opciones que no se pueden deshacer o que borran datos llevan un aviso resaltado y se confirman escribiendo SI.
 
