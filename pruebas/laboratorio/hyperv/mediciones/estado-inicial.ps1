@@ -26,7 +26,9 @@ param(
     [Parameter(Mandatory)][string]$Sid,
     [Parameter(Mandatory)][string]$Salida,
     # JSON con un sistema simulado (ver pruebas-estado\): no toca el sistema real
-    [string]$Simulado = ''
+    [string]$Simulado = '',
+    # Archivo con un id por renglon: lee solo esos atomos (los demas no se tocan ni se listan)
+    [string]$SoloIds = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
@@ -266,10 +268,20 @@ function ConvertTo-JsonEstable($v, [int]$n = 0) {
 # ---------- principal ----------
 $manifiesto = [IO.File]::ReadAllText([IO.Path]::Combine($Catalogo, 'manifiesto.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
 $porId = @{}
-foreach ($f in Get-ChildItem ([IO.Path]::Combine($Catalogo, 'atomos')) -Filter *.json) {
-    foreach ($a in ([IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8) | ConvertFrom-Json).atomos) {
+# Desde el contrato 1.5 los valores de los ajustes traen atomos propios en ajustes\*.json
+$archivos = @(Get-ChildItem ([IO.Path]::Combine($Catalogo, 'atomos')) -Filter *.json)
+$dirAjustes = [IO.Path]::Combine($Catalogo, 'ajustes'); if ([IO.Directory]::Exists($dirAjustes)) { $archivos += @(Get-ChildItem $dirAjustes -Filter *.json) }
+foreach ($f in $archivos) {
+    $d = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8) | ConvertFrom-Json
+    if (-not $d.PSObject.Properties['atomos']) { continue }
+    foreach ($a in $d.atomos) {
         if ($porId.ContainsKey($a.id)) { throw "id repetido: $($a.id)" }; $porId[$a.id] = $a
     }
+}
+if ($SoloIds) {
+    $pedidos = @([IO.File]::ReadAllLines($SoloIds) | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $faltan = @($pedidos | Where-Object { -not $porId.ContainsKey($_) }); if ($faltan.Count) { throw "ids que no estan en el catalogo: $($faltan -join ', ')" }
+    $solo = @{}; foreach ($i in $pedidos) { $solo[$i] = $porId[$i] }; $porId = $solo
 }
 $ids = [string[]]@($porId.Keys); [Array]::Sort($ids, [StringComparer]::Ordinal)
 $windows = if ($script:sim) { $script:sim.windows } else {
