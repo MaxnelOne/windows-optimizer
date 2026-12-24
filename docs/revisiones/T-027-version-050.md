@@ -188,3 +188,24 @@ esa línea corregida y la serie de Pester en verde, es apto como 0.5.0. No corr�
 - La lista muestra el riesgo de un ajuste solo si el valor elegido, o el actual si no se eligió nada, es el que lo tiene. Es
   correcto: lo que no se deshace o borra datos se ve siempre (P-46), y el riesgo aparece al elegir ese valor. [L]
 - No encontré regresiones en el programa. [L]
+
+# Veredicto final: `a6d7335..eaed779` y el README de `main` (`1be6670`)
+
+**Apto para publicar como 0.5.0.** No corrí Pester ni la VM: el resultado de la serie es el que informó la orquestadora.
+
+- **C-01 a C-04:** corregidos. Los totales `298 1710` son los que conté en el catálogo. [C]
+- **Prueba de `lectura.Tests.ps1`:** el cambio no tapa una falla. Sigue pidiendo que cada aviso salga exactamente una vez en el
+  plan y una vez en el panel; en el panel de un ajuste lo busca con «Con «valor»:», que es lo que pide B-03. Un aviso sin su
+  valor lo sigue detectando `consola-ajustes.Tests.ps1`. [L]
+- **Programa:** desde `a6d7335` solo cambió el número de versión.
+- **Huella de `get.ps1`:** armé el paquete desde `cb8ed67` y da la misma, `CF136613…93E9A9`. [C]
+  - **Al publicar hay que subir el `.zip` de `cb8ed67`.** El paquete lleva la fecha del commit: desde `eaed779`, con los mismos
+    archivos, da `099DB505…`, y desde la unión en `main` daría otra. Con otra huella, `get.ps1` lo rechazaría.
+- **LEEME y README:** las teclas, las columnas, el asterisco y la diferencia entre Desactivar y Revertir coinciden con el
+  código. [L] Los 234 ajustes, las 64 acciones (54 de aplicaciones), los 7 desplegables y las 9 cuentas por tema coinciden con
+  el catálogo. [C]
+
+**Menor, no frena:**
+- **F-01 (orquestadora):** `README.md:70` dice que el programa muestra «Sin configurar» u «Otro valor» si no puede saber el
+  estado. En esos dos casos sí lo leyó: el valor no existe, o no es ninguno de los ofrecidos. Solo «No se pudo leer» es no
+  saberlo.
