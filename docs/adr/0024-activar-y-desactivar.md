@@ -225,6 +225,27 @@ los textos.
   tipo o nombre de valor (`TaskbarAl`, el botón Vista de tareas).
 - Vectores de catálogo de los átomos nuevos: `deteccion-ajustes.json` e `ida-y-vuelta-ajustes.json` (`vectores_catalogo.py`),
   con quitar el valor, habilitar una tarea o una característica y los valores de los desplegables.
+- **Tercera parte (las 18 de lectura y las 108 sin evidencia):** con la lectura de Windows limpio de D2 (Pro 26300.9457, punto
+  limpio; copia en `fuentes/mediciones/estado-inicial/`), el pipeline decide solo el sentido contrario de cada átomo. Lo de una
+  cuenta sale de `local_estandar`, que inició sesión de verdad, y lo del equipo, de `local_admin`.
+  - Un valor de registro que no existe se quita, y uno que existe con otro dato se escribe con ese dato. Una tarea o una
+    característica habilitada se habilita, y un servicio vuelve a su inicio de fábrica. Las cuatro cosas son como viene Windows.
+    La fuente es la medición (`manual`), y se suma la de Microsoft del átomo original cuando la hay.
+  - Si la medición no da un valor de fábrica, la opción queda con un solo sentido y sin ajuste. Pasa cuando ya viene como la
+    deja el átomo (casillas del Explorador, uso compartido en proximidad, identificador de publicidad, cartel de requisitos y
+    grabación de juegos) o cuando no hay lectura (hibernación, un `comando`).
+  - La medición también marca como viene Windows 17 valores de las dos primeras partes.
+    - 8 habilitan tareas o características que vienen habilitadas.
+    - En 5 el valor documentado no existe en Windows limpio, y en lugar de escribirlo se quita: sugerencias de Inicio, freno
+      de energía, modo de juego, wifi sugeridas y botón de Xbox.
+    - En 3 el dato de fábrica es el documentado: rutas largas, prioridad multimedia y volcado automático.
+    - La impresora predeterminada vuelve a 4294967295, el dato medido, en lugar de 0.
+    - La disposición predeterminada del menú Inicio es quitar el valor, no escribir 0.
+  - Las dos opciones de la búsqueda de la barra (oculta, 0, y solo icono, 1) escriben el mismo valor, así que quedan en un solo
+    desplegable con el cuadro de fábrica (2). La opción del icono no lleva ajuste propio.
+  - Quedan 234 ajustes (224 interruptores y 10 desplegables) y 306 átomos nuevos. 3 interruptores, documentados pero sin medir,
+    no se marcan como viene Windows: PowerShell 2, la impresora XPS y el inventario de programas. Las otras 65 opciones quedan
+    con un solo sentido: las irreversibles, las aplicaciones, las 6 sin valor de fábrica y la del icono de la búsqueda.
 
 ## Alternativas
 - **Desactivar = revertir.** No sirve en un equipo que el programa nunca tocó, y depende de un respaldo. Descartado por P-54.

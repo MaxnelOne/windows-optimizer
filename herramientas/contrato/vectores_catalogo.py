@@ -401,6 +401,11 @@ def presente(a, catalogo):
     raise SystemExit(f'{a["id"]}: ningún átomo escribe el valor que quita')
 
 
+def inicio_de(a, x):
+    """El servicio de a con el inicio x, tal como lo ve el motor (el retrasado es automático con la marca)."""
+    return servicio(a, 'automatico', True) if x == 'automatico_retrasado' else servicio(a, x)
+
+
 def deteccion_ajustes(atomos, catalogo):
     """Los átomos de los ajustes (ADR 0024): quitar el valor de una directiva, habilitar y los valores de los desplegables."""
     casos = []
@@ -414,6 +419,11 @@ def deteccion_ajustes(atomos, catalogo):
             if not de_sistema(a):
                 filas.append(('presente-solo-en-la-otra-cuenta', {f'HKU\\{SID}': {}, clave(a, OTRO_SID): {n: presente(a, catalogo)}}, 'aplicado'))
             casos += [{'caso': f'{i}-{e}', 'atomo': i, 'usuario_destino': SID, 'registro': r, 'espera': x, 'hallazgo': 'ADR 0024'} for e, r, x in filas]
+        elif a['tipo'] == 'servicio':  # vuelve al inicio que trae Windows limpio
+            otros = [x for x in ('automatico', 'automatico_retrasado', 'manual', 'deshabilitado') if x != a['valor']]
+            filas = [(f'inicio-{a["valor"].replace("_", "-")}', inicio_de(a, a['valor']), 'aplicado')]
+            filas += [(f'inicio-{x.replace("_", "-")}', inicio_de(a, x), 'no_aplicado') for x in otros] + [('no-existe', {}, 'no_aplicable')]
+            casos += [{'caso': f'{i}-{e}', 'atomo': i, 'equipo': q, 'espera': x, 'hallazgo': 'ADR 0024'} for e, q, x in filas]
         elif a['tipo'] == 'tarea_programada':
             t = a['objetivo']['carpeta'] + a['objetivo']['nombre']
             filas = [('habilitada', {'tareas': {t: {'habilitada': True}}}, 'aplicado'), ('deshabilitada', {'tareas': {t: {'habilitada': False}}}, 'no_aplicado'),
@@ -442,6 +452,14 @@ def ida_y_vuelta_ajustes(atomos, catalogo):
                        'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': {'clave_existia': True, 'valor_existia': False}}},
                       {'caso': f'{i}-clave-ausente', 'atomo': i, 'usuario_destino': SID, 'registro': vacio(a),
                        'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': nada}}]
+        elif a['tipo'] == 'servicio':
+            p = lambda x: {'existia': True, 'inicio': x, 'en_ejecucion': False}
+            casos += [{'caso': f'{i}-deshabilitado', 'atomo': i, 'equipo': inicio_de(a, 'deshabilitado'),
+                       'espera': {'resultado': 'aplicado', 'estado_previo': p('deshabilitado'), 'equipo_aplicado': inicio_de(a, a['valor']),
+                                  'reversion': {'resultado': 'revertido'}}},
+                      {'caso': f'{i}-ya-aplicado', 'atomo': i, 'equipo': inicio_de(a, a['valor']),
+                       'espera': {'resultado': 'ya_estaba_aplicado', 'estado_previo': p(a['valor'])}},
+                      {'caso': f'{i}-no-existe', 'atomo': i, 'equipo': {}, 'espera': {'resultado': 'omitido', 'error': {'codigo': 'OBJETIVO_INEXISTENTE'}}}]
         else:
             if a['tipo'] == 'tarea_programada':
                 t = a['objetivo']['carpeta'] + a['objetivo']['nombre']
