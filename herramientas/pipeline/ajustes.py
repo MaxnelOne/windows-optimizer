@@ -145,7 +145,8 @@ def textos_atomo(a, base, titulo, etiqueta, textos, medido=False):
         d = f"Vuelve a habilitar la característica opcional {o['nombre']}. Es el valor «{etiqueta}» de «{titulo}»."
     else:
         t = f"Usar el valor {a['valor']} en {o['nombre']}"
-        d = f"Escribe {a['valor']} en la directiva {o['nombre']}, según su plantilla de Microsoft. Es el valor «{etiqueta}» de «{titulo}»."
+        donde = f"la directiva {o['nombre']}, según su plantilla de Microsoft" if a['efectos']['directiva']['es_directiva'] else o['nombre']
+        d = f"Escribe {a['valor']} en {donde}. Es el valor «{etiqueta}» de «{titulo}»."
     return {f"atomo.{a['id']}.titulo": t, f"atomo.{a['id']}.descripcion": f'{d} {vale_para(base, textos)}'}
 
 
@@ -206,7 +207,10 @@ def generar():
 
         if 'valores' not in t:
             aplicado, otro = t['aplicado'], OTRO[t['aplicado']]
-            etiqueta = {'activada': 'Activada', 'desactivada': 'Desactivada'}[otro]
+            if t.get('forma') not in ('activado', 'activada', 'activados', 'activadas'):
+                raise SystemExit(f'{car}: falta forma (activado, activada, activados o activadas, según el título)')
+            etiquetas = {'activada': t['forma'].capitalize(), 'desactivada': 'Des' + t['forma']}
+            etiqueta = etiquetas[otro]
             if 'contrario' in t and len(bases) != 1:
                 raise SystemExit(f'{car}: contrario es para una opción de un solo átomo')
             pares = [de_fabrica(b, etiqueta, t.get('contrario')) for b in bases]
@@ -216,10 +220,7 @@ def generar():
             ids = [sumar(a, b, t['titulo'], etiqueta, a['procedencia'][-1].get('archivo', '').startswith('fuentes/mediciones'))
                    for (a, _), b in zip(pares, bases)]
             viene = all(v for _, v in pares)
-            if t.get('forma') not in ('activado', 'activada', 'activados', 'activadas'):
-                raise SystemExit(f'{car}: falta forma (activado, activada, activados o activadas, según el título)')
-            nuevos_textos[f'ajuste.{car}.valor.activada'] = t['forma'].capitalize()
-            nuevos_textos[f'ajuste.{car}.valor.desactivada'] = 'Des' + t['forma']
+            nuevos_textos.update({f'ajuste.{car}.valor.{k}': x for k, x in etiquetas.items()})
             valores = [{'atomos': sorted(base_ids), 'estado': aplicado, 'id': aplicado},
                        {'atomos': sorted(ids), 'estado': otro, 'id': otro, **({'como_viene_windows': True} if viene else {})}]
         else:
@@ -231,11 +232,10 @@ def generar():
                 nuevos_textos[f"ajuste.{car}.valor.{v['id']}"] = v['etiqueta']
                 if v['valor'] == 'aplicado':
                     valores.append({'atomos': [b['id']], 'id': v['id']})
-                elif v['valor'] == 'opcion':  # el átomo de otra opción sobre el mismo valor (las dos quedan en un desplegable)
-                    otro_ids = opciones[v['opcion']]['atomos']
-                    if len(otro_ids) != 1 or catalogo[otro_ids[0]]['objetivo'] != b['objetivo']:
-                        raise SystemExit(f"{car}: {v['opcion']} no es un valor del mismo objetivo")
-                    valores.append({'atomos': list(otro_ids), 'id': v['id']})
+                elif v['valor'] == 'atomo':  # un átomo del catálogo sobre el mismo valor que ya no es opción propia
+                    if v['atomo'] not in catalogo or catalogo[v['atomo']]['objetivo'] != b['objetivo']:
+                        raise SystemExit(f"{car}: {v['atomo']} no es un valor del mismo objetivo")
+                    valores.append({'atomos': [v['atomo']], 'id': v['id']})
                 elif v['valor'] == 'fabrica':
                     if f[0] != 'valor':
                         raise SystemExit(f'{car}: Windows limpio no trae un dato para {b["id"]}')

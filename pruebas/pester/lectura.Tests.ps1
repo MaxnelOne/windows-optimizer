@@ -149,7 +149,12 @@ Describe 'Revisión T-010, parte 2' {
             foreach ($y in $app.PorCaracteristica[$x].atomos) { foreach ($l in Get-AvisosCambio $app $catalogo.PorId[$y]) { $t[$l.t] = 1; $veces++ } }
             if ($veces -eq $t.Count) { continue }
             $n++; $p.Cuadros.Clear(); $p.Cola.Enqueue('Esc'); $app.Eleccion = @($x); Show-Plan $app
-            foreach ($de in $p.Cuadros[0], @(Get-DetalleOpcion $app (New-FilaOpcion $app $x) | ForEach-Object { $_.t })) { foreach ($k in $t.Keys) { "$x $(@($de | Where-Object { $_.Trim() -ceq $k }).Count)" | Should BeExactly "$x 1" } }
+            # En el panel de un ajuste, el aviso dice de qué valor es («Con <valor>: …», P-62)
+            $con = Get-ValorDescrito $app $x; $panel = @(Get-DetalleOpcion $app (New-FilaOpcion $app $x) | ForEach-Object { $_.t })
+            foreach ($k in $t.Keys) {
+                $enPanel = $k; if ($con) { $enPanel = Get-Texto $catalogo.Textos 'ui.detalle.con_valor' @{ valor = $con; texto = $k } }
+                "$x $(@($p.Cuadros[0] | Where-Object { $_.Trim() -ceq $k }).Count) $(@($panel | Where-Object { $_.Trim() -ceq $enPanel }).Count)" | Should BeExactly "$x 1 1"
+            }
         }
         $n -gt 0 | Should Be $true
     }

@@ -79,12 +79,26 @@ function Get-AhoraAjuste($App, [string]$Id) {
     if ($aj.estado -ceq 'a_medias') { return Get-Texto $t 'ui.formato.a_medias' @{ valor = (Get-EtiquetaValor $App $Id (Get-Valor $App $Id $aj.valor)) } }
     Get-Texto $t "ui.ajuste.$($aj.estado)"
 }
+# La elección como mapa opción -> token, rehecho una sola vez por cada elección distinta (se usa por cada renglón)
+function Get-MapaEleccion($Eleccion) {
+    if (-not [object]::ReferenceEquals($script:DestinoDe, $Eleccion)) { $script:DestinoDe = $Eleccion; $script:DestinoMapa = New-Object Collections.Hashtable ([StringComparer]::Ordinal); foreach ($x in $Eleccion) { $script:DestinoMapa[(Split-Token $x)[0]] = $x } }
+    $script:DestinoMapa
+}
+# La alerta de un ajuste en la lista es la de su opción, que es uno solo de sus valores: se ve si ese valor es el elegido, o
+# el que tiene ahora cuando no se eligió ninguno. Lo que no se deshace o borra datos se ve siempre (P-46)
+function Get-AlertaFila($App, $Fila, $Eleccion) {
+    if (-not $Fila.ajuste -or -not $Fila.alerta -or $Fila.peligro -or $Fila.gravedad -ge [array]::IndexOf($script:Alertas, 'efecto_no_vuelve')) { return [string]$Fila.alerta }
+    $aj = $App.Ajustes[$Fila.opcion]; $x = (Get-MapaEleccion $Eleccion)[$Fila.opcion]
+    if ($null -ne $x) { $v = (Split-Token $x)[1]; if (-not $v) { $v = $aj.opcion } } elseif ($aj.estado -ceq 'actual') { $v = $aj.valor } else { return '' }
+    if ($v -ceq $aj.opcion) { return [string]$Fila.alerta }
+    ''
+}
 # Lo que dice la columna Al aplicar: el valor elegido, Hacer para una acción marcada, o nada
 function Get-Destino($App, $Fila, $Eleccion) {
     if ($Fila.nodo) { return '' }
     $t = $App.Catalogo.Textos; $id = $Fila.opcion
     # Se llama por cada renglón: la elección se pasa a un mapa una sola vez por cada elección distinta
-    if (-not [object]::ReferenceEquals($script:DestinoDe, $Eleccion)) { $script:DestinoDe = $Eleccion; $script:DestinoMapa = New-Object Collections.Hashtable ([StringComparer]::Ordinal); foreach ($x in $Eleccion) { $script:DestinoMapa[(Split-Token $x)[0]] = $x } }
+    [void](Get-MapaEleccion $Eleccion)
     foreach ($x in @($script:DestinoMapa[$id])) {
         if ($null -eq $x) { continue }; $p = Split-Token $x
         if (-not $Fila.ajuste) { return Get-Texto $t 'ui.formato.destino' @{ valor = (Get-Texto $t 'ui.ajuste.hacer') } }
@@ -96,12 +110,39 @@ function Get-Destino($App, $Fila, $Eleccion) {
 # Switch-Eleccion deja solo las opciones; los valores elegidos de otras opciones siguen
 function Switch-Con($App, $Eleccion, [string]$Clase, [string]$Id) {
     $valores = @($Eleccion | Where-Object { $_.Contains('=') }); $r = Switch-Eleccion $App @($Eleccion | Where-Object { -not $_.Contains('=') }) $Clase $Id
-    $r.Eleccion = @($r.Eleccion) + @($valores | Where-Object { $r.Eleccion -cnotcontains (Split-Token $_)[0] }); $r
+    $r.Eleccion = @($r.Eleccion) + @($valores | Where-Object { $r.Eleccion -cnotcontains (Split-Token $_)[0] })
+    # Una opción recién marcada suelta los valores elegidos que chocan con ella (M-01)
+    if ($Clase -ceq 'opcion' -and $r.Eleccion -ccontains $Id) { $s = Remove-Choques $App @($r.Eleccion) $Id $true; $r.Eleccion = $s.Eleccion; $r.Avisos = @($r.Avisos) + @($s.Avisos) }
+    $r
+}
+# Los átomos de un token de la elección: los del valor (c=v) o los de la opción (c)
+function Get-AtomosToken($App, [string]$Token) {
+    $p = Split-Token $Token; if ($p[1]) { return @((Get-Valor $App $p[0] $p[1]).atomos) }
+    @($App.PorCaracteristica[$p[0]].atomos)
+}
+# Cómo se nombra un token en un aviso: la opción, o el ajuste con su valor
+function Get-NombreToken($App, [string]$Token) {
+    $p = Split-Token $Token; if (-not $p[1]) { return Get-Texto $App.Catalogo.Textos "caracteristica.$($p[0]).titulo" }
+    Get-Texto $App.Catalogo.Textos 'ui.formato.ajuste_valor' @{ titulo = (Get-TituloOpcion $App $p[0]); valor = (Get-EtiquetaValor $App $p[0] (Get-Valor $App $p[0] $p[1])) }
+}
+# Saca de la elección lo que choca (relaciones.conflictos, en cualquiera de los dos sentidos) con el token Nuevo, que ya
+# está en ella, y lo avisa. SoloValores: solo mira los valores elegidos (entre opciones ya lo resuelve el árbol)
+function Remove-Choques($App, $Eleccion, [string]$Nuevo, [bool]$SoloValores = $false) {
+    $mios = New-Conjunto @(Get-AtomosToken $App $Nuevo); $contra = New-Conjunto @(foreach ($a in $mios) { $App.Catalogo.PorId[$a].relaciones.conflictos })
+    $cabeza = (Split-Token $Nuevo)[0]; $quedan = @(); $avisos = @()
+    foreach ($x in $Eleccion) {
+        $h = (Split-Token $x)[0]
+        if ($h -ceq $cabeza -or ($SoloValores -and -not $x.Contains('='))) { $quedan += $x; continue }
+        $choca = $false; foreach ($b in Get-AtomosToken $App $x) { if ($contra.Contains($b) -or @($App.Catalogo.PorId[$b].relaciones.conflictos | Where-Object { $mios.Contains($_) }).Count) { $choca = $true; break } }
+        if ($choca) { $avisos += @{ clave = 'ui.aviso.choque'; datos = @{ nueva = (Get-NombreToken $App $Nuevo); anterior = (Get-NombreToken $App $x) } } } else { $quedan += $x }
+    }
+    @{ Eleccion = $quedan; Avisos = $avisos }
 }
 # Elige un valor de un ajuste. Sin: la elección sin esa opción. El de la opción se marca como siempre, con sus exclusiones
 function Set-Valor($App, $Sin, [string]$Id, [string]$Valor) {
     if ($Valor -ceq $App.Ajustes[$Id].opcion) { return Switch-Con $App $Sin 'opcion' $Id }
-    @{ Eleccion = @($Sin) + @("$Id=$Valor"); Avisos = @() }
+    # Un valor suelta lo elegido que choca con él: una acción u otro valor (M-01)
+    Remove-Choques $App (@($Sin) + @("$Id=$Valor")) "$Id=$Valor"
 }
 # Espacio. En un ajuste: si ya hay un valor elegido, se saca; si no, el otro valor (en un interruptor), o el de la opción
 function Switch-Fila($App, $Eleccion, $Fila) {
@@ -288,7 +329,14 @@ function Get-DetalleOpcion($App, $Fila) {
     # En un ajuste, la descripción, los avisos y el riesgo son del valor que tiene los átomos de la opción: van debajo de
     # «Con <valor>:», para que no parezcan del otro
     $con = Get-ValorDescrito $App $Fila.opcion
-    if ($con) { $x = @(Get-DetalleDeValor $App $Fila $atomos); $x[0]; foreach ($l in @($x | Select-Object -Skip 1)) { if ($l.fin) { $l } else { $l.s = [int]$l.s + 2; $l } }; return }
+    if ($con) {
+        # Los avisos (riesgo, advertencia, lo que no se deshace) dicen también el valor; lo demás va sangrado debajo
+        $x = @(Get-DetalleDeValor $App $Fila $atomos); $x[0]
+        foreach ($l in @($x | Select-Object -Skip 1)) {
+            if ($l.fin) { $l } elseif ('Red', 'Yellow' -ccontains $l.c -and -not [int]$l.s) { $l.t = Get-Texto $t 'ui.detalle.con_valor' @{ valor = $con; texto = $l.t }; $l } else { $l.s = [int]$l.s + 2; $l }
+        }
+        return
+    }
     Get-DetalleDeValor $App $Fila $atomos
 }
 # La etiqueta del valor que describe la opción de un ajuste (el de sus átomos); nada si no es un ajuste
@@ -337,6 +385,7 @@ function New-VistaPrincipal($App) {
     if ($s.UsuarioDestino) { $cabecera += New-Linea $App 'ui.inicio.equipo' $equipo 'DarkGray' } else { $cabecera += New-Linea $App 'ui.inicio.equipo_sin_usuario' $equipo 'DarkGray' }
     $v = @{ Actual = $false; Cabecera = $cabecera; Valores = $true; PieValores = @((New-Pie 'ui.pie.mover'), (New-Pie 'ui.pie.elegir_valor'))
         Elegido = { param($App, $Fila, $Eleccion) (Get-ValorElegido $App $Eleccion $Fila.opcion) -ceq $Fila.valor }; ElegirValor = { param($App, $Eleccion, $Fila) Set-ValorDe $App $Eleccion $Fila }
+        AlertaDe = { param($App, $Fila, $Eleccion) Get-AlertaFila $App $Fila $Eleccion }
         AnchoDestino = { param($App, $Eleccion) Get-AnchoDestino $App $Eleccion }; Destino = { param($App, $Fila, $Eleccion) Get-Destino $App $Fila $Eleccion }; Columnas = @{ titulo = (Get-Texto $t 'ui.columna.ajuste'); estado = (Get-Texto $t 'ui.columna.ahora'); destino = (Get-Texto $t 'ui.columna.al_aplicar') }; Filas = $filas.ToArray(); Arbol = $App.Arbol; Detalle = @{}; DetalleDe = { param($App, $Fila) Get-DetalleFila $App $Fila }; Completo = { param($App, $Fila) Get-DetalleCompleto $App $Fila }
         Marcar = { param($App, $Eleccion, $Fila) Switch-Fila $App $Eleccion $Fila }
         Acciones = @{ 'ui.tecla.aplicar' = 'aplicar'; 'ui.tecla.revertir' = 'revertir'; 'ui.tecla.detalle' = 'detalle' }

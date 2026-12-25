@@ -9,7 +9,7 @@ Describe 'Consola' {
         $r = Invoke-Consola ($todas + 'ui.tecla.detalle' + 'Esc' + $aplicarPeligro + $revertir + 'ui.tecla.revertir' + 'Enter' + '7' + 'Otra' + 'Esc') $s
         Get-Suelto $r.texto | Should BeExactly ''
         $r.quedan | Should Be 0
-        foreach ($k in 'ui.resultado.aplicado', 'ui.resultado.revertido', 'ui.plan.cambio', 'ui.revertir.vuelve', 'ui.aviso.choque', 'ui.simulacion.aviso', 'ui.aviso.tecla', 'ui.titulo.detalle', 'ui.respaldo.solo_irreversible') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
+        foreach ($k in 'ui.resultado.aplicado', 'ui.resultado.revertido', 'ui.plan.cambio', 'ui.revertir.vuelve', 'ui.simulacion.aviso', 'ui.aviso.tecla', 'ui.titulo.detalle', 'ui.respaldo.solo_irreversible') { "$k $(Test-Muestra $r.texto $k)" | Should BeExactly "$k True" }
         # Revertido todo, queda solo lo que no se deshace: lo mismo que aplicar únicamente eso (P-46: está a la vista)
         $b = New-SistemaPrueba (New-RegistroCatalogo); $irr = @($catalogo.Atomos | Where-Object { $_.tipo -ceq 'registro' -and $_.reversion.reversibilidad -ceq 'irreversible' })
         $b.Registro.Volcado() | Should BeExactly $inicial
@@ -28,10 +28,12 @@ Describe 'Consola' {
         @($ea | ForEach-Object { "$($_.id_atomo) $($_.resultado)" }) -join ' ' | Should BeExactly (@($eb | ForEach-Object { "$($_.id_atomo) $($_.resultado)" }) -join ' ')
     }
     It 'si se elige una opción que choca con otra, la anterior se desmarca y se avisa' {
-        $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar 'barra.busqueda-icono', 'barra.busqueda-oculta') + 'Esc') $s
-        $r.app.Eleccion -join ' ' | Should BeExactly 'barra.busqueda-oculta'
+        # En el catálogo no quedan dos opciones que choquen: las del catálogo armado, donde g1.01 y g1.02 se excluyen
+        $c = New-CatalogoGrupos 1 4; $s = New-SistemaPrueba (New-RegistroCatalogo); $r = Invoke-Consola (@(Get-Marcar 'g1.01', 'g1.02' $c) + 'Esc') $s $c
+        $r.app.Eleccion -join ' ' | Should BeExactly 'g1.02'
+        Get-Suelto $r.texto | Should BeExactly ''
         Test-Muestra $r.texto 'ui.aviso.choque' | Should Be $true
-        $r = Invoke-Consola (@(Get-Marcar 'barra.busqueda-icono', 'barra.busqueda-icono') + 'Esc') $s
+        $r = Invoke-Consola (@(Get-Marcar 'g1.01', 'g1.01' $c) + 'Esc') $s $c
         $r.app.Eleccion.Count | Should Be 0
     }
     It 'A nunca cambia nada sola: sin confirmar no hay escrituras ni respaldo' {
