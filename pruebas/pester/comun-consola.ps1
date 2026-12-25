@@ -1,5 +1,7 @@
 ﻿# Lo que comparten las pruebas que manejan la consola con teclado simulado. Se carga después de comun.ps1
 $catalogo = Open-Catalogo "$Repo\catalogo"; $catalogo.Proyectos = Open-Proyectos "$Repo\catalogo"
+# Los textos de la 0.5 que A todavía no puso en ui.json (simulado-ajustes.ps1)
+. ([IO.Path]::Combine($PSScriptRoot, 'simulado-ajustes.ps1')); Add-TextosAjustes $catalogo.Textos
 # Marcas que no pueden salir de otro lado: todo lo que no quede entre ellas es un texto suelto en el código
 $abre = [string][char]0x27E6; $cierra = [string][char]0x27E7
 function Get-Marcado($Textos) {
@@ -78,9 +80,13 @@ function New-RegistroCatalogo {
     $r
 }
 # Y los servicios y las tareas, sin ninguno aplicado
+# Primero los átomos de las opciones; los que solo están en un ajuste (el sentido contrario, ADR 0024) siembran lo que falte,
+# para no dejar aplicada una opción
 function New-EquipoCatalogo {
-    $e = New-Object OptimizerRebuild.EquipoSimulado
-    foreach ($a in $catalogo.Atomos) {
+    $e = New-Object OptimizerRebuild.EquipoSimulado; $de = @{}; foreach ($c in $catalogo.Caracteristicas) { foreach ($x in $c.atomos) { $de[$x] = 1 } }
+    $ya = New-Object Collections.Generic.HashSet[string]
+    foreach ($a in @($catalogo.Atomos | Where-Object { $de[$_.id] }) + @($catalogo.Atomos | Where-Object { -not $de[$_.id] })) {
+        $cosa = "$($a.tipo)|$($a.objetivo.carpeta)$($a.objetivo.nombre)"; if ($a.tipo -cne 'comando' -and -not $ya.Add($cosa)) { continue }
         if ($a.tipo -ceq 'servicio') { $clase = 'servicio'; if ($a.objetivo.por_usuario) { $clase = 'plantilla' }; $e.SembrarServicio($a.objetivo.nombre, 2, $false, $true, $clase) }
         if ($a.tipo -ceq 'tarea_programada') { $e.SembrarTarea($a.objetivo.carpeta + $a.objetivo.nombre, $a.accion -ceq 'deshabilitar') }
         # Los de la 0.3, sin aplicar: la aplicación instalada y en la imagen, la característica al revés de lo que pide, la

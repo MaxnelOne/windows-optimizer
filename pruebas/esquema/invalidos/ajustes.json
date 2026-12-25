@@ -1,0 +1,154 @@
+{
+  "casos": [
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "formato-incorrecto",
+      "espera": [
+        "R-AJU-ESTRUCTURA"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/formato",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "ajuste-de-un-solo-valor",
+      "espera": [
+        "R-AJU-AJUSTE"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/ajustes/0/valores/1"
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "valor-sin-atomos",
+      "espera": [
+        "R-AJU-VALOR"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": []
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "opcion-que-no-existe",
+      "espera": [
+        "R-AJU-OPCION"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/caracteristica",
+          "value": "publicidad.nada"
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "atomo-que-no-existe",
+      "espera": [
+        "R-AJU-ATOMOS",
+        "R-AJU-EXCLUYEN"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": [
+            "reg-0000000000000000"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "valores-que-no-se-excluyen",
+      "espera": [
+        "R-AJU-EXCLUYEN"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": [
+            "reg-33a06be211ab3335"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "interruptor-sin-estado",
+      "espera": [
+        "R-AJU-ESTADO"
+      ],
+      "parche": [
+        {
+          "op": "remove",
+          "path": "/ajustes/0/valores/0/estado"
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "dos-como-viene-windows",
+      "espera": [
+        "R-AJU-UNICO"
+      ],
+      "parche": [
+        {
+          "op": "add",
+          "path": "/ajustes/0/valores/0/como_viene_windows",
+          "value": true
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "valor-irreversible",
+      "espera": [
+        "R-AJU-EXCLUYEN",
+        "R-AJU-REVERSIBLE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": [
+            "apx-1101c01e46e0aae3"
+          ]
+        }
+      ]
+    },
+    {
+      "base": "validos/ajustes/ejemplo.json",
+      "caso": "valor-que-no-vuelve-entero",
+      "espera": [
+        "R-AJU-EXCLUYEN",
+        "R-AJU-REVERSIBLE"
+      ],
+      "parche": [
+        {
+          "op": "replace",
+          "path": "/ajustes/0/valores/1/atomos",
+          "value": [
+            "apx-b3ba00f9595ae829"
+          ]
+        }
+      ]
+    }
+  ],
+  "clase": "ajustes"
+}

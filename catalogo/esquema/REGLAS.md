@@ -17,6 +17,15 @@ puede cambiar sin subir la versión MAYOR.
 | R-AGR-REF-ATOMO | semántica | congelado | Los átomos de una característica existen en el catálogo. |
 | R-AGR-REF-TEMA | semántica | congelado | El tema de una característica y el padre de un tema existen. |
 | R-AGR-TEMA | esquema `agrupacion` | congelado | Un tema es una sección de la interfaz. |
+| R-AJU-AJUSTE | esquema `ajustes` | congelado | Una opción con sus valores. |
+| R-AJU-ATOMOS | semántica | congelado | Los átomos de un valor existen en el catálogo o en el archivo de ajustes, y cada átomo del archivo de ajustes está en un solo valor y en ninguna opción. |
+| R-AJU-ESTADO | semántica | congelado | Un ajuste de dos valores es un interruptor: los dos llevan estado, uno activada y otro desactivada. Con tres o más, ninguno lleva estado. |
+| R-AJU-ESTRUCTURA | esquema `ajustes` | congelado | Valores de cada opción para Activar, Desactivar y los desplegables (ADR 0024). |
+| R-AJU-EXCLUYEN | semántica | congelado | Los valores de un ajuste se excluyen de a pares: algún átomo de uno está en conflicto con alguno del otro (ADR 0017, ADR 0024). |
+| R-AJU-OPCION | semántica | congelado | Un ajuste es de una opción que existe, hay uno solo por opción, y los átomos de la opción son exactamente uno de sus valores (ADR 0024). |
+| R-AJU-REVERSIBLE | semántica | congelado | Todos los átomos de un ajuste son reversibles: reversibilidad reversible, sin no_vuelve, y ninguno es appx ni capacidad (ADR 0024 §5). |
+| R-AJU-UNICO | semántica | congelado | Los ids de los valores de un ajuste no se repiten, y a lo sumo uno es como_viene_windows. |
+| R-AJU-VALOR | esquema `ajustes` | congelado | Un valor del ajuste. |
 | R-ALC-APPX | esquema `atomo` | congelado | Desinstalar para el usuario destino es alcance usuario; todo lo demás es sistema. |
 | R-ALC-ARCHIVO | esquema `atomo` | provisional | Rutas bajo el perfil del usuario (USERPROFILE, LOCALAPPDATA, APPDATA, TEMP): alcance usuario; cualquier otra: sistema. |
 | R-ALC-REG-HKCU | esquema `atomo` | congelado | Registro en HKCU: afecta al usuario destino, también bajo las ramas de directivas (H-02). |

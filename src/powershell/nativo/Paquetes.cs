@@ -15,6 +15,8 @@ namespace OptimizerRebuild
 {
     // Estado: 1 existe, 0 no existe, -1 no se pudo leer (Codigo dice por qué)
     public class Paquete { public int Estado, Codigo; public bool Instalado, Aprovisionado; public string NombreCompleto = ""; }
+    // Solo en la simulación: la tiene otra cuenta, o sus archivos siguen en el equipo sin ninguna cuenta (ADR 0024)
+    public class PaqueteSimulado : Paquete { public bool OtrasCuentas, Preparado; }
     // Como: habilitada, deshabilitada, deshabilitada_sin_carga, instalada o no_presente, con _pendiente si espera un reinicio
     public class Opcional { public int Estado, Codigo; public string Como = ""; }
     // Codigo: el de salida del proceso. Agotado: se cortó por tiempo
@@ -218,15 +220,19 @@ namespace OptimizerRebuild
     public partial class EquipoSimulado : IPaquetes
     {
         class Comandado { public string Actual = "", Deja = ""; }
-        readonly SortedDictionary<string, Paquete> apps = new SortedDictionary<string, Paquete>(StringComparer.Ordinal);
+        readonly SortedDictionary<string, PaqueteSimulado> apps = new SortedDictionary<string, PaqueteSimulado>(StringComparer.Ordinal);
         readonly SortedDictionary<string, string> opcionales = new SortedDictionary<string, string>(StringComparer.Ordinal);
         readonly SortedDictionary<string, string> capacidades = new SortedDictionary<string, string>(StringComparer.Ordinal);
         readonly SortedDictionary<string, Comandado> comandos = new SortedDictionary<string, Comandado>(StringComparer.Ordinal);
 
-        public void SembrarApp(string nombre, bool instalado, bool aprovisionado)
+        public void SembrarApp(string nombre, bool instalado, bool aprovisionado) { SembrarApp(nombre, instalado, aprovisionado, false, false); }
+        public void SembrarApp(string nombre, bool instalado, bool aprovisionado, bool otrasCuentas, bool preparado)
         {
-            Paquete p = new Paquete(); p.Estado = 1; p.Instalado = instalado; p.Aprovisionado = aprovisionado; apps[nombre] = p;
+            PaqueteSimulado p = new PaqueteSimulado(); p.Estado = 1; p.Instalado = instalado; p.Aprovisionado = aprovisionado;
+            p.OtrasCuentas = otrasCuentas; p.Preparado = preparado; apps[nombre] = p;
         }
+        // Lo guardado tal cual, sin leerlo como una cuenta o como la imagen; null si no está
+        public PaqueteSimulado Guardada(string nombre) { PaqueteSimulado p; return apps.TryGetValue(nombre, out p) ? p : null; }
         public void SembrarCaracteristica(string nombre, string como) { opcionales[nombre] = como; }
         public void SembrarCapacidad(string nombre, string como) { capacidades[nombre] = como; }
         // Una característica madre: apagarla apaga las hijas, y encenderla no las enciende (ADR 0021)
@@ -251,7 +257,7 @@ namespace OptimizerRebuild
         // Todo lo que no es servicio ni tarea, ordenado
         IEnumerable<string> VolcadoPaquetes()
         {
-            foreach (KeyValuePair<string, Paquete> a in apps) yield return "app:" + a.Key + "=" + (a.Value.Instalado ? "instalado" : "-") + ":" + (a.Value.Aprovisionado ? "aprovisionado" : "-");
+            foreach (KeyValuePair<string, PaqueteSimulado> a in apps) yield return "app:" + a.Key + "=" + (a.Value.Instalado ? "instalado" : "-") + ":" + (a.Value.Aprovisionado ? "aprovisionado" : "-") + (a.Value.OtrasCuentas ? ":otras_cuentas" : "") + (a.Value.Preparado ? ":preparado" : "");
             foreach (KeyValuePair<string, string> o in opcionales) yield return "caracteristica:" + o.Key + "=" + o.Value + (paraEncender.Contains(o.Key) ? ":reinicio_para_encender" : "") + (sinReiniciar.Contains(o.Key) ? ":apagada_sin_reiniciar" : "");
             foreach (KeyValuePair<string, string> c in capacidades) yield return "capacidad:" + c.Key + "=" + c.Value;
             foreach (KeyValuePair<string, Comandado> c in comandos) yield return "comando:" + c.Key + "=" + c.Value.Actual + ":" + c.Value.Deja;
@@ -264,17 +270,19 @@ namespace OptimizerRebuild
             // corren sin usuario destino y no lo piden
             if (CuentaEstricta && sid != null && sid.Length == 0) { p = new Paquete(); p.Estado = -1; p.Codigo = 87; return p; }
             if (Falla(nombre) == "ilegible") { p = new Paquete(); p.Estado = -1; p.Codigo = 5; return p; }
-            if (!apps.TryGetValue(nombre, out p)) return new Paquete();
-            Paquete r = new Paquete(); r.Instalado = p.Instalado; r.Aprovisionado = p.Aprovisionado; r.Estado = p.Instalado || p.Aprovisionado ? 1 : 0; return r;
+            PaqueteSimulado g; if (!apps.TryGetValue(nombre, out g)) return new Paquete();
+            // Como Windows: la cuenta (-User) ve solo lo suyo; la imagen (-AllUsers) lista también la de otras cuentas y la preparada
+            Paquete r = new Paquete(); r.Instalado = g.Instalado || sid == null && (g.OtrasCuentas || g.Preparado); r.Aprovisionado = g.Aprovisionado;
+            r.Estado = r.Instalado || r.Aprovisionado ? 1 : 0; return r;
         }
-        int CambiarApp(string nombre, Action<Paquete> hacer) { return Escribir(nombre, apps.ContainsKey(nombre), delegate { hacer(apps[nombre]); }, 2, false); }
-        public int QuitarApp(string nombre, string sid) { return CambiarApp(nombre, delegate(Paquete p) { p.Instalado = false; }); }
+        int CambiarApp(string nombre, Action<PaqueteSimulado> hacer) { return Escribir(nombre, apps.ContainsKey(nombre), delegate { hacer(apps[nombre]); }, 2, false); }
+        public int QuitarApp(string nombre, string sid) { return CambiarApp(nombre, delegate(PaqueteSimulado p) { p.Instalado = false; }); }
         public int RegistrarApp(string nombre, string sid)
         {
-            Paquete p; if (apps.TryGetValue(nombre, out p) && !p.Aprovisionado) { Pasos.Paso("equipo:antes-de-escribir"); Escrituras++; return 2; }
-            return CambiarApp(nombre, delegate(Paquete x) { x.Instalado = true; });
+            PaqueteSimulado p; if (apps.TryGetValue(nombre, out p) && !p.Aprovisionado) { Pasos.Paso("equipo:antes-de-escribir"); Escrituras++; return 2; }
+            return CambiarApp(nombre, delegate(PaqueteSimulado x) { x.Instalado = true; });
         }
-        public int Desaprovisionar(string nombre) { return CambiarApp(nombre, delegate(Paquete p) { p.Aprovisionado = false; }); }
+        public int Desaprovisionar(string nombre) { return CambiarApp(nombre, delegate(PaqueteSimulado p) { p.Aprovisionado = false; }); }
 
         Opcional LeerDe(SortedDictionary<string, string> de, string nombre)
         {

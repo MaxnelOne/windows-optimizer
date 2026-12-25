@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optimizer-rebuild.invalid/esquema/ajustes.schema.json",
+  "x-version": "1.5.0",
+  "x-estado": "congelado",
+  "x-regla": "R-AJU-ESTRUCTURA",
+  "$comment": "Valores de cada opción para Activar, Desactivar y los desplegables (ADR 0024).",
+  "title": "Ajustes",
+  "description": "catalogo/ajustes/*.json: los valores de cada opción y los átomos nuevos que hacen falta para ellos. Un motor que no conoce la clase ajustes del manifiesto la ignora y sigue mostrando las opciones de Sí o No.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formato",
+    "version_esquema",
+    "atomos",
+    "ajustes"
+  ],
+  "properties": {
+    "formato": {
+      "type": "string",
+      "const": "ajustes",
+      "description": "Marca de tipo de documento."
+    },
+    "version_esquema": {
+      "$ref": "comun.schema.json#/$defs/version_semver",
+      "description": "Versión del esquema con la que se escribió."
+    },
+    "atomos": {
+      "type": "array",
+      "items": {
+        "$ref": "atomo.schema.json"
+      },
+      "description": "Átomos de los valores nuevos, ordenados por id (R-ORDEN). No están en ninguna opción de la agrupación."
+    },
+    "ajustes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ajuste"
+      },
+      "description": "Un ajuste por opción, ordenados por caracteristica (R-ORDEN)."
+    }
+  },
+  "$defs": {
+    "ajuste": {
+      "x-regla": "R-AJU-AJUSTE",
+      "$comment": "Una opción con sus valores.",
+      "description": "Una función de Windows con valores que se excluyen: dos valores son un interruptor, tres o más un desplegable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caracteristica",
+        "valores"
+      ],
+      "properties": {
+        "caracteristica": {
+          "type": "string",
+          "minLength": 1,
+          "description": "id de la opción de la agrupación; sus átomos son uno de los valores. Da las claves de texto ajuste.<id>.*."
+        },
+        "valores": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/valor"
+          },
+          "description": "Valores en el orden en que se muestran."
+        }
+      }
+    },
+    "valor": {
+      "x-regla": "R-AJU-VALOR",
+      "$comment": "Un valor del ajuste.",
+      "description": "Una lista de átomos que se aplica entera.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "atomos"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Identificador del valor dentro del ajuste; da la clave ajuste.<caracteristica>.valor.<id> en un desplegable."
+        },
+        "atomos": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "ids de átomos del catálogo o de este archivo."
+        },
+        "estado": {
+          "enum": [
+            "activada",
+            "desactivada"
+          ],
+          "description": "Solo en un interruptor (dos valores): cómo deja la función de Windows (U-1)."
+        },
+        "como_viene_windows": {
+          "const": true,
+          "description": "El valor es lo que hace Windows sin cambios: quitar el valor de una directiva o el de una instalación limpia (ADR 0024 §2)."
+        }
+      }
+    }
+  }
+}

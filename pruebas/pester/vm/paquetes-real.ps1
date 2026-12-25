@@ -28,6 +28,26 @@ $r.huella_motor = Get-Huella $Paquete; $r.huella_catalogo = Get-Huella $Catalogo
 # El avance también va a un archivo al lado de -Salida, por si se corta
 $registro = "$carpeta\registro.txt"; $fase2 = $env:OPTLAB_FASE -eq '2'; if (-not $fase2) { [IO.File]::WriteAllText($registro, '') }
 function Write-Avance([string]$Texto) { [IO.File]::AppendAllText($registro, "$Texto`n"); $Texto }
+# Avance mientras corre un paso largo (T-030): un renglón por átomo y, si pasan 30 s sin ninguno, otro con el paso y el tiempo.
+# Lo escribe un hilo aparte directo en la salida, sin esperar al final; no toca lo que se mide
+if (-not ('AvanceVm' -as [type])) {
+    Add-Type -TypeDefinition @"
+public static class AvanceVm {
+    static readonly object k = new object(); static System.Threading.Timer t; static string paso = "";
+    static System.Diagnostics.Stopwatch desde = System.Diagnostics.Stopwatch.StartNew(), callado = System.Diagnostics.Stopwatch.StartNew();
+    public static string Archivo;
+    public static void Escribir(string s) { lock (k) { System.Console.Out.WriteLine(s); System.Console.Out.Flush(); callado.Restart(); if (Archivo != null) System.IO.File.AppendAllText(Archivo, s + "\n"); } }
+    public static void Paso(string s) { lock (k) { paso = s; desde.Restart(); } Escribir(s); }
+    public static void Atomo(string s) { Escribir("  " + s); }
+    public static void Empezar() { if (t == null) t = new System.Threading.Timer(Latir, null, 1000, 1000); }
+    static void Latir(object o) { string s = null; lock (k) { if (paso.Length > 0 && callado.Elapsed.TotalSeconds >= 30) s = paso + " (sigue: " + (int)desde.Elapsed.TotalSeconds + " s)"; } if (s != null) Escribir(s); }
+}
+"@
+}
+[AvanceVm]::Empezar()
+function New-PorAtomo([string]$Verbo) { { param($evento, $datos) if ($evento -ceq 'entrada') { [AvanceVm]::Atomo("$Verbo $($datos.posicion + 1) de $($datos.total): $($datos.entrada.id_atomo)") } }.GetNewClosure() }
+[AvanceVm]::Archivo = $registro; [AvanceVm]::Paso('lee lo que hay antes de empezar')
+
 function Add-Caso([string]$Nombre, [bool]$Bien, [string]$Nota = '') { $r.casos += [ordered]@{ caso = $Nombre; bien = $Bien; nota = $Nota }; Write-Avance "$(if ($Bien) { 'bien' } else { 'MAL ' }) $Nombre $Nota" }
 # Un error suelto deja dónde cayó y lo que se alcanzó a medir
 trap {
@@ -60,7 +80,8 @@ if ($fase2 -and $cat) {
     # Después del reinicio: lo que pidió reiniciar se revierte ahora, y todo tiene que quedar como al principio
     $f1 = [OptimizerRebuild.Json]::Leer([IO.File]::ReadAllText($estadoFase1)); $r = [ordered]@{}; foreach ($k in $f1.r.Keys) { $r[$k] = $f1.r[$k] }; $r.casos = @($f1.r.casos)
     $planTodo = @($f1.plan | ForEach-Object { $cat.PorId[$_] })
-    $sx = New-Sistema $cat $sid; $rx = Invoke-Revertir $sx (Open-Sesion $sx) @(@{ id = $f1.respaldo })
+    [AvanceVm]::Paso('fase 2: revierte lo que esperaba el reinicio')
+    $sx = New-Sistema $cat $sid; $rx = Invoke-Revertir $sx (Open-Sesion $sx) @(@{ id = $f1.respaldo }) $false (New-PorAtomo 'revirtiendo')
     $mal = @($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado })
     Add-Caso "después de reiniciar revierte lo pendiente ($(@($rx.intentos).Count))" (-not $rx.causa -and @($rx.intentos).Count -eq @($f1.pendientes).Count -and -not $mal.Count) "$($rx.causa) $(@($mal | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" }) -join ' | ')"
     $ahora = Get-Foto $planTodo
@@ -112,8 +133,9 @@ foreach ($a in @($todos | Where-Object { $_.tipo -ceq 'comando' -and $plan -notc
 $inicio = Get-Foto $plan; [IO.File]::WriteAllText("$carpeta\foto-inicio.txt", $inicio)
 
 # 1. Ida y vuelta entera
+[AvanceVm]::Paso("1. aplica los $($plan.Count)")
 $reloj = [Diagnostics.Stopwatch]::StartNew()
-$res = Invoke-Aplicar $s $app.Sesion $plan; $tApl = [int]$reloj.Elapsed.TotalSeconds
+$res = Invoke-Aplicar $s $app.Sesion $plan (New-PorAtomo 'aplicando'); $tApl = [int]$reloj.Elapsed.TotalSeconds
 $doc = $res.respaldo.Doc; $r.entradas = @($doc.entradas | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.error.codigo) $(ConvertTo-Json -InputObject $_.estado_previo -Compress)" })
 $no = @($doc.entradas | Where-Object { $_.resultado -cne 'aplicado' })
 Add-Caso "aplica los $($plan.Count) en $tApl s" (-not $no.Count -and $doc.estado -ceq 'completo') (@($no | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.error.codigo) $($_.error.mensaje)" }) -join ' | ')
@@ -122,7 +144,8 @@ $s2 = New-Sistema $cat $sid; $app2 = New-App $cat $s2 (Open-Sesion $s2) @{}
 $sigue = @($plan | Where-Object { $app2.Detecciones[$_.id] -cne 'aplicado' })
 Add-Caso 'otra sesión los ve aplicados' (-not $sigue.Count) (@($sigue | ForEach-Object { "$($_.id) $($app2.Detecciones[$_.id])" }) -join ', ')
 Add-Caso 'el respaldo guarda la detección y el código del comando, y no el nombre completo' (@($doc.entradas | Where-Object { ($_.tipo -ceq 'comando' -and -not ($_.deteccion.captura -and $_.codigo_reversion)) -or $_.estado_previo.nombre_completo }).Count -eq 0)
-$reloj.Restart(); $rev = Invoke-Revertir $s2 $app2.Sesion @(@{ id = $doc.id }); $tRev = [int]$reloj.Elapsed.TotalSeconds
+[AvanceVm]::Paso("1. revierte los $($plan.Count)")
+$reloj.Restart(); $rev = Invoke-Revertir $s2 $app2.Sesion @(@{ id = $doc.id }) $false (New-PorAtomo 'revirtiendo'); $tRev = [int]$reloj.Elapsed.TotalSeconds
 # Lo que pide reiniciar queda para después del reinicio (REINICIO_PENDIENTE); de acá en más el plan sigue sin eso
 $pend = @($rev.intentos | Where-Object { $_.intento.resultado -ceq 'omitido' -and $_.intento.error.codigo -ceq 'REINICIO_PENDIENTE' } | ForEach-Object { $_.entrada.id_atomo })
 $malr = @($rev.intentos | Where-Object { $_.intento.resultado -cne 'revertido' -and $pend -cnotcontains $_.entrada.id_atomo })
@@ -133,13 +156,15 @@ $vuelta = Get-Foto $plan
 Add-Caso 'revertir deja todo como estaba (salvo lo que espera el reinicio)' ($vuelta -ceq $inicio) (Get-Diferencia $inicio $vuelta)
 
 # 2. Revertir otra vez no hace nada, y revertir lo que alguien ya repuso cuenta como revertido
-$s3 = New-Sistema $cat $sid; $rev2 = Invoke-Revertir $s3 (Open-Sesion $s3) @(@{ id = $doc.id })
+[AvanceVm]::Paso('2. revierte otra vez')
+$s3 = New-Sistema $cat $sid; $rev2 = Invoke-Revertir $s3 (Open-Sesion $s3) @(@{ id = $doc.id }) $false (New-PorAtomo 'revirtiendo')
 $otra = @($rev2.intentos | Where-Object { -not ($_.intento.error.codigo -ceq 'REINICIO_PENDIENTE' -and $pend -ccontains $_.entrada.id_atomo) })
 Add-Caso 'revertir dos veces no encuentra nada más que lo que espera el reinicio' (($rev2.causa -ceq 'vacio' -and -not $pend.Count) -or ($pend.Count -and -not $rev2.causa -and -not $otra.Count)) "$($rev2.causa) $(@($otra | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" }) -join ' | ')"
 
 # 3. El programa muere a mitad de la aplicación: al volver a abrir, revertir deja todo como estaba
 $ids = @($plan | ForEach-Object { $_.id })
 foreach ($en in 1, [int]($plan.Count / 2), ($plan.Count - 1)) {
+    [AvanceVm]::Paso("3. muere antes del cambio $($en)")
     $antes = Get-Foto $plan
     [IO.File]::WriteAllText("$tmp\muere.ps1", @"
 Import-Module '$Paquete\OptimizerRebuild.psm1' -DisableNameChecking
@@ -152,29 +177,34 @@ Invoke-Aplicar `$s (Open-Sesion `$s) `$atomos { param(`$evento, `$datos) if (`$e
     $sx = New-Sistema $cat $sid; $sesion = Open-Sesion $sx
     $ultimo = @($sesion.Respaldos | Sort-Object { $_.Doc.creado_utc } | Select-Object -Last 1)[0]
     $hechas = @($ultimo.Doc.entradas | Where-Object { $_.resultado -ceq 'aplicado' }).Count
-    $rx = Invoke-Revertir $sx $sesion @(@{ id = $ultimo.Doc.id })
+    [AvanceVm]::Paso("3. revierte lo que cambió antes de morir en $($en)")
+    $rx = Invoke-Revertir $sx $sesion @(@{ id = $ultimo.Doc.id }) $false (New-PorAtomo 'revirtiendo')
     $ahora = Get-Foto $plan
     Add-Caso "muere antes del cambio $($en): cambió $hechas y revertir deja todo como estaba" ($p.ExitCode -ne 0 -and $medio -cne $antes -and $ahora -ceq $antes -and @($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0) "estado $($ultimo.Doc.estado) $(Get-Diferencia $antes $ahora) $(@($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado } | ForEach-Object { "$($_.entrada.id_atomo) $($_.intento.resultado) $($_.intento.error.codigo)" }) -join ' | ')"
 }
 
 # 4. Muere a mitad de la reversión: la segunda vez termina lo que faltaba
-$ra = Invoke-Aplicar $s (Open-Sesion $s) $plan; $id = $ra.respaldo.Doc.id; $en = [int]($plan.Count / 2)
+[AvanceVm]::Paso("4. aplica los $($plan.Count) y muere a mitad de la reversión")
+$ra = Invoke-Aplicar $s (Open-Sesion $s) $plan (New-PorAtomo 'aplicando'); $id = $ra.respaldo.Doc.id; $en = [int]($plan.Count / 2)
 [IO.File]::WriteAllText("$tmp\muere-rev.ps1", @"
 Import-Module '$Paquete\OptimizerRebuild.psm1' -DisableNameChecking
 `$c = Open-Catalogo '$Catalogo'; `$s = New-Sistema `$c '$sid'
 Invoke-Revertir `$s (Open-Sesion `$s) @(@{ id = '$id' }) `$false { param(`$evento, `$datos) if (`$evento -ceq 'entrada' -and `$datos.posicion -eq $en) { [Diagnostics.Process]::GetCurrentProcess().Kill() } }
 "@)
 $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\muere-rev.ps1`"" -NoNewWindow -PassThru -Wait
-$sx = New-Sistema $cat $sid; $rx = Invoke-Revertir $sx (Open-Sesion $sx) @(@{ id = $id }); $ahora = Get-Foto $plan
+[AvanceVm]::Paso('4. la segunda reversión termina lo que faltaba')
+$sx = New-Sistema $cat $sid; $rx = Invoke-Revertir $sx (Open-Sesion $sx) @(@{ id = $id }) $false (New-PorAtomo 'revirtiendo'); $ahora = Get-Foto $plan
 Add-Caso "muere a mitad de la reversión: la segunda termina ($(@($rx.intentos).Count) que faltaban)" ($p.ExitCode -ne 0 -and $ahora -ceq $inicio -and @($rx.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0) (Get-Diferencia $inicio $ahora)
 
 # 5. Lo que ve la persona, con los textos de A
 $s4 = New-Sistema $cat $sid; $app4 = New-App $cat $s4 (Open-Sesion $s4) @{}
-$r5 = Invoke-Aplicar $s4 $app4.Sesion @($plan | Select-Object -First 3)
+[AvanceVm]::Paso('5. tres más, ida y vuelta')
+$r5 = Invoke-Aplicar $s4 $app4.Sesion @($plan | Select-Object -First 3) (New-PorAtomo 'aplicando')
 "== Lo que ve la persona al aplicar"; foreach ($l in @(Get-Resultado $app4 $r5)) { "  $($l.t)" }
-$rv = Invoke-Revertir $s4 $app4.Sesion @(@{ id = $r5.respaldo.Doc.id })
+$rv = Invoke-Revertir $s4 $app4.Sesion @(@{ id = $r5.respaldo.Doc.id }) $false (New-PorAtomo 'revirtiendo')
 Add-Caso 'tres más, ida y vuelta, con lo que se ve' (@($rv.intentos | Where-Object { 'revertido' -cne $_.intento.resultado }).Count -eq 0 -and (Get-Foto $plan) -ceq $inicio)
 
+[AvanceVm]::Paso('6. una aplicación de una sola cuenta')
 # 6. Una aplicación que solo tiene la cuenta de la persona, quitada de la cuenta y para las cuentas nuevas en el mismo plan
 # (ADR 0022). Con otra cuenta que la tenga, el -AllUsers la sigue viendo y el caso no se ve: se saca de las otras antes. Sin red
 # no vuelve a la imagen: va al final, mejor con una aplicación que el resto no usa. Si todas las de la imagen están en el plan
@@ -224,7 +254,7 @@ if (-not $Solo -or $Solo -ceq 'appx') {
         Add-Caso 'una sola cuenta: en la lista de cambios las dos dicen que no se deshacen' ($no -eq 2) "$no"
         # Aplicar como la consola: lo confirmado como que no se deshace va en confirmados
         $orden = @((Get-PlanDe $app6 $ops).orden)
-        $x6 = Invoke-Aplicar $s6 $app6.Sesion @($orden | ForEach-Object { $cat.PorId[$_] }) {} { $false } @{ mostrar_irreversibles = $true; confirmados = $orden }
+        $x6 = Invoke-Aplicar $s6 $app6.Sesion @($orden | ForEach-Object { $cat.PorId[$_] }) (New-PorAtomo 'aplicando') { $false } @{ mostrar_irreversibles = $true; confirmados = $orden }
         $ent = @($x6.respaldo.Doc.entradas | ForEach-Object { "$($_.id_atomo) $($_.resultado) $($_.estrategia) $($_.error.codigo)".Trim() })
         Add-Caso 'una sola cuenta: las dos aplicadas y sin reversión en el respaldo' (($ent -join ',') -ceq "$($orden[0]) aplicado ninguna,$($orden[1]) aplicado ninguna") ($ent -join ', ')
         $e = Get-EstadoApp $n; Add-Caso 'una sola cuenta: no queda ni en la cuenta ni en la imagen' (-not $e.mia -and -not $e.otras -and -not $e.aprovisionada) (Get-LineaApp $e)

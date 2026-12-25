@@ -1,6 +1,6 @@
 # 0008. Versionado, partes provisionales y compatibilidad
 
-Estado: aceptado (A1), actualizado en T-004 (S-01, D-05, D-09, D-11, H-08).
+Estado: aceptado (A1), actualizado en T-004 (S-01, D-05, D-09, D-11, H-08) y en T-027 (P-57, contrato 1.5.0).
 
 ## Contexto
 Los motores y las herramientas avanzan por separado. Hace falta saber cuándo un catálogo nuevo rompe un
@@ -45,6 +45,7 @@ esquemas suben juntos.
 | `caracteristica.aplicacion` desconocida | oculta la característica |
 | `caracteristica.recomendacion` desconocida | la trata como `opcional`: se muestra, sin recomendarla |
 | `tipo` o `accion` que el motor no implementa | al mostrar, `MOTOR` (ADR 0006); al revertir, `omitido` con `NO_SOPORTADO_EN_MOTOR` |
+| texto con un prefijo de clave desconocido (`ajuste.` antes del 1.5.0) | lo ignora; no rechaza el archivo de textos |
 | algo desconocido en una entrada del respaldo | no revierte **esa entrada** (`omitido`, `NO_SOPORTADO_EN_MOTOR`); sigue con las demás |
 
 Campos críticos: `tipo`, `accion`, `objetivo`, `valor`, `tipo_dato`, `alcance`, `deteccion`,
@@ -55,7 +56,11 @@ se agregará dentro de un campo crítico, nunca como un campo nuevo en la raíz.
 En C#, leer los enums como texto y comprobarlos después: con `JsonStringEnumConverter` un valor nuevo
 lanza una excepción y se pierde el lote.
 
-Vectores: `compatibilidad.json`, `reversion-entrada.json` y `apertura.json`.
+**Respaldos de versiones anteriores (P-57).** Cada versión revierte los respaldos de las anteriores de la misma MAYOR, igual
+que la versión que los escribió; no al revés: que una versión vieja revierta lo que escribe una nueva no se promete (la tabla
+de arriba dice qué hace, nada más). Una versión MENOR no puede cambiar cómo se revierte una entrada que ya existía.
+
+Vectores: `compatibilidad.json`, `reversion-entrada.json`, `apertura.json` y `respaldo-anterior.json` (P-57).
 
 ## Alternativas
 - Tratar una `recomendacion` desconocida como la más cauta: era `avanzada`, que se quitó (D-11). Ocultar la

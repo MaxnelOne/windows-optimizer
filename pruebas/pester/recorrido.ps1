@@ -2,15 +2,18 @@
 # no dependen de cuántas opciones traiga el catálogo. Lo usan las pruebas de la consola, simulada y real, y las de la VM.
 # Necesita el módulo del programa cargado
 function Get-Nodos($App) { foreach ($t in $App.Arbol.Temas) { $t.nodos } }
-# Ids: una opción o "clase:id". Parte de la lista plegada y la deja plegada
+# Ids: una opción o "clase:id". Parte de la lista plegada y la deja plegada. Recorre las filas como están en la pantalla
+# (ajustes y grupos primero, después las acciones, ADR 0024): una opción con fila propia se marca ahí; si no, en su grupo
 function Get-Recorrido($App, $Ids) {
-    $filas = @(Get-Nodos $App); $en = 0; 'Inicio'
+    $filas = @((New-VistaPrincipal $App).Filas | Where-Object { $_.id }); $en = 0; 'Inicio'
     foreach ($x in $Ids) {
-        $i = 0; while ($i -lt $filas.Count -and "$($filas[$i].clase):$($filas[$i].id)" -cne $x -and ($filas[$i].clase -ceq 'conjunto' -or $filas[$i].partes -cnotcontains $x)) { $i++ }
+        $k = $x; if (-not $x.Contains(':')) { $k = "opcion:$x" }
+        $i = 0; while ($i -lt $filas.Count -and $filas[$i].id -cne $k) { $i++ }
+        if ($i -eq $filas.Count) { $i = 0; while ($i -lt $filas.Count -and -not ($filas[$i].nodo -and $filas[$i].nodo.clase -cne 'conjunto' -and $filas[$i].nodo.partes -ccontains $x)) { $i++ } }
         if ($i -eq $filas.Count) { throw "no está en la lista: $x" }
         for (; $en -lt $i; $en++) { 'Abajo' }; for (; $en -gt $i; $en--) { 'Arriba' }
-        if ($filas[$i].clase -ceq 'opcion' -or $x.Contains(':')) { 'Espacio'; continue }
-        'Derecha'; for ($n = 0; $n -le [array]::IndexOf($filas[$i].partes, $x); $n++) { 'Abajo' }; 'Espacio'; 'Izquierda'; 'Izquierda'
+        if ($filas[$i].id -ceq $k) { 'Espacio'; continue }
+        'Derecha'; for ($n = 0; $n -le [array]::IndexOf($filas[$i].nodo.partes, $x); $n++) { 'Abajo' }; 'Espacio'; 'Izquierda'; 'Izquierda'
     }
 }
 # Todo lo que se puede marcar a la vez: @{ Ids (para Get-Recorrido); Marcadas; Faltan }. Faltan: las que se excluyen con ellas.

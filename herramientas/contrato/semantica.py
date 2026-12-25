@@ -21,6 +21,12 @@ REGLAS = {
     'R-REL-CICLO': 'Las dependencias no forman ciclos.',
     'R-REL-DEP-CONFLICTO': 'Un átomo no depende de un átomo con el que está en conflicto.',
     'R-REL-MISMO-OBJETIVO': 'Se declaran en conflicto dos átomos que tocan la misma propiedad del mismo objetivo con otro efecto, y el que elimina una clave con todo el que escribe en ella o debajo. No alcanza a comando.',
+    'R-AJU-OPCION': 'Un ajuste es de una opción que existe, hay uno solo por opción, y los átomos de la opción son exactamente uno de sus valores (ADR 0024).',
+    'R-AJU-ATOMOS': 'Los átomos de un valor existen en el catálogo o en el archivo de ajustes, y cada átomo del archivo de ajustes está en un solo valor y en ninguna opción.',
+    'R-AJU-EXCLUYEN': 'Los valores de un ajuste se excluyen de a pares: algún átomo de uno está en conflicto con alguno del otro (ADR 0017, ADR 0024).',
+    'R-AJU-ESTADO': 'Un ajuste de dos valores es un interruptor: los dos llevan estado, uno activada y otro desactivada. Con tres o más, ninguno lleva estado.',
+    'R-AJU-REVERSIBLE': 'Todos los átomos de un ajuste son reversibles: reversibilidad reversible, sin no_vuelve, y ninguno es appx ni capacidad (ADR 0024 §5).',
+    'R-AJU-UNICO': 'Los ids de los valores de un ajuste no se repiten, y a lo sumo uno es como_viene_windows.',
     'R-EFE-POLICIES': 'Un átomo de registro bajo SOFTWARE\\Policies o SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies (sin distinguir mayúsculas) tiene es_directiva true.',
     'R-I18N-FALTA': 'El idioma base (es) tiene todos los textos que se derivan de los ids: titulo y descripcion de cada átomo y característica, riesgo si el nivel es medio o alto, y titulo de cada tema.',
     'R-PROC-PROYECTO': 'procedencia.proyecto está en catalogo/datos/proyectos.json, que solo admite fuentes con estado solo_hechos (HoneCtrl está excluido, también como fuente secundaria).',
@@ -262,6 +268,69 @@ def validar_lote(lote, textos_base, proyectos, externos=frozenset()):
     return sorted(set(salida))
 
 
+def textos_ajustes(doc):
+    """(obligatorias, opcionales) de un archivo de ajustes: el título de cada ajuste y la etiqueta de cada valor (en un
+    interruptor, Activado o Desactivado en el género y el número del título)."""
+    obligatorias = []
+    for j in doc['ajustes']:
+        base = f'ajuste.{j["caracteristica"]}.'
+        obligatorias.append(base + 'titulo')
+        obligatorias += [f'{base}valor.{v["id"]}' for v in j['valores']]
+    return obligatorias, []
+
+
+def validar_ajustes(doc, agrupacion, atomos_catalogo, textos_base, proyectos):
+    """agrupacion: la del catálogo. atomos_catalogo: {id: átomo} de los lotes."""
+    salida = []
+    propios = {a['id']: a for a in doc['atomos']}
+    todos = {**atomos_catalogo, **propios}
+    if not _ordenado(list(propios)):
+        salida.append(('R-ORDEN', '/atomos', 'no están ordenados por id'))
+    if not _ordenado([j['caracteristica'] for j in doc['ajustes']]):
+        salida.append(('R-ORDEN', '/ajustes', 'no están ordenados por caracteristica'))
+    # los átomos propios se validan junto con los del catálogo, para ver conflictos de los dos lados
+    res = validar_atomos([(f'/atomos/{i}', a) for i, a in enumerate(doc['atomos'])] +
+                         [(f'catalogo:{i}', a) for i, a in atomos_catalogo.items()], textos_base, proyectos)
+    for n, errs in res.items():
+        if n.startswith('/atomos/'):
+            salida += [(r, n + p, m) for r, p, m in errs]
+    opciones = {c['id']: c for c in agrupacion['caracteristicas']}
+    en_opciones = {x for c in agrupacion['caracteristicas'] for x in c['atomos']}
+    usados, vistos = {}, set()
+    for i, j in enumerate(doc['ajustes']):
+        ruta = f'/ajustes/{i}'
+        c = opciones.get(j['caracteristica'])
+        if c is None or j['caracteristica'] in vistos:
+            salida.append(('R-AJU-OPCION', ruta + '/caracteristica', 'no es una opción de la agrupación o ya tiene ajuste'))
+        elif sum(set(v['atomos']) == set(c['atomos']) for v in j['valores']) != 1:
+            salida.append(('R-AJU-OPCION', ruta + '/valores', 'los átomos de la opción no son exactamente uno de los valores'))
+        vistos.add(j['caracteristica'])
+        ids = [v['id'] for v in j['valores']]
+        if len(set(ids)) != len(ids) or sum('como_viene_windows' in v for v in j['valores']) > 1:
+            salida.append(('R-AJU-UNICO', ruta + '/valores', 'ids repetidos o más de un como_viene_windows'))
+        estados = [v.get('estado') for v in j['valores']]
+        if (sorted(map(str, estados)) != ['activada', 'desactivada']) if len(estados) == 2 else any(estados):
+            salida.append(('R-AJU-ESTADO', ruta + '/valores', 'dos valores: activada y desactivada; tres o más: sin estado'))
+        for k, v in enumerate(j['valores']):
+            for x in v['atomos']:
+                if x not in todos:
+                    salida.append(('R-AJU-ATOMOS', f'{ruta}/valores/{k}/atomos', f'{x} no existe'))
+                else:
+                    r = todos[x]['reversion']
+                    if r.get('reversibilidad') != 'reversible' or 'no_vuelve' in r or todos[x]['tipo'] in ('appx', 'capacidad'):
+                        salida.append(('R-AJU-REVERSIBLE', f'{ruta}/valores/{k}/atomos', f'{x} no se puede elegir y volver atrás'))
+                    if x in propios:
+                        usados.setdefault(x, []).append(ruta)
+        for k, v in enumerate(j['valores']):
+            for w in j['valores'][k + 1:]:
+                if not any(y in todos.get(x, {}).get('relaciones', {}).get('conflictos', []) for x in v['atomos'] for y in w['atomos']):
+                    salida.append(('R-AJU-EXCLUYEN', f'{ruta}/valores/{k}', f'no se excluye con {w["id"]}'))
+    for x in propios:
+        if len(usados.get(x, [])) != 1 or x in en_opciones:
+            salida.append(('R-AJU-ATOMOS', '/atomos', f'{x} tiene que estar en un solo valor y en ninguna opción'))
+    return sorted(set(salida))
+
+
 def validar_agrupacion(doc, ids_atomos, textos_base):
     salida = []
     temas = [t['id'] for t in doc['temas']]
@@ -333,6 +402,92 @@ def titulos_repetidos(textos):
             otra = vistos.setdefault((clase, ' '.join(re.findall(r'\w+', sin_tildes(texto)))), clave)
             if otra != clave:
                 salida.append(f'{clave}: tiene el mismo título que {otra}')
+    return salida
+
+
+NOMBRES_DE_FUNCION = ('Encontrar mi dispositivo',)  # así se llama la función en Windows, aunque empiece con un verbo
+# Pares del mismo tema que el control marca y que una lectura dio por distintos: el sustantivo que los separa es otro.
+LEIDOS_DISTINTOS = {('permisos.cuenta', 'permisos.movimiento')}
+VACIAS = {'a', 'al', 'con', 'de', 'del', 'el', 'en', 'entre', 'la', 'las', 'los', 'para', 'por', 'tu', 'tus', 'un', 'una', 'y', 'o'}
+
+
+def _palabras(texto):
+    return [p for p in re.findall(r'\w+', sin_tildes(texto)) if p not in VACIAS]
+
+
+def titulos_de_ajustes(textos, agrupacion):
+    """Títulos de los ajustes (ADR 0024): el nombre de la función, sin verbo, que se lee con Activada o Desactivada al lado.
+    Ninguno se repite, y dos del mismo tema con la misma palabra principal (la primera con contenido) no comparten casi todas
+    las demás. Lo que esto no ve lo revisa una lectura."""
+    tema = {c['id']: c['tema'] for c in agrupacion['caracteristicas']}
+    titulos = {k[len('ajuste.'):-len('.titulo')]: v for k, v in textos.items() if k.startswith('ajuste.') and k.endswith('.titulo')}
+    salida, vistos = [], {}
+    for car, texto in sorted(titulos.items()):
+        palabras = re.findall(r'\w+', texto)
+        if texto in NOMBRES_DE_FUNCION:
+            pass
+        elif not palabras or palabras[0] in VERBOS or re.fullmatch(r'\w+(ar|er|ir)', sin_tildes(palabras[0])) and palabras[0][0].isupper() \
+                and sin_tildes(palabras[0]) not in ('lugar', 'hogar', 'mar', 'tener'):
+            salida.append(f'ajuste.{car}.titulo: empieza con un verbo')
+        if re.search(r'[¿?.:]', texto):
+            salida.append(f'ajuste.{car}.titulo: lleva signos')
+        if [p for p in palabras if sin_tildes(p) in NEGACIONES]:
+            salida.append(f'ajuste.{car}.titulo: niega')
+        clave = ' '.join(re.findall(r'\w+', sin_tildes(texto)))
+        if clave in vistos:
+            salida.append(f'ajuste.{car}.titulo: tiene el mismo título que ajuste.{vistos[clave]}.titulo')
+        vistos.setdefault(clave, car)
+    lista = sorted(titulos)
+    for i, a in enumerate(lista):
+        for b in lista[i + 1:]:
+            if tema.get(a) != tema.get(b):
+                continue
+            la, lb = _palabras(titulos[a]), _palabras(titulos[b])
+            pa, pb = set(la), set(lb)
+            if (a, b) in LEIDOS_DISTINTOS:
+                continue
+            if la and lb and la[0] == lb[0] and (pa <= pb or pb <= pa or len(pa & pb) * 2 >= len(pa | pb)):
+                salida.append(f'ajuste.{a}.titulo y ajuste.{b}.titulo se pueden confundir: «{titulos[a]}» y «{titulos[b]}»')
+    return salida
+
+
+ESTADOS = {'activada': ('Activado', 'Activada', 'Activados', 'Activadas')}
+
+
+def estados_de_interruptores(ajustes, textos):
+    """La etiqueta de los dos valores de cada interruptor (ADR 0024): ajuste.<opción>.valor.activada y .desactivada, en el
+    género y el número del título («Transparencias» → Activadas y Desactivadas). Falla si falta o no concuerda entre los dos."""
+    salida = []
+    for j in ajustes:
+        estados = {v.get('estado'): v['id'] for v in j['valores']}
+        if set(estados) != {'activada', 'desactivada'}:
+            continue
+        base = f"ajuste.{j['caracteristica']}.valor."
+        act, des = textos.get(base + estados['activada']), textos.get(base + estados['desactivada'])
+        if act not in ESTADOS['activada']:
+            salida.append(f"{base}{estados['activada']}: falta o no es Activado, Activada, Activados ni Activadas")
+        elif des != 'Des' + act.lower():
+            salida.append(f"{base}{estados['desactivada']}: tiene que ser Des{act.lower()}, como su par")
+    return salida
+
+def citas_de_titulos_viejos(ajustes, textos):
+    """Un texto que nombra otra opción la nombra por el título que se ve en la pantalla de ajustes (ADR 0024). Falla si
+    cita entre comillas el título de la característica o de un átomo de una opción que ya tiene ajuste con otro título."""
+    viejos = {}
+    for j in ajustes:
+        nuevo = textos.get(f"ajuste.{j['caracteristica']}.titulo")
+        claves = [f"caracteristica.{j['caracteristica']}.titulo"] + [f'atomo.{a}.titulo' for v in j['valores'] for a in v['atomos']]
+        for c in claves:
+            t = textos.get(c)
+            if isinstance(t, str) and t != nuevo:
+                viejos[t] = nuevo
+    salida = []
+    for k, v in sorted(textos.items()):
+        if not isinstance(v, str):
+            continue
+        for q in re.findall(r'[«“"]([^»”"]+)[»”"]', v):
+            if q in viejos:
+                salida.append(f'{k}: cita «{q}», que en la pantalla se llama «{viejos[q]}»')
     return salida
 
 
