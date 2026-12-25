@@ -55,6 +55,8 @@ function Invoke-Pasos([int]$Id, [string[]]$Pasos, [string]$Nombre) {
     foreach ($f in Get-ChildItem $d -Filter 'foto-*.txt') { $r.fotos[$f.BaseName.Substring(5)] = [IO.File]::ReadAllText($f.FullName) }
     $r
 }
+# Lo que sigue depende de esto: con una falla no se toca nada mas
+function Stop-SiMal { if (@($casos | Where-Object { -not $_.bien }).Count) { Stop-Prueba } }
 function Test-Dice([string]$Pantalla, [string]$Texto) { ($Pantalla -replace '\s', '').Contains(($Texto -replace '\s', '')) }
 
 # ---------- 1. huella y abrir ----------
@@ -95,32 +97,41 @@ function Read-Registro {
 }
 function Test-Escrito($Valores, $Leido) { @(foreach ($a in @(Get-Atomos $Valores)) { $v = $Leido[$a.objetivo.nombre]; $ok = if ($a.accion -ceq 'establecer_valor') { $v -ceq "$($a.valor)" } else { 'sin clave', 'sin valor' -ccontains $v }; if (-not $ok) { "$($a.objetivo.nombre) tiene $v" } }) }
 function Show-Registro($R) { @($R.Keys | ForEach-Object { "$_=$($R[$_])" }) -join ' ' }
-# Las teclas para elegir esos valores en la lista como esta ahora: ir a la fila, abrir sus valores, elegir y cerrar
-function Get-Teclas($Valores) {
-    $s = ConvertTo-Simulado (New-Sistema $cat $sid) $cat.Atomos; $app = New-App $cat $s (Open-Sesion $s) @{}
-    $filas = @((New-VistaPrincipal $app).Filas | ForEach-Object { $_; if ($_.partes) { $_.partes } })
+# Los pasos para elegir esos valores, buscando cada fila por su titulo en la pantalla: contar filas sobre una copia simulada
+# no sirve, la lista del equipo puede tener otras (corrida 20261224-203913)
+function Get-AppSimulada { $s = ConvertTo-Simulado (New-Sistema $cat $sid) $cat.Atomos; New-App $cat $s (Open-Sesion $s) @{} }
+function Get-Pasos($App, $Valores) {
+    $filas = @((New-VistaPrincipal $App).Filas)
     foreach ($id in $Valores.Keys) {
-        $f = @($filas | Where-Object { $_.opcion -ceq $id -and $_.valores })[0]; if (-not $f) { throw "sin fila con valores: $id" }
-        $vs = @($f.valores); $en = 0; $a = 0; for ($i = 0; $i -lt $vs.Count; $i++) { if ($vs[$i].actual) { $a = $i }; if ($vs[$i].valor -ceq $Valores[$id]) { $en = $i } }
-        foreach ($t in @(ConvertTo-Pasos (Get-Recorrido $app @($id)))) {
-            if ($t -cne 'tecla Espacio 1') { $t; continue }
-            'tecla Enter'; if ($en -gt $a) { "tecla Abajo $($en - $a)" } elseif ($a -gt $en) { "tecla Arriba $($a - $en)" }; 'tecla Espacio'; 'tecla Enter'
-        }
+        'tecla Inicio'; $f = @($filas | Where-Object { $_.opcion -ceq $id -and $_.valores })[0]; $g = $null
+        if (-not $f) { $g = @($filas | Where-Object { @($_.partes | Where-Object { $_.opcion -ceq $id }).Count })[0]; if (-not $g) { throw "sin fila: $id" }; "busca $($g.titulo)"; 'tecla Derecha' }
+        "busca $(Get-TituloOpcion $App $id)"; 'tecla Enter'; "valor $(Get-EtiquetaValor $App $id (Get-Valor $App $id $Valores[$id]))"; 'tecla Espacio'; "foto valor-$($id -replace '\W', '-')"; 'tecla Enter'
+        if ($g) { 'tecla Izquierda 2' }
     }
 }
-$aplicar = @('foto elegido', "letra $(T 'ui.tecla.aplicar')", "espera $(T 'ui.titulo.plan')", 'foto plan', "letra $(T 'ui.tecla.confirmar')", "espera $(T 'ui.titulo.resultado')", 'foto resultado', 'tecla Enter', $principal)
+# Los titulos de los cambios que tiene que mostrar el plan
+function Get-TitulosPlan($App, $Valores) { @(Get-Atomos $Valores | ForEach-Object { Format-Titulo $App $_.id }) -join '|' }
+function Get-Aplicar($App, $Valores) { @('foto elegido', "letra $(T 'ui.tecla.aplicar')", "espera $(T 'ui.titulo.plan')", 'foto plan', "plan $(Get-TitulosPlan $App $Valores)", "letra $(T 'ui.tecla.confirmar')", "espera $(T 'ui.titulo.resultado')", 'foto resultado', 'tecla Enter', $principal) }
 $revertir = @("letra $(T 'ui.tecla.revertir')", "espera $(T 'ui.titulo.respaldos')", 'foto respaldos', 'tecla Enter', "espera $(T 'ui.titulo.cambios')", 'tecla Enter', "espera $(T 'ui.titulo.revertir')", "letra $(T 'ui.tecla.confirmar')", "espera $(T 'ui.titulo.resultado')", 'foto resultado', 'tecla Enter', $principal)
-$r0 = Read-Registro; Write-Linea "al empezar: $(Show-Registro $r0)"; $teclas = @(Get-Teclas $ida)
+$r0 = Read-Registro; Write-Linea "al empezar: $(Show-Registro $r0)"; $app = Get-AppSimulada
+# Las filas de la copia simulada y las del equipo leido directo, para comparar con las que se ven (abrir\filas.txt)
+$real = New-App $cat (New-Sistema $cat $sid) $app.Sesion @{}
+foreach ($x in @(@('simulada', $app), @('directa', $real))) { [IO.File]::WriteAllLines("$sal\filas-$($x[0]).txt", [string[]]@((New-VistaPrincipal $x[1]).Filas | Where-Object { $_.id } | ForEach-Object { $_.titulo }), $utf8) }
+$pasos1 = @(Get-Pasos $app $ida) + @(Get-Aplicar $app $ida); $pasos2 = @(Get-Pasos $app $vuelta) + @(Get-Aplicar $app $vuelta)
 Start-SinElevar "call `"$prog\Optimizador.cmd`""; $id = Wait-Permiso 'Optimizador.cmd'
-$r = Invoke-Pasos $id @($inicio, 'foto principal') 'abrir'; Test-Lectura 'Optimizador.cmd' $r
-$r = Invoke-Pasos $id ($teclas + $aplicar) 'ida'; $r1 = Read-Registro; $no = @(Test-Escrito $ida $r1)
+$r = Invoke-Pasos $id @($inicio, 'foto principal') 'abrir'; Test-Lectura 'Optimizador.cmd' $r; Stop-SiMal
+$r = Invoke-Pasos $id $pasos1 'ida'; $r1 = Read-Registro; $no = @(Test-Escrito $ida $r1)
 Add-Caso 'aplica un interruptor, un desplegable y uno de todo el equipo' ($r.fin -ceq 'ok' -and -not $no.Count) "$(Show-Registro $r1) $($no -join ', ') $(if ($r.fin -cne 'ok') { $r.fin })"
-$teclas = @(Get-Teclas $vuelta); $r = Invoke-Pasos $id ($teclas + $aplicar) 'vuelta'; $r2 = Read-Registro; $no = @(Test-Escrito $vuelta $r2)
+Stop-SiMal
+$r = Invoke-Pasos $id $pasos2 'vuelta'; $r2 = Read-Registro; $no = @(Test-Escrito $vuelta $r2)
 Add-Caso 'los vuelve a como viene Windows' ($r.fin -ceq 'ok' -and -not $no.Count) "$(Show-Registro $r2) $($no -join ', ') $(if ($r.fin -cne 'ok') { $r.fin })"
+Stop-SiMal
 $r = Invoke-Pasos $id $revertir 'revertir-vuelta'; $r3 = Read-Registro
 Add-Caso 'revertir el ultimo respaldo deja lo de la ida' ($r.fin -ceq 'ok' -and (Show-Registro $r3) -ceq (Show-Registro $r1)) "$(Show-Registro $r3) $(if ($r.fin -cne 'ok') { $r.fin })"
+Stop-SiMal
 $r = Invoke-Pasos $id $revertir 'revertir-ida'; $r4 = Read-Registro
 Add-Caso 'revertir el primero deja lo del principio, claves incluidas' ($r.fin -ceq 'ok' -and (Show-Registro $r4) -ceq (Show-Registro $r0)) "$(Show-Registro $r4) $(if ($r.fin -cne 'ok') { $r.fin })"
+Stop-SiMal
 $r = Invoke-Pasos $id @('tecla Esc') 'salir'; Add-Caso 'Esc lo cierra' ([bool](Wait-Hasta { -not (Get-Programa $elevada) } 30))
 function Get-Restos { @(Get-ChildItem "$env:LOCALAPPDATA\Temp", "$env:SystemRoot\Temp" -Directory -Filter 'OptimizerRebuild-*' -ErrorAction SilentlyContinue).Count }
 Add-Caso 'no deja la copia temporal' ([bool](Wait-Hasta { (Get-Restos) -eq 0 } 20)) "$(Get-Restos)"
