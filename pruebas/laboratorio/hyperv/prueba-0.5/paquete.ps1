@@ -112,7 +112,9 @@ function Get-Pasos($App, $Valores) {
 # Los titulos de los cambios que tiene que mostrar el plan
 function Get-TitulosPlan($App, $Valores) { @(Get-Atomos $Valores | ForEach-Object { Format-Titulo $App $_.id }) -join '|' }
 function Get-Aplicar($App, $Valores) { @('foto elegido', "letra $(T 'ui.tecla.aplicar')", "espera $(T 'ui.titulo.plan')", 'foto plan', "plan $(Get-TitulosPlan $App $Valores)", "letra $(T 'ui.tecla.confirmar')", "espera $(T 'ui.titulo.resultado')", 'foto resultado', 'tecla Enter', $principal) }
-$revertir = @("letra $(T 'ui.tecla.revertir')", "espera $(T 'ui.titulo.respaldos')", 'foto respaldos', 'tecla Enter', "espera $(T 'ui.titulo.cambios')", 'tecla Enter', "espera $(T 'ui.titulo.revertir')", "letra $(T 'ui.tecla.confirmar')", "espera $(T 'ui.titulo.resultado')", 'foto resultado', 'tecla Enter', $principal)
+# Despues de revertir, el programa vuelve a la lista de respaldos si quedan otros, y si no, a la principal
+$quedan = @("espera $(T 'ui.titulo.respaldos')", 'foto quedan', 'tecla Esc', $principal)
+$revertir = @("letra $(T 'ui.tecla.revertir')", "espera $(T 'ui.titulo.respaldos')", 'foto respaldos', 'tecla Enter', "espera $(T 'ui.titulo.cambios')", 'tecla Enter', "espera $(T 'ui.titulo.revertir')", "letra $(T 'ui.tecla.confirmar')", "espera $(T 'ui.titulo.resultado')", 'foto resultado', 'tecla Enter')
 $r0 = Read-Registro; Write-Linea "al empezar: $(Show-Registro $r0)"; $app = Get-AppSimulada
 # Las filas de la copia simulada y las del equipo leido directo, para comparar con las que se ven (abrir\filas.txt)
 $real = New-App $cat (New-Sistema $cat $sid) $app.Sesion @{}
@@ -126,10 +128,10 @@ Stop-SiMal
 $r = Invoke-Pasos $id $pasos2 'vuelta'; $r2 = Read-Registro; $no = @(Test-Escrito $vuelta $r2)
 Add-Caso 'los vuelve a como viene Windows' ($r.fin -ceq 'ok' -and -not $no.Count) "$(Show-Registro $r2) $($no -join ', ') $(if ($r.fin -cne 'ok') { $r.fin })"
 Stop-SiMal
-$r = Invoke-Pasos $id $revertir 'revertir-vuelta'; $r3 = Read-Registro
+$r = Invoke-Pasos $id ($revertir + $quedan) 'revertir-vuelta'; $r3 = Read-Registro
 Add-Caso 'revertir el ultimo respaldo deja lo de la ida' ($r.fin -ceq 'ok' -and (Show-Registro $r3) -ceq (Show-Registro $r1)) "$(Show-Registro $r3) $(if ($r.fin -cne 'ok') { $r.fin })"
 Stop-SiMal
-$r = Invoke-Pasos $id $revertir 'revertir-ida'; $r4 = Read-Registro
+$r = Invoke-Pasos $id ($revertir + $principal) 'revertir-ida'; $r4 = Read-Registro
 Add-Caso 'revertir el primero deja lo del principio, claves incluidas' ($r.fin -ceq 'ok' -and (Show-Registro $r4) -ceq (Show-Registro $r0)) "$(Show-Registro $r4) $(if ($r.fin -cne 'ok') { $r.fin })"
 Stop-SiMal
 $r = Invoke-Pasos $id @('tecla Esc') 'salir'; Add-Caso 'Esc lo cierra' ([bool](Wait-Hasta { -not (Get-Programa $elevada) } 30))
