@@ -129,3 +129,47 @@ El humo encontró: Professional 26300.9457, es-MX, 48 apps aprovisionadas, 137 c
 (14 activas), 424 capacidades, TPM y arranque seguro activos, sin activar, `SeDebugPrivilege` presente, ningún
 adaptador conectado. **La hibernación no está**: el firmware de Hyper-V no ofrece S4 (`powercfg /a`: «El
 firmware del sistema no permite la hibernación»), así que las pruebas de hibernación no se pueden hacer acá.
+
+## Prueba de la 0.5 (`prueba-0.5\prueba-0.5.ps1`)
+
+Los ajustes de ida y vuelta, revertir, respaldos de versiones viejas, lo irreversible y lo que sigue tras reiniciar. El
+programa y los paquetes publicados van en `resultados\` (git los ignora) y se pasan con `-Incluir`.
+
+| `-Modo` | Qué corre | `-Reinicios` |
+|---|---|---|
+| `preparacion` | carga el programa, lee Windows y comprueba las huellas | 0 |
+| `ensayo` | 7 ajustes de tipos distintos y los respaldos viejos | 0 |
+| `ensayo-reinicio` | lo mismo, la impresora XPS y una muestra que se mira tras reiniciar | 4 |
+| `todo` | los 234 ajustes | 4 |
+
+- **Va con `-Cuenta interactivo`.** Con `administrador`, `optlab` nunca inició sesión y le faltan los valores de cuenta que
+  Windows escribe en el primer inicio (la búsqueda de la barra, el modo claro): no es «Windows limpio» para ellos.
+- El inicio automático del laboratorio escribe `EnableFirstLogonAnimation` 0: `bloqueo.sin-animacion-inicial` empieza
+  desactivada por eso.
+- Volver a «como viene Windows» quita el valor y no la clave que lo contenía (ADR 0024): las claves vacías que quedan se
+  cuentan, no son falla. Revertir sí tiene que quitarlas, y eso se compara entero.
+- PowerShell 2 no existe en esta versión de Windows: sale como no disponible.
+
+### La prueba completa, por etapas
+
+`prueba-0.5\completa.ps1` corre los 234 en 5 etapas, cada una desde el punto limpio. Si la PC se corta, el mismo comando
+saltea las terminadas y repite solo la que quedó a medias. Corta en la primera etapa con fallas; `-Seguir` hace las demás.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File pruebas\laboratorio\hyperv\prueba-0.5\completa.ps1 -Programa prog-<commit> -Destino D:\Users\noteb\Optimizer-Rebuild\pruebas\laboratorio\resultados\d2-hyperv
+```
+
+| Etapa | Qué corre | Tiempo esperado |
+|---|---|---|
+| `respaldos` | respaldos de la 0.1 a la 0.4 y lo irreversible | 15 min |
+| `ajustes-1` a `ajustes-3` | los ajustes sin reinicio, en tres partes | 20 min cada una |
+| `reinicio` | las 5 características y la muestra, con 4 reinicios | 35 min |
+
+Total: cerca de 1 h 50. Es una estimación a partir del ensayo del 24/12/2026 (arranque de 4 a 6 min, preparación de 5,5 y cada
+reinicio con su paso, de 4 a 5); el tiempo de 76 ajustes juntos no se midió.
+
+### El paquete que se va a publicar
+
+`prueba-0.5\con-permiso.ps1` corre `paquete.ps1` en la VM: comprueba la huella del .zip, lo abre con `Optimizador.cmd` desde
+una sesión sin elevar, aplica, vuelve y revierte tres ajustes por teclado, y prueba `get.ps1 -Desde` con el .zip y con uno
+alterado. El pedido de permiso de Windows lo contesta desde la PC, con el teclado de la VM, y deja una captura de cada uno.

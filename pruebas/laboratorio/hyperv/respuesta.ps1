@@ -19,7 +19,7 @@ function Get-ImagenesWim([Parameter(Mandatory)][string]$Ruta) {
     finally { $f.Dispose() }
     $xml = [xml]([Text.Encoding]::Unicode.GetString($x).TrimStart([char]0xFEFF))
     foreach ($i in $xml.WIM.IMAGE) {
-        [pscustomobject]@{ Indice = [int]$i.INDEX; Nombre = $i.NAME; Edicion = $i.WINDOWS.EDITIONID; Build = [int]$i.WINDOWS.VERSION.BUILD; Idioma = "$($i.WINDOWS.LANGUAGES.LANGUAGE)" }
+        [pscustomobject]@{ Indice = [int]$i.INDEX; Nombre = $i.NAME; Edicion = $i.WINDOWS.EDITIONID; Build = [int]$i.WINDOWS.VERSION.BUILD; Idioma = "$($i.WINDOWS.LANGUAGES.LANGUAGE)"; Instalacion = "$($i.WINDOWS.INSTALLATIONTYPE)" }
     }
 }
 
@@ -30,13 +30,18 @@ function New-Respuesta {
         [Parameter(Mandatory)][string]$Usuario,
         [Parameter(Mandatory)][string]$Clave,
         [Parameter(Mandatory)][string]$Equipo,
-        [Parameter(Mandatory)][string]$Marca
+        [Parameter(Mandatory)][string]$Marca,
+        # Idioma de la imagen (tiene que estar en ella): es-MX, es-ES o en-US
+        [ValidateSet('es-MX', 'es-ES', 'en-US')][string]$Idioma = 'es-MX',
+        # Clave de instalacion; vacia para las ediciones de evaluacion, que no piden clave
+        [string]$ClaveProducto = ''
     )
     foreach ($v in $Usuario, $Clave, $Equipo, $Marca) { if ($v -notmatch '^[A-Za-z0-9-]+$') { throw "valor no admitido en el archivo de respuesta: $v" } }
-    $idioma = 'es-MX'; $teclado = '080a:0000080a'
-    # Clave generica de cliente KMS para Windows Pro, publicada por Microsoft. Solo elige la edicion:
-    # sin un servidor KMS, Windows queda sin activar, que es lo que se quiere en el laboratorio.
-    $claveProducto = 'W269N-WFGWX-YVC9B-4J6C9-T83GX'
+    if ($ClaveProducto -and $ClaveProducto -notmatch '^([A-Z0-9]{5}-){4}[A-Z0-9]{5}$') { throw "clave de producto con forma rara: $ClaveProducto" }
+    $idioma = $Idioma
+    $teclado = @{ 'es-MX' = '080a:0000080a'; 'es-ES' = '040a:0000040a'; 'en-US' = '0409:00000409' }[$Idioma]
+    $grupo = if ($Idioma -like 'es-*') { 'Administradores' } else { 'Administrators' }
+    $claveXml = if ($ClaveProducto) { "<ProductKey><Key>$ClaveProducto</Key><WillShowUI>Never</WillShowUI></ProductKey>" } else { '<ProductKey><Key></Key><WillShowUI>OnError</WillShowUI></ProductKey>' }
     $c = 'processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"'
     # Comandos del paso specialize, como SYSTEM y antes de la primera sesion
     $comandos = @(
@@ -92,7 +97,7 @@ function New-Respuesta {
       </ImageInstall>
       <UserData>
         <AcceptEula>true</AcceptEula>
-        <ProductKey><Key>$claveProducto</Key><WillShowUI>Never</WillShowUI></ProductKey>
+        $claveXml
       </UserData>
     </component>
   </settings>
@@ -124,10 +129,11 @@ $sync
         <ProtectYourPC>3</ProtectYourPC>
       </OOBE>
       <UserAccounts>
+        <AdministratorPassword><Value>$Clave</Value><PlainText>true</PlainText></AdministratorPassword>
         <LocalAccounts>
           <LocalAccount wcm:action="add">
             <Name>$Usuario</Name>
-            <Group>Administradores</Group>
+            <Group>$grupo</Group>
             <Password><Value>$Clave</Value><PlainText>true</PlainText></Password>
           </LocalAccount>
         </LocalAccounts>

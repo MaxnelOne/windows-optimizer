@@ -1,0 +1,214 @@
+{
+  "atomos": [
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "id": "reg-00",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Expandible",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "%SystemRoot%"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-01",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Igual",
+        "ruta": "Software\\Policies\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-02",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Distinto",
+        "ruta": "Software\\Policies\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-03",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Valor",
+        "ruta": "Software\\NoExiste",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "id": "reg-04",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Falta",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 0
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "usuario",
+      "id": "reg-05",
+      "objetivo": {
+        "colmena": "HKCU",
+        "nombre": "Texto",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "con \"comillas\" y ñ"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-06",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Lista",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "x"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-07",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Binario",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-08",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Grande",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 4294967295
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-09",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Corto",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-10",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Qword",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_QWORD",
+      "valor": "18446744073709551615"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-11",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Nada",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-12",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "ConNulo",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": "a"
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-13",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "BigEndian",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_DWORD",
+      "valor": 1
+    },
+    {
+      "accion": "establecer_valor",
+      "alcance": "sistema",
+      "id": "reg-14",
+      "objetivo": {
+        "colmena": "HKLM",
+        "nombre": "Vacio",
+        "ruta": "Software\\Prueba",
+        "vista": "nativa"
+      },
+      "tipo": "registro",
+      "tipo_dato": "REG_SZ",
+      "valor": ""
+    }
+  ]
+}
